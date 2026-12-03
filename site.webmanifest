@@ -1,0 +1,10 @@
+{
+  "name": "Freoport",
+  "short_name": "Freoport",
+  "description": "A live-looking visual model of Fremantle Port, Western Australia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b3d5c",
+  "theme_color": "#0b3d5c",
+  "icons": [{"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}
