@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Freoport — Fremantle Port, Visualised</title>
-<meta name="description" content="Freoport is a live-looking visual model of Fremantle Port, Western Australia: ships, cranes, container stacks and trucks at work.">
+<meta name="description" content="Freoport is a live-looking visual model of Fremantle Port, Western Australia: ships, cranes, container stacks, trucks, the North and South Mole lighthouses, Victoria Quay, the WA Maritime Museum and HMAS Ovens.">
 <meta name="keywords" content="Fremantle Port, Freoport, Fremantle, Perth, Western Australia, container terminal, shipping, port visualisation">
 <meta name="author" content="Malcolm Gordon">
 <meta name="robots" content="index, follow">
@@ -89,9 +89,10 @@ input[type=range]{width:100%;margin:4px 0 0}
   <details><summary>Speed</summary>
     <div class="btns" id="spdBtns"><button data-s="1" class="on">1x</button><button data-s="3">3x</button><button data-s="8">8x</button></div>
   </details>
+  <details open><summary>Landmarks (tap to fly)</summary><div id="lmlist" style="margin-top:4px"></div></details>
   <details><summary>Movements (sample, 3 Dec)</summary><div id="mvlist" style="margin-top:4px"></div></details>
   <details><summary>About</summary>
-    <p style="margin-top:5px">Look and feel inspired by tinysfo.com. Map shapes are hand-drawn and approximate. Ship names and details come from the public Fremantle Ports Voyager daily movements page (sample only). Weather from Open-Meteo when this page can reach it.</p>
+    <p style="margin-top:5px">Look and feel inspired by tinysfo.com. Map shapes and landmark positions are hand-drawn and approximate (not surveyed). Both mole lighthouses are 1900s cast-iron towers: North Mole red (occulting), South Mole green (fixed). Gage Roads Brewery occupies A Shed on Victoria Quay; HMAS Ovens sits on the slipway beside the WA Maritime Museum. Ship names and details come from the public Fremantle Ports Voyager daily movements page (sample only). Weather from Open-Meteo when this page can reach it.</p>
   </details>
 </div>
 
@@ -298,24 +299,61 @@ const bldgs=[
  {t:'shed',x:300,y:108,w:120,h:52,z:12,wall:'#c6cacb',roof:'#a3aaaf'},{t:'shed',x:470,y:112,w:90,h:44,z:10,wall:'#bdc3c6',roof:'#9aa2a7'},
  {t:'office',x:222,y:218,w:22,h:16,z:12,wall:'#d9dde0',roof:'#aab1b6'},{t:'office',x:600,y:150,w:46,h:26,z:14,wall:'#d9dde0',roof:'#aab1b6'},
  {t:'museum',x:322,y:636,w:92,h:48},
- {t:'heritage',x:430,y:638,w:118,h:32,z:11,rh:8,wall:'#eef0ec',roof:'#8f979c',deck:1},
+ {t:'heritage',id:'A',x:430,y:638,w:118,h:32,z:11,rh:8,wall:'#eef0ec',roof:'#8f979c',deck:1},
  {t:'heritage',x:584,y:638,w:100,h:32,z:11,rh:8,wall:'#dccda2',roof:'#9aa0a2'},{t:'heritage',x:696,y:638,w:96,h:32,z:11,rh:8,wall:'#d6c79c',roof:'#93999b'},{t:'heritage',x:804,y:638,w:84,h:32,z:11,rh:8,wall:'#dccda2',roof:'#9aa0a2'},
- {t:'heritage',x:600,y:690,w:112,h:28,z:10,rh:7,wall:'#e6dab6',roof:'#6f8a7c'},
- {t:'admin',x:744,y:694,w:44,h:24,z:62,wall:'#d8d3c2',roof:'#a9a79c'},
+  {t:'admin',x:744,y:694,w:44,h:24,z:62,wall:'#d8d3c2',roof:'#a9a79c'},
  {t:'heritage',x:1240,y:792,w:96,h:24,z:12,rh:7,wall:'#b9654a',roof:'#70757a'},
- {t:'office',x:196,y:-72,w:56,h:28,z:9,wall:'#f0ede4',roof:'#c9c2b0'},{t:'shed',x:930,y:760,w:240,h:70,z:16,wall:'#cdd1d2',roof:'#a9b0b5'},{t:'shed',x:700,y:760,w:180,h:60,z:12,wall:'#c1c6c8',roof:'#9ea6aa'}
+ {t:'office',x:196,y:-72,w:56,h:28,z:9,wall:'#f0ede4',roof:'#c9c2b0'}
 ];
+function mk(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ---- added: landmarks, CBD, North Fremantle ---- */
+bldgs.push(
+ {t:'heritage',id:'E',x:916,y:636,w:92,h:34,z:12,rh:8,wall:'#d9cfa8',roof:'#8a9a86'},
+ {t:'round',x:268,y:668,w:0,h:0,r:14},
+ {t:'heritage',x:500,y:766,w:48,h:32,z:16,rh:7,wall:'#f1eee2',roof:'#8d6a58'},
+ {t:'tower',x:714,y:818,w:56,h:28,z:13,rh:7,wall:'#e1d3ac',roof:'#7b6552'},
+ {t:'heritage',id:'M',x:800,y:880,w:96,h:56,z:11,rh:9,wall:'#b8654a',roof:'#6f777c'},
+ {t:'shed',x:346,y:1056,w:80,h:34,z:10,wall:'#c6a97a',roof:'#8a8f93'},
+ {t:'blk',x:128,y:-330,w:8,h:8,z:11,wall:'#f2efe4',roof:'#e0553f'},
+ {t:'blk',x:142,y:-170,w:7,h:6,z:6,wall:'#7fb6c9',roof:'#e8e4d4'},{t:'blk',x:142,y:-158,w:7,h:6,z:6,wall:'#e0b052',roof:'#e8e4d4'},{t:'blk',x:142,y:-146,w:7,h:6,z:6,wall:'#d7727d',roof:'#e8e4d4'},{t:'blk',x:142,y:-134,w:7,h:6,z:6,wall:'#8fc28a',roof:'#e8e4d4'},
+ /* Fremantle Prison */
+ {t:'blk',x:1010,y:960,w:200,h:3,z:11,wall:'#d9c9a0',roof:'#cbb98c'},{t:'blk',x:1010,y:1107,w:36,h:3,z:11,wall:'#d9c9a0',roof:'#cbb98c'},{t:'blk',x:1174,y:1107,w:36,h:3,z:11,wall:'#d9c9a0',roof:'#cbb98c'},
+ {t:'blk',x:1010,y:960,w:3,h:150,z:11,wall:'#d9c9a0',roof:'#cbb98c'},{t:'blk',x:1207,y:960,w:3,h:150,z:11,wall:'#d9c9a0',roof:'#cbb98c'},
+ {t:'gate',x:1090,y:1096,w:44,h:16,z:15},
+ {t:'heritage',x:1050,y:1000,w:120,h:36,z:22,rh:9,wall:'#e0d2ac',roof:'#7a6a5c'},
+ {t:'heritage',x:1030,y:1058,w:52,h:28,z:12,rh:8,wall:'#dccfa6',roof:'#7a6a5c'},
+ {t:'heritage',x:1110,y:1056,w:70,h:26,z:12,rh:7,wall:'#dccfa6',roof:'#7a6a5c'}
+);
+(function(){
+  const R=mk(11);const cols=[['#e6dcc0','#9a8f7c'],['#d8cdb0','#8b8274'],['#cfc3a4','#7f776a'],['#e9e4d6','#9b9588'],['#d9b99a','#8a6a58'],['#c9d2d6','#8a949a'],['#e4d1b0','#85796a']];
+  const RES=[[330,760,200,115],[500,762,56,42],[708,812,72,40],[796,876,104,62],[770,1010,140,112],[1000,950,230,176],[560,880,120,100],[330,990,110,60],[1000,1130,130,60],[1230,775,120,100],[1600,240,30,80]];
+  const hit=(x,y,w,h)=>RES.some(r=>x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]);
+  function fill(cx,cy,zmin,zmax){
+    cx.forEach(c=>cy.forEach(rw=>{
+      const ch=rw[1]-rw[0],rows=ch>62?2:1,rh=(ch-2*(rows-1))/rows;
+      for(let r=0;r<rows;r++){let x=c[0];const y=rw[0]+r*(rh+2);
+        while(x<c[1]-18){const w=Math.min(c[1]-x,Math.floor(R()*34)+26);
+          if(!hit(x,y,w,rh)&&R()>.1){const k=cols[Math.floor(R()*cols.length)];bldgs.push({t:'blk',x,y,w:w-2,h:rh-2,z:Math.round(zmin+R()*(zmax-zmin)),wall:k[0],roof:k[1]});}
+          x+=w;}
+      }}));
+  }
+  fill([[346,556],[576,696],[712,772],[788,896],[916,1096],[1108,1232]],[[764,798],[814,858],[874,992],[1010,1118]],5,15);
+  fill([[1624,1704],[1740,1940]],[[112,180],[226,296],[306,376],[386,452]],5,13);
+})();
 const tanks=[];for(let i=0;i<3;i++)for(let j=0;j<2;j++)tanks.push({x:1330+i*40,y:140+j*46,r:17,z:30});
 const trees=[];
-[[160,140,60,40],[600,120,40,30],[1230,110,200,50],[1280,230,150,120],[150,792,170,80],[1250,640,200,120],[560,740,120,100]].forEach(g=>{for(let i=0;i<Math.floor(g[2]*g[3]/700)+2;i++)trees.push({x:g[0]+rnd(6,g[2]-6),y:g[1]+rnd(6,g[3]-6),r:rnd(4,6.5),h:rnd(5,9)});});
+[[160,140,60,40],[600,120,40,30],[1230,110,200,50],[1280,230,150,120],[330,770,190,100],[1250,640,200,120],[560,880,120,100],[152,-580,22,740]].forEach(g=>{for(let i=0;i<Math.floor(g[2]*g[3]/700)+2;i++)trees.push({x:g[0]+rnd(6,g[2]-6),y:g[1]+rnd(6,g[3]-6),r:rnd(4,6.5),h:rnd(5,9)});});
 const poles=[];
 for(let x=250;x<=960;x+=60)poles.push({x,y:QN-6,z:24,r:55,type:'warm'});
 for(let x=240;x<=1400;x+=80)poles.push({x,y:186,z:20,r:48,type:'warm'});
 [[270,232],[430,232],[600,232],[650,232],[800,232],[960,232],[440,394],[820,394]].forEach(p=>poles.push({x:p[0],y:p[1],z:48,r:90,type:'white'}));
 for(let x=420;x<=1180;x+=70)poles.push({x,y:QS+6,z:22,r:50,type:'warm'});
-const lotSlots=[];for(let r=0;r<5;r++)for(let c=0;c<13;c++)lotSlots.push({x:922+c*20,y:624+r*15,car:Math.random()<.55?PAL[Math.floor(Math.random()*PAL.length)]:null,busy:false});
-const xLots=[{x:200,y:-34,c:8,r:2},{x:384,y:700,c:7,r:2},{x:1250,y:830,c:6,r:2}],xSlots=[];xLots.forEach(l=>{for(let r=0;r<l.r;r++)for(let c=0;c<l.c;c++)xSlots.push({x:l.x+10+c*13,y:l.y+8+r*15,car:Math.random()<.6?PAL[Math.floor(Math.random()*PAL.length)]:null});});
-const fishBoats=[];for(let i=0;i<14;i++)fishBoats.push({x:180+(i%7)*17+rnd(-2,2),y:660+Math.floor(i/7)*46+rnd(-4,4),len:rnd(9,13),col:['#e8e8e8','#b5473a','#3f7fb0','#e0b52b','#4f9a64'][i%5],ph:rnd(0,6)});
+for(let x=-130;x<=220;x+=55)poles.push({x,y:411,z:20,r:46,type:'warm'});
+for(let x=-30;x<=290;x+=55)poles.push({x,y:597,z:20,r:46,type:'warm'});
+const lotSlots=[];for(let r=0;r<5;r++)for(let c=0;c<8;c++)lotSlots.push({x:1026+c*20,y:624+r*15,car:Math.random()<.55?PAL[Math.floor(Math.random()*PAL.length)]:null,busy:false});
+const xLots=[{x:200,y:-34,c:8,r:2},{x:384,y:700,c:7,r:2},{x:1250,y:830,c:6,r:2},{x:200,y:-250,c:8,r:2},{x:200,y:-470,c:6,r:2},{x:176,y:612,c:4,r:2},{x:338,y:1000,c:6,r:2},{x:1010,y:1140,c:8,r:2},{x:190,y:312,c:4,r:2}],xSlots=[];xLots.forEach(l=>{for(let r=0;r<l.r;r++)for(let c=0;c<l.c;c++)xSlots.push({x:l.x+10+c*13,y:l.y+8+r*15,car:Math.random()<.6?PAL[Math.floor(Math.random()*PAL.length)]:null});});
+const fishBoats=[];for(let i=0;i<14;i++)fishBoats.push({x:180+(i%7)*17+rnd(-2,2),y:974+Math.floor(i/7)*46+rnd(-4,4),len:rnd(9,13),col:['#e8e8e8','#b5473a','#3f7fb0','#e0b52b','#4f9a64'][i%5],ph:rnd(0,6)});
 
 const cranes=[];
 berths.filter(b=>b.side==='N').forEach(b=>{[-90,-30,30,90].forEach(o=>cranes.push({b,cx:b.x+o,q:Math.random()*2,T:rnd(7.5,9.5),tr:-14,h:56,hang:false,raise:1,col:null}));});
@@ -570,8 +608,21 @@ function drawBuilding(b){
       const gx=v.E?x+sw:x;polyP([[gx,b.y,z],[gx,b.y+b.h,z],[gx,b.y,z+up]],shade('#e4e8ea',wallK(v.E?'E':'W')));
       polyP([[x,b.y+b.h,z],[x+sw,b.y+b.h,z],[x+sw,b.y,z+up],[x,b.y,z+up]],shade('#f7f9f9',kN(0,.35,.94)));});
     lamp(b.x+b.w/2,b.y+b.h+4,10,70,'white',.6);
-    // HMAS Ovens submarine on the slipway
-    box(330,694,44,5,5,'#23272a','#1a1d20',false,1);box(346,695,7,3,10,'#23272a','#1a1d20',false,5);
+  }else if(b.t==='blk'){
+    box(b.x,b.y,b.w,b.h,b.z,b.roof,wallC);
+    if(b.z>7&&cam.z>.7)windows(b.x,b.y,b.w,b.h,2,b.z-1,Math.max(2,Math.floor(Math.max(b.w,b.h)/9)),Math.max(1,Math.floor(b.z/6)),b.x|0);
+  }else if(b.t==='round'){
+    // The Round House (1831), Arthur Head: 12-sided limestone gaol around a courtyard
+    cyl(b.x,b.y,b.r,7,'#c9ba92','#ddd0ae');cyl(b.x,b.y,b.r*.58,7.2,'#8d8570','#8d8570');
+    line3(b.x,b.y,7,b.x,b.y,30,.9,'#dcdcdc');polyP([[b.x,b.y,30],[b.x+6,b.y+1,28.5],[b.x,b.y+2,27]],'#d6382b');
+    lamp(b.x,b.y,8,40,'warm',.6);
+  }else if(b.t==='gate'){
+    // Fremantle Prison gatehouse: twin castellated towers
+    box(b.x,b.y,b.w,b.h,b.z,'#d9c9a0','#e6d8b0');
+    [b.x-6,b.x+b.w-4].forEach(tx=>{box(tx,b.y-2,10,b.h+4,b.z+16,'#cbb98c','#e0d2aa');
+      for(let i=0;i<3;i++)box(tx+i*3.6,b.y-2,2.4,2.4,b.z+19,'#cbb98c','#cbb98c',false,b.z+16);});
+    visWalls().forEach(f=>{const sp=(f==='S'||f==='N')?b.w:b.h;polyP(wall(f,b.x,b.y,b.w,b.h,sp*.4,sp*.6,0,9),shade('#3a3026',wallK(f)));});
+    lamp(b.x+b.w/2,b.y+b.h,12,34,'warm',.7);
   }else if(b.t==='admin'){
     // Fremantle Ports administration building (1964) with signal station
     box(b.x-10,b.y-6,b.w+20,b.h+14,7,'#bdb9aa','#cfcabb');windows(b.x-10,b.y-6,b.w+20,b.h+14,2,6,10,1,7);
@@ -590,6 +641,19 @@ function drawBuilding(b){
     windows(b.x,b.y,b.w,b.h,3,b.z-2,Math.max(4,Math.floor(Math.max(b.w,b.h)/12)),2,b.x|0);
     drawRoof(b,b.z,b.rh,b.roof);
     if(b.deck){[0,1,2,3,4,5].forEach(i=>{const ux=b.x+10+i*19,uy=b.y-9;line3(ux,uy,0,ux,uy,5,.6,'#ddd');box(ux-3,uy-3,6,6,5.8,i%2?'#f2efe4':'#2f7fc1',i%2?'#e2dfd4':'#276aa3',false,5);});lamp(b.x+b.w/2,b.y-9,5,50,'warm',.7);}
+    if(b.id==='A'){
+      // Gage Roads Brewery: stainless fermenters, brew stack, roof sign
+      for(let i=0;i<3;i++){cyl(b.x+b.w+10+i*9,b.y+12,3.7,15+i*2,'#dfe4e7','#c3cbd0');cyl(b.x+b.w+10+i*9,b.y+12,2.2,18+i*2,'#eef1f2','#d6dcdf');}
+      box(b.x+b.w-18,b.y+6,4,4,24,'#a9a79c','#8e8c82',false,b.z);
+      lamp(b.x+b.w+19,b.y+12,16,40,'warm',.7);
+      if(cam.z>.8){const q=P(b.x+b.w/2,b.y+b.h,b.z+10);ctx.font='bold '+Math.round(9*Math.min(1.5,cam.z))+'px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(20,30,40,.75)';ctx.strokeText('GAGE ROADS',q[0],q[1]);ctx.fillStyle='#f3d27a';ctx.fillText('GAGE ROADS',q[0],q[1]);}
+    }
+    if(b.id==='E'){
+      // E Shed Markets: stall awnings along the quay frontage
+      for(let i=0;i<6;i++)box(b.x+4+i*14.5,b.y-9,11,6,5,['#e0553f','#f2efe4','#2f7fc1','#e8b92e','#4f9a64','#d27b3a'][i],'#d8d2c0',false,0);
+      lamp(b.x+b.w/2,b.y-8,6,50,'warm',.6);
+    }
+    if(b.id==='M'){box(b.x+b.w/2-6,b.y+b.h/2-6,12,12,b.z+20,'#d9c9a0','#c4b48c',false,b.z);line3(b.x+b.w/2,b.y+b.h/2,b.z+20,b.x+b.w/2,b.y+b.h/2,b.z+30,.8,'#ccc');}
     if(b.t==='tower'){
       const tx=b.x+b.w-22,ty=b.y+4,tw=14,th=14,tz=b.z+b.rh+22;
       box(tx,ty,tw,th,tz,'#cdb07c','#cdb07c',false,b.z);
@@ -620,18 +684,69 @@ function railLine(pts,z=0){
 function bays(x,y,w,h){const c=shade('#ecebe2',env.kG*.85);line3(x,y,0,x+w,y,0,.6,c);line3(x,y+h,0,x+w,y+h,0,.6,c);line3(x,y,0,x,y+h,0,.6,c);}
 function arrow(x,y,d){polyP([[x-5*d,y-.8,0],[x+1*d,y-.8,0],[x+1*d,y-2.4,0],[x+5*d,y,0],[x+1*d,y+2.4,0],[x+1*d,y+.8,0],[x-5*d,y+.8,0]],shade('#ecebe2',env.kG*.8));}
 function drawMole(x0,x1,y){
-  const h=[];for(let a=0;a<8;a++)h.push([x0+Math.cos(a/8*6.283)*15,y+8+Math.sin(a/8*6.283)*15]);
-  poly(h,0,gcol('#77756c'));poly([[x0,y-3],[x1,y-3],[x1,y+19],[x0,y+19]],0,gcol('#77756c'));
-  for(let i=0,n=(x1-x0)/5;i<n;i++){const rx=x0+i*5+(i*37%4);rectG(rx,y-3+(i*13%3),3.2,3,i%2?'#92908a':'#62605a');rectG(rx+1,y+15-(i*7%3),3.2,3,i%3?'#8a8882':'#5e5c56');}
-  for(let a=0;a<14;a++)rectG(x0+Math.cos(a/14*6.283)*13-1.5,y+8+Math.sin(a/14*6.283)*13-1.5,3.2,3,a%2?'#92908a':'#62605a');
-  rectG(x0+4,y+4,x1-x0-4,8,'#9d9b92');line3(x0+8,y+8,0,x1,y+8,0,.5,shade('#d8d38a',env.kG*.8));
+  const R=mk(x0+99),rock=['#92908a','#7b7973','#a6a49c','#62605a','#8a8882'];
+  const h=[];for(let a=0;a<14;a++)h.push([x0+Math.cos(a/14*6.283)*17,y+9+Math.sin(a/14*6.283)*17]);
+  poly(h,0,gcol('#77756c'));poly([[x0,y-5],[x1,y-5],[x1,y+23],[x0,y+23]],0,gcol('#77756c'));
+  // rock armour: dense boulders down both flanks and round the head
+  for(let i=0,n=(x1-x0)/3.2;i<n;i++){const rx=x0+i*3.2+R()*2;
+    rectG(rx,y-6+R()*3,3.6+R()*1.6,3+R()*1.5,rock[(R()*5)|0]);
+    rectG(rx,y+19+R()*3,3.6+R()*1.6,3+R()*1.5,rock[(R()*5)|0]);}
+  for(let a=0;a<26;a++){const an=a/26*6.283;rectG(x0+Math.cos(an)*16-2,y+9+Math.sin(an)*16-1.5,3.8,3.2,rock[(a*7)%5]);}
+  // deck, kerb and road
+  rectG(x0+6,y+2,x1-x0-6,14,'#9d9b92');rectG(x0+6,y+2,x1-x0-6,1.4,'#c9c6bb');rectG(x0+6,y+14.6,x1-x0-6,1.4,'#c9c6bb');
+  line3(x0+10,y+9,0,x1,y+9,0,.5,shade('#d8d38a',env.kG*.8));
+  // bollards + anglers
+  for(let x=x0+14;x<x1-10;x+=26)box(x,y+3.2,1.6,1.6,1.8,'#2a2d30','#1c1e20',false);
+  for(let i=0;i<5;i++){const ax=x0+30+i*((x1-x0-60)/4)+R()*6;box(ax,y+13,1.4,1.4,2.8,['#e0553f','#2f7fc1','#e8b92e'][i%3],'#333',false);line3(ax,y+13,2.6,ax-5,y+21,5,.4,'#ddd');}
 }
 function drawLight(x,y,col,dk,glow,on){
-  cyl(x,y,5.5,1.5,'#b5b3aa','#99978e');cyl(x,y,3.6,9,col,dk);cyl(x,y,3,17,col,dk);cyl(x,y,2.5,24,col,dk);
-  box(x-3.6,y-3.6,7.2,7.2,25,'#e4e4e0','#c4c4c0',false,24);
-  box(x-1.9,y-1.9,3.8,3.8,29.5,'#ffffff',on&&env.lights>.3?(glow==='red'?'#ff8a7a':'#9affc0'):'#f4f1e2',false,25);
-  box(x-2.4,y-2.4,4.8,4.8,31,col,dk,false,29.5);line3(x,y,31,x,y,34,.7,'#ddd');
-  if(on){lamp(x,y,27.5,70,glow,1.5);lamp(x,y,27.5,18,glow,1.6);}
+  // 1903/1906 cast-iron tower (C.Y. O'Connor): plinth, tapering shaft, gallery, lantern, dome
+  cyl(x,y,6.4,1.6,'#b5b3aa','#99978e');
+  cyl(x,y,4.4,8,col,dk);cyl(x,y,3.9,15,col,dk);cyl(x,y,3.4,21,col,dk);
+  cyl(x,y,5.2,22.5,'#e4e4e0','#c4c4c0');
+  const q=P(x,y,25.5),rr=5.2*VW.S*cam.z,ry=5.2*VW.S*VW.sp*cam.z;ctx.strokeStyle=shade('#f0f0ec',env.kS);ctx.lineWidth=Math.max(.6,.8*cam.z);ctx.beginPath();ctx.ellipse(q[0],q[1],rr,ry,0,0,7);ctx.stroke();
+  const lit=on&&env.lights>.3;
+  cyl(x,y,2.7,30,'#f4f1e2',lit?(glow==='red'?'#ff8a7a':'#9affc0'):'#d9e3e6');
+  cyl(x,y,3.2,31.6,col,dk);cyl(x,y,1.2,34.5,'#e8e8e4','#cfcfca');line3(x,y,34.5,x,y,38,.7,'#ddd');
+  box(x-1,y+3.2,2,1,6,'#2a2420','#1e1a17',false,1.6);
+  if(on){lamp(x,y,28,80,glow,1.5);lamp(x,y,28,20,glow,1.6);}
+}
+function drawSub(){
+  // HMAS Ovens (Oberon class) on the WWII slipway beside the WA Maritime Museum, bow to the harbour
+  const x=306,y0=614,L=50;
+  poly([[x-9,y0-22],[x+9,y0-22],[x+9,y0+L+8],[x-9,y0+L+8]],0,gcol('#6b6a63'));
+  [-4.6,4.6].forEach(o=>line3(x+o,y0-22,0,x+o,y0+L+8,0,.9,shade('#4a463f',env.kG)));
+  for(let yy=y0-20;yy<y0+L+6;yy+=4)line3(x-5.8,yy,0,x+5.8,yy,0,.6,shade('#5d503f',env.kG));
+  [y0+8,y0+27].forEach(yy=>box(x-5.2,yy,10.4,3.2,2.4,'#7a6a58','#65584a',false));
+  shadowRect(x-2.8,y0,5.6,L,9);
+  const d='#272b2e',dk='#181b1d';
+  box(x-2.8,y0+4,5.6,L-9,4.6,d,dk,false,1.4);
+  poly([[x-2.8,y0+4],[x,y0-0.5],[x+2.8,y0+4]],4.6,shade(d,env.kT));
+  poly([[x-2.8,y0+L-5],[x,y0+L],[x+2.8,y0+L-5]],4.6,shade(d,env.kT));
+  box(x-1.5,y0+4,3,L-9,5.6,'#33383c','#22262a',false,4.6);
+  box(x-1.3,y0+17,2.6,10,11,'#2c3033','#1b1e20',false,5.6);
+  line3(x,y0+19,11,x,y0+19,16.5,.7,'#222');line3(x,y0+23,11,x,y0+23,15.5,.6,'#222');
+  box(x-4.6,y0+20,9.2,1.8,8.2,'#23272a','#16191b',false,7.4);
+  box(x-0.5,y0+L-3,1,4,12,'#23272a','#16191b',false,4.6);
+  lamp(x,y0+20,13,46,'white',.6);
+}
+function drawFerry(x,y){
+  // Rottnest ferry, white catamaran moored at Rous Head
+  const L=38,Wd=11;
+  shadowRect(x-L/2,y-Wd/2,L,Wd,8);
+  box(x-L/2,y-Wd/2,L,Wd,3.2,'#2a3f58','#243649',false);
+  box(x-L/2+2,y-Wd/2,L-6,Wd,6.4,'#f2f4f5','#e6eaec',false,3.2);windows(x-L/2+2,y-Wd/2,L-6,Wd,3.6,6,8,1,3);
+  box(x-L/2+8,y-Wd/2+1.5,L-18,Wd-3,10.2,'#f4f6f7','#e8ecee',false,6.4);windows(x-L/2+8,y-Wd/2+1.5,L-18,Wd-3,7,9.6,6,1,4);
+  box(x-L/2+3,y-1.2,2.6,2.4,13,'#2f7fc1','#2f7fc1',false,10.2);
+  lamp(x,y,11,28,'warm',.7);lamp(x-L/2+4,y,14,8,'red',1);
+}
+function drawPTrain(){
+  // Fremantle line passenger set arriving, dwelling and departing at Fremantle station
+  const ph=simT%80;let x;
+  if(ph<14)x=lerp(1500,1262,ease(ph/14));else if(ph<46)x=1262;else if(ph<60)x=lerp(1262,1500,ease((ph-46)/14));else return;
+  for(let i=0;i<3;i++){const cx=x+i*27;box(cx,776.5,24,7,8.5,'#e9ecee','#dfe3e6',false,1.4);
+    box(cx,776.5,24,7,2.6,'#2c7a4a','#2c7a4a',false,1.4);windows(cx,776.5,24,7,3.4,7.4,6,1,i);}
+  lamp(x-1,780,5,18,'white',.8);
 }
 function drawRailBridge(){
   for(let y=484;y<552;y+=14)box(1595,y,10,3.5,5,'#a3a39c','#8c8c85',false);
@@ -684,7 +799,7 @@ function drawGround(t){
   // moles
   drawMole(-150,236,402);drawMole(-50,306,588);
   // fishing boat harbour basin
-  poly([[170,640],[310,640],[310,780],[170,780]],0,rgbs(shallow.map(v=>v*dk*.9)));
+  poly([[150,950],[334,950],[334,1094],[150,1094]],0,rgbs(shallow.map(v=>v*dk*.9)));rectG(150,938,196,12,'#77756c');rectG(334,938,12,162,'#77756c');rectG(150,1094,196,10,'#77756c');
   fishBoats.forEach(b=>{const bob=Math.sin(t*1.3+b.ph)*.4;box(b.x-b.len/2,b.y-2,b.len,4,2.2+bob,'#e8eaec',b.col,false,.2);box(b.x-1.5,b.y-1.5,3,3,5+bob,'#f2f4f5','#dde1e3',false,2.2);});
   rectG(228,392,740,QN-392,apron);rectG(380,QS,830,14,apron);
   line3(228,QN,0,968,QN,0,2/cam.z,'rgba(0,0,0,.4)');line3(380,QS,0,1210,QS,0,2/cam.z,'rgba(0,0,0,.4)');
@@ -692,7 +807,7 @@ function drawGround(t){
   rectG(250,226,330,170,'#5d5c55');rectG(630,226,330,170,'#5d5c55');
   // stack lane markings
   for(let b=0;b<2;b++)for(let r=0;r<5;r++)line3(b?630:250,236+r*34-4,0,b?960:580,236+r*34-4,0,.5,shade('#e9e3c8',env.kG*.7));
-  [[160,140,60,40],[600,120,40,30],[1230,110,200,50],[1280,230,150,120],[150,792,170,80],[1250,640,200,120],[560,740,120,100]].forEach(g=>rectG(g[0],g[1],g[2],g[3],'#3d5a31'));
+  [[160,140,60,40],[600,120,40,30],[1230,110,200,50],[1280,230,150,120],[330,770,190,100],[1250,640,200,120],[560,880,120,100]].forEach(g=>rectG(g[0],g[1],g[2],g[3],'#3d5a31'));
   rectG(150,28,2150,62,'#585148');
   for(let x=150;x<1700;x+=7)line3(x,32,0,x,86,0,.7,shade('#3d3830',env.kG));
   [38,50,62,74,84].forEach(y=>line3(150,y,0,2300,y,0,.8,shade('#b9b4a8',env.kG+.1)));
@@ -713,19 +828,47 @@ function drawGround(t){
   rectG(1608,240,7,70,'#a9a79e');rectG(1236,786,104,5,'#a9a79e');
   // level crossing marks
   rectG(1592,186,16,2,'#e4e0d2');rectG(1592,212,16,2,'#e4e0d2');rectG(560,628,12,330,'#34373b');rectG(900,628,12,330,'#34373b');
-  rectG(912,616,280,84,'#4a4d50');
+  rectG(1016,616,180,84,'#4a4d50');
   // car park markings
   if(cam.z>.4){
     lotSlots.forEach((s,i)=>{if(i<2)rectG(s.x-1,s.y-1.5,10,7,'#2f6fb0');bays(s.x-1,s.y-1.5,10,7);});
-    for(let r=0;r<4;r++)for(let x=950;x<1180;x+=70)arrow(x,634.5+r*15,r%2?-1:1);
-    const kc=shade('#d8d38a',env.kG*.8);line3(912,616,0,1192,616,0,.8,kc);line3(912,700,0,1192,700,0,.8,kc);line3(1192,616,0,1192,700,0,.8,kc);
+    for(let r=0;r<4;r++)for(let x=1040;x<1180;x+=70)arrow(x,634.5+r*15,r%2?-1:1);
+    const kc=shade('#d8d38a',env.kG*.8);line3(1016,616,0,1196,616,0,.8,kc);line3(1016,700,0,1196,700,0,.8,kc);line3(1196,616,0,1196,700,0,.8,kc);
     xSlots.forEach(s=>bays(s.x-1,s.y-1.5,10,7));xLots.forEach(l=>{arrow(l.x+30,l.y+18.5,1);arrow(l.x+70,l.y+18.5,1);});
   }
   // gate complex
   box(212,176,10,8,9,'#c9ced1','#aeb5b9',false);box(212,216,10,8,9,'#c9ced1','#aeb5b9',false);
   line3(222,180,6,222,218,6,.9,'#d6382b');
+  drawSurroundings(t);
   // wet sheen on hard standing
   if(env.rain>.1){ctx.fillStyle='rgba(150,180,210,'+(.07*env.rain).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
+}
+function drawSurroundings(t){
+  const rd='#2d3034',R=mk(5);
+  // Bathers Beach cove and Arthur Head limestone headland
+  poly([[150,646],[240,646],[240,772],[150,772]],0,gcol('#d9cb9c'));
+  poly([[228,626],[318,626],[318,722],[300,732],[240,718]],0,gcol('#b9a98a'));
+  for(let i=0;i<30;i++)rectG(236+(i*37%74),630+(i*53%86),4,3,i%2?'#a89877':'#c8b996');
+  rectG(160,608,150,9,rd);rectG(150,700,90,3,'#7d6f55');
+  // Port Beach: towels, dune track, foam
+  for(let i=0;i<48;i++)rectG(106+(i*17%34),-560+(i*53%940),4,2,['#e0553f','#2f7fc1','#f2efe4','#e8b92e','#d7727d'][i%5]);
+  rectG(150,-590,3,900,'#b8a878');
+  // Fremantle CBD street grid
+  const H=[[748,12],[800,12],[860,12],[994,12]];H.forEach(h=>rectG(330,h[0],910,h[1],rd));
+  [[334,742],[698,742],[776,742],[1100,742]].forEach(v=>rectG(v[0],v[1],10,262,rd));rectG(560,958,12,42,rd);rectG(900,958,12,42,rd);
+  // Victoria Quay inner line and sidings
+  railLine([[1236,780],[1230,739],[330,739]]);
+  // North Quay rail leads feeding the container terminals
+  railLine([[240,217],[1205,217],[1230,160],[1262,92]]);rectG(1203,213,22,8,'#34373b');
+  // Fremantle Prison parade ground, Fremantle Oval
+  rectG(1013,963,194,144,'#b7ab8a');for(let r=0;r<6;r++)line3(1020,972+r*22,0,1200,972+r*22,0,.5,'rgba(255,255,255,.18)');
+  const ov=[];for(let a=0;a<28;a++)ov.push([840+Math.cos(a/28*6.283)*62,1064+Math.sin(a/28*6.283)*46]);poly(ov,0,gcol('#5f8f4a'));
+  const ov2=ov.map(p=>[840+(p[0]-840)*.82,1064+(p[1]-1064)*.82]);poly(ov2,0,gcol('#6aa053'));
+  line3(840,1030,0,840,1098,0,.6,'rgba(255,255,255,.4)');
+  // Esplanade Park lawn paths
+  line3(340,780,0,510,860,0,.8,shade('#cdbf9a',env.kG));line3(510,780,0,340,860,0,.8,shade('#cdbf9a',env.kG));
+  // new car parks
+  xLots.forEach((l,i)=>{if(i>=3)rectG(l.x-4,l.y-4,l.c*13+8,l.r*15+14,'#4a4d50');});
 }
 function drawLotCars(){lotSlots.forEach(s=>{if(s.car)box(s.x,s.y,8,4,3,s.car,s.car,false);});xSlots.forEach(s=>{if(s.car)box(s.x,s.y,8,4,3,s.car,s.car,false);});}
 
@@ -861,6 +1004,7 @@ function draw(t){
   if(train)add(1,depth(train.x-train.n*15,64),drawTrain);
   add(1,depth(-150,410),()=>drawLight(-150,410,'#c8322a','#a02720','red',(t%2)<1.5));
   add(3,depth(-50,596),()=>drawLight(-50,596,'#2f8f55','#257244','green',true));
+  add(2,depth(306,640),drawSub);add(2,depth(272,438),()=>drawFerry(272,438));add(1,depth(1330,780),drawPTrain);
   add(2,depth(1600,516),drawRailBridge);add(2,depth(1720,516),drawTrafficBridge);add(2,depth(1960,518),drawStirlingBridge);
   add(1,depth(1612,275),()=>box(1609,262,5,26,6,'#c9ced1','#aeb5b9',false,4));
   items.sort((a,b)=>(b.l===a.l?0:(a.l>b.l?1:-1))||a.k-b.k).forEach(i=>i.f());
@@ -871,8 +1015,8 @@ function draw(t){
   }
   ships.forEach(s=>labelShip(s));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
-  [['GAGE ROADS ANCHORAGE',-330,330,0],['INDIAN OCEAN',-300,700,0],['PORT BEACH',60,-110,0],['NORTH QUAY',560,214,2],['VICTORIA QUAY',1000,606,2],['RAIL YARD',800,30,2],['SWAN RIVER',1360,510,0],['FISHING BOAT HARBOUR',240,790,0]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
-  if(cam.z>.7)[['NORTH MOLE',40,398,4],['SOUTH MOLE',120,612,4],['WA MARITIME MUSEUM',368,660,46],['A SHED · GAGE ROADS',489,654,24],['B SHED',634,654,22],['C SHED',744,654,22],['D SHED',846,654,22],['E SHED MARKETS',656,704,22],['FREMANTLE PORTS',766,706,108],['FREMANTLE STATION',1288,804,24],['RAIL BRIDGE',1600,516,18],['TRAFFIC BRIDGE',1720,516,22],['STIRLING BRIDGE',1960,518,26],['NORTH FREMANTLE',1640,275,10],['COAST PORT BEACH',224,-58,16],['QUEEN VICTORIA ST',1720,300,2],['STIRLING HWY',1960,300,2],['TYDEMAN RD',1400,200,2]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
+  [['GAGE ROADS ANCHORAGE',-330,330,0],['INDIAN OCEAN',-300,700,0],['PORT BEACH',60,-110,0],['NORTH QUAY',560,214,2],['VICTORIA QUAY',1000,606,2],['RAIL YARD',800,30,2],['SWAN RIVER',1360,510,0],['FISHING BOAT HARBOUR',240,1110,0]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
+  if(cam.z>.7)[['NORTH MOLE',40,398,4],['SOUTH MOLE',150,582,4],['NORTH MOLE LIGHTHOUSE (RED)',-150,410,44],['SOUTH MOLE LIGHTHOUSE (GREEN)',-50,596,44],['WA MARITIME MUSEUM',368,660,46],['HMAS OVENS',306,640,16],['A SHED · GAGE ROADS BREWERY',489,654,26],['B SHED',634,654,22],['C SHED',744,654,22],['D SHED',846,654,22],['E SHED MARKETS',962,654,24],['ROUND HOUSE',268,668,32],['ARTHUR HEAD',290,700,2],['BATHERS BEACH',190,730,2],['ROTTNEST FERRIES',272,440,14],['TOWN HALL',742,830,50],['FREMANTLE MARKETS',848,908,40],['FREMANTLE PRISON',1110,1032,2],['FREMANTLE OVAL',840,1064,2],['ESPLANADE PARK',420,820,2],['WILSONS CAR PARK',430,700,2],['PORT BEACH CAR PARK',250,-245,2],['FLEET ST CAR PARK',200,606,2],['PHILLIMORE ST',900,754,2],['HIGH ST',640,806,2],['SOUTH TCE',640,1000,2],['FREMANTLE PORTS',766,706,108],['FREMANTLE STATION',1288,804,24],['RAIL BRIDGE',1600,516,18],['TRAFFIC BRIDGE',1720,516,22],['STIRLING BRIDGE',1960,518,26],['NORTH FREMANTLE',1640,275,10],['COAST PORT BEACH',224,-58,16],['QUEEN VICTORIA ST',1720,300,2],['STIRLING HWY',1960,300,2],['TYDEMAN RD',1400,200,2]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
   // rain ripples on water
   if(env.rain>.05){ctx.strokeStyle='rgba(220,235,250,.5)';ctx.lineWidth=1;ripples.forEach(r=>{const q=P(r.x,r.y,0),rr=(2+r.a*9)*cam.z;ctx.globalAlpha=(1-r.a)*.7;ctx.beginPath();ctx.ellipse(q[0],q[1],rr*1.22,rr*1.22*VW.sp/.7071*.7071,0,0,7);ctx.stroke();});ctx.globalAlpha=1;}
   // grading: dusk warmth, overcast, night
@@ -901,8 +1045,11 @@ function draw(t){
   if(env.fog>.05){ctx.fillStyle='rgba('+sk.map(Math.round).join(',')+','+(.38*env.fog).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
   if(env.flash>.01){ctx.fillStyle='rgba(235,240,255,'+(env.flash*.55).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
 }
+let fly=null;
+function flyTo(x,y,z){fly={x0:cam.x,y0:cam.y,z0:cam.z,x1:x,y1:y,z1:z,t:0};}
 function frame(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(fly){fly.t=Math.min(1,fly.t+dt/1.1);const e=ease(fly.t);cam.x=lerp(fly.x0,fly.x1,e);cam.y=lerp(fly.y0,fly.y1,e);cam.z=lerp(fly.z0,fly.z1,e);if(fly.t>=1)fly=null;}
   updateEnv(dt);update(dt);draw(now/1000);
   statT+=dt;if(statT>.5){statT=0;stats();}
   requestAnimationFrame(frame);
@@ -954,7 +1101,7 @@ addEventListener('keydown',e=>{
   if(handled)e.preventDefault();
 });
 const ptrs=new Map();let drag=null,pinch=null;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+cv.addEventListener('pointerdown',e=>{fly=null;cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),ang:Math.atan2(b.y-a.y,b.x-a.x)};drag=null;}
   else drag={x:e.clientX,y:e.clientY,moved:0,orbit:dragMode==='orbit'||e.button===2||e.shiftKey||e.ctrlKey};});
 cv.addEventListener('pointermove',e=>{
@@ -972,6 +1119,8 @@ function endPtr(e){
   drag=null;
 }
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
+const LM=[['North Mole Lighthouse (red, 1906)',-150,410,2.4],['South Mole Lighthouse (green, 1903)',-50,596,2.4],['Port Beach',120,-200,1.3],['WA Maritime Museum + HMAS Ovens',330,650,2.3],['A Shed, Gage Roads Brewery',489,654,2.3],['E Shed Markets',962,654,2.3],['Round House, Arthur Head',268,668,2.6],['Bathers Beach',190,720,1.8],['Rottnest ferries, Rous Head',272,440,2.4],['Fremantle Ports building',766,706,2.2],['Car parks: Victoria Quay',1100,658,1.8],['Rail yard and North Quay lines',800,60,1.2],['Fremantle station and train',1290,790,2.2],['Fremantle Town Hall',742,830,2.2],['Fremantle Markets',848,908,2.2],['Fremantle Prison',1110,1030,1.5],['Fishing Boat Harbour',240,1020,1.7],['Whole port',650,430,0]];
+LM.forEach(l=>{const d=document.createElement('div');d.className='mv';d.innerHTML='<b>'+l[0]+'</b>';d.onclick=()=>{if(l[3]===0){fit();return;}flyTo(l[1],l[2],l[3]);};$('lmlist').appendChild(d);});
 updateWxSrc();fetchWeather();setInterval(fetchWeather,600000);
 stats();requestAnimationFrame(frame);
 </script>
