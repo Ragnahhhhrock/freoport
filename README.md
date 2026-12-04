@@ -5,3 +5,13 @@ Fremantle Port, visualised. Site for [freoport.com](https://freoport.com).
 ## Map data
 
 Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) from OpenStreetMap data, (c) OpenStreetMap contributors, licensed under the ODbL. The geometry is stored in `geo.js` and the harbour frame is rotated 50 degrees so the quays run east-west. Building heights are estimates.
+
+## Live sea and wind data
+
+Wind speed, direction and gusts come from the Open-Meteo forecast API (refreshed every 5 minutes). Swell, wind-sea, water temperature and tide come from the Open-Meteo marine API for Gage Roads (refreshed every 15 minutes). These are model values, not a tide gauge or buoy, and the page falls back to sample values if the feeds can't be reached.
+
+- Swell height, period and direction drive the long wave crests, surf on the open coast, and how much vessels rock (strongest outside the moles, weak inside the harbour). Ship heave is exaggerated so it is visible at this scale.
+- Wind drives chop, whitecaps and gust patches on the water.
+- Tide shows in the Sea state panel (with a 24 hour curve) and in the wet band on the quay walls.
+- Water colour comes from a depth map built once from the shoreline: turquoise shallows, deep ocean blue, murky green in the harbour.
+

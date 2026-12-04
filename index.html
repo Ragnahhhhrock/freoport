@@ -84,7 +84,7 @@ input[type=range]{width:100%;margin:4px 0 0}
   <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span> Ships follow sample Voyager movements; cranes, stacks and trucks are simulated.</p>
   <div class="row"><span>Perth time</span><b id="clock">--:--</b></div>
   <div class="row"><span>Sky</span><b id="wxDesc">-</b></div>
-  <div class="row"><span>Temp / wind</span><b id="wxNums">-</b></div>
+  <div class="row"><span>Temp / wind</span><b><span id="wArrow" style="display:inline-block;margin-right:3px">&#8593;</span><span id="wxNums">-</span></b></div>
   <div class="row"><span>Sun</span><b id="sunInfo">-</b></div>
   <div class="row"><span>Ships alongside</span><b id="sShips">0</b></div>
   <div class="row"><span>Containers moved</span><b id="sBox">0</b></div>
@@ -97,13 +97,22 @@ input[type=range]{width:100%;margin:4px 0 0}
     <div class="btns" id="wxBtns"><button data-w="live" class="on">Live</button><button data-w="clear">Clear</button><button data-w="cloudy">Cloudy</button><button data-w="rain">Rain</button><button data-w="storm">Storm</button><button data-w="fog">Fog</button></div>
     <div class="src" id="wxSrc"></div>
   </details>
+  <details open><summary>Sea state</summary>
+    <div class="row"><span>Swell</span><b id="seaSwell">-</b></div>
+    <div class="row"><span>Wind sea</span><b id="seaWind">-</b></div>
+    <div class="row"><span>Tide</span><b id="seaTide">-</b></div>
+    <div class="row"><span>Next high / low</span><b id="seaNext">-</b></div>
+    <div class="row"><span>Water temp</span><b id="seaTemp">-</b></div>
+    <svg id="tideSvg" viewBox="0 0 240 50" width="100%" height="50" role="img" aria-label="Tide height, 6 hours past to 18 hours ahead" style="display:block;margin-top:4px"></svg>
+    <div class="src" id="seaSrc"></div>
+  </details>
   <details><summary>Speed</summary>
     <div class="btns" id="spdBtns"><button data-s="1" class="on">1x</button><button data-s="3">3x</button><button data-s="8">8x</button></div>
   </details>
   <details open><summary>Landmarks (tap to fly)</summary><div id="lmlist" style="margin-top:4px"></div></details>
   <details><summary>Movements (sample, 3 Dec)</summary><div id="mvlist" style="margin-top:4px"></div></details>
   <details><summary>About</summary>
-    <p style="margin-top:5px">Look and feel inspired by tinysfo.com. Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) from OpenStreetMap data (&copy; OpenStreetMap contributors, ODbL); building heights are estimates. Both mole lighthouses are 1900s cast-iron towers: North Mole red (occulting), South Mole green (fixed). Gage Roads Brewery occupies A Shed on Victoria Quay; HMAS Ovens sits on the slipway beside the WA Maritime Museum. Ship names and details come from the public Fremantle Ports Voyager daily movements page (sample only). Weather from Open-Meteo when this page can reach it.</p>
+    <p style="margin-top:5px">Look and feel inspired by tinysfo.com. Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) from OpenStreetMap data (&copy; OpenStreetMap contributors, ODbL); building heights are estimates. Both mole lighthouses are 1900s cast-iron towers: North Mole red (occulting), South Mole green (fixed). Gage Roads Brewery occupies A Shed on Victoria Quay; HMAS Ovens sits on the slipway beside the WA Maritime Museum. Ship names and details come from the public Fremantle Ports Voyager daily movements page (sample only). Weather, wind, swell and tide come from Open-Meteo (weather and marine models, not a tide gauge) when this page can reach it; ship heave is exaggerated so it shows at this scale.</p>
   </details>
 </div>
 
@@ -163,12 +172,19 @@ function shade(c,k){const key=c+'|'+Math.round(k*40);let v=shCache.get(key);if(v
 const PAL=['#b5473a','#3f7fb0','#c9a227','#4f9a64','#d27b3a','#8a9299','#8a5aa6','#d8dde0','#3aa596'];
 
 /* ================= environment: time, sun, weather ================= */
-const env={sunEl:30,sunAz:0,cloud:.05,rain:0,fog:0,wind:12,windDir:184,thunder:0,temp:20,desc:'Clear',
+const env={sunEl:30,sunAz:0,cloud:.05,rain:0,fog:0,wind:12,windDir:184,gust:18,windE:12,gt:0,thunder:0,temp:20,desc:'Clear',
+  swH:1.2,swT:9,swDir:230,wwH:.2,wwDir:200,sst:20,tide:0,tideRate:0,tideHi:null,tideLo:null,
   day:1,dusk:0,lights:0,dirS:1,amb:.8,sv:[0,0,1],shV:[0,0],shA:.25,kT:1.1,kG:1,kS:.8,sky:[132,168,200],flash:0,nextFlash:8};
-const SAMPLE={cloud:0,rain:0,fog:0,wind:16.6,windDir:184,thunder:0,temp:19.2,stamp:'3 Dec, 9:30 pm Perth'};
-const PRESETS={clear:{cloud:.04,rain:0,fog:0,wind:10,windDir:200,thunder:0,temp:24},cloudy:{cloud:.78,rain:0,fog:0,wind:18,windDir:230,thunder:0,temp:20},
-  rain:{cloud:.95,rain:.6,fog:.1,wind:26,windDir:250,thunder:0,temp:16},storm:{cloud:1,rain:1,fog:.15,wind:48,windDir:260,thunder:1,temp:15},fog:{cloud:.6,rain:0,fog:.9,wind:4,windDir:100,thunder:0,temp:14}};
-let timeMode='live',manualHour=12,wxMode='live',liveWx=null,wxStatus='sample',simSpeed=1;
+const SAMPLE={cloud:0,rain:0,fog:0,wind:16.6,gust:24,windDir:184,thunder:0,temp:19.2,stamp:'3 Dec, 9:30 pm Perth'};
+const SAMPLE_SEA={swH:1.36,swT:9.45,swDir:231,wwH:.16,wwDir:191,sst:20.9,stamp:'4 Dec, 8:15 am Perth'};
+const PRESETS={clear:{cloud:.04,rain:0,fog:0,wind:10,windDir:200,thunder:0,temp:24,swH:1,swT:9,swDir:230,wwH:.1,wwDir:200,sst:21},cloudy:{cloud:.78,rain:0,fog:0,wind:18,windDir:230,thunder:0,temp:20,swH:1.5,swT:9.5,swDir:235,wwH:.4,wwDir:230,sst:20},
+  rain:{cloud:.95,rain:.6,fog:.1,wind:26,windDir:250,thunder:0,temp:16,swH:2.2,swT:11,swDir:250,wwH:.8,wwDir:250,sst:19},storm:{cloud:1,rain:1,fog:.15,wind:48,windDir:260,thunder:1,temp:15,swH:4.8,swT:13,swDir:262,wwH:2.2,wwDir:260,sst:19},fog:{cloud:.6,rain:0,fog:.9,wind:4,windDir:100,thunder:0,temp:14,swH:.6,swT:8,swDir:200,wwH:.05,wwDir:100,sst:18}};
+let timeMode='live',manualHour=12,wxMode='live',liveWx=null,wxStatus='sample',simSpeed=1,liveSea=null,seaStatus='sample';
+const CMP=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const compass=d=>CMP[Math.round((((d%360)+360)%360)/22.5)%16];
+const degLerp=(a,b,k)=>a+((((b-a)%360)+540)%360-180)*k;
+/* compass bearing the wind or swell comes FROM -> unit vector it travels TOWARD, in the rotated harbour frame */
+function toward(deg){const a=deg*rad,x=-Math.sin(a),y=Math.cos(a);return[x*FRC-y*FRS,x*FRS+y*FRC];}
 function simDate(){if(timeMode==='live')return new Date();const p=new Date(Date.now()+8*3600e3);const h=Math.floor(manualHour),m=Math.round((manualHour-h)*60);return new Date(Date.UTC(p.getUTCFullYear(),p.getUTCMonth(),p.getUTCDate(),h-8,m));}
 function sunPos(date){
   const d=date.getTime()/86400000+2440587.5-2451545.0;
@@ -192,24 +208,68 @@ function wmo(code,cloudPct,precip,wind,dir,temp){
 async function fetchWeather(){
   try{
     const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),6000);
-    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-32.05&longitude=115.74&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m&timezone=Australia%2FPerth',{signal:ctl.signal});
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-32.05&longitude=115.74&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kmh&timezone=Australia%2FPerth',{signal:ctl.signal});
     clearTimeout(to);const j=await r.json(),c=j.current;
-    liveWx=wmo(c.weather_code,c.cloud_cover,c.precipitation,c.wind_speed_10m,c.wind_direction_10m,c.temperature_2m);
+    liveWx=wmo(c.weather_code,c.cloud_cover,c.precipitation,c.wind_speed_10m,c.wind_direction_10m,c.temperature_2m);liveWx.gust=c.wind_gusts_10m==null?c.wind_speed_10m*1.35:c.wind_gusts_10m;
     liveWx.stamp=new Date().toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'numeric',minute:'2-digit'})+' Perth';wxStatus='live';
   }catch(e){wxStatus='sample';}
   updateWxSrc();
 }
+const SEA_URL='https://marine-api.open-meteo.com/v1/marine?latitude=-32.05&longitude=115.70&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_period,swell_wave_direction,wind_wave_height,wind_wave_direction,sea_surface_temperature&hourly=sea_level_height_msl&past_days=1&forecast_days=3&timeformat=unixtime&timezone=Australia%2FPerth';
+async function fetchSea(){
+  try{
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),8000);
+    const r=await fetch(SEA_URL,{signal:ctl.signal});clearTimeout(to);const j=await r.json(),c=j.current,h=j.hourly;
+    if(!c||!h||!h.time||!h.sea_level_height_msl)throw new Error('no marine data');
+    const nz=(v,d)=>(v==null||isNaN(v))?d:v;
+    liveSea={swH:nz(c.swell_wave_height,nz(c.wave_height,1)),swT:nz(c.swell_wave_period,nz(c.wave_period,9)),swDir:nz(c.swell_wave_direction,nz(c.wave_direction,230)),
+      wwH:nz(c.wind_wave_height,.1),wwDir:nz(c.wind_wave_direction,200),sst:nz(c.sea_surface_temperature,20),
+      tideT:h.time.map(x=>x*1000),tideH:h.sea_level_height_msl.map(v=>v==null?0:v),
+      stamp:new Date().toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'numeric',minute:'2-digit'})+' Perth'};
+    seaStatus='live';tideChartKey='';
+  }catch(e){seaStatus='sample';}
+  updateWxSrc();
+}
+/* tide height (m, vs mean sea level) from the hourly marine-model series, cosine-eased between hours; synthetic diurnal fallback */
+function tideAt(date){
+  const ms=date.getTime(),S=liveSea;
+  if(S&&S.tideT.length>3&&ms>=S.tideT[0]&&ms<S.tideT[S.tideT.length-2]){
+    const T=S.tideT,Hh=S.tideH,i=clamp(Math.floor((ms-T[0])/3600e3),0,T.length-2),f=clamp((ms-T[i])/3600e3,0,1);
+    const h=lerp(Hh[i],Hh[i+1],(1-Math.cos(Math.PI*f))/2);let hi=null,lo=null;
+    for(let j=i+1;j<T.length-1&&(!hi||!lo);j++){
+      if(!hi&&Hh[j]>=Hh[j-1]&&Hh[j]>Hh[j+1])hi={t:T[j],h:Hh[j]};
+      if(!lo&&Hh[j]<=Hh[j-1]&&Hh[j]<Hh[j+1])lo={t:T[j],h:Hh[j]};}
+    return{h,rate:Hh[i+1]-Hh[i],hi,lo,live:true};
+  }
+  const P_=24.84*3600e3,fn=m=>.21*Math.sin(2*Math.PI*m/P_)+.05*Math.sin(4*Math.PI*m/P_+1);
+  return{h:fn(ms),rate:fn(ms+36e5)-fn(ms),hi:null,lo:null,live:false};
+}
 function updateWxSrc(){
+  updateSeaSrc();
   const el=$('wxSrc');
   if(wxMode!=='live')el.textContent='Manual weather preset (not live).';
   else if(wxStatus==='live')el.textContent='Live: Open-Meteo, updated '+liveWx.stamp+'.';
   else el.textContent='Sample reading from '+SAMPLE.stamp+'. Live feed is unavailable in this view; it works when the page is hosted where outside requests are allowed.';
 }
+function updateSeaSrc(){
+  const el=$('seaSrc');if(!el)return;
+  if(wxMode!=='live')el.textContent='Sea state follows the weather preset; tide is still '+(liveSea?'from the live marine model.':'a simple model.');
+  else if(seaStatus==='live')el.textContent='Live: Open-Meteo marine model for Gage Roads, updated '+liveSea.stamp+'. Tide is the model sea level, not the Fremantle gauge.';
+  else el.textContent='Sample sea state from '+SAMPLE_SEA.stamp+'; tide is a simple model. Live feed is unavailable in this view.';
+}
 function pickTarget(){return wxMode==='live'?(liveWx||SAMPLE):PRESETS[wxMode];}
+function pickSea(){return wxMode==='live'?(liveSea||SAMPLE_SEA):PRESETS[wxMode];}
+let tideChartKey='';
 function updateEnv(dt){
   const sp=sunPos(simDate());env.sunEl=sp.el;env.sunAz=sp.az;
   const T=pickTarget(),k=Math.min(1,dt*.7);
-  ['cloud','rain','fog','wind','windDir','temp'].forEach(n=>{env[n]=lerp(env[n],T[n],k);});env.thunder=T.thunder;
+  ['cloud','rain','fog','wind','temp'].forEach(n=>{env[n]=lerp(env[n],T[n],k);});env.windDir=degLerp(env.windDir,T.windDir,k);env.thunder=T.thunder;
+  env.gust=lerp(env.gust,T.gust==null?T.wind*1.35:T.gust,k);
+  {const S=pickSea(),ks=Math.min(1,dt*.35);env.swH=lerp(env.swH,S.swH,ks);env.swT=lerp(env.swT,S.swT,ks);env.wwH=lerp(env.wwH,S.wwH,ks);env.sst=lerp(env.sst,S.sst,ks);
+    env.swDir=degLerp(env.swDir,S.swDir,ks);env.wwDir=degLerp(env.wwDir,S.wwDir,ks);
+    /* gusts: the effective wind pulses between the mean and the reported gust speed */
+    env.gt+=dt;const gp=Math.pow(clamp(.5+.5*Math.sin(env.gt*.55)*Math.sin(env.gt*1.31+1.7),0,1),2.2);env.windE=env.wind+(env.gust-env.wind)*gp;
+    const td=tideAt(simDate());env.tide=td.h;env.tideRate=td.rate;env.tideHi=td.hi;env.tideLo=td.lo;env.tideLive=td.live;}
   const el=env.sunEl;
   env.day=smooth(-6,10,el);
   env.dusk=smooth(-8,0,el)*(1-smooth(4,14,el));
@@ -792,6 +852,80 @@ const inV=(o,v)=>o.x1>=v[0]&&o.x0<=v[2]&&o.y1>=v[1]&&o.y0<=v[3];
 function pth(f,close,n){const m=n||f.length;for(let i=0;i<m;i+=2){const q=P(f[i],f[i+1],0);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}if(close)ctx.closePath();}
 function fillL(arr,col,sh){ctx.fillStyle=sh?col:gcol(col);arr.forEach(o=>{if(!inV(o,VIS))return;ctx.beginPath();pth(o.f,true);ctx.fill();});}
 function strokeL(arr,col,w,sel,raw){ctx.strokeStyle=raw?col:gcol(col);ctx.lineWidth=Math.max(.5,w*cam.z*1.1);ctx.beginPath();arr.forEach(o=>{if(inV(o,VIS)&&(!sel||sel(o)))pth(o.f,false);});ctx.stroke();}
+/* ================= water: depth map, wave textures, live sea layer ================= */
+/* world (harbour frame) -> screen affine, identical to P() at z=0 */
+function viewM(){const z=cam.z*VW.S,a=z*VW.c,b=z*VW.sp*VW.s,c=-z*VW.s,d=z*VW.sp*VW.c;return{a,b,c,d,e:W/2-(a*cam.x+c*cam.y),f:H/2-(b*cam.x+d*cam.y)};}
+/* how much open-ocean swell reaches a spot: full outside the moles, little inside the harbour */
+const seaExp=x=>lerp(.1,1,smooth(-880,-1150,x));
+/* Depth map: distance from shore, rasterised once from the OSM land polygon (14 m cells), tinted shallow turquoise to deep navy */
+const DEPTH={cv:null,x0:-3300,y0:-2300,cell:14,w:0,h:0,ready:false};
+function buildDepth(){
+  try{
+    const D=DEPTH,x0=D.x0,y0=D.y0,cell=D.cell,w=Math.ceil(6900/cell),h=Math.ceil(4500/cell);D.w=w;D.h=h;
+    const mk=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+    const poly=(g,f)=>{g.beginPath();for(let i=0;i<f.length;i+=2){const X=(f[i]-x0)/cell,Y=(f[i+1]-y0)/cell;i?g.lineTo(X,Y):g.moveTo(X,Y);}g.closePath();g.fill();};
+    const A=mk(),ga=A.getContext('2d',{willReadFrequently:true});ga.fillStyle='#fff';ga.fillRect(0,0,w,h);ga.fillStyle='#000';poly(ga,LAND.f);ga.fillStyle='#fff';LAYERS.water.forEach(o=>poly(ga,o.f));
+    const B=mk(),gb=B.getContext('2d',{willReadFrequently:true});gb.fillStyle='#000';gb.fillRect(0,0,w,h);gb.fillStyle='#fff';LAYERS.water.forEach(o=>poly(gb,o.f));
+    const da=ga.getImageData(0,0,w,h).data,hb=gb.getImageData(0,0,w,h).data,n=w*h,d=new Float32Array(n);
+    for(let i=0;i<n;i++)d[i]=da[i*4]<128?0:1e4;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;let v=d[i];
+      if(x>0){v=Math.min(v,d[i-1]+1);if(y>0)v=Math.min(v,d[i-w-1]+1.414);}
+      if(y>0){v=Math.min(v,d[i-w]+1);if(x<w-1)v=Math.min(v,d[i-w+1]+1.414);}d[i]=v;}
+    for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;let v=d[i];
+      if(x<w-1){v=Math.min(v,d[i+1]+1);if(y<h-1)v=Math.min(v,d[i+w+1]+1.414);}
+      if(y<h-1){v=Math.min(v,d[i+w]+1);if(x>0)v=Math.min(v,d[i+w-1]+1.414);}d[i]=v;}
+    const out=document.createElement('canvas');out.width=w;out.height=h;const go=out.getContext('2d'),im=go.createImageData(w,h),px=im.data;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,o=i*4;if(da[o]<128)continue;
+      const dm=d[i]*cell;let r,g,b,a;
+      if(hb[o]>127){const t=clamp(dm/45,0,1);r=lerp(78,16,t);g=lerp(132,68,t);b=lerp(122,80,t);a=lerp(.30,.36,t);}   // harbour and river: murky green
+      else{const wx=x0+x*cell,wy=y0+y*cell,nz=.5+.5*Math.sin(wx*.0042+Math.sin(wy*.0031)*2.1)*Math.sin(wy*.0037+wx*.0011);
+        const t=clamp(dm/(520*(.75+.5*nz)),0,1),sh=Math.pow(1-t,1.6);
+        r=lerp(8,76,sh);g=lerp(44,188,sh);b=lerp(82,186,sh);a=.10+.56*sh;}
+      px[o]=r;px[o+1]=g;px[o+2]=b;px[o+3]=Math.round(a*255);}
+    go.putImageData(im,0,0);D.cv=out;D.ready=true;
+  }catch(e){DEPTH.ready=false;}
+}
+buildDepth();
+
+/* Tileable wave textures: crests white, troughs deep blue, baked once. Swell is long-crested and runs along +x; the rest are shorter. */
+function waveTex(seed,comps,mode,N){
+  N=N||256;let s=seed;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+  const C=comps.map(c=>({kx:c[0],ky:c[1],a:c[2],p:R()*6.2832})),hh=new Float32Array(N*N);let mn=1e9,mx=-1e9;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0;for(let k=0;k<C.length;k++){const c=C[k];v+=c.a*Math.cos(6.2832*(c.kx*x+c.ky*y)/N+c.p);}hh[y*N+x]=v;if(v<mn)mn=v;if(v>mx)mx=v;}
+  const cv_=document.createElement('canvas');cv_.width=cv_.height=N;const g=cv_.getContext('2d'),im=g.createImageData(N,N),px=im.data;
+  for(let i=0;i<N*N;i++){const c=(hh[i]-mn)/(mx-mn),o=i*4;
+    if(mode==='glint'){const a=smooth(.86,.97,c);px[o]=255;px[o+1]=244;px[o+2]=214;px[o+3]=a*255;}
+    else if(mode==='caps'){const a=smooth(.80,.96,c);px[o]=255;px[o+1]=255;px[o+2]=255;px[o+3]=a*235;}
+    else{const cr=smooth(mode==='swell'?.66:.60,.95,c),tr=smooth(mode==='swell'?.42:.40,.06,c);
+      if(cr>=tr){px[o]=238;px[o+1]=248;px[o+2]=255;px[o+3]=cr*(mode==='swell'?185:215);}else{px[o]=4;px[o+1]=28;px[o+2]=58;px[o+3]=tr*(mode==='swell'?190:150);}}}
+  g.putImageData(im,0,0);return cv_;
+}
+const rndComps=(seed,n,kx0,kx1,ky,iso)=>{let s=seed;const R=()=>(s=(s*16807)%2147483647)/2147483647,o=[];
+  for(let i=0;i<n;i++){let kx=Math.round(kx0+R()*(kx1-kx0)),ky_=Math.round((R()*2-1)*ky);if(iso&&R()<.5){const t=kx;kx=ky_||3;ky_=t;}o.push([kx,ky_,.5+R()*.5]);}return o;};
+const WT={
+  swell:waveTex(11,[[3,0,1],[3,1,.3],[3,-1,.3],[6,0,.3],[6,1,.14],[6,-1,.14],[1,0,.45],[2,1,.28],[2,-1,.28],[4,0,.2]],'swell'),
+  chop:waveTex(23,rndComps(5,14,5,9,5),'chop'),
+  caps:waveTex(37,rndComps(9,12,7,13,5),'caps'),
+  glint:waveTex(51,rndComps(13,16,6,24,24,true),'glint')};
+function mkFX(){return{cv:document.createElement('canvas'),g:null,w:0,h:0,pats:new Map()};}
+const WFX=mkFX(),GFX=mkFX();
+function sizeFX(fx,k){const w=Math.max(2,Math.ceil(W*k)),h=Math.max(2,Math.ceil(H*k));if(fx.w!==w||fx.h!==h){fx.cv.width=w;fx.cv.height=h;fx.w=w;fx.h=h;fx.g=fx.cv.getContext('2d');fx.pats.clear();}return fx.g;}
+/* fill the layer with a wave texture laid on the sea surface (projected like the ground), rotated to travel direction, scrolled along it */
+function wfLayer(fx,tex,tile,dir,speed,t,alpha,k,M,rot){
+  if(alpha<.015)return;const g=fx.g;let p=fx.pats.get(tex);if(!p){p=g.createPattern(tex,'repeat');fx.pats.set(tex,p);}
+  const ang=Math.atan2(dir[1],dir[0]),off=(speed*t)%tile,m=new DOMMatrix([M.a*k,M.b*k,M.c*k,M.d*k,M.e*k,M.f*k]);
+  m.translateSelf(dir[0]*off,dir[1]*off);m.rotateSelf((ang+(rot||0))*180/Math.PI);m.scaleSelf(tile/256);
+  p.setTransform(m);g.globalAlpha=alpha;g.fillStyle=p;g.fillRect(0,0,fx.w,fx.h);
+}
+/* heave in metres at a point: swell (strong outside the moles, weak inside) plus wind chop. Exaggerated so it reads at this scale. */
+function seaHeave(x,y,t,gain){
+  const dr=toward(env.swDir),L=clamp(1.56*env.swT*env.swT,40,240),ph=6.2832*((x*dr[0]+y*dr[1])/L-t/env.swT);
+  const dw=toward(env.wwDir),Lw=clamp(8+env.windE*.5,10,30),pw=6.2832*((x*dw[0]+y*dw[1])/Lw-t/2.3);
+  return gain*(.5*env.swH*seaExp(x)*Math.sin(ph)+.5*(env.wwH+env.windE*.012)*Math.sin(pw));
+}
+/* drifting darker patches where gusts ruffle the water */
+const gustBlobs=[];for(let i=0;i<9;i++)gustBlobs.push({x:rnd(-2200,2600),y:rnd(-1500,1900),r:rnd(140,300),k:rnd(.6,1)});
+
 function lanePt(o,t){return o;}
 function drawGroundStatic(t){
   const sky=env.sky,wd=env.day;
@@ -807,8 +941,13 @@ function drawGroundStatic(t){
   // shoreline foam
   // harbour, river and basin water
   ctx.fillStyle=g;LAYERS.water.forEach(o=>{if(!inV(o,VIS))return;ctx.beginPath();pth(o.f,true);ctx.fill();});
+  // depth tint: shallow turquoise near beaches fading to deep ocean blue, murky green in the harbour and river
+  if(DEPTH.ready){ctx.save();ctx.beginPath();ctx.rect(-4,-4,W+8,H+8);pth(LAND.f,true);LAYERS.water.forEach(o=>pth(o.f,true));ctx.clip('evenodd');
+    const M=viewM();ctx.transform(M.a,M.b,M.c,M.d,M.e,M.f);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(DEPTH.cv,DEPTH.x0,DEPTH.y0,DEPTH.w*DEPTH.cell,DEPTH.h*DEPTH.cell);ctx.restore();}
+  // quay edges: a wet, weedy band shows more wall at low tide
+  ctx.strokeStyle='rgba(32,44,38,.5)';ctx.lineWidth=Math.max(1.2,(1.5+(.45-clamp(env.tide,-.6,.6))*4.5)*cam.z);ctx.beginPath();LAYERS.water.forEach(o=>{if(o.n!=='Fremantle Inner Harbour'&&o.n!=='Rous Head Harbour')return;const f=o.f,n=f.length/2;for(let i=0;i<n;i++){const j=(i+1)%n;if(Math.max(f[2*i],f[2*j])<-970)continue;if(Math.max(f[2*i],f[2*j])<-600&&Math.hypot(f[2*i]-f[2*j],f[2*i+1]-f[2*j+1])>200)continue;const a=P(f[2*i],f[2*i+1]),b=P(f[2*j],f[2*j+1]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}});ctx.stroke();
   // quay edges + hard standing details
-  ctx.strokeStyle='rgba(0,0,0,.42)';ctx.lineWidth=Math.max(1,1.6*cam.z);ctx.beginPath();LAYERS.water.forEach(o=>{if(o.n!=='Fremantle Inner Harbour'&&o.n!=='Rous Head Harbour')return;const f=o.f,n=f.length/2;for(let i=0;i<n;i++){const j=(i+1)%n;if(Math.max(f[2*i],f[2*j])<-970)continue;const a=P(f[2*i],f[2*i+1]),b=P(f[2*j],f[2*j+1]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}});ctx.stroke();
+  ctx.strokeStyle='rgba(0,0,0,.42)';ctx.lineWidth=Math.max(1,1.6*cam.z);ctx.beginPath();LAYERS.water.forEach(o=>{if(o.n!=='Fremantle Inner Harbour'&&o.n!=='Rous Head Harbour')return;const f=o.f,n=f.length/2;for(let i=0;i<n;i++){const j=(i+1)%n;if(Math.max(f[2*i],f[2*j])<-970)continue;if(Math.max(f[2*i],f[2*j])<-600&&Math.hypot(f[2*i]-f[2*j],f[2*i+1]-f[2*j+1])>200)continue;const a=P(f[2*i],f[2*i+1]),b=P(f[2*j],f[2*j+1]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}});ctx.stroke();
   // container yards: stack lanes and truck road
   berths.filter(b=>b.side==='N').forEach(b=>{rectG(b.x0-8,QN-196,6*46+14,162,'#5d5c55');for(let r=0;r<5;r++)line3(b.x0-8,QN-188+r*34,0,b.x0+6*46+6,QN-188+r*34,0,.5,shade('#e9e3c8',env.kG*.7));});
   rectG(GX-10,TL-7,1330,14,'#2d3034');
@@ -832,19 +971,66 @@ function drawGroundStatic(t){
   // wet sheen on hard standing
   if(env.rain>.1){ctx.fillStyle='rgba(150,180,210,'+(.07*env.rain).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
 }
-function drawWaves(t){
+/* the sea layer is re-rendered when the view changes and otherwise about 11 times a second (the waves move only a pixel or two per refresh) */
+const WCACHE={key:'',t:-9,gOn:false,gA:0};
+function renderSeaLayers(t,M,k){
+  const dayF=lerp(.4,1,env.day),vis=L=>smooth(2.5,6,L*cam.z*1.22);
+  const g=sizeFX(WFX,k);g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,WFX.w,WFX.h);
+  const dS=toward(env.swDir),dWi=toward(env.windDir);
+  const Ls=clamp(1.56*env.swT*env.swT,40,240),cS=1.56*env.swT*.7,aS=clamp(.16+.17*env.swH,.12,.78)*dayF;
+  wfLayer(WFX,WT.swell,3*Ls,dS,cS,t,aS,k,M,0);
+  wfLayer(WFX,WT.swell,3*Ls*.62,dS,cS*.8,t,aS*.45,k,M,.2);
+  /* swell dies away inside the moles */
+  const main=ctx;ctx=g;g.setTransform(k,0,0,k,0,0);g.globalCompositeOperation='destination-out';
+  {const a=P(-1150,-400),b=P(-880,-400),gr=g.createLinearGradient(a[0],a[1],b[0],b[1]);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.9)');
+   g.fillStyle=gr;g.beginPath();LAYERS.water.forEach(o=>{if(inV(o,VIS))pth(o.f,true);});g.fill();}
+  ctx=main;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';
+  /* wind chop, whitecaps and gust patches follow the live wind */
+  const wE=env.windE,Lc=clamp(8+wE*.5,10,28),sc=1.2+wE*.045,vc=vis(Lc);
+  wfLayer(WFX,WT.chop,7*Lc,dWi,sc,t,clamp(wE/32,.12,1)*.4*dayF*vc,k,M,0);
+  if(cam.z>.55)wfLayer(WFX,WT.chop,5*Lc,dWi,sc*1.15,t,clamp(wE/40,.1,1)*.22*dayF*vis(Lc*.7),k,M,.5);
+  if(wE>14)wfLayer(WFX,WT.caps,10*Lc*.8,dWi,sc*1.2,t,smooth(15,40,wE)*.9*dayF*vc,k,M,0);
+  {const gA=clamp((env.gust-env.wind)/18,0,1)*.2*(.5+.5*smooth(8,28,wE));
+   if(gA>.01){g.setTransform(k,0,0,k,0,0);gustBlobs.forEach(b=>{const q=P(b.x,b.y,0),r=b.r*cam.z*1.22;if(q[0]<-r||q[0]>W+r||q[1]<-r||q[1]>H+r)return;g.save();g.translate(q[0],q[1]);g.scale(1,VW.sp);
+     const gr=g.createRadialGradient(0,0,0,0,0,r);gr.addColorStop(0,'rgba(6,26,52,'+(gA*b.k).toFixed(3)+')');gr.addColorStop(1,'rgba(6,26,52,0)');g.fillStyle=gr;g.fillRect(-r,-r,2*r,2*r);g.restore();});g.setTransform(1,0,0,1,0,0);}}
+  g.globalAlpha=1;
+  /* sun glitter: sparse bright points inside an ellipse toward the sun (own layer, added with 'lighter') */
+  WCACHE.gOn=env.dirS>.12&&env.sunEl>1.5;
+  if(WCACHE.gOn){
+    const gg=sizeFX(GFX,k*.8);gg.setTransform(1,0,0,1,0,0);gg.globalCompositeOperation='source-over';gg.clearRect(0,0,GFX.w,GFX.h);
+    wfLayer(GFX,WT.glint,130,dWi,.9,t,1,k*.8,M,0);
+    const sv=env.sv,ru=sv[0]*VW.c-sv[1]*VW.s,rv=(sv[0]*VW.s+sv[1]*VW.c)*VW.sp,ln=Math.hypot(ru,rv)||1,ux=ru/ln,uy=rv/ln,m_=Math.min(W,H),el=env.sunEl;
+    const len=Math.max(W,H)*(.55-.25*smooth(10,60,el)),wd=m_*(.22+.12*smooth(10,60,el));
+    gg.globalCompositeOperation='destination-in';gg.setTransform(k*.8,0,0,k*.8,0,0);gg.save();gg.translate(W/2+ux*m_*.22,H/2+uy*m_*.22);gg.rotate(Math.atan2(uy,ux));gg.scale(1,wd/len);
+    const gr=gg.createRadialGradient(0,0,0,0,0,len);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');gg.fillStyle=gr;gg.fillRect(-1e5,-1e5,2e5,2e5);gg.restore();gg.setTransform(1,0,0,1,0,0);gg.globalCompositeOperation='source-over';
+    WCACHE.gA=clamp(env.dirS*(.35+.65*(1-el/70)),0,1)*.85;
+  }
+}
+/* fallback if this browser cannot do the textured sea layer: the original simple wave dashes */
+function drawWavesBasic(t){
   ctx.strokeStyle='rgba(255,255,255,'+(.32+.16*Math.sin(t*.9)).toFixed(2)+')';ctx.lineWidth=Math.max(1,2.6*cam.z);ctx.lineJoin='round';ctx.beginPath();COAST.forEach(c=>pth(c,false));ctx.stroke();
-  // wave dashes and sun glitter, on water only
   ctx.save();ctx.beginPath();ctx.rect(-4,-4,W+8,H+8);pth(LAND.f,true);LAYERS.water.forEach(o=>pth(o.f,true));ctx.clip('evenodd');
-  const wl=16+env.wind*.5,wa=.05+.16*env.dirS+.05*env.rain;
-  ctx.strokeStyle='rgba(235,245,255,'+wa.toFixed(2)+')';ctx.lineWidth=.7;ctx.beginPath();
-  for(let i=0;i<340;i++){const bx=(i*263%5200)-2100,by=(i*131%3000)-1200,ph=t*(.3+env.wind*.02)+i;
-    const x=bx+Math.sin(ph)*10+t*env.wind*.25%40,y=by,a=P(x,y,0),b2=P(x+wl,y,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b2[0],b2[1]);}
-  ctx.stroke();
-  if(env.dirS>.15){ctx.fillStyle='rgba(255,236,190,'+(.035*env.dirS).toFixed(3)+')';for(let i=0;i<110;i++){const x=(i*211%1900)-250+Math.sin(t*1.7+i)*6,y=-60+(i*37%420);const q=P(x,y,0);ctx.fillRect(q[0],q[1],2*cam.z+1,1.5);}}
+  const wl=16+env.windE*.5;ctx.strokeStyle='rgba(235,245,255,'+(.05+.16*env.dirS).toFixed(2)+')';ctx.lineWidth=.7;ctx.beginPath();
+  for(let i=0;i<340;i++){const bx=(i*263%5200)-2100,by=(i*131%3000)-1200,ph=t*(.3+env.windE*.02)+i,x=bx+Math.sin(ph)*10+t*env.windE*.25%40,a=P(x,by,0),b2=P(x+wl,by,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b2[0],b2[1]);}
+  ctx.stroke();ctx.restore();
+}
+function drawWaves(t){
+  const M=viewM(),k=.42*DPR,dayF=lerp(.4,1,env.day),vk=[M.a,M.b,M.c,M.d,M.e,M.f].map(v=>v.toFixed(2)).join();
+  if(!WCACHE.fail&&(vk!==WCACHE.key||t-WCACHE.t>.09||t<WCACHE.t)){WCACHE.key=vk;WCACHE.t=t;const main=ctx;try{renderSeaLayers(t,M,k);}catch(e){WCACHE.fail=true;ctx=main;}}
+  if(WCACHE.fail){drawWavesBasic(t);return;}
+  /* draw the cached sea layer onto the water only */
+  ctx.save();ctx.beginPath();ctx.rect(-4,-4,W+8,H+8);pth(LAND.f,true);LAYERS.water.forEach(o=>pth(o.f,true));ctx.clip('evenodd');
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(WFX.cv,0,0,W,H);
+  /* surf: sets of breaking lines run in to the open coast, bigger and brighter with more swell */
+  const surf=clamp(env.swH/1.6,.2,1.6);
+  ctx.lineJoin='round';ctx.lineCap='round';
+  for(let q=0;q<3;q++){const ph=((t/Math.max(5,env.swT*.9))+q/3)%1,wd=(5+34*(1-ph)*Math.min(1.4,.6+surf*.5))*cam.z*1.22,al=Math.sin(ph*Math.PI)*.2*Math.min(1,surf)*dayF;
+    ctx.strokeStyle='rgba(240,248,255,'+al.toFixed(3)+')';ctx.lineWidth=Math.max(1,wd);ctx.beginPath();COAST.forEach(c=>pth(c,false));ctx.stroke();}
+  ctx.strokeStyle='rgba(255,255,255,'+((.30+.14*Math.sin(t*.9))*(.6+.4*Math.min(1,surf))).toFixed(2)+')';ctx.lineWidth=Math.max(1,2.4*cam.z);ctx.beginPath();COAST.forEach(c=>pth(c,false));ctx.stroke();
+  if(WCACHE.gOn){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=WCACHE.gA;ctx.drawImage(GFX.cv,0,0,W,H);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
   ctx.restore();
-  // fishing boats
-  fishBoats.forEach(b=>{if(b.x<VIS[0]||b.x>VIS[2]||b.y<VIS[1]||b.y>VIS[3])return;const bob=Math.sin(t*1.3+b.ph)*.4;withFrame(b.x,b.y,b.a,()=>{box(b.x-b.len/2,b.y-2,b.len,4,2.2+bob,'#e8eaec',b.col,false,.2);box(b.x-1.5,b.y-1.5,3,3,5+bob,'#f2f4f5','#dde1e3',false,2.2);});});
+  /* fishing boats rock on the swell */
+  fishBoats.forEach(b=>{if(b.x<VIS[0]||b.x>VIS[2]||b.y<VIS[1]||b.y>VIS[3])return;const bob=seaHeave(b.x,b.y,t+b.ph,3)+Math.sin(t*1.3+b.ph)*.15;withFrame(b.x,b.y,b.a,()=>{box(b.x-b.len/2,b.y-2,b.len,4,2.2+bob,'#e8eaec',b.col,false,.2);box(b.x-1.5,b.y-1.5,3,3,5+bob,'#f2f4f5','#dde1e3',false,2.2);});});
 }
 function drawLotCars(){
   if(cam.z<.4)return;
@@ -992,6 +1178,8 @@ function update(dt){
   // cloud shadows drift with wind
   const wv=env.windDir*rad,sp=env.wind*.35;
   cloudBlobs.forEach(c=>{const wq=[-Math.sin(wv)*sp*dt,Math.cos(wv)*sp*dt];c.x+=wq[0]*FRC-wq[1]*FRS;c.y+=wq[0]*FRS+wq[1]*FRC;if(c.x<-2200)c.x=3200;if(c.x>3200)c.x=-2200;if(c.y<-1800)c.y=2400;if(c.y>2400)c.y=-1800;});
+  // gust patches travel with the wind
+  {const wv2=env.windDir*rad,sp2=env.windE*.3;gustBlobs.forEach(b=>{const wq=[-Math.sin(wv2)*sp2*dt,Math.cos(wv2)*sp2*dt];b.x+=wq[0]*FRC-wq[1]*FRS;b.y+=wq[0]*FRS+wq[1]*FRC;if(b.x<-2400)b.x=2800;if(b.x>2800)b.x=-2400;if(b.y<-1700)b.y=2100;if(b.y>2100)b.y=-1700;});}
   // rain
   const want=Math.floor(env.rain*420);
   while(rain.length<want)rain.push({x:Math.random(),y:Math.random(),v:rnd(.9,1.4)});
@@ -1021,7 +1209,7 @@ function lay(x,y){let yc;if(x>=LNP[0][0])yc=LNP[0][1];else if(x<=LNP[4][0])yc=LN
 const onS=k=>k.x>VIS[0]&&k.x<VIS[2]&&k.y>VIS[1]&&k.y<VIS[3];
 /* the static city (ground + buildings) is cached to offscreen layers and re-rendered only when the view or lighting changes */
 const STATIC_CACHE={G:null,1:null,3:null,key:'',lamps:[]};
-function staticKey(){return[cam.x.toFixed(1),cam.y.toFixed(1),cam.z.toFixed(4),cam.yaw.toFixed(3),cam.pitch.toFixed(3),W,H,DPR,Math.round(env.sunEl*2),Math.round(env.sunAz),Math.round(env.cloud*25),Math.round(env.rain*25),Math.round(env.fog*25),Math.round(env.lights*20),Math.round(env.day*20)].join('|');}
+function staticKey(){return[cam.x.toFixed(1),cam.y.toFixed(1),cam.z.toFixed(4),cam.yaw.toFixed(3),cam.pitch.toFixed(3),W,H,DPR,Math.round(env.sunEl*2),Math.round(env.sunAz),Math.round(env.cloud*25),Math.round(env.rain*25),Math.round(env.fog*25),Math.round(env.lights*20),Math.round(env.day*20),Math.round(env.tide*10),DEPTH.ready?1:0].join('|');}
 function lcv(){const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;return c;}
 function updateStatic(t){
   const key=staticKey(),C=STATIC_CACHE;if(key===C.key)return;C.key=key;
@@ -1045,10 +1233,11 @@ function draw(t){
   C.lamps.forEach(l=>LAMPS.push(l));
   const items=[],sgn=VW.c>=0?1:-1,add=(layer,key,f)=>items.push({l:layer,k:key,f});
   blocks.forEach(b=>add(1,depth(b.x+b.w/2,b.y+b.h/2),()=>drawBlock(b)));
-  ships.forEach(s=>add(2,depth(s.x,s.y),()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s))));
-  anchored.forEach(s=>add(2,depth(s.x,s.y),()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s))));
-  boats.forEach(b=>add(2,depth(b.x,b.y),()=>drawBoat(b)));
-  tugs.forEach(tg=>add(2,depth(tg.x,tg.y),()=>drawTugR(tg)));
+  const rock=(o,gain,fn)=>()=>{const hv=seaHeave(o.x,o.y,t,gain)*VW.zf*cam.z;ctx.save();ctx.translate(0,-hv);fn();ctx.restore();};
+  ships.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.4,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
+  anchored.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.8,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
+  boats.forEach(b=>add(2,depth(b.x,b.y),rock(b,3.4,()=>drawBoat(b))));
+  tugs.forEach(tg=>add(2,depth(tg.x,tg.y),rock(tg,3.4,()=>drawTugR(tg))));
   cranes.forEach(c=>add(2,Math.max(depth(c.cx,QN+8),c.b.ship?depth(c.b.ship.x,c.b.ship.y)+1:-1e9),()=>drawCrane(c)));
   trucks.forEach(tr=>add(1,depth(tr.x,tr.y),()=>drawTruck(tr)));
   utes.forEach(u=>add(1,depth(u.x,u.y),()=>drawUte(u)));
@@ -1104,10 +1293,27 @@ function stats(){
   const d=simDate();
   $('clock').textContent=d.toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'2-digit',minute:'2-digit',hour12:false})+(timeMode==='live'?' (live)':' (set)');
   $('wxDesc').textContent=describeSky();
-  $('wxNums').textContent=Math.round(env.temp)+'°C / '+Math.round(env.wind)+' km/h';
+  $('wxNums').textContent=Math.round(env.temp)+'°C / '+compass(env.windDir)+' '+Math.round(env.wind)+' km/h (gusts '+Math.round(Math.max(env.gust,env.wind))+')';
+  $('wArrow').style.transform='rotate('+Math.round(env.windDir+180)+'deg)';
+  $('seaSwell').textContent=env.swH.toFixed(1)+' m, '+Math.round(env.swT)+' s, from '+compass(env.swDir);
+  $('seaWind').textContent=env.wwH.toFixed(1)+' m, from '+compass(env.wwDir);
+  $('seaTide').textContent=(env.tide>=0?'+':'')+env.tide.toFixed(2)+' m '+(env.tideRate>.012?'rising':env.tideRate<-.012?'falling':'slack')+(env.tideLive?'':' (est.)');
+  {const hm=o=>o?new Date(o.t).toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'2-digit',minute:'2-digit',hour12:false})+' '+(o.h>=0?'+':'')+o.h.toFixed(2):'-';
+   $('seaNext').textContent=env.tideLive?(env.tideHi&&env.tideLo&&env.tideHi.t<env.tideLo.t?'H '+hm(env.tideHi)+' · L '+hm(env.tideLo):'L '+hm(env.tideLo)+' · H '+hm(env.tideHi)):'-';}
+  $('seaTemp').textContent=env.sst.toFixed(1)+'°C';
+  drawTideChart();
   const el=env.sunEl;$('sunInfo').textContent=(el>0?Math.round(el)+'° up':'below horizon')+(el>-1&&el<12?' (golden hour)':'');
   $('sShips').textContent=ships.filter(s=>s.state==='work').length;$('sBox').textContent=count;$('sTrucks').textContent=trucks.length;
   if(selected)showSel();
+}
+function drawTideChart(){
+  const S=liveSea,svg=$('tideSvg');if(!S||!svg)return;const now=simDate().getTime(),key=S.stamp+'|'+Math.floor(now/6e5);if(key===tideChartKey)return;tideChartKey=key;
+  const t0=now-6*36e5,t1=now+18*36e5,pts=[];let mn=1e9,mx=-1e9;
+  for(let i=0;i<S.tideT.length;i++){const t=S.tideT[i];if(t<t0-36e5||t>t1+36e5)continue;pts.push([t,S.tideH[i]]);mn=Math.min(mn,S.tideH[i]);mx=Math.max(mx,S.tideH[i]);}
+  if(pts.length<3)return;const pad=Math.max(.05,(mx-mn)*.15);mn-=pad;mx+=pad;
+  const X=t=>4+(t-t0)/(t1-t0)*232,Y=h=>46-(h-mn)/(mx-mn)*42;
+  const d=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' '),nx=X(now),ny=Y(tideAt(new Date(now)).h);
+  svg.innerHTML='<line x1="4" x2="236" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="#9ab" stroke-opacity=".4" stroke-dasharray="3 3"/><path d="'+d+'" fill="none" stroke="#6fb8c8" stroke-width="1.6"/><line x1="'+nx.toFixed(1)+'" x2="'+nx.toFixed(1)+'" y1="2" y2="48" stroke="#e8c36a" stroke-opacity=".7"/><circle cx="'+nx.toFixed(1)+'" cy="'+ny.toFixed(1)+'" r="3" fill="#e8c36a"/>';
 }
 function showSel(){
   const s=selected,el=$('sel');el.style.display='block';
@@ -1165,7 +1371,7 @@ function endPtr(e){
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 const LM=[['North Mole Lighthouse (red, 1906)',-1280,-845,1.7],['South Mole Lighthouse (green, 1903)',-976,-150,1.9],['Port Beach',800,-960,.7],['WA Maritime Museum + HMAS Ovens',-500,252,1.8],['A Shed, Gage Roads Brewery',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],2],['B to E Sheds, Victoria Quay',-40,380,1.4],['E Shed Markets',-126,421,2],['Round House, Arthur Head',-443,528,2.4],['Fremantle Ports building',-275,408,2],['Passenger terminal, Victoria Quay',670,376,1.3],['North Quay container terminal',650,-190,.8],['Rous Head',-560,-500,.8],['Challenger Harbour',-900,860,1.2],['Fremantle station and train',172,529,1.6],['Fremantle Town Hall',115,874,1.6],['Fremantle Markets',78,1111,1.5],['Whole port',420,40,0]];
 LM.forEach(l=>{const d=document.createElement('div');d.className='mv';d.innerHTML='<b>'+l[0]+'</b>';d.onclick=()=>{if(l[3]===0){fit();return;}flyTo(l[1],l[2],l[3]);};$('lmlist').appendChild(d);});
-updateWxSrc();fetchWeather();setInterval(fetchWeather,600000);
+updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInterval(fetchSea,900000);
 stats();requestAnimationFrame(frame);
 </script>
 </body>
