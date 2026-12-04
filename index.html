@@ -1095,14 +1095,13 @@ void main(){
     else{d=rot(uWwD,(fi-4.0)*0.45);L=uWwL*(fi==3.0?1.0:(fi==4.0?0.55:0.3));A=uWwA*(fi==3.0?1.0:(fi==4.0?0.6:0.35));C=uWwC;}
     vis=1.0-smoothstep(L*0.12,L*0.5,uFw);                       // fade waves too short for this pixel size
     float k=6.2831853/L,ph=k*dot(d,P)-k*C*uT+fi*1.7;
-    h+=A*vis*sin(ph);hs+=A;g+=d*(A*vis*k*cos(ph))*(i<3?uSlope:2.0);
+    h+=A*vis*sin(ph);hs+=A;g+=d*(A*vis*k*cos(ph))*(i<3?uSlope:0.5);
   }
   // wind chop: fbm slopes at two scales
   float vC=1.0-smoothstep(1.5,5.0,uFw),vR=1.0-smoothstep(0.2,0.8,uFw);
   vec2 q=P*0.16-uWwD*(uT*0.55);float e=0.3,n0=fbm(q);
   vec2 dg=vec2(fbm(q+vec2(e,0.0))-n0,fbm(q+vec2(0.0,e))-n0)/e*uChop*vC;
   vec2 q2=P*0.95-uWwD*(uT*1.4);float m0=noise(q2);
-  dg+=vec2(noise(q2+vec2(e,0.0))-m0,noise(q2+vec2(0.0,e))-m0)/e*uChop*0.45*vR;
   g+=dg;
   vec3 N=normalize(vec3(-g.x,-g.y,1.0));
   vec3 V=normalize(uV);
@@ -1114,7 +1113,7 @@ void main(){
   float crest=h/(hs+0.001);
   col+=scat*clamp(crest*0.9+0.25,0.0,1.0)*0.55*(1.0-fr);
   float s=max(dot(R,uSun),0.0);
-  vec3 spec=uSunC*(pow(s,500.0)*5.0+pow(s,70.0)*0.35)*uDirS;
+  vec3 spec=uSunC*(pow(s,40.0)*0.12)*uDirS;
   col+=spec;
   // whitecaps from the wind
   float fn=fbm(P*0.11);
@@ -1178,7 +1177,7 @@ function seaGL(t,M,k,g){
     const Ls=clamp(1.56*env.swT*env.swT,40,240),Lw=clamp(8+wE*.5,10,30);
     gl.uniform1f(u.uSwL,Ls);gl.uniform1f(u.uSwA,.5*env.swH);gl.uniform1f(u.uSwC,1.56*env.swT*.7);
     gl.uniform1f(u.uWwL,Lw);gl.uniform1f(u.uWwA,.5*(env.wwH+wE*.012));gl.uniform1f(u.uWwC,1.2+wE*.045);
-    gl.uniform1f(u.uSlope,7);gl.uniform1f(u.uChop,clamp(.10+wE*.011,.1,.55));gl.uniform1f(u.uCaps,smooth(9,32,wE));
+    gl.uniform1f(u.uSlope,1.2);gl.uniform1f(u.uChop,clamp(.025+wE*.002,.025,.09));gl.uniform1f(u.uCaps,smooth(26,45,wE)*.5);
     gl.uniform4f(u.uDepthR,DEPTH.x0,DEPTH.y0,DEPTH.w*DEPTH.cell,DEPTH.h*DEPTH.cell);
     gl.uniform1f(u.uHasDepth,S.depthTex&&DEPTH.ready?1:0);gl.uniform1i(u.uDepth,0);
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);
