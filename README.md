@@ -23,3 +23,8 @@ The three Swan River crossings are drawn in 3D at their OSM positions: Fremantle
 ## Blog
 
 Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `node tools/build-blog.js`. Every feature or bug fix gets a post in the same commit. See `CLAUDE.md`.
+
+
+## Fremantle town landmarks
+
+`landmarks.js` replaces the plain OSM extrusions for named landmarks (Town Hall, Markets, Civic Centre and Library, FOMO, Cicerello's, Little Creatures, Mojos, pubs, churches) with hand-built models, adds Norfolk pines to Esplanade Reserve and an animated Ferris wheel. Footprints are from OSM; heights, roofs and colours are estimates. Cicerello's, Little Creatures and Mojos are unnamed in the OSM data and matched by position (Mojos is approximate).
