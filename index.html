@@ -68,25 +68,48 @@ details[open] summary::after{content:"\2304"}
 #blogBtn{position:fixed;right:84px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
 #p30Btn{position:fixed;right:156px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
 #p30Btn .short{display:none}
+#topnav{display:contents}
 #aboutBtn:hover,#blogBtn:hover,#p30Btn:hover{background:#2c4256}
 input[type=range]{width:100%;margin:4px 0 0}
 #sel{top:auto;bottom:34px;display:none}
 #sel h2{font-size:13px;margin:0 0 4px}
 #foot{position:absolute;left:10px;bottom:8px;right:10px;font-size:10.5px;color:#dfe5ea;text-shadow:0 1px 2px #000;pointer-events:none}
 @media (max-width:600px){
-#menuBtn{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));height:40px;padding:0 18px;font-size:15px}
-#aboutBtn,#blogBtn,#p30Btn{top:calc(10px + env(safe-area-inset-top));height:40px;padding:0 14px;font-size:14px;z-index:30}
-#p30Btn{right:calc(146px + env(safe-area-inset-right))}
+button,a,summary,.mv{touch-action:manipulation}
+#topnav{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:30;display:flex;gap:8px}
+#topnav a{position:static;height:44px;padding:0 16px;font-size:15px}
 #p30Btn .full{display:none}
 #p30Btn .short{display:inline}
-#aboutBtn{right:calc(10px + env(safe-area-inset-right))}
-#blogBtn{right:calc(78px + env(safe-area-inset-right))}
-#main{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(60px + env(safe-area-inset-top));bottom:calc(10px + env(safe-area-inset-bottom));width:min(380px,calc(100% - 20px));max-height:none;padding:12px 14px;font-size:13px;background:rgba(255,255,255,.97);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#menuBtn{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));height:44px;padding:0 20px;font-size:15px}
+#main{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(64px + env(safe-area-inset-top));bottom:calc(10px + env(safe-area-inset-bottom));width:min(400px,calc(100% - 20px));max-height:none;padding:12px 14px;font-size:14px;background:rgba(18,28,37,.98);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#main h1{font-size:16px}
 body.menu-open #scrim{display:block}
-#menuClose{display:flex;align-items:center;justify-content:center;position:sticky;top:0;float:right;width:34px;height:34px;margin:-4px -6px 4px 8px;border:0;border-radius:50%;background:rgba(29,43,56,.92);color:#fff;font-size:18px;line-height:1;cursor:pointer}
-#sel{top:auto;bottom:calc(44px + env(safe-area-inset-bottom));width:min(280px,calc(100% - 100px))}
-#ctl{bottom:calc(34px + env(safe-area-inset-bottom))}
-#foot{bottom:calc(8px + env(safe-area-inset-bottom));right:60px}
+#menuClose{display:flex;align-items:center;justify-content:center;position:sticky;top:0;float:right;width:44px;height:44px;margin:-6px -8px 4px 8px;font-size:20px;line-height:1;cursor:pointer;z-index:2}
+summary{min-height:44px;align-items:center;font-weight:600;font-size:14px}
+summary::after{font-size:24px;padding-left:12px}
+details{padding:0}
+.btns{gap:8px;margin:2px 0 12px}
+.btns button{min-height:44px;padding:0 16px;font-size:14px}
+.mv{min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:4px 0}
+.mv b{font-size:13px}
+.mv span{font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+.stats .wide{grid-column:1/-1}
+.stats .row{flex-direction:column;gap:0;padding:4px 0}
+.stats .row span{color:var(--fp-muted);font-size:12px}
+.stats .row b{font-size:14px}
+.src{font-size:12px}
+input[type=range]{height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--fp-line,#24323E)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--fp-phosphor,#5CF2B0);border:3px solid var(--fp-bg,#0B1218);box-shadow:0 1px 4px rgba(0,0,0,.45)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--fp-line,#24323E)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--fp-phosphor,#5CF2B0);border:3px solid var(--fp-bg,#0B1218)}
+#sel{top:auto;bottom:calc(54px + env(safe-area-inset-bottom));width:min(300px,calc(100% - 140px));font-size:13px}
+body #ctl{grid-template-columns:48px 48px;gap:6px;bottom:calc(44px + env(safe-area-inset-bottom));right:calc(12px + env(safe-area-inset-right))}
+body #ctl button{height:48px;font-size:20px}
+body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;transition:opacity .6s}
+#hint.gone{opacity:0}
+#foot{bottom:calc(8px + env(safe-area-inset-bottom));right:12px}
 }
 #ctl{position:absolute;right:12px;bottom:34px;display:grid;grid-template-columns:34px 34px;gap:4px}
 #ctl button{height:34px;border:0;border-radius:5px;background:#1d2b38;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)}
@@ -100,37 +123,38 @@ body.menu-open #scrim{display:block}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/freoport.css?v=1">
+<link rel="stylesheet" href="/freoport.css?v=2">
 </head>
 <body>
 <canvas id="c"></canvas>
 
 <button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
-<a id="aboutBtn" href="/about.html">About</a>
-<a id="blogBtn" href="/blog/">Blog</a>
-<a id="p30Btn" href="https://30products30days.com" target="_blank" rel="noopener" aria-label="30 Products 30 Days"><span class="full">30 Products 30 Days</span><span class="short">30/30</span></a>
+<div id="topnav"><a id="p30Btn" href="https://30products30days.com" target="_blank" rel="noopener" aria-label="30 Products 30 Days"><span class="full">30 Products 30 Days</span><span class="short">30/30</span></a><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
 <div id="scrim"></div>
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
   <h1>Tiny Fremantle</h1>
-  <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span> Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Starting berth occupancy and truck volume are set from the Fremantle Ports harbourcams (4 Dec 2026, 12:10 AWST).</p>
+  <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span></p>
+  <details data-mc open><summary>How it works</summary><p style="margin-top:5px">Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Starting berth occupancy and truck volume are set from the Fremantle Ports harbourcams (4 Dec 2026, 12:10 AWST).</p></details>
+  <div class="stats">
   <div class="row"><span>Perth time</span><b id="clock">--:--</b></div>
   <div class="row"><span>Sky</span><b id="wxDesc">-</b></div>
-  <div class="row"><span>Temp / wind</span><b><span id="wArrow" style="display:inline-block;margin-right:3px">&#8593;</span><span id="wxNums">-</span></b></div>
+  <div class="row wide"><span>Temp / wind</span><b><span id="wArrow" style="display:inline-block;margin-right:3px">&#8593;</span><span id="wxNums">-</span></b></div>
   <div class="row"><span>Sun</span><b id="sunInfo">-</b></div>
   <div class="row"><span>Ships alongside</span><b id="sShips">0</b></div>
   <div class="row"><span>Containers moved</span><b id="sBox">0</b></div>
   <div class="row"><span>Trucks on site</span><b id="sTrucks">0</b></div>
   <div class="row"><span>Vehicles on roads</span><b id="sRoad">0</b></div>
-  <details open><summary>Time of day</summary>
+  </div>
+  <details open data-mc><summary>Time of day</summary>
     <input type="range" id="tSlider" min="0" max="24" step="0.25" value="12">
     <div class="btns"><button id="tLive" class="on">Live (Perth)</button><button id="tDawn">Dawn</button><button id="tNoon">Noon</button><button id="tDusk">Dusk</button><button id="tNight">Night</button></div>
   </details>
-  <details open><summary>Weather</summary>
+  <details open data-mc><summary>Weather</summary>
     <div class="btns" id="wxBtns"><button data-w="live" class="on">Live</button><button data-w="clear">Clear</button><button data-w="cloudy">Cloudy</button><button data-w="rain">Rain</button><button data-w="storm">Storm</button><button data-w="fog">Fog</button></div>
     <div class="src" id="wxSrc"></div>
   </details>
-  <details open><summary>Sea state</summary>
+  <details open data-mc><summary>Sea state</summary>
     <div class="row"><span>Swell</span><b id="seaSwell">-</b></div>
     <div class="row"><span>Wind sea</span><b id="seaWind">-</b></div>
     <div class="row"><span>Tide</span><b id="seaTide">-</b></div>
@@ -171,7 +195,12 @@ x.addEventListener('click',function(){set(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&open)set(false)});
 window.freoportCloseMenu=function(){if(mq.matches&&open)set(false)};
 if(mq.addEventListener)mq.addEventListener('change',function(e){set(e.matches?false:stored()!=='0')});
-set(mq.matches?false:stored()!=='0');})();
+set(mq.matches?false:stored()!=='0');
+document.querySelectorAll('details[data-mc]').forEach(function(d){d.open=!mq.matches});
+var h=document.getElementById('hint');
+if(matchMedia('(pointer:coarse)').matches&&h){h.innerHTML='One finger: <span id="hintMode">pan</span> (&#10021; button switches)<br>Pinch: zoom &middot; twist: rotate';
+var fade=function(){h.classList.add('gone')};setTimeout(fade,12000);document.getElementById('c').addEventListener('pointerdown',fade,{once:true});}
+document.querySelectorAll('#ctl button').forEach(function(x){x.setAttribute('aria-label',x.title)});})();
 </script>
 <script>
 const cv=document.getElementById('c');let ctx=cv.getContext('2d');
@@ -189,7 +218,7 @@ const PITCH0=35.264*rad;
 const cam={x:160,y:0,z:1,yaw:0,pitch:PITCH0};
 const VW={c:.7071,s:.7071,sp:.5774,zf:.95,S:1.2247};
 function updView(){const f=Math.PI/4+cam.yaw;VW.c=Math.cos(f);VW.s=Math.sin(f);VW.sp=Math.sin(cam.pitch);VW.zf=1.16*Math.cos(cam.pitch);}
-function fit(){cam.x=160;cam.y=0;cam.yaw=0;cam.pitch=PITCH0;cam.z=clamp(Math.min(W/3700,H/1750),.1,1.4);updView();}
+function fit(){cam.x=160;cam.y=0;cam.yaw=0;cam.pitch=PITCH0;cam.z=clamp(H>W*1.3?W/2700:Math.min(W/3700,H/1750),.1,1.4);updView();}
 fit();
 function P(x,y,z=0){if(XF){const dx=x-XF.ox,dy=y-XF.oy;x=XF.ox+dx*XF.c-dy*XF.s;y=XF.oy+dx*XF.s+dy*XF.c;}const u=x-cam.x,v=y-cam.y,ru=u*VW.c-v*VW.s,rv=u*VW.s+v*VW.c;return[ru*VW.S*cam.z+W/2,rv*VW.S*VW.sp*cam.z-z*VW.zf*cam.z+H/2];}
 function unP(X,Y,z=0){const ru=(X-W/2)/(VW.S*cam.z),rv=(Y-H/2+z*VW.zf*cam.z)/(VW.S*VW.sp*cam.z);return[ru*VW.c+rv*VW.s+cam.x,-ru*VW.s+rv*VW.c+cam.y];}

@@ -90,3 +90,13 @@ summary::after{color:var(--fp-muted)}
 #menuBtn:hover,#aboutBtn:hover,#blogBtn:hover,#p30Btn:hover,#ctl button:hover,.btns button:hover{background:var(--fp-panel-hi);color:var(--fp-ink-strong)}
 #menuBtn[aria-expanded=true],.btns button.on,#ctl button.on{background:var(--fp-phosphor);color:var(--fp-bg)}
 input[type=range]{accent-color:var(--fp-phosphor)}
+
+/* ---------- phones: comfortable tap targets on site pages ---------- */
+@media (max-width:600px){
+header .in{padding:6px 16px}
+nav{display:flex;flex-wrap:wrap;align-items:center}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin-left:0;font-size:14px}
+.pill{display:inline-flex;align-items:center;min-height:44px}
+.pager a,.pager span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+main{padding-left:16px;padding-right:16px}
+}
