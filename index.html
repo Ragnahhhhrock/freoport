@@ -97,7 +97,7 @@ body.menu-open #scrim{display:block}
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
   <h1>Tiny Fremantle</h1>
-  <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span> Ships follow sample Voyager movements; cranes, stacks and trucks are simulated.</p>
+  <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span> Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Starting berth occupancy and truck volume are set from the Fremantle Ports harbourcams (4 Dec 2026, 11:55 AWST).</p>
   <div class="row"><span>Perth time</span><b id="clock">--:--</b></div>
   <div class="row"><span>Sky</span><b id="wxDesc">-</b></div>
   <div class="row"><span>Temp / wind</span><b><span id="wArrow" style="display:inline-block;margin-right:3px">&#8593;</span><span id="wxNums">-</span></b></div>
@@ -144,6 +144,7 @@ body.menu-open #scrim{display:block}
 <div id="foot">Illustrative simulation, not for navigation. Not affiliated with Fremantle Ports.</div>
 
 <script src="geo.js"></script>
+<script src="observed.js"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('main'),sc=document.getElementById('scrim'),x=document.getElementById('menuClose'),k='freoportMenu',mq=matchMedia('(max-width:600px)'),open;
 function stored(){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -551,7 +552,10 @@ function spawnShip(b,immediate){
   const n=Math.floor((d.len-60)/9);for(let i=0;i<n*4;i++)s.cargo.push({t:1+Math.floor(Math.random()*4),c:Math.floor(Math.random()*PAL.length),cl:shipCols()});
   ships.push(s);b.ship=s;return true;
 }
-berths.forEach(b=>spawnShip(b,true));
+// start from what the harbourcams showed (observed.js): only the observed berths hold ships, the rest fill in later
+berths.forEach(b=>{const k=OBS.berths[b.id];
+  if(k){const pool=b.pool;b.pool=VOY.filter(v=>v.kind===k).map(v=>v.name);b.next=0;spawnShip(b,true);b.pool=pool;b.next=0;}
+  else b.timer=rnd(OBS.emptyDelay[0],OBS.emptyDelay[1]);});
 function drawShip(s){
   const L=s.len,Wd=s.wid,d=s.dir||1,kind=s.kind||s.d.kind;
   const Pt=(lx,ly)=>[s.x+lx*d,s.y+ly];
@@ -1471,7 +1475,7 @@ function update(dt){
   });
   // cranes
   cranes.forEach(c=>{
-    const s=c.b.ship,act=s&&s.state==='work';
+    const s=c.b.ship,act=s&&s.state==='work'&&s.d.kind==='cont';
     c.raise+=((act||(s&&s.state==='depart'&&s.s<120)?0:1)-c.raise)*Math.min(1,dt*.6);
     if(act&&c.raise<.12){
       const pq=c.q;c.q+=dt/c.T;
@@ -1494,8 +1498,8 @@ function update(dt){
     if(a.tiers>1&&b2.length){const t2=b2[Math.floor(Math.random()*b2.length)];a.tiers--;addMover(a.x+a.w/2,a.y+a.h+4,t2.x+t2.w/2,t2.y+t2.h+4,newBox().c,()=>{addTier(t2);});}}
   // trucks
   truckTimer-=dt;
-  const working=berths.filter(b=>b.side==='N'&&b.ship&&b.ship.state==='work').length;
-  if(truckTimer<=0&&working&&trucks.length<(6+working*4)){spawnTruck();truckTimer=rnd(2.2,4.5)/working;}
+  const working=berths.filter(b=>b.side==='N'&&b.ship&&b.ship.state==='work'&&b.ship.d.kind==='cont').length;
+  if(truckTimer<=0&&working&&trucks.length<Math.min(6+working*4,OBS.trucks)){spawnTruck();truckTimer=rnd(2.2,4.5)/working;}
   trucks.forEach(t=>updTruck(t,dt));
   for(let i=trucks.length-1;i>=0;i--)if(trucks[i].dead)trucks.splice(i,1);
   updateRoadTraffic(dt);
@@ -1529,7 +1533,7 @@ function update(dt){
   ripples.forEach(r=>r.a+=dt*1.5);ripples=ripples.filter(r=>r.a<1);
 }
 function spawnTruck(){
-  const act=berths.filter(x=>x.side==='N'&&x.ship&&x.ship.state==='work');if(!act.length)return;
+  const act=berths.filter(x=>x.side==='N'&&x.ship&&x.ship.state==='work'&&x.ship.d.kind==='cont');if(!act.length)return;
   const bb=act[Math.floor(Math.random()*act.length)];
   const bl=blocks.filter(q=>q.b===bb&&!q.noTruck);if(!bl.length)return;const t=bl[Math.floor(Math.random()*bl.length)],ax=t.x+42;
   trucks.push({x:GX,y:TL,route:[[ax,TL],[ax,t.y+t.h/2]],i:0,state:'in',loaded:Math.random()<.5,box:newBox().c,dx:1,dy:0,wait:0,bl:t,sp:rnd(34,46),cab:['#e9edf0','#d9a21b','#3f6e9a','#c8402f'][Math.floor(Math.random()*4)]});
