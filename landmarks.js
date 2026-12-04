@@ -73,6 +73,10 @@ function clearReach(o,sg,max){ /* how far a deck can run out of the +x (sg>0) or
 }
 const rgbOf=c=>c;
 const fnd=n=>BLD.filter(b=>b.n===n);
+const W3=(o,lx,ly)=>{const c=Math.cos(o.a),sn=Math.sin(o.a);return[o.ox+lx*c-ly*sn,o.oy+lx*sn+ly*c];};
+const wetAt=(o,lx,ly)=>{const q=W3(o,lx,ly);return !onGround(q[0],q[1]);};
+const roadAt=(o,lx,ly,m)=>{const q=W3(o,lx,ly);return nearRoad(q[0],q[1],m);};
+function regRect(b,type,spec,ox,oy,w,h,a){const o={ox,oy,a:a||0,w,h,ov:0},L={b,o,type,spec,r:Math.hypot(w,h)/2+30};L3.push(L);return L;}
 
 /* ---------- roof + spire helpers (local frame) ---------- */
 function hip(x,y,w,h,z,rh,col){
@@ -127,17 +131,68 @@ M.townhall=(x,y,w,h,o,s)=>{
   [[tx,ty],[tx+tw,ty],[tx,ty+tw],[tx+tw,ty+tw]].forEach(c=>line3(c[0],c[1],26,c[0],c[1],29,.8,'#d5c79b'));
   lamp(cx,cy,30,60,'warm',.5);
 };
+/* Fremantle Markets (1897): red brick with cream bands, a stepped corner gable with striped turrets and the MARKETS board, a second gable over the
+   arched main entry, a cast-iron street verandah with a pink-and-cream striped awning, and white corrugated roofs over the hall behind. */
 M.markets=(x,y,w,h,o,s)=>{
-  const H=7.5;
-  box(x,y,w,h,H,'#9b9fa2','#b8654a');band(x,y,w,h,H-1,H,'#e3d6b4');
-  if(FINE())arches(x,y,w,h,1.5,5.8,Math.max(6,Math.round(Math.max(w,h)/5)),'#4b3a34');
-  hip(x+1,y+1,w-2,h-2,H,3.4,'#7f8d86');
-  const al=w>=h;
-  if(al)box(x+w*.12,y+h/2-3,w*.76,6,H+5.2,'#8f9d96','#a5a9ab',false,H+2.4);else box(x+w/2-3,y+h*.12,6,h*.76,H+5.2,'#8f9d96','#a5a9ab',false,H+2.4);
-  /* gabled end parapets */
-  [0,1].forEach(k=>{const gx=al?(k?x+w-.8:x):x+w/2-5,gy=al?y+h/2-5:(k?y+h-.8:y);polyP(al?[[gx,gy,H],[gx,gy+10,H],[gx,gy+5,H+3.4]]:[[gx,gy,H],[gx+10,gy,H],[gx+5,gy,H+3.4]],shade('#e3d6b4',kN(al?(k?1:-1):0,al?0:(k?1:-1),.2)));});
-  lamp(x+w/2,y+h/2,H+6,70,'warm',.4);
+  const fs=s.fs>0?1:-1,gs=s.gs>0?1:-1,F=fs>0?'S':'N',vw=visWalls(),fine=cam.z>.5,frontVis=vw.includes(F);
+  const VD=Math.min(3.4,h*.14),H=8.4,RH=3.2,brick='#9d4b39',cream='#e6d9b8';
+  const vy=fs>0?y+h-VD:y,by=fs>0?y:y+VD,bh=h-VD,yb=fs>0?by+bh:by,yo=fs>0?y+h-.4:y+.4;
+  const body=()=>{
+    box(x,by,w,bh,H,'#e8ebec',brick);
+    vw.forEach(f=>{const long=f==='S'||f==='N',span=long?w:bh,k=wallK(f);
+      polyP(wall(f,x,by,w,bh,0,span,H-1.2,H-.7),shade(cream,k+.04));polyP(wall(f,x,by,w,bh,0,span,H-.7,H),shade('#efe5c8',k+.06));
+      if(fine){for(const z of[1.7,3.9,6.1])polyP(wall(f,x,by,w,bh,0,span,z,z+.4),shade(cream,k));}
+      if(!long&&fine)for(let u=2;u<span-2;u+=4.5)polyP(wall(f,x,by,w,bh,u,u+1.8,2.2,5.4),env.lights>.35?'#ffdc94':shade('#33383d',k+.1));
+    });
+    if(frontVis){const k=wallK(F),n=Math.max(8,Math.round(w/4.6)),bw=w/n;
+      for(let i=0;i<n;i++){const u=i*bw;
+        polyP(wall(F,x,by,w,bh,u+.5,u+bw-.5,.9,5.0),env.lights>.35&&i%4!==3?'#ffdc94':shade('#2b2f33',k+.1));
+        polyP(wall(F,x,by,w,bh,u-.3,u+.3,0,H-1.2),shade(cream,k));
+        if(fine&&i%2===0)polyP(wall(F,x,by,w,bh,u+bw*.3,u+bw*.7,6.4,7.6),shade('#b8b098',k));}}
+    drawRoof({x,y:by,w,h:bh,wall:brick},H,RH,'#e9ecec');
+    /* raised ridge over the hall, silver vent balls */
+    box(x+w*.12,by+bh/2-3.6,w*.76,7.2,H+RH+2.2,'#e9ecec','#cdd3d5',false,H+RH-.6);
+    vw.filter(f=>f==='S'||f==='N').forEach(f=>polyP(wall(f,x+w*.12,by+bh/2-3.6,w*.76,7.2,1,w*.76-1,H+RH+.2,H+RH+1.6),shade('#3e4a52',wallK(f))));
+    [.3,.6,.84].forEach(u=>domeAt(x+w*u,by+bh/2,.9,H+RH+2.2,1.1,'#cfd3d6'));
+  };
+  /* a stepped brick gable block on the street front (corner "MARKETS" gable and the "FREMANTLE" entry gable) */
+  const gable=(u0,GW,EH,AP,txt,arch)=>{
+    const gx=x+u0,GD=Math.min(2.6,bh),gy=fs>0?by+bh-GD:by;
+    box(gx,gy,GW,GD,EH,'#e9ecec',brick);
+    vw.forEach(f=>{const long=f==='S'||f==='N',span=long?GW:GD,k=wallK(f);
+      polyP(wall(f,gx,gy,GW,GD,0,span,EH-1.1,EH-.6),shade(cream,k+.04));polyP(wall(f,gx,gy,GW,GD,0,span,EH-.6,EH),shade('#efe5c8',k+.06));
+      if(fine)for(const z of[2.2,4.4,6.6])polyP(wall(f,gx,gy,GW,GD,0,span,z,z+.4),shade(cream,k));});
+    if(frontVis){const k=wallK(F),m=GW/2;
+      polyP([wpt(F,gx,gy,GW,GD,.6,EH),wpt(F,gx,gy,GW,GD,GW-.6,EH),wpt(F,gx,gy,GW,GD,m,AP+.7)],shade(cream,k+.05));
+      polyP([wpt(F,gx,gy,GW,GD,1.4,EH),wpt(F,gx,gy,GW,GD,GW-1.4,EH),wpt(F,gx,gy,GW,GD,m,AP)],shade(brick,k));
+      if(fine)for(let i=0;i<3;i++)polyP(wall(F,gx,gy,GW,GD,m-2.2+i*1.6,m-1.2+i*1.6,EH-2.5,EH-1.4),shade('#c9bf9c',k));
+      polyP(wall(F,gx,gy,GW,GD,1.8,GW-1.8,EH-4.3,EH-2.9),shade('#f2ead4',k+.08));
+      boxMark(wall(F,gx,gy,GW,GD,1.8,GW-1.8,EH-4.3,EH-2.9),{n:txt,t:'#8f3b2c'},k+.08);
+      if(arch){archOnWall(F,gx,gy,GW,GD,m,3.4,2.9,shade(cream,k+.05));archOnWall(F,gx,gy,GW,GD,m,3.4,2.2,env.lights>.35?'#ffcf86':shade('#262a2e',k+.1));
+        polyP(wall(F,gx,gy,GW,GD,m-2.2,m+2.2,0,3.4),env.lights>.35?'#ffcf86':shade('#262a2e',k+.1));}
+      else polyP(wall(F,gx,gy,GW,GD,m-1.4,m+1.4,0,4.4),env.lights>.35?'#ffcf86':shade('#262a2e',k+.1));}
+    /* striped turrets either side of the gable */
+    [.9,GW-.9].forEach(u=>{const tx=gx+u-1.1,ty=fs>0?gy+GD-2.2:gy;
+      box(tx,ty,2.2,2.2,AP-1.4,cream,brick,false,EH-.4);box(tx-.15,ty-.15,2.5,2.5,AP-.8,'#efe5c8',cream,false,AP-1.4);
+      box(tx+.2,ty+.2,1.8,1.8,AP+.6,'#efe5c8',brick,false,AP-.8);});
+    lamp(gx+GW/2,gy+(fs>0?GD:0),EH,30,'warm',.55);
+  };
+  const verandah=()=>{
+    box(x,vy,w,VD,.25,'#a99f90','#8f877a',false);
+    const n=Math.max(6,Math.round(w/4.4)),bw=w/n,sw=1.1,ns=Math.ceil(w/sw);
+    for(let i=0;i<ns;i++){const a=i*sw,b=Math.min(w,a+sw);
+      polyP([[x+a,yb,5.5],[x+b,yb,5.5],[x+b,yo,4.5],[x+a,yo,4.5]],shade(i%2?'#f1e5d8':'#d98f8b',kN(0,fs*.45,.9)));}
+    if(frontVis){const k=wallK(F);
+      polyP(wall(F,x,vy,w,VD,0,w,4.3,4.55),shade('#2f5d44',k));
+      for(let i=0;i<n;i++)polyP(wall(F,x,vy,w,VD,i*bw+.35,(i+1)*bw-.35,3.4,4.2),shade('#f0e6c8',k+.05));}
+    for(let i=0;i<=n;i++){const px=x+bw*i;line3(px,yo,0,px,yo,4.4,1.0,'#2f5d44');if(fine)line3(px,yo,3.6,px+bw*.18,yo,4.3,.5,'#2f5d44');}
+    for(let i=0;i<n;i+=2)lamp(x+bw*(i+.5),vy+VD*.5,3.8,20,'warm',.35);
+  };
+  const gap=.04*w;
+  if(frontVis){body();gable(gs>0?w-14-gap:gap,14,11.6,15.4,'MARKETS',false);gable(w*.46,12,10.4,13.4,'FREMANTLE',true);verandah();}
+  else{verandah();body();gable(gs>0?w-14-gap:gap,14,11.6,15.4,'MARKETS',false);gable(w*.46,12,10.4,13.4,'FREMANTLE',true);}
 };
+
 M.civic=(x,y,w,h,o,s)=>{
   const H=9;
   box(x,y,w,h,H,'#a2b394','#cdb894');
@@ -504,7 +559,11 @@ const biggestAt=(x,y,r)=>{let best=null;BLD.forEach(b=>{if(hyp(b.cx-x,b.cy-y)<r&
 
 /* named OSM buildings */
 reg(fnd('Fremantle Town Hall')[0],'townhall',{lz:42},'TOWN HALL (1887)','Fremantle Town Hall (clock tower)');
-const mk0=fnd('Fremantle Markets').sort((a,b)=>b.area-a.area);reg(mk0[0],'markets',{lz:16});mk0.slice(1).forEach(b=>{b.skip=false;});
+const mk0=fnd('Fremantle Markets').sort((a,b)=>b.area-a.area);const mkL=reg(mk0[0],'markets',{lz:16,fs:1,gs:1});mk0.slice(1).forEach(b=>{b.skip=false;});
+/* the street verandah faces the nearer road; the MARKETS corner gable is at the end away from the Scots Church */
+(function(){if(!mkL)return;const o=mkL.o,rd=sg=>{for(let d=2;d<=16;d+=1.5)if(roadAt(o,0,sg*(o.h/2+d),1))return d;return 99;};
+  mkL.spec.fs=rd(-1)<rd(1)?-1:1;const ch=fnd('Scots Presbyterian Church')[0];
+  if(ch){const c=Math.cos(o.a),sn=Math.sin(o.a),lx=(ch.cx-o.ox)*c+(ch.cy-o.oy)*sn;mkL.spec.gs=lx>0?-1:1;}})();
 reg(fnd('Walyalup Civic Centre').sort((a,b)=>b.area-a.area)[0],'civic',{lz:24},'CIVIC CENTRE + LIBRARY','City of Fremantle Civic Centre + Library');
 fnd('Fomo Freo').forEach((b,i)=>reg(b,'fomo',{H:b.h>=20?22:17,n:3,c:i*2},i?'':'FOMO',i?null:'FOMO complex, Kings Square'));
 [['Norfolk Hotel',9,'NORFOLK HOTEL','Norfolk Hotel'],['The Sail and Anchor',9,'SAIL & ANCHOR','Sail and Anchor pub'],['National Hotel',9],['Orient Hotel',11],['Federal Hotel',9],['Terminus Hotel',8],
@@ -522,10 +581,6 @@ if(lcBld&&lcBld!==cicBld)reg(lcBld,'creatures',{lz:16},'LITTLE CREATURES','Littl
 reg(mojBld,'mojos',{lz:10},'MOJOS (APPROX.)','Mojos Bar, North Fremantle (approx.)');
 
 /* ---------- Victoria Quay landmarks ---------- */
-const W3=(o,lx,ly)=>{const c=Math.cos(o.a),sn=Math.sin(o.a);return[o.ox+lx*c-ly*sn,o.oy+lx*sn+ly*c];};
-const wetAt=(o,lx,ly)=>{const q=W3(o,lx,ly);return !onGround(q[0],q[1]);};
-const roadAt=(o,lx,ly,m)=>{const q=W3(o,lx,ly);return nearRoad(q[0],q[1],m);};
-function regRect(b,type,spec,ox,oy,w,h,a){const o={ox,oy,a:a||0,w,h,ov:0},L={b,o,type,spec,r:Math.hypot(w,h)/2+30};L3.push(L);return L;}
 /* Fremantle Ports building and the O'Connor statue: the statue stands in the clear forecourt on whichever side of the building has room */
 (function(){
   const pb=fnd('Fremantle Port Authority Building')[0];if(!pb)return;
