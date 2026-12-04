@@ -106,7 +106,7 @@ ${extraHead}<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <header>
   <div class="in">
     <a class="brand" href="/">Freoport</a>
-    <nav aria-label="Main"><a href="/">Model</a><a href="/about.html">About</a><a href="/blog/"${current ? ' aria-current="page"' : ''}>Blog</a><a href="https://30products30days.com" target="_blank" rel="noopener">30 Products 30 Days</a></nav>
+    <nav aria-label="Main"><a href="/">Model</a><a href="/about.html">About</a><a href="/blog/"${current ? ' aria-current="page"' : ''}>Blog</a></nav>
   </div>
 </header>
 ${body}

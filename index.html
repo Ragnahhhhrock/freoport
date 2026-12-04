@@ -66,10 +66,8 @@ details[open] summary::after{content:"\2304"}
 .btns button.on{background:#2f7fc1;color:#fff;border-color:#2f7fc1;font-weight:600}
 #aboutBtn{position:fixed;right:12px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
 #blogBtn{position:fixed;right:84px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
-#p30Btn{position:fixed;right:156px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
-#p30Btn .short{display:none}
 #topnav{display:contents}
-#aboutBtn:hover,#blogBtn:hover,#p30Btn:hover{background:#2c4256}
+#aboutBtn:hover,#blogBtn:hover{background:#2c4256}
 input[type=range]{width:100%;margin:4px 0 0}
 #sel{top:auto;bottom:34px;display:none}
 #sel h2{font-size:13px;margin:0 0 4px}
@@ -78,8 +76,6 @@ input[type=range]{width:100%;margin:4px 0 0}
 button,a,summary,.mv{touch-action:manipulation}
 #topnav{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:30;display:flex;gap:8px}
 #topnav a{position:static;height:44px;padding:0 16px;font-size:15px}
-#p30Btn .full{display:none}
-#p30Btn .short{display:inline}
 #menuBtn{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));height:44px;padding:0 20px;font-size:15px}
 #main{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(64px + env(safe-area-inset-top));bottom:calc(10px + env(safe-area-inset-bottom));width:min(400px,calc(100% - 20px));max-height:none;padding:12px 14px;font-size:14px;background:rgba(18,28,37,.98);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #main h1{font-size:16px}
@@ -118,20 +114,15 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 #hint{position:absolute;right:12px;bottom:206px;font-size:10.5px;color:#e8eef2;text-shadow:0 1px 2px #000;text-align:right;pointer-events:none}
 .tag{display:inline-block;background:#fdeccb;color:#7a4c00;border-radius:3px;padding:0 4px;font-size:10px}
 .src{color:#667;font-size:10.5px;margin-top:3px}
-#radio{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 12px;margin-top:6px}
-#radioPlay{width:40px;height:40px;border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:2px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);font:500 16px/1 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#radioPlay:hover{background:var(--fp-panel-hi,#1B2A36)}
-#radioPlay:focus-visible,#radioVol:focus-visible,#radioMute:focus-visible{outline:2px solid #5CF2B0;outline-offset:2px}
+#radio{position:fixed;right:156px;top:10px;z-index:5;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 6px;background:var(--fp-panel,#121C25);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 1px 6px rgba(0,0,0,.35))}
+#radio button{flex:none;width:26px;height:24px;padding:0;border:0;border-radius:2px;background:transparent;color:var(--fp-phosphor,#5CF2B0);font:500 13px/1 var(--fp-mono,monospace);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:none}
+#radio button:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}
+#radio button:focus-visible,#radioVol:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
 #radioPlay[aria-pressed=true]{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218)}
-#radioInfo{grid-column:2/4;min-width:0;font:500 11px 'JetBrains Mono',ui-monospace,monospace}
-#radioInfo b{display:block;color:var(--fp-ink-strong,#fff);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#radioInfo span{display:block;color:var(--fp-muted,#9DB0BF);font-size:11px;margin-top:2px}
-#radioBar{height:3px;background:var(--fp-line,#24323E);margin-top:4px;border-radius:1px;overflow:hidden}
-#radioBar i{display:block;height:100%;width:0;background:var(--fp-phosphor,#5CF2B0)}
-#radioMute{grid-column:1;width:40px;height:32px;font-size:16px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
-#radioVol{grid-column:2/4;width:100%;margin:0}
-@media (max-width:600px){#radioPlay{width:48px;height:48px}#radioMute{width:48px;height:44px}}
-@media (prefers-reduced-motion:reduce){#radioBar i{transition:none}}
+#radioPlay[aria-pressed=true]:hover{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218)}
+#radioLabel{font:500 11px var(--fp-mono,monospace);color:var(--fp-muted,#9DB0BF);white-space:nowrap}
+#radioVol{width:64px;margin:0;height:20px}
+@media (max-width:600px){#radio{position:static;height:44px;padding:0 4px;gap:0}#radio button{width:44px;height:44px;font-size:16px}#radio #radioMute,#radio #radioVol,#radio #radioLabel{display:none}}
 </style>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,7 +134,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 <canvas id="c"></canvas>
 
 <button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
-<div id="topnav"><a id="p30Btn" href="https://30products30days.com" target="_blank" rel="noopener" aria-label="30 Products 30 Days"><span class="full">30 Products 30 Days</span><span class="short">30/30</span></a><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
+<div id="topnav"><div id="radio" role="group" aria-label="Lo-fi radio"><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play lo-fi music" title="Play / pause (M)">&#9654;</button><span id="radioLabel">lo-fi</span><input id="radioVol" type="range" min="0" max="100" step="1" value="60" aria-label="Music volume"><button id="radioMute" type="button" aria-pressed="false" aria-label="Mute" title="Mute">&#128266;</button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
 <div id="scrim"></div>
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
@@ -176,16 +167,6 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
     <div class="row"><span>Water temp</span><b id="seaTemp">-</b></div>
     <svg id="tideSvg" viewBox="0 0 240 50" width="100%" height="50" role="img" aria-label="Tide height, 6 hours past to 18 hours ahead" style="display:block;margin-top:4px"></svg>
     <div class="src" id="seaSrc"></div>
-  </details>
-  <details open><summary>Lo-fi radio</summary>
-    <div id="radio">
-      <button id="radioPlay" type="button" aria-pressed="false" aria-label="Play lo-fi music" title="Play / pause (M)">&#9654;</button>
-      <div id="radioInfo"><b>Harbour Lights</b><span id="radioState">Lo-fi beats &middot; paused</span><div id="radioBar"><i id="radioFill"></i></div></div>
-      <button id="radioMute" type="button" aria-pressed="false" aria-label="Mute" title="Mute">&#128266;</button>
-      <input id="radioVol" type="range" min="0" max="100" step="1" value="60" aria-label="Music volume">
-    </div>
-    <audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio>
-    <div class="src">Original loop, off until you press play.</div>
   </details>
   <details><summary>Speed</summary>
     <div class="btns" id="spdBtns"><button data-s="1" class="on">1x</button><button data-s="3">3x</button><button data-s="8">8x</button></div>
@@ -2022,7 +2003,7 @@ stats();requestAnimationFrame(frame);
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay'),mu=document.getElementById('radioMute'),
-      vol=document.getElementById('radioVol'),st=document.getElementById('radioState'),fill=document.getElementById('radioFill');
+      vol=document.getElementById('radioVol'),st={textContent:''};
   if(!a||!pl)return;
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -2038,8 +2019,7 @@ stats();requestAnimationFrame(frame);
   a.addEventListener('waiting',function(){st.textContent='Lo-fi beats \u00b7 loading'});
   a.addEventListener('playing',ui);
   a.addEventListener('error',function(){st.textContent='Lo-fi beats \u00b7 unavailable'});
-  a.addEventListener('timeupdate',function(){if(a.duration)fill.style.width=(100*a.currentTime/a.duration)+'%'});
-  document.addEventListener('keydown',function(e){
+    document.addEventListener('keydown',function(e){
     if(e.key!=='m'&&e.key!=='M')return; if(e.ctrlKey||e.metaKey||e.altKey)return;
     var t=e.target; if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
     toggle();
