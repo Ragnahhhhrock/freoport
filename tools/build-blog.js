@@ -133,6 +133,8 @@ const page = ({ title, desc, url, og, body, current, extraHead = '', image, imag
 ${extraHead}<style>
 ${css}
 </style>
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 <header>
