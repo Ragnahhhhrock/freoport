@@ -22,6 +22,55 @@ function orient(b){
   }
 }
 const fsign=(o,tx,ty)=>((tx-o.ox)*Math.cos(o.a)+(ty-o.oy)*Math.sin(o.a))>=0?1:-1;
+/* ---------- keep every hand-built model inside its own boundary ----------
+   Landmark models are drawn as an oriented rectangle. OSM footprints are not rectangles, so the bounding rectangle of an L-shaped or
+   angled footprint used to spill over roads, the rail line and the water. fitRect() shrinks the rectangle until it sits wholly inside the
+   (already road/rail/water-clipped) footprint, and clearOver() trims verandahs, awnings and decks so they stop at the kerb or the quay edge. */
+let VO=2.6; /* verandah overhang for the model being drawn */
+const onGround=(x,y)=>{
+  if(LAYERS.mole.some(m=>m.closed&&inPoly(x,y,m.f))||LAYERS.pier.some(m=>m.closed&&inPoly(x,y,m.f)))return true;
+  return inPoly(x,y,LAND.f)&&!LAYERS.water.some(w=>inPoly(x,y,w.f));};
+const clearAt=(x,y)=>onGround(x,y)&&!nearRoad(x,y,.9);
+function fitRect(b,o){
+  const c=Math.cos(o.a),s=Math.sin(o.a),W=(lx,ly)=>[o.ox+lx*c-ly*s,o.oy+lx*s+ly*c];
+  const inside=(R,e)=>{const x0=R.x0+e,x1=R.x1-e,y0=R.y0+e,y1=R.y1-e;
+    const nx=Math.max(2,Math.ceil((x1-x0)/1.5)),ny=Math.max(2,Math.ceil((y1-y0)/1.5));
+    for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){if(i>0&&i<nx&&j>0&&j<ny&&(i%2||j%2))continue;
+      const q=W(x0+(x1-x0)*i/nx,y0+(y1-y0)*j/ny);if(!inPoly(q[0],q[1],b.f))return false;}return true;};
+  let R={x0:-o.w/2,x1:o.w/2,y0:-o.h/2,y1:o.h/2};
+  if(!inside(R,.1)){
+    /* largest axis-aligned (in the model frame) rectangle wholly inside the footprint: occupancy grid + maximal-rectangle histogram scan */
+    const st=.5,nx=Math.ceil(o.w/st),ny=Math.ceil(o.h/st),hgt=new Array(nx).fill(0);let best={a:0};
+    for(let j=0;j<ny;j++){
+      for(let i=0;i<nx;i++){let ok=true;
+        for(const d of[[.12,.12],[.5,.5],[.88,.12],[.12,.88],[.88,.88]]){const q=W(R.x0+(i+d[0])*st,R.y0+(j+d[1])*st);if(!inPoly(q[0],q[1],b.f)){ok=false;break;}}
+        hgt[i]=ok?hgt[i]+1:0;}
+      const stack=[];
+      for(let i=0;i<=nx;i++){const h=i<nx?hgt[i]:0;let start=i;
+        while(stack.length&&stack[stack.length-1][1]>=h){const [si,sh]=stack.pop();const ar=(i-si)*sh;if(ar>best.a)best={a:ar,i0:si,i1:i,j0:j-sh+1,j1:j+1};start=si;}
+        stack.push([start,h]);}
+    }
+    if(best.a>0){const Q={x0:R.x0+best.i0*st,x1:R.x0+best.i1*st,y0:R.y0+best.j0*st,y1:R.y0+best.j1*st};
+      for(let pass=0;pass<5;pass++)['x0','x1','y0','y1'].forEach(k=>{const T=Object.assign({},Q);T[k]+=(k[1]==='0'?-.1:.1);if(inside(T,.1))Object.assign(Q,T);});
+      R=Q;}
+  }
+  const mx=(R.x0+R.x1)/2,my=(R.y0+R.y1)/2,p=W(mx,my);
+  o.ox=p[0];o.oy=p[1];o.w=Math.max(3,R.x1-R.x0);o.h=Math.max(3,R.y1-R.y0);return o;
+}
+function clearOver(o,max){ /* largest overhang <= max that stays on the ground and off the roads on all four sides */
+  const c=Math.cos(o.a),s=Math.sin(o.a),W=(lx,ly)=>[o.ox+lx*c-ly*s,o.oy+lx*s+ly*c];
+  for(let d=max;d>0;d-=.3){const x0=-o.w/2-d,x1=o.w/2+d,y0=-o.h/2-d,y1=o.h/2+d;let ok=true;
+    const nx=Math.max(2,Math.ceil((x1-x0)/2)),ny=Math.max(2,Math.ceil((y1-y0)/2));
+    for(let i=0;i<=nx&&ok;i++)for(const ly of[y0,y1]){const q=W(x0+(x1-x0)*i/nx,ly);if(!clearAt(q[0],q[1])){ok=false;break;}}
+    for(let j=1;j<ny&&ok;j++)for(const lx of[x0,x1]){const q=W(lx,y0+(y1-y0)*j/ny);if(!clearAt(q[0],q[1])){ok=false;break;}}
+    if(ok)return d;}
+  return 0;
+}
+function clearReach(o,sg,max){ /* how far a deck can run out of the +x (sg>0) or -x wall before the quay edge or a road */
+  const c=Math.cos(o.a),s=Math.sin(o.a),W=(lx,ly)=>[o.ox+lx*c-ly*s,o.oy+lx*s+ly*c];
+  for(let d=max;d>0;d-=.5){let ok=true;for(let ly=-o.h/2+2;ly<=o.h/2-2+.01&&ok;ly+=2){const q=W(sg>0?o.w/2+d:-o.w/2-d,ly);if(!clearAt(q[0],q[1]))ok=false;}if(ok)return d;}
+  return 0;
+}
 const rgbOf=c=>c;
 const fnd=n=>BLD.filter(b=>b.n===n);
 
@@ -45,13 +94,15 @@ function spire(cx,cy,r,z,hgt,col){
 function band(x,y,w,h,z0,z1,col){visWalls().forEach(f=>polyP(wall(f,x,y,w,h,0,(f==='S'||f==='N')?w:h,z0,z1),shade(col,wallK(f))));}
 function slab(x,y,w,h,z0,z1,top,side){box(x,y,w,h,z1,top,side,false,z0);}
 function posts(x,y,w,h,z,step,col){ /* verandah posts on the two visible walls */
+  if(VO<.3)return;
   visWalls().forEach(f=>{const horiz=f==='S'||f==='N',n=Math.max(2,Math.round((horiz?w:h)/step));
-    for(let i=0;i<=n;i++){const u=(horiz?w:h)*i/n;const px=horiz?x+u:(f==='E'?x+w+2.4:x-2.4),py=horiz?(f==='S'?y+h+2.4:y-2.4):y+u;line3(px,py,0,px,py,z,.8,col);}});
+    for(let i=0;i<=n;i++){const u=(horiz?w:h)*i/n;const px=horiz?x+u:(f==='E'?x+w+VO*.92:x-VO*.92),py=horiz?(f==='S'?y+h+VO*.92:y-VO*.92):y+u;line3(px,py,0,px,py,z,.8,col);}});
 }
 function verandah(x,y,w,h,z,col){
+  if(VO<.3)return;
   visWalls().forEach(f=>{
-    const q={S:[[x,y+h,z],[x+w,y+h,z],[x+w,y+h+2.6,z-.7],[x,y+h+2.6,z-.7]],N:[[x,y,z],[x+w,y,z],[x+w,y-2.6,z-.7],[x,y-2.6,z-.7]],
-      E:[[x+w,y,z],[x+w,y+h,z],[x+w+2.6,y+h,z-.7],[x+w+2.6,y,z-.7]],W:[[x,y,z],[x,y+h,z],[x-2.6,y+h,z-.7],[x-2.6,y,z-.7]]}[f];
+    const q={S:[[x,y+h,z],[x+w,y+h,z],[x+w,y+h+VO,z-.7],[x,y+h+VO,z-.7]],N:[[x,y,z],[x+w,y,z],[x+w,y-VO,z-.7],[x,y-VO,z-.7]],
+      E:[[x+w,y,z],[x+w,y+h,z],[x+w+VO,y+h,z-.7],[x+w+VO,y,z-.7]],W:[[x,y,z],[x,y+h,z],[x-VO,y+h,z-.7],[x-VO,y,z-.7]]}[f];
     polyP(q,shade(col,kN(NORM[f][0]*.4,NORM[f][1]*.4,.9)));});
 }
 function arches(x,y,w,h,z0,z1,n,col){
@@ -134,10 +185,10 @@ M.cicerellos=(x,y,w,h,o,s)=>{
   box(x,y,w,h,H,'#1f4e79','#f3f1ea');band(x,y,w,h,H-1.4,H,'#1d5f9a');
   if(FINE())windows(x,y,w,h,1.4,H-2,Math.max(3,Math.round(w/6)),1,9);
   /* sweeping blue awning and timber deck on the harbour side */
-  const dx=sg>0?x+w:x-10;
-  box(dx,y+2,10,h-4,.7,'#a7835a','#8b6b46',false);
-  const ax=sg>0?[[x+w,y,H-1],[x+w,y+h,H-1],[x+w+6,y+h,H-2.6],[x+w+6,y,H-2.6]]:[[x,y,H-1],[x,y+h,H-1],[x-6,y+h,H-2.6],[x-6,y,H-2.6]];
-  polyP(ax,shade('#1d5f9a',kN(sg*.4,0,.9)));
+  const ext=o.ext===undefined?10:o.ext,dx=sg>0?x+w:x-ext;
+  if(ext>.5)box(dx,y+2,ext,h-4,.7,'#a7835a','#8b6b46',false);
+  const aw=Math.min(6,ext),ax=sg>0?[[x+w,y,H-1],[x+w,y+h,H-1],[x+w+aw,y+h,H-2.6],[x+w+aw,y,H-2.6]]:[[x,y,H-1],[x,y+h,H-1],[x-aw,y+h,H-2.6],[x-aw,y,H-2.6]];
+  if(aw>.5)polyP(ax,shade('#1d5f9a',kN(sg*.4,0,.9)));
   for(let k=0;k<6;k++){const ux=dx+2+(k%2)*4.5,uy=y+4+Math.floor(k/2)*Math.max(4,(h-8)/2);cyl(ux,uy,1.7,2.6,['#e8503e','#f2b53a','#1d5f9a'][k%3],'#e9e6dc');}
   lamp(x+w/2,y+h/2,H,50,'warm',.5);
 };
@@ -207,7 +258,7 @@ M.rainbow=(x,y,w,h,o,s)=>{
 /* ---------- registry ---------- */
 function reg(b,type,spec,lbl,jump){
   if(!b)return null;b.skip=true;
-  const o=orient(b);const L={b,o,type,spec:spec||{},r:hyp(o.w,o.h)/2+30};
+  const o=orient(b);fitRect(b,o);o.ov=(type==='pub'||type==='creatures')?clearOver(o,2.6):0;if(type==='cicerellos'){o.ext=clearReach(o,fsign(o,-900,990),10);}const L={b,o,type,spec:spec||{},r:hyp(o.w,o.h)/2+30};
   L3.push(L);
   if(lbl)labels.push([lbl,o.ox,o.oy,spec&&spec.lz||(spec&&spec.th)||20]);
   if(jump)jumps.push([jump,o.ox,o.oy,2]);
@@ -296,7 +347,7 @@ function drawWheel(t){
 function draw(L){
   const o=L.o,fn=M[L.type];
   if(cam.z<.16){box(o.ox-o.w/2,o.oy-o.h/2,o.w,o.h,L.spec.H||12,'#ccc','#ddd');return;}
-  withFrame(o.ox,o.oy,o.a,()=>fn(o.ox-o.w/2,o.oy-o.h/2,o.w,o.h,o,L.spec));
+  VO=o.ov===undefined?2.6:o.ov;withFrame(o.ox,o.oy,o.a,()=>fn(o.ox-o.w/2,o.oy-o.h/2,o.w,o.h,o,L.spec));
 }
 function items(layer,it,vis){
   L3.forEach(L=>{const o=L.o;if(lay(o.ox,o.oy)!==layer)return;

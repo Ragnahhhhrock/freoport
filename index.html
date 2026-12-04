@@ -1153,6 +1153,8 @@ function drawGroundStatic(t){
   // clear edges on every land-use area
   ctx.lineJoin='round';ctx.strokeStyle='rgba(20,22,20,.38)';ctx.lineWidth=Math.max(.7,1.1*cam.z);
   ['ind','sand','park','wood','pitch','lot','plat'].forEach(k=>{ctx.beginPath();LAYERS[k].forEach(o=>{if(inV(o,VIS))pth(o.f,true);});ctx.stroke();});
+  /* building footing outline: drawn here, under the water, roads and rail, so it can never paint over them */
+  if(cam.z>.25){ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=gcol('#9a968a');ctx.lineWidth=Math.max(1,4*cam.z*1.1);ctx.beginPath();BLD.forEach(b=>{if(inV(b,VIS))pth(b.f,true);});ctx.stroke();ctx.lineCap='butt';}
   // shoreline foam
   // harbour, river and basin water
   ctx.fillStyle=g;LAYERS.water.forEach(o=>{if(!inV(o,VIS))return;ctx.beginPath();pth(o.f,true);ctx.fill();});
@@ -1181,7 +1183,6 @@ function drawGroundStatic(t){
   if(cam.z>.55){ctx.lineCap='butt';strokeL(LAYERS.rail,'#b9b4a8',3.4,null,0);ctx.lineWidth=Math.max(.5,1.4*cam.z);strokeL(LAYERS.rail,'#585148',2.2);}
   if(cam.z>1){const kc=shade('#d8d38a',env.kG);ctx.setLineDash([8*cam.z,10*cam.z]);strokeL(LAYERS.road,kc,.5,o=>o.c>=3,1);ctx.setLineDash([]);}
   // paved setback round every building: a clear gap between structures and roads, rail and land-use edges
-  if(cam.z>.25){ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=gcol('#9a968a');ctx.lineWidth=Math.max(1,4*cam.z*1.1);ctx.beginPath();BLD.forEach(b=>{if(inV(b,VIS))pth(b.f,true);});ctx.stroke();ctx.lineCap='butt';}
   // moles, groynes, piers
   LAYERS.mole.forEach(o=>{if(!inV(o,VIS))return;
     if(o.closed){ctx.fillStyle=gcol('#9d9b92');ctx.beginPath();pth(o.f,true);ctx.fill();ctx.setLineDash([3.2*cam.z,2.2*cam.z]);ctx.strokeStyle=gcol('#7b7973');ctx.lineWidth=Math.max(1.2,5*cam.z);ctx.beginPath();pth(o.f,true);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle=gcol('#a6a49c');ctx.lineWidth=Math.max(.8,2*cam.z);ctx.beginPath();pth(o.f,true);ctx.stroke();}

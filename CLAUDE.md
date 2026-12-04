@@ -8,3 +8,4 @@
   3. Commit the change, the post and the generated files together and push.
 - The permalink is generated from the post `title` (`/blog/<title-slug>/`), not the filename; the filename slug is only the image folder name. Blog index is paginated at 10 posts per page (`/blog/page/N/`) with category pill filters (`/blog/category/<cat>/`). Never rename a published post's title without adding its old slug to `tools/legacy-slugs.json`.
 - Blog lives at `/blog/` and is linked from the Blog pill on the model and the nav on About and blog pages.
+- **Hard rule: boundaries.** No structure (building, landmark model, verandah, tank, stack) may overlap a road, the rail line, the water or the open sea. Footprints are clipped in `geo.js` (see `tools/footprints/`), and landmark models are fitted inside their footprint in `landmarks.js`. Check this for every new or moved structure.

@@ -1,0 +1,15 @@
+const L=require('./lib');const {GEO}=L.loadGEO();
+const margin=+process.argv[2]||0;const O=L.buildObstacles(GEO,margin);
+const rows=[];
+GEO.bld.forEach((b,i)=>{const f=b[2];const P=[L.toPath(f)];const A=Math.abs(L.pathArea(P[0]));if(A<1)return;
+  const bb=L.bbox(f);
+  const rp=[].concat(...L.near(O.roadG,bb).map(o=>o.paths)),lp=[].concat(...L.near(O.railG,bb).map(o=>o.paths));
+  const road=rp.length?L.areaAbs(L.inter(P,L.union(rp))):0,rail=lp.length?L.areaAbs(L.inter(P,L.union(lp))):0;
+  const off=L.areaAbs(L.diff(P,O.ground));
+  rows.push({i,name:b[0],h:b[1],A,road,rail,off});});
+const bad=rows.filter(r=>r.road>.05||r.rail>.05||r.off>.05);
+console.log('buildings',rows.length,'overlapping something',bad.length,'| road',rows.filter(r=>r.road>.05).length,'rail',rows.filter(r=>r.rail>.05).length,'off-ground',rows.filter(r=>r.off>.05).length);
+bad.sort((a,b)=>(b.road+b.rail+b.off)/b.A-(a.road+a.rail+a.off)/a.A);
+bad.slice(0,30).forEach(r=>console.log(r.i,JSON.stringify(r.name),'h'+r.h,'A='+r.A.toFixed(0),'road='+r.road.toFixed(0),'rail='+r.rail.toFixed(0),'off='+r.off.toFixed(0)));
+require('fs').writeFileSync('audit-'+margin+'.json',JSON.stringify(rows));
+const t=GEO.bld.map((b,i)=>[b,i]).filter(([b])=>/Tradewinds/.test(b[0]));t.forEach(([b,i])=>console.log('TRADEWINDS',i,JSON.stringify(rows.find(r=>r.i===i))));
