@@ -2,6 +2,7 @@
 title: Traffic on the roads around the port
 date: 2026-12-04
 type: feature
+category: Roads & Traffic
 summary: Cars, vans, buses and trucks now drive the streets of Fremantle and North Fremantle, over the bridges and past the port gates, with headlights after dark.
 image: /blog/img/road-traffic/day.jpg
 ---

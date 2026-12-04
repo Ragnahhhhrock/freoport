@@ -2,6 +2,7 @@
 title: Anglers on the North Mole
 date: 2026-12-04
 type: feature
+category: Scenery
 summary: Small figures now fish off the west side of the North Mole rocks, as they do in real life.
 image: /blog/img/anglers-on-the-north-mole/anglers.jpg
 ---

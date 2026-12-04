@@ -2,6 +2,7 @@
 title: Fremantle town landmarks added to the model
 date: 2026-12-04
 type: feature
+category: Scenery
 summary: Hand-built 3D models of the Town Hall, Markets, FOMO, Cicerello's, Little Creatures, pubs, churches, Esplanade pines and a turning Ferris wheel.
 image: /blog/img/fremantle-town-landmarks/town-hall.jpg
 ---

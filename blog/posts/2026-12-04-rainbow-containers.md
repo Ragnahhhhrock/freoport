@@ -2,6 +2,7 @@
 title: The Rainbow containers arrive on Beach Reserve
 date: 2026-12-04
 type: feature
+category: Scenery
 summary: Marcus Canning's Rainbow (the Containbow), nine painted sea containers joined into an arch, now stands beside Canning Highway on the map.
 image: /blog/img/rainbow-containers/arch.jpg
 ---

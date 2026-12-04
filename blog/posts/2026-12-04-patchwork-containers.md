@@ -2,6 +2,7 @@
 title: Patchwork container stacks, with real line markings
 date: 2026-12-04
 type: feature
+category: Port Operations
 summary: Container stacks are no longer colour matched. Every box has its own livery, weathering and, up close, its shipping line name.
 image: /blog/img/patchwork-containers/stacks.jpg
 ---

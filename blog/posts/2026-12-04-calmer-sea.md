@@ -2,6 +2,7 @@
 title: A calmer, more realistic sea
 date: 2026-12-04
 type: update
+category: Sea
 summary: The sea is now drawn by a shader, then toned down to a smooth deep blue with a soft, slow swell.
 image: /blog/img/calmer-sea/calm.jpg
 ---

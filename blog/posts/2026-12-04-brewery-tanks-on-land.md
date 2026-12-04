@@ -2,6 +2,7 @@
 title: Brewery tanks moved out of the harbour
 date: 2026-12-04
 type: fix
+category: Scenery
 summary: The three Gage Roads Brewery tanks were drawn floating in the harbour. They now stand on the quay beside the brewery.
 image: /blog/img/tanks-on-land/after.jpg
 ---

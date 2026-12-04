@@ -2,6 +2,7 @@
 title: Fewer cranes, in two colours, to match the harbourcams
 date: 2026-12-04
 type: update
+category: Port Operations
 summary: North Quay now has three ship-to-shore cranes per berth in two liveries, white-grey in the east and red-orange in the west, and the starting berths follow the 12:10 camera reading.
 image: /blog/img/crane-liveries/cranes.jpg
 ---

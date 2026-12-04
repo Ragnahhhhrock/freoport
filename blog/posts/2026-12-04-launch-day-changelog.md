@@ -2,6 +2,7 @@
 title: Launch day changelog
 date: 2026-12-04
 type: update
+category: Changelog
 summary: Everything added to Freoport since the first commit, from the scale map of Fremantle Port to live sea data and the three Swan River bridges.
 image: /blog/img/launch-day-changelog/map.jpg
 ---

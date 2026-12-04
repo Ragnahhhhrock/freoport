@@ -2,6 +2,7 @@
 title: The port now starts from what the harbourcams show
 date: 2026-12-04
 type: feature
+category: Port Operations
 summary: Ship berths and truck volume are now set from the Fremantle Ports live harbourcams, so the model opens on a quiet port with one container ship working and a vehicle carrier alongside.
 image: /blog/img/webcam-calibration/overview.jpg
 ---

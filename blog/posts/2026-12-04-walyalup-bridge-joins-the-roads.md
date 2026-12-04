@@ -2,6 +2,7 @@
 title: Walyalup Bridge now joins the road network
 date: 2026-12-04
 type: fix
+category: Roads & Traffic
 summary: The new bridge no longer floats between the banks. Both ends ramp down to ground level and meet the roads, as the real bridge does.
 image: /blog/img/walyalup-bridge-joins-the-roads/ramps.jpg
 ---

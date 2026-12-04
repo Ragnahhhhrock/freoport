@@ -2,6 +2,7 @@
 title: A menu you can always reach on phones
 date: 2026-12-04
 type: feature
+category: Interface
 summary: On phones the Menu pill now sits top-left where the browser toolbar can't cover it, and the menu opens as an overlay panel you can close with a tap.
 image: /blog/img/mobile-menu-overlay/open.jpg
 ---
