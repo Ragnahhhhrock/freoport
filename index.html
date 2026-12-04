@@ -391,7 +391,7 @@ function mk(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed
 const blocks=[];
 berths.filter(b=>b.side==='N').forEach(b=>{for(let c=0;c<6;c++)for(let r=0;r<4;r++)blocks.push({b,c,r,x:b.x0+c*46,y:QN-184+r*34,w:38,h:26,tiers:1+Math.floor(Math.random()*4),cols:[0,1,2,3].map(()=>PAL[Math.floor(Math.random()*PAL.length)])});});
 /* ================= static scene: real geometry from OpenStreetMap, 1 unit = 1 m ================= */
-const TL=QN-222,GX=40;
+const TL=QN-258,GX=40; // truck lane sits on a line that is clear of every OSM building
 const polyArea=f=>{let a=0;const n=f.length/2;for(let i=0;i<n;i++){const j=(i+1)%n;a+=f[2*i]*f[2*j+1]-f[2*j]*f[2*i+1];}return a/2;};
 const bb4=f=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<f.length;i+=2){const x=f[i],y=f[i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}return[x0,y0,x1,y1];};
 const mkF=(f,ex)=>{const b=bb4(f);return Object.assign({f,x0:b[0],y0:b[1],x1:b[2],y1:b[3]},ex||{});};
@@ -426,23 +426,31 @@ const BLD=[];
     BLD.push({p,h:b[1],wall:c[0],roof:c[1],cx:sx/n,cy:sy/n,x0:bx[0],y0:bx[1],x1:bx[2],y1:bx[3],cw:ar>0,lit:R()<.5,n:name,area});
   });
 })();
+/* ---- no simulated road, stack, car or pole may sit inside a real building footprint ---- */
+const inBld=(x,y)=>{for(let i=0;i<BLD.length;i++){const b=BLD[i];if(x<b.x0||x>b.x1||y<b.y0||y>b.y1)continue;const p=b.p,n=p.length;let c=false;for(let a=0,j=n-1;a<n;j=a++){const xi=p[a][0],yi=p[a][1],xj=p[j][0],yj=p[j][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}if(c)return true;}return false;};
+const rectInBld=(x,y,w,h,pad)=>{pad=pad||0;x-=pad;y-=pad;w+=2*pad;h+=2*pad;for(let i=0;i<BLD.length;i++){const b=BLD[i];if(b.x1<x||b.x0>x+w||b.y1<y||b.y0>y+h)continue;
+  for(let yy=y;yy<=y+h+.01;yy+=Math.max(2,h/6))for(let xx=x;xx<=x+w+.01;xx+=Math.max(2,w/10))if(inBld(xx,yy))return true;
+  for(const q of b.p)if(q[0]>=x&&q[0]<=x+w&&q[1]>=y&&q[1]<=y+h)return true;}return false;};
+const segInBld=(x0,y0,x1,y1,pad)=>{const L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(L/2));for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,y=y0+(y1-y0)*k/n;for(const o of[[0,0],[pad,0],[-pad,0],[0,pad],[0,-pad]])if(inBld(x+o[0],y+o[1]))return true;}return false;};
+for(let i=blocks.length-1;i>=0;i--){const q=blocks[i];if(rectInBld(q.x,q.y,q.w,q.h,2))blocks.splice(i,1);else q.noTruck=segInBld(q.x+42,TL,q.x+42,q.y+q.h/2,4);}
 const tanks=[];
 GEO.tank.forEach(f=>{const b=bb4(f);tanks.push({x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,r:Math.max(4,(b[2]-b[0])/2),z:18});});
 (function(){const g=LK('Gage Roads Brew Co',[-343,290,106,60]);for(let i=0;i<3;i++)tanks.push({x:g[0]-16+i*16,y:g[1]-g[3]/2-8,r:5.5,z:12});})();
 /* ---- trees in parks and woods ---- */
 const trees=[];
 (function(){const R=mk(31);LAYERS.park.concat(LAYERS.wood).forEach(L=>{const area=Math.abs(polyArea(L.f)),cnt=Math.min(90,Math.floor(area/450));
-  for(let k=0,got=0;k<cnt*5&&got<cnt;k++){const x=lerp(L.x0,L.x1,R()),y=lerp(L.y0,L.y1,R());if(inPoly(x,y,L.f)){trees.push({x,y,r:4+R()*2.8,h:5+R()*5});got++;}}});})();
+  for(let k=0,got=0;k<cnt*5&&got<cnt;k++){const x=lerp(L.x0,L.x1,R()),y=lerp(L.y0,L.y1,R());if(inPoly(x,y,L.f)&&!inBld(x,y)){trees.push({x,y,r:4+R()*2.8,h:5+R()*5});got++;}}});})();
 /* ---- port lighting, car parks, boats ---- */
 const poles=[];
 for(let x=80;x<=1340;x+=60)poles.push({x,y:QN-6,z:24,r:55,type:'warm'});
 for(let x=80;x<=1340;x+=80)poles.push({x,y:TL+10,z:20,r:48,type:'warm'});
 berths.filter(b=>b.side==='N').forEach(b=>{[b.x0+10,b.x0+270].forEach(x=>poles.push({x,y:QN-200,z:48,r:90,type:'white'}));[QN-150].forEach(y=>poles.push({x:b.x-20,y,z:48,r:90,type:'white'}));});
 for(let x=100;x<=1150;x+=70)poles.push({x,y:QS+6,z:22,r:50,type:'warm'});
+for(let i=poles.length-1;i>=0;i--)if(inBld(poles[i].x,poles[i].y))poles.splice(i,1);
 const lotSlots=[];for(let r=0;r<5;r++)for(let c=0;c<8;c++)lotSlots.push({x:850+c*20,y:376+r*15,car:Math.random()<.55?PAL[Math.floor(Math.random()*PAL.length)]:null,busy:false});
 const xSlots=[];
 (function(){const R=mk(77);let n=0;LAYERS.lot.forEach(L=>{const a=Math.abs(polyArea(L.f));if(a<260||L.x1<-1200||L.x0>2300||L.y0>1700||L.y1<-1100||n>2600)return;
-  for(let x=L.x0+5;x<L.x1-8;x+=13)for(let y=L.y0+5;y<L.y1-8;y+=15)if(inPoly(x+4,y+2,L.f)&&inPoly(x,y,L.f)&&inPoly(x+9,y+5,L.f)){xSlots.push({x,y,car:R()<.6?PAL[Math.floor(R()*PAL.length)]:null});n++;}});})();
+  for(let x=L.x0+5;x<L.x1-8;x+=13)for(let y=L.y0+5;y<L.y1-8;y+=15)if(inPoly(x+4,y+2,L.f)&&inPoly(x,y,L.f)&&inPoly(x+9,y+5,L.f)&&!rectInBld(x,y,9,5,1)){xSlots.push({x,y,car:R()<.6?PAL[Math.floor(R()*PAL.length)]:null});n++;}});})();
 const fishBoats=[];
 (function(){const R=mk(9);GEO.pier.forEach(p=>{if(!/^[A-G] Pier$/.test(p[0]))return;const f=p[1],n=f.length/2;let bi=0,bj=0,bd=0;
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(f[2*i]-f[2*j],f[2*i+1]-f[2*j+1]);if(d>bd){bd=d;bi=i;bj=j;}}
@@ -954,8 +962,8 @@ function drawGroundStatic(t){
   {const a=P(GX,TL),b=P(GX+1310,TL);ctx.setLineDash([8*cam.z,10*cam.z]);ctx.strokeStyle=shade('#d8d38a',env.kG);ctx.lineWidth=Math.max(.6,cam.z);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);}
   rectG(60,QN-10,1293,10,'#74726a');
   if(cam.z>.5)for(let x=80;x<=1340;x+=30)box(x,QN-3,1.6,1.6,1.8,'#2a2d30','#1c1e20',false);
-  rectG(77,QS,1088,10,'#74726a');
-  if(cam.z>.5)for(let x=100;x<=1150;x+=30)box(x,QS+3,1.6,1.6,1.8,'#2a2d30','#1c1e20',false);
+  for(let x=77;x<1165;x+=8)if(!rectInBld(x,QS,8,10,0))rectG(x,QS,8.4,10,'#74726a');
+  if(cam.z>.5)for(let x=100;x<=1150;x+=30)if(!inBld(x,QS+3))box(x,QS+3,1.6,1.6,1.8,'#2a2d30','#1c1e20',false);
   // roads and rail (drawn after water so bridges survive)
   const rw=[0,5,7,11,15,18];
   for(let c=1;c<=5;c++){ctx.lineCap='butt';strokeL(LAYERS.road,'#2d3034',rw[c],o=>o.c===c);}
@@ -1190,7 +1198,7 @@ function update(dt){
 function spawnTruck(){
   const act=berths.filter(x=>x.side==='N'&&x.ship&&x.ship.state==='work');if(!act.length)return;
   const bb=act[Math.floor(Math.random()*act.length)];
-  const bl=blocks.filter(q=>q.b===bb),t=bl[Math.floor(Math.random()*bl.length)],ax=t.x+42;
+  const bl=blocks.filter(q=>q.b===bb&&!q.noTruck);if(!bl.length)return;const t=bl[Math.floor(Math.random()*bl.length)],ax=t.x+42;
   trucks.push({x:GX,y:TL,route:[[ax,TL],[ax,t.y+t.h/2]],i:0,state:'in',loaded:Math.random()<.5,box:PAL[Math.floor(Math.random()*PAL.length)],dx:1,dy:0,wait:0,bl:t,sp:rnd(34,46),cab:['#e9edf0','#d9a21b','#3f6e9a','#c8402f'][Math.floor(Math.random()*4)]});
 }
 function updTruck(t,dt){
