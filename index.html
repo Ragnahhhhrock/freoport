@@ -839,26 +839,75 @@ function drawFerry(x,y){
   box(x-L/2+3,y-1.2,2.6,2.4,13,'#2f7fc1','#2f7fc1',false,10.2);
   lamp(x,y,11,28,'warm',.7);lamp(x-L/2+4,y,14,8,'red',1);
 }
-function drawRailBridge(){
-  for(let y=484;y<552;y+=14)box(1595,y,10,3.5,5,'#a3a39c','#8c8c85',false);
-  box(1593,472,14,88,7,'#8d8f8c','#70726f',true,5);
-  [-3.4,-1.2,1.2,3.4].forEach(o=>line3(1600+o,472,7,1600+o,560,7,.7,shade('#c9c4b8',env.kT)));
-  for(let y=476;y<560;y+=12){line3(1593,y,7,1593,y,13,.5,'#7c848a');line3(1607,y,7,1607,y,13,.5,'#7c848a');}
-  line3(1600,472,13,1600,560,13,.5,'#9aa2a8');
-}
-function drawTrafficBridge(){
-  const tim=shade('#5c4632',env.kS);
-  for(let y=482;y<552;y+=5){if(y>508&&y<524)continue;line3(1713.5,y,0,1713.5,y,5,.9,tim);line3(1726.5,y,0,1726.5,y,5,.9,tim);line3(1720,y,0,1720,y,5,.9,tim);}
-  box(1712,476,16,80,6.5,'#3a3d40','#6b5540',true,4.6);
-  line3(1720,476,6.5,1720,556,6.5,.5,shade('#d8d38a',env.kT*.8));
-  line3(1712,476,8.5,1712,556,8.5,.6,'#e4e0d2');line3(1728,476,8.5,1728,556,8.5,.6,'#e4e0d2');
-  for(let y=486;y<556;y+=22){line3(1712,y,6.5,1712,y,16,.6,'#7c848a');lamp(1712,y,16,36,'warm',.7);}
-}
+/* ================= bridges =================
+   Positions are taken from the OSM geometry (river crossings in the harbour frame). Dimensions are from Main Roads WA, Engineers Australia
+   Heritage and the Heritage Council of WA. "est." marks values that are not published and are estimated from photos. Units: metres. */
+function onAxis(S,N,fn){const cx=(S[0]+N[0])/2,cy=(S[1]+N[1])/2,L=Math.hypot(N[0]-S[0],N[1]-S[1]),a=Math.atan2(N[1]-S[1],N[0]-S[0]);withFrame(cx,cy,a,()=>fn(cx-L/2,cy,L));}
+function deckShadow(x,y,w,h,z0,z1){if(env.shA<.02)return;const a=env.shV,pts=[];[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].forEach(p=>{pts.push([p[0]+a[0]*z0,p[1]+a[1]*z0],[p[0]+a[0]*z1,p[1]+a[1]*z1]);});poly(hull2(pts),0,'rgba(0,0,0,'+env.shA.toFixed(2)+')');}
+const lerpA=(a,b,t)=>a+(b-a)*t;
+/* Stirling Bridge (1974): 7 continuous spans 23.8/81.4/75.3/69.2/63.1/54.9/47.2 m = 415 m, twin post-tensioned segmental box beams,
+   depth 3.4 m at the south abutment tapering to 1.8 m at the north, soffit clearance falling south to north (est. 12.5 m to 7.5 m). 4 lanes + walkway. */
+const STIR={S:[2069.4,854.8],N:[2104.6,441.3],piers:[23.8,105.2,180.5,249.7,312.8,367.7],W:19.5};
 function drawStirlingBridge(){
-  [500,518,536].forEach(y=>box(1956,y,8,4,8,'#b9b9b2','#a2a29b',false));
-  box(1951,484,18,68,10.5,'#3a3d40','#c2c2bb',true,8);
-  line3(1960,484,10.5,1960,552,10.5,.5,shade('#e8e8e0',env.kT*.8));
-  for(let y=492;y<552;y+=26){line3(1951,y,10.5,1951,y,20,.6,'#7c848a');lamp(1951,y,20,36,'warm',.7);}
+  const {S,N,piers,W}=STIR;
+  onAxis(S,N,(x0,y0,L)=>{
+    const sof=u=>lerpA(12.5,7.5,u/L),dep=u=>lerpA(3.4,1.8,u/L),top=u=>sof(u)+dep(u),rock='#bdbab1',rockF='#9f9c93';
+    deckShadow(x0,y0-W/2,L,W,sof(L/2),top(L/2));
+    piers.forEach(u=>[-4.6,4.6].forEach(v=>box(x0+u-1.4,y0+v-1.1,2.8,2.2,sof(u),rock,rockF,false,-1)));
+    const n=Math.ceil(L/6);
+    for(let i=0;i<n;i++){const u=i*L/n,w=L/n+.15,m=u+w/2;
+      box(x0+u,y0-W/2,w,W/2-.25,top(m),'#4d5053','#aeaba2',false,sof(m));
+      box(x0+u,y0+.25,w,W/2-.25,top(m),'#4d5053','#aeaba2',false,sof(m));}
+    const ts=top(L/2);
+    poly([[x0,y0-W/2+.5],[x0+L,y0-W/2+.5],[x0+L,y0-W/2+2.1],[x0,y0-W/2+2.1]].map(p=>[p[0],p[1]]),ts-.2,shade('#b8b4a6',env.kT));
+    line3(x0,y0,top(0)+.08,x0+L,y0,top(L)+.08,.5,shade('#e8e8e0',env.kT*.8));
+    [-1,1].forEach(s=>line3(x0,y0+s*(W/2-.2),top(0)+.9,x0+L,y0+s*(W/2-.2),top(L)+.9,.7,'#d7d4cb'));
+    for(let u=20;u<L-10;u+=30)[-1,1].forEach(s=>{line3(x0+u,y0+s*(W/2-.4),top(u),x0+u,y0+s*(W/2-.4),top(u)+9,.6,'#7c848a');lamp(x0+u,y0+s*(W/2-.4),top(u)+9,34,'warm',.7);});
+  });
+}
+/* Walyalup Bridge (new Fremantle Traffic Bridge, opened 2026): Australia's first extradosed bridge, on the 1939 alignment. 219 m overall,
+   4 lanes, shared paths up to 4 m each side, two pylons ~38 m high in the river with 8 stay cables each, 9 m navigation clearance.
+   Span split 55/113/55 m, deck width 26 m and the central cable plane are est. */
+const WALY={S:[1708.8,578.4],N:[1728.2,355.6],L:223,W:26,piers:[55,168]};
+function drawTrafficBridge(){
+  const {S,N,W,piers}=WALY;
+  onAxis(S,N,(x0,y0,L)=>{
+    const top=u=>u<piers[0]?lerpA(7,11.2,u/piers[0]):u>piers[1]?lerpA(11.2,7,(u-piers[1])/(L-piers[1])):11.2,dep=u=>(u>piers[0]-14&&u<piers[1]+14)?2.1:1.6,conc='#d9d7d0',concF='#b9b6ad';
+    deckShadow(x0,y0-W/2,L,W,top(L/2)-dep(L/2),top(L/2));
+    piers.forEach(u=>box(x0+u-3.5,y0-3.2,7,6.4,top(u)-dep(u),'#bfbcb3','#a09d94',false,-1));
+    const n=Math.ceil(L/5);
+    for(let i=0;i<n;i++){const u=i*L/n,w=L/n+.15,m=u+w/2;box(x0+u,y0-W/2,w,W,top(m),'#8f8d88','#b9b6ad',false,top(m)-dep(m));}
+    const ts=m=>top(m)+.06;
+    for(let i=0;i<n;i++){const u=i*L/n,w=L/n+.2,m=u+w/2,z=ts(m);
+      poly([[x0+u,y0-W/2+.7],[x0+u+w,y0-W/2+.7],[x0+u+w,y0-W/2+4.7],[x0+u,y0-W/2+4.7]],z,shade('#c9c3b5',env.kT));
+      poly([[x0+u,y0+W/2-4.7],[x0+u+w,y0+W/2-4.7],[x0+u+w,y0+W/2-.7],[x0+u,y0+W/2-.7]],z,shade('#c9c3b5',env.kT));
+      poly([[x0+u,y0-W/2+5],[x0+u+w,y0-W/2+5],[x0+u+w,y0+W/2-5],[x0+u,y0+W/2-5]],z,shade('#34373a',env.kT));}
+    line3(x0,y0,top(0)+.1,x0+L,y0,top(L)+.1,.5,shade('#d8d38a',env.kT*.8));
+    [-1,1].forEach(s=>{line3(x0,y0+s*(W/2-.3),top(0)+1.2,x0+L,y0+s*(W/2-.3),top(L)+1.2,.9,'#e4e2da');});
+    [-1,1].forEach(s=>{for(let u=12;u<L-6;u+=24){lamp(x0+u,y0+s*(W/2-.5),top(u)+8,32,'warm',.7);line3(x0+u,y0+s*(W/2-.5),top(u),x0+u,y0+s*(W/2-.5),top(u)+8,.5,'#7c848a');}});
+    piers.forEach(u=>{
+      box(x0+u-2.6,y0-1.7,5.2,3.4,24,conc,concF,false,top(u));
+      box(x0+u-1.8,y0-1.2,3.6,2.4,38,conc,concF,false,24);
+      [-1,1].forEach(s=>[0,1,2,3].forEach(k=>{const du=13+k*11,zt=36-k*1.4;line3(x0+u,y0,zt,x0+u+s*du,y0,top(u+s*du)+.5,1.1,'#ecebe4');}));
+    });
+    lamp(x0+piers[0],y0,38.5,10,'red',1);lamp(x0+piers[1],y0,38.5,10,'red',1);
+  });
+}
+/* Fremantle Railway Bridge (1964, steel and concrete): 8 m clearance, twin electrified tracks. Span split 22/22/22/43/22/22/22 m and deck details are est. */
+const RAILB={S:[1494.1,429.7],N:[1657.0,319.3],A:12,spans:[22,22,22,43,22,22,22],W:11};
+function drawRailBridge(){
+  const {S,N,A,spans,W}=RAILB;
+  onAxis(S,N,(x0,y0,L)=>{
+    const zt=9.4,sof=8,pu=[];let c=A;spans.forEach((s,i)=>{c+=s;if(i<spans.length-1)pu.push(c);});
+    deckShadow(x0,y0-W/2,L,W,sof,zt);
+    pu.forEach(u=>box(x0+u-1,y0-3.2,2,6.4,sof,'#8d8f8c','#70726f',false,-1));
+    box(x0,y0-W/2,L,W,zt,'#7a7c79','#5f6160',false,sof);
+    poly([[x0,y0-W/2+.7],[x0+L,y0-W/2+.7],[x0+L,y0+W/2-.7],[x0,y0+W/2-.7]],zt+.05,shade('#6e6a62',env.kT));
+    [-2.4,2.4].forEach(v=>{[-.72,.72].forEach(o=>line3(x0,y0+v+o,zt+.15,x0+L,y0+v+o,zt+.15,.45,shade('#c9c4b8',env.kT)));});
+    [-1,1].forEach(s=>line3(x0,y0+s*(W/2-.3),zt+1.1,x0+L,y0+s*(W/2-.3),zt+1.1,.6,'#9aa2a8'));
+    for(let u=A;u<L-A+1;u+=22){[-1,1].forEach(s=>line3(x0+u,y0+s*(W/2-.2),zt,x0+u,y0+s*(W/2-.2),zt+7.5,.7,'#7c848a'));line3(x0+u,y0-W/2+.2,zt+7.2,x0+u,y0+W/2-.2,zt+7.2,.5,'#7c848a');}
+    [-2.4,2.4].forEach(v=>line3(x0,y0+v,zt+6.2,x0+L,y0+v,zt+6.2,.4,shade('#2a2d30',env.kT)));
+  });
 }
 /* ================= ground ================= */
 let VIS=[0,0,0,0];
@@ -1270,6 +1319,7 @@ function draw(t){
   if(train&&FREIGHT){const q=routeXY(FREIGHT,Math.max(0,train.x-train.n*15));add(1,depth(q[0],q[1]),drawTrain);}
   add(1,depth(-1280,-845),()=>drawLight(-1280,-845,'#c8322a','#a02720','red',(t%2)<1.5));
   add(3,depth(-976,-150),()=>drawLight(-976,-150,'#2f8f55','#257244','green',true));
+  [[RAILB,drawRailBridge],[WALY,drawTrafficBridge],[STIR,drawStirlingBridge]].forEach(([g,fn])=>{const cx=(g.S[0]+g.N[0])/2,cy=(g.S[1]+g.N[1])/2;if(inV({x0:cx-130,x1:cx+130,y0:cy-130,y1:cy+130},VIS))add(3,depth(cx,cy),fn);});
   add(3,depth(-534,250),drawSub);add(1,depth(-420,-530),()=>drawFerry(-420,-530));
   if(PASS){const q=routeXY(PASS,PASS.ps);add(3,depth(q[0],q[1]),drawPTrain);}
   (sgn>0?[1,2,3]:[3,2,1]).forEach(L=>{if(L!==2)blit(C[L]);items.filter(i=>i.l===L).sort((a,b)=>a.k-b.k).forEach(i=>i.f());});

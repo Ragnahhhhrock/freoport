@@ -15,3 +15,7 @@ Wind speed, direction and gusts come from the Open-Meteo forecast API (refreshed
 - Tide shows in the Sea state panel (with a 24 hour curve) and in the wet band on the quay walls.
 - Water colour comes from a depth map built once from the shoreline: turquoise shallows, deep ocean blue, murky green in the harbour.
 
+
+## Bridges
+
+The three Swan River crossings are drawn in 3D at their OSM positions: Fremantle Railway Bridge (1964), Walyalup Bridge (the new extradosed Fremantle Traffic Bridge, opened 2026) and Stirling Bridge (1974). Stirling Bridge spans, the Walyalup overall length, pylon height, lane layout and clearances come from Main Roads WA, Engineers Australia Heritage and the Heritage Council of WA. Span splits for the Walyalup and rail bridges, deck widths and the Stirling soffit heights are estimated because they are not published.
