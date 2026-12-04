@@ -996,24 +996,100 @@ function drawLight(x,y,col,dk,glow,on){
   box(x-1,y+3.2,2,1,6,'#2a2420','#1e1a17',false,1.6);
   if(on){lamp(x,y,28,80,glow,1.5);lamp(x,y,28,20,glow,1.6);}
 }
+/* HMAS Ovens (Oberon class, 1967) on the WWII slipway beside the WA Maritime Museum. Rebuilt from museum photos and the Oberon general
+   arrangement drawings: hull is a swept superellipse section, bow flared and raised (hauled out on its cradle), fin 52% of the way aft of the bow
+   with the forward hydroplanes ahead of it, white casing hut on the deck, cruciform stern planes and twin screws, depth marks forward of the fin.
+   Scaled to 74 m (real boat 90 m) so the whole hull stays on the slipway. Stern points to the harbour. */
+const SUBX=-530,SUBYB=280.5,SUBL=56,SUBHB=3.0,SUBHS=.85;let SUBG=null;
+function buildSub(){
+  const Q=[],X0=SUBX,L=SUBL,YB=SUBYB,yy=t=>YB-t*L,E=.8;
+  const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
+  const HS=SUBHS,keel=t=>1.3+HS*(6.4*Math.pow(Math.max(0,1-t/.21),2.2)+1.0*Math.pow(Math.max(0,(t-.86)/.14),2));
+  const top=t=>1.3+HS*(5.1+6.2*Math.pow(Math.max(0,1-t/.17),2)-1.7*Math.pow(Math.max(0,(t-.8)/.2),1.5));
+  const HB=SUBHB,hb=t=>t<.06?HB*Math.sqrt(Math.max(0,1-Math.pow((.06-t)/.06,2))):t<.7?HB:HB*(1-.88*Math.pow((t-.7)/.3,1.7));
+  const sg=v=>v<0?-1:1;
+  const g=(t,f)=>{const c=Math.cos(f),s=Math.sin(f),zk=keel(t),zt=top(t),zc=(zk+zt)/2,hh=(zt-zk)/2;
+    return[X0+hb(t)*sg(c)*Math.pow(Math.abs(c),E),yy(t),zc+hh*sg(s)*Math.pow(Math.abs(s),E)];};
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const nrm=v=>{const m=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/m,v[1]/m,v[2]/m];};
+  const cen=p=>[p.reduce((q,v)=>q+v[0],0)/p.length,p.reduce((q,v)=>q+v[1],0)/p.length,p.reduce((q,v)=>q+v[2],0)/p.length];
+  const hash=(i,j)=>{const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x);};
+  const quad=(p,col,out,dbl)=>{ // p: 3-4 points; out: a point the normal must face away from
+    let n=nrm(cr(sub(p[1],p[0]),sub(p[p.length-1],p[0]))),c=cen(p);
+    if(out&&(c[0]-out[0])*n[0]+(c[1]-out[1])*n[1]+(c[2]-out[2])*n[2]<0)n=n.map(v=>-v);
+    Q.push({p,col,n:dbl?null:n,nz:dbl?1:0,c,dbl});};
+  const HULL='#2a2e32',HULL2='#3b4146';
+  const N=60,M=26;
+  for(let i=0;i<N;i++){const t0=i/N,t1=(i+1)/N,tm=(t0+t1)/2,zc=(keel(tm)+top(tm))/2;
+    for(let j=0;j<M;j++){const f0=j/M*Math.PI*2,f1=(j+1)/M*Math.PI*2;
+      const p=[g(t0,f0),g(t0,f1),g(t1,f1),g(t1,f0)];
+      if(Math.hypot(p[0][0]-p[1][0],p[0][2]-p[1][2])+Math.hypot(p[0][1]-p[3][1],p[0][0]-p[3][0])<.02)continue;
+      const col=mix(HULL,HULL2,hash(i,j)*.1+(tm<.2&&Math.sin((f0+f1)/2)<0?.12:0));
+      quad(p,col,[X0,yy(tm),zc]);}}
+  // box helper for the hut and keel blocks (all six sides, sorted with the rest)
+  const addBox=(x0,x1,y0,y1,z0,z1,col)=>{const c=[(x0+x1)/2,(y0+y1)/2,(z0+z1)/2],P8=(x,y,z)=>[x,y,z];
+    [[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],
+     [[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1]],[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]].forEach(p=>quad(p,col,c));};
+  // fin: sloped leading edge, thin section, 4.9 m above the casing
+  const tf0=.455,tf1=.585,yF=yy(tf0),yR=yy(tf1),zf=top(.52)-.5,fh=4.8;
+  const prof=[[yF,zf],[yF-2.3,zf+fh],[yR+.5,zf+fh],[yR,zf]];
+  [[-1.3,1],[1.3,-1]].forEach(([xo,sd])=>quad(prof.map(q=>[X0+xo,q[0],q[1]]),HULL2,[X0+xo*3,(yF+yR)/2,zf+2]));
+  quad([[X0-1.3,yF-2.6,zf+fh],[X0+1.3,yF-2.6,zf+fh],[X0+1.3,yR+.6,zf+fh],[X0-1.3,yR+.6,zf+fh]],'#454b50',[X0,(yF+yR)/2,0]);
+  quad([[X0-1.3,yF,zf],[X0+1.3,yF,zf],[X0+1.3,yF-2.6,zf+fh],[X0-1.3,yF-2.6,zf+fh]],HULL,[X0,yF+9,zf+2]);
+  quad([[X0-1.3,yR,zf],[X0+1.3,yR,zf],[X0+1.3,yR+.6,zf+fh],[X0-1.3,yR+.6,zf+fh]],HULL,[X0,yR-9,zf+2]);
+  // forward hydroplanes (thin plates, both sides) just ahead of the fin
+  const yp=yy(.36),zp=top(.36)-1.9;
+  [-1,1].forEach(s=>{quad([[X0+s*2.7,yp+1.5,zp],[X0+s*5.7,yp+.9,zp+.3],[X0+s*5.7,yp-.4,zp+.3],[X0+s*2.7,yp-1.6,zp]],'#2f3438',null,true);
+    quad([[X0+s*2.7,yp+1.5,zp-.3],[X0+s*5.7,yp+.9,zp],[X0+s*5.7,yp-.4,zp],[X0+s*2.7,yp-1.6,zp-.3]],'#1d2023',null,true);});
+  // white casing hut on the deck, port side, between the planes and the fin
+  addBox(X0-1.7,X0+.1,yy(.435)-2.4,yy(.435)+2.4,top(.435)-.3,top(.435)+1.3,'#ece9df');
+  // stern: rudder, stern planes
+  const ys=yy(1),zs=(keel(1)+top(1))/2+.2;
+  quad([[X0-.18,ys+4.2,zs+2.4],[X0-.18,ys-.9,zs+2.9],[X0-.18,ys-.9,zs-2.2],[X0-.18,ys+4.2,zs-2.1]],'#2a2e32',[X0+3,ys,zs]);
+  quad([[X0+.18,ys+4.2,zs+2.4],[X0+.18,ys-.9,zs+2.9],[X0+.18,ys-.9,zs-2.2],[X0+.18,ys+4.2,zs-2.1]],'#2a2e32',[X0-3,ys,zs]);
+  [-1,1].forEach(s=>quad([[X0+s*.4,ys+3.6,zs],[X0+s*.4,ys-.7,zs],[X0+s*4.2,ys-.5,zs],[X0+s*4.2,ys+2.0,zs]],'#2f3438',null,true));
+  // twin screws: three-bladed, bronze
+  [-1,1].forEach(s=>{const px=X0+s*2.3,py=ys+.2,pz=zs-.7;
+    for(let b=0;b<3;b++){const a=b*Math.PI*2/3+.5,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(a+.45),sb=Math.sin(a+.45);
+      quad([[px,py,pz],[px+ca*2.3,py+.5,pz+sa*2.3],[px+cb*2.1,py-.3,pz+sb*2.1]],'#7d6137',null,true);}});
+  SUBG={Q,top,keel,hb,yy,g,X0,YB,L,fin:{yF,yR,zf,fh}};
+}
 function drawSub(){
-  // HMAS Ovens (Oberon class) on the WWII slipway beside the WA Maritime Museum, bow to the harbour
-  const x=-534,y0=225,L=50;
-  poly([[x-9,y0-22],[x+9,y0-22],[x+9,y0+L+8],[x-9,y0+L+8]],0,gcol('#6b6a63'));
-  [-4.6,4.6].forEach(o=>line3(x+o,y0-22,0,x+o,y0+L+8,0,.9,shade('#4a463f',env.kG)));
-  for(let yy=y0-20;yy<y0+L+6;yy+=4)line3(x-5.8,yy,0,x+5.8,yy,0,.6,shade('#5d503f',env.kG));
-  [y0+8,y0+27].forEach(yy=>box(x-5.2,yy,10.4,3.2,2.4,'#7a6a58','#65584a',false));
-  shadowRect(x-2.8,y0,5.6,L,9);
-  const d='#272b2e',dk='#181b1d';
-  box(x-2.8,y0+4,5.6,L-9,4.6,d,dk,false,1.4);
-  poly([[x-2.8,y0+4],[x,y0-0.5],[x+2.8,y0+4]],4.6,shade(d,env.kT));
-  poly([[x-2.8,y0+L-5],[x,y0+L],[x+2.8,y0+L-5]],4.6,shade(d,env.kT));
-  box(x-1.5,y0+4,3,L-9,5.6,'#33383c','#22262a',false,4.6);
-  box(x-1.3,y0+17,2.6,10,11,'#2c3033','#1b1e20',false,5.6);
-  line3(x,y0+19,11,x,y0+19,16.5,.7,'#222');line3(x,y0+23,11,x,y0+23,15.5,.6,'#222');
-  box(x-4.6,y0+20,9.2,1.8,8.2,'#23272a','#16191b',false,7.4);
-  box(x-0.5,y0+L-3,1,4,12,'#23272a','#16191b',false,4.6);
-  lamp(x,y0+20,13,46,'white',.6);
+  const x=SUBX;
+  const q0=P(x,254,5),mg=260*cam.z+80;if(q0[0]<-mg||q0[0]>W+mg||q0[1]<-mg||q0[1]>H+mg)return;
+  if(!SUBG)buildSub();
+  const G=SUBG,Y0=223,Y1=282;
+  // slipway: rails and sleepers
+  poly([[x-7,Y0],[x+7,Y0],[x+7,Y1],[x-7,Y1]],0,gcol('#6b6a63'));
+  [-3.6,3.6].forEach(o=>line3(x+o,Y0,0,x+o,Y1,0,.9,shade('#4a463f',env.kG)));
+  for(let yy=Y0+2;yy<Y1-1;yy+=4)line3(x-4.8,yy,0,x+4.8,yy,0,.6,shade('#5d503f',env.kG));
+  shadowRect(x-SUBHB,SUBYB-SUBL,2*SUBHB,SUBL,8);
+  // cradle: longitudinal girders, cross bogies, timber keel blocks under the raised bow, diagonal side props aft
+  [-2.6,1.9].forEach(o=>box(x+o,Y0+2,.7,Y1-Y0-4,1.0,'#6b4a36','#563b2b',false));
+  for(let yy=Y0+4;yy<Y1-3;yy+=7)box(x-3.6,yy,7.2,1.0,.55,'#4a392e','#3b2d24',false);
+  for(let t=.04;t<.5;t+=.07){const yk=G.yy(t);box(x-.7,yk-.6,1.4,1.2,G.keel(t)-.1,'#8a6b45','#6e5436',false);}
+  for(let t=.58;t<.97;t+=.065){const yk=G.yy(t),h=G.hb(t);[-1,1].forEach(s=>line3(x+s*(h*.8),yk,G.keel(t)+1.6,x+s*4.6,yk,.9,.7,shade('#555a5e',env.kG*.9)));}
+  // collect and draw the hull parts back to front
+  const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),d=[VW.s*cp,VW.c*cp,sp],vis=[];
+  for(const q of G.Q){if(q.n&&q.n[0]*d[0]+q.n[1]*d[1]+q.n[2]*d[2]<=0)continue;vis.push([q.c[0]*d[0]+q.c[1]*d[1]+q.c[2]*d[2],q]);}
+  vis.sort((a,b)=>a[0]-b[0]);
+  for(const [,q] of vis){const k=q.dbl?env.amb+.34*env.dirS*Math.max(0,env.sv[2]):kN(q.n[0],q.n[1],q.n[2]);
+    const f=shade(q.col,k);ctx.beginPath();for(let i=0;i<q.p.length;i++){const s=P(q.p[i][0],q.p[i][1],q.p[i][2]);i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]);}
+    ctx.closePath();ctx.fillStyle=f;ctx.fill();ctx.strokeStyle=f;ctx.lineWidth=.7;ctx.stroke();}
+  // markings on the flank facing the camera: red depth marks forward of the fin, plate seams on the flared bow
+  const side=d[0]>=0?1:-1,at=(t,f)=>{const p=G.g(t,f);p[0]=x+(p[0]-x)*1.004;return p;};
+  if(cam.z>.5){
+    for(let j=0;j<32;j++){const f=side>0?-1.25+j*.0782:Math.PI-1.25+j*.0782;if(j%2)continue;
+      const a=at(.215,f),b=at(.215,f+.0782);line3(a[0],a[1],a[2],b[0],b[1],b[2],.7,shade('#b5382d',env.kS));}
+    [-.5,-.15,.2,.55].forEach(sn=>{const f0=side>0?Math.asin(sn):Math.PI-Math.asin(sn);let pr=null;
+      for(let t=.04;t<=.17;t+=.013){const p=at(t,f0);if(pr)line3(pr[0],pr[1],pr[2],p[0],p[1],p[2],.4,'rgba(10,12,14,.55)');pr=p;}});
+  }
+  // periscopes and masts on the fin, flagstaff on the bow, aft ensign staff
+  const fy=G.fin,mx=[[fy.yR+1.6,4.2],[fy.yR+2.6,3.4],[(fy.yF+fy.yR)/2+1,5.2],[(fy.yF+fy.yR)/2-.5,4.4],[fy.yR+4.2,2.8]];
+  mx.forEach((m,i)=>line3(x+(i%2?.5:-.5),m[0],fy.zf+fy.fh,x+(i%2?.5:-.5),m[0],fy.zf+fy.fh+m[1],i===2?.9:.55,'#30363a'));
+  line3(x,G.yy(.05),G.top(.05),x,G.yy(.05),G.top(.05)+3.2,.5,'#8d9498');
+  line3(x,G.yy(.9),G.top(.9),x,G.yy(.9),G.top(.9)+2.6,.5,'#8d9498');
+  lamp(x,G.yy(.5),fy.zf+fy.fh+1,46,'white',.6);lamp(x,G.yy(.9),G.top(.9)+2.6,12,'red',.8);
 }
 function drawFerry(x,y){
   // Rottnest ferry, white catamaran moored at Rous Head
@@ -1749,7 +1825,7 @@ function draw(t){
   add(3,depth(-976,-150),()=>drawLight(-976,-150,'#2f8f55','#257244','green',true));
   [[RAILB,drawRailBridge],[WALY,drawTrafficBridge],[STIR,drawStirlingBridge]].forEach(([g,fn])=>{const cx=(g.S[0]+g.N[0])/2,cy=(g.S[1]+g.N[1])/2;if(inV({x0:cx-160,x1:cx+160,y0:cy-160,y1:cy+160},VIS))add(3,depth(cx,cy),fn);});
   if(typeof LMK3D!=='undefined')LMK3D.dyn(add,t);
-  add(3,depth(-534,250),drawSub);add(1,depth(-420,-530),()=>drawFerry(-420,-530));
+  add(3,depth(-530,254),drawSub);add(1,depth(-420,-530),()=>drawFerry(-420,-530));
   if(PASS){const q=routeXY(PASS,PASS.ps);add(3,depth(q[0],q[1]),drawPTrain);}
   (sgn>0?[1,2,3]:[3,2,1]).forEach(L=>{if(L!==2)blit(C[L]);items.filter(i=>i.l===L).sort((a,b)=>a.k-b.k).forEach(i=>i.f());});
   // cloud shadows
@@ -1760,7 +1836,7 @@ function draw(t){
   ships.forEach(s=>labelShip(s));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',700,-980,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
-  if(cam.z>.7)[['NORTH MOLE LIGHTHOUSE (RED)',-1280,-845,44],['SOUTH MOLE LIGHTHOUSE (GREEN)',-976,-150,44],['SOUTH MOLE',-800,40,4],['WA MARITIME MUSEUM',-465,253,30],['HMAS OVENS',-534,250,16],['A SHED · GAGE ROADS BREWERY',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],24],['B SHED',-210,338,22],['C SHED',9,373,22],['D SHED',165,374,22],['E SHED MARKETS',-126,421,22],['ROUND HOUSE',-443,528,26],['FREMANTLE PORTS',-275,408,66],['PASSENGER TERMINAL',670,376,22],['FREMANTLE STATION',172,529,16],['TOWN HALL',115,874,40],['FREMANTLE MARKETS',78,1111,20]].concat(typeof LMK3D!=='undefined'?LMK3D.labels:[]).forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
+  if(cam.z>.7)[['NORTH MOLE LIGHTHOUSE (RED)',-1280,-845,44],['SOUTH MOLE LIGHTHOUSE (GREEN)',-976,-150,44],['SOUTH MOLE',-800,40,4],['WA MARITIME MUSEUM',-465,253,30],['HMAS OVENS',-530,254,16],['A SHED · GAGE ROADS BREWERY',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],24],['B SHED',-210,338,22],['C SHED',9,373,22],['D SHED',165,374,22],['E SHED MARKETS',-126,421,22],['ROUND HOUSE',-443,528,26],['FREMANTLE PORTS',-275,408,66],['PASSENGER TERMINAL',670,376,22],['FREMANTLE STATION',172,529,16],['TOWN HALL',115,874,40],['FREMANTLE MARKETS',78,1111,20]].concat(typeof LMK3D!=='undefined'?LMK3D.labels:[]).forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
   // rain ripples on water
   if(env.rain>.05){ctx.strokeStyle='rgba(220,235,250,.5)';ctx.lineWidth=1;ripples.forEach(r=>{const q=P(r.x,r.y,0),rr=(2+r.a*9)*cam.z;ctx.globalAlpha=(1-r.a)*.7;ctx.beginPath();ctx.ellipse(q[0],q[1],rr*1.22,rr*1.22*VW.sp/.7071*.7071,0,0,7);ctx.stroke();});ctx.globalAlpha=1;}
   // grading: dusk warmth, overcast, night
