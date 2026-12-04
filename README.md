@@ -19,3 +19,7 @@ Wind speed, direction and gusts come from the Open-Meteo forecast API (refreshed
 ## Bridges
 
 The three Swan River crossings are drawn in 3D at their OSM positions: Fremantle Railway Bridge (1964), Walyalup Bridge (the new extradosed Fremantle Traffic Bridge, opened 2026) and Stirling Bridge (1974). Stirling Bridge spans, the Walyalup overall length, pylon height, lane layout and clearances come from Main Roads WA, Engineers Australia Heritage and the Heritage Council of WA. Span splits for the Walyalup and rail bridges, deck widths and the Stirling soffit heights are estimated because they are not published.
+
+## Blog
+
+Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `node tools/build-blog.js`. Every feature or bug fix gets a post in the same commit. See `CLAUDE.md`.
