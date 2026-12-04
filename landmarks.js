@@ -162,6 +162,48 @@ M.mojos=(x,y,w,h,o,s)=>{
   lamp(x+w/2,y+h/2,H,40,'warm',.6);
 };
 
+/* Rainbow ("Containbow", Marcus Canning, 2016): nine painted sea containers joined into an arch on Beach Reserve beside Canning Highway.
+   Published size 19 m long, 9 m high, 66 t. Colour order and the way the boxes meet are estimated. Local frame: x along the arch, y across, z up. */
+const RB={A:8.2,B:7.7,T:1.3,Wd:1.22,cols:['#d92e2e','#ee7a1f','#f4c81c','#98c52f','#2d9d4a','#22a8a3','#2c6fd1','#4a3fa8','#8d44ad']};
+M.rainbow=(x,y,w,h,o,s)=>{
+  const cx=x+w/2,cy=y+h/2,c=Math.cos(o.a),sn=Math.sin(o.a),N=RB.cols.length;
+  const rim=th=>{const tx=-RB.A*Math.sin(th),tz=RB.B*Math.cos(th),m=hyp(tx,tz),nx=tz/m,nz=-tx/m,px=cx+RB.A*Math.cos(th),pz=RB.B*Math.sin(th);
+    return{O:[px+nx*RB.T,pz+nz*RB.T],I:[px-nx*RB.T,pz-nz*RB.T]};};
+  /* concrete footings */
+  [-1,1].forEach(sg=>box(cx+sg*RB.A-2.6,cy-2.2,5.2,4.4,.35,'#a3a199','#85837c',false));
+  const segs=[];
+  for(let k=0;k<N;k++){const a=rim(PI*(1-k/N)),b=rim(PI*(1-(k+1)/N));segs.push({k,a,b});}
+  const v=(p,sy)=>[p[0],cy+sy*RB.Wd,p[1]];
+  const ctr=[cx,cy,RB.B*.5+RB.T];
+  const camVis=(n)=>{const wx=n[0]*c-n[1]*sn,wy=n[0]*sn+n[1]*c;return(wx*VW.s+wy*VW.c)*VW.zf+n[2]*VW.S*VW.sp>0;};
+  /* far segments first: order by distance along the view direction */
+  const key=g=>{const m=[(g.a.O[0]+g.b.O[0])/2-cx,0];return(m[0]*c)*VW.s+(m[0]*sn)*VW.c;};
+  segs.sort((p,q)=>key(p)-key(q));
+  segs.forEach(g=>{
+    const col=RB.cols[g.k],wk=(n)=>{const wx=n[0]*c-n[1]*sn,wy=n[0]*sn+n[1]*c;return kN(wx,wy,n[2]);};
+    const {a,b}=g,mid=[(a.O[0]+b.O[0]+a.I[0]+b.I[0])/4,(a.O[1]+b.O[1]+a.I[1]+b.I[1])/4];
+    const dO=[b.O[0]-a.O[0],b.O[1]-a.O[1]],dm=hyp(dO[0],dO[1]),nO=[dO[1]/dm,-dO[0]/dm];   /* outward in x,z (arch runs left to right) */
+    const F=[
+      {n:[nO[0],0,nO[1]],q:[v(a.O,-1),v(b.O,-1),v(b.O,1),v(a.O,1)]},           /* outer skin */
+      {n:[-nO[0],0,-nO[1]],q:[v(a.I,-1),v(b.I,-1),v(b.I,1),v(a.I,1)]},         /* soffit */
+      {n:[0,1,0],q:[v(a.O,1),v(b.O,1),v(b.I,1),v(a.I,1)]},                      /* side +y */
+      {n:[0,-1,0],q:[v(a.O,-1),v(b.O,-1),v(b.I,-1),v(a.I,-1)]},                 /* side -y */
+      {n:[(b.O[0]-a.O[0]),0,(b.O[1]-a.O[1])],q:[v(b.O,-1),v(b.O,1),v(b.I,1),v(b.I,-1)]},
+      {n:[-(b.O[0]-a.O[0]),0,-(b.O[1]-a.O[1])],q:[v(a.O,-1),v(a.O,1),v(a.I,1),v(a.I,-1)]}
+    ];
+    F.slice(0,4).forEach((f,i)=>{if(!camVis(f.n))return;
+      const m=hyp(f.n[0],f.n[1],f.n[2])||1,nn=[f.n[0]/m,f.n[1]/m,f.n[2]/m];
+      polyP(f.q,shade(col,wk(nn)));
+      if(cam.z>.5&&i<4){ctx.save();ctx.lineJoin='round';ctx.strokeStyle='rgba(20,20,24,.3)';ctx.lineWidth=Math.max(.4,.4*cam.z);ctx.stroke();ctx.restore();}
+      /* corrugation on the long side walls when zoomed in */
+      if((i===2||i===3)&&cam.z>1.3){const sy=i===2?1:-1,R=6;
+        for(let r=1;r<R;r++){const u=r/R,p=[a.O[0]+(b.O[0]-a.O[0])*u,a.O[1]+(b.O[1]-a.O[1])*u],q=[a.I[0]+(b.I[0]-a.I[0])*u,a.I[1]+(b.I[1]-a.I[1])*u];
+          line3(p[0],cy+sy*RB.Wd,p[1],q[0],cy+sy*RB.Wd,q[1],.4,shade(col,wk(nn)*.82));}}
+    });
+  });
+  lamp(cx-RB.A,cy+3,.6,45,'warm',.35);lamp(cx+RB.A,cy+3,.6,45,'warm',.35);
+};
+
 /* ---------- registry ---------- */
 function reg(b,type,spec,lbl,jump){
   if(!b)return null;b.skip=true;
@@ -173,6 +215,11 @@ function reg(b,type,spec,lbl,jump){
 }
 const nearestUnnamed=(x,y,minA)=>{let best=null,bd=1e9;BLD.forEach(b=>{if(b.n||b.area<minA)return;const d=hyp(b.cx-x,b.cy-y);if(d<bd){bd=d;best=b;}});return best;};
 const biggestAt=(x,y,r)=>{let best=null;BLD.forEach(b=>{if(hyp(b.cx-x,b.cy-y)<r&&(!best||b.area>best.area))best=b;});return best;};
+
+/* Rainbow containers: placed from the Wikidata position (32.0423 S, 115.7569 E) fitted to this map; Beach Reserve, between Beach Street and Canning Highway */
+(function(){const RBX=1703,RBY=669,RBA=.55;
+  L3.push({b:null,o:{ox:RBX,oy:RBY,a:RBA,w:19,h:2.6},type:'rainbow',spec:{H:9},r:32});
+  labels.push(['RAINBOW (CONTAINBOW)',RBX,RBY,14]);jumps.push(['Rainbow containers, Beach Reserve',RBX,RBY,3.2]);})();
 
 /* named OSM buildings */
 reg(fnd('Fremantle Town Hall')[0],'townhall',{lz:42},'TOWN HALL (1887)','Fremantle Town Hall (clock tower)');
