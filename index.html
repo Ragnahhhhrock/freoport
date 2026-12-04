@@ -1043,11 +1043,134 @@ function drawGroundStatic(t){
   // wet sheen on hard standing
   if(env.rain>.1){ctx.fillStyle='rgba(150,180,210,'+(.07*env.rain).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
 }
+/* ---- realistic sea shader (WebGL): summed swell + wind-sea waves give surface slopes, fbm chop adds fine ripples, then Fresnel sky reflection,
+   subsurface scatter, sun specular and whitecaps, in the same style as the ranairwing.com ocean. Rendered per pixel into the sea layer; any failure falls back to the baked textures. ---- */
+const SEAGL={gl:null,cv:null,prog:null,u:{},fail:false,depthTex:null,depthSrc:null};
+const SEA_VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+const SEA_FS=`precision highp float;
+uniform vec2 uRes;uniform float uK,uFw,uT,uDay,uDirS,uCaps,uChop,uSlope,uNight;
+uniform vec3 uM1,uM2;            // inverse view: world.x = dot(uM1,(sx,sy,1)), world.y = dot(uM2,(sx,sy,1))
+uniform vec3 uV,uSun,uSunC,uHor,uZen;
+uniform vec2 uSwD,uWwD;uniform vec4 uSw,uWw;   // dir; (wavelength, amplitude, speed, -) per train
+uniform float uSwL,uSwA,uSwC,uWwL,uWwA,uWwC;
+uniform sampler2D uDepth;uniform vec4 uDepthR;uniform float uHasDepth;
+float hash(vec2 p){p=mod(p,512.0);p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=0.5,s=0.0;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.03+17.0;a*=0.5;}return s;}
+vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+vec3 skyB(vec3 d){float h=max(d.z,0.0);vec3 c=mix(uHor,uZen,pow(h,0.45));float s=max(dot(d,uSun),0.0);c+=uSunC*(pow(s,40.0)*0.22+pow(s,6.0)*0.07)*uDirS;return c;}
+vec2 rot(vec2 d,float a){float c=cos(a),s=sin(a);return vec2(d.x*c-d.y*s,d.x*s+d.y*c);}
+void main(){
+  vec2 sc=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uK;
+  vec3 q3=vec3(sc,1.0);vec2 P=vec2(dot(uM1,q3),dot(uM2,q3));
+  float exp_=mix(0.1,1.0,clamp((P.x+880.0)/(-270.0),0.0,1.0));      // swell dies away inside the moles
+  float h=0.0,hs=0.0;vec2 g=vec2(0.0);
+  for(int i=0;i<6;i++){
+    float fi=float(i);
+    vec2 d;float L,A,C,vis;
+    if(i<3){d=rot(uSwD,(fi-1.0)*0.38);L=uSwL*(1.0-0.3*fi*0.5+0.18*fi);A=uSwA*exp_*(i==0?1.0:(i==1?0.5:0.32));C=uSwC;}
+    else{d=rot(uWwD,(fi-4.0)*0.45);L=uWwL*(fi==3.0?1.0:(fi==4.0?0.55:0.3));A=uWwA*(fi==3.0?1.0:(fi==4.0?0.6:0.35));C=uWwC;}
+    vis=1.0-smoothstep(L*0.12,L*0.5,uFw);                       // fade waves too short for this pixel size
+    float k=6.2831853/L,ph=k*dot(d,P)-k*C*uT+fi*1.7;
+    h+=A*vis*sin(ph);hs+=A;g+=d*(A*vis*k*cos(ph))*(i<3?uSlope:2.0);
+  }
+  // wind chop: fbm slopes at two scales
+  float vC=1.0-smoothstep(1.5,5.0,uFw),vR=1.0-smoothstep(0.2,0.8,uFw);
+  vec2 q=P*0.16-uWwD*(uT*0.55);float e=0.3,n0=fbm(q);
+  vec2 dg=vec2(fbm(q+vec2(e,0.0))-n0,fbm(q+vec2(0.0,e))-n0)/e*uChop*vC;
+  vec2 q2=P*0.95-uWwD*(uT*1.4);float m0=noise(q2);
+  dg+=vec2(noise(q2+vec2(e,0.0))-m0,noise(q2+vec2(0.0,e))-m0)/e*uChop*0.45*vR;
+  g+=dg;
+  vec3 N=normalize(vec3(-g.x,-g.y,1.0));
+  vec3 V=normalize(uV);
+  float fr=0.02+0.98*pow(1.0-max(dot(N,V),0.0),5.0);
+  vec3 R=reflect(-V,N);R.z=abs(R.z);
+  vec3 deep=vec3(0.006,0.045,0.085)*(0.12+0.88*uDay);
+  vec3 scat=vec3(0.02,0.20,0.21)*(0.12+0.88*uDay);
+  vec3 col=mix(deep,skyB(R),fr);
+  float crest=h/(hs+0.001);
+  col+=scat*clamp(crest*0.9+0.25,0.0,1.0)*0.55*(1.0-fr);
+  float s=max(dot(R,uSun),0.0);
+  vec3 spec=uSunC*(pow(s,500.0)*5.0+pow(s,70.0)*0.35)*uDirS;
+  col+=spec;
+  // whitecaps from the wind
+  float fn=fbm(P*0.11);
+  float caps=smoothstep(0.66,0.95,crest*0.85+fn*0.4+0.1*fbm(P*0.5))*uCaps*0.8;
+  vec3 foamC=(uHor*0.65+uSunC*0.3*uDirS+vec3(0.12))*(0.3+0.7*uDay);
+  col=mix(col,foamC,clamp(caps,0.0,1.0)*0.9);
+  // depth: shallow water shows the (already drawn) turquoise through the layer
+  float shallow=0.0;
+  if(uHasDepth>0.5){vec2 tc=(P-uDepthR.xy)/uDepthR.zw;if(tc.x>0.0&&tc.y>0.0&&tc.x<1.0&&tc.y<1.0)shallow=clamp((texture2D(uDepth,tc).a-0.10)/0.56,0.0,1.0);}
+  float a=mix(0.60,0.20,shallow);
+  float spA=clamp(dot(spec,vec3(0.33)),0.0,1.0);
+  a=max(a,max(spA,clamp(caps,0.0,1.0)*0.9));
+  a=max(a,fr*1.2);
+  vec3 outc=pow(clamp(col,0.0,1.0),vec3(1.0/2.2));
+  gl_FragColor=vec4(outc*a,a);
+}`;
+function seaGLInit(){
+  const c=document.createElement('canvas'),gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true});
+  if(!gl)throw new Error('no webgl');
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,SEA_VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,SEA_FS));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));
+  gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const S=SEAGL;S.gl=gl;S.cv=c;S.prog=pr;S.u={};
+  ['uRes','uK','uFw','uT','uDay','uDirS','uCaps','uChop','uSlope','uM1','uM2','uV','uSun','uSunC','uHor','uZen','uSwD','uWwD','uSwL','uSwA','uSwC','uWwL','uWwA','uWwC','uDepth','uDepthR','uHasDepth'].forEach(n=>{S.u[n]=gl.getUniformLocation(pr,n);});
+}
+function seaGLDepth(){
+  const S=SEAGL,gl=S.gl;if(!DEPTH.ready||S.depthSrc===DEPTH.cv)return;
+  const tx=S.depthTex||(S.depthTex=gl.createTexture());gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,DEPTH.cv);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  S.depthSrc=DEPTH.cv;
+}
+/* draws the shader sea into the layer canvas g (2D, identity transform); returns false if WebGL is unavailable so the caller uses the baked textures */
+function seaGL(t,M,k,g){
+  const S=SEAGL;if(S.fail)return false;
+  try{
+    if(!S.gl)seaGLInit();
+    const gl=S.gl,u=S.u,w=WFX.w,h=WFX.h;
+    if(S.cv.width!==w||S.cv.height!==h){S.cv.width=w;S.cv.height=h;}
+    gl.viewport(0,0,w,h);gl.useProgram(S.prog);seaGLDepth();
+    const det=M.a*M.d-M.b*M.c;if(Math.abs(det)<1e-9)return false;
+    // world = inv([a c; b d]) * (screen - [e f])
+    const ia=M.d/det,ib=-M.c/det,ic=-M.b/det,id=M.a/det;
+    gl.uniform3f(u.uM1,ia,ib,-(ia*M.e+ib*M.f));gl.uniform3f(u.uM2,ic,id,-(ic*M.e+id*M.f));
+    gl.uniform2f(u.uRes,w,h);gl.uniform1f(u.uK,k);gl.uniform1f(u.uFw,1/(k*Math.sqrt(Math.abs(det))));gl.uniform1f(u.uT,t);
+    const lin=v=>v.map(c=>Math.pow(clamp(c/255,0,1),2.2));
+    const sky=lin(env.sky),zen=[sky[0]*.45,sky[1]*.62,sky[2]*.95].map(v=>v*(.5+.5*(1-env.cloud)));
+    gl.uniform3f(u.uHor,sky[0],sky[1],sky[2]);gl.uniform3f(u.uZen,zen[0],zen[1],zen[2]);
+    const sv=env.sv,sl=Math.hypot(sv[0],sv[1],sv[2])||1;gl.uniform3f(u.uSun,sv[0]/sl,sv[1]/sl,sv[2]/sl);
+    const sc=1.0-.35*env.cloud;gl.uniform3f(u.uSunC,1.0*sc,.86*sc,.62*sc+.2*env.dusk);
+    gl.uniform1f(u.uDay,env.day);gl.uniform1f(u.uDirS,env.dirS);
+    // view vector (surface -> camera) in the harbour frame: camera sits toward +rv, raised by the pitch
+    const cp=Math.cos(cam.pitch);gl.uniform3f(u.uV,VW.s*cp,VW.c*cp,Math.sin(cam.pitch));
+    const dS=toward(env.swDir),dW=toward(env.wwDir),dWi=toward(env.windDir),wE=env.windE;
+    gl.uniform2f(u.uSwD,dS[0],dS[1]);gl.uniform2f(u.uWwD,dWi[0],dWi[1]);
+    const Ls=clamp(1.56*env.swT*env.swT,40,240),Lw=clamp(8+wE*.5,10,30);
+    gl.uniform1f(u.uSwL,Ls);gl.uniform1f(u.uSwA,.5*env.swH);gl.uniform1f(u.uSwC,1.56*env.swT*.7);
+    gl.uniform1f(u.uWwL,Lw);gl.uniform1f(u.uWwA,.5*(env.wwH+wE*.012));gl.uniform1f(u.uWwC,1.2+wE*.045);
+    gl.uniform1f(u.uSlope,7);gl.uniform1f(u.uChop,clamp(.10+wE*.011,.1,.55));gl.uniform1f(u.uCaps,smooth(9,32,wE));
+    gl.uniform4f(u.uDepthR,DEPTH.x0,DEPTH.y0,DEPTH.w*DEPTH.cell,DEPTH.h*DEPTH.cell);
+    gl.uniform1f(u.uHasDepth,S.depthTex&&DEPTH.ready?1:0);gl.uniform1i(u.uDepth,0);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);
+    g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(S.cv,0,0);
+    return true;
+  }catch(e){S.fail=true;return false;}
+}
 /* the sea layer is re-rendered when the view changes and otherwise about 11 times a second (the waves move only a pixel or two per refresh) */
 const WCACHE={key:'',t:-9,gOn:false,gA:0};
 function renderSeaLayers(t,M,k){
   const dayF=lerp(.4,1,env.day),vis=L=>smooth(2.5,6,L*cam.z*1.22);
   const g=sizeFX(WFX,k);g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,WFX.w,WFX.h);
+  const useGL=seaGL(t,M,k,g),wE=env.windE;
+  if(!useGL){
   const dS=toward(env.swDir),dWi=toward(env.windDir);
   const Ls=clamp(1.56*env.swT*env.swT,40,240),cS=1.56*env.swT*.7,aS=clamp(.16+.17*env.swH,.12,.78)*dayF;
   wfLayer(WFX,WT.swell,3*Ls,dS,cS,t,aS,k,M,0);
@@ -1058,17 +1181,18 @@ function renderSeaLayers(t,M,k){
    g.fillStyle=gr;g.beginPath();LAYERS.water.forEach(o=>{if(inV(o,VIS))pth(o.f,true);});g.fill();}
   ctx=main;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';
   /* wind chop, whitecaps and gust patches follow the live wind */
-  const wE=env.windE,Lc=clamp(8+wE*.5,10,28),sc=1.2+wE*.045,vc=vis(Lc);
+  const Lc=clamp(8+wE*.5,10,28),sc=1.2+wE*.045,vc=vis(Lc);
   wfLayer(WFX,WT.chop,7*Lc,dWi,sc,t,clamp(wE/32,.12,1)*.4*dayF*vc,k,M,0);
   wfLayer(WFX,WT.chop,5*Lc*.6,dWi,sc*1.15,t,clamp(wE/40,.1,1)*.3*dayF*vis(Lc*.6),k,M,.5);
   wfLayer(WFX,WT.chop,21,dWi,sc*.8,t,clamp(.25+wE/50,.2,1)*.32*dayF*vis(3),k,M,.9);   // fine ripples, only resolved when zoomed in
   if(wE>14)wfLayer(WFX,WT.caps,10*Lc*.8,dWi,sc*1.2,t,smooth(15,40,wE)*.9*dayF*vc,k,M,0);
+  }
   {const gA=clamp((env.gust-env.wind)/18,0,1)*.2*(.5+.5*smooth(8,28,wE));
    if(gA>.01){g.setTransform(k,0,0,k,0,0);gustBlobs.forEach(b=>{const q=P(b.x,b.y,0),r=b.r*cam.z*1.22;if(q[0]<-r||q[0]>W+r||q[1]<-r||q[1]>H+r)return;g.save();g.translate(q[0],q[1]);g.scale(1,VW.sp);
      const gr=g.createRadialGradient(0,0,0,0,0,r);gr.addColorStop(0,'rgba(6,26,52,'+(gA*b.k).toFixed(3)+')');gr.addColorStop(1,'rgba(6,26,52,0)');g.fillStyle=gr;g.fillRect(-r,-r,2*r,2*r);g.restore();});g.setTransform(1,0,0,1,0,0);}}
   g.globalAlpha=1;
   /* sun glitter: sparse bright points inside an ellipse toward the sun (own layer, added with 'lighter') */
-  WCACHE.gOn=env.dirS>.12&&env.sunEl>1.5;
+  WCACHE.gOn=!useGL&&env.dirS>.12&&env.sunEl>1.5;
   if(WCACHE.gOn){
     const gg=sizeFX(GFX,k*.8);gg.setTransform(1,0,0,1,0,0);gg.globalCompositeOperation='source-over';gg.clearRect(0,0,GFX.w,GFX.h);
     wfLayer(GFX,WT.glint,130,dWi,.9,t,1,k*.8,M,0);
@@ -1089,7 +1213,7 @@ function drawWavesBasic(t){
 }
 function drawWaves(t){
   const M=viewM(),k=(cam.z>1.8?.8:cam.z>.9?.6:.42)*DPR,dayF=lerp(.4,1,env.day),vk=[M.a,M.b,M.c,M.d,M.e,M.f].map(v=>v.toFixed(2)).join();
-  if(!WCACHE.fail&&(vk!==WCACHE.key||t-WCACHE.t>.09||t<WCACHE.t)){WCACHE.key=vk;WCACHE.t=t;const main=ctx;try{renderSeaLayers(t,M,k);}catch(e){WCACHE.fail=true;ctx=main;}}
+  if(!WCACHE.fail&&(vk!==WCACHE.key||t-WCACHE.t>(SEAGL.gl&&!SEAGL.fail?.03:.09)||t<WCACHE.t)){WCACHE.key=vk;WCACHE.t=t;const main=ctx;try{renderSeaLayers(t,M,k);}catch(e){WCACHE.fail=true;ctx=main;}}
   if(WCACHE.fail){drawWavesBasic(t);return;}
   /* draw the cached sea layer onto the water only */
   ctx.save();ctx.beginPath();ctx.rect(-4,-4,W+8,H+8);pth(LAND.f,true);LAYERS.water.forEach(o=>pth(o.f,true));ctx.clip('evenodd');
