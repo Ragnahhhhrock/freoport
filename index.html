@@ -35,8 +35,12 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#59636f;font-family:system-ui,sans-serif;color:#1d232a}
 canvas{display:block;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-.card{position:absolute;left:10px;background:rgba(255,255,255,.96);border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.4;width:244px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
-#main{top:10px;max-height:calc(100% - 60px);overflow:auto}
+.card{position:absolute;left:10px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.4;width:244px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+#main{top:54px;max-height:calc(100% - 104px);overflow:auto}
+#main.hide{display:none}
+#menuBtn{position:absolute;left:10px;top:10px;z-index:5;height:34px;padding:0 16px;border:0;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+#menuBtn:hover{background:#2c4256}
+#menuBtn[aria-expanded=true]{background:#2f7fc1}
 #main h1{font-size:13px;margin:0 0 4px}
 #main p{margin:0 0 6px}
 details{border-top:1px solid #e6e8ea;padding:5px 0}
@@ -49,7 +53,7 @@ details[open] summary::after{content:"\2304"}
 .mv b{font-size:11px}
 .mv span{display:block;color:#667;font-size:10.5px}
 .btns{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
-.btns button{font:inherit;border:1px solid #2a3b4a;background:#1d2b38;color:#fff;border-radius:4px;padding:3px 8px;cursor:pointer}
+.btns button{font:inherit;border:1px solid #2a3b4a;background:rgba(29,43,56,.92);color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .btns button:hover{background:#2c4256}
 .btns button.on{background:#2f7fc1;color:#fff;border-color:#2f7fc1;font-weight:600}
 input[type=range]{width:100%;margin:4px 0 0}
@@ -68,6 +72,7 @@ input[type=range]{width:100%;margin:4px 0 0}
 <body>
 <canvas id="c"></canvas>
 
+<button id="menuBtn" aria-controls="main" aria-expanded="true">Menu</button>
 <div class="card" id="main">
   <h1>Tiny Fremantle</h1>
   <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span> Ships follow sample Voyager movements; cranes, stacks and trucks are simulated.</p>
@@ -107,6 +112,13 @@ input[type=range]{width:100%;margin:4px 0 0}
 <div id="foot">Illustrative simulation, not for navigation. Not affiliated with Fremantle Ports.</div>
 
 <script src="geo.js"></script>
+<script>
+(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('main'),k='freoportMenu',v=null;
+try{v=localStorage.getItem(k)}catch(e){}
+var open=v===null?innerWidth>600:v==='1';
+function set(o){open=o;m.classList.toggle('hide',!o);b.setAttribute('aria-expanded',o);b.textContent=o?'Hide menu':'Menu';try{localStorage.setItem(k,o?'1':'0')}catch(e){}}
+b.addEventListener('click',function(){set(!open)});set(open);})();
+</script>
 <script>
 const cv=document.getElementById('c');let ctx=cv.getContext('2d');
 let W,H,DPR;
