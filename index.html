@@ -1078,16 +1078,8 @@ function draw(t){
     rain.forEach(r=>{r.y+=r.v*.03*(simSpeed>1?1:1);if(r.y>1){r.y=0;r.x=Math.random();}const x=r.x*W+slant*r.y*H*.3,y=r.y*H;ctx.moveTo(x,y);ctx.lineTo(x+slant*len,y+len);});
     ctx.stroke();
   }
-  // fog + sky vignette
-  const sk=env.sky,fogTight=1-.35*env.fog;
-  ctx.save();ctx.translate(W/2,H/2);const rx=W*.47*fogTight,ry=H*.5*fogTight;ctx.scale(1,ry/rx);
-  const fc=rgbs(mixRGB(sk,[255,255,255],.0)),fa=(a)=>'rgba('+sk.map(Math.round).join(',')+','+a+')';
-  const fg=ctx.createRadialGradient(0,0,rx*(.62-.3*env.fog),0,0,rx*1.02);fg.addColorStop(0,fa(0));fg.addColorStop(.55,fa(.75));fg.addColorStop(1,fa(1));
-  ctx.fillStyle=fg;ctx.fillRect(-W*2,-W*2,W*4,W*4);
-  const cc=mixRGB(sk,[255,255,255],.12*env.day);
-  for(let i=0;i<16;i++){const a=i/16*Math.PI*2+t*.02*(1+env.wind/30),px=Math.cos(a)*rx*.98,py=Math.sin(a)*rx*.98,r=rx*.22;
-    const cg=ctx.createRadialGradient(px,py,0,px,py,r);cg.addColorStop(0,'rgba('+cc.map(Math.round).join(',')+',.8)');cg.addColorStop(1,'rgba('+cc.map(Math.round).join(',')+',0)');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fill();}
-  ctx.restore();
+  // weather fog tint (edge vignette removed so the full model is visible)
+  const sk=env.sky;
   if(env.fog>.05){ctx.fillStyle='rgba('+sk.map(Math.round).join(',')+','+(.38*env.fog).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
   if(env.flash>.01){ctx.fillStyle='rgba(235,240,255,'+(env.flash*.55).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
 }
