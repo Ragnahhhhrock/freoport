@@ -586,6 +586,11 @@ const anchored=[{x:-1750,y:-260,a:.5,len:200,wid:34,hull:'#40302a',kind:'bulk',f
 anchored.forEach(a=>{a.dir=1;a.load=1;a.cargo=[];a.d={name:'',kind:a.kind};const n=Math.floor((a.len-60)/9);for(let i=0;i<n*4;i++)a.cargo.push({t:1+Math.floor(Math.random()*4),c:Math.floor(Math.random()*PAL.length),cl:shipCols()});});
 boats.push({x:-200,y:215,dx:1,sp:34,len:17,wid:6,hull:'#c8402f',pilot:true},{x:900,y:60,dx:-1,sp:26,len:12,wid:5,hull:'#e0e3e5'});
 const tugs=[];berths.forEach(b=>[0,1].forEach(r=>{const hx=b.x-175+r*26,hy=b.side==='N'?QN+10:QS-10;tugs.push({x:hx,y:hy,a:Math.PI,ha:Math.PI,home:[hx,hy],b,role:r?'stern':'bow',moving:false,line:null});}));
+/* Tugs are boats: they may only ever be on water. They travel along the ship channel (b.route) and sit on the seaward side of the hull; onWater() is a hard backstop. */
+const isSea=(x,y)=>LAYERS.water.some(w=>x>=w.x0&&x<=w.x1&&y>=w.y0&&y<=w.y1&&inPoly(x,y,w.f))||!inPoly(x,y,LAND.f);
+const onWater=(x,y)=>isSea(x,y)||(isSea(x+3,y)+isSea(x-3,y)+isSea(x,y+3)+isSea(x,y-3)>=2); // a lone land pixel in open water is polygon noise, not shore
+function railNear(r,x,y){let bi=0,bd=1e18;for(let i=0;i<r.p.length;i++){const dx=r.p[i][0]-x,dy=r.p[i][1]-y,d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i;}}return r.cum[bi];}
+tugs.forEach(t=>{t.u=railNear(t.b.route,t.x,t.y);const q=routeXY(t.b.route,t.u);t.off=[t.x-q[0],t.y-q[1]];});
 for(let i=0;i<2;i++)utes.push({x:120+i*500,y:QN-14,i:0,route:[[1300,QN-14],[100,QN-14]],dir:1});
 
 /* ================= ships ================= */
@@ -1588,12 +1593,24 @@ function update(dt){
     const s=t.b.ship;let tg=t.home,ta=t.ha,sp=44;t.line=null;
     if(s&&!s.dead&&(s.state==='arrive'||s.state==='depart')&&s.s>0){
       const ca=Math.cos(s.a),sa=Math.sin(s.a),isB=t.role==='bow',hl=s.len/2;
-      if(s.near){const off=t.b.side==='N'?-1:1,hw=s.wid/2+5,nx=-sa*off,ny=ca*off,al=isB?hl-34:-hl+34;tg=[s.x+ca*al+nx*hw,s.y+sa*al+ny*hw];ta=Math.atan2(-ny,-nx);sp=60;}
+      if(s.near){const seaY=t.b.side==='N'?1:-1,pref=(ca>=0?1:-1)*seaY,hw=s.wid/2+5,al=isB?hl-34:-hl+34;let off=pref,nx=-sa*off,ny=ca*off;
+        tg=[s.x+ca*al+nx*hw,s.y+sa*al+ny*hw];if(!onWater(tg[0],tg[1])){off=-pref;nx=-sa*off;ny=ca*off;tg=[s.x+ca*al+nx*hw,s.y+sa*al+ny*hw];}
+        ta=Math.atan2(-ny,-nx);sp=60;}
       else{tg=isB?[s.x+ca*(hl+22),s.y+sa*(hl+22)]:[s.x-ca*(hl+22),s.y-sa*(hl+22)];ta=isB?s.a:s.a+Math.PI;sp=75;t.line=isB?[s.x+ca*hl,s.y+sa*hl]:[s.x-ca*hl,s.y-sa*hl];}
     }
-    const dx=tg[0]-t.x,dy=tg[1]-t.y,d=Math.hypot(dx,dy);
-    if(d>1.5){const stp=Math.min(d,sp*dt);t.x+=dx/d*stp;t.y+=dy/d*stp;t.moving=true;}else t.moving=false;
-    t.a=angLerp(t.a,d>25?Math.atan2(dy,dx):ta,Math.min(1,dt*4));
+    // travel along the channel route, then peel off to the target offset; never leave the water
+    const R=t.b.route,uT=railNear(R,tg[0],tg[1]),rT=routeXY(R,uT),oT=[tg[0]-rT[0],tg[1]-rT[1]],stp=sp*dt,px=t.x,py=t.y,du=uT-t.u;
+    const far=Math.abs(du)>25,ox=(far?0:oT[0])-t.off[0],oy=(far?0:oT[1])-t.off[1],od=Math.hypot(ox,oy);
+    const ust=(!far||od<3)?clamp(du,-stp,stp):0; // travel along the channel once lined up on it
+    t.u+=ust;
+    if(od>.01){const m=Math.min(od,Math.max(stp*.25,stp*1.1-Math.abs(ust)));t.off[0]+=ox/od*m;t.off[1]+=oy/od*m;} // slide on/off the channel line within the tug's speed
+    const rq=routeXY(R,t.u);let cx=rq[0]+t.off[0],cy=rq[1]+t.off[1];
+    if(onWater(rq[0],rq[1])){ // the channel line is water by definition; only the sideways offset can put a tug ashore
+      for(let k=0;k<5&&!onWater(cx,cy);k++){t.off[0]*=.5;t.off[1]*=.5;cx=rq[0]+t.off[0];cy=rq[1]+t.off[1];}
+      if(!onWater(cx,cy)){t.off=[0,0];cx=rq[0];cy=rq[1];}
+    }
+    t.x=cx;t.y=cy;const mv=Math.hypot(cx-px,cy-py),d=Math.hypot(tg[0]-cx,tg[1]-cy);t.moving=mv>.02;
+    t.a=angLerp(t.a,d>25&&mv>.001?Math.atan2(cy-py,cx-px):ta,Math.min(1,dt*4));
     if(t.line&&d>40)t.line=null;
   });
   // cranes
