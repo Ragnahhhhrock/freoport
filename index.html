@@ -56,9 +56,8 @@ details[open] summary::after{content:"\2304"}
 .btns button{font:inherit;border:1px solid #2a3b4a;background:rgba(29,43,56,.92);color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .btns button:hover{background:#2c4256}
 .btns button.on{background:#2f7fc1;color:#fff;border-color:#2f7fc1;font-weight:600}
-.btns a{font:inherit;border:1px solid #2a3b4a;background:rgba(29,43,56,.92);color:#fff;border-radius:999px;padding:5px 12px;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.btns a:hover{background:#2c4256}
-.btns a.on{background:#2f7fc1;border-color:#2f7fc1;font-weight:600}
+#aboutBtn{position:fixed;right:12px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+#aboutBtn:hover{background:#2c4256}
 input[type=range]{width:100%;margin:4px 0 0}
 #sel{top:auto;bottom:34px;display:none}
 #sel h2{font-size:13px;margin:0 0 4px}
@@ -82,9 +81,9 @@ input[type=range]{width:100%;margin:4px 0 0}
 <canvas id="c"></canvas>
 
 <button id="menuBtn" aria-controls="main" aria-expanded="true">Menu</button>
+<a id="aboutBtn" href="/about.html">About</a>
 <div class="card" id="main">
   <h1>Tiny Fremantle</h1>
-  <nav class="btns" aria-label="Site" style="margin:0 0 8px"><a href="/" class="on" aria-current="page">Model</a><a href="/about.html">About</a></nav>
   <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span> Ships follow sample Voyager movements; cranes, stacks and trucks are simulated.</p>
   <div class="row"><span>Perth time</span><b id="clock">--:--</b></div>
   <div class="row"><span>Sky</span><b id="wxDesc">-</b></div>
