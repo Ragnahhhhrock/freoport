@@ -67,53 +67,17 @@ const posts = fs.readdirSync(postsDir).filter(f => f.endsWith('.md')).map(parse)
 const seen = {};
 for (const p of posts) { if (seen[p.slug]) throw new Error('Duplicate permalink "' + p.slug + '" (' + p.id + ' and ' + seen[p.slug] + ')'); seen[p.slug] = p.id; }
 
-const css = `*{box-sizing:border-box}
-body{margin:0;background:#eef2f5;color:#1d232a;font:16px/1.6 system-ui,sans-serif}
-header{background:#0b3d5c;color:#fff}
-header .in{max-width:760px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header .brand{font-weight:700;font-size:18px;color:#fff;text-decoration:none}
-nav a{color:#dfe9f0;text-decoration:none;font-size:14px;margin-left:16px;padding:4px 0;border-bottom:2px solid transparent}
-nav a:hover{color:#fff;border-color:#8fc3ea}
-nav a[aria-current=page]{color:#fff;border-color:#2f7fc1}
-main{max-width:760px;margin:0 auto;padding:28px 20px 48px}
-h1{font-size:28px;line-height:1.2;margin:0 0 6px;color:#0b3d5c}
-h2{font-size:19px;margin:24px 0 6px;color:#0b3d5c}
-.lede{font-size:18px;color:#3b4a57;margin:0 0 20px}
-p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin-bottom:4px}
-code{background:#dde5ec;padding:1px 5px;border-radius:4px;font-size:.92em}
-a{color:#2f6fa8}
-.meta{font-size:13px;color:#5b6773;margin:0 0 20px}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 8px;border-radius:999px;border:1.5px solid #5b6773;color:#4a5560;margin-right:8px}
-.cat{display:inline-block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 9px;border-radius:999px;background:var(--c);color:#fff;text-decoration:none;margin-right:8px}
-a.cat:hover{filter:brightness(1.15)}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
-.pills li{margin:0}
-.pill{display:inline-block;padding:5px 14px;border-radius:999px;border:2px solid var(--c);color:var(--c);background:#fff;font-size:14px;font-weight:600;text-decoration:none}
-.pill:hover{background:color-mix(in srgb,var(--c) 12%,#fff)}
-.pill[aria-current=page]{background:var(--c);color:#fff}
-.pill small{font-weight:600;opacity:.8;margin-left:4px}
-figure{margin:14px 0 20px}figure img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.18)}figcaption{font-size:13px;color:#5b6773;margin-top:6px}
-.post{background:#fff;border-radius:10px;border-left:6px solid var(--c);padding:16px 20px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.post h2{margin:6px 0 4px}.post h2 a{color:#0b3d5c;text-decoration:none}.post h2 a:hover{text-decoration:underline}
-.post p{margin:0}.post .meta{margin:0}
-.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:22px 0 8px}
-.pager a,.pager span{min-width:38px;text-align:center;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;background:#fff;color:#0b3d5c;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.pager a:hover{background:#dfe9f0}
-.pager [aria-current=page]{background:#0b3d5c;color:#fff}
-.pager .off{opacity:.45;box-shadow:none}
-.cta{display:inline-block;margin-top:12px;padding:10px 20px;border-radius:999px;background:#1d2b38;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
-footer{max-width:760px;margin:0 auto;padding:0 20px 32px;font-size:12.5px;color:#5b6773}`;
-const page = ({ title, desc, url, og, body, current, extraHead = '', image, imageAlt = 'Freoport, a live model of Fremantle Port', robots = 'index, follow' }) => `<!DOCTYPE html>
+const page = ({ title, desc, url, og, body, current, extraHead = '', image, imageAlt = 'freoport_ on a dark console background beside a map of Fremantle Inner Harbour', robots = 'index, follow' }) => `<!DOCTYPE html>
 <html lang="en-AU">
 <head>
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="author" content="${AUTHOR}">
 <meta name="robots" content="${robots}">
-<meta name="theme-color" content="#0b3d5c">
+<meta name="theme-color" content="#0B1218">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
@@ -123,18 +87,20 @@ const page = ({ title, desc, url, og, body, current, extraHead = '', image, imag
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${image || SITE + '/og-image.svg'}">
+<meta property="og:image" content="${image || SITE + '/og-image.png'}">
+${image ? '' : '<meta property="og:image:type" content="image/png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'}
 <meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${image || SITE + '/og-image.svg'}">
-${extraHead}<style>
-${css}
-</style>
-<link rel="stylesheet" href="/theme.css">
-<script src="/theme.js"></script>
+<meta name="twitter:image" content="${image || SITE + '/twitter-card.png'}">
+<meta name="twitter:image:alt" content="${esc(imageAlt)}">
+${extraHead}<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/freoport.css?v=1">
 </head>
 <body>
 <header>
@@ -145,7 +111,7 @@ ${css}
 </header>
 ${body}
 <footer>
-  <p>Freoport is an illustrative simulation, not for navigation, and is not affiliated with Fremantle Ports.</p>
+  <p>Freoport is an illustrative simulation, not for navigation, and is not affiliated with Fremantle Ports. <a href="/design/">Design system</a>.</p>
 </footer>
 </body>
 </html>
@@ -274,7 +240,7 @@ ${posts.map(p => `<item><title>${esc(p.title)}</title><link>${SITE}/blog/${p.slu
 // ---- Sitemap ----
 const today = new Date().toISOString().slice(0, 10);
 const newest = posts[0] ? posts[0].date : today;
-const urls = [[`${SITE}/`, today], [`${SITE}/about.html`, today], ...listingUrls.map(u => [u, newest]), ...posts.map(p => [`${SITE}/blog/${p.slug}/`, p.updated || p.date])];
+const urls = [[`${SITE}/`, today], [`${SITE}/about.html`, today], [`${SITE}/design/`, today], ...listingUrls.map(u => [u, newest]), ...posts.map(p => [`${SITE}/blog/${p.slug}/`, p.updated || p.date])];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}

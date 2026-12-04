@@ -16,3 +16,7 @@ Freoport is trying out a design system, and there are three directions to choose
 The themes restyle the menus, buttons, panels, fonts and pages. The map itself, including the flat sea colour, is unchanged for now. Add `?theme=chart`, `?theme=yard` or `?theme=control` to any address to share a theme, or choose Current to go back.
 
 ![The model in the Control Room theme, with the theme switcher at the bottom](/blog/img/design-themes/control-room.jpg)
+
+## Update
+
+Control Room was chosen. The switcher and the other two looks have been removed, and Control Room now applies across the whole site. See [A new look: Control Room](/blog/a-new-look-control-room/).
