@@ -457,6 +457,8 @@ const LAYERS={
   pier:GEO.pier.map(p=>mkF(p[1],{n:p[0],closed:p[2]})),
   water:GEO.water.map(w=>mkF(w[1],{n:w[0]}))
 };
+/* Walyalup Bridge north approach: the OSM bridge way was cut out of the road layer, so the north ramp is joined to Tydeman Road here (class 4, clear of the Rivershores buildings and the rail). The south ramp meets the Queen Victoria Street road directly. */
+LAYERS.road.push(mkF([1729.6,340,1734,318,1745,303,1762,282,1780,262,1799,248],{c:4}));
 const LAND=mkF(GEO.land),COAST=GEO.coast;
 const LMK=GEO.lmk,LK=(n,d)=>LMK[n]||d;
 /* ---- buildings (extruded OSM footprints) ---- */
@@ -985,23 +987,28 @@ function drawStirlingBridge(){
 }
 /* Walyalup Bridge (new Fremantle Traffic Bridge, opened 2026): Australia's first extradosed bridge, on the 1939 alignment. 219 m overall,
    4 lanes, shared paths up to 4 m each side, two pylons ~38 m high in the river with 8 stay cables each, 9 m navigation clearance.
-   Span split 55/113/55 m, deck width 26 m and the central cable plane are est. */
-const WALY={S:[1708.8,578.4],N:[1728.2,355.6],L:223,W:26,piers:[55,168]};
+   Span split 55/113/55 m, deck width 26 m and the central cable plane are est. The deck runs down on embankment ramps (22 m, est.) at both ends:
+   the south ramp meets the Queen Victoria Street road as a T-junction and the north ramp (16 m) feeds a connecting road (added below) up to Tydeman Road. */
+const WALY={S:[1708.8,578.4],N:[1728.2,355.6],L:223,W:26,piers:[55,168],aS:22,aN:16,hEnd:4,hGnd:.3};
 function drawTrafficBridge(){
-  const {S,N,W,piers}=WALY;
+  const {S,N,W,piers,aS,aN,hEnd,hGnd}=WALY;
   onAxis(S,N,(x0,y0,L)=>{
-    const top=u=>u<piers[0]?lerpA(7,11.2,u/piers[0]):u>piers[1]?lerpA(11.2,7,(u-piers[1])/(L-piers[1])):11.2,dep=u=>(u>piers[0]-14&&u<piers[1]+14)?2.1:1.6,conc='#d9d7d0',concF='#b9b6ad';
-    deckShadow(x0,y0-W/2,L,W,top(L/2)-dep(L/2),top(L/2));
+    const top=u=>u<0?lerpA(hGnd,hEnd,(u+aS)/aS):u>L?lerpA(hEnd,hGnd,(u-L)/aN):u<piers[0]?lerpA(hEnd,11.2,u/piers[0]):u>piers[1]?lerpA(11.2,hEnd,(u-piers[1])/(L-piers[1])):11.2;
+    const dep=u=>(u<0||u>L)?top(u)+.5:(u>piers[0]-14&&u<piers[1]+14)?2.1:1.6,conc='#d9d7d0',concF='#b9b6ad';
+    const bot=m=>(m<0||m>L)?-.5:top(m)-dep(m),U0=-aS,U1=L+aN,LL=U1-U0;
+    deckShadow(x0+U0,y0-W/2,LL,W,top(L/2)-dep(L/2),top(L/2));
     piers.forEach(u=>box(x0+u-3.5,y0-3.2,7,6.4,top(u)-dep(u),'#bfbcb3','#a09d94',false,-1));
-    const n=Math.ceil(L/5);
-    for(let i=0;i<n;i++){const u=i*L/n,w=L/n+.15,m=u+w/2;box(x0+u,y0-W/2,w,W,top(m),'#8f8d88','#b9b6ad',false,top(m)-dep(m));}
+    const eds=[];for(let u=U0;u<U1-.01;){eds.push(u);u+=(u<0||u>=L-1.5)?1.5:5;}eds.push(U1);
+    for(let i=0;i<eds.length-1;i++){const u=eds[i],w=eds[i+1]-u+.15,m=u+w/2;box(x0+u,y0-W/2,w,W,top(m),'#8f8d88','#b9b6ad',false,bot(m));}
     const ts=m=>top(m)+.06;
-    for(let i=0;i<n;i++){const u=i*L/n,w=L/n+.2,m=u+w/2,z=ts(m);
+    for(let i=0;i<eds.length-1;i++){const u=eds[i],w=eds[i+1]-u+.2,m=u+w/2,z=ts(m);
       poly([[x0+u,y0-W/2+.7],[x0+u+w,y0-W/2+.7],[x0+u+w,y0-W/2+4.7],[x0+u,y0-W/2+4.7]],z,shade('#c9c3b5',env.kT));
       poly([[x0+u,y0+W/2-4.7],[x0+u+w,y0+W/2-4.7],[x0+u+w,y0+W/2-.7],[x0+u,y0+W/2-.7]],z,shade('#c9c3b5',env.kT));
       poly([[x0+u,y0-W/2+5],[x0+u+w,y0-W/2+5],[x0+u+w,y0+W/2-5],[x0+u,y0+W/2-5]],z,shade('#34373a',env.kT));}
-    line3(x0,y0,top(0)+.1,x0+L,y0,top(L)+.1,.5,shade('#d8d38a',env.kT*.8));
-    [-1,1].forEach(s=>{line3(x0,y0+s*(W/2-.3),top(0)+1.2,x0+L,y0+s*(W/2-.3),top(L)+1.2,.9,'#e4e2da');});
+    const bp=[U0,0,piers[0],piers[1],L,U1];
+    for(let k=0;k<bp.length-1;k++){const a=bp[k],c=bp[k+1];
+      line3(x0+a,y0,top(a)+.1,x0+c,y0,top(c)+.1,.5,shade('#d8d38a',env.kT*.8));
+      [-1,1].forEach(s=>line3(x0+a,y0+s*(W/2-.3),top(a)+1.2,x0+c,y0+s*(W/2-.3),top(c)+1.2,.9,'#e4e2da'));}
     [-1,1].forEach(s=>{for(let u=12;u<L-6;u+=24){lamp(x0+u,y0+s*(W/2-.5),top(u)+8,32,'warm',.7);line3(x0+u,y0+s*(W/2-.5),top(u),x0+u,y0+s*(W/2-.5),top(u)+8,.5,'#7c848a');}});
     piers.forEach(u=>{
       box(x0+u-2.6,y0-1.7,5.2,3.4,24,conc,concF,false,top(u));
@@ -1562,7 +1569,7 @@ function draw(t){
   add(1,depth(-1280,-845),()=>drawLight(-1280,-845,'#c8322a','#a02720','red',(t%2)<1.5));
   if(cam.z>.35)ANGLERS.forEach(a=>{const ax=NMA[0]+NMU[0]*a.d,ay=NMA[1]+NMU[1]*a.d;if(ax>VIS[0]-20&&ax<VIS[2]+20&&ay>VIS[1]-20&&ay<VIS[3]+20)add(1,depth(ax,ay),()=>drawAngler(a,t));});
   add(3,depth(-976,-150),()=>drawLight(-976,-150,'#2f8f55','#257244','green',true));
-  [[RAILB,drawRailBridge],[WALY,drawTrafficBridge],[STIR,drawStirlingBridge]].forEach(([g,fn])=>{const cx=(g.S[0]+g.N[0])/2,cy=(g.S[1]+g.N[1])/2;if(inV({x0:cx-130,x1:cx+130,y0:cy-130,y1:cy+130},VIS))add(3,depth(cx,cy),fn);});
+  [[RAILB,drawRailBridge],[WALY,drawTrafficBridge],[STIR,drawStirlingBridge]].forEach(([g,fn])=>{const cx=(g.S[0]+g.N[0])/2,cy=(g.S[1]+g.N[1])/2;if(inV({x0:cx-160,x1:cx+160,y0:cy-160,y1:cy+160},VIS))add(3,depth(cx,cy),fn);});
   if(typeof LMK3D!=='undefined')LMK3D.dyn(add,t);
   add(3,depth(-534,250),drawSub);add(1,depth(-420,-530),()=>drawFerry(-420,-530));
   if(PASS){const q=routeXY(PASS,PASS.ps);add(3,depth(q[0],q[1]),drawPTrain);}
