@@ -3,9 +3,14 @@ title: Traffic on the roads around the port
 date: 2026-12-04
 type: feature
 summary: Cars, vans, buses and trucks now drive the streets of Fremantle and North Fremantle, over the bridges and past the port gates, with headlights after dark.
+image: /blog/img/road-traffic/day.jpg
 ---
 
 The port no longer sits in a ghost town. Hundreds of vehicles now drive the real road network around the Inner Harbour.
+
+![Daytime traffic on the streets of Fremantle](/blog/img/road-traffic/day.jpg)
+
+![After dark: headlights and tail lights on the same streets](/blog/img/road-traffic/night.jpg)
 
 ## What changed
 

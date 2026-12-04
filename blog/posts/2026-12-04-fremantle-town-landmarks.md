@@ -3,9 +3,12 @@ title: Fremantle town landmarks added to the model
 date: 2026-12-04
 type: feature
 summary: Hand-built 3D models of the Town Hall, Markets, FOMO, Cicerello's, Little Creatures, pubs, churches, Esplanade pines and a turning Ferris wheel.
+image: /blog/img/fremantle-town-landmarks/town-hall.jpg
 ---
 
 The model now reaches into Fremantle town. The plain OpenStreetMap blocks for well-known places have been replaced by hand-built 3D models.
+
+![The Town Hall, Civic Centre, churches and Markets in the centre of Fremantle](/blog/img/fremantle-town-landmarks/town-hall.jpg)
 
 ## What's new
 
@@ -18,6 +21,10 @@ The model now reaches into Fremantle town. The plain OpenStreetMap blocks for we
 - Pubs and hotels such as the Norfolk, the Sail and Anchor and the National, with verandahs and iron roofs.
 - Churches: St John's, St Patrick's Basilica, Wesley and the Scots Church, with towers and spires.
 - Esplanade Reserve with Norfolk Island pines, Kings Square trees, and the Ferris wheel on the Esplanade, which turns and lights up at night.
+
+![Cicerello's and the Fishing Boat Harbour](/blog/img/fremantle-town-landmarks/creatures.jpg)
+
+![The Esplanade Reserve pines and the Ferris wheel](/blog/img/fremantle-town-landmarks/wheel.jpg)
 
 Open the Menu and pick a landmark to fly to it.
 

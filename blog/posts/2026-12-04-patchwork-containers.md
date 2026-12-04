@@ -3,9 +3,12 @@ title: Patchwork container stacks, with real line markings
 date: 2026-12-04
 type: feature
 summary: Container stacks are no longer colour matched. Every box has its own livery, weathering and, up close, its shipping line name.
+image: /blog/img/patchwork-containers/stacks.jpg
 ---
 
 Real container yards are a patchwork. Boxes arrive from dozens of shipping lines and leasing fleets, then get stacked by slot and vessel plan, not by colour. The old model gave each stack four flat, random wall colours. Now every container is drawn on its own.
+
+![Patchwork container stacks and ship decks alongside North Quay, with cranes at work](/blog/img/patchwork-containers/stacks.jpg)
 
 ## What changed
 

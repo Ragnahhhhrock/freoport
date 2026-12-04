@@ -3,9 +3,12 @@ title: Walyalup Bridge now joins the road network
 date: 2026-12-04
 type: fix
 summary: The new bridge no longer floats between the banks. Both ends ramp down to ground level and meet the roads, as the real bridge does.
+image: /blog/img/walyalup-bridge-joins-the-roads/ramps.jpg
 ---
 
 The Walyalup Bridge used to stop dead at each bank, with its deck standing about seven metres in the air and no road leading to it. The real bridge is part of the road network, so the model now matches.
+
+![The Walyalup Bridge deck ramping down to the road at each bank](/blog/img/walyalup-bridge-joins-the-roads/ramps.jpg)
 
 ## What changed
 
