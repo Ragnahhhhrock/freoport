@@ -61,14 +61,19 @@ details[open] summary::after{content:"\2304"}
 .btns button.on{background:#2f7fc1;color:#fff;border-color:#2f7fc1;font-weight:600}
 #aboutBtn{position:fixed;right:12px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
 #blogBtn{position:fixed;right:84px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
-#aboutBtn:hover,#blogBtn:hover{background:#2c4256}
+#p30Btn{position:fixed;right:156px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+#p30Btn .short{display:none}
+#aboutBtn:hover,#blogBtn:hover,#p30Btn:hover{background:#2c4256}
 input[type=range]{width:100%;margin:4px 0 0}
 #sel{top:auto;bottom:34px;display:none}
 #sel h2{font-size:13px;margin:0 0 4px}
 #foot{position:absolute;left:10px;bottom:8px;right:10px;font-size:10.5px;color:#dfe5ea;text-shadow:0 1px 2px #000;pointer-events:none}
 @media (max-width:600px){
 #menuBtn{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));height:40px;padding:0 18px;font-size:15px}
-#aboutBtn,#blogBtn{top:calc(10px + env(safe-area-inset-top));height:40px;padding:0 14px;font-size:14px;z-index:30}
+#aboutBtn,#blogBtn,#p30Btn{top:calc(10px + env(safe-area-inset-top));height:40px;padding:0 14px;font-size:14px;z-index:30}
+#p30Btn{right:calc(146px + env(safe-area-inset-right))}
+#p30Btn .full{display:none}
+#p30Btn .short{display:inline}
 #aboutBtn{right:calc(10px + env(safe-area-inset-right))}
 #blogBtn{right:calc(78px + env(safe-area-inset-right))}
 #main{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(60px + env(safe-area-inset-top));bottom:calc(10px + env(safe-area-inset-bottom));width:min(380px,calc(100% - 20px));max-height:none;padding:12px 14px;font-size:13px;background:rgba(255,255,255,.97);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -95,6 +100,7 @@ body.menu-open #scrim{display:block}
 <button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
 <a id="aboutBtn" href="/about.html">About</a>
 <a id="blogBtn" href="/blog/">Blog</a>
+<a id="p30Btn" href="https://30products30days.com" target="_blank" rel="noopener" aria-label="30 Products 30 Days"><span class="full">30 Products 30 Days</span><span class="short">30/30</span></a>
 <div id="scrim"></div>
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>

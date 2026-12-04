@@ -37,10 +37,10 @@ html[data-theme=control] .pill:hover{background:#1B2A36}
 html[data-theme=control] .post h2 a{color:#fff}
 
 /* shared buttons */
-html[data-theme] .cta,html[data-theme] #menuBtn,html[data-theme] #aboutBtn,html[data-theme] #blogBtn,html[data-theme] #ctl button,html[data-theme] .btns button{background:var(--btn);color:var(--btnInk);border-radius:var(--rad);font-family:var(--fb);border:var(--edge)}
-html[data-theme] .cta:hover,html[data-theme] #menuBtn:hover,html[data-theme] #aboutBtn:hover,html[data-theme] #blogBtn:hover,html[data-theme] #ctl button:hover,html[data-theme] .btns button:hover{background:var(--btnHover)}
+html[data-theme] .cta,html[data-theme] #menuBtn,html[data-theme] #aboutBtn,html[data-theme] #blogBtn,html[data-theme] #p30Btn,html[data-theme] #ctl button,html[data-theme] .btns button{background:var(--btn);color:var(--btnInk);border-radius:var(--rad);font-family:var(--fb);border:var(--edge)}
+html[data-theme] .cta:hover,html[data-theme] #menuBtn:hover,html[data-theme] #aboutBtn:hover,html[data-theme] #blogBtn:hover,html[data-theme] #p30Btn:hover,html[data-theme] #ctl button:hover,html[data-theme] .btns button:hover{background:var(--btnHover)}
 html[data-theme] #menuBtn[aria-expanded=true],html[data-theme] .btns button.on,html[data-theme] #ctl button.on{background:var(--btnOn);color:var(--btnOnInk);border-color:var(--btnOn)}
-html[data-theme=yard] .cta,html[data-theme=yard] #menuBtn,html[data-theme=yard] #aboutBtn,html[data-theme=yard] #blogBtn,html[data-theme=yard] .btns button{text-transform:uppercase;font-family:var(--fd);font-weight:700;font-size:15px;letter-spacing:.02em}
+html[data-theme=yard] .cta,html[data-theme=yard] #menuBtn,html[data-theme=yard] #aboutBtn,html[data-theme=yard] #blogBtn,html[data-theme=yard] #p30Btn,html[data-theme=yard] .btns button{text-transform:uppercase;font-family:var(--fd);font-weight:700;font-size:15px;letter-spacing:.02em}
 
 /* model page panels */
 html[data-theme] .card{background:var(--cardBg);color:var(--ink);border:var(--edge);border-radius:var(--rad);font-family:var(--fb)}
