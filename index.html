@@ -990,16 +990,39 @@ function drawAngler(a,t){
   line3(tx,ty,tz,tx+nx*.6,ty+ny*.6,0,.18,'rgba(235,235,235,.75)'); // line down to the water
   cyl(tx+nx*.6,ty+ny*.6,.28,.2,'#e0553f','#e0553f');                // float
 }
+function cylZ(x,y,r,z0,z1,topC,sideC){ // cylinder between two heights (cyl() always starts at the ground)
+  const b=P(x,y,z0),t=P(x,y,z1),rx=r*VW.S*cam.z,ry=r*VW.S*VW.sp*cam.z;
+  ctx.fillStyle=shade(sideC,env.kS);ctx.beginPath();ctx.ellipse(b[0],b[1],rx,ry,0,0,7);ctx.fill();
+  ctx.fillRect(t[0]-rx,t[1],2*rx,b[1]-t[1]);
+  ctx.fillStyle=shade(topC,env.kT);ctx.beginPath();ctx.ellipse(t[0],t[1],rx,ry,0,0,7);ctx.fill();
+}
 function drawLight(x,y,col,dk,glow,on){
-  // 1903/1906 cast-iron tower (C.Y. O'Connor): plinth, tapering shaft, gallery, lantern, dome
-  cyl(x,y,6.4,1.6,'#b5b3aa','#99978e');
-  cyl(x,y,4.4,8,col,dk);cyl(x,y,3.9,15,col,dk);cyl(x,y,3.4,21,col,dk);
-  cyl(x,y,5.2,22.5,'#e4e4e0','#c4c4c0');
-  const q=P(x,y,25.5),rr=5.2*VW.S*cam.z,ry=5.2*VW.S*VW.sp*cam.z;ctx.strokeStyle=shade('#f0f0ec',env.kS);ctx.lineWidth=Math.max(.6,.8*cam.z);ctx.beginPath();ctx.ellipse(q[0],q[1],rr,ry,0,0,7);ctx.stroke();
-  const lit=on&&env.lights>.3;
-  cyl(x,y,2.7,30,'#f4f1e2',lit?(glow==='red'?'#ff8a7a':'#9affc0'):'#d9e3e6');
-  cyl(x,y,3.2,31.6,col,dk);cyl(x,y,1.2,34.5,'#e8e8e4','#cfcfca');line3(x,y,34.5,x,y,38,.7,'#ddd');
-  box(x-1,y+3.2,2,1,6,'#2a2420','#1e1a17',false,1.6);
+  // Fremantle mole lights (1903/06 cast iron, C.Y. O'Connor), rebuilt from photos: white base band, banded red/green shaft with
+  // white shuttered windows, flared bracketed gallery, railed white lantern with astragals, white dome, vent cowl, picket fence
+  const red=glow==='red',lit=on&&env.lights>.3,W='#efede4',Wd='#d6d4ca',fc=shade(col,env.kS),H=4.2;
+  const fence=(back)=>{const dc=depth(x,y);for(let i=-H;i<=H+.01;i+=1.05)for(const [px,py] of [[x+i,y-H],[x+i,y+H],[x-H,y+i],[x+H,y+i]]){if((depth(px,py)<dc)!==back)continue;line3(px,py,0,px,py,3.4,.55,fc);}};
+  const rail=(back)=>{const dc=depth(x,y);for(const [x1,y1,x2,y2] of [[x-H,y-H,x+H,y-H],[x-H,y+H,x+H,y+H],[x-H,y-H,x-H,y+H],[x+H,y-H,x+H,y+H]]){if(((depth(x1,y1)+depth(x2,y2))/2<dc)!==back)continue;line3(x1,y1,3,x2,y2,3,.5,fc);}};
+  if(red){ // louvred white day-mark boards on posts, east and west of the tower
+    for(const sx of [-1,1]){const bx=x+sx*9.5;line3(bx-2,y,0,bx-2,y,5,.8,'#d9d7cc');line3(bx+2,y,0,bx+2,y,5,.8,'#d9d7cc');
+      box(bx-3.2,y-.3,6.4,.6,10.5,'#f1efe6','#e4e2d8',false,5);}
+  } else { // cream plant sheds beside the green light
+    box(x+8,y-3,7,6,3.6,'#e2d6ac','#cfc398',false,0);
+  }
+  fence(true);rail(true);
+  cyl(x,y,3.7,21,col,dk);                                         // core (casts the shadow)
+  cylZ(x,y,4.7,0,2.3,'#f2f0e8','#d9d7cc');                       // whitewashed base band
+  cylZ(x,y,4.4,2.3,8,col,dk);cylZ(x,y,4.1,8,15,col,dk);cylZ(x,y,3.8,15,21,col,dk);for(const [zz,rz] of [[8,4.4],[15,4.1]]){const p=P(x,y,zz);ctx.strokeStyle=shade(dk,env.kS*.85);ctx.lineWidth=Math.max(.5,.7*cam.z);ctx.beginPath();ctx.ellipse(p[0],p[1],rz*VW.S*cam.z,rz*VW.S*VW.sp*cam.z,0,0,Math.PI);ctx.stroke();} // tapering plated shaft
+  box(x-.7,y+3.4,1.4,.5,12.2,W,Wd,false,10);box(x-.7,y+3.2,1.4,.5,18.7,W,Wd,false,16.5); // shuttered windows
+  cylZ(x,y,5.6,21,22.6,col,dk);cylZ(x,y,5.3,22.6,23.2,dk,dk);              // flared gallery floor on its brackets
+  const q=P(x,y,25.6),rr=5.4*VW.S*cam.z,ry=5.4*VW.S*VW.sp*cam.z;ctx.strokeStyle=shade('#f2f0ea',env.kS);ctx.lineWidth=Math.max(.6,.8*cam.z);ctx.beginPath();ctx.ellipse(q[0],q[1],rr,ry,0,0,7);ctx.stroke();
+  cylZ(x,y,3.4,23.2,26.2,W,Wd);                                  // white lantern plinth
+  cylZ(x,y,3.0,26.2,31,'#f4f1e2',lit?(red?'#ff8a7a':'#9affc0'):'#5f6f78'); // glazed lantern
+  for(let a=0;a<6.2;a+=1.05)line3(x+Math.cos(a)*3,y+Math.sin(a)*3,26.5,x+Math.cos(a+.5)*3,y+Math.sin(a+.5)*3,31,.35,'#e8e6dc'); // diagonal astragals
+  cylZ(x,y,3.4,31,32.3,W,Wd);cylZ(x,y,2.4,32.3,33.6,W,Wd);cylZ(x,y,1.1,33.6,35.2,W,Wd); // white dome and neck
+  box(x-.5,y-.5,1,1,37.6,'#ffffff',W,false,35);                     // vent cowl
+  line3(x-1.6,y,35,x-1.6,y,40,.3,'#cfcfca');line3(x+1.6,y,35,x+1.6,y,40,.3,'#cfcfca'); // aerials
+  box(x-1,y+4.1,2,1,7.3,'#efede4',Wd,false,2.3);                    // doorway pediment above the fence gate
+  fence(false);rail(false);
   if(on){lamp(x,y,28,80,glow,1.5);lamp(x,y,28,20,glow,1.6);}
 }
 /* HMAS Ovens (Oberon class, 1967) on the WWII slipway beside the WA Maritime Museum. Rebuilt from museum photos and the Oberon general
@@ -1840,7 +1863,7 @@ function draw(t){
   if(train&&FREIGHT){const q=routeXY(FREIGHT,Math.max(0,train.x-train.n*15));add(1,depth(q[0],q[1]),drawTrain);}
   add(1,depth(-1280,-845),()=>drawLight(-1280,-845,'#c8322a','#a02720','red',(t%2)<1.5));
   if(cam.z>.35)ANGLERS.forEach(a=>{const ax=NMA[0]+NMU[0]*a.d,ay=NMA[1]+NMU[1]*a.d;if(ax>VIS[0]-20&&ax<VIS[2]+20&&ay>VIS[1]-20&&ay<VIS[3]+20)add(1,depth(ax,ay),()=>drawAngler(a,t));});
-  add(3,depth(-976,-150),()=>drawLight(-976,-150,'#2f8f55','#257244','green',true));
+  add(3,depth(-972,-145),()=>drawLight(-972,-145,'#2f8f55','#257244','green',true));
   [[RAILB,drawRailBridge],[WALY,drawTrafficBridge],[STIR,drawStirlingBridge]].forEach(([g,fn])=>{const cx=(g.S[0]+g.N[0])/2,cy=(g.S[1]+g.N[1])/2;if(inV({x0:cx-160,x1:cx+160,y0:cy-160,y1:cy+160},VIS))add(3,depth(cx,cy),fn);});
   if(typeof LMK3D!=='undefined')LMK3D.dyn(add,t);
   add(3,depth(-530,254),drawSub);add(1,depth(-420,-530),()=>drawFerry(-420,-530));
@@ -1854,7 +1877,7 @@ function draw(t){
   ships.forEach(s=>labelShip(s));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',700,-980,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
-  if(cam.z>.7)[['NORTH MOLE LIGHTHOUSE (RED)',-1280,-845,44],['SOUTH MOLE LIGHTHOUSE (GREEN)',-976,-150,44],['SOUTH MOLE',-800,40,4],['WA MARITIME MUSEUM',-465,253,30],['HMAS OVENS',-530,254,16],['A SHED · GAGE ROADS BREWERY',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],24],['B SHED',-210,338,22],['C SHED',9,373,22],['D SHED',165,374,22],['E SHED MARKETS',-126,421,22],['ROUND HOUSE',-443,528,26],['FREMANTLE PORTS',-275,408,66],['PASSENGER TERMINAL',670,376,22],['FREMANTLE STATION',172,529,16],['TOWN HALL',115,874,40],['FREMANTLE MARKETS',78,1111,20]].concat(typeof LMK3D!=='undefined'?LMK3D.labels:[]).forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
+  if(cam.z>.7)[['NORTH MOLE LIGHTHOUSE (RED)',-1280,-845,44],['SOUTH MOLE LIGHTHOUSE (GREEN)',-972,-145,44],['SOUTH MOLE',-800,40,4],['WA MARITIME MUSEUM',-465,253,30],['HMAS OVENS',-530,254,16],['A SHED · GAGE ROADS BREWERY',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],24],['B SHED',-210,338,22],['C SHED',9,373,22],['D SHED',165,374,22],['E SHED MARKETS',-126,421,22],['ROUND HOUSE',-443,528,26],['FREMANTLE PORTS',-275,408,66],['PASSENGER TERMINAL',670,376,22],['FREMANTLE STATION',172,529,16],['TOWN HALL',115,874,40],['FREMANTLE MARKETS',78,1111,20]].concat(typeof LMK3D!=='undefined'?LMK3D.labels:[]).forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
   // rain ripples on water
   if(env.rain>.05){ctx.strokeStyle='rgba(220,235,250,.5)';ctx.lineWidth=1;ripples.forEach(r=>{const q=P(r.x,r.y,0),rr=(2+r.a*9)*cam.z;ctx.globalAlpha=(1-r.a)*.7;ctx.beginPath();ctx.ellipse(q[0],q[1],rr*1.22,rr*1.22*VW.sp/.7071*.7071,0,0,7);ctx.stroke();});ctx.globalAlpha=1;}
   // grading: dusk warmth, overcast, night
@@ -1966,7 +1989,7 @@ function endPtr(e){
   drag=null;
 }
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
-const LM=[['North Mole Lighthouse (red, 1906)',-1280,-845,1.7],['South Mole Lighthouse (green, 1903)',-976,-150,1.9],['Port Beach',800,-960,.7],['WA Maritime Museum + HMAS Ovens',-500,252,1.8],['A Shed, Gage Roads Brewery',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],2],['B to E Sheds, Victoria Quay',-40,380,1.4],['E Shed Markets',-126,421,2],['Round House, Arthur Head',-443,528,2.4],['Fremantle Ports building',-275,408,2],['Passenger terminal, Victoria Quay',670,376,1.3],['North Quay container terminal',650,-190,.8],['Rous Head',-560,-500,.8],['Challenger Harbour',-900,860,1.2],['Fremantle station and train',172,529,1.6],['Fremantle Town Hall',115,874,1.6],['Fremantle Markets',78,1111,1.5],['Whole port',420,40,0]];
+const LM=[['North Mole Lighthouse (red, 1906)',-1280,-845,1.7],['South Mole Lighthouse (green, 1903)',-972,-145,1.9],['Port Beach',800,-960,.7],['WA Maritime Museum + HMAS Ovens',-500,252,1.8],['A Shed, Gage Roads Brewery',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],2],['B to E Sheds, Victoria Quay',-40,380,1.4],['E Shed Markets',-126,421,2],['Round House, Arthur Head',-443,528,2.4],['Fremantle Ports building',-275,408,2],['Passenger terminal, Victoria Quay',670,376,1.3],['North Quay container terminal',650,-190,.8],['Rous Head',-560,-500,.8],['Challenger Harbour',-900,860,1.2],['Fremantle station and train',172,529,1.6],['Fremantle Town Hall',115,874,1.6],['Fremantle Markets',78,1111,1.5],['Whole port',420,40,0]];
 LM.forEach(l=>{const d=document.createElement('div');d.className='mv';d.innerHTML='<b>'+l[0]+'</b>';d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();if(l[3]===0){fit();return;}flyTo(l[1],l[2],l[3]);};$('lmlist').appendChild(d);});
 updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInterval(fetchSea,900000);
 stats();requestAnimationFrame(frame);
