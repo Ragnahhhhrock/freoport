@@ -74,6 +74,10 @@ details[open] summary::after{content:"\2304"}
 input[type=range]{width:100%;margin:4px 0 0}
 #sel{top:auto;bottom:34px;display:none}
 #sel h2{font-size:13px;margin:0 0 4px}
+#coffeeBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);font:600 13px var(--fp-mono,monospace);text-decoration:none;white-space:nowrap;box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));-webkit-tap-highlight-color:transparent}
+#coffeeBtn:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}
+#coffeeBtn b{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);padding:1px 6px;border-radius:var(--fp-radius,2px);font-weight:700}
+@media (max-width:600px){#coffeeBtn{left:calc(10px + env(safe-area-inset-left));transform:none;height:44px;bottom:calc(36px + env(safe-area-inset-bottom));font-size:13px;padding:0 12px}}
 #foot{position:absolute;left:10px;bottom:8px;right:10px;font-size:10.5px;color:#dfe5ea;text-shadow:0 1px 2px #000;pointer-events:none}
 @media (max-width:600px){
 button,a,summary,.mv{touch-action:manipulation}
@@ -138,6 +142,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 
 <button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
 <div id="topnav"><div id="radio" role="group" aria-label="Freo Port Radio"><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play lo-fi music" title="Play / pause (M)">&#9654;</button><span id="radioLabel">freo port radio</span><input id="radioVol" type="range" min="0" max="100" step="1" value="60" aria-label="Music volume"><button id="radioMute" type="button" aria-pressed="false" aria-label="Mute" title="Mute">&#128266;</button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
+<a id="coffeeBtn" href="https://donate.stripe.com/5kQ28j521aWh7t66ewaAw0g" target="_blank" rel="noopener" aria-label="Buy me a coffee, $5, opens Stripe checkout">&#9749; Buy me a coffee <b>$5</b></a>
 <div id="scrim"></div>
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
