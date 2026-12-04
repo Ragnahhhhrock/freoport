@@ -72,6 +72,9 @@ const page = ({ title, desc, url, og, body, current, extraHead = '', image, imag
 <head>
 <meta name="color-scheme" content="dark">
 <meta charset="utf-8">
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MR8RLYRCLQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MR8RLYRCLQ');</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
