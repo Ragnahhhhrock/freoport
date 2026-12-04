@@ -510,7 +510,7 @@ const rectNearRoad=(x,y,w,h,m)=>{for(let yy=y;yy<=y+h+.01;yy+=Math.max(3,h/5))fo
 for(let i=blocks.length-1;i>=0;i--){const q=blocks[i];if(rectInBld(q.x,q.y,q.w,q.h,4)||rectNearRoad(q.x,q.y,q.w,q.h,1.5))blocks.splice(i,1);else q.noTruck=segInBld(q.x+42,TL,q.x+42,q.y+q.h/2,4);}
 const tanks=[];
 GEO.tank.forEach(f=>{const b=bb4(f);tanks.push({x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,r:Math.max(4,(b[2]-b[0])/2),z:18});});
-(function(){const g=LK('Gage Roads Brew Co',[-343,290,106,60]);for(let i=0;i<3;i++)tanks.push({x:g[0]-16+i*16,y:g[1]-g[3]/2-8,r:5.5,z:12});})();
+(function(){const g=LK('Gage Roads Brew Co',[-343,290,106,60]);/* on the quay apron behind (land side of) the diagonal brewery wall, in a row parallel to it; the old spot north of the building was open harbour water */for(let i=-1;i<=1;i++)tanks.push({x:g[0]-8.5+i*14.8,y:g[1]+20.3+i*6.1,r:5.5,z:12});})();
 /* ---- trees in parks and woods ---- */
 const trees=[];
 (function(){const R=mk(31);LAYERS.park.concat(LAYERS.wood).forEach(L=>{const area=Math.abs(polyArea(L.f)),cnt=Math.min(90,Math.floor(area/450));
