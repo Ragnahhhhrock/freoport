@@ -97,7 +97,7 @@ body.menu-open #scrim{display:block}
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
   <h1>Tiny Fremantle</h1>
-  <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span> Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Starting berth occupancy and truck volume are set from the Fremantle Ports harbourcams (4 Dec 2026, 11:55 AWST).</p>
+  <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span> Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Starting berth occupancy and truck volume are set from the Fremantle Ports harbourcams (4 Dec 2026, 12:10 AWST).</p>
   <div class="row"><span>Perth time</span><b id="clock">--:--</b></div>
   <div class="row"><span>Sky</span><b id="wxDesc">-</b></div>
   <div class="row"><span>Temp / wind</span><b><span id="wArrow" style="display:inline-block;margin-right:3px">&#8593;</span><span id="wxNums">-</span></b></div>
@@ -533,7 +533,7 @@ const fishBoats=[];
   for(let k=0;k<Math.floor(L/15);k++)[-1,1].forEach(sd=>{if(R()<.8){const tt=(k+.5)*15-L/2;fishBoats.push({x:cx+ux*tt-uy*sd*8,y:cy+uy*tt+ux*sd*8,a:Math.atan2(uy,ux)+Math.PI/2*sd,len:9+R()*5,col:['#e8e8e8','#b5473a','#3f7fb0','#e0b52b','#4f9a64'][Math.floor(R()*5)],ph:R()*6});}});});})();
 
 const cranes=[];
-berths.filter(b=>b.side==='N').forEach(b=>{[-90,-30,30,90].forEach(o=>cranes.push({b,cx:b.x+o,q:Math.random()*2,T:rnd(7.5,9.5),tr:-14,h:56,hang:false,raise:1,col:null}));});
+berths.filter(b=>b.side==='N').forEach(b=>{[-60,0,60].forEach(o=>cranes.push({b,cx:b.x+o,liv:(b.id==='CT3'||b.id==='CT4')?'wht':'org',q:Math.random()*2,T:rnd(7.5,9.5),tr:-14,h:56,hang:false,raise:1,col:null}));});
 const movers=[],trucks=[],cars=[],ships=[],boats=[],utes=[];
 let train=null,trainTimer=6,truckTimer=2,carTimer=1,moverTimer=3,count=0,selected=null;
 const anchored=[{x:-1750,y:-260,a:.5,len:200,wid:34,hull:'#40302a',kind:'bulk',fun:'#e8e8e8'},{x:-1950,y:250,a:.9,len:220,wid:36,hull:'#2c3b4b',kind:'bulk',fun:'#e8e8e8'},{x:-1500,y:620,a:.3,len:180,wid:30,hull:'#6a2c2c',kind:'bulk',fun:'#d9a21b'},{x:-2150,y:-600,a:.7,len:210,wid:34,hull:'#26405a',kind:'cont',fun:'#e8e8e8'}];
@@ -672,7 +672,7 @@ function lattice(x,y0,z0,y1,z1,n,col,w){ // boom lattice along y/z line at x
     line3(x-2.6,ya,za,x+2.6,yb,zb+(i%2?0:0),w*.5,col);line3(x+2.6,ya,za,x,yb,zb+3.5,w*.5,col);}
 }
 function drawCrane(c){
-  const cx=c.cx,qy=QN,org='#cf4a22',dkorg='#a83a18',wht='#e9ecee',k=env.kS;
+  const cx=c.cx,qy=QN,W=c.liv==='wht',org=W?'#cdd2d5':'#cf4a22',dkorg=W?'#9aa2a7':'#a83a18',wht='#e9ecee',k=env.kS;
   const O=shade(org,k),D=shade(dkorg,k),Wt=shade(wht,Math.max(k,.55)),G=shade('#8d9499',k);
   // rails + sill beams
   line3(cx-9,qy-30,0,cx-9,qy,0,2.2,G);line3(cx+9,qy-30,0,cx+9,qy,0,2.2,G);
@@ -682,7 +682,7 @@ function drawCrane(c){
   [-3,-27].forEach(y=>{line3(cx-9,qy+y,56,cx+9,qy+y,56,2,O);line3(cx-9,qy+y,24,cx+9,qy+y,24,1.2,D);});
   // back reach + machinery house
   lattice(cx,qy-50,62,qy-8,61,6,Wt,1.1);
-  box(cx-7,qy-44,14,16,70,'#d4562b','#cf4a22',false,58);box(cx-7,qy-44,14,3,70,'#f1f3f4','#f1f3f4',false,66);
+  box(cx-7,qy-44,14,16,70,W?'#dfe3e5':'#d4562b',W?'#cdd2d5':'#cf4a22',false,58);box(cx-7,qy-44,14,3,70,'#f1f3f4','#f1f3f4',false,66);
   box(cx-3,qy-52,6,7,64,'#8f979c','#7c848a',false,58);          // counterweight
   // A-frame + apex
   line3(cx-3,qy-8,60,cx,qy-8,104,1.4,O);line3(cx+3,qy-8,60,cx,qy-8,104,1.4,O);
@@ -694,7 +694,7 @@ function drawCrane(c){
   // trolley, operator cab, spreader
   const ty=c.raise<.15?qy+c.tr:qy-4;
   box(cx-3.5,ty-2.5,7,5,63,'#3b4249','#2c3238',false,59);
-  box(cx+4,ty-1.5,4,3,59,'#d4562b','#cf4a22',false,53);
+  box(cx+4,ty-1.5,4,3,59,W?'#dfe3e5':'#d4562b',W?'#cdd2d5':'#cf4a22',false,53);
   if(c.raise<.15){
     line3(cx-3,ty,c.h+6,cx-3,ty,60,.5,'#222');line3(cx+3,ty,c.h+6,cx+3,ty,60,.5,'#222');
     if(c.hang&&c.col)box(cx-6.2,ty-2.7,12.4,5.4,c.h+5.2,c.col,c.col,false,c.h);
