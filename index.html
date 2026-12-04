@@ -94,6 +94,7 @@ input[type=range]{width:100%;margin:4px 0 0}
   <div class="row"><span>Ships alongside</span><b id="sShips">0</b></div>
   <div class="row"><span>Containers moved</span><b id="sBox">0</b></div>
   <div class="row"><span>Trucks on site</span><b id="sTrucks">0</b></div>
+  <div class="row"><span>Vehicles on roads</span><b id="sRoad">0</b></div>
   <details open><summary>Time of day</summary>
     <input type="range" id="tSlider" min="0" max="24" step="0.25" value="12">
     <div class="btns"><button id="tLive" class="on">Live (Perth)</button><button id="tDawn">Dawn</button><button id="tNoon">Noon</button><button id="tDusk">Dusk</button><button id="tNight">Night</button></div>
@@ -1481,6 +1482,7 @@ function update(dt){
   if(truckTimer<=0&&working&&trucks.length<(6+working*4)){spawnTruck();truckTimer=rnd(2.2,4.5)/working;}
   trucks.forEach(t=>updTruck(t,dt));
   for(let i=trucks.length-1;i>=0;i--)if(trucks[i].dead)trucks.splice(i,1);
+  updateRoadTraffic(dt);
   utes.forEach(u=>{const tg=u.route[u.i],dx=tg[0]-u.x,d=Math.abs(dx);u.dir=Math.sign(dx)||u.dir;if(d<2)u.i=1-u.i;else u.x+=u.dir*28*dt;});
   // cars at Victoria Quay
   const E=berths.find(q=>q.id==='E');carTimer-=dt;
@@ -1526,6 +1528,113 @@ function updTruck(t,dt){
   t.dx=dx/dist;t.dy=dy/dist;const st=Math.min(dist,t.sp*dt);t.x+=t.dx*st;t.y+=t.dy*st;
 }
 
+/* ================= road traffic: cars, vans, buses and trucks on the streets around the port ================= */
+const RT=(function(){
+  const nodes=[],adj=[],grid=new Map(),cell=4,K=(i,j)=>(i+2000)*10000+(j+2000);
+  function node(x,y){const ci=Math.round(x/cell),cj=Math.round(y/cell);
+    for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=grid.get(K(ci+a,cj+b));if(l)for(const n of l)if(Math.hypot(nodes[n][0]-x,nodes[n][1]-y)<3.5)return n;}
+    const id=nodes.length;nodes.push([x,y]);adj.push([]);const k=K(ci,cj);let l=grid.get(k);if(!l){l=[];grid.set(k,l);}l.push(id);return id;}
+  LAYERS.road.forEach(o=>{if(o.c<2)return;const f=o.f;let prev=-1;
+    for(let k=0;k<f.length;k+=2){const id=node(f[k],f[k+1]);
+      if(prev>=0&&id!==prev&&!adj[prev].some(e=>e.to===id)){const d=Math.hypot(nodes[id][0]-nodes[prev][0],nodes[id][1]-nodes[prev][1]);adj[prev].push({to:id,c:o.c,len:d});adj[id].push({to:prev,c:o.c,len:d});}
+      prev=id;}});
+  // the Walyalup Bridge deck is not in the road data: join its two ramp feet to the streets at either end
+  (function(){const link=(a,b,c)=>{if(a===b||adj[a].some(e=>e.to===b))return;const d=Math.hypot(nodes[a][0]-nodes[b][0],nodes[a][1]-nodes[b][1]);adj[a].push({to:b,c,len:d});adj[b].push({to:a,c,len:d});};
+    const near=(pt,self)=>{let bi=-1,bd=1e9;nodes.forEach((q,i)=>{if(i===self||adj[i].length<2)return;const d=Math.hypot(q[0]-pt[0],q[1]-pt[1]);if(d<bd){bd=d;bi=i;}});return bi;};
+    const dx=WALY.N[0]-WALY.S[0],dy=WALY.N[1]-WALY.S[1],l=Math.hypot(dx,dy),ex=dx/l,ey=dy/l;
+    const sp=[WALY.S[0]-ex*WALY.aS,WALY.S[1]-ey*WALY.aS],np=[WALY.N[0]+ex*WALY.aN,WALY.N[1]+ey*WALY.aN];
+    const S=node(sp[0],sp[1]),N=node(np[0],np[1]);link(S,N,4);link(S,near(sp,S),3);link(N,near(np,N),3);})();
+  // keep only the big connected networks so cars never end up on a stub
+  const comp=new Int32Array(nodes.length).fill(-1),cl=[];
+  for(let i=0;i<nodes.length;i++){if(comp[i]>=0)continue;let len=0;const st=[i];comp[i]=cl.length;while(st.length){const n=st.pop();adj[n].forEach(e=>{len+=e.len;if(comp[e.to]<0){comp[e.to]=cl.length;st.push(e.to);}});}cl.push(len/2);}
+  const ok=i=>cl[comp[i]]>500;
+  const spawn=[];const CX=500,CY=350,R=1900;
+  for(let i=0;i<nodes.length;i++)if(ok(i)&&adj[i].length&&Math.hypot(nodes[i][0]-CX,nodes[i][1]-CY)<R)spawn.push(i);
+  return{nodes,adj,spawn,ok,CX,CY};
+})();
+// building lookup grid, so a car knows when a taller building in front of it hides it
+const BG=(function(){const g=new Map(),C=40;BLD.forEach(b=>{if(b.h<4)return;for(let i=Math.floor(b.x0/C);i<=Math.floor(b.x1/C);i++)for(let j=Math.floor(b.y0/C);j<=Math.floor(b.y1/C);j++){const k=i*10000+j;let l=g.get(k);if(!l){l=[];g.set(k,l);}l.push(b);}});
+  return(x,y)=>{const l=g.get(Math.floor(x/C)*10000+Math.floor(y/C));if(!l)return 0;let h=0;for(let q=0;q<l.length;q++){const b=l[q];if(b.h<=h||x<b.x0||x>b.x1||y<b.y0||y>b.y1)continue;const p=b.p,n=p.length;let c=false;for(let a=0,j=n-1;a<n;j=a++){const xi=p[a][0],yi=p[a][1],xj=p[j][0],yj=p[j][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}if(c)h=b.h;}return h;};})();
+const rtHidden=(x,y,z)=>{const k=VW.zf/(VW.S*VW.sp),dx=VW.s,dy=VW.c;for(let s=3;s<=90;s+=3){const h=BG(x+dx*s,y+dy*s);if(h>0&&h>=s/k+z+1)return true;}return false;};
+// height of the bridge decks under a point (cars cross the Walyalup and Stirling bridges at deck level)
+const BRG=[{g:WALY,u0:-WALY.aS,u1:WALY.L+WALY.aN,top:(u,L)=>{const g=WALY,p=g.piers;return(u<0?lerpA(g.hGnd,g.hEnd,(u+g.aS)/g.aS):u>L?lerpA(g.hEnd,g.hGnd,(u-L)/g.aN):u<p[0]?lerpA(g.hEnd,11.2,u/p[0]):u>p[1]?lerpA(11.2,g.hEnd,(u-p[1])/(L-p[1])):11.2)+.1;}},{g:STIR,u0:0,u1:null,top:(u,L)=>lerpA(12.5,7.5,u/L)+lerpA(3.4,1.8,u/L)+.1}];
+BRG.forEach(b=>{const dx=b.g.N[0]-b.g.S[0],dy=b.g.N[1]-b.g.S[1];const l=Math.hypot(dx,dy);b.L=b.g.L||l;if(b.u1===null)b.u1=b.L;b.ex=dx/l;b.ey=dy/l;b.cx=(b.g.S[0]+b.g.N[0])/2;b.cy=(b.g.S[1]+b.g.N[1])/2;b.hw=b.g.W/2;});
+function rtDeckAt(x,y){for(const b of BRG){const px=x-b.g.S[0],py=y-b.g.S[1],u=px*b.ex+py*b.ey,v=-px*b.ey+py*b.ex;if(u>=b.u0&&u<=b.u1&&Math.abs(v)<=b.hw)return{z:b.top(u,b.L),b};}return null;}
+const RTV=[];let rtTimer=0,rtGrid=new Map();
+const RT_SPD=[0,9,12,15,19,23],RT_COL=['#e8eaec','#d9dcdf','#a9aeb3','#3b4046','#1f2327','#b5473a','#3f7fb0','#c9a227','#4f9a64','#6b7078','#d8dde0','#8a5aa6'];
+function rtPick(c){const r=Math.random();
+  if(c>=3&&r<.035)return{t:'bus',L:11,W:3.4,spd:.92};
+  if(c>=4&&r<.085)return{t:'semi',L:19,W:3.6,spd:.88,box:newBox().c,cab:['#e9edf0','#d9a21b','#3f6e9a','#c8402f'][Math.floor(Math.random()*4)]};
+  if(r<.13)return{t:'truck',L:11,W:3.5,spd:.9,col:['#e9edf0','#d9a21b','#3f6e9a','#c8402f','#6f7a82'][Math.floor(Math.random()*5)]};
+  if(r<.22)return{t:'van',L:7,W:3.2,spd:1,col:'#eceff1'};
+  return{t:'car',L:6.4,W:3,spd:1.04,col:RT_COL[Math.floor(Math.random()*RT_COL.length)]};}
+function rtNext(v){ // pick the road to take at the end of the current edge
+  const A=RT.adj[v.b],n0=RT.nodes[v.a],n1=RT.nodes[v.b];if(!A.length)return -1;
+  const ax=n1[0]-n0[0],ay=n1[1]-n0[1],al=Math.hypot(ax,ay)||1;let tot=0;const w=[];
+  A.forEach(e=>{if(e.to===v.a||!RT.ok(e.to)){w.push(0);return;}const p=RT.nodes[e.to],bx=p[0]-n1[0],by=p[1]-n1[1],bl=Math.hypot(bx,by)||1,cs=(ax*bx+ay*by)/(al*bl);const k=(.25+Math.max(0,cs)*1.4)*(1+(e.c-2)*.5);w.push(k);tot+=k;});
+  if(tot<=0)return -1;let r=Math.random()*tot;for(let i=0;i<A.length;i++){r-=w[i];if(r<=0&&w[i]>0)return A[i].to;}return A.find((e,i)=>w[i]>0).to;}
+function rtSetEdge(v,a,b,nx){v.a=a;v.b=b;v.nx=nx;const p=RT.nodes[a],q=RT.nodes[b];v.len=Math.hypot(q[0]-p[0],q[1]-p[1])||1;v.hx=(q[0]-p[0])/v.len;v.hy=(q[1]-p[1])/v.len;
+  const e=RT.adj[a].find(e=>e.to===b);v.c=e?e.c:2;v.lane=clamp(RWID[v.c]*.25,1.6,4.2);
+  v.turn=1;if(nx>=0){const r=RT.nodes[nx],bx=r[0]-q[0],by=r[1]-q[1],bl=Math.hypot(bx,by)||1,cs=clamp((v.hx*bx+v.hy*by)/bl,-1,1);v.turn=.35+.65*Math.max(0,cs);}}
+function rtSpawn(){
+  if(!RT.spawn.length)return;const a=RT.spawn[Math.floor(Math.random()*RT.spawn.length)],A=RT.adj[a].filter(e=>RT.ok(e.to));if(!A.length)return;
+  const e=A[Math.floor(Math.random()*A.length)];if(e.c===2&&Math.random()<.45)return;const ty=rtPick(e.c);
+  const v=Object.assign({s:rnd(0,e.len*.9),v:0,k:rnd(.88,1.12),wait:0,ghost:0,ox:0,oy:0,ang:0,x:0,y:0,z:0,dead:false,hid:false,seed:Math.random()},ty);
+  rtSetEdge(v,a,e.to,-1);v.nx=rtNext(v);rtSetEdge(v,a,e.to,v.nx);
+  // not on top of another car
+  const p=rtPos(v);for(const w of RTV)if(Math.hypot(w.x-p[0],w.y-p[1])<14)return;
+  v.v=RT_SPD[v.c]*.7;v.x=p[0];v.y=p[1];v.ox=p[2];v.oy=p[3];v.ang=Math.atan2(v.hy,v.hx);RTV.push(v);}
+function rtPos(v){const p=RT.nodes[v.a],t=v.s/v.len,cx=p[0]+v.hx*v.len*t,cy=p[1]+v.hy*v.len*t,ox=v.hy*v.lane,oy=-v.hx*v.lane; // traffic keeps left
+  return[cx+ox,cy+oy,ox,oy,cx,cy];}
+function rtDensity(){const d=simDate(),h=(d.getUTCHours()+8)%24+d.getUTCMinutes()/60,
+  pts=[[0,.12],[4.5,.1],[6,.45],[7.5,1],[9,.9],[11,.6],[13,.66],[15,.8],[16.5,1],[18,.92],[20,.5],[22,.28],[24,.12]];
+  for(let i=0;i<pts.length-1;i++)if(h<=pts[i+1][0])return lerp(pts[i][1],pts[i+1][1],(h-pts[i][0])/(pts[i+1][0]-pts[i][0]));return .12;}
+const RT_MAX=700;
+function updateRoadTraffic(dt){
+  if(!RT.spawn.length)return;dt=Math.min(dt,.25);
+  const want=Math.round(RT_MAX*rtDensity());rtTimer-=dt;
+  if(RTV.length<want&&rtTimer<=0){rtTimer=.04;for(let i=0;i<3;i++)rtSpawn();}
+  rtGrid.clear();RTV.forEach(v=>{const k=Math.floor(v.x/24)*10000+Math.floor(v.y/24);let l=rtGrid.get(k);if(!l){l=[];rtGrid.set(k,l);}l.push(v);});
+  for(const v of RTV){
+    let tgt=RT_SPD[v.c]*v.spd*v.k;
+    const toEnd=v.len-v.s;if(toEnd<22)tgt*=lerp(v.turn,1,toEnd/22);
+    // follow the car ahead
+    let lead=null,ld=1e9;const gx=Math.floor(v.x/24),gy=Math.floor(v.y/24);
+    if(v.ghost<=0)for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=rtGrid.get((gx+i)*10000+gy+j);if(!l)continue;for(const w of l){if(w===v)continue;const dx=w.x-v.x,dy=w.y-v.y,fw=dx*v.hx+dy*v.hy;if(fw<=0||fw>12+v.v*.9)continue;const lat=Math.abs(dx*v.hy-dy*v.hx);if(lat>2.8||w.hx*v.hx+w.hy*v.hy<.25)continue;if(fw<ld){ld=fw;lead=w;}}}
+    const gap=ld-(v.L+(lead?lead.L:6))*.5;
+    if(lead){if(gap<2.5)tgt=0;else tgt=Math.min(tgt,lead.v*.95+(gap-2.5)*.8);}
+    if(tgt<.3&&v.v<.3){v.wait+=dt;if(v.wait>5){v.ghost=3;v.wait=0;}}else v.wait=0;
+    if(v.ghost>0)v.ghost-=dt;
+    v.v+=clamp(tgt-v.v,-26*dt,10*dt);if(v.v<0)v.v=0;
+    v.s+=v.v*dt;
+    while(v.s>=v.len&&!v.dead){v.s-=v.len;if(v.nx<0){v.dead=true;break;}const nb=v.nx;v.a=v.b;v.b=nb;rtSetEdge(v,v.a,v.b,-1);const nn=rtNext(v);rtSetEdge(v,v.a,v.b,nn);if(nn<0)v.nx=-1;}
+    const p=rtPos(v);v.x=p[0];v.y=p[1];
+    // ease the lane offset and heading through corners and junctions
+    const kk=Math.min(1,dt*7);v.ox+=(p[2]-v.ox)*kk;v.oy+=(p[3]-v.oy)*kk;v.px=p[4]+v.ox;v.py=p[5]+v.oy;
+    v.ang=angLerp(v.ang,Math.atan2(v.hy,v.hx),kk);
+    if(Math.hypot(p[4]-RT.CX,p[5]-RT.CY)>RT.spawn.length*0+2600)v.dead=true;
+    if(RTV.length>want*1.08&&!(p[4]>VIS[0]&&p[4]<VIS[2]&&p[5]>VIS[1]&&p[5]<VIS[3])&&Math.random()<dt)v.dead=true;
+  }
+  for(let i=RTV.length-1;i>=0;i--)if(RTV[i].dead)RTV.splice(i,1);
+}
+function drawRoadVeh(v){
+  const x=v.px,y=v.py,dk=rtDeckAt(x,y),z=dk?dk.z:0,L=v.L,W=v.W,lit=env.lights>.04;
+  withFrame(x,y,v.ang,()=>{
+    const bx=x-L/2,by=y-W/2;
+    if(env.shA>.02&&!dk)shadowRect(bx,by,L,W,4);
+    const wh=(ox,len)=>{box(x+ox-len/2,by-.15,len,W+.3,z+1.1,'#1d1f21','#111',false,z);};
+    if(v.t==='car'){wh(-L*.27,1.8);wh(L*.27,1.8);box(bx,by,L,W,z+2.2,v.col,v.col,false,z+.5);box(x-L*.22,by+.35,L*.46,W-.7,z+3.5,'#2c3946','#2c3946',false,z+2.2);}
+    else if(v.t==='van'){wh(-L*.27,1.8);wh(L*.27,1.8);box(bx,by,L,W,z+3.6,v.col,v.col,false,z+.5);box(x+L*.18,by+.3,L*.3,W-.6,z+3.2,'#2c3946','#2c3946',false,z+2);}
+    else if(v.t==='bus'){wh(-L*.3,2);wh(L*.3,2);box(bx,by,L,W,z+4.9,'#e9efe9','#2f8f55',false,z+.6);box(bx+.4,by+.2,L-.8,W-.4,z+4.1,'#27343f','#27343f',false,z+2.2);}
+    else if(v.t==='truck'){wh(-L*.3,2);wh(L*.32,2);box(bx,by,L*.3,W,z+4,v.col,v.col,false,z+.6);box(bx+L*.3+.4,by,L*.7-.4,W,z+5.6,'#d9dde0','#aab1b6',false,z+1);}
+    else{ // container semi
+      wh(-L*.38,2);wh(-L*.3,2);wh(-L*.12,2);wh(L*.4,2);box(bx,by+.1,L-5,W-.2,z+1.3,'#9aa1a5','#8a9195',false,z+.6);box(bx+.4,by,L-6,W,z+5.6,v.box,v.box,false,z+1.3);
+      box(bx+L-4.6,by,4.6,W,z+4.4,v.cab,v.cab,false,z+.6);box(bx+L-.9,by+.3,.8,W-.6,z+4,'#27343f','#27343f',false,z+2.4);}
+    if(lit){const f=x+L/2,s=W*.32;lamp(f,y-s,z+1.6,13,'warm',.8);lamp(f,y+s,z+1.6,13,'warm',.8);lamp(x-L/2,y-s,z+1.6,6,'red',.7);lamp(x-L/2,y+s,z+1.6,6,'red',.7);}
+  });}
+const rtVis=v=>v.px>VIS[0]&&v.px<VIS[2]&&v.py>VIS[1]&&v.py<VIS[3]&&!rtHidden(v.px,v.py,rtDeckAt(v.px,v.py)?.z||0);
+function addRoadTraffic(add){RTV.forEach(v=>{if(v.px===undefined||!rtVis(v))return;const dk=rtDeckAt(v.px,v.py);
+  if(dk)add(3,depth(dk.b.cx,dk.b.cy)+.5,()=>drawRoadVeh(v));else add(lay(v.px,v.py),depth(v.px,v.py),()=>drawRoadVeh(v));});}
 /* ================= render ================= */
 const LNP=[[-120,138],[-300,92],[-540,-10],[-790,-190],[-1060,-390]];
 function lay(x,y){let yc;if(x>=LNP[0][0])yc=LNP[0][1];else if(x<=LNP[4][0])yc=LNP[4][1];else{for(let i=0;i<4;i++)if(x<=LNP[i][0]&&x>=LNP[i+1][0]){yc=lerp(LNP[i+1][1],LNP[i][1],(x-LNP[i+1][0])/(LNP[i][0]-LNP[i+1][0]));break;}}return y<yc?1:3;}
@@ -1565,6 +1674,7 @@ function draw(t){
   cranes.forEach(c=>add(2,Math.max(depth(c.cx,QN+8),c.b.ship?depth(c.b.ship.x,c.b.ship.y)+1:-1e9),()=>drawCrane(c)));
   trucks.forEach(tr=>add(1,depth(tr.x,tr.y),()=>drawTruck(tr)));
   utes.forEach(u=>add(1,depth(u.x,u.y),()=>drawUte(u)));
+  addRoadTraffic(add);
   movers.forEach(m=>add(1,depth(m.x,m.y),()=>drawStraddle(m)));
   cars.forEach(c=>add(3,depth(c.x,c.y),()=>drawCar(c)));
   if(train&&FREIGHT){const q=routeXY(FREIGHT,Math.max(0,train.x-train.n*15));add(1,depth(q[0],q[1]),drawTrain);}
@@ -1630,7 +1740,7 @@ function stats(){
   $('seaTemp').textContent=env.sst.toFixed(1)+'°C';
   drawTideChart();
   const el=env.sunEl;$('sunInfo').textContent=(el>0?Math.round(el)+'° up':'below horizon')+(el>-1&&el<12?' (golden hour)':'');
-  $('sShips').textContent=ships.filter(s=>s.state==='work').length;$('sBox').textContent=count;$('sTrucks').textContent=trucks.length;
+  $('sShips').textContent=ships.filter(s=>s.state==='work').length;$('sBox').textContent=count;$('sTrucks').textContent=trucks.length;$('sRoad').textContent=RTV.length;
   if(selected)showSel();
 }
 function drawTideChart(){

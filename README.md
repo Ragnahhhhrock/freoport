@@ -28,3 +28,8 @@ Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `
 ## Fremantle town landmarks
 
 `landmarks.js` replaces the plain OSM extrusions for named landmarks (Town Hall, Markets, Civic Centre and Library, FOMO, Cicerello's, Little Creatures, Mojos, pubs, churches) with hand-built models, adds Norfolk pines to Esplanade Reserve and an animated Ferris wheel. Footprints are from OSM; heights, roofs and colours are estimates. Cicerello's, Little Creatures and Mojos are unnamed in the OSM data and matched by position (Mojos is approximate).
+
+
+## Road traffic
+
+A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, vans, buses, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
