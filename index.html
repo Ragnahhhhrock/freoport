@@ -1120,7 +1120,7 @@ function drawGroundStatic(t){
   const sky=env.sky,wd=env.day;
   const deep=mixRGB([10,34,48],sky,.15+.3*(env.cloud*.5+env.rain*.4)),shallow=mixRGB([30,104,124],sky,.18+.32*(env.cloud*.6+env.rain*.4));
   const g=ctx.createLinearGradient(0,0,W,H);const dk=lerp(.35,1,wd);
-  g.addColorStop(0,rgbs(deep.map(v=>v*dk)));g.addColorStop(.5,rgbs(shallow.map(v=>v*dk)));g.addColorStop(1,rgbs(shallow.map(v=>v*dk*1.05)));
+  {const flat=mixRGB(deep,shallow,.45).map(v=>v*dk);g.addColorStop(0,rgbs(flat));g.addColorStop(1,rgbs(flat));}
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   VIS=visB();
   // land
@@ -1335,20 +1335,22 @@ function drawWavesBasic(t){
   for(let i=0;i<340;i++){const bx=(i*263%5200)-2100,by=(i*131%3000)-1200,ph=t*(.3+env.windE*.02)+i,x=bx+Math.sin(ph)*10+t*env.windE*.25%40,a=P(x,by,0),b2=P(x+wl,by,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b2[0],b2[1]);}
   ctx.stroke();ctx.restore();
 }
+/* the sea is a flat colour: no wave layer, surf pulses or glitter (set false to bring the animated sea back) */
+const FLAT_SEA=true;
 function drawWaves(t){
   const M=viewM(),k=(cam.z>1.8?.8:cam.z>.9?.6:.42)*DPR,dayF=lerp(.4,1,env.day),vk=[M.a,M.b,M.c,M.d,M.e,M.f].map(v=>v.toFixed(2)).join();
-  if(!WCACHE.fail&&(vk!==WCACHE.key||t-WCACHE.t>(SEAGL.gl&&!SEAGL.fail?.03:.09)||t<WCACHE.t)){WCACHE.key=vk;WCACHE.t=t;const main=ctx;try{renderSeaLayers(t,M,k);}catch(e){WCACHE.fail=true;ctx=main;}}
-  if(WCACHE.fail){drawWavesBasic(t);return;}
+  if(!FLAT_SEA&&!WCACHE.fail&&(vk!==WCACHE.key||t-WCACHE.t>(SEAGL.gl&&!SEAGL.fail?.03:.09)||t<WCACHE.t)){WCACHE.key=vk;WCACHE.t=t;const main=ctx;try{renderSeaLayers(t,M,k);}catch(e){WCACHE.fail=true;ctx=main;}}
+  if(!FLAT_SEA&&WCACHE.fail){drawWavesBasic(t);return;}
   /* draw the cached sea layer onto the water only */
   ctx.save();ctx.beginPath();ctx.rect(-4,-4,W+8,H+8);pth(LAND.f,true);LAYERS.water.forEach(o=>pth(o.f,true));ctx.clip('evenodd');
-  ctx.imageSmoothingEnabled=true;ctx.drawImage(WFX.cv,0,0,W,H);
+  ctx.imageSmoothingEnabled=true;if(!FLAT_SEA)ctx.drawImage(WFX.cv,0,0,W,H);
   /* surf: sets of breaking lines run in to the open coast, bigger and brighter with more swell */
   const surf=clamp(env.swH/1.6,.2,1.6);
   ctx.lineJoin='round';ctx.lineCap='round';
-  for(let q=0;q<3;q++){const ph=((t/Math.max(5,env.swT*.9))+q/3)%1,wd=(5+34*(1-ph)*Math.min(1.4,.6+surf*.5))*cam.z*1.22,al=Math.sin(ph*Math.PI)*.2*Math.min(1,surf)*dayF;
+  if(!FLAT_SEA)for(let q=0;q<3;q++){const ph=((t/Math.max(5,env.swT*.9))+q/3)%1,wd=(5+34*(1-ph)*Math.min(1.4,.6+surf*.5))*cam.z*1.22,al=Math.sin(ph*Math.PI)*.2*Math.min(1,surf)*dayF;
     ctx.strokeStyle='rgba(240,248,255,'+al.toFixed(3)+')';ctx.lineWidth=Math.max(.5,wd);ctx.setLineDash([16*cam.z*1.22,10*cam.z*1.22]);ctx.lineDashOffset=-t*4*cam.z;ctx.beginPath();COAST.forEach(c=>pth(c,false));ctx.stroke();ctx.setLineDash([]);}
-  ctx.strokeStyle='rgba(255,255,255,'+((.30+.14*Math.sin(t*.9))*(.6+.4*Math.min(1,surf))).toFixed(2)+')';ctx.lineWidth=Math.max(.6,2.4*cam.z);ctx.beginPath();COAST.forEach(c=>pth(c,false));ctx.stroke();
-  if(WCACHE.gOn){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=WCACHE.gA;ctx.drawImage(GFX.cv,0,0,W,H);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
+  ctx.strokeStyle='rgba(255,255,255,'+((.30+(FLAT_SEA?0:.14*Math.sin(t*.9)))*(.6+.4*Math.min(1,surf))).toFixed(2)+')';ctx.lineWidth=Math.max(.6,2.4*cam.z);ctx.beginPath();COAST.forEach(c=>pth(c,false));ctx.stroke();
+  if(!FLAT_SEA&&WCACHE.gOn){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=WCACHE.gA;ctx.drawImage(GFX.cv,0,0,W,H);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
   ctx.restore();
   /* fishing boats rock on the swell */
   fishBoats.forEach(b=>{if(b.x<VIS[0]||b.x>VIS[2]||b.y<VIS[1]||b.y>VIS[3])return;const bob=seaHeave(b.x,b.y,t+b.ph,3)+Math.sin(t*1.3+b.ph)*.15;withFrame(b.x,b.y,b.a,()=>{box(b.x-b.len/2,b.y-2,b.len,4,2.2+bob,'#e8eaec',b.col,false,.2);box(b.x-1.5,b.y-1.5,3,3,5+bob,'#f2f4f5','#dde1e3',false,2.2);});});
