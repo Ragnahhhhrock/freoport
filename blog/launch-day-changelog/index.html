@@ -18,7 +18,7 @@
 <meta property="og:title" content="Launch day changelog — Freoport">
 <meta property="og:description" content="Everything added to Freoport since the first commit, from the scale map of Fremantle Port to live sea data and the three Swan River bridges.">
 <meta property="og:url" content="https://freoport.com/blog/launch-day-changelog/">
-<meta property="og:image" content="https://freoport.com/og-image.svg">
+<meta property="og:image" content="https://freoport.com/blog/img/launch-day-changelog/map.jpg">
 <meta property="og:locale" content="en_AU">
 <meta property="article:published_time" content="2026-12-04">
 <style>
@@ -40,6 +40,7 @@ a{color:#2f6fa8}
 .meta{font-size:13px;color:#5b6773;margin:0 0 20px}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:#2f7fc1;color:#fff;margin-right:8px}
 .tag.fix{background:#b5532b}.tag.update{background:#5b6773}
+figure{margin:14px 0 20px}figure img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.18)}figcaption{font-size:13px;color:#5b6773;margin-top:6px}
 .post{background:#fff;border-radius:10px;padding:16px 20px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .post h2{margin:6px 0 4px}.post h2 a{color:#0b3d5c;text-decoration:none}.post h2 a:hover{text-decoration:underline}
 .post p{margin:0}
@@ -58,23 +59,49 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 32px;font-size:12.5px;color:
   <p class="meta"><a href="/blog/">&larr; Blog</a></p>
   <h1>Launch day changelog</h1>
   <p class="meta"><span class="tag update">Update</span>4 December 2026</p>
-<p>Freoport went from a landing page to a live model of Fremantle Port in one day. Here is everything that was added or fixed.</p>
+<p>Freoport went from a landing page to a live model of Fremantle Port in one day. Here is everything that was added or fixed, with a screenshot of each feature.</p>
 <h2>Features</h2>
 <ul>
-<li><strong>Harbour model.</strong> Replaced the coming-soon page with the harbour model, then rebuilt it with landmarks: moles, lighthouses, Port Beach, the museum and HMAS Ovens, A and E Sheds, car parks and rail.</li>
-<li><strong>True-scale map.</strong> Rebuilt the port from OpenStreetMap at 1 unit = 1 m: real coastline, quays, roads, rail and about 3,500 buildings. Ships follow the real entrance channel with rotated headings.</li>
-<li><strong>Live sea and wind.</strong> Wind, swell, tide and water temperature come from Open-Meteo, with a 24 hour tide curve, wet quay walls and a more realistic water layer.</li>
-<li><strong>Realistic sea.</strong> Ported an ocean shader (WebGL) to the sea layer.</li>
-<li><strong>Three Swan River bridges.</strong> The Fremantle Railway Bridge, Walyalup Bridge and Stirling Bridge are drawn in 3D from published dimensions.</li>
+<li><strong>Harbour model and true-scale map.</strong> Replaced the coming-soon page with the harbour model, then rebuilt it from OpenStreetMap at 1 unit = 1 m: real coastline, quays, roads, rail and about 3,500 buildings. Ships follow the real entrance channel with rotated headings.</li>
+</ul>
+<figure><img src="/blog/img/launch-day-changelog/map.jpg" alt="The Inner Harbour drawn to scale from OpenStreetMap, with ships alongside North Quay" loading="lazy"><figcaption>The Inner Harbour drawn to scale from OpenStreetMap, with ships alongside North Quay</figcaption></figure>
+<ul>
+<li><strong>Live sea and wind.</strong> Wind, swell, tide and water temperature come from Open-Meteo, with a 24 hour tide curve and wet quay walls. The water layer uses an ocean shader (WebGL) for a more realistic sea.</li>
+</ul>
+<figure><img src="/blog/img/launch-day-changelog/sea-state.jpg" alt="The Sea state panel showing swell, wind sea, tide, water temperature and the 24 hour tide curve" loading="lazy"><figcaption>The Sea state panel showing swell, wind sea, tide, water temperature and the 24 hour tide curve</figcaption></figure>
+<ul>
+<li><strong>Three Swan River bridges.</strong> Drawn in 3D from published dimensions. First, the Fremantle Railway Bridge (1964).</li>
+</ul>
+<figure><img src="/blog/img/launch-day-changelog/bridge-rail.jpg" alt="Fremantle Railway Bridge, with the Walyalup Bridge beyond" loading="lazy"><figcaption>Fremantle Railway Bridge, with the Walyalup Bridge beyond</figcaption></figure>
+<p>The new Walyalup Bridge, with its extradosed pylons:</p>
+<figure><img src="/blog/img/launch-day-changelog/bridge-walyalup.jpg" alt="Walyalup Bridge, the new Fremantle Traffic Bridge" loading="lazy"><figcaption>Walyalup Bridge, the new Fremantle Traffic Bridge</figcaption></figure>
+<p>And Stirling Bridge (1974):</p>
+<figure><img src="/blog/img/launch-day-changelog/bridge-stirling.jpg" alt="Stirling Bridge, a long segmental box-girder crossing" loading="lazy"><figcaption>Stirling Bridge, a long segmental box-girder crossing</figcaption></figure>
+<ul>
 <li><strong>Ship accuracy.</strong> Schedule vessel dimensions corrected from public particulars, and heavy-lift cranes added to AAL Bangkok.</li>
-<li><strong>About page.</strong> A brief history of Fremantle Port, linked from a fixed pill on the model.</li>
-<li><strong>Menu.</strong> A Menu toggle pill, with pill-styled buttons over the map.</li>
+</ul>
+<figure><img src="/blog/img/launch-day-changelog/ships.jpg" alt="Andromeda Spirit alongside the passenger terminal on Victoria Quay" loading="lazy"><figcaption>Andromeda Spirit alongside the passenger terminal on Victoria Quay</figcaption></figure>
+<ul>
 <li><strong>Anglers.</strong> Figures fishing off the North Mole rocks.</li>
 </ul>
+<figure><img src="/blog/img/launch-day-changelog/anglers.jpg" alt="Anglers along the west side of the North Mole" loading="lazy"><figcaption>Anglers along the west side of the North Mole</figcaption></figure>
+<ul>
+<li><strong>About page.</strong> A brief history of Fremantle Port, linked from a fixed pill on the model.</li>
+</ul>
+<figure><img src="/blog/img/launch-day-changelog/about.jpg" alt="The About page" loading="lazy"><figcaption>The About page</figcaption></figure>
+<ul>
+<li><strong>Menu.</strong> A Menu toggle pill, landmark shortcuts and pill-styled buttons over the map.</li>
+</ul>
+<figure><img src="/blog/img/launch-day-changelog/menu.jpg" alt="The menu open over the model, with Blog and About pills top right" loading="lazy"><figcaption>The menu open over the model, with Blog and About pills top right</figcaption></figure>
+<p>On phones the Menu pill sits bottom-left for thumb reach:</p>
+<figure><img src="/blog/img/launch-day-changelog/mobile.jpg" alt="The model on a phone-sized screen" loading="lazy"><figcaption>The model on a phone-sized screen</figcaption></figure>
 <h2>Fixes and polish</h2>
 <ul>
 <li>Roads and traffic no longer run through building footprints.</li>
 <li>Added gaps and clear edges between buildings, roads, rail and land areas.</li>
+</ul>
+<figure><img src="/blog/img/launch-day-changelog/town-detail.jpg" alt="Fremantle town centre with clear gaps between buildings and roads" loading="lazy"><figcaption>Fremantle town centre with clear gaps between buildings and roads</figcaption></figure>
+<ul>
 <li>Wave and surf detail now scales with zoom.</li>
 <li>Removed the edge blur and vignette so the full model is visible.</li>
 <li>Moved the Menu pill to the bottom-left on mobile for thumb reach.</li>

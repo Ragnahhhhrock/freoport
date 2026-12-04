@@ -13,6 +13,8 @@ function md(src) {
   for (const line of src.split('\n')) {
     if (/^- /.test(line)) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + inline(line.slice(2)) + '</li>'); continue; }
     if (list) { out.push('</ul>'); list = false; }
+    const im = line.match(/^!\[(.*)\]\((.+)\)$/);
+    if (im) { out.push('<figure><img src="' + esc(im[2]) + '" alt="' + esc(im[1]) + '" loading="lazy"><figcaption>' + inline(im[1]) + '</figcaption></figure>'); continue; }
     if (/^## /.test(line)) out.push('<h2>' + inline(line.slice(3)) + '</h2>');
     else if (line.trim()) out.push('<p>' + inline(line) + '</p>');
   }
@@ -50,12 +52,13 @@ a{color:#2f6fa8}
 .meta{font-size:13px;color:#5b6773;margin:0 0 20px}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:#2f7fc1;color:#fff;margin-right:8px}
 .tag.fix{background:#b5532b}.tag.update{background:#5b6773}
+figure{margin:14px 0 20px}figure img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.18)}figcaption{font-size:13px;color:#5b6773;margin-top:6px}
 .post{background:#fff;border-radius:10px;padding:16px 20px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .post h2{margin:6px 0 4px}.post h2 a{color:#0b3d5c;text-decoration:none}.post h2 a:hover{text-decoration:underline}
 .post p{margin:0}
 .cta{display:inline-block;margin-top:12px;padding:10px 20px;border-radius:999px;background:#1d2b38;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 footer{max-width:760px;margin:0 auto;padding:0 20px 32px;font-size:12.5px;color:#5b6773}`;
-const page = ({ title, desc, url, og, body, current, extraHead = '' }) => `<!DOCTYPE html>
+const page = ({ title, desc, url, og, body, current, extraHead = '', image = SITE + '/og-image.svg' }) => `<!DOCTYPE html>
 <html lang="en-AU">
 <head>
 <meta name="color-scheme" content="light">
@@ -75,7 +78,7 @@ const page = ({ title, desc, url, og, body, current, extraHead = '' }) => `<!DOC
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/og-image.svg">
+<meta property="og:image" content="${image}">
 <meta property="og:locale" content="en_AU">
 ${extraHead}<style>
 ${css}
@@ -114,7 +117,7 @@ ${posts.map(p => `  <article class="post">
 for (const p of posts) {
   const dir = path.join(root, 'blog', p.slug); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), page({
-    title: p.title + ' — Freoport', desc: p.summary, url: `${SITE}/blog/${p.slug}/`, og: 'article',
+    title: p.title + ' — Freoport', desc: p.summary, url: `${SITE}/blog/${p.slug}/`, og: 'article', image: p.image ? SITE + p.image : undefined,
     extraHead: `<meta property="article:published_time" content="${p.date}">\n`,
     body: `<main>
   <p class="meta"><a href="/blog/">&larr; Blog</a></p>
