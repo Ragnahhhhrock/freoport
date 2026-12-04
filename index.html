@@ -423,7 +423,7 @@ const BLD=[];
     else if(HER.test(name))c=['#dccfa6','#7a6a5c'];
     else if(area>900&&b[1]>=9)c=['#cfd3d4','#aeb5ba'];
     else c=pal[Math.floor(R()*pal.length)];
-    BLD.push({p,h:b[1],wall:c[0],roof:c[1],cx:sx/n,cy:sy/n,x0:bx[0],y0:bx[1],x1:bx[2],y1:bx[3],cw:ar>0,lit:R()<.5,n:name,area});
+    BLD.push({p,f,h:b[1],wall:c[0],roof:c[1],cx:sx/n,cy:sy/n,x0:bx[0],y0:bx[1],x1:bx[2],y1:bx[3],cw:ar>0,lit:R()<.5,n:name,area});
   });
 })();
 /* ---- no simulated road, stack, car or pole may sit inside a real building footprint ---- */
@@ -432,14 +432,17 @@ const rectInBld=(x,y,w,h,pad)=>{pad=pad||0;x-=pad;y-=pad;w+=2*pad;h+=2*pad;for(l
   for(let yy=y;yy<=y+h+.01;yy+=Math.max(2,h/6))for(let xx=x;xx<=x+w+.01;xx+=Math.max(2,w/10))if(inBld(xx,yy))return true;
   for(const q of b.p)if(q[0]>=x&&q[0]<=x+w&&q[1]>=y&&q[1]<=y+h)return true;}return false;};
 const segInBld=(x0,y0,x1,y1,pad)=>{const L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(L/2));for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,y=y0+(y1-y0)*k/n;for(const o of[[0,0],[pad,0],[-pad,0],[0,pad],[0,-pad]])if(inBld(x+o[0],y+o[1]))return true;}return false;};
-for(let i=blocks.length-1;i>=0;i--){const q=blocks[i];if(rectInBld(q.x,q.y,q.w,q.h,2))blocks.splice(i,1);else q.noTruck=segInBld(q.x+42,TL,q.x+42,q.y+q.h/2,4);}
+const RWID=[0,5,7,11,15,18];
+const nearRoad=(x,y,m)=>{const chk=(L,hw)=>{for(let i=0;i<L.length;i++){const o=L[i],w=hw(o)+m;if(x<o.x0-w||x>o.x1+w||y<o.y0-w||y>o.y1+w)continue;const f=o.f;for(let k=0;k<f.length-2;k+=2){const ax=f[k],ay=f[k+1],dx=f[k+2]-ax,dy=f[k+3]-ay,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l2));if(Math.hypot(x-ax-t*dx,y-ay-t*dy)<w)return true;}}return false;};return chk(LAYERS.road,o=>RWID[o.c]/2)||chk(LAYERS.rail,()=>4.5);};
+const rectNearRoad=(x,y,w,h,m)=>{for(let yy=y;yy<=y+h+.01;yy+=Math.max(3,h/5))for(let xx=x;xx<=x+w+.01;xx+=Math.max(3,w/8))if(nearRoad(xx,yy,m))return true;return false;};
+for(let i=blocks.length-1;i>=0;i--){const q=blocks[i];if(rectInBld(q.x,q.y,q.w,q.h,4)||rectNearRoad(q.x,q.y,q.w,q.h,1.5))blocks.splice(i,1);else q.noTruck=segInBld(q.x+42,TL,q.x+42,q.y+q.h/2,4);}
 const tanks=[];
 GEO.tank.forEach(f=>{const b=bb4(f);tanks.push({x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,r:Math.max(4,(b[2]-b[0])/2),z:18});});
 (function(){const g=LK('Gage Roads Brew Co',[-343,290,106,60]);for(let i=0;i<3;i++)tanks.push({x:g[0]-16+i*16,y:g[1]-g[3]/2-8,r:5.5,z:12});})();
 /* ---- trees in parks and woods ---- */
 const trees=[];
 (function(){const R=mk(31);LAYERS.park.concat(LAYERS.wood).forEach(L=>{const area=Math.abs(polyArea(L.f)),cnt=Math.min(90,Math.floor(area/450));
-  for(let k=0,got=0;k<cnt*5&&got<cnt;k++){const x=lerp(L.x0,L.x1,R()),y=lerp(L.y0,L.y1,R());if(inPoly(x,y,L.f)&&!inBld(x,y)){trees.push({x,y,r:4+R()*2.8,h:5+R()*5});got++;}}});})();
+  for(let k=0,got=0;k<cnt*5&&got<cnt;k++){const x=lerp(L.x0,L.x1,R()),y=lerp(L.y0,L.y1,R());if(inPoly(x,y,L.f)&&!inBld(x,y)&&!nearRoad(x,y,2)){trees.push({x,y,r:4+R()*2.8,h:5+R()*5});got++;}}});})();
 /* ---- port lighting, car parks, boats ---- */
 const poles=[];
 for(let x=80;x<=1340;x+=60)poles.push({x,y:QN-6,z:24,r:55,type:'warm'});
@@ -450,7 +453,7 @@ for(let i=poles.length-1;i>=0;i--)if(inBld(poles[i].x,poles[i].y))poles.splice(i
 const lotSlots=[];for(let r=0;r<5;r++)for(let c=0;c<8;c++)lotSlots.push({x:850+c*20,y:376+r*15,car:Math.random()<.55?PAL[Math.floor(Math.random()*PAL.length)]:null,busy:false});
 const xSlots=[];
 (function(){const R=mk(77);let n=0;LAYERS.lot.forEach(L=>{const a=Math.abs(polyArea(L.f));if(a<260||L.x1<-1200||L.x0>2300||L.y0>1700||L.y1<-1100||n>2600)return;
-  for(let x=L.x0+5;x<L.x1-8;x+=13)for(let y=L.y0+5;y<L.y1-8;y+=15)if(inPoly(x+4,y+2,L.f)&&inPoly(x,y,L.f)&&inPoly(x+9,y+5,L.f)&&!rectInBld(x,y,9,5,1)){xSlots.push({x,y,car:R()<.6?PAL[Math.floor(R()*PAL.length)]:null});n++;}});})();
+  for(let x=L.x0+5;x<L.x1-8;x+=13)for(let y=L.y0+5;y<L.y1-8;y+=15)if(inPoly(x+4,y+2,L.f)&&inPoly(x,y,L.f)&&inPoly(x+9,y+5,L.f)&&!rectInBld(x,y,9,5,2)&&!rectNearRoad(x,y,9,5,1)){xSlots.push({x,y,car:R()<.6?PAL[Math.floor(R()*PAL.length)]:null});n++;}});})();
 const fishBoats=[];
 (function(){const R=mk(9);GEO.pier.forEach(p=>{if(!/^[A-G] Pier$/.test(p[0]))return;const f=p[1],n=f.length/2;let bi=0,bj=0,bd=0;
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(f[2*i]-f[2*j],f[2*i+1]-f[2*j+1]);if(d>bd){bd=d;bi=i;bj=j;}}
@@ -946,6 +949,9 @@ function drawGroundStatic(t){
   ctx.fillStyle=gcol('#6f6a5b');ctx.beginPath();pth(LAND.f,true);ctx.fill();
   fillL(LAYERS.ind,'#6a685e');fillL(LAYERS.sand,'#d9cb9c');fillL(LAYERS.park,'#4f7a3f');fillL(LAYERS.wood,'#3d6634');
   fillL(LAYERS.pitch,'#5f8f4a');fillL(LAYERS.lot,'#4a4d50');fillL(LAYERS.plat,'#a9a79e');
+  // clear edges on every land-use area
+  ctx.lineJoin='round';ctx.strokeStyle='rgba(20,22,20,.38)';ctx.lineWidth=Math.max(.7,1.1*cam.z);
+  ['ind','sand','park','wood','pitch','lot','plat'].forEach(k=>{ctx.beginPath();LAYERS[k].forEach(o=>{if(inV(o,VIS))pth(o.f,true);});ctx.stroke();});
   // shoreline foam
   // harbour, river and basin water
   ctx.fillStyle=g;LAYERS.water.forEach(o=>{if(!inV(o,VIS))return;ctx.beginPath();pth(o.f,true);ctx.fill();});
@@ -958,18 +964,23 @@ function drawGroundStatic(t){
   ctx.strokeStyle='rgba(0,0,0,.42)';ctx.lineWidth=Math.max(1,1.6*cam.z);ctx.beginPath();LAYERS.water.forEach(o=>{if(o.n!=='Fremantle Inner Harbour'&&o.n!=='Rous Head Harbour')return;const f=o.f,n=f.length/2;for(let i=0;i<n;i++){const j=(i+1)%n;if(Math.max(f[2*i],f[2*j])<-970)continue;if(Math.max(f[2*i],f[2*j])<-600&&Math.hypot(f[2*i]-f[2*j],f[2*i+1]-f[2*j+1])>200)continue;const a=P(f[2*i],f[2*i+1]),b=P(f[2*j],f[2*j+1]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}});ctx.stroke();
   // container yards: stack lanes and truck road
   berths.filter(b=>b.side==='N').forEach(b=>{rectG(b.x0-8,QN-196,6*46+14,162,'#5d5c55');for(let r=0;r<5;r++)line3(b.x0-8,QN-188+r*34,0,b.x0+6*46+6,QN-188+r*34,0,.5,shade('#e9e3c8',env.kG*.7));});
-  rectG(GX-10,TL-7,1330,14,'#2d3034');
+  rectG(GX-10,TL-8.2,1330,16.4,'#8d897d');rectG(GX-10,TL-7,1330,14,'#2d3034');
   {const a=P(GX,TL),b=P(GX+1310,TL);ctx.setLineDash([8*cam.z,10*cam.z]);ctx.strokeStyle=shade('#d8d38a',env.kG);ctx.lineWidth=Math.max(.6,cam.z);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);}
   rectG(60,QN-10,1293,10,'#74726a');
   if(cam.z>.5)for(let x=80;x<=1340;x+=30)box(x,QN-3,1.6,1.6,1.8,'#2a2d30','#1c1e20',false);
-  for(let x=77;x<1165;x+=8)if(!rectInBld(x,QS,8,10,0))rectG(x,QS,8.4,10,'#74726a');
+  for(let x=77;x<1165;x+=8)if(!rectInBld(x,QS,8,10,2))rectG(x,QS,8.4,10,'#74726a');
   if(cam.z>.5)for(let x=100;x<=1150;x+=30)if(!inBld(x,QS+3))box(x,QS+3,1.6,1.6,1.8,'#2a2d30','#1c1e20',false);
   // roads and rail (drawn after water so bridges survive)
   const rw=[0,5,7,11,15,18];
+  ctx.lineJoin='round';
+  for(let c=1;c<=5;c++){ctx.lineCap='butt';strokeL(LAYERS.road,'#8d897d',rw[c]+1.8,o=>o.c===c);}
+  ctx.lineCap='butt';strokeL(LAYERS.rail,'#8d897d',8.4);
   for(let c=1;c<=5;c++){ctx.lineCap='butt';strokeL(LAYERS.road,'#2d3034',rw[c],o=>o.c===c);}
   strokeL(LAYERS.rail,'#585148',6.5);
   if(cam.z>.55){ctx.lineCap='butt';strokeL(LAYERS.rail,'#b9b4a8',3.4,null,0);ctx.lineWidth=Math.max(.5,1.4*cam.z);strokeL(LAYERS.rail,'#585148',2.2);}
   if(cam.z>1){const kc=shade('#d8d38a',env.kG);ctx.setLineDash([8*cam.z,10*cam.z]);strokeL(LAYERS.road,kc,.5,o=>o.c>=3,1);ctx.setLineDash([]);}
+  // paved setback round every building: a clear gap between structures and roads, rail and land-use edges
+  if(cam.z>.25){ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=gcol('#9a968a');ctx.lineWidth=Math.max(1,4*cam.z*1.1);ctx.beginPath();BLD.forEach(b=>{if(inV(b,VIS))pth(b.f,true);});ctx.stroke();ctx.lineCap='butt';}
   // moles, groynes, piers
   LAYERS.mole.forEach(o=>{if(!inV(o,VIS))return;
     if(o.closed){ctx.fillStyle=gcol('#9d9b92');ctx.beginPath();pth(o.f,true);ctx.fill();ctx.setLineDash([3.2*cam.z,2.2*cam.z]);ctx.strokeStyle=gcol('#7b7973');ctx.lineWidth=Math.max(1.2,5*cam.z);ctx.beginPath();pth(o.f,true);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle=gcol('#a6a49c');ctx.lineWidth=Math.max(.8,2*cam.z);ctx.beginPath();pth(o.f,true);ctx.stroke();}
