@@ -364,13 +364,13 @@ function flushLamps(){
 const VOY=[
  {name:'PACIFIC TRADER',imo:'9311450',type:'Container Ship',kind:'cont',agent:'Inchcape Shipping Services',last:'Melbourne',next:'Singapore',dwt:44120,len:240,wid:37,hull:'#2c4a3a',fun:'#e8e8e8'},
  {name:'INDIAN SPIRIT',imo:'9477218',type:'Container Ship',kind:'cont',agent:'Gulf Agency Company (Australia)',last:'Port Klang',next:'Sydney',dwt:47310,len:245,wid:37,hull:'#7a3b22',fun:'#d9a21b'},
- {name:'SINGAPORE',imo:'9256224',type:'Container Ship',kind:'cont',agent:'Inchcape Shipping Services',last:'Singapore',next:'Port Klang',dwt:39791,len:230,wid:36,hull:'#1f3a5a',fun:'#d9a21b'},
- {name:'KOTA LAWA',imo:'9439709',type:'Container Ship',kind:'cont',agent:'Gulf Agency Company (Australia)',last:'Adelaide',next:'Singapore',dwt:50638,len:250,wid:38,hull:'#8c2f2a',fun:'#e8e8e8'},
- {name:'ANDROMEDA SPIRIT',imo:'9372327',type:'Vehicles Carrier',kind:'veh',agent:'Gulf Agency Company (Australia)',last:'Singapore',next:'Adelaide',dwt:15261,len:190,wid:32,hull:'#e6eaed',fun:'#2f6fa8'},
- {name:'LEO SPIRIT',imo:'9620695',type:'Vehicles Carrier',kind:'veh',agent:'Gulf Agency Company (Australia)',last:'Shanghai',next:'Adelaide',dwt:16758,len:180,wid:32,hull:'#e6eaed',fun:'#2f6fa8'},
- {name:'KARIYUSHI LEADER',imo:'9403217',type:'Vehicles Carrier',kind:'veh',agent:'Monson Agencies Australia',last:'Melbourne',next:'Jakarta',dwt:17212,len:190,wid:32,hull:'#dfe4e8',fun:'#c8402f'},
- {name:'AAL BANGKOK',imo:'9521564',type:'General Cargo Ship',kind:'gen',agent:'Indian Ocean Shipping Agencies',last:'Dampier',next:'Busan',dwt:18703,len:150,wid:26,hull:'#33503f',fun:'#e8e8e8'},
- {name:'SE MARINA',imo:'9701047',type:'General Cargo Ship',kind:'gen',agent:'Monson Agencies Australia',last:'China - other',next:'Port Hedland',dwt:33173,len:165,wid:28,hull:'#3a4a63',fun:'#d9a21b'}
+ {name:'SINGAPORE',imo:'9256224',type:'Container Ship',kind:'cont',agent:'Inchcape Shipping Services',last:'Singapore',next:'Port Klang',dwt:39791,len:221,wid:32,hull:'#1f3a5a',fun:'#d9a21b'},
+ {name:'KOTA LAWA',imo:'9439709',type:'Container Ship',kind:'cont',agent:'Gulf Agency Company (Australia)',last:'Adelaide',next:'Singapore',dwt:50638,len:261,wid:32,hull:'#8c2f2a',fun:'#e8e8e8'},
+ {name:'ANDROMEDA SPIRIT',imo:'9372327',type:'Vehicles Carrier',kind:'veh',agent:'Gulf Agency Company (Australia)',last:'Singapore',next:'Adelaide',dwt:15261,len:180,wid:30,hull:'#e6eaed',fun:'#2f6fa8'},
+ {name:'LEO SPIRIT',imo:'9620695',type:'Vehicles Carrier',kind:'veh',agent:'Gulf Agency Company (Australia)',last:'Shanghai',next:'Adelaide',dwt:16758,len:200,wid:32,hull:'#e6eaed',fun:'#2f6fa8'},
+ {name:'KARIYUSHI LEADER',imo:'9403217',type:'Vehicles Carrier',kind:'veh',agent:'Monson Agencies Australia',last:'Melbourne',next:'Jakarta',dwt:17212,len:180,wid:32,hull:'#dfe4e8',fun:'#c8402f'},
+ {name:'AAL BANGKOK',imo:'9521564',type:'General Cargo Ship',kind:'gen',heavy:1,agent:'Indian Ocean Shipping Agencies',last:'Dampier',next:'Busan',dwt:18703,len:149,wid:23,hull:'#33503f',fun:'#e8e8e8'},
+ {name:'SE MARINA',imo:'9701047',type:'General Cargo Ship',kind:'gen',agent:'Monson Agencies Australia',last:'China - other',next:'Port Hedland',dwt:33173,len:180,wid:28,hull:'#3a4a63',fun:'#d9a21b'}
 ];
 /* ---- ship routes (smoothed paths through the real entrance channel) ---- */
 function chaikin(p,n){for(let k=0;k<n;k++){const q=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]);}q.push(p[p.length-1]);p=q;}return p;}
@@ -523,7 +523,8 @@ function drawShip(s){
   }else if(kind==='gen'){
     for(let i=0;i<3;i++){const c=-L/2+40+i*34;box(s.x+d*c-12,s.y-Wd/2+4,24,Wd-8,9,'#7a8a94','#6a7a84',false);
       for(let k=1;k<4;k++)line3(s.x+d*c-12+k*6,s.y-Wd/2+4,9.2,s.x+d*c-12+k*6,s.y+Wd/2-4,9.2,.5,shade('#52626b',env.kT));}
-    [-L/2+30,L/2-50].forEach(c=>{const cx=s.x+d*c;line3(cx,s.y,9,cx,s.y,26,2.2,shade('#d9b52b',env.kS));line3(cx,s.y,26,cx+d*18,s.y+Wd*.3,16,1.2,shade('#d9b52b',env.kS));line3(cx,s.y,26,cx-d*14,s.y-4,14,.7,'#999');});
+    (s.d&&s.d.heavy?[]:[-L/2+30,L/2-50]).forEach(c=>{const cx=s.x+d*c;line3(cx,s.y,9,cx,s.y,26,2.2,shade('#d9b52b',env.kS));line3(cx,s.y,26,cx+d*18,s.y+Wd*.3,16,1.2,shade('#d9b52b',env.kS));line3(cx,s.y,26,cx-d*14,s.y-4,14,.7,'#999');});
+    if(s.d&&s.d.heavy){[-L/2+62,-L/2+92].forEach(c=>{const cx=s.x+d*c,cy=s.y+Wd/2-3;box(cx-3,cy-3,6,6,14,'#c9ced1','#aab1b6',false);line3(cx,cy,14,cx+d*10,s.y+Wd*.1,40,1.8,shade('#d9b52b',env.kS));line3(cx+d*10,s.y+Wd*.1,40,cx+d*24,s.y-Wd*.15,30,1.1,shade('#d9b52b',env.kS));});}
     box(A.x,A.y,A.w-2,A.h,22,'#f2f4f5','#e3e7e9',false);windows(A.x,A.y,A.w-2,A.h,6,20,3,3,2);
     box(s.x+d*(-L/2+34)-3,s.y-2.5,5,5,28,s.fun||'#d9a21b',s.fun||'#d9a21b',false,22);
     lamp(A.x+9,s.y,24,30,'warm',.9);lamp(s.x+d*(L/2-20),s.y,12,24,'white',.6);lamp(A.x+9,s.y,30,9,'red',1);
