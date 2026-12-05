@@ -503,6 +503,7 @@ const VOY=[
  {name:'KARIYUSHI LEADER',imo:'9403217',type:'Vehicles Carrier',kind:'veh',agent:'Monson Agencies Australia',last:'Melbourne',next:'Jakarta',dwt:17212,len:180,wid:32,hull:'#dfe4e8',fun:'#c8402f'},
  {name:'AAL BANGKOK',imo:'9521564',type:'General Cargo Ship',kind:'gen',heavy:1,agent:'Indian Ocean Shipping Agencies',last:'Dampier',next:'Busan',dwt:18703,len:149,wid:23,hull:'#33503f',fun:'#e8e8e8'},
  {name:'SE MARINA',imo:'9701047',type:'General Cargo Ship',kind:'gen',agent:'Monson Agencies Australia',last:'China - other',next:'Port Hedland',dwt:33173,len:180,wid:28,hull:'#3a4a63',fun:'#d9a21b'},
+ {name:'PACIFIC ENCOUNTER',imo:'n/a',type:'Passenger Ship',kind:'cruise',agent:'Fremantle Passenger Terminal',last:'Adelaide',next:'Bali',dwt:null,len:245,wid:32,hull:'#f4f6f7',fun:'#1f4f8a'},
  {name:'LEEUWIN II',imo:'8510855',type:'Sail Training Ship',kind:'sail',agent:'Leeuwin Ocean Adventure Foundation',last:'Fremantle',next:'Fremantle',dwt:null,len:55,wid:9,hull:'#1c2a44',fun:'#e9e3d3',vmax:26}
 ];
 /* ---- ship routes (smoothed paths through the real entrance channel) ---- */
@@ -515,10 +516,10 @@ function berthRoute(b){if(b.rpts)return b.rpts;const m=lerp(LANE,b.y,.5);return[
 const angLerp=(a,b,k)=>{let d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*k;};
 const berths=[
  {id:'CT1',name:'North Quay, Berth 1',x:215,side:'N',y:QN+24,pool:['SINGAPORE','KOTA LAWA','PACIFIC TRADER','INDIAN SPIRIT'],x0:57,ship:null,timer:0,next:0},
- {id:'CT2',name:'North Quay, Berth 2',x:515,side:'N',y:QN+24,pool:['KOTA LAWA','INDIAN SPIRIT','SINGAPORE','PACIFIC TRADER'],x0:357,ship:null,timer:0,next:0},
+ {id:'CT2',name:'North Quay, Berth 2',x:515,side:'N',y:QN+24,pool:['KOTA LAWA','KARIYUSHI LEADER','INDIAN SPIRIT','SINGAPORE','PACIFIC TRADER'],x0:357,ship:null,timer:0,next:0},
  {id:'CT3',name:'North Quay, Berth 3',x:815,side:'N',y:QN+24,pool:['PACIFIC TRADER','SINGAPORE','INDIAN SPIRIT','KOTA LAWA'],x0:657,ship:null,timer:0,next:0},
  {id:'CT4',name:'North Quay, Berth 4',x:1115,side:'N',y:QN+24,pool:['INDIAN SPIRIT','PACIFIC TRADER','KOTA LAWA','SINGAPORE'],x0:957,ship:null,timer:0,next:0},
- {id:'E',name:'Victoria Quay, Passenger Terminal berth',x:700,side:'S',y:QS-26,pool:['ANDROMEDA SPIRIT','LEO SPIRIT','AAL BANGKOK','KARIYUSHI LEADER','SE MARINA'],ship:null,timer:0,next:0},
+ {id:'E',name:'Victoria Quay, Passenger Terminal berth',x:700,side:'S',y:QS-26,pool:['ANDROMEDA SPIRIT','PACIFIC ENCOUNTER','LEO SPIRIT','AAL BANGKOK','KARIYUSHI LEADER','SE MARINA'],ship:null,timer:0,next:0},
  /* STS Leeuwin II home berth: B Berth, Victoria Quay (alongside B Shed). Pose fitted to the quay edge in geo.js (edge runs 15 deg off the model x axis), 2 m fender gap. Not in the cargo pool: her movements follow SCHED below. */
  {id:'B',name:'Victoria Quay, B Berth (Leeuwin II home berth)',sched:true,x:-211.3,y:308.6,a:.2611,side:'S',pool:[],ship:null,timer:0,next:0,
   rpts:[[-2300,-600],[-1600,-480],[-1060,-390],[-790,-190],[-540,-10],[-300,92],[-290,150],[-280,205],[-307.3,241.6],[-280.2,275.7],[-253.5,292.2],[-235.1,300.7],[-220.9,305.8],[-211.3,308.6]]}
@@ -772,6 +773,16 @@ function drawShip(s){
     const fx=s.x+d*(-L/2+30);box(fx-3,s.y-3,6,6,38,s.fun||'#2f6fa8','#d8dde0',false,32);
     if(s.state==='work'&&s.berth.side==='S'){const rx=s.x-L/2+12;polyP([[rx-7,s.y+Wd/2,9],[rx+7,s.y+Wd/2,9],[rx+7,QS,0],[rx-7,QS,0]],shade('#9aa3a8',env.kT));}
     lamp(A.x+10,s.y,34,38,'warm',.9);for(let i=0;i<6;i++)lamp(s.x+d*(-L/2+50+i*(L-90)/5),s.y+Wd/2,22,22,'white',.5);lamp(A.x+10,s.y,40,10,'red',1);
+  }else if(kind==='cruise'){
+    const x0=-L/2+14,len=L-52;
+    box(s.x+d*x0-(d>0?0:len),s.y-Wd/2+2,len,Wd-4,13,'#f4f6f7','#e6eaec',false,6);
+    box(s.x+d*x0-(d>0?0:len),s.y-Wd/2+2,len,Wd-4,3,'#1f4f8a','#1f4f8a',false,6);
+    box(s.x+d*(x0+8)-(d>0?0:len-16),s.y-Wd/2+5,len-16,Wd-10,20,'#f7f9fa','#e9edef',false,13);
+    box(s.x+d*(x0+22)-(d>0?0:len-44),s.y-Wd/2+8,len-44,Wd-16,27,'#f9fafb','#eceff1',false,20);
+    for(let i=0;i<(len-16)/6;i++)visWalls().forEach(f=>{const span=(f==='S'||f==='N')?len-16:Wd-10;if(i*6+3<span)polyP(wall(f,s.x+d*(x0+8)-(d>0?0:len-16),s.y-Wd/2+5,len-16,Wd-10,i*6+1.5,i*6+3.5,14,18),shade('#37556b',wallK(f)));});
+    const fx=s.x+d*(x0+len*.62);box(fx-5,s.y-4,10,8,40,s.fun||'#1f4f8a','#f4f6f7',false,33);
+    box(s.x+d*(x0+len-22)-3,s.y-Wd/2+9,6,Wd-18,30,'#e8ecee','#dde1e3',false,27);windows(s.x+d*(x0+len-22)-3,s.y-Wd/2+9,6,Wd-18,5,29,3,1,4);
+    lamp(fx,s.y,36,36,'warm',.9);for(let i=0;i<8;i++)lamp(s.x+d*(-L/2+30+i*(L-70)/7),s.y+Wd/2,12,18,'white',.5);lamp(fx,s.y,44,10,'red',1);
   }else if(kind==='gen'){
     for(let i=0;i<3;i++){const c=-L/2+40+i*34;box(s.x+d*c-12,s.y-Wd/2+4,24,Wd-8,9,'#7a8a94','#6a7a84',false);
       for(let k=1;k<4;k++)line3(s.x+d*c-12+k*6,s.y-Wd/2+4,9.2,s.x+d*c-12+k*6,s.y+Wd/2-4,9.2,.5,shade('#52626b',env.kT));}
@@ -1406,10 +1417,10 @@ function wfLayer(fx,tex,tile,dir,speed,t,alpha,k,M,rot){
   p.setTransform(m);g.globalAlpha=alpha;g.fillStyle=p;g.fillRect(0,0,fx.w,fx.h);
 }
 /* heave in metres at a point: swell (strong outside the moles, weak inside) plus wind chop. Exaggerated so it reads at this scale. */
-function seaHeave(x,y,t,gain){
+function seaHeave(x,y,t,gain,calm){
   const dr=toward(env.swDir),L=clamp(1.56*env.swT*env.swT,40,240),ph=6.2832*((x*dr[0]+y*dr[1])/L-t/env.swT);
   const dw=toward(env.wwDir),Lw=clamp(8+env.windE*.5,10,30),pw=6.2832*((x*dw[0]+y*dw[1])/Lw-t/2.3);
-  return gain*(.5*env.swH*seaExp(x)*Math.sin(ph)+.5*(env.wwH+env.windE*.012)*Math.sin(pw));
+  return gain*(.5*env.swH*seaExp(x)*Math.sin(ph)+(calm?0:.5*(env.wwH+env.windE*.012)*Math.sin(pw)));
 }
 /* drifting darker patches where gusts ruffle the water */
 const gustBlobs=[];for(let i=0;i<9;i++)gustBlobs.push({x:rnd(-2200,2600),y:rnd(-1500,1900),r:rnd(140,300),k:rnd(.6,1)});
@@ -1802,7 +1813,7 @@ function update(dt){
   utes.forEach(u=>{const tg=u.route[u.i],dx=tg[0]-u.x,d=Math.abs(dx);u.dir=Math.sign(dx)||u.dir;if(d<2)u.i=1-u.i;else u.x+=u.dir*28*dt;});
   // cars at Victoria Quay
   const E=berths.find(q=>q.id==='E');carTimer-=dt;
-  if(E.ship&&E.ship.state==='work'&&carTimer<=0&&cars.length<10){
+  if(E.ship&&E.ship.d.kind==='veh'&&E.ship.state==='work'&&carTimer<=0&&cars.length<10){
     carTimer=rnd(.9,1.5);const ramp=E.ship.x-E.ship.len/2+12;
     if(E.ship.mode==='unload'){const free=lotSlots.filter(s=>!s.car&&!s.busy);if(free.length){const sl=free[Math.floor(Math.random()*free.length)];sl.busy=true;
       cars.push({x:ramp,y:QS+4,route:[[ramp,QS+5],[sl.x+4,QS+5],[sl.x+4,sl.y+2]],i:0,col:PAL[Math.floor(Math.random()*PAL.length)],sl,fill:true});}}
@@ -1982,7 +1993,7 @@ function draw(t){
   C.lamps.forEach(l=>LAMPS.push(l));
   const items=[],sgn=VW.c>=0?1:-1,add=(layer,key,f)=>items.push({l:layer,k:key,f});
   blocks.forEach(b=>add(1,depth(b.x+b.w/2,b.y+b.h/2),()=>drawBlock(b)));
-  const rock=(o,gain,fn)=>()=>{const hv=seaHeave(o.x,o.y,t,gain)*VW.zf*cam.z;ctx.save();ctx.translate(0,-hv);fn();ctx.restore();};
+  const rock=(o,gain,fn)=>()=>{const hv=seaHeave(o.x,o.y,t,gain,true)*VW.zf*cam.z;ctx.save();ctx.translate(0,-hv);fn();ctx.restore();};
   ships.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.4,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
   anchored.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.8,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
   boats.forEach(b=>add(2,depth(b.x,b.y),rock(b,3.4,()=>drawBoat(b))));
