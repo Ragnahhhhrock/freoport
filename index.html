@@ -2132,7 +2132,7 @@ cv.addEventListener('pointerdown',e=>{fly=null;cv.setPointerCapture(e.pointerId)
 cv.addEventListener('pointermove',e=>{
   if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),ang=Math.atan2(b.y-a.y,b.x-a.x);
-    zoomAt(d/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);rotate(-(ang-pinch.ang));pinch={d,ang};return;}
+    let da=ang-pinch.ang;da=Math.atan2(Math.sin(da),Math.cos(da));zoomAt(d/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);rotate(da);pinch={d,ang};return;}
   if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;
   if(drag.orbit){rotate(dx*.006);tilt(-dy*.004);}
   else{updView();const a=unP(e.clientX-dx,e.clientY-dy),b=unP(e.clientX,e.clientY);cam.x+=a[0]-b[0];cam.y+=a[1]-b[1];}
