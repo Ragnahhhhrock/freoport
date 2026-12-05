@@ -82,6 +82,7 @@ input[type=range]{width:100%;margin:4px 0 0}
 #coffeeBtn b{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);padding:1px 6px;border-radius:var(--fp-radius,2px);font-weight:700}
 @media (max-width:600px){#coffeeBtn{left:calc(10px + env(safe-area-inset-left));transform:none;height:44px;bottom:calc(36px + env(safe-area-inset-bottom));font-size:13px;padding:0 12px}}
 #foot{position:absolute;left:10px;bottom:8px;right:10px;font-size:10.5px;color:#dfe5ea;text-shadow:0 1px 2px #000;pointer-events:none}
+#foot a{color:#7fd8ff;pointer-events:auto;text-decoration:underline}
 @media (max-width:600px){
 button,a,summary,.mv{touch-action:manipulation}
 #topnav{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:30;display:flex;gap:8px}
@@ -200,7 +201,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
   <button id="tu" title="Tilt up (flatter)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 12h4.5v8h7v-8H20z"/></svg></button><button id="td" title="Tilt down (top view)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="M12 3 4 12h4.5v8h7v-8H20z"/></svg></button>
   <button id="md" title="Switch drag between pan and orbit">&#10021;</button><button id="zr" title="Reset view">&#8962;</button>
 </div>
-<div id="foot">Illustrative simulation, not for navigation. Not affiliated with Fremantle Ports. <span id="hits" hidden>&middot; <span id="hitsN">0</span> <span id="hitsL">visits</span></span></div>
+<div id="foot">Illustrative simulation, not for navigation. Not affiliated with Fremantle Ports. Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>. <span id="hits" hidden>&middot; <span id="hitsN">0</span> <span id="hitsL">visits</span></span></div>
 
 <script src="geo.js"></script>
 <script src="observed.js"></script>
