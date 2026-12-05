@@ -181,6 +181,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
   </details>
   <details open><summary>Landmarks (tap to fly)</summary><div id="lmlist" style="margin-top:4px"></div></details>
   <details><summary>Movements (sample, 3 Dec)</summary><div id="mvlist" style="margin-top:4px"></div></details>
+  <details><summary>STS Leeuwin II schedule</summary><div id="lwsched" style="margin-top:4px"></div></details>
   <details><summary>About</summary>
     <p style="margin-top:5px">Look and feel inspired by tinysfo.com. Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) from OpenStreetMap data (&copy; OpenStreetMap contributors, ODbL); building heights are estimates. Both mole lighthouses are 1900s cast-iron towers: North Mole red (occulting), South Mole green (fixed). Gage Roads Brewery occupies A Shed on Victoria Quay; HMAS Ovens sits on the slipway beside the WA Maritime Museum. Ship names and details come from the public Fremantle Ports Voyager daily movements page (sample only). Weather, wind, swell and tide come from Open-Meteo (weather and marine models, not a tide gauge) when this page can reach it; ship heave is exaggerated so it shows at this scale.</p>
   </details>
@@ -496,7 +497,8 @@ const VOY=[
  {name:'LEO SPIRIT',imo:'9620695',type:'Vehicles Carrier',kind:'veh',agent:'Gulf Agency Company (Australia)',last:'Shanghai',next:'Adelaide',dwt:16758,len:200,wid:32,hull:'#e6eaed',fun:'#2f6fa8'},
  {name:'KARIYUSHI LEADER',imo:'9403217',type:'Vehicles Carrier',kind:'veh',agent:'Monson Agencies Australia',last:'Melbourne',next:'Jakarta',dwt:17212,len:180,wid:32,hull:'#dfe4e8',fun:'#c8402f'},
  {name:'AAL BANGKOK',imo:'9521564',type:'General Cargo Ship',kind:'gen',heavy:1,agent:'Indian Ocean Shipping Agencies',last:'Dampier',next:'Busan',dwt:18703,len:149,wid:23,hull:'#33503f',fun:'#e8e8e8'},
- {name:'SE MARINA',imo:'9701047',type:'General Cargo Ship',kind:'gen',agent:'Monson Agencies Australia',last:'China - other',next:'Port Hedland',dwt:33173,len:180,wid:28,hull:'#3a4a63',fun:'#d9a21b'}
+ {name:'SE MARINA',imo:'9701047',type:'General Cargo Ship',kind:'gen',agent:'Monson Agencies Australia',last:'China - other',next:'Port Hedland',dwt:33173,len:180,wid:28,hull:'#3a4a63',fun:'#d9a21b'},
+ {name:'LEEUWIN II',imo:'8510855',type:'Sail Training Ship',kind:'sail',agent:'Leeuwin Ocean Adventure Foundation',last:'Fremantle',next:'Fremantle',dwt:null,len:55,wid:9,hull:'#1c2a44',fun:'#e9e3d3',vmax:26}
 ];
 /* ---- ship routes (smoothed paths through the real entrance channel) ---- */
 function chaikin(p,n){for(let k=0;k<n;k++){const q=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]);}q.push(p[p.length-1]);p=q;}return p;}
@@ -504,16 +506,62 @@ function mkRoute(pts,sm){const p=chaikin(pts,sm===undefined?4:sm),cum=[0];for(le
 function routeXY(r,s){s=clamp(s,0,r.len);let lo=0,hi=r.cum.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(r.cum[m]<=s)lo=m;else hi=m;}const a=r.p[lo],b=r.p[hi],t=(s-r.cum[lo])/((r.cum[hi]-r.cum[lo])||1);return[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];}
 function routeAt(r,s){const q=routeXY(r,s),a=routeXY(r,s-14),b=routeXY(r,s+14);return{x:q[0],y:q[1],a:Math.atan2(b[1]-a[1],b[0]-a[0])};}
 const SEA_IN=[[-2300,-600],[-1600,-480],[-1060,-390],[-790,-190],[-540,-10],[-300,92]];
-function berthRoute(b){const m=lerp(LANE,b.y,.5);return[...SEA_IN,[Math.max(-140,b.x-420),LANE],[b.x-210,m],[b.x-60,b.y],[b.x,b.y]];}
+function berthRoute(b){if(b.rpts)return b.rpts;const m=lerp(LANE,b.y,.5);return[...SEA_IN,[Math.max(-140,b.x-420),LANE],[b.x-210,m],[b.x-60,b.y],[b.x,b.y]];}
 const angLerp=(a,b,k)=>{let d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*k;};
 const berths=[
  {id:'CT1',name:'North Quay, Berth 1',x:215,side:'N',y:QN+24,pool:['SINGAPORE','KOTA LAWA','PACIFIC TRADER','INDIAN SPIRIT'],x0:57,ship:null,timer:0,next:0},
  {id:'CT2',name:'North Quay, Berth 2',x:515,side:'N',y:QN+24,pool:['KOTA LAWA','INDIAN SPIRIT','SINGAPORE','PACIFIC TRADER'],x0:357,ship:null,timer:0,next:0},
  {id:'CT3',name:'North Quay, Berth 3',x:815,side:'N',y:QN+24,pool:['PACIFIC TRADER','SINGAPORE','INDIAN SPIRIT','KOTA LAWA'],x0:657,ship:null,timer:0,next:0},
  {id:'CT4',name:'North Quay, Berth 4',x:1115,side:'N',y:QN+24,pool:['INDIAN SPIRIT','PACIFIC TRADER','KOTA LAWA','SINGAPORE'],x0:957,ship:null,timer:0,next:0},
- {id:'E',name:'Victoria Quay, Passenger Terminal berth',x:700,side:'S',y:QS-26,pool:['ANDROMEDA SPIRIT','LEO SPIRIT','AAL BANGKOK','KARIYUSHI LEADER','SE MARINA'],ship:null,timer:0,next:0}
+ {id:'E',name:'Victoria Quay, Passenger Terminal berth',x:700,side:'S',y:QS-26,pool:['ANDROMEDA SPIRIT','LEO SPIRIT','AAL BANGKOK','KARIYUSHI LEADER','SE MARINA'],ship:null,timer:0,next:0},
+ /* STS Leeuwin II home berth: B Berth, Victoria Quay (alongside B Shed). Pose fitted to the quay edge in geo.js (edge runs 15 deg off the model x axis), 2 m fender gap. Not in the cargo pool: her movements follow SCHED below. */
+ {id:'B',name:'Victoria Quay, B Berth (Leeuwin II home berth)',sched:true,x:-211.3,y:308.6,a:.2611,side:'S',pool:[],ship:null,timer:0,next:0,
+  rpts:[[-2300,-600],[-1600,-480],[-1060,-390],[-790,-190],[-540,-10],[-300,92],[-290,150],[-280,205],[-307.3,241.6],[-280.2,275.7],[-253.5,292.2],[-235.1,300.7],[-220.9,305.8],[-211.3,308.6]]}
 ];
 berths.forEach(b=>{b.route=mkRoute(berthRoute(b));b.out=mkRoute(berthRoute(b).slice().reverse());});
+
+
+/* ================= STS Leeuwin II schedule =================
+   Published voyages from https://sailleeuwin.com/ (read 5 Dec 2026). Dates are Perth time (AWST, UTC+8).
+   The site gives dates and ports only; sailing times are ASSUMED: multi-day voyages leave B Berth 09:00 on the first day and return 15:00 on the last day (when they end in Fremantle);
+   day sails run morning 09:30-12:30 and afternoon 13:30-16:30. A voyage that starts in another port implies an unpublished transit, assumed to start 2 days earlier. */
+const SCHED=[
+ {s:'2026-12-07',e:'2026-12-13',n:'Murdoch Oceanography Voyage (17+)',f:'Fremantle',t:'Fremantle'},
+ {s:'2026-12-18',e:'2026-12-18',n:'Day Sail (afternoon)',f:'Fremantle',t:'Fremantle',slots:['pm']},
+ {s:'2026-12-19',e:'2026-12-19',n:'Day Sails (morning and afternoon)',f:'Fremantle',t:'Fremantle',slots:['am','pm']},
+ {s:'2026-12-20',e:'2026-12-20',n:'Day Sail (morning)',f:'Fremantle',t:'Fremantle',slots:['am']},
+ {s:'2027-01-10',e:'2027-01-10',n:'Day Sail',f:'Busselton',t:'Busselton',slots:['am']},
+ {s:'2027-01-14',e:'2027-01-20',n:'Youth Adventure',f:'Busselton',t:'Fremantle'},
+ {s:'2027-02-03',e:'2027-02-12',n:'Youth Adventure (16+)',f:'Fremantle',t:'Albany'},
+ {s:'2027-03-13',e:'2027-03-14',n:'Day Sails',f:'Albany',t:'Albany',slots:['am','pm']},
+ {s:'2027-03-16',e:'2027-03-22',n:'Youth Adventure',f:'Albany',t:'Busselton'},
+ {s:'2027-03-27',e:'2027-03-28',n:'Day Sails',f:'Busselton',t:'Busselton',slots:['am','pm']},
+ {s:'2027-04-04',e:'2027-04-10',n:'Youth Adventure',f:'Busselton',t:'Fremantle'},
+ {s:'2027-04-13',e:'2027-04-17',n:'Youth Adventure',f:'Fremantle',t:'Fremantle'},
+ {s:'2027-06-03',e:'2027-06-09',n:'Youth Adventure',f:'Fremantle',t:'Geraldton'},
+ {s:'2027-06-12',e:'2027-06-18',n:'Youth Adventure',f:'Geraldton',t:'Fremantle'}
+];
+const AW=d=>Date.parse(d.replace(' ','T')+':00+08:00');
+SCHED.forEach(v=>{
+  v.w=[]; // away-from-berth windows [from,to] in ms
+  if(v.slots){const days=Math.round((AW(v.e+' 12:00')-AW(v.s+' 12:00'))/864e5);
+    for(let k=0;k<=days;k++){const d=new Date(AW(v.s+' 12:00')+k*864e5+8*36e5).toISOString().slice(0,10);
+      if(v.slots.includes('am'))v.w.push([AW(d+' 09:30'),AW(d+' 12:30')]);
+      if(v.slots.includes('pm'))v.w.push([AW(d+' 13:30'),AW(d+' 16:30')]);}}
+  else v.w.push([AW(v.s+' 09:00'),AW(v.e+' 15:00')]);
+  v.a=v.w[0][0];v.b=v.w[v.w.length-1][1];
+});
+const SFMT=(ms,yr)=>new Date(ms+8*36e5).toLocaleDateString('en-AU',Object.assign({day:'numeric',month:'short',timeZone:'UTC'},yr?{year:'numeric'}:{}));
+const SRANGE=v=>{const a=AW(v.s+' 12:00'),b=AW(v.e+' 12:00');return v.s===v.e?SFMT(a,1):SFMT(a,0)+' - '+SFMT(b,1);};
+/* where is Leeuwin II at time t (ms)? here = alongside B Berth */
+function leeuwinAt(t){
+  for(const v of SCHED)for(const w of v.w)if(t>=w[0]&&t<w[1])return{here:false,state:'voyage',v,port:null,label:v.n};
+  let base='Fremantle',nxt=null;
+  for(const v of SCHED){if(v.b<=t)base=v.t;else{nxt=v;break;}}
+  if(nxt&&nxt.f!==base&&t>=nxt.a-2*864e5)return{here:false,state:'transit',v:nxt,port:base,label:'Transit to '+nxt.f,nxt};
+  return{here:base==='Fremantle',state:base==='Fremantle'?'alongside':'away',port:base,label:base==='Fremantle'?'Alongside B Berth':'In '+base,nxt};
+}
+const T0=Date.now(),vNow=()=>T0+simT*1000;
 
 /* ================= static scene ================= */
 function mk(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -598,7 +646,7 @@ let train=null,trainTimer=6,truckTimer=2,carTimer=1,moverTimer=3,count=0,selecte
 const anchored=[{x:-1750,y:-260,a:.5,len:200,wid:34,hull:'#40302a',kind:'bulk',fun:'#e8e8e8'},{x:-1950,y:250,a:.9,len:220,wid:36,hull:'#2c3b4b',kind:'bulk',fun:'#e8e8e8'},{x:-1500,y:620,a:.3,len:180,wid:30,hull:'#6a2c2c',kind:'bulk',fun:'#d9a21b'},{x:-2150,y:-600,a:.7,len:210,wid:34,hull:'#26405a',kind:'cont',fun:'#e8e8e8'}];
 anchored.forEach(a=>{a.dir=1;a.load=1;a.cargo=[];a.d={name:'',kind:a.kind};const n=Math.floor((a.len-60)/9);for(let i=0;i<n*4;i++)a.cargo.push({t:1+Math.floor(Math.random()*4),c:Math.floor(Math.random()*PAL.length),cl:shipCols()});});
 boats.push({x:-200,y:215,dx:1,sp:34,len:17,wid:6,hull:'#c8402f',pilot:true},{x:900,y:60,dx:-1,sp:26,len:12,wid:5,hull:'#e0e3e5'});
-const tugs=[];berths.forEach(b=>[0,1].forEach(r=>{const hx=b.x-175+r*26,hy=b.side==='N'?QN+10:QS-10;tugs.push({x:hx,y:hy,a:Math.PI,ha:Math.PI,home:[hx,hy],b,role:r?'stern':'bow',moving:false,line:null});}));
+const tugs=[];berths.filter(b=>!b.sched).forEach(b=>[0,1].forEach(r=>{const hx=b.x-175+r*26,hy=b.side==='N'?QN+10:QS-10;tugs.push({x:hx,y:hy,a:Math.PI,ha:Math.PI,home:[hx,hy],b,role:r?'stern':'bow',moving:false,line:null});}));
 /* Tugs are boats: they may only ever be on water. They travel along the ship channel (b.route) and sit on the seaward side of the hull; onWater() is a hard backstop. */
 const isSea=(x,y)=>LAYERS.water.some(w=>x>=w.x0&&x<=w.x1&&y>=w.y0&&y<=w.y1&&inPoly(x,y,w.f))||!inPoly(x,y,LAND.f);
 const onWater=(x,y)=>isSea(x,y)||(isSea(x+3,y)+isSea(x-3,y)+isSea(x,y+3)+isSea(x,y-3)>=2); // a lone land pixel in open water is polygon noise, not shore
@@ -619,8 +667,69 @@ function spawnShip(b,immediate){
 // start from what the harbourcams showed (observed.js): only the observed berths hold ships, the rest fill in later
 berths.forEach(b=>{const k=OBS.berths[b.id];
   if(k){const pool=b.pool;b.pool=VOY.filter(v=>v.kind===k).map(v=>v.name);b.next=0;spawnShip(b,true);b.pool=pool;b.next=0;}
-  else b.timer=rnd(OBS.emptyDelay[0],OBS.emptyDelay[1]);});
+  else if(!b.sched)b.timer=rnd(OBS.emptyDelay[0],OBS.emptyDelay[1]);});
+/* STS Leeuwin II: alongside B Berth whenever the published schedule has her in Fremantle and not out sailing */
+function spawnLeeuwin(b,immediate){
+  const d=VOY.find(v=>v.name==='LEEUWIN II'),r0=routeXY(b.route,0);
+  const s={d,len:d.len,wid:d.wid,dir:1,a:immediate?b.a:0,s:0,berth:b,state:immediate?'work':'arrive',x:immediate?b.x:r0[0],y:immediate?b.y:r0[1],mode:'unload',load:1,moving:!immediate,t:0,v:6,cargo:[],hull:d.hull,fun:d.fun,kind:'sail',sails:0};
+  ships.push(s);b.ship=s;return s;
+}
+berths.filter(b=>b.sched).forEach(b=>{if(leeuwinAt(T0).here)spawnLeeuwin(b,true);});
+function drawSail(s){
+  const L=s.len,Wd=s.wid,H=46.7,x0=-L/2,xb=x0+H,k=env.kS,f=s.sails||0,X=lx=>s.x+lx,Y=ly=>s.y+ly;
+  const hullP=[[x0,-Wd/2+.7],[xb-10,-Wd/2],[xb,-.4],[xb,.4],[xb-10,Wd/2],[x0,Wd/2-.7]].map(p=>[X(p[0]),Y(p[1])]);
+  if(env.shA>.02)poly(hullP.map(p=>[p[0]+env.shV[0]*6,p[1]+env.shV[1]*6]),0,'rgba(0,0,0,'+(env.shA*.8).toFixed(2)+')');
+  // steel hull: dark topsides over a red boot-topping, cream rail, teak deck
+  for(let z=0;z<=2.4;z+=.8)poly(hullP,z,shade(z<.8?'#7a2d25':s.hull,k*(0.75+0.25*z/2.4)));
+  const deckP=[[x0+.8,-Wd/2+1.2],[xb-10,-Wd/2+.7],[xb-1.5,0],[xb-10,Wd/2-.7],[x0+.8,Wd/2-1.2]].map(p=>[X(p[0]),Y(p[1])]);
+  poly(deckP,2.5,shade('#a9814f',env.kT));
+  for(let i=0;i<hullP.length-1;i++)line3(hullP[i][0],hullP[i][1],2.6,hullP[i+1][0],hullP[i+1][1],2.6,.7,shade('#e9e3d3',k));
+  // bowsprit
+  line3(X(xb-3),Y(0),2.8,X(L/2),Y(0),5.2,.9,shade('#8a6a45',k));
+  // deckhouse aft, doghouse amidships, hatch
+  box(X(x0+3),Y(-2.2),8,4.4,5.6,'#eae4d4','#d7d0be',false,2.5);windows(X(x0+3),Y(-2.2),8,4.4,3.4,5,4,1,2);
+  box(X(-3.2),Y(-1.6),4.2,3.2,4.4,'#eae4d4','#d7d0be',false,2.5);
+  box(X(xb-17),Y(-1.4),3.4,2.8,3.3,'#7b5a3a','#6a4c30',false,2.5);
+  // wheel / binnacle
+  box(X(x0+13),Y(-.6),1.2,1.2,3.4,'#4b4f54','#3b3f44',false,2.5);
+  const mst=[{x:xb-14,h:30.5},{x:xb-26,h:33},{x:xb-37,h:26.5}],MC=shade('#cbbd9f',k);
+  if(env.shA>.02)mst.forEach(m=>line3(X(m.x),Y(0),0,X(m.x+env.shV[0]*m.h),Y(env.shV[1]*m.h),0,.8,'rgba(0,0,0,'+(env.shA*.55).toFixed(2)+')'));
+  const cn=shade('#efe8d5',Math.max(k,.62)),cn2=shade('#e3dbc4',Math.max(k,.55)),rope='rgba(60,60,60,.7)';
+  const [fm,mm,zm]=mst;
+  // shrouds and stays
+  mst.forEach(m=>{[-1,1].forEach(sd=>{line3(X(m.x),Y(0),m.h-4,X(m.x-1.6),Y(sd*(Wd/2-.6)),2.7,.3,rope);line3(X(m.x),Y(0),m.h-4,X(m.x+1.6),Y(sd*(Wd/2-.6)),2.7,.3,rope);});});
+  line3(X(fm.x),Y(0),fm.h-1,X(L/2),Y(0),5.1,.4,rope);line3(X(mm.x),Y(0),mm.h-1,X(fm.x),Y(0),fm.h-2,.4,rope);line3(X(zm.x),Y(0),zm.h-1,X(mm.x),Y(0),mm.h-2,.4,rope);
+  // foremast: square-rigged, four yards (sails hang from the yard; furled = a bundle on the yard)
+  [[10.5,5.5,11],[15.5,5.5,9.4],[20.5,5,7.8],[25,4,6.1]].forEach(q=>{
+    const z1=q[0]+q[1]-.5,wd=q[2],drop=q[1]*f;
+    line3(X(fm.x),Y(-wd/2-.4),z1,X(fm.x),Y(wd/2+.4),z1,.5,MC);
+    if(f<.04)line3(X(fm.x),Y(-wd/2),z1-.2,X(fm.x),Y(wd/2),z1-.2,1.1,cn2);
+    else polyP([[X(fm.x+.3),Y(-wd/2),z1],[X(fm.x+.3),Y(wd/2),z1],[X(fm.x+.9),Y(wd/2*.92),z1-drop],[X(fm.x+.9),Y(-wd/2*.92),z1-drop]].map(p=>[p[0],p[1],p[2]]),cn);
+  });
+  // main and mizzen: gaff sails with topsails, hoisted along the mast
+  [[mm,12.5,14,10],[zm,10,12,8]].forEach(q=>{const m=q[0],tk=3.4,gaff=q[1]+tk,ln=q[2]+q[3]*.4;
+    line3(X(m.x),Y(0),gaff,X(m.x-ln*.52),Y(0),gaff+2.2,.45,MC);   // gaff
+    line3(X(m.x),Y(0),tk,X(m.x-ln*.8),Y(0),tk+.3,.45,MC);          // boom
+    if(f<.04){line3(X(m.x-.4),Y(0),tk+.3,X(m.x-ln*.75),Y(0),tk+.6,1.3,cn2);}
+    else polyP([[X(m.x-.5),Y(0),tk+.2],[X(m.x-ln*.78*f),Y(0),tk+.4],[X(m.x-ln*.5*f),Y(0),tk+(gaff+2.2-tk)*Math.max(.35,f)],[X(m.x-.5),Y(0),tk+(gaff-tk)*Math.max(.35,f)]],cn);
+    const tp=m.h-1;                                                  // topsail above the gaff
+    if(f>=.04)polyP([[X(m.x-.4),Y(0),gaff+2.4],[X(m.x-ln*.42*f),Y(0),gaff+2.9],[X(m.x-.4),Y(0),gaff+2.4+(tp-gaff-2.4)*f]],cn2);
+  });
+  // staysails between the masts and jibs to the bowsprit
+  if(f>=.04){
+    polyP([[X(mm.x+.5),Y(0),mm.h-3],[X(fm.x-.5),Y(0),5.2],[X(mm.x+.5),Y(0),5.2]].map((p,i)=>i===0?[p[0],p[1],p[2]]:[p[0],p[1],p[2]]),cn2);
+    polyP([[X(zm.x+.5),Y(0),zm.h-3],[X(mm.x-.5),Y(0),5.2],[X(zm.x+.5),Y(0),5.2]],cn2);
+    [[fm.h-2,xb-4],[fm.h-7,xb+1],[fm.h-12,xb+5]].forEach(j=>polyP([[X(fm.x+.5),Y(0),j[0]],[X(j[1]+(L/2-xb)*.8),Y(0),4.9+(j[1]-xb)*.06],[X(fm.x+.5),Y(0),4.8]],cn));
+  }
+  // masts (drawn last so spars read over furled canvas); mast top light
+  mst.forEach(m=>{line3(X(m.x),Y(0),2.5,X(m.x),Y(0),m.h,1.3,shade('#d9d0bc',k));});
+  box(X(fm.x)-.6,Y(-.6),1.2,1.2,fm.h+.8,'#d9d0bc','#bcb39f',false,fm.h-.2);
+  lamp(X(mm.x),Y(0),mm.h,12,'white',.9);
+  lamp(X(xb-1),Y(Wd/2*.7),3.5,10,'green',1);lamp(X(xb-1),Y(-Wd/2*.7),3.5,10,'red',1);lamp(X(x0+1),Y(0),4,10,'white',.7);
+  lamp(X(x0+7),Y(0),5,26,'warm',.9);lamp(X(-1),Y(0),4.5,14,'warm',.7);
+}
 function drawShip(s){
+  if((s.kind||s.d.kind)==='sail'){drawSail(s);return;}
   const L=s.len,Wd=s.wid,d=s.dir||1,kind=s.kind||s.d.kind;
   const Pt=(lx,ly)=>[s.x+lx*d,s.y+ly];
   if(s.moving){ctx.globalAlpha=.22;poly([[s.x-d*L/2,s.y-Wd*.3],[s.x-d*(L/2+60),s.y-Wd*.9],[s.x-d*(L/2+60),s.y+Wd*.9],[s.x-d*L/2,s.y+Wd*.3]],0,'#ffffff');ctx.globalAlpha=1;}
@@ -683,6 +792,7 @@ function labelShip(s){
   ctx.fillStyle=s===selected?'#ffd166':'#eef3f6';ctx.fillText(s.d.name,X,Y);
 }
 function shipStatus(s){
+  if(s.d.kind==='sail'){const L=leeuwinAt(vNow());return s.state==='arrive'?'Returning to B Berth, Victoria Quay':s.state==='depart'?'Departing: '+(L.v?L.v.n:'voyage'):'Alongside at home berth, B Berth'+(L.nxt?'':'');}
   if(s.state==='arrive')return s.near?'Berthing, tugs assisting at '+s.berth.name:'Arriving, inbound to '+s.berth.name;
   if(s.state==='work')return s.mode==='unload'?'Alongside, discharging':'Alongside, loading';
   return s.near?'Casting off, tugs assisting':'Departing, outbound';
@@ -1605,23 +1715,28 @@ let last=performance.now(),simT=0,statT=0,rain=[],ripples=[],cloudBlobs=[];
 for(let i=0;i<16;i++)cloudBlobs.push({x:rnd(-1500,2500),y:rnd(-1200,1800),r:rnd(250,560)});
 function update(dt){
   dt*=simSpeed;simT+=dt;
-  berths.forEach(b=>{if(!b.ship){b.timer-=dt;if(b.timer<=0&&!spawnShip(b,false))b.timer=6;}});
+  berths.forEach(b=>{if(b.sched)return;if(!b.ship){b.timer-=dt;if(b.timer<=0&&!spawnShip(b,false))b.timer=6;}});
+  // STS Leeuwin II follows the published schedule: sail out when a voyage or day sail starts, come back alongside when it ends
+  berths.filter(b=>b.sched).forEach(b=>{if(!b.ship&&leeuwinAt(vNow()).here)spawnLeeuwin(b,false);});
   ships.forEach(s=>{
     const b=s.berth;
     if(s.state==='arrive'){
-      const rem=b.route.len-s.s;s.v=clamp(rem*.2,5,46);s.s=Math.min(b.route.len,s.s+s.v*dt);
+      const rem=b.route.len-s.s;s.v=clamp(rem*.2,5,s.d.vmax||46);s.s=Math.min(b.route.len,s.s+s.v*dt);
       const q=routeAt(b.route,s.s);s.x=q.x;s.y=q.y;s.a=angLerp(s.a,q.a,Math.min(1,dt*3));s.moving=true;s.near=rem<300;
-      if(b.route.len-s.s<.6){s.x=b.x;s.y=b.y;s.a=0;s.state='work';s.mode='unload';s.moving=false;s.near=false;}
+      if(b.route.len-s.s<.6){s.x=b.x;s.y=b.y;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=false;s.near=false;}
     }
     else if(s.state==='work'){
+      if(s.d.kind==='sail'){if(!leeuwinAt(vNow()).here){s.state='depart';s.s=0;s.v=2;s.a=(b.a||0)+Math.PI;s.moving=false;s.near=false;}}
+      else{
       if(b.side==='S')s.load+=(s.mode==='unload'?-1:1)*dt*.011;
       if(s.mode==='unload'&&s.load<=.32)s.mode='load';
-      if(s.mode==='load'&&s.load>=.9){s.state='depart';s.s=0;s.v=3;s.a=Math.PI;s.moving=false;s.near=true;}
+      if(s.mode==='load'&&s.load>=.9){s.state='depart';s.s=0;s.v=3;s.a=Math.PI;s.moving=false;s.near=true;}}
     }
     else if(s.state==='depart'){
-      s.v=Math.min(46,s.v+dt*9);s.s=Math.min(b.out.len,s.s+s.v*dt);const q=routeAt(b.out,s.s);s.x=q.x;s.y=q.y;s.a=angLerp(s.a,q.a,Math.min(1,dt*3));s.moving=s.s>20;s.near=s.s<260;
+      s.v=Math.min(s.d.vmax||46,s.v+dt*9);s.s=Math.min(b.out.len,s.s+s.v*dt);const q=routeAt(b.out,s.s);s.x=q.x;s.y=q.y;s.a=angLerp(s.a,q.a,Math.min(1,dt*3));s.moving=s.s>20;s.near=s.s<260;
       if(b.out.len-s.s<1){s.dead=true;b.ship=null;b.timer=rnd(8,18);}
     }
+    if(s.d.kind==='sail')s.sails=s.state==='work'?0:clamp((-1000-s.x)/300,0,1); // sails go up once she is clear of the entrance
   });
   for(let i=ships.length-1;i>=0;i--)if(ships[i].dead){if(selected===ships[i])selectShip(null);ships.splice(i,1);}
   // tugs
@@ -1950,10 +2065,21 @@ function drawTideChart(){
 }
 function showSel(){
   const s=selected,el=$('sel');el.style.display='block';
-  el.innerHTML='<h2>'+s.d.name+'</h2><div class="row"><span>Type</span><b>'+s.d.type+'</b></div><div class="row"><span>IMO</span><b>'+s.d.imo+'</b></div><div class="row"><span>Status</span><b style="text-align:right">'+shipStatus(s)+'</b></div><div class="row"><span>Last / next port</span><b>'+s.d.last+' / '+s.d.next+'</b></div><div class="row"><span>Deadweight</span><b>'+s.d.dwt.toLocaleString()+' t</b></div><div class="row"><span>Agent</span><b style="text-align:right">'+s.d.agent+'</b></div><div style="color:#778;margin-top:4px">Sample vessel data; movement is simulated.</div>';
+  el.innerHTML='<h2>'+s.d.name+'</h2><div class="row"><span>Type</span><b>'+s.d.type+'</b></div><div class="row"><span>IMO</span><b>'+s.d.imo+'</b></div><div class="row"><span>Status</span><b style="text-align:right">'+shipStatus(s)+'</b></div><div class="row"><span>'+(s.d.dwt?'Last / next port':'Next voyage')+'</span><b style="text-align:right">'+(s.d.dwt?s.d.last+' / '+s.d.next:lwNext())+'</b></div>'+(s.d.dwt?'<div class="row"><span>Deadweight</span><b>'+s.d.dwt.toLocaleString()+' t</b></div>':'<div class="row"><span>Length / beam</span><b>'+s.d.len+' / '+s.d.wid+' m</b></div><div class="row"><span>Rig</span><b style="text-align:right">Barquentine, 3 masts, 16 sails</b></div>')+'<div class="row"><span>'+(s.d.dwt?'Agent':'Operator')+'</span><b style="text-align:right">'+s.d.agent+'</b></div><div style="color:#778;margin-top:4px">'+(s.d.dwt?'Sample vessel data; movement is simulated.':'Movements follow the voyage schedule published at sailleeuwin.com (sailing times assumed).')+'</div>';
 }
 function selectShip(s){selected=s;if(!s)$('sel').style.display='none';else showSel();}
+function lwNext(){const L=leeuwinAt(vNow());const v=L.state==='voyage'?L.v:(L.nxt||SCHED.find(x=>x.b>vNow()));return v?v.n+', '+SRANGE(v):'No voyages published';}
+function lwNow(){const L=leeuwinAt(vNow());return L.state==='voyage'?'Out sailing: '+L.label:L.label+(L.state==='transit'?'':'');}
+function renderLw(){
+  const now=vNow(),L=leeuwinAt(now);
+  document.querySelectorAll('.mv[data-n="LEEUWIN II"] span').forEach(e=>e.innerHTML='Sail training ship &middot; '+lwNow());
+  const el=$('lwsched');if(!el)return;
+  el.innerHTML=SCHED.map(v=>{const act=L.state==='voyage'&&L.v===v,past=v.b<now&&!act;
+    return '<div class="mv" style="'+(past?'opacity:.45;':'')+(act?'border-color:#7fd1ae;':'')+'"><b>'+SRANGE(v)+'</b><span>'+v.n+' &middot; '+(v.f===v.t?v.f:v.f+' &rarr; '+v.t)+(act?' &middot; now':'')+'</span></div>';}).join('')+
+    '<div style="color:#778;margin-top:4px">Source: sailleeuwin.com, read 5 Dec 2026. Dates and ports are published; sailing times are assumed (voyages 09:00 out, 15:00 back; day sails 09:30-12:30 and 13:30-16:30).</div>';
+}
 $('mvlist').innerHTML=VOY.map(v=>'<div class="mv" data-n="'+v.name+'"><b>'+v.name+'</b><span>'+v.type+' &middot; '+v.last+' &rarr; '+v.next+'</span></div>').join('');
+renderLw();setInterval(renderLw,5000);
 $('mvlist').addEventListener('click',e=>{const m=e.target.closest('.mv');if(!m)return;const s=ships.find(x=>x.d.name===m.dataset.n);if(s){selectShip(s);cam.x=s.x;cam.y=s.y;window.freoportCloseMenu&&freoportCloseMenu();}});
 function setBtn(group,fn){group.querySelectorAll('button').forEach(b=>b.onclick=()=>{group.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fn(b);});}
 setBtn($('spdBtns'),b=>{simSpeed=+b.dataset.s;});
