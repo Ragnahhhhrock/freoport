@@ -74,6 +74,9 @@ details[open] summary::after{content:"\2304"}
 input[type=range]{width:100%;margin:4px 0 0}
 #sel{top:auto;bottom:34px;display:none}
 #sel h2{font-size:13px;margin:0 0 4px}
+#p30{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px 4px 6px;background:#16234F;color:#F2F5FA;border:3px solid #F2F5FA;border-radius:999px;box-shadow:4px 4px 0 0 #050A1F;font:700 13px/1.2 'DM Sans',Arial,sans-serif;text-decoration:none;white-space:nowrap}
+#p30 img{display:block}
+@media (max-width:1100px){#p30{left:calc(10px + env(safe-area-inset-left));top:auto;transform:none;bottom:calc(96px + env(safe-area-inset-bottom));font-size:12px;min-height:40px}}
 #coffeeBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);font:600 13px var(--fp-mono,monospace);text-decoration:none;white-space:nowrap;box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));-webkit-tap-highlight-color:transparent}
 #coffeeBtn:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}
 #coffeeBtn b{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);padding:1px 6px;border-radius:var(--fp-radius,2px);font-weight:700}
@@ -185,9 +188,9 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
   <details><summary>About</summary>
     <p style="margin-top:5px">Look and feel inspired by tinysfo.com. Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) from OpenStreetMap data (&copy; OpenStreetMap contributors, ODbL); building heights are estimates. Both mole lighthouses are 1900s cast-iron towers: North Mole red (occulting), South Mole green (fixed). Gage Roads Brewery occupies A Shed on Victoria Quay; HMAS Ovens sits on the slipway beside the WA Maritime Museum. Ship names and details come from the public Fremantle Ports Voyager daily movements page (sample only). Weather, wind, swell and tide come from Open-Meteo (weather and marine models, not a tide gauge) when this page can reach it; ship heave is exaggerated so it shows at this scale.</p>
   </details>
-  <p id="p30" style="margin:12px 4px 8px"><a href="https://30products30days.com/?ref=badge" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 20px 6px 8px;background:#16234F;color:#F2F5FA;border:3px solid #F2F5FA;border-radius:999px;box-shadow:4px 4px 0 0 #050A1F;font:700 15px/1.2 'DM Sans',Arial,sans-serif;text-decoration:none"><img src="https://30products30days.com/brand/logos/launch-badge.svg" alt="" width="32" height="32" style="display:block"><span>Part of 30 Products 30 Days</span></a></p>
 </div>
 
+<a id="p30" href="https://30products30days.com/?ref=badge" target="_blank" rel="noopener"><img src="https://30products30days.com/brand/logos/launch-badge.svg" alt="" width="28" height="28"><span>Part of 30 Products 30 Days</span></a>
 <div class="card" id="sel"></div>
 <div id="hint">Drag: <span id="hintMode">pan</span> &middot; right-drag or Shift-drag: orbit<br>Scroll: zoom &middot; two fingers: pinch/twist</div>
 <div id="ctl">
