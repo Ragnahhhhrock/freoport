@@ -121,6 +121,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 #ctl button{height:34px;border:0;border-radius:5px;background:#1d2b38;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 #ctl button:hover{background:#2c4256}
 #ctl button.on{background:#2f7fc1;color:#fff}
+#ctl button svg{display:block;margin:auto;width:22px;height:22px}
 #hint{position:absolute;right:12px;bottom:206px;font-size:10.5px;color:#e8eef2;text-shadow:0 1px 2px #000;text-align:right;pointer-events:none}
 .tag{display:inline-block;background:#fdeccb;color:#7a4c00;border-radius:3px;padding:0 4px;font-size:10px}
 .src{color:#667;font-size:10.5px;margin-top:3px}
@@ -196,7 +197,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 <div id="ctl">
   <button id="zi" title="Zoom in">+</button><button id="zo" title="Zoom out">&minus;</button>
   <button id="rl" title="Rotate left">&#8630;</button><button id="rr" title="Rotate right">&#8631;</button>
-  <button id="tu" title="Tilt up (flatter)">&#8679;</button><button id="td" title="Tilt down (top view)">&#8681;</button>
+  <button id="tu" title="Tilt up (flatter)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 12h4.5v8h7v-8H20z"/></svg></button><button id="td" title="Tilt down (top view)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="M12 3 4 12h4.5v8h7v-8H20z"/></svg></button>
   <button id="md" title="Switch drag between pan and orbit">&#10021;</button><button id="zr" title="Reset view">&#8962;</button>
 </div>
 <div id="foot">Illustrative simulation, not for navigation. Not affiliated with Fremantle Ports.</div>
