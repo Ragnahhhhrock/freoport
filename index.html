@@ -200,7 +200,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
   <button id="tu" title="Tilt up (flatter)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 12h4.5v8h7v-8H20z"/></svg></button><button id="td" title="Tilt down (top view)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="M12 3 4 12h4.5v8h7v-8H20z"/></svg></button>
   <button id="md" title="Switch drag between pan and orbit">&#10021;</button><button id="zr" title="Reset view">&#8962;</button>
 </div>
-<div id="foot">Illustrative simulation, not for navigation. Not affiliated with Fremantle Ports.</div>
+<div id="foot">Illustrative simulation, not for navigation. Not affiliated with Fremantle Ports. <span id="hits" hidden>&middot; <span id="hitsN">0</span> <span id="hitsL">visits</span></span></div>
 
 <script src="geo.js"></script>
 <script src="observed.js"></script>
@@ -2167,6 +2167,20 @@ stats();requestAnimationFrame(frame);
     navigator.mediaSession.setActionHandler('play',function(){a.play()});navigator.mediaSession.setActionHandler('pause',function(){a.pause()})}catch(e){}
   }
   setVol(); ui();
+})();
+</script>
+<script>
+/* Visitor counter: one hit per browser session, reads the total otherwise. Fails silently. */
+(function(){
+  var B='https://abacus.jasoncameron.dev/',K='freoport.com/visits',seen=false;
+  try{seen=sessionStorage.getItem('fpHit')==='1'}catch(e){}
+  fetch(B+(seen?'get/':'hit/')+K).then(function(r){return r.json()}).then(function(d){
+    if(typeof d.value!=='number')return;
+    try{sessionStorage.setItem('fpHit','1')}catch(e){}
+    document.getElementById('hitsN').textContent=d.value.toLocaleString('en-AU');
+    document.getElementById('hitsL').textContent=d.value===1?'visit':'visits';
+    document.getElementById('hits').hidden=false;
+  }).catch(function(){});
 })();
 </script>
 </body>
