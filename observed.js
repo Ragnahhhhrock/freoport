@@ -1,7 +1,7 @@
 /* Snapshot of what the Fremantle Ports harbourcams showed (Victoria Quay, Cantonment Hill and the Rous Head truckcam).
    The model starts from this state, then simulates forward. Update it by re-reading the cams at fremantleports.com.au/the-port/harbourcams */
 const OBS={
-  at:'2026-12-07T09:50:00+08:00',
+  at:'2026-12-08T09:45:00+08:00',
   // what was alongside each model berth: 'cont' container ship, 'veh' vehicle carrier, null = empty
   berths:{CT1:'veh',CT2:'cont',CT3:null,CT4:'cont',E:null},
   // truck marshalling areas TMA1-5 held a modest number of trucks (roughly 2-5 per area): quiet
