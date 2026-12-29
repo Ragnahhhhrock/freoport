@@ -23,11 +23,15 @@ Both are out on weekends and public holidays from October to early April, the da
 
 ![The inflatable rescue boat leaving the beach at the surf club](/blog/img/surf-rescue-jet-skis/rescue-boat.jpg)
 
+![The inflatable rescue boat running along the coast](/blog/img/surf-rescue-jet-skis/rescue-boat-running.mp4)
+
 ## Jet skis
 
 Riders come down from the north alone, in pairs or in threes, turn off the North Mole and head back. Some carry a passenger. There are more on weekends, and none after dark, in heavy rain or fog, or when it is blowing close to a gale.
 
 ![A jet ski with a passenger off Port Beach](/blog/img/surf-rescue-jet-skis/jet-skis.jpg)
+
+![A jet ski off Port Beach, with the North Quay cranes behind](/blog/img/surf-rescue-jet-skis/jet-ski.mp4)
 
 They stay more than 200 m off the beach, and the rescue boat slows down as it nears the sand. WA's limit is [8 knots within 50 m of the shore or swimmers](https://transport.wa.gov.au/imarine/speed-limits.asp).
 

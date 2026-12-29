@@ -16,6 +16,8 @@ The cab hangs behind the trolley and travels with it, out over the ship and back
 
 ![Lifting a container off the ship, seen from the operator's cab](/blog/img/crane-operator-view/over-the-ship.jpg)
 
+![Riding in the cab as a container comes up off the ship](/blog/img/crane-operator-view/lift.mp4)
+
 Your eyes follow the box down as it lands. The caption says which ship the crane is working and whether she is unloading or loading.
 
 ![Landing a container on the wharf between the crane's legs](/blog/img/crane-operator-view/landing-a-box.jpg)
