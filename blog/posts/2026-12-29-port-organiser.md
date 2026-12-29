@@ -30,6 +30,8 @@ Ships used to be unloaded box by box into whichever stack had room. Now every mo
 
 Open the menu and choose **Port organiser**. It shows what is at each berth, how far each ship has got, and which boxes are moving, with where each came from and where it is going.
 
+![The Port organiser board in the menu, with ships, yards and the boxes on the move](/blog/img/port-organiser/board.jpg)
+
 ## Good to know
 
 - Container numbers, positions and plans are made up for the model. They are not the real terminals' plans.
