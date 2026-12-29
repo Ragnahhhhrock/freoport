@@ -972,3 +972,8 @@ Estimated, because no clear photograph was found: walls and colours of the surf 
 - [Canning Highway near Glyde Street.jpg](https://commons.wikimedia.org/wiki/File:Canning_Highway_near_Glyde_Street.jpg) and [Canning Highway near Hubble Street.jpg](https://commons.wikimedia.org/wiki/File:Canning_Highway_near_Hubble_Street.jpg), JarrahTree, CC BY 2.5 au: the blue poles
 - Six street lamps on Canning Highway: OpenStreetMap contributors, ODbL
 - Lamp height of 13.7 m: Main Roads Western Australia, Lighting Design Guideline for Roadway and Public Spaces
+## J Shed studios (3d/jshed.js)
+
+- Photographs viewed only, not copied (29 Dec 2026): https://www.visitfremantle.com.au/j-shed-studios , https://freotopia.org/buildings/jshed.html , https://gregjamessculpture.com/studio-gallery and https://en.wikipedia.org/wiki/J_Shed
+- Plan: OpenStreetMap, checked against Google Maps aerial imagery (credited to Airbus, Maxar and Vexcel)
+- History: Visit Fremantle and Freotopia

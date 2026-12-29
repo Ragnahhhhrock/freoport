@@ -1,4 +1,4 @@
-import {makeLandmarks,REPLACED} from './landmarks.js?v=5';
+import {makeLandmarks,REPLACED} from './landmarks.js?v=7';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and trees. */
 import {makeStreetLights} from './streetlights.js?v=1';
 import {notchLand,makeFerryPort} from './ferryport.js?v=2';
@@ -93,7 +93,6 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
   named('C Shed').forEach(o=>shed(o,{n:2,e:6,wall:'#e9e2cd',base:'#b2a88f',roof:'#cfd4d3',trim:'#9b6a4d',door:'#c7b994',door2:'#7f8f92'}));
   named('D Shed').forEach(o=>shed(o,{n:2,e:6,wall:'#e6dfca',base:'#aaa089',roof:'#c9cfce',trim:'#8c6b52',door:'#bfb18d',door2:'#87989a'}));
   named('E Shed Markets').forEach(o=>shed(o,{n:3,e:5.6,wall:'#c3d3bf',base:'#a9c2a8',roof:'#b9c0bb',trim:'#4f8262',door:'#e3e6da',door2:'#8fae92',gable:'#7ba086',letter:'E',sign:'E SHED MARKETS',ink:'#2f5a45'}));
-  named('J Shed').forEach(o=>shed(o,{n:1,e:5,wall:'#d8ccaa',base:'#b7a983',roof:'#b4bbbb',trim:'#8d7a55',door:'#6f7d74'}));
 
   /* Fremantle Passenger Terminal (1960): tan cargo doors at wharf level, a full-length promenade deck, a glazed upper hall with a blue fascia and a taller central hall */
   named('Fremantle Passenger Terminal').forEach(o=>frame(o,(g,w,h,L)=>{const k=new Kit(),gl=new Kit(),n=Math.round(w/8),b=w/n,U=h-7;
