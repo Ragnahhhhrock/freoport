@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds /signs.js: traffic lights, stop signs, give way signs, roundabout entries, speed limits and one-way slip lanes around the port, from OpenStreetMap (ODbL).
+"""Builds /signs.js: traffic lights, stop signs, give way signs, roundabout entries, speed limits, pedestrian crossings and one-way slip lanes around the port, from OpenStreetMap (ODbL).
    python3 tools/signs/build-signs.py            downloads the map in tiles (about 3 minutes) and writes signs.js
    Each entry is [x, y, dx, dy]: a point on the road in model metres and the way the traffic it faces is heading. For traffic lights that point is the stop line. Speed limits add the limit. The page works out where the post can stand."""
 import json,math,os,sys,time,urllib.request
@@ -26,6 +26,7 @@ else:
                 t={k.get('k'):k.get('v') for k in w.iter('tag')}
                 if 'highway' in t:W[w.get('id')]=(t,[k.get('ref') for k in w.iter('nd')])
             time.sleep(1)
+if os.environ.get('OSM_SAVE'):json.dump(dict(N=N,W=W,P=P),open(os.environ['OSM_SAVE'],'w'))
 DRIVE={'motorway','trunk','primary','secondary','tertiary','unclassified','residential','service','living_street','trunk_link','primary_link','secondary_link','tertiary_link'}
 MAIN={'trunk','primary','secondary','tertiary'}
 ways={i:w for i,w in W.items() if w[0]['highway'] in DRIVE}
@@ -82,6 +83,25 @@ for i,(t,nd) in sorted(ways.items(),key=lambda w:(['trunk','primary','secondary'
         p=pt(nd[k]);L=int(t['maxspeed'])
         if any(s[4]==L and math.hypot(s[0]-p[0],s[1]-p[1])<450 and s[2]*v[0]+s[3]*v[1]>.3 for s in seen):continue
         seen.append((*p,*v,L));out['speed'].append(R(*p,*v,L))
+# the limit on every road that has one, as [limit, x1, y1, x2, y2 ...] in whole metres; shared zones are 10 in Western Australia. Roads with none get the page's default
+out['lim']=[]
+for i,(t,nd) in ways.items():
+    L=t.get('maxspeed') or ('10' if t['highway']=='living_street' else '')
+    q=[tuple(round(c) for c in pt(n)) for n in nd if n in P]
+    if L.isdigit() and t['highway']!='service' and len(q)>1:
+        k=[q[0]]
+        for a,b in zip(q[1:],q[2:]): # leave out points that lie on a straight line
+            d=math.hypot(b[0]-k[-1][0],b[1]-k[-1][1])
+            if d<1 or abs((a[0]-k[-1][0])*(b[1]-k[-1][1])-(a[1]-k[-1][1])*(b[0]-k[-1][0]))/d>1:k.append(a)
+        out['lim'].append([int(L)]+[c for p in k+[q[-1]] for c in p])
+# pedestrian crossings without lights that are marked as such on the map: the middle of the crossing and the way the road runs
+out['zeb']=[]
+for n,(lon,lat,t) in N.items():
+    if t.get('highway')!='crossing' or t.get('crossing') not in('uncontrolled','zebra','marked') or t.get('crossing:markings') in('no','dashes','lines','surface'):continue
+    u=[k for k in on.get(n,[]) if ways[k[0]][0]['highway']!='service']
+    if u:
+        v=head(*u[0],False)
+        if v:out['zeb'].append(R(*xy(lon,lat),*v))
 root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..')
 open(os.path.join(root,'signs.js'),'w').write('/* Traffic lights, stop, give way and roundabout signs and speed limits from OpenStreetMap (c) OpenStreetMap contributors, ODbL. Built by tools/signs/build-signs.py. */\nconst SIGNS='+json.dumps(out,separators=(',',':'))+';\n')
 print({k:len(v) for k,v in out.items()})
