@@ -1,4 +1,4 @@
-/* Generates the home page (/index.html, the 3D version) from the map view (/map/index.html). The simulation, panel, weather and radio are shared; only the drawing is replaced.
+/* Generates the home page (/index.html, the 3D version) from the map view (/map/index.html). The simulation, panel, weather and time slider are shared; only the drawing is replaced.
    Run after changing map/index.html: node tools/3d/build.js */
 const fs=require('fs'),path=require('path'),root=path.join(__dirname,'../..');let t=fs.readFileSync(root+'/map/index.html','utf8');
 const sub=(a,b,n=1)=>{const c=t.split(a).length-1;if(c!==n)throw new Error('Expected '+n+' of: '+a+' (found '+c+')');t=t.split(a).join(b);};
