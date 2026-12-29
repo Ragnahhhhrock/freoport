@@ -1,10 +1,10 @@
 ---
 title: Headlights, brake lights and traffic lights in their mapped places
 date: 2026-12-29
-time: 18:53
+time: 19:04
 type: feature
 category: Roads & Traffic
-summary: Every vehicle now has headlights after dark and brake lights day and night, motorcycles join the traffic, and the traffic lights have moved to their mapped stop lines.
+summary: Every vehicle now has headlights after dark and brake lights day and night, and the traffic lights have moved to their mapped stop lines.
 image: /blog/img/headlights-and-lights/night-junction.jpg
 ---
 
@@ -14,11 +14,10 @@ The roads look right after dark now, and the traffic lights stand where the real
 
 ## Headlights and brake lights
 
-- **After dark:** cars, utes, vans, trucks, road trains, buses and motorcycles have headlights that light the road ahead, and red tail lights.
+- **After dark:** cars, utes, vans, trucks, road trains, buses, motorcycles and scooters have headlights that light the road ahead, and red tail lights.
 - **Day and night:** brake lights come on when a vehicle slows down, and stay on while it waits.
-- **Motorcycles:** new to the model, with a rider. About one light vehicle in 40 is a motorcycle, which is an estimate.
 
-![Brake lights on at a red light, with a motorcycle waiting on the left](/blog/img/headlights-and-lights/stop-line.jpg)
+![Brake lights on at a red light, with a motorcycle waiting at the left](/blog/img/headlights-and-lights/stop-line.jpg)
 
 ## Traffic lights
 

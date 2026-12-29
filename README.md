@@ -60,6 +60,14 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - Direction signs are the `DIRS` list. Three are worded as photographed (`real:1`). The rest are composed from published route numbers and destinations, so their exact wording is not confirmed.
 - Estimated: light timing, exact post positions, and the wording of the truck sign on Canning Highway (its existence is documented by expressway.net.au).
 
+## Cyclists and motorcyclists
+
+- `cyclists.js` (shared by both views) holds the on-road cycling lanes (`CYCLE_LANES`, OpenStreetMap `cycleway=lane`, read 29 Dec 2026), joins them into rides and moves the cyclists. `3d/twowheel.js` builds the bicycles, motorcycles and riders and paints the lanes.
+- A lane is only used on model roads of class 3 or above that are not `nw`; narrower ones have no room beside the traffic. Riders sit 0.55 m from the road edge, which keeps their booked space clear of cars, trucks and standard buses.
+- Cyclists book road space through `LV` like other vehicles, stop at lights and stop signs, and book each junction in one piece. Off-road shared paths are not modelled.
+- Motorcycles are ordinary road traffic (`t:'moto'` in `rtPick`), with `RT_MOTO` as their share of light vehicles.
+- Estimated: numbers of both, hours, rain effect, speeds and painted lane width.
+
 ## Buses
 
 `buses.js` holds every timetabled bus trip that passes through the model: 21 routes, their stops, times and service days (21 Dec 2026 to 21 Mar 2027). After the last date, the same weekday of the final week is used. This data is available free of charge from [www.transperth.wa.gov.au](https://www.transperth.wa.gov.au/About/Spatial-Data-Access); its licence does not allow the operator's trademarks to be used with it, so the buses carry the livery colours but no name or logo.
@@ -81,6 +89,7 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `3d/landmarks.js` holds the landmarks rebuilt from photographs (Town Hall, markets, station, prison, churches, Round House, Ports building, Customs House, museums, civic centre, O'Connor statue), built with the masonry, arch and roof helpers in `3d/builder.js`. Reference photos are listed in `tools/refs/SOURCES.md`. Plans follow the OSM footprints; heights and details are scaled off the photos.
 - `3d/jshed.js` holds the J Shed artists' studios at Bathers Beach, built from photos. The shed is set back 2.2 m so its eaves stay off the service lane's kerbs.
 - `tools/3d/strip.py` removes the older baked versions of those landmarks from `3d/data/`; run it after `prep.py`.
+- `tools/3d/roof-clip.py` pulls pitched-roof buildings in `3d/data/harbour.json` back out of the roads. Run it after `prep.py` and `strip.py`.
 - `3d/data/` is baked by `tools/3d/bake.py` and `tools/3d/prep.py` from the live model's geometry.
 
 Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA Traffic Digest, CC BY 4.0. The Commissioner of Main Roads is the creator and owner of that data. It is a static snapshot (29 Dec 2026) of average daily counts, not a live feed; the hourly pattern is an estimate.

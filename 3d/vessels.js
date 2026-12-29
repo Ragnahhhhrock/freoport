@@ -1,5 +1,5 @@
 /* Ships, tugs, quay cranes and vehicles. Ship sizes and colours come from the page's vessel list; bow is +x. */
-import {makeRoadVehicles} from './roadvehicles.js?v=3';
+import {makeRoadVehicles} from './roadvehicles.js?v=2';
 /* Where the trolley of a quay crane is, across the wharf. Over the ship it goes to the row of the box it is lifting, or of the space it is filling (c.slot, in the ship's own frame). */
 export function trolleyZ(c){const s=c.b.ship,t=c.tr;return t<=-8?QN+t-2:QN-10+((s?s.y+(c.slot?c.slot.z*Math.cos(s.a||0):0):QN+18)-QN+10)*Math.min(1,(t+8)/42);}
 export function makeVessels({THREE,K,GY,HB,V3}){

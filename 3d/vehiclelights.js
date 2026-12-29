@@ -1,10 +1,10 @@
 /* Lights on everything that drives on a road: headlights with a pool of light on the road ahead and tail lights after dark, brake lights day and night.
-   The page decides when a vehicle is braking (LV.go sets v.brake). Lamp positions match the lenses modelled in roadvehicles.js and vessels.js: +x is forward, y is the underside of the lens. */
+   The page decides when a vehicle is braking (LV.go sets v.brake). Lamp positions match the lenses modelled in roadvehicles.js, twowheel.js and vessels.js: +x is forward, y is the underside of the lens. */
 export function makeVehicleLights({THREE,K,scene,small,dyn}){
   // f: headlights, r: tail and brake lights, each [x, y, half spacing, height, width]; b: the high middle brake light [x, y, width]; s: how much larger than life the body is drawn
   const car=(L,w,yf,yr,b,s=1.12)=>({s,f:[L/2+.02,yf,w/2-.24,.13,.36],r:[-L/2-.02,yr,w/2-.2,.17,.32],b}),rig={s:1.12,f:[3.97,.8,.8,.2,.34],r:[-3.75,.7,.85,.14,.3]},tr=x=>({s:1,r:[x-.09,.82,.98,.15,.36]});
   const T={sedan:car(4.5,1.8,.6,.68,[-1.62,.95,.5]),hatch:car(4.1,1.76,.6,.8,[-1.62,1.43,.5]),suv:car(4.5,1.86,.74,.92,[-1.92,1.6,.5]),uteR:car(5.3,1.86,.8,.82,[-.8,1.6,.4]),uteT:car(5.3,1.86,.8,.7,[-.8,1.68,.4]),
-    van:{s:1.12,f:[2.62,.72,.71,.13,.36],r:[-2.66,.95,.75,.17,.32],b:[-2.64,1.93,.4]},moto:{s:1.12,f:[.84,.86,0,.17,.17],r:[-.98,.74,0,.1,.18]},rCurtain:rig,rTipper:rig,rBin:rig,rCrane:rig,
+    van:{s:1.12,f:[2.62,.72,.71,.13,.36],r:[-2.66,.95,.75,.17,.32],b:[-2.64,1.93,.4]},mSport:{s:1.12,f:[.86,.68,0,.15,.2],r:[-.91,.9,0,.09,.2]},mCruise:{s:1.12,f:[.68,.86,0,.15,.2],r:[-1.05,.6,0,.09,.2]},mScoot:{s:1.12,f:[.56,.8,0,.15,.2],r:[-.89,.62,0,.09,.2]},rCurtain:rig,rTipper:rig,rBin:rig,rCrane:rig,
     euro:{s:1,f:[5.4,.72,.93,.24,.42]},euroBar:{s:1,f:[5.4,.72,.93,.24,.42]},cabover:{s:1,f:[5.33,1.5,.86,.22,.44]},bonnet:{s:1,f:[6.31,.9,.98,.26,.4]},skel:tr(-11.34),flat:tr(-11.34),side:tr(-11.94),sideUp:tr(-11.94),dog:tr(-3.62),curtain:tr(-12.36),tipSemi:tr(-10.05),
     busOpt:{s:1.12,f:[6.33,.84,.89,.2,.42],r:[-6.36,.95,1.09,.62,.18],b:[-6.36,2.68,.6]},busGas:{s:1.12,f:[6.22,.84,.89,.2,.42],r:[-6.31,.95,1.09,.62,.18],b:[-6.31,2.68,.6]},busArtF:{s:1.12,f:[10.83,.84,.89,.2,.42]},busArtR:{s:1.12,r:[-7.21,.95,1.09,.62,.18],b:[-7.21,2.68,.6]}};
   const N=small?1600:3600,NB=small?260:600,O=new THREE.Object3D(),M=new THREE.Matrix4(),p=new THREE.Vector3(),C={head:new THREE.Color('#fffbe9'),tail:new THREE.Color('#8e100b'),brake:new THREE.Color('#ff1d10')};
