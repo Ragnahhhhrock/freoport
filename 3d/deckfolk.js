@@ -3,6 +3,7 @@
    Ferries fill and empty with the boarding in ferryfolk.js. A cruise ship's passengers walk out of the Passenger Terminal and along its gangway; she does not sail until the gangway is clear (s.folk, read in map/index.html).
    Numbers of crew and passengers, and what they do, are estimates. */
 import {makeWalkers} from './walkers.js?v=2';
+import {stations,pilotAt} from './linework.js?v=2';
 export const GANG={x:676,up:6,shed:360.6,edge:351.6}; // cruise gangway: model x, height above the wharf, and the fixed part from the terminal to just short of the wharf edge
 export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
   const {walker,step,at,phase}=makeWalkers(),CAP=small?260:760,C=crowd(CAP),was=new Array(CAP).fill(null),P=new THREE.Vector3(),PI=Math.PI,q=[0,0,0],R=Math.random,share=small?.5:1;
@@ -10,6 +11,9 @@ export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
   const wharf=s=>{const b=s.berth;return b?Math.sign((b.side==='N'?-1:1)*Math.cos(b.a||0))||1:1;}; // +1: the wharf is to starboard when she is alongside
   const moor=s=>!!(s.near||s.call),work=s=>s.state==='work'&&!s.call,busy=s=>s.state==='arrive'||s.state==='depart'||!!s.call;
 
+  const hands=s=>s.state==='arrive'||s.call||s.state==='depart'&&s.x>-1300||s.state==='work'&&s.moor<1;
+  // is the line at this lead moving through their hands?
+  function hauling(s,id){const L=s.tugs||[],g=s.berth.side==='N'?1:-1;if((id==='moor'||id===(g>0?'fwd1':'fwd-1'))&&s.state==='work'&&s.moor>0&&s.moor<1)return true;return L.some(t=>t.ln&&(t.ln.st==='heave'||t.ln.st==='haul'||t.ln.st==='lower')&&id===(t.side===0?'aft':t.side>0?'fwd1':'fwd-1'));}
   /* ---------- crew: [doorway, then the places they go] for each type of ship ---------- */
   function shipCrew(s){const kind=s.kind||s.d.kind,L=s.len,W=s.wid,L0=-L/2,A=[],w=wharf(s),mine=!s.d||!s.berth,add=(k,p,o)=>A.push(walker(k,p,o));
     const F=kind==='gen'||kind==='bulk'||kind==='veh'?.8:.74,H={cont:11.5,veh:13.5,cruise:10.5,bulk:9}[kind]||9.5,sh={cont:2.8,veh:2.4,cruise:3.2}[kind]||2.2;
@@ -17,7 +21,9 @@ export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
     // the length of one side deck, following the hull
     const run=(x0,x1,g)=>{const o=[];for(let x=x0;x<x1;x+=6)o.push(p(x,g*e(x)));o.push(p(x1,g*e(x1)));return o;};
     // bow and stern teams stand by their lines while she is berthing or casting off
-    const team=(door,L2,rest)=>L2.forEach((z,i)=>add('deck',[door,...z],{lo:z.length-1,face:w*PI/2,when:moor,rest:rest||[5,16]}));
+    const team=(door,L2,rest)=>kind!=='veh'?0:L2.forEach((z,i)=>add('deck',[door,...z],{lo:z.length-1,face:w*PI/2,when:moor,rest:rest||[5,16]}));
+    // line handlers: four in a row at each lead, passing the towline messenger and the mooring lines from hand to hand (stations() in linework.js)
+    if(!mine)for(const id of['fwd1','fwd-1','aft','moor']){const t=stations(s,id);if(t)t.men.forEach(([a,b,c,f],i)=>{const v=walker('deck',[t.door,[a,b,c]],{lo:1,face:f,when:hands,rest:[60,90]});v.haul=()=>hauling(s,id);v.nth=i;A.push(v);});}
     if(kind==='sail'){const HL=44,X=u=>L0+u,D=x=>{const v=(x-L0)/HL;return 3+(v>.78?1.3*((v-.78)/.22)**2:0);},r=(a)=>a.map(([a,z])=>[X(a),D(X(a)),z]);
       const loop=g=>r([[12.6,g*.6],[12.8,g*2.5],[24,g*2.5],[33.5,g*2.4],[33.8,0],[33.5,-g*2.4],[24,-g*2.5]]);
       for(let i=0;i<8;i++)add(i%3?'guest':'crew',loop(i%2?1:-1),{lo:1,rest:[8,30]});add('crew',r([[4,1.2],[1.7,1.2]]),{lo:1,face:0,rest:[60,90]});add('crew',r([[12.6,0],[12.6,2.4],[5.2,2.6],[1.8,2.4]]),{lo:1,rest:[10,40]});return A;}
@@ -85,18 +91,25 @@ export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
     if(s&&out>=1&&!s.call){const off=s.mode==='unload',go=off?s.load>.36:s.load<.74;if(go&&(gate-=dt)<=0){gate=small?1.7:.85;const e=flow.length%2,l=(R()-.5)*1.1,P2=(R()<.62?path:path2).map(([x,z],i)=>[X+x+(i>2?l:0),Yg+(i>4?.04:0),z+(i<3?l*.8:0)]);if(off)P2.reverse();const w=walker('guest',P2);w.on=true;w.v=1.15+R()*.25;w.goal=w.len;w.a=NaN;flow.push(w);}}
     for(const w of flow){step(w,dt,true);w.goal=w.len;}flow=flow.filter(w=>w.d<w.len-.02);if(s)s.folk=flow.length;} // she waits for them: see updateShips()
 
+  /* ---------- the marine pilot: on the foredeck of the boat on the way out and home, and up or down the ladder ---------- */
+  const pm=walker('crew',[[0,0,0],[1,0,0]]);pm.look.sh='#f2542d';pm.look.tr='#eef0ea';pm.look.hr='#f4f5f2';
+  function pilotMan(V,c){const[b,root]=V.pilot,s=b.s,inb=s&&s.state==='arrive',on=b.ph==='board';if(!s||n>=CAP||!root.visible||Math.hypot(root.position.x-c.x,c.y,root.position.z-c.z)>380)return;if(!on&&!(inb?b.ph==='out'||b.ph==='round':b.ph==='clear'||b.ph==='hold'||b.ph==='back'&&s.off))return;
+    let m=root,a=b.a,q=[2.6,1.62,.9];if(on&&s.ladder){const r=V.ships.find(e=>e[0]===s);if(!r)return;m=r[1];q=pilotAt(s,b.climb);a=(s.a||0)+(b.climb>.12?-s.ladder.side*PI/2:0);}const o=SPACE.want(pm,q[0],q[2],0,pm.look.k,q[1],.2,m===root?b:s);if(!o.on)return;m.updateMatrix();P.set(o.x,q[1],o.y).applyMatrix4(m.matrix);if(was[n]!==pm){was[n]=pm;C.look(n,pm.look);dirty=true;}
+    const mv=on&&b.climb>0&&b.climb<1;C.pose(n++,P.x,P.y,P.z,a,1,mv?b.climb*60%6.283:0,mv?.6:.04,mv?-.15:0);}
+
   /* ---------- drawing ---------- */
   function put(w,m,a,ship=null){if(n>=CAP||w.a!==w.a)return;at(w,q);const s=w.q=SPACE.want(w,q[0],q[2],w.a,w.look.k,q[1],.45,ship);if(!s.on)return;P.set(s.x,q[1],s.y);if(m)P.applyMatrix4(m);if(was[n]!==w){was[n]=w;C.look(n,w.look);dirty=true;}
-    const go=s.mv>.1,arm=!go&&w.arm<0,sit=w.sit&&!w.mv&&s.lag<.15;C.pose(n++,P.x,P.y-(sit?.04:0),P.z,a+s.a,w.look.k*s.s,arm?(simT*7+w.v*9)%6.283:s.ph,go?Math.min(.85,s.mv*.36):.04,sit?1:arm?w.arm:0);}
+    const go=s.mv>.1,arm=!go&&w.arm<0,pull=!go&&!w.mv&&w.haul&&w.haul(owner),sit=w.sit&&!w.mv&&s.lag<.15;C.pose(n++,P.x,P.y-(sit?.04:0),P.z,a+s.a,w.look.k*s.s,arm?(simT*7+w.v*9)%6.283:pull?(simT*4.6+w.nth*1.6)%6.283:s.ph,go?Math.min(.85,s.mv*.36):.04,sit?1:arm?w.arm:pull?-.15:0);}
+  let owner=null;
   const crew=new WeakMap();
   // everyone is settled in place at once on a ship that has just come into view, or after the time was changed
   function group(o,make,root,a,dt,cam,reach,wanted){let g=crew.get(o);const near=root.visible&&Math.hypot(root.position.x-cam.x,cam.y,root.position.z-cam.z)<reach;if(!near){if(g)g.t=-1;return;}
-    if(!g)crew.set(o,g={A:make(o),t:-1});const fresh=g.t<0;g.t=0;root.updateMatrix();for(const w of g.A){step(w,dt,wanted(w),fresh);if(fresh)step(w,0,w.on);if(w.on)put(w,root.matrix,a,o);}}
+    if(!g)crew.set(o,g={A:make(o),t:-1});const fresh=g.t<0;g.t=0;owner=o;root.updateMatrix();for(const w of g.A){step(w,dt,wanted(w),fresh);if(fresh)step(w,0,w.on);if(w.on)put(w,root.matrix,a,o);}}
   return{mesh:C.m,GANG,flow:()=>flow,count:()=>n,
     draw(dt,cam,V){dt=Math.min(2,dt*simSpeed);n=0;dirty=false;const c=cam.position;gangway(dt);
       const seenG=Math.hypot(c.x-X,c.y,c.z-356)<900;if(seenG)for(const w of flow)put(w,null,0);
       V.ships.forEach(([s,root])=>group(s,shipCrew,root,s.a||0,dt,c,s.len+(s.d&&s.d.kind==='cruise'?900:650),w=>(!w.when||w.when(s))&&(!(s.d&&s.d.kind==='cruise')||w.when===moor||full(s,w))));
       V.ferries.forEach(([f,root])=>{if(!root.visible)return;const k=folk.share(f);group(f,ferryPeople,root,f.a,dt,c,620,w=>w.when?f.state==='berthed'?k>0:f.v<4.7:w.rank<k);});
-      V.tugs.forEach(([t,root])=>group(t,tugCrew,root,t.a,dt,c,420,()=>t.ph!=='home'));group(V.pilot[0],pilotCrew,V.pilot[1],V.pilot[0].a,dt,c,380,()=>true);
+      V.tugs.forEach(([t,root])=>group(t,tugCrew,root,t.a,dt,c,420,()=>t.ph!=='home'));group(V.pilot[0],pilotCrew,V.pilot[1],V.pilot[0].a,dt,c,380,()=>true);pilotMan(V,c);
       for(let i=n;i<CAP&&was[i];i++)was[i]=null;C.m.count=n;C.dirty(dirty);}};
 }

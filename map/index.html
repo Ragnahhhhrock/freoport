@@ -787,20 +787,18 @@ const movers=[],trucks=[],cars=[],ships=[],boats=[],utes=[];
 let carTimer=1,count=0,selected=null;
 const anchored=[{x:-1750,y:-260,a:.5,len:200,wid:34,hull:'#40302a',kind:'bulk',fun:'#e8e8e8'},{x:-1950,y:250,a:.9,len:220,wid:36,hull:'#2c3b4b',kind:'bulk',fun:'#e8e8e8'},{x:-1500,y:620,a:.3,len:180,wid:30,hull:'#6a2c2c',kind:'bulk',fun:'#d9a21b'},{x:-2150,y:-900,a:.7,len:210,wid:34,hull:'#26405a',kind:'cont',fun:'#e8e8e8'}]; // all clear of the ship channel
 anchored.forEach(a=>{a.dir=1;a.load=1;a.cargo=[];a.d={name:'',kind:a.kind};const n=Math.floor((a.len-60)/9);for(let i=0;i<n*4;i++)a.cargo.push({t:1+Math.floor(Math.random()*4),c:Math.floor(Math.random()*PAL.length),cl:shipCols()});});
-/* Tug pool: two per berth, moored in one row on the free stretch of Victoria Quay, far enough apart to turn without touching. */
+/* Tug pool: four harbour tugs shared by every berth, moored in one row on the free stretch of Victoria Quay, far enough apart to turn without touching. Each job gives a tug a ship (t.s) and a role: stern, shoulder or quarter. */
 const TUG_L=29,TUG_W=11.4,TUG_LANE=282;
-const tugs=[];berths.filter(b=>!b.sched).forEach(b=>[0,1].forEach(r=>{const hx=185+tugs.length*38,hy=QS-9;tugs.push({x:hx,y:hy,a:Math.PI,vx:0,vy:0,home:[hx,hy],b,bow:!r,ph:'home',path:null,moving:false,line:null,len:TUG_L,wid:TUG_W});}));
+const tugs=[0,1,2,3].map(i=>{const hx=185+i*38,hy=QS-9;return{x:hx,y:hy,a:Math.PI,vx:0,vy:0,home:[hx,hy],b:null,s:null,role:null,ph:'home',path:null,moving:false,line:null,lk:null,len:TUG_L,wid:TUG_W};});
 /* Boats may only ever be on water. */
 const isSea=(x,y)=>LAYERS.water.some(w=>x>=w.x0&&x<=w.x1&&y>=w.y0&&y<=w.y1&&inPoly(x,y,w.f))||!inPoly(x,y,LAND.f);
 const onWater=(x,y)=>isSea(x,y)||(isSea(x+3,y)+isSea(x-3,y)+isSea(x,y+3)+isSea(x,y-3)>=2); // a lone land pixel in open water is polygon noise, not shore
 function railNear(r,x,y){let bi=0,bd=1e18;for(let i=0;i<r.p.length;i++){const dx=r.p[i][0]-x,dy=r.p[i][1]-y,d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i;}}return r.cum[bi];}
-/* Small craft run closed loops beside the ship channel, never on it: the pilot boat out to Gage Roads and back, the launch in the basin above the last berth. */
-(function(){const R=berths[3].route,A=railNear(R,-1700,-497),B=railNear(R,-430,37),side=(s,o)=>{const q=routeAt(R,s);return[q.x-Math.sin(q.a)*o,q.y+Math.cos(q.a)*o];};
-  const turn=(s,d)=>{const q=routeAt(R,s),o=[];for(let i=1;i<8;i++){const k=i/8*Math.PI,w=106-d*14*Math.cos(k),e=d*14*Math.sin(k);o.push([q.x-Math.sin(q.a)*w+Math.cos(q.a)*e,q.y+Math.cos(q.a)*w+Math.sin(q.a)*e]);}return o;};
-  const p=[];for(let s=A;s<=B;s+=40)p.push(side(s,92));p.push(side(B,92),...turn(B,1));for(let s=B;s>=A;s-=40)p.push(side(s,120));p.push(side(A,120),...turn(A,-1),side(A,92));
-  const m=[],x0=1290,x1=1385,y0=225,y1=345,r=30;[[x1-r,y0+r,-90],[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180]].forEach(c=>{for(let i=0;i<=6;i++){const k=(c[2]+i*15)*rad;m.push([c[0]+r*Math.cos(k),c[1]+r*Math.sin(k)]);}});m.push(m[0]);
-  boats.push({len:19.2,wid:6.1,sp:34,hull:'#1d242b',pilot:true,loop:mkRoute(p,0),s:2400},{len:12,wid:3.9,sp:18,hull:'#e0e3e5',loop:mkRoute(m,0),s:100});
-  boats.forEach(b=>{b.s%=b.loop.len;b.v=0;const q=loopAt(b.loop,b.s);b.x=q.x;b.y=q.y;b.a=q.a;b.dx=1;});})();
+/* The pilot boat lies at Victoria Quay beyond the tugs and goes out for each ship (updatePilot). The launch runs a closed loop in the basin above the last berth. */
+(function(){const m=[],x0=1290,x1=1385,y0=225,y1=345,r=30;[[x1-r,y0+r,-90],[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180]].forEach(c=>{for(let i=0;i<=6;i++){const k=(c[2]+i*15)*rad;m.push([c[0]+r*Math.cos(k),c[1]+r*Math.sin(k)]);}});m.push(m[0]);
+  boats.push({len:19.2,wid:6.1,hull:'#1d242b',pilot:true,top:60,home:[372,QS-5],x:372,y:QS-5,a:Math.PI,vx:0,vy:0,v:0,ph:'home',path:null,rel:null,s:null,climb:0},{len:12,wid:3.9,sp:18,hull:'#e0e3e5',loop:mkRoute(m,0),s:100});
+  const b=boats[1];b.v=0;const q=loopAt(b.loop,b.s);b.x=q.x;b.y=q.y;b.a=q.a;b.dx=1;})();
+const pilotCraft=boats[0];
 function loopAt(r,s){const w=k=>routeXY(r,((k%r.len)+r.len)%r.len),q=w(s),a=w(s-5),b=w(s+5);return{x:q[0],y:q[1],a:Math.atan2(b[1]-a[1],b[0]-a[0])};}
 /* ---- hull collision test: two rectangles at any angle, m metres of clearance ---- */
 function hullsMeet(A,B,m=0){const dx=B.x-A.x,dy=B.y-A.y,R=(A.len+B.len+A.wid+B.wid)/2+m;if(dx*dx+dy*dy>R*R)return false;
@@ -960,10 +958,11 @@ function labelShip(s){
 }
 function shipStatus(s){
   if(s.d.kind==='sail'){const L=leeuwinAt(vNow());return s.state==='arrive'?'Returning to B Berth, Victoria Quay':s.state==='depart'?'Departing: '+(L.v?L.v.n:'voyage'):'Alongside at home berth, B Berth'+(L.nxt?'':'');}
-  if(s.state==='arrive')return s.near?'Berthing, tugs assisting at '+s.berth.name:'Arriving, inbound to '+s.berth.name;
+  if(s.state==='arrive')return s.stage==='swing'?'Swinging off '+s.berth.name+' under tow':s.near?'Berthing, tugs assisting at '+s.berth.name:!s.pilot?'In Gage Roads, pilot boarding':!s.clear?'Pilot aboard, waiting for tugs and a clear channel':!s.fast?'Tugs making fast off the moles':'Arriving, inbound to '+s.berth.name;
+  if(s.call&&s.state==='work')return'Ready to sail, tugs making fast';
+  if(s.state==='work'&&s.moor<1)return'Alongside, lines going ashore';
   if(s.state==='work')return s.mode==='unload'?'Alongside, discharging':'Alongside, loading';
-  if(s.call&&s.state==='work')return'Ready to sail, tugs coming alongside';
-  return s.near?'Casting off, tugs assisting':'Departing, outbound';
+  return s.near?'Casting off, tugs assisting':s.ladder?'Off the moles, pilot leaving':'Departing, outbound';
 }
 // a tug beside a ship is drawn behind or in front of the whole hull, depending on which side she is on
 function tugDepth(t){for(const s of ships){const c=Math.cos(s.a),n=Math.sin(s.a),dx=t.x-s.x,dy=t.y-s.y,v=-dx*n+dy*c;if(Math.abs(dx*c+dy*n)<s.len/2+15&&Math.abs(v)<90)return depth(s.x,s.y)+(v*(c*VW.c-n*VW.s)>0?.5:-.5);}return depth(t.x,t.y);}
@@ -1880,35 +1879,37 @@ const chanBusy=()=>ships.some(moving);
 const tugsOut=()=>tugs.some(t=>t.ph!=='home');
 // the sail training ship keeps to a published timetable, so cargo ships wait for her
 const yachtDue=()=>berths.some(b=>b.sched&&!(b.ship&&moving(b.ship))&&!!b.ship!==leeuwinAt(vNow()).here);
-const maySail=()=>!tugsOut()&&!ships.some(s=>moving(s)&&!(s.state==='depart'&&s.x<-1000));
+const maySail=()=>!tugsOut()&&pilotCraft.ph==='home'&&!ships.some(s=>moving(s)&&!(s.state==='depart'&&s.x<-1000));
 const turnTo=(a,b,m)=>{let d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+clamp(d,-m,m);};
 const angOff=(a,b)=>Math.abs(((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI);
 const seaSpeed=x=>x<-900?46:x>-500?30:lerp(46,30,(x+900)/400);
 const offBerth=(s,y)=>(s.by-s.berth.y)*(1-Math.min(1,Math.abs(y-s.berth.y)/70)); // last metres onto the fenders
 /* The Rottnest ferries keep to their timetable, so a ship looks ahead at it: she only starts a movement when no ferry will need the ship channel or the swing basin before she is done. */
 const laneOff=(x,y)=>{const R=berths[3].route,q=routeXY(R,railNear(R,x,y));return Math.hypot(q[0]-x,q[1]-y);};
-const inShipWater=f=>f.x>100?f.x<1330&&f.y>-40:f.x>-1400&&laneOff(f.x,f.y)<30+f.wid/2;
+const inShipWater=f=>f.x>100?f.x<1330&&f.y>-40:f.x>-1400&&laneOff(f.x,f.y)<(f.x>-620&&f.x<-160?44:30)+f.wid/2; // more room on the bend inside the moles, where a tug on the ship's shoulder swings wide
 function ferriesClear(from,to,test){const t0=ferryNow();for(const f of ferries)if(f.b)for(let u=from;u<=to;u+=3){const q=ferryAt(f.b,t0+u*1e3-(f.lag||0));if(q&&q.m&&test({x:q.x,y:q.y,wid:f.wid}))return false;}return true;}
 let fcAt=-9,fcOk=false;const basinClear=()=>{if(simT-fcAt>1||simT<fcAt){fcAt=simT;fcOk=ferriesClear(0,275,inShipWater);}return fcOk;};
+const roadsWater=f=>f.x<-1300&&laneOff(f.x,f.y)<84;                                  // Gage Roads, where the pilot boat works round a ship
+const gap={};function gapFor(k,to,test){const g=gap[k]||(gap[k]={at:-9,ok:false});if(simT-g.at>1||simT<g.at){g.at=simT;g.ok=ferriesClear(0,to,test);}return g.ok;}
 const yachtTrack=f=>f.x>-430&&f.x<-100&&(()=>{const R=berths.find(b=>b.sched).route,q=routeXY(R,railNear(R,f.x,f.y));return Math.hypot(q[0]-f.x,q[1]-f.y)<42;})();
 /* the time was changed: finish whatever was under way, so nothing is left in the path of a ferry that has just jumped along its track */
-function settle(){ships.forEach(s=>{const b=s.berth;s.call=false;if(s.state==='arrive'){s.s=b.route.len;s.x=b.x;s.y=s.by===undefined?b.y:s.by;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=s.near=false;}else if(s.state==='depart'){s.dead=true;b.ship=null;b.timer=rnd(8,18);}});
-  tugs.forEach(t=>{t.x=t.home[0];t.y=t.home[1];t.a=Math.PI;t.vx=t.vy=0;t.ph='home';t.path=t.rel=t.line=t.ln=null;t.set=t.in=false;});}
+function settle(){ships.forEach(s=>{const b=s.berth;s.call=false;s.tugs=null;s.ladder=null;s.moor=1;if(s.state==='arrive'){s.s=b.route.len;s.x=b.x;s.y=s.by===undefined?b.y:s.by;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=s.near=false;}else if(s.state==='depart'){s.dead=true;b.ship=null;b.timer=rnd(8,18);}});
+  [...tugs,pilotCraft].forEach(t=>{t.x=t.home[0];t.y=t.home[1];t.a=Math.PI;t.vx=t.vy=0;t.ph='home';t.path=t.rel=t.line=t.ln=t.legs=t.s=t.role=null;t.set=t.fast=false;if(!t.pilot)t.b=null;else{t.v=0;t.climb=0;}});}
 function updateShips(dt){
   ships.forEach(s=>{
-    const b=s.berth,mine=tugs.filter(t=>t.b===b),set=mine.every(t=>t.set);
+    const b=s.berth,mine=s.tugs||[],all=(ph,k)=>mine.length>0&&mine.every(t=>t.ph===ph&&t[k]),set=mine.length>0&&mine.every(t=>t.set);
     if(s.state==='arrive'){
       const swing=!b.sched;
       if(!swing){const rem=b.route.len-s.s;s.v=clamp(rem*.2,5,s.d.vmax||46);s.s=Math.min(b.route.len,s.s+s.v*dt);const q=routeAt(b.route,s.s);s.x=q.x;s.y=q.y;s.a=angLerp(s.a,q.a,Math.min(1,dt*3));s.moving=true;s.near=rem<300;}
-      else if(s.s<b.sw){ // up the channel; wait outside the moles until the tugs are on station and every other tug is out of the way
-        if(!s.clear)s.clear=mine.every(t=>t.ph==='wait')&&tugs.every(t=>t.b===b||t.ph==='home')&&simT-s.okAt<75;
-        const gate=railNear(b.route,-1450,-455),rem=b.sw-s.s,lim=s.clear||s.s>gate?1e9:Math.max(0,gate-s.s);
-        const want=Math.min(seaSpeed(s.x),Math.max(rem*.2,3),lim>2?lim*.2:0);s.v+=clamp(want-s.v,-16*dt,8*dt);s.s=Math.min(b.sw,s.s+Math.min(s.v,lim)*dt);if(b.sw-s.s<.3)s.s=b.sw;
+      else if(s.s<b.sw){ // slow ahead in Gage Roads while the pilot boards; wait short of the tugs until they are on station; past the moles only once every tug is in place
+        if(!s.clear)s.clear=s.pilot&&mine.length>0&&mine.every(t=>t.ph==='wait')&&tugs.every(t=>t.s===s||t.ph==='home')&&basinClear();
+        const fast=s.fast||(s.fast=s.clear&&mine.every(t=>t.fast)),gate=chanAt(s.clear?-1200:-1700),rem=b.sw-s.s,lim=fast||s.s>gate+60?1e9:Math.max(0,gate-s.s);
+        const want=Math.min(!s.pilot?6:!fast?18:Math.min(30,seaSpeed(s.x)),Math.max(rem*.2,3),lim>2?lim*.2:0);s.v+=clamp(want-s.v,-16*dt,6*dt);s.s=Math.min(b.sw,s.s+Math.min(s.v,lim)*dt);if(b.sw-s.s<.3)s.s=b.sw;
         const q=routeAt(b.route,s.s);s.x=q.x;s.y=q.y;s.a=turnTo(s.a,rem<40?0:q.a,.3*dt);s.moving=s.v>1;s.near=rem<230;}
-      else if(angOff(s.a,b.a)>.001){s.near=true;s.moving=false;if(set&&(s.sw||angOff(s.a,0)<.02)){s.sw=true;s.a=Math.min(b.a,s.a+SWING_RATE*dt);}else if(!s.sw)s.a=turnTo(s.a,0,.2*dt);} // swing bow to sea, tugs pushing
-      else if(!mine.every(t=>t.in)){s.a=b.a;s.near=true;s.moving=false;} // swung: wait for the tug that was pulling to come back in and push
+      else if(angOff(s.a,b.a)>.001){s.near=true;s.moving=false;s.stage='swing';if(all('swing','set')&&(s.sw||angOff(s.a,0)<.02)){s.sw=true;s.a=Math.min(b.a,s.a+SWING_RATE*dt);}else if(!s.sw)s.a=turnTo(s.a,0,.2*dt);} // swing bow to sea: one tug pulls the bow to starboard, the other pulls the stern to port
+      else if(!all('push','set')){s.stage='push';s.a=b.a;s.moving=false;s.near=true;} // the tugs go round to the harbour side
       else{const rem=b.route.len-s.s;s.a=b.a;s.v=clamp(rem*.2,3,16);s.s=Math.min(b.route.len,s.s+s.v*dt);const q=routeXY(b.route,s.s);s.x=q[0];s.y=q[1]+offBerth(s,q[1]);s.moving=false;s.near=true;} // sideways onto the berth
-      if(b.route.len-s.s<.6){s.x=b.x;s.y=s.by===undefined?b.y:s.by;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=false;s.near=false;}
+      if(b.route.len-s.s<.6){s.moor=0;s.stage=null;s.x=b.x;s.y=s.by===undefined?b.y:s.by;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=false;s.near=false;}
     }
     else if(s.state==='work'){
       if(s.d.kind==='sail'){if(!leeuwinAt(vNow()).here&&maySail()&&ferriesClear(0,45,yachtTrack)){s.state='depart';s.s=0;s.v=2;s.a=(b.a||0)+Math.PI;s.moving=false;s.near=false;}}
@@ -1916,12 +1917,14 @@ function updateShips(dt){
         if(b.side==='S'&&!s.call)s.load+=(s.mode==='unload'?-1:1)*dt*.011;
         if(s.mode==='unload'&&(s.d.kind==='cont'?s.plan&&s.plan.off===s.plan.nd:s.load<=.32))s.mode='load';
         if(s.mode==='load'&&(s.d.kind==='cont'?PORT.done(s):s.load>=.9)&&!s.call&&maySail()&&!yachtDue()&&basinClear())s.call=true;
-        if(s.call&&set&&!s.folk){s.call=false;s.state='depart';s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
+        const tied=s.moor===undefined?1:s.moor;s.moor=s.call?set&&!s.folk?Math.max(0,tied-dt/8):tied:Math.min(1,tied+dt/11); // lines ashore one after another; let go again once the tugs are fast
+        if(s.call&&set&&!s.folk&&s.moor<=0){s.call=false;s.state='depart';s.off=false;s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
     }
     else if(s.state==='depart'){
       const off=!b.sched&&s.s<b.outSw;
-      s.v+=clamp(Math.min(s.d.vmax||46,off?12:mine.some(t=>t.ln)?3:seaSpeed(s.x))-s.v,-10*dt,(off?3:6)*dt);s.s=Math.min(b.out.len,s.s+s.v*dt);
-      const q=routeAt(b.out,s.s);s.x=q.x;s.y=q.y+(b.sched?0:offBerth(s,q.y));s.a=b.sched?angLerp(s.a,q.a,Math.min(1,dt*3)):turnTo(s.a,off||mine.some(t=>t.ln)?b.a:q.a,.2*dt);s.moving=!off&&s.s>20;s.near=s.s<260;
+      const cargo=!b.sched,lim=cargo&&!s.off?Math.max(0,b.out.len-240-s.s):1e9; // she keeps slow ahead off the moles until the pilot is down the ladder
+      s.v+=clamp(Math.min(s.d.vmax||46,off?12:cargo&&!s.off?s.x<-1180?15:mine.some(t=>t.role==='shoulder'&&t.ln)?3:s.x<-1130&&mine.some(t=>t.ln)?12:30:seaSpeed(s.x),lim>2?lim*.2:0)-s.v,-10*dt,(off?3:6)*dt);s.s=Math.min(b.out.len,s.s+Math.min(s.v,lim)*dt);
+      const q=routeAt(b.out,s.s);s.x=q.x;s.y=q.y+(b.sched?0:offBerth(s,q.y));s.a=b.sched?angLerp(s.a,q.a,Math.min(1,dt*3)):turnTo(s.a,off||mine.some(t=>t.role==='shoulder'&&t.ln)?b.a:q.a,.2*dt);s.moving=!off&&s.s>20;s.near=s.s<260;
       if(b.out.len-s.s<1){s.dead=true;b.ship=null;b.timer=rnd(8,18);}
     }
     if(s.d.kind==='sail')s.sails=s.state==='work'?0:clamp((-1000-s.x)/300,0,1); // sails go up once she is clear of the entrance
@@ -1929,89 +1932,136 @@ function updateShips(dt){
   for(let i=ships.length-1;i>=0;i--)if(ships[i].dead){if(selected===ships[i])selectShip(null);ships.splice(i,1);}
 }
 /* ---- tugs ----
-   Arriving: home > wait (one ahead on the channel line, one to the side) > lead and follow the ship, no lines up > move round to the harbour side > make fast at the shoulder and the quarter > one pushes and the other pulls to swing her > both push her on > let go > home. The one astern keeps her bow to the ship, so she steams ahead and never tows backwards.
-   Departing: home > lie off the harbour side > make fast > draw her off > let go > escort > home.
-   Beside a ship a tug is steered in the ship's own frame, so it turns and moves with the hull and keeps its distance. Everywhere else hullAt() stops it before it can touch anything. */
+   Placement follows the Fremantle Pilots and harbour master procedures quoted in ATSB report MO-2024-001 (notes: claude/docking-procedures-reference.md).
+   In:  home > wait (on station off the moles) > tow (stern tug fast to the centre lead aft, one tug on the starboard shoulder, and for large container ships one on the port quarter, not fast)
+        > swing (bow pulled to starboard, stern to port) > shift (round to the harbour side) > push > slip > back.
+   Out: home > draw (fast at the shoulder and the stern, pulling her off) > part / escort (the stern tug follows her past the moles) > hold > back.
+   They tow over the bow, so a tug always has her bow to the ship. Beside a ship a tug is steered in the ship's own frame, so it turns and moves with the hull. Everywhere else hullAt() stops it before it can touch anything.
+   Model distances are real; times are not: a movement of about an hour takes a few minutes, so ships and tugs run faster than life. */
+const CHAN_R=berths[0].route;
+function chanAt(x){let a=0,b=CHAN_R.p.length-1;while(b-a>1){const m=(a+b)>>1;if(CHAN_R.p[m][0]<=x)a=m;else b=m;}const p=CHAN_R.p[a],q=CHAN_R.p[b];return CHAN_R.cum[a]+(CHAN_R.cum[b]-CHAN_R.cum[a])*clamp((x-p[0])/((q[0]-p[0])||1),0,1);} // distance along the ship channel at model x (seaward of the first berth)
+function chanPt(x,o=0){const q=routeAt(CHAN_R,chanAt(x));return{x:q.x-Math.sin(q.a)*o,y:q.y+Math.cos(q.a)*o,a:q.a};}
+function chanRun(x0,x1,o){const P=[],n=Math.max(1,Math.ceil(Math.abs(x1-x0)/70));for(let i=0;i<=n;i++){const q=chanPt(lerp(x0,x1,i/n),o);P.push({x:q.x,y:q.y,fly:1});}return P;}
+// where a line comes aboard: metres forward of midships, to starboard, and above the water. side 0 is the centre lead aft
+function fairlead(s,side){const L=s.len,W=s.wid,k=s.d.kind,H={cont:11.5,veh:13.5,cruise:10.5}[k]||9.5,sh={cont:2.8,veh:2.4,cruise:3.2}[k]||2.2,F=k==='gen'||k==='veh'?.8:.74;
+  if(!side)return k==='veh'?{u:-L/2+.1,v:W*.3,h:9}:{u:-L/2+.1,v:0,h:H+.35};
+  const u=k==='cont'?L/2-19:k==='cruise'?L/2-20:L*.275,q=(u+L/2)/L,w=q>F?1-Math.pow((q-F)/(1-F),3.2):1;
+  return{u,v:side*(W/2*w-.1),h:k==='veh'?9:H+(q>.78?sh*((q-.78)/.22)**2:0)+.35};}
 /* ---- towlines ----
    t.ln is the line between a tug and her ship: st is the stage, k how far through it (0 to 1), pull whether there is weight on it. The 3D rope, winch and crew (3d/towlines.js) all follow these stages. Seconds are shortened from the few minutes the job really takes.
    Making fast: the ship's crew throw a heaving line, the tug's deckhand bends the messenger to it, the messenger is hove up, it brings up the towline, and the eye goes over the bitts.
    Letting go: the tug eases in to slacken the line, the eye comes off the bitts, it is lowered on the messenger while the tug's winch takes the line in, then the messenger is let go and pulled aboard. */
 const LINE_ON=[['throw',2.8],['bend',3],['heave',4.5],['haul',7.5],['eye',3]],LINE_OFF=[['ease',2.6],['lift',2.8],['lower',7],['tail',3.4]];
-const TUG_GAP=TUG_L/2+6.5,TUG_LIE=TUG_L/2+18,TUG_PUSH=TUG_L/2+.7; // tug's middle to the ship's side: passing the line, pulling on it, pushing
 function lineGo(t,on){t.ln={L:on?LINE_ON:LINE_OFF,on,i:0,k:0,st:(on?LINE_ON:LINE_OFF)[0][0],pull:false};}
 function lineStep(t,dt){const l=t.ln;if(!l||l.st==='fast')return true;l.k+=dt/l.L[l.i][1];if(l.k<1)return false;l.k=0;if(++l.i<l.L.length){l.st=l.L[l.i][0];return false;}
   if(l.on){l.st='fast';l.t=simT;}else t.ln=null;return true;}
 const lineUp=t=>!!t.ln&&(t.ln.st==='haul'||t.ln.st==='eye'||t.ln.st==='fast'||t.ln.st==='ease'||t.ln.st==='lift'||t.ln.st==='lower'); // is the towline itself between tug and ship?
-function tugPath(t,ph,pts){t.ph=ph;t.path=pts;t.set=t.in=false;t.line=t.ln=null;t.rel=null;}
+// one call per step while a line is being passed or taken back; true when it is done
+function makeFast(t,dt){if(!t.ln)lineGo(t,true);return lineStep(t,dt);}
+function letGo(t,dt){if(!t.ln)return true;if(t.ln.on)lineGo(t,false);lineStep(t,dt);return !t.ln;}
+function tugPath(t,ph,pts){t.ph=ph;t.path=pts;t.set=t.fast=false;t.line=t.ln=null;t.rel=t.legs=null;}
 const TUG_Y=300; // off the mooring row: tugs line up here before sliding in, and come out to here before turning
 function tugDock(t){return[{x:t.home[0],y:TUG_Y,a:Math.PI,stop:1},{x:t.home[0],y:t.home[1],a:Math.PI,stop:1,sp:9}];}
-function tugHome(t,s){const N=t.b.side==='N',hx=t.home[0],p=[];
+function tugHome(t,s){const N=t.b&&t.b.side==='N',hx=t.home[0],p=[];
   if(s){const y=N?60:TUG_LANE;p.push({x:t.x,y:t.y+(N?10:-10),a:t.a,stop:1},{x:t.x,y,thru:1},{x:hx,y,thru:1});}else p.push({x:null,y:t.y},{x:hx,y:t.y,thru:1});
   tugPath(t,'back',p.concat(tugDock(t)));}
 function tugOut(t,ph,rest){tugPath(t,ph,[{x:t.home[0],y:TUG_Y,a:Math.PI,stop:1,sp:12},...rest]);}
+const seaward=(t,x,o)=>[{x:Math.min(t.home[0]-50,150),y:215,thru:1},{x:40,y:138+o,fly:1},...chanRun(-40,x,o)],inward=(t,x,o)=>[...chanRun(x,-40,o),{x:60,y:138+o,fly:1},{x:t.home[0]-60,y:160,fly:1},{x:t.home[0],y:215,thru:1},...tugDock(t)];
 function tugRel(t,s){const c=Math.cos(s.a),n=Math.sin(s.a),dx=t.x-s.x,dy=t.y-s.y,svx=s.x-(s.px??s.x),svy=s.y-(s.py??s.y),k=s.pdt||1,rx=t.vx-svx/k,ry=t.vy-svy/k;
   t.rel={u:dx*c+dy*n,v:-dx*n+dy*c,h:t.a-s.a,vu:rx*c+ry*n,vv:-rx*n+ry*c};t.path=null;}
 function relGo(t,s,u,v,h,dt,sp=26){const r=t.rel,du=u-r.u,dv=v-r.v,d=Math.hypot(du,dv),w=Math.min(sp,Math.sqrt(2*12*d)*.8,d*3),wu=d>.01?du/d*w:0,wv=d>.01?dv/d*w:0,ax=wu-r.vu,ay=wv-r.vv,m=Math.hypot(ax,ay),A=22*dt,k=m>A?A/m:1;
   r.vu+=ax*k;r.vv+=ay*k;r.u+=r.vu*dt;r.v+=r.vv*dt;r.h=turnTo(r.h,h,1.3*dt);
   const c=Math.cos(s.a),n=Math.sin(s.a),x=s.x+r.u*c-r.v*n,y=s.y+r.u*n+r.v*c;t.vx=(x-t.x)/dt;t.vy=(y-t.y)/dt;t.x=x;t.y=y;t.a=s.a+r.h;return d<.6&&angOff(r.h,h)<.03;}
+// a string of places in the ship's frame, [forward, to starboard, heading, top speed]; true at the last one
+function relLegs(t,s,dt){const q=t.legs[0],last=t.legs.length<2,done=relGo(t,s,q[0],q[1],q[2],dt,q[3]);if(!last&&Math.hypot(q[0]-t.rel.u,q[1]-t.rel.v)<5){t.legs.shift();return false;}return last&&done;}
 function tugSail(t,dt){ // free sailing along t.path; returns true at the end
-  const w=t.path[0];if(!w)return true;if(w.x===null){w.x=t.x+t.vx*Math.hypot(t.vx,t.vy)/44;}
-  const dx=w.x-t.x,dy=w.y-t.y,d=Math.hypot(dx,dy),v=Math.hypot(t.vx,t.vy);let want=Math.min(w.sp||44,w.thru?Math.max(14,Math.sqrt(2*14*d)):Math.min(Math.sqrt(2*14*d)*.8,d*2.5));
+  const w=t.path[0];if(!w)return true;const top=t.top||44;if(w.x===null){w.x=t.x+t.vx*Math.hypot(t.vx,t.vy)/44;}
+  const dx=w.x-t.x,dy=w.y-t.y,d=Math.hypot(dx,dy),v=Math.hypot(t.vx,t.vy);let want=Math.min(w.sp||top,w.fly?top:w.thru?Math.max(14,Math.sqrt(2*14*d)):Math.min(Math.sqrt(2*14*d)*.8,d*2.5));
   const ux=d>.01?dx/d:0,uy=d>.01?dy/d:0;
-  if(want>.5&&!w.sp){const L=v*v/28+8;for(let k=6;k<=Math.min(L,d+6);k+=8)if(hullAt(t,{x:t.x+ux*k,y:t.y+uy*k,a:Math.atan2(uy,ux),len:32,wid:15},0)){want=0;break;}} // something in the way: hold off until it has gone
+  if(want>.5&&!w.sp){let i=0,px=t.x,py=t.y,go=Math.max(d,.01),vx=ux,vy=uy,run=0;const L=v*v/28+8; // look along the path itself, round its corners
+    for(let k=6;k<=L;k+=8){while(k-run>go){run+=go;px=t.path[i].x;py=t.path[i].y;const n=t.path[++i];if(!n||n.x===null){i=-1;break;}vx=n.x-px;vy=n.y-py;go=Math.hypot(vx,vy)||.01;vx/=go;vy/=go;}if(i<0)break;
+      if(hullAt(t,{x:px+vx*(k-run),y:py+vy*(k-run),a:Math.atan2(vy,vx),len:t.len+3,wid:t.wid+3.6},0)){want=0;break;}}} // something in the way: hold off until it has gone
+  t.jam=v<.5&&!w.sp&&d>3?(t.jam||0)+dt:0;if(t.jam>12){t.jam=0; // two craft each waiting for the other: step aside and try again
+    for(const[e,f]of[[1,0],[-1,0],[1,-1],[-1,-1],[0,-1]]){const x=t.x-uy*e*42+ux*f*42,y=t.y+ux*e*42+uy*f*42;if(onWater(x,y)&&!hullAt(t,{x,y,a:Math.atan2(y-t.y,x-t.x),len:t.len+6,wid:t.wid+6},2)){t.path.unshift({x,y,thru:1});break;}}}
   const ax=ux*want-t.vx,ay=uy*want-t.vy,m=Math.hypot(ax,ay),A=(w.sp?10:22)*dt,k=m>A?A/m:1;t.vx+=ax*k;t.vy+=ay*k;
   const nv=Math.hypot(t.vx,t.vy),a=turnTo(t.a,w.a!==undefined&&(w.sp||d<10)?w.a:nv>2?Math.atan2(t.vy,t.vx):t.a,1.5*dt),x=t.x+t.vx*dt,y=t.y+t.vy*dt;
-  if(hullAt(t,{x,y,a,len:t.len,wid:t.wid},1)||!onWater(x,y)){t.vx=t.vy=0;if(!hullAt(t,{x:t.x,y:t.y,a,len:t.len,wid:t.wid},1))t.a=a;}
+  const o=hullAt(t,{x,y,a,len:t.len,wid:t.wid},1);if(o&&Math.hypot(o.x-x,o.y-y)<=Math.hypot(o.x-t.x,o.y-t.y)||!onWater(x,y)){t.vx=t.vy=0;if(!hullAt(t,{x:t.x,y:t.y,a,len:t.len,wid:t.wid},1))t.a=a;}
   else{t.x=x;t.y=y;t.a=a;}
-  if(w.thru?d<Math.max(4,v*v/60):d<.35&&nv<1.5&&(w.a===undefined||angOff(t.a,w.a)<.02)){t.path.shift();if(!w.thru)t.vx=t.vy=0;}
+  if(w.fly?d<16:w.thru?d<Math.max(4,v*v/60):d<.35&&nv<1.5&&(w.a===undefined||angOff(t.a,w.a)<.02)){t.path.shift();if(!w.thru&&!w.fly)t.vx=t.vy=0;}
   return !t.path.length;}
-// a tug works her line from the winch on her foredeck, bow to the ship
-function tugWinch(t){return[t.x+Math.cos(t.a)*12.2,t.y+Math.sin(t.a)*12.2];}
+// a harbour tug works her line from the winch on her foredeck
+function tugWinch(t){return[t.x+Math.cos(t.a)*10,t.y+Math.sin(t.a)*10];}
+const TUG3=240; // container ships this long or longer take a third tug on arrival (an estimate: the port's table of tug numbers was not available)
+function crewUp(s,roles){if(s.tugs||!tugs.every(t=>t.ph==='home'))return;s.tugs=roles.map((r,i)=>{const t=tugs[i];t.s=s;t.b=s.berth;t.role=r;t.side=r==='stern'?0:s.state==='arrive'?1:s.berth.side==='N'?-1:1;return t;});}
 function updateTugs(dt){
-  tugs.forEach(t=>{
-    const s=t.b.ship,N=t.b.side==='N',g=t.bow?1:-1,hl=s?s.len/2:0,x0=t.x,y0=t.y;
-    if(s&&s.state==='arrive'){
-      const vs=N?-1:1,push=vs>0?-Math.PI/2:Math.PI/2;
-      if(t.ph==='home'){if(tugs.every(o=>o.b===t.b||o.ph==='home')&&(simT-s.okAt<2||basinClear())){if(!(simT-s.okAt<2))s.okAt=simT;const hx=t.home[0];tugOut(t,'go',t.bow?[{x:hx,y:114,thru:1},{x:66,y:routeXY(t.b.route,railNear(t.b.route,66,107))[1],a:0,stop:1}]:[{x:hx,y:45,thru:1},{x:20,y:45,a:0,stop:1}]);}}
-      else if(t.ph==='go'){if(tugSail(t,dt)){t.ph='wait';t.vx=t.vy=0;}}
-      else if(t.ph==='wait'&&!s.clear&&simT-s.okAt>75)tugHome(t); // missed the gap between ferries: go back and wait for the next
-      else if(t.ph==='back'){if(tugSail(t,dt)){t.ph='home';t.vx=t.vy=0;}}
-      else if(t.ph==='wait'){const u=(t.x-s.x)*Math.cos(s.a)+(t.y-s.y)*Math.sin(s.a);if(s.clear&&(t.bow?u<hl+80:u<-hl-30||t.b.sw-s.s<60)){tugRel(t,s);t.ph='tow';}}
-      else if(t.ph==='tow'){const wide=!t.bow&&t.rel.u>-hl-28;const on=relGo(t,s,g*(hl+34),wide?t.rel.v:0,0,dt,30)&&!wide; // never cut across the stern
-        if(on)t.up=true;if(s.near&&(t.up||!t.bow&&Math.abs(t.rel.v)<2)){t.ph='round';t.up=t.in=false;t.leg=0;}}
-      else if(t.ph==='round'){const lc=vs*(s.wid/2+21),al=g*hl*.55; // clear of the bow or stern, along the side, turn, then nose in
-        if(t.leg===0){relGo(t,s,g*(hl+34),lc,0,dt);if(Math.abs(t.rel.v-lc)<2)t.leg=1;}
-        else if(t.leg===1){if(relGo(t,s,al,lc,push,dt)&&s.v<4){t.leg=2;lineGo(t,true);}}
-        else if(t.leg===2){relGo(t,s,al,lc,push,dt);if(lineStep(t,dt))t.leg=3;}
-        else{const swung=angOff(s.a,s.berth.a)<=.001,pull=!swung&&(vs>0)===t.bow; // same side, opposite jobs: one end of her is pushed round and the other pulled
-          if(relGo(t,s,al,vs*(s.wid/2+(pull?TUG_LIE:TUG_PUSH)),push,dt,5)){t.set=true;if(swung)t.in=true;}t.ln.pull=pull&&t.set;}}
+  ships.forEach(s=>{if(s.d.kind==='sail')return;if(s.state==='arrive'&&!s.tugs&&(s.pilot||pilotCraft.s===s&&pilotCraft.x<100))crewUp(s,s.d.kind==='cont'&&s.len>=TUG3?['stern','shoulder','quarter']:['stern','shoulder']);else if(s.call&&!s.tugs)crewUp(s,['shoulder','stern']);});
+  tugs.forEach((t,ti)=>{
+    const s=t.s&&ships.includes(t.s)?t.s:null,x0=t.x,y0=t.y,H=Math.PI/2;
+    if(t.ph==='back'){if(tugSail(t,dt)){t.ph='home';t.vx=t.vy=0;const o=t.s;t.s=t.b=t.role=null;if(o&&o.tugs&&o.tugs.every(k=>k.ph==='home'))o.tugs=null;}}
+    else if(t.ph==='hold'){t.vx=t.vy=0;if(gapFor('in',50,inShipWater))tugPath(t,'back',inward(t,t.x+30,0));} // off the moles: wait for a gap between the ferries, then run home
+    else if(!s){if(t.ph!=='home'){if(t.x<-60){t.ph='hold';t.ln=t.line=null;}else tugHome(t);}}
+    else{
+      const hl=s.len/2,hw=s.wid/2,h=s.berth.side==='N'?-1:1,fl=fairlead(s,h),al=Math.min(.27*s.len,fl.u-24),aq=-.33*s.len,ro=t.role,three=s.tugs&&s.tugs.length>2,push=-h*H; // h: the side facing the harbour once she lies bow to sea
+      if(s.state==='arrive'){
+        if(t.ph==='home'){if(gapFor('out',70,inShipWater)&&tugs.every((o,i)=>i>=ti||o.ph!=='home'&&o.x<t.x-75)){const x=ro==='stern'?-1500:ro==='shoulder'?-1440:-1385,q=chanPt(x,ro==='shoulder'?hw+7:-(hw+9));tugOut(t,'go',[...seaward(t,x+110,-14),{x:q.x,y:q.y,a:q.a,stop:1}]);}}
+        else if(t.ph==='go'){if(tugSail(t,dt)){t.ph='wait';t.vx=t.vy=0;}}
+        else if(t.ph==='wait'){const u=(t.x-s.x)*Math.cos(s.a)+(t.y-s.y)*Math.sin(s.a);if(s.clear&&(ro==='shoulder'?u<hl+25:ro==='stern'?u<-hl-12:u<aq+12)){tugRel(t,s);t.ph='tow';}} // she comes up between them and each falls into her place
+        else if(t.ph==='tow'){const at=ro==='stern'?relGo(t,s,-(hl+41.5),0,0,dt,30):ro==='shoulder'?relGo(t,s,al,hw+6.9,0,dt,30):relGo(t,s,aq,-(hw+12),0,dt,30);
+          if(at||t.fast||t.ln)t.fast=ro==='quarter'||makeFast(t,dt);
+          if(s.stage==='swing'&&t.fast)t.ph='swing';}
+        else if(t.ph==='swing'){const f=fairlead(s,1);t.set=ro==='stern'?relGo(t,s,-(hl+14),-36,1.2,dt):ro==='shoulder'?relGo(t,s,t.rel.v<hw+18?al:f.u,f.v+34.5,t.rel.v<hw+18?0:-H,dt):relGo(t,s,aq,-(hw+12),0,dt); // the lines come tight at right angles to the hull, one at each end
+          if(t.ln)t.ln.pull=t.set;
+          if(s.stage==='push'){t.ph='shift';if(t.ln)t.ln.pull=false;t.set=false;const lc=hw+21,P=h*(hw+TUG_L/2+.7);t.keep=ro==='shoulder'&&h>0||ro==='stern'&&three;
+            t.legs=ro==='shoulder'?h>0?[[al,P,push,8]]:[[hl+32,lc,0],[hl+32,-lc,-H],[al,-lc,Math.PI],[al,-lc,push],[al,P,push,5]]
+              :ro==='quarter'?[[aq,h*lc,push],[aq,P,push,5]]
+              :three?[[-(hl+8),h*(hw+36),push]]:h<0?[[-(hl+10),-lc,0],[aq,-lc,0],[aq,-lc,push],[aq,P,push,5]]:[[-(hl+34),-lc,0],[-(hl+34),lc,H],[aq,lc,0],[aq,lc,push],[aq,P,push,5]];}}
+        else if(t.ph==='shift'){if(t.keep||letGo(t,dt)){if(relLegs(t,s,dt)){t.ph='push';t.set=true;}}else{const r=t.rel;relGo(t,s,r.u,r.v,r.h,dt);}}
+        else if(t.ph==='push'){const q=t.legs[0];relGo(t,s,q[0],q[1],q[2],dt,5);}
+      }
+      else if(s.state==='work'&&!s.call){
+        if(t.ph==='push'){const q=t.legs[0];relGo(t,s,q[0],q[1],q[2],dt,5);if(s.moor>=1){t.ph='slip';t.legs=[[q[0],q[1]+h*10,q[2],6]];}} // hold her on until the lines are ashore
+        else if(t.ph==='slip'){const a=relLegs(t,s,dt),o=letGo(t,dt);if(a&&o)tugHome(t,s);}
+        else if(t.ph!=='home')tugHome(t,s);
+      }
+      else{ // sailing: she lies bow to sea already, so there is no swing
+        const u=ro==='stern'?-(hl+8):fl.u,v=ro==='stern'?h*(hw+36):fl.v+h*34.5,vn=v-h*12; // vn: closer in, to pass the line
+        if(t.ph==='home'){if(s.call){const X=s.x-u,y=h<0?60:TUG_LANE;tugOut(t,'go',[{x:t.home[0],y,thru:1},{x:X,y,thru:1},{x:X,y:s.y-v,a:-h*H+Math.PI,stop:1}]);}}
+        else if(t.ph==='go'){if(tugSail(t,dt)){tugRel(t,s);t.ph='draw';}}
+        else if(t.ph==='draw'){const f=t.ln&&t.ln.st==='fast',at=relGo(t,s,u,f?v:vn,push,dt,t.set?26:7);if(at||t.ln)makeFast(t,dt);if(f&&at)t.set=true;if(t.ln)t.ln.pull=t.set;if(s.state==='depart'&&s.s>=s.berth.outSw)t.ph=ro==='stern'?'escort':'part';}
+        else if(t.ph==='part'){if(t.ln){relGo(t,s,u,vn,push,dt,6);if(letGo(t,dt)){t.rel=null;t.path=[{x:t.x,y:t.y-h*24,a:t.a,stop:1}];}}else if(t.path&&t.path.length)tugSail(t,dt);else if((t.x-s.x)*Math.cos(s.a)+(t.y-s.y)*Math.sin(s.a)<-hl-62)tugHome(t);} // let go, back away, and lie still while she draws clear
+        else if(t.ph==='escort'){relGo(t,s,-(hl+41.5),0,0,dt);if(s.x<-1130&&letGo(t,dt)){t.ph='hold';t.rel=null;}}
+      }
     }
-    else if(s&&s.state==='work'&&!s.call&&(t.ph==='round'||t.ph==='cast')){ // alongside: let go
-      const vs=N?-1:1;if(t.ph==='round'){t.ph='cast';lineGo(t,false);}relGo(t,s,g*hl*.55,vs*(s.wid/2+(t.ln&&t.ln.st==='ease'?TUG_PUSH:TUG_GAP-3)),vs>0?-Math.PI/2:Math.PI/2,dt,2.2);if(lineStep(t,dt))tugHome(t,s);
-    }
-    else if(s&&(s.call||s.state==='depart')){
-      const vs=N?-1:1,Y=N?1:-1,al=g*hl*.55,lie=s.wid/2+TUG_LIE,near=s.wid/2+TUG_GAP,face=vs>0?-Math.PI/2:Math.PI/2;
-      if(t.ph==='home'){if(s.call){const X=s.x-al,y=N?60:TUG_LANE;tugOut(t,'go',[{x:t.home[0],y,thru:1},{x:X,y,thru:1},{x:X,y:s.y+Y*lie,a:Y*Math.PI/2,stop:1}]);}}
-      else if(t.ph==='go'){if(tugSail(t,dt)){tugRel(t,s);t.ph='draw';t.leg=0;}}
-      else if(t.ph==='draw'){ // in close to pass the line, then back off on the winch until it comes tight
-        if(t.leg===0){if(relGo(t,s,al,vs*near,face,dt,6)){t.leg=1;lineGo(t,true);}}
-        else if(t.leg===1){relGo(t,s,al,vs*near,face,dt);if(lineStep(t,dt))t.leg=2;}
-        else{if(relGo(t,s,al,vs*lie,face,dt,t.set?26:5))t.set=true;t.ln.pull=t.set;}
-        if(s.state==='depart'&&s.s>=t.b.outSw){t.ph='cast';lineGo(t,false);}}
-      else if(t.ph==='cast'){relGo(t,s,al,vs*near,face,dt,6);if(lineStep(t,dt))t.ph='escort';}
-      else if(t.ph==='escort'){relGo(t,s,al,vs*(s.wid/2+26),0,dt);if(s.x<480&&angOff(t.rel.h,0)<.2)tugHome(t);}
-      else if(t.ph==='back'&&tugSail(t,dt)){t.ph='home';t.vx=t.vy=0;}
-    }
-    else if(t.ph==='back'){if(tugSail(t,dt)){t.ph='home';t.vx=t.vy=0;}}
-    else if(t.ph!=='home')tugHome(t,s);
-    if(!s)t.ln=null;t.line=t.ln?(v=>[s.x+Math.cos(s.a)*g*hl*.55-Math.sin(s.a)*v,s.y+Math.sin(s.a)*g*hl*.55+Math.cos(s.a)*v])((N?-1:1)*s.wid/2):null; // where the line goes aboard the ship
+    if(!s)t.ln=null;if(t.ln){const c=Math.cos(s.a),n=Math.sin(s.a),q=fairlead(s,t.side);t.line=[s.x+q.u*c-q.v*n,s.y+q.u*n+q.v*c];}else t.line=null; // where the line goes aboard the ship
     t.moving=Math.hypot(t.x-x0,t.y-y0)>.02;
   });
   ships.forEach(s=>{s.px=s.x;s.py=s.y;s.pdt=dt;});
 }
+/* ---- the pilot boat ----
+   In:  home > out > round (down the ship's sheltered side and up from astern) > board (alongside at the ladder, matching her speed) > clear > back, ahead of the ship.
+   Out: home > out > wait (clear of the channel in Gage Roads) > round > board (the pilot comes down) > clear > hold > back. b.climb: how far up the ladder the pilot is, 0 to 1. */
+const leeSide=s=>{const w=env.windDir*rad,e=-Math.sin(w),z=Math.cos(w),x=e*FRC-z*FRS,y=e*FRS+z*FRC;return -x*Math.sin(s.a)+y*Math.cos(s.a)>=0?1:-1;}; // the side the wind blows away from: 1 starboard, -1 port
+const LADDER_U=s=>-.1*s.len;
+function updatePilot(b,dt){const x0=b.x,y0=b.y,s=b.s&&ships.includes(b.s)?b.s:null;
+  if(b.ph==='home'){const n=ships.find(s=>s.d.kind!=='sail'&&(s.state==='arrive'&&!s.pilot||s.state==='depart'&&!s.off));
+    if(n&&gapFor('pilot',n.state==='arrive'?120:60,f=>inShipWater(f)||n.state==='arrive'&&roadsWater(f))&&(n.state==='arrive'||n.s<n.berth.outSw||n.x<-250)){b.s=n;const a=n.state==='arrive',q=chanPt(-1420,104);
+      tugPath(b,'out',[{x:b.home[0],y:TUG_Y,a:Math.PI,stop:1,sp:14},...seaward(b,a?-2000:-1290,0),...(a?[]:[{x:q.x,y:q.y,a:q.a+Math.PI,stop:1}])]);}}
+  else if(b.ph==='back'){if(tugSail(b,dt)){b.ph='home';b.vx=b.vy=0;b.s=null;}}
+  else if(b.ph==='hold'){b.vx=b.vy=0;if(gapFor('in',50,inShipWater))tugPath(b,'back',inward(b,b.x+30,0));}
+  else if(!s){b.climb=0;b.rel=null;b.ph='hold';}
+  else{const hl=s.len/2,hw=s.wid/2,inb=s.state==='arrive',lu=LADDER_U(s);
+    const start=()=>{const e=leeSide(s),r=(tugRel(b,s),b.rel),o=hw+27;s.ladder={u:lu,side:e};b.ph='round';b.legs=[...(inb?[[hl+40,e*o,Math.PI,60]]:Math.sign(r.v)!==e?[[-hl-55,r.v,Math.PI/2*e,50],[-hl-55,e*o,Math.PI/2*e,40]]:[]),[-hl-30,e*o,inb?Math.PI:0,60],[lu-45,e*(hw+13),0,24],[lu-4.6,e*(hw+b.wid/2+.6),0,8]];};
+    if(b.ph==='out'){if(inb&&Math.hypot(s.x-b.x,s.y-b.y)<hl+190)start();else if(tugSail(b,dt))b.ph='wait';}
+    else if(b.ph==='wait'){b.vx=b.vy=0;if(!inb&&s.x<-1180&&(b.x-s.x)*Math.cos(s.a)+(b.y-s.y)*Math.sin(s.a)<hl&&!tugs.some(t=>t.ph==='escort')&&gapFor('roads',45,roadsWater))start();}
+    else if(b.ph==='round'){if(relLegs(b,s,dt)){b.ph='board';b.climb=inb?0:1;b.t=0;}}
+    else if(b.ph==='board'){const q=b.legs[0];relGo(b,s,q[0],q[1],0,dt,8);b.t+=dt;const k=clamp((b.t-1.5)/9,0,1);b.climb=inb?k:1-k;
+      if(b.t>12){if(!inb)s.off=true;b.climb=0;b.ph='clear';const e=s.ladder.side;b.legs=inb?[[lu+25,e*(hw+14),0,20],[hl+4,e*(hw+16),0,60],[hl+62,0,-e*.4,60]]:[[lu-40,e*(hw+14),0,20],[-hl-60,e*(hw+14),0,40],[-hl-110,0,0,40]];}} // sheer off, then home ahead of her, or astern of her if she is outbound
+    else if(b.ph==='clear'){if(relLegs(b,s,dt)||b.legs.length<2&&Math.abs(b.rel.v)<4){s.ladder=null;b.rel=null;if(inb)s.pilot=true;if(inb)tugPath(b,'back',inward(b,b.x+40,0));else{b.ph='hold';}}else if(b.legs.length<3)s.ladder=null;}
+  }
+  b.v=Math.hypot(b.x-x0,b.y-y0)/dt;b.moving=b.v>.3;}
 /* ---- small craft: stay on their loop and stop for anything ahead ---- */
 function updateBoats(dt){
-  boats.forEach(b=>{let go=true;const L=b.v*b.v/20+b.len/2+8;
+  boats.forEach(b=>{if(b.pilot)return updatePilot(b,dt);let go=true;const L=b.v*b.v/20+b.len/2+8;
     for(let k=2;k<=L&&go;k+=5){const q=loopAt(b.loop,b.s+k);if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},6))go=false;}
     b.v+=clamp((go?b.sp:0)-b.v,-14*dt,6*dt);const q=loopAt(b.loop,b.s+b.v*dt);
     if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},1)){b.v=0;return;}
@@ -2021,9 +2071,9 @@ function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=
 let fLast=0;
 function step(dt){
   simT+=dt;trainStep();{const f=ferryNow();if(Math.abs(f-fLast-dt*1e3)>4e3){settle();clearXings();}fLast=f;}
-  berths.forEach(b=>{if(b.sched)return;if(!b.ship){b.timer-=dt;if(b.timer<=0&&(chanBusy()||yachtDue()||!spawnShip(b,false)))b.timer=chanBusy()?1:6;}});
+  berths.forEach(b=>{if(b.sched)return;if(!b.ship){b.timer-=dt;if(b.timer<=0&&(chanBusy()||pilotCraft.ph!=='home'||yachtDue()||!spawnShip(b,false)))b.timer=chanBusy()?1:6;}});
   // STS Leeuwin II follows the published schedule: sail out when a voyage or day sail starts, come back alongside when it ends
-  berths.filter(b=>b.sched).forEach(b=>{if(!b.ship&&leeuwinAt(vNow()).here&&!chanBusy()&&ferriesClear(55,120,yachtTrack))spawnLeeuwin(b,false);});
+  berths.filter(b=>b.sched).forEach(b=>{if(!b.ship&&leeuwinAt(vNow()).here&&!chanBusy()&&pilotCraft.ph==='home'&&!tugsOut()&&ferriesClear(55,120,yachtTrack))spawnLeeuwin(b,false);});
   updateShips(dt);updateTugs(dt);updateBoats(dt);updateFerries(dt);updateAir(dt);updateCraft(dt);
   cranes.forEach(c=>updCrane(c,dt));
   updateMovers(dt);
@@ -2989,7 +3039,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script src="/landmarks.js"></script>
-<script src="/sound.js?v=9"></script>
+<script src="/sound.js?v=10"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');

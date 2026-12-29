@@ -122,12 +122,14 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     else{put('ROTTNEST EXPRESS',L*(cat?.21:.24),.72,'#c9252b',cat?-.15:-.2,cat?T+h2*.12+.1:T+.38,cat?uw/2+.1:W/2-.19);put(d.name,Math.min(L*.17,d.name.length*.5),.55,'#ffffff',cat?.205:.2,cat?H+.3:H*.72,cat?hw1+.09:W/2*.93);}
     if(sl)put('Rottnest Island',L*.12,.55,'#ffffff',-.02,H+.38,hw1+.1);
     const lamps=[[mx-.6,my+(low?.4:2.9),0,3,'white',.8],[.1*L,H+1.5,W/2,2.6,'green',.8],[.1*L,H+1.5,-W/2,2.6,'red',.8],[-.3*L,T+1.7,0,5,'warm',.8],[-.1*L,H+1.4,W/2,3.4,'warm',.5],[-.1*L,H+1.4,-W/2,3.4,'warm',.5]];return{root:g,lamps};}
-  /* Where the tugs' lines go aboard, 55% of the way from midships to the bow and to the stern on both sides (the places tugs work at, updateTugs() in map/index.html). Read by towlines.js.
+  /* Where the tugs' lines go aboard: the shoulder on both sides (the forecastle on container and cruise ships, which have a clear deck there), the quarter on both sides, and the centre lead aft (g 0; e says which side its bitts are). The shoulder and the stern must match fairlead() in map/index.html. Read by towlines.js.
      Cargo ships: a closed chock at the deck edge and a pair of bitts just inboard. Car carriers and cruise ships have no open side deck there, so theirs are inside an opening in the hull. */
   const HULL={cont:[11.5,2.8,.74],veh:[13.5,2.4,.8],cruise:[10.5,3.2,.74],bulk:[9,2.2,.8],gen:[9.5,2.2,.8]};
-  function tugPoints(kind,L,W){const[H,sh,F]=HULL[kind]||HULL.gen,shut=kind==='veh'||kind==='cruise',o=[];
-    for(const g of[-1,1]){const x=g*L/2*.55,u=x/L+.5,y0=H+(u>.78?sh*((u-.78)/.22)**2:0),hw=W/2*hb(u,1,F);for(const e of[-1,1])o.push({g,e,x,hw,y:shut?y0-2.1:y0-.1,shut,H,F,L,W,bx:x-1.9,bz:hw-(shut?.8:.45)});}return o;}
+  function tugPoints(kind,L,W){const[H,sh,F]=HULL[kind]||HULL.gen,o=[];
+    for(const g of[-1,1]){const shut=kind==='veh'||kind==='cruise'&&g<0,x=g>0&&kind==='cont'?L/2-19:g>0&&kind==='cruise'?L/2-20:g*L/2*.55,u=x/L+.5,y0=H+(u>.78?sh*((u-.78)/.22)**2:0),hw=W/2*hb(u,1,F);for(const e of[-1,1])o.push({g,e,x,hw,y:shut?y0-2.1:y0-.1,shut,H,F,L,W,bx:x-1.9,bz:hw-(shut?.8:.45)});}
+    for(const e of[-1,1]){const shut=kind==='veh';o.push({g:0,aft:true,e,x:-L/2+.1,z0:shut?W*.3:0,hw:0,y:shut?8.5:H-.1,shut,H,F,L,W,bx:-L/2+2,bz:1.9});}return o;}
   function tugFittings(k,pts){for(const p of pts){const{x,y,e,hw}=p,z=e*(hw-.16),st='#3a434a',yl='#e0b32c';
+      if(p.aft){if(e>0)k.add(new THREE.TorusGeometry(.36,.13,8,18).scale(1.25,.95,1).rotateY(Math.PI/2).translate(x-(p.shut?.55:0),y+.5,p.z0),st);if(p.shut){if(e>0)k.box(x-.5,y-.05,p.z0,.12,2,3.4,'#10161b').box(x-.52,y-.2,p.z0,.16,.16,3.7,yl);}else{k.box(p.bx,y,e*p.bz,1.25,.12,.5,st);for(const s of[-.36,.36])k.cyl(p.bx+s,y+.1,e*p.bz,.17,.72,st,.17,12).cyl(p.bx+s,y+.8,e*p.bz,.23,.08,yl,.23,12);}continue;}
       if(p.shut){k.box(x-.9,y-.05,e*(hw-.02),4.6,2,.12,'#10161b').box(x-.9,y-.2,e*(hw+.01),5,.16,.16,yl).box(x-.9,y+1.95,e*(hw+.01),5,.16,.16,yl);for(const s of[-3.4,1.6])k.box(x+s,y-.2,e*(hw+.01),.16,2.3,.16,yl);}
       k.add(new THREE.TorusGeometry(.36,.13,8,18).scale(1.25,.95,1).translate(x,y+.5,p.shut?e*(hw+.06):z),st);if(!p.shut)k.box(x,y,z,1.3,.14,.4,st);
       const bz=e*(p.shut?hw+.02:p.bz);if(!p.shut){k.box(p.bx,y,bz,1.25,.12,.5,st);for(const s of[-.36,.36])k.cyl(p.bx+s,y+.1,bz,.17,.72,st,.17,12).cyl(p.bx+s,y+.8,bz,.23,.08,yl,.23,12);}}}
