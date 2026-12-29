@@ -1,6 +1,6 @@
 /* Runs the live simulation in headless Chrome and lists every pair of moving things that ever overlaps, plus any vessel found on land.
    node tools/audit/collisions.js [page=/] [simulated seconds=600] [hour of day] [speed]   e.g. node tools/audit/collisions.js / 1800 16.5
-   Needs playwright; set CHROME to a Chrome binary if it has none. "res" and "land" must come back empty. */
+   Needs playwright; set CHROME to a Chrome binary if it has none. "res" and "land" must come back empty. A straddle carrier standing over the truck it is serving is left out here and checked by boxes.js. */
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'../..');
 const L={open:async(pg,opt={})=>{

@@ -218,7 +218,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <div id="topnav"><div id="radio"><button id="sfxBtn" type="button" aria-pressed="false" aria-label="Turn port sounds on" title="Port sounds off (N)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6v4H4l3.5 3V3L4 6z" fill="currentColor" stroke-linejoin="round"/><path class="wv" d="M10 5.8a3 3 0 0 1 0 4.4M12 3.6a6 6 0 0 1 0 8.8"/><path class="of" d="m10.5 6 4 4M14.5 6l-4 4"/></svg><span id="sfxLabel">port sounds</span></button><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play Freo Port Radio" title="Play music (M)"><svg class="pl" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg><svg class="pa" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span id="radioLabel">freo port radio</span></button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a></div>
 <a id="coffeeBtn" href="https://donate.stripe.com/5kQ28j521aWh7t66ewaAw0g" target="_blank" rel="noopener" aria-label="Buy me a coffee, $5, opens Stripe checkout">&#9749; <span>Buy me a coffee</span> <b>$5</b></a>
 <div id="wind" role="group" aria-label="Wind"><svg viewBox="0 0 84 84" fill="none" stroke="#fff" aria-hidden="true"><circle cx="42" cy="42" r="33" stroke-width="1" opacity=".75"/><g id="windNorth"><path d="M42 5v8" stroke-width="2"/></g><text id="windNL" text-anchor="middle" fill="#fff" stroke="none" font-size="12" font-weight="500">N</text><g id="windArrow"><path d="M42 66V20M32 31l10-12 10 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span id="windN">-</span><div id="windT"><span id="windU">km/h from the</span><span id="windD"></span><span id="windS"></span><span id="windG"></span></div></div>
-<!-- news:start --><a id="news" class="th" href="/blog/fremantles-trees-drawn-as-the-kinds-that-really-grow-there/"><img src="/blog/img/thumbs/trees.jpg?v=658d7fd1dc" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Fremantle's trees, drawn as the kinds that really grow there</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/monument-hills-war-memorial-and-torpedo/"><img src="/blog/img/thumbs/monument-hill.jpg?v=a70b062ff0" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Monument Hill's war memorial and torpedo</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
@@ -318,7 +318,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script src="/freight.js?v=3"></script>
 <script src="/buses.js"></script>
 <script src="/bus-stops.js"></script>
-<script src="/bus-people.js?v=4"></script>
+<script src="/bus-people.js?v=5"></script>
 <script src="/signs.js"></script>
 <script src="/lights.js?v=2"></script>
 <script src="/port-lights.js?v=1"></script>
@@ -755,6 +755,7 @@ const RWID=[0,5,7,11,15,18];
 const nearRoad=(x,y,m)=>{const chk=(L,hw)=>{for(let i=0;i<L.length;i++){const o=L[i],w=hw(o)+m;if(x<o.x0-w||x>o.x1+w||y<o.y0-w||y>o.y1+w)continue;const f=o.f;for(let k=0;k<f.length-2;k+=2){const ax=f[k],ay=f[k+1],dx=f[k+2]-ax,dy=f[k+3]-ay,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l2));if(Math.hypot(x-ax-t*dx,y-ay-t*dy)<w)return true;}}return false;};return chk(LAYERS.road,o=>(o.nw||RWID[o.c])/2)||chk(LAYERS.rail,()=>4.5);};
 const rectNearRoad=(x,y,w,h,m)=>{for(let yy=y;yy<=y+h+.01;yy+=Math.max(3,h/5))for(let xx=x;xx<=x+w+.01;xx+=Math.max(3,w/8))if(nearRoad(xx,yy,m))return true;return false;};
 for(let i=blocks.length-1;i>=0;i--){const q=blocks[i];if(rectInBld(q.x,q.y,q.w,q.h,4)||rectNearRoad(q.x,q.y,q.w,q.h,1.5))blocks.splice(i,1);else {q.noTruck=segInBld(q.x+42,TL,q.x+42,q.y+q.h/2,4);q.noYard=segInBld(q.x+42,QN-40,q.x+42,q.y+q.h/2,3);}}
+const YROW=PORT.ROWS,YPL=PORT.BAYS,YTH=PORT.TH,lev=t=>.12+YTH*t,rowX=PORT.rowX,placeY=PORT.placeY; // lev: height of the underside of a box on tier t
 PORT.yard(blocks);
 const tanks=[];
 GEO.tank.forEach(f=>{const b=bb4(f);tanks.push({x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,r:Math.max(4,(b[2]-b[0])/2),z:18});});
@@ -993,12 +994,12 @@ function cranePose(c){
   const shipT=34,quayT=-8,src=mode==='unload'?shipT:quayT,dst=mode==='unload'?quayT:shipT;
   const hs=mode==='unload'?20:6,hd=mode==='unload'?6:20;
   let tr,h,hang=false;
-  if(p<.12){tr=src;h=lerp(56,hs,p/.12);}
-  else if(p<.2){tr=src;h=lerp(hs,56,(p-.12)/.08);hang=true;}
-  else if(p<.5){tr=lerp(src,dst,ease((p-.2)/.3));h=56;hang=true;}
-  else if(p<.62){tr=dst;h=lerp(56,hd,(p-.5)/.12);hang=true;}
-  else if(p<.7){tr=dst;h=lerp(hd,56,(p-.62)/.08);}
-  else{tr=lerp(dst,src,ease((p-.7)/.3));h=56;}
+  if(p<.18){tr=src;h=lerp(56,hs,ease(p/.18));}
+  else if(p<.34){tr=src;h=lerp(hs,56,ease((p-.18)/.16));hang=true;}
+  else if(p<.5){tr=lerp(src,dst,ease((p-.34)/.16));h=56;hang=true;}
+  else if(p<.68){tr=dst;h=lerp(56,hd,ease((p-.5)/.18));hang=true;}
+  else if(p<.82){tr=dst;h=lerp(hd,56,ease((p-.68)/.14));}
+  else{tr=lerp(dst,src,ease((p-.82)/.18));h=56;}
   return{tr,h,hang};
 }
 function lattice(x,y0,z0,y1,z1,n,col,w){ // boom lattice along y/z line at x
@@ -1044,15 +1045,16 @@ function drawCrane(c){
 /* ================= vehicles ================= */
 function drawStraddle(m){
   const long=true,L=12.4,Wd=5.6,x=m.x-L/2,y=m.y-Wd/2,col=shade('#e0a526',env.kS),dk=shade('#7d5a10',env.kS);
-  if(env.shA>.02)shadowRect(x,y,L,Wd,16);
-  const leg=(lx,ly)=>{box(lx,ly,1.4,1,20,'#e0a526','#d19a1f',false);box(lx-.3,ly-.1,2,1.2,2,'#222','#222',false);};
-  const legs=[[x,y],[x+L-1.4,y],[x,y+Wd-1],[x+L-1.4,y+Wd-1]].sort((a,b)=>depth(a[0],a[1])-depth(b[0],b[1]));
+  if(env.shA>.02)shadowRect(x+1.5,y,L-3,Wd,15);
+  const leg=(lx,ly)=>{box(lx,ly,.8,.75,14,'#e0a526','#d19a1f',false);box(lx-.4,ly,1.6,.75,1.8,'#222','#222',false);},zb=m.h*ZT;
+  const legs=[[x+1.7,y],[x+L-2.5,y],[x+1.7,y+Wd-.75],[x+L-2.5,y+Wd-.75]].sort((a,b)=>depth(a[0],a[1])-depth(b[0],b[1]));
   legs.slice(0,2).forEach(l=>leg(l[0],l[1]));
-  {const z=(m.hs-2.71)*MT/2.62;if(m.box)box(m.x-6.1,m.y-1.22,12.2,2.44,z+MT-.3,m.box.c,m.box.c,false,z);}
-  for(const e of[y,y+Wd-1])box(x-.2,e,L+.4,1,21.5,'#f0b82e','#e0a526',false,20);for(const e of[x,m.x-.6,x+L-1.2])box(e,y,1.2,Wd,21.5,'#f0b82e','#e0a526',false,20);
+  if(m.box)box(m.x-6.1,m.y-1.22,12.2,2.44,zb+3.3,m.box.tp||m.box.c,m.box.c,false,zb);
+  box(m.x-6,m.y-1.1,12,2.2,zb+3.8,'#4a5157','#3a4147',false,zb+3.35);for(const o of[-2.6,2.6])line3(m.x+o,m.y,zb+3.8,m.x+o,m.y,14,.5,'#22262a');
+  box(x+1.5,y-.1,L-3,Wd+.2,15,'#f0b82e','#e0a526',false,14);
   legs.slice(2).forEach(l=>leg(l[0],l[1]));
-  box(m.x+2,m.y-2,3,2.4,25,'#f2f4f5','#cfd5d9',false,21.5);
-  lamp(m.x,m.y,23,14,'amber',.9);
+  box(m.x-2,m.y-1.6,4,3.2,16.4,'#f2f4f5','#cfd5d9',false,15);
+  lamp(m.x,m.y,19,14,'amber',.9);
 }
 function drawUte(u){const sg=1;box(u.x-3,u.y-1.7,6,3.4,2.8,'#eceff1','#d4d9dc',false,.6);box(u.x+sg*1-1.4,u.y-1.5,2.8,3,4.4,'#cfe0ea','#3b4d5a',false,2.8);lamp(u.x+sg*3.4,u.y,2.5,12,'warm',.8);lamp(u.x,u.y,4.6,7,'amber',1);}
 function drawCar(c){box(c.x-3.5,c.y-2,7,4,3.5,c.col,c.col,false);lamp(c.x,c.y,3,9,'warm',.6);}
@@ -1075,7 +1077,7 @@ function boxMark(q,L,k){ // letter a shipping-line name (and logo bits) onto a w
   }
   ctx.restore();
 }
-const MT=4.6; // height of a tier in the map view
+const MT=3.4,ZT=MT/YTH; // the map view draws heights in the yard a little taller than they are
 /* one column of the yard at a time, so a carrier over a row is drawn between its neighbours */
 function drawCol(q){const n=q.st.length;if(!n)return;const L=12.19,x=q.x-1.22,y=q.y-L/2,hi=cam.z>.2;if(env.shA>.02&&hi)shadowRect(x,y,2.44,L,n*MT);
   if(!hi){const c=q.st[n-1];box(x,y,2.44,L,n*MT,c.tp,c.c,false);return;}
@@ -2021,7 +2023,7 @@ function step(dt){
 }
 /* ================= land vehicles: nothing moves into space it has not reserved =================
    Every road vehicle, yard truck, straddle carrier, wharf ute and quay car follows a path. It books the ground ahead of it, two metres at a time, as far as it needs to stop.
-   Ground booked by one vehicle cannot be booked by another, so two vehicles can never be in the same place. Where paths cross (v.H) the whole crossing is booked at once or not at all. */
+   Ground booked by one vehicle cannot be booked by another, so two vehicles can never be in the same place. The one exception is a straddle carrier over the truck it is loading or unloading (v.over). Where paths cross (v.H) the whole crossing is booked at once or not at all. */
 const LV=(function(){
   const C=20,g=new Map(),key=(x,y)=>Math.floor(x/C)*20000+Math.floor(y/C);
   const add=o=>{const k=o.key=key(o.x,o.y);let l=g.get(k);if(!l)g.set(k,l=[]);l.push(o);},del=o=>{const l=g.get(o.key),i=l.indexOf(o);l[i]=l[l.length-1];l.pop();};
@@ -2029,7 +2031,7 @@ const LV=(function(){
     return Math.abs(dx*A.c+dy*A.s)<A.hl+B.hl*c+B.hw*s&&Math.abs(-dx*A.s+dy*A.c)<A.hw+B.hl*s+B.hw*c&&Math.abs(dx*B.c+dy*B.s)<B.hl+A.hl*c+A.hw*s&&Math.abs(-dx*B.s+dy*B.c)<B.hw+A.hl*s+A.hw*c;};
   const above=(a,b)=>a.over===b||a.oldT===b||b.over===a||b.oldT===a; // a straddle carrier over the truck it is serving
   // every booking by someone else that overlaps o; stops at the first unless told to go on
-  const scan=(o,v,f)=>{const i=Math.floor(o.x/C),j=Math.floor(o.y/C);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(let q=0;q<l.length;q++){const w=l[q];if(w.v!==v&&!above(w.v,v)&&(Math.abs(w.z-o.z)<=4.5||w.end||o.end)&&meet(o,w)&&f(w))return w;}}return null;};
+  const scan=(o,v,f)=>{const i=Math.floor(o.x/C),j=Math.floor(o.y/C);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(let q=0;q<l.length;q++){const w=l[q];if(w.v!==v&&!above(v,w.v)&&(Math.abs(w.z-o.z)<=4.5||w.end||o.end)&&meet(o,w)&&f(w))return w;}}return null;};
   // did m drive over the spot where v is now? then m is in front of v in the same queue
   const leads=(m,v)=>{if(!m.road||!v.road||m.x===undefined||v.x===undefined)return -1;const d0=Math.hypot(m.x-v.x,m.y-v.y);if(d0>150)return -1;for(let d=d0;d<=d0*1.3+1.5;d+=1){if(m.s-d<m.C[0])return -1;const q=at(m,m.s-d),r=at(m,m.s-d+1);if(Math.hypot(q[0]-v.x,q[1]-v.y)<1.1&&(r[0]-q[0])*v.hx+(r[1]-q[1])*v.hy>.85)return d;}return -1;};
   // how w's driver relates to v at spot o: 1 in front in the same queue, 2 behind in it, 0 neither (which includes a road that loops back over itself)
@@ -2057,7 +2059,9 @@ const LV=(function(){
     // a red light further on: wait here, clear of the crossing, unless there is room to pull up at its line beyond the junction being crossed now
     if(run.length&&v.sg&&v.sg.length){const F=k*2+v.L/2+1;let i=0;while(i<run.length&&!held(v,F-2+i*2,F+i*2))i++;if(i<run.length){const at=F+i*2,g=v.sg.find(q=>q[1].two&&q[0]>F-14&&q[0]<at-2);if(i&&g&&at-g[0]>g[1].r*1.9+v.L+2)run.length=i;else{unask(v);v.by=RED;v.why='L';return false;}}}
     const M=new Set(),R=new Map();let no=null;
-    for(let i=0;i<run.length&&!no;i++){const o=run[i];scan(o,v,w=>{if(w.t===2){if(v.wait<.5&&!v.zn.length&&!v.cl.some(b=>w.v.ask.some(z=>meet(z,b))))no=w;}else{let c=R.get(w.v);if(!c)R.set(w.v,c=[leads(w.v,v),leads(v,w.v)]);const r=queue(o,v,w,c);if(r===1)M.add(w.v);if(!r&&!mate(gr,w.v,v))no=w;}return !!no;});}
+    // straddle carriers: whoever has waited longest goes first, unless this one is standing in someone's way and has to move
+    const own=(w)=>v.cl.some(b=>w.ask.some(z=>meet(z,b))),yields=v.yd&&!movers.some(k=>k!==v&&k.ask&&k.wait>v.wait&&own(k));
+    for(let i=0;i<run.length&&!no;i++){const o=run[i];scan(o,v,w=>{if(w.t===2){if(v.yd&&w.v.yd?yields&&w.v.wait>v.wait:v.wait<.5&&!v.zn.length&&!own(w.v))no=w;}else{let c=R.get(w.v);if(!c)R.set(w.v,c=[leads(w.v,v),leads(v,w.v)]);const r=queue(o,v,w,c);if(r===1)M.add(w.v);if(!r&&!mate(gr,w.v,v))no=w;}return !!no;});}
     if(!no&&M.size){let D=0;M.forEach(m=>{D+=m.L+3;if(m.v<1&&m.wait>.5)no=m.cl[0];});const e=run[run.length-1].k;for(let j=1;j*2<=D&&!no;j++){if((e+j)*2>v.end)break;if(hot(v,e+j)){no=run[0];no.v=v;break;}no=scan(claim(v,e+j),v,w=>w.t===0&&!M.has(w.v)&&w.v.v<2.5);}}
     if(no){v.by=no.v;v.why="X"+no.t;if(v.wait>4&&v.wait%16<12){if(!v.ask){v.ask=run;run.forEach(q=>{q.t=2;add(q);});}}else unask(v);return false;}
     unask(v);run.forEach(o=>{o.t=1;add(o);v.zn.push(o);});v.zK=run[run.length-1].k;return true;}
@@ -2067,7 +2071,7 @@ const LV=(function(){
   const held=(v,a,b)=>{if(v.sg)for(const g of v.sg)if(g[0]>=a&&g[0]<b){if(g[1]==='stop'){if(v.okS===g[0])continue;if(v.v<.6&&g[0]-v.s-v.L/2<9){v.okS=g[0];continue;}return true;}if(SIG.state(g[1],g[2])!==2)return true;}return false;};
   function extend(v){const k=v.K+1;if(k*2>v.end+2)return false;if(k>v.rk||held(v,v.K*2+v.L/2+1,k*2+v.L/2+1)){unask(v);v.by=RED;v.why='L';return false;}const h=hot(v,k);if(h&&k>v.zK&&!cross(v,k))return false;
     const o=claim(v,k),w=taken(o,v,h||v.zn.length>0&&!v.loop);if(w){v.by=w.v;v.why="B"+w.t;return false;}book(v,o);return true;}
-  const touching=(B,v)=>{for(const o of B){const i=Math.floor(o.x/C),j=Math.floor(o.y/C);let p=null;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(const w of l){const m=w.v;if(w.t!==0||m===v||m===p||above(m,v)||!m.bd&&!m.ped)continue;if(!m.ped)p=m;for(const q of m.ped?[w]:m.bd)if((Math.abs(q.z-o.z)<=4.5||q.end||o.end)&&meet(o,q))return m;}}}return null;};
+  const touching=(B,v)=>{for(const o of B){const i=Math.floor(o.x/C),j=Math.floor(o.y/C);let p=null;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(const w of l){const m=w.v;if(w.t!==0||m===v||above(m,v)||m===p||!m.bd&&!m.ped)continue;if(!m.ped)p=m;for(const q of m.ped?[w]:m.bd)if((Math.abs(q.z-o.z)<=4.5||q.end||o.end)&&meet(o,q))return m;}}}return null;};
   /* A light that turns amber or red: whoever can still stop does, and gives back the road booked past the line. Whoever is too close to stop carries on.
      The crossing is given back even if no road past the line was booked yet, and nothing past v.rk is booked until the light is green: a vehicle standing at a red must never keep the junction from those with a green. */
   const atRed=v=>{v.rk=1e9;for(const g of v.sg){const d=g[0]-v.s-v.L/2;if(d<0||g[1]==='stop')continue;if(d>70)return false;if(SIG.state(g[1],g[2])===2)continue;const kl=Math.floor((g[0]-v.L/2-1)/2);if(v.v>1&&d-.4<v.v*v.v/((v.B||12)*1.1))return false;
@@ -2112,9 +2116,10 @@ function loadTruck(v){const B=(p,x,l)=>[p,x,l,newBox().c],r=Math.random();v.load
   return v;}
 /* ================= quay cranes and straddle carriers: a box is always somewhere =================
    A box is on the ship, on a crane's hook (c.box), on the wharf under the crane (c.pad), on a straddle carrier (m.box), in a stack or on a truck, and it is passed from one to the next.
-   A crane starts to unload only when a straddle carrier is waiting beside it, and lands a box only on a clear wharf. Loading, it waits for a carrier to bring the next box.
+   A crane starts to unload only when a straddle carrier is waiting beside it, and lands a box only on a clear wharf. Loading, it waits for a carrier to bring the next box. */
+/* Cranes, carriers and trucks work at two to three times real speed. PACE: how many boxes each one lifted stands for in the ship's loading.
    Which box, from where and to where is always decided beforehand by the port organiser (port.js). */
-const PADY=QN-10,padX=c=>c.cx-19;
+const PACE=4,PADY=QN-10,padX=c=>c.cx-19;
 const working=c=>{const s=c.b.ship;return !!(s&&s===c.ship&&c.bay!==null&&s.state==='work'&&!s.call&&s.d.kind==='cont');};
 function updCrane(c,dt){
   const s=c.b.ship;if(s&&s.d.kind==='cont'&&s.state==='work'&&!s.call&&c.ship!==s){crewShip(c.b);if(simT<1)cranes.forEach(k=>{if(k.b===c.b&&k.bay!==null)k.cx=k.bay;});}
@@ -2122,10 +2127,10 @@ function updCrane(c,dt){
   if(act&&!there&&c.raise>.5)c.cx+=clamp(c.bay-c.cx,-1.6*dt,1.6*dt); // roll along the rails with the boom up
   c.raise+=((there?0:1)-c.raise)*Math.min(1,dt*.6);
   if(!there||c.raise>=.12){if(!act){c.box=null;c.at0=true;}c.tr+=clamp((-14-c.tr)*Math.min(1,dt*2),-45*dt,45*dt);c.h+=(56-c.h)*Math.min(1,dt*2);c.hang=false;return;}
-  const slow=c.slow||1,go=(a,b,r)=>a+clamp(b-a,-r*dt/slow,r*dt/slow); // slow: the crane seen from its own cab runs nearer to real speed
+  const slow=PACE,go=(a,b,r)=>a+clamp(b-a,-r*dt/slow,r*dt/slow);
   if(c.at0){ // between boxes: hold the hook high until there is something to do
     c.mode=c.di<c.dis.length?'unload':'load';c.lag-=dt;const un=c.mode==='unload';if(un&&!c.slot)c.slot=PORT.slot(c.dis[c.di].from);
-    const p=cranePose(c);c.tr=go(c.tr,p.tr,60/(slow>1?1.5:1));c.h=go(c.h,56,130);c.hang=false;
+    const p=cranePose(c);c.tr=go(c.tr,p.tr,40);c.h=go(c.h,56,130);c.hang=false;
     if(c.lag>0||Math.abs(c.tr-p.tr)>.4||c.h<55.5||!(un?!c.pad&&!c.padV&&c.stage&&c.stage.at==='stage'&&!c.stage.box&&!c.stage.job:c.pad&&!c.padIn&&!c.padV))return;
     c.at0=false;}
   const f=Math.floor(c.q),p0=c.q-f;let p1=p0+dt/(c.T*slow);
@@ -2133,33 +2138,35 @@ function updCrane(c,dt){
   if(p1>=1){c.q=f+1;c.at0=true;return;}
   c.q=f+p1;
   // the box and the slot come from this crane's list
-  if(p0<.12&&p1>=.12){if(c.mode==='unload')c.box=PORT.unship(c.dis[c.di++],c);else{c.box=c.pad;c.box.at={w:'crane',k:c};c.pad=null;c.slot=PORT.slot(c.box.job.to);}}
-  if(p0<.62&&p1>=.62){count++;
-    if(c.mode==='unload'){c.pad=c.box;c.pad.at={w:'wharf',k:c};c.padIn=true;s.load=Math.max(0,s.load-.014);c.slot=c.di<c.dis.length?PORT.slot(c.dis[c.di].from):null;}
-    else{PORT.ship(c.box.job);c.box.job=null;s.load=Math.min(1,s.load+.014);}
+  if(p0<.18&&p1>=.18){if(c.mode==='unload')c.box=PORT.unship(c.dis[c.di++],c);else{c.box=c.pad;c.box.at={w:'crane',k:c};c.pad=null;c.slot=PORT.slot(c.box.job.to);}}
+  if(p0<.68&&p1>=.68){count++;
+    if(c.mode==='unload'){c.pad=c.box;c.pad.at={w:'wharf',k:c};c.padIn=true;s.load=Math.max(0,s.load-.014*PACE);c.slot=c.di<c.dis.length?PORT.slot(c.dis[c.di].from):null;}
+    else{PORT.ship(c.box.job);c.box.job=null;s.load=Math.min(1,s.load+.014*PACE);}
     c.box=null;}
   const pose=cranePose(c);c.tr=go(c.tr,pose.tr,60);c.h=go(c.h,pose.h,130);c.hang=!!c.box&&pose.hang; // a limit on speed, so nothing jumps
 }
 /* Container yard. The boxes stand end-on to the wharf in rows, with a gap between rows for a carrier's wheels. A carrier drives in from the wharf side, over the row, to the exact position it was given.
+   Nothing lifts a box but a quay crane or a carrier, and a carrier lets go only when the box is standing on something. m.h is the height of the underside of the box on the spreader (or where it would be); it changes only at hoisting speed.
+   The carriers are "one over two": with a box they can pass over stacks two high, and never over three. The organiser only plans moves that keep to that.
    aisles: who has which row or truck aisle, by x. Two carriers never work in rows side by side, as their legs would touch. */
-const aisles=new Map(),TRAVEL=10.9,PADH=2.71,TRUCKH=4.13; // spreader heights (its underside, metres): over three boxes, on a box on the wharf, on a box on a trailer
+const aisles=new Map(),HI=5.75,OVER=3.1,LOW=.9,BED=1.55,STRV={yd:true,vmax:10,acc:2.5,B:5}; // carrying height over stacks; empty over a box on the wharf; low travel on the wharf; bed of a trailer
 const rowBusy=(x,m)=>{for(const[k,h]of aisles)if(h!==m&&Math.abs(k-x)<6.3)return h;return null;};
 /* Two straddle carriers to a crane. They are never made or removed: each drives the loop beside the crane > under it > yard > back.
    A trip across the wharf is booked from end to end before it starts, so two carriers can never block each other half way. */
 function strGo(m,pts,then){
   const n={...m};lvPath(n,pts,9);n.H=[[0,n.len]];n.cap=420;const ux=pts[1][0]-pts[0][0],uy=pts[1][1]-pts[0][1];n.rev=m.hx!==undefined&&m.hx*ux+m.hy*uy<0?!m.rev:!!m.rev;
   for(const k of[0,1])if(LV.taken(LV.claim(n,k),m))return false;
-  const sl=(m.c.slow||1)>1;LV.free(m);Object.assign(m,{X:n.X,Y:n.Y,C:n.C,cor:n.cor,len:n.len,end:n.end,H:n.H,cap:420,rev:n.rev,v:0,wait:0,retry:0,vmax:sl?15:40,acc:sl?4:20,B:sl?14:36});
-  m.limAt=s=>m.cor.some(k=>s>k[0]-2&&s<k[1]+2)?(sl?7:15):m.vmax;LV.start(m,0);m.then=then;return true;}
-const strHop=(a,b,out)=>{const d=Math.abs(a-b),l=b>a?QN-34:QN-41.5;return d<.5?[]:d<20?(out?[[a,QN-28],[b,QN-46]]:[[a,QN-46],[b,QN-28]]):[[a,l],[b,l]];};
+  LV.free(m);Object.assign(m,{X:n.X,Y:n.Y,C:n.C,cor:n.cor,len:n.len,end:n.end,H:n.H,cap:420,rev:n.rev,v:0,wait:0,retry:0});
+  m.limAt=s=>m.cor.some(k=>s>k[0]-2&&s<k[1]+2)?5:m.vmax;LV.start(m,0);m.then=then;return true;}
+const strHop=(a,b,out)=>{const d=Math.abs(a-b),l=b>a?QN-33.5:QN-39.5;return d<.5?[]:d<20?(out?[[a,QN-28],[b,QN-40]]:[[a,QN-40],[b,QN-28]]):[[a,l],[b,l]];};
 // the spreader goes down to h, takes hold or lets go, and comes up again before the carrier moves
-const strLift=(m,h,fn)=>{m.op={h,fn,up:false};};
+const strLift=(m,h,fn)=>{m.op={h,fn,t:.7,up:false};};
 // drive to place y in row x, or over the truck t in its aisle; from under the crane or from another row
 function strTo(m,x,y,t,then){
   const pad=m.at==='pad',c=m.c,x0=pad?c.cx+22:m.ax;let p;
   if(!t&&rowBusy(x,m))return false;
   if(!pad&&x===m.ax&&(m.over||null)===(t||null)){if(Math.abs(y-m.y)<.3){then();return true;}p=[[x,m.y],[x,y]];}
-  else{const d=Math.abs(x0-x);p=[...(pad?[[m.x,PADY],[x0,PADY]]:[[x0,m.y]]),...(!pad&&d<20?[[x0,QN-41.5],[x,QN-41.5]]:strHop(x0,x,pad)),[x,y]];}
+  else{const d=Math.abs(x0-x);p=[...(pad?[[m.x,PADY],[x0,PADY]]:[[x0,m.y]]),...(!pad&&d<20?[[x0,QN-39.5],[x,QN-39.5]]:strHop(x0,x,pad)),[x,y]];}
   const was=m.over;m.over=t;m.oldT=was;
   if(was===t)m.oldT=null;
   if(!strGo(m,p,()=>{m.at='row';then();})){m.over=was;m.oldT=null;return false;}
@@ -2167,18 +2174,19 @@ function strTo(m,x,y,t,then){
 function strStage(m){const c=m.c,xi=c.cx-34;if(!strGo(m,[[m.ax,m.y],...strHop(m.ax,xi,false),[xi,PADY],[padX(c),PADY]],()=>{m.at='stage';}))return false;c.stage=m;m.old=m.ax;m.oldT=m.over;m.over=null;m.oldS=QN-42-m.y;m.ax=null;m.at='go';return true;}
 const strIdle=m=>!m.box&&!m.job&&!m.op;
 const toLand=c=>working(c)&&(c.di<c.dis.length||c.box&&c.mode==='unload'||c.pad&&c.padIn);
-const truckWaits=c=>trucks.some(k=>k.need&&!k.serve&&k.term===PORT.term(c.b)&&simT-k.since>75);
+const truckWaits=c=>trucks.some(k=>k.need&&!k.serve&&k.term===PORT.term(c.b)&&simT-k.since>120);
 // the next box to load, if this crane has finished landing. The carrier before must be on its way first, so the boxes arrive in the order of the list
-function strLoad(m){const c=m.c;if(!working(c)||toLand(c)||c.li>=c.lod.length||c.li&&!c.lod[c.li-1].go||truckWaits(c))return false;m.job=c.lod[c.li++];m.do='L';return true;}
-const strDrop=m=>{const b=m.box;m.box=null;m.job=m.do=null;return b;};
-const deepH=q=>.12+q.t*PORT.TH+PORT.BH; // the spreader on a box at tier q.t
+function strLoad(m){const c=m.c;if(m.land||!working(c)||toLand(c)||c.li>=c.lod.length||c.li&&!c.lod[c.li-1].go||truckWaits(c))return false;m.job=c.lod[c.li++];m.do='L';return true;}
+const strDrop=m=>{const b=m.box;b.a=m.a+(m.ba||0);m.box=null;m.job=m.do=null;return b;};
+// a box keeps the way it faces: b.a is its heading, m.ba how that differs from the carrier's
+const flipOf=(a,m)=>Math.cos((a||0)-m.a)<0?Math.PI:0,strHold=(m,b,a)=>{m.box=b;m.ba=flipOf(a,m);b.at={w:'carrier',m};},bedOf=t=>{const p=t.pc.find(q=>q[0]==='trl');return{x:p[1]-Math.cos(p[3])*5.15,y:p[2]-Math.sin(p[3])*5.15,a:p[3]};};
 // carry on with the job: to the box, or with it to its place
 function strWork(m){const j=m.job,k=m.do,held=!!m.box,T=j.truck;
   if(held&&k==='L')return;
   if(held?k==='TL':k==='TU'){ // a truck standing in its aisle
-    strTo(m,T.ax,T.by2,T,()=>strLift(m,TRUCKH,()=>{if(k==='TL'){const b=strDrop(m);b.at={w:'truck',t:T};T.bx=b;T.box=b.c;T.loaded=true;T.need=null;T.serve=null;}else{m.box=T.bx;m.box.at={w:'carrier',m};T.bx=null;T.loaded=false;T.need=null;T.serve=null;}}));return;}
+    strTo(m,T.ax,T.by2,T,()=>strLift(m,BED,()=>{if(k==='TL'){const b=strDrop(m);b.at={w:'truck',t:T};T.bx=b;T.box=b.c;T.loaded=true;T.need=null;T.serve=null;}else{strHold(m,T.bx,bedOf(T).a);T.bx=null;T.loaded=false;T.need=null;T.serve=null;}}));return;}
   const p=held?j.to:j.from,h=rowBusy(p.q.x,m);if(h){if(strIdle(h)&&h.at==='row')h.shoo=true;return;}
-  if(strTo(m,p.q.x,p.q.y,null,()=>strLift(m,deepH(p),()=>{if(held){PORT.store(j);j.box.job=null;strDrop(m);if(k==='D')m.c.landed=simT;}else{PORT.lift(j,'carrier',{m});m.box=j.box;}})))j.go=true;}
+  if(strTo(m,p.q.x,p.q.y,null,()=>strLift(m,lev(p.t),()=>{if(held){strDrop(m);PORT.store(j);j.box.job=null;}else{PORT.lift(j,'carrier',{m});strHold(m,j.box,j.box.a);}})))j.go=true;}
 // out of the way: a row nobody needs soon
 function strRest(m){const c=m.c,t=PORT.term(c.b),soon=[];cranes.forEach(k=>{if(working(k)){k.dis.slice(Math.max(0,k.di-2),k.di+4).forEach(j=>soon.push(j.to.q.x));k.lod.slice(Math.max(0,k.li-2),k.li+4).forEach(j=>soon.push(j.from.q.x));}});trucks.forEach(k=>{if(k.job)soon.push(k.job.from.q.x,k.job.to.q.x);});
   let b=null,d=1e9;for(const q of PORT.cols)if(q.ok&&q.bl.term===t&&q.bl.r===3&&!q.b&&q.x!==m.ax&&!rowBusy(q.x,m)&&!soon.some(x=>Math.abs(x-q.x)<6.4)){const e=Math.abs(q.x-c.cx);if(e<d){d=e;b=q;}}
@@ -2190,38 +2198,39 @@ function strThink(m){const c=m.c,act=working(c),still=Math.abs(m.x-padX(c))<.5,l
     if(!m.box&&!m.job&&!toLand(c)&&!c.pad&&!strLoad(m)&&!mate)return;
     if(c.padV||low||(m.box?c.pad:m.job||mate?c.pad:!land))return;
     if(strGo(m,[[m.x,PADY],[c.cx,PADY]],()=>{m.at='pad';
-      if(m.box)strLift(m,PADH,()=>{const b=strDrop(m);b.at={w:'wharf',k:c};c.pad=b;c.padIn=false;});
-      else if(c.pad&&c.padIn)strLift(m,PADH,()=>{m.box=c.pad;c.pad=null;m.box.at={w:'carrier',m};m.job=m.box.job;m.do='D';c.ship.plan.off++;});})){c.padV=m;c.stage=null;m.at='go';}
+      if(m.box)strLift(m,lev(0),()=>{const b=strDrop(m);b.at={w:'wharf',k:c};c.pad=b;c.padIn=false;});
+      else if(c.pad&&c.padIn)strLift(m,lev(0),()=>{strHold(m,c.pad,0);c.pad=null;m.job=m.box.job;m.do='D';c.ship.plan.off++;});})){c.padV=m;c.stage=null;m.at='go';}
     return;}
   if(m.box&&m.do==='L'){if(m.at==='row'&&!c.stage&&m.job.n===c.ln&&strStage(m))c.ln++;return;}
   if(m.job){strWork(m);if(m.at==='row'&&!m.box&&(m.stuck=(m.stuck||0)+.2)>14){m.stuck=0;strRest(m);}return;}
   m.stuck=0;
   if(m.at==='pad'){if(!strLoad(m))strRest(m);return;}
   if(strLoad(m))return;
-  if(!c.stage){strStage(m);return;}
+  if(!m.land&&!c.stage){strStage(m);return;}
   if(m.shoo||m.over)strRest(m);
 }
 /* Carriers for the yard trucks: the nearest free one in the same terminal. One that is next in line for a working crane is only taken once a truck has waited a while. */
-function strServe(){for(const k of trucks){if(!k.need||k.serve)continue;let b=null,d=1e9;for(const m of movers){if(!strIdle(m)||PORT.term(m.c.b)!==k.term)continue;const busy=toLand(m.c);
-      if(m.at==='stage'?busy||m.c.pad||m.c.padV||Math.abs(m.x-padX(m.c))>.5:m.at!=='row')continue;const e=Math.abs(m.x-k.ax)+(working(m.c)?busy?160:60:0);if(busy&&simT-k.since<20)continue;if(e<d){d=e;b=m;}}
+function strServe(){for(const k of trucks){if(!k.need||k.serve)continue;let b=null,d=1e9;for(const m of movers){if(!strIdle(m)||PORT.term(m.c.b)!==k.term)continue;const busy=!m.land&&toLand(m.c);
+      if(m.at==='stage'?busy||m.c.pad||m.c.padV||Math.abs(m.x-padX(m.c))>.5:m.at!=='row')continue;const e=Math.abs(m.x-k.ax)+(m.land?-40:working(m.c)?busy?160:60:0);if(busy&&simT-k.since<45)continue;if(e<d){d=e;b=m;}}
     if(b){k.serve=b;b.job=k.job;b.do=k.need;}}}
+const hoist=(m,h,dt)=>{m.h+=clamp(h-m.h,-1.9*dt,(m.box?1.5:2.2)*dt);return Math.abs(h-m.h)<.004;}; // metres a second
 function updStr(m,dt){
-  const slow=(m.c.slow||1)>1?.45:1,low=m.y>QN-26&&m.at!=='row'; // on the wharf a box is carried low; anywhere near the stacks it is above the third tier
-  const want=m.op&&!m.op.up?m.op.h:low||m.at==='stage'?(m.box?5.2:6.2):TRAVEL;m.hs+=clamp(want-m.hs,-8*slow*dt,8*slow*dt);
-  if(m.op){if(Math.abs(m.hs-want)<.02){if(!m.op.up){m.op.up=true;m.op.fn();}else m.op=null;}return;}
-  if(m.then){const end=LV.go(m,dt,m.vmax);
+  const yard=m.at==='row'||m.at==='go'&&m.ax!==null&&m.ax!==undefined||m.y<QN-48,rest=yard?HI:m.box?LOW:OVER; // on the wharf a box is carried low; anywhere near the stacks it is up over the second tier
+  if(m.op){const o=m.op;if(hoist(m,o.up?m.at==='row'?HI:m.box?LOW:OVER:o.h,dt)&&(o.up||(o.t-=dt)<=0)){if(!o.up){o.up=true;o.fn();}else m.op=null;}return;}
+  if(m.then){hoist(m,rest,dt);const end=LV.go(m,dt,yard&&m.h<HI-.05&&m.y<QN-36?.4:m.vmax); // wait short of the stacks until the box is high enough
     if(m.s>m.oldS||end){if(m.old!==null&&m.old!==undefined){if(aisles.get(m.old)===m&&m.old!==m.ax)aisles.delete(m.old);m.old=null;}m.oldT=null;}
     if(m.fromPad&&(end||m.s>19)){m.fromPad=false;m.c.padV=null;}
     if(end){const f=m.then;m.then=null;f();}return;}
   if((m.think=(m.think||0)-dt)>0)return;m.think=.2;strThink(m);}
 function updateMovers(dt){
-  if(!movers.length)cranes.forEach(c=>{const N=(at,o)=>{const m={L:12.4,W:5.5,c,at,box:null,job:null,do:null,op:null,over:null,hs:at==='stage'?6.2:TRAVEL,n:movers.length+1,v:0,wait:0,vmax:40,acc:20,B:36,cap:200,...o};lvPath(m,at==='stage'?[[padX(c)-10,PADY],[padX(c),PADY]]:[[m.ax,m.y0+10],[m.ax,m.y0]],1);m.H=[];if(LV.start(m,10)){LV.go(m,0,0);movers.push(m);return m;}return null;};
-    c.stage=N('stage',{});const q=PORT.cols.filter(q=>q.ok&&!q.b&&q.bl.r===3&&q.bl.term===PORT.term(c.b)&&!rowBusy(q.x,null)).sort((p,q)=>Math.abs(p.x-c.cx)-Math.abs(q.x-c.cx))[0],m=q&&N('row',{ax:q.x,y0:q.y});if(m)aisles.set(q.x,m);});
+  if(!movers.length){const N=(c,at,o)=>{const m={L:12.4,W:5.5,c,at,box:null,job:null,do:null,op:null,over:null,ax:null,h:at==='stage'?OVER:HI,n:movers.length+1,v:0,wait:0,cap:420,...STRV,...o};lvPath(m,at==='stage'?[[padX(c)-10,PADY],[padX(c),PADY]]:[[m.ax,m.y0+10],[m.ax,m.y0]],1);m.H=[];if(LV.start(m,10)){LV.go(m,0,0);movers.push(m);return m;}return null;},
+      inRow=(c,x,o)=>{const q=PORT.cols.filter(q=>q.ok&&!q.b&&q.bl.r===3&&q.bl.term===PORT.term(c.b)&&!rowBusy(q.x,null)).sort((p,q)=>Math.abs(p.x-x)-Math.abs(q.x-x))[0],m=q&&N(c,'row',{ax:q.x,y0:q.y,...o});if(m)aisles.set(q.x,m);};
+    cranes.forEach(c=>{c.stage=N(c,'stage',{});inRow(c,c.cx);});berths.filter(b=>b.side==='N').forEach(b=>inRow(cranes.find(c=>c.b===b),b.x,{land:true}));} // two to a crane, and one to a berth for the trucks alone
   strServe();
   movers.forEach(m=>updStr(m,dt));
   utes.forEach((u,i)=>{
-    if(!u.X){const y0=QN-18.5,y1=QN-23.5;lvPath(u,[[600,y0],[1290,y0],[1303,y0+4],[1311,(y0+y1)/2],[1303,y1-4],[1290,y1],[112,y1],[99,y1-4],[91,(y0+y1)/2],[99,y0+4],[112,y0],[600,y0]],5);u.L=6;u.W=2.4;u.vmax=26;u.B=14;u.wait=0;u.limAt=s=>{const p=LV.at(u,s);return p[0]>1285||p[0]<117?7:26;};if(!LV.start(u,20+i*620)){u.X=null;return;}}
-    if(LV.go(u,dt,26)){const v=u.v;LV.free(u);LV.start(u,.01);u.v=v;}});
+    if(!u.X){const y0=QN-18.5,y1=QN-23.5;lvPath(u,[[600,y0],[1290,y0],[1303,y0+4],[1311,(y0+y1)/2],[1303,y1-4],[1290,y1],[112,y1],[99,y1-4],[91,(y0+y1)/2],[99,y0+4],[112,y0],[600,y0]],5);u.L=6;u.W=2.4;u.vmax=11;u.acc=2;u.B=5;u.wait=0;u.limAt=s=>{const p=LV.at(u,s);return p[0]>1285||p[0]<117?4:11;};if(!LV.start(u,20+i*620)){u.X=null;return;}}
+    if(LV.go(u,dt,11)){const v=u.v;LV.free(u);LV.start(u,.01);u.v=v;}});
 }
 /* Yard trucks only ever drive forwards. The aisles between the stacks work in one-way pairs (LOOPS): in along the north lane, down one aisle, across behind the wharf, up the next aisle and out along the south lane.
    A truck has one box at a time from the organiser. It goes empty to the loop nearest the box and stops, a carrier sets the box on its trailer, and it goes round to the loop nearest the box's new place, where a carrier takes it off.
@@ -2241,7 +2250,7 @@ function truckRun(t,from){const l=t.loaded?t.job.b:t.job.a;t.loop=l;t.ax=l.down;
 const truckJob=t=>PORT.haul(t,LOOPS);
 /* A fixed set of trucks, never made or removed. */
 function startTrucks(){
-  for(let i=0;i<OBS.trucks;i++){const t={...boxTruck('semi','skel'),n:i+1,B:20,acc:9,wait:0,v:0,loaded:false,bx:null,need:null,serve:null,sp:rnd(24,30),cap:400};
+  for(let i=0;i<OBS.trucks;i++){const t={...boxTruck('semi','skel'),n:i+1,B:6,acc:2,wait:0,v:0,loaded:false,bx:null,need:null,serve:null,sp:rnd(11,14),cap:400};
     t.limAt=s=>t.cor.some(q=>s>q[0]-3&&s<q[1]+3)?8:s>t.c[0][0]-40&&s<t.c[3][1]?14:40;t.job=truckJob(t);if(!t.job)continue;
     for(let k=0;k<30;k++){truckRun(t,[[GX,TL_IN]]);if(LV.start(t,rnd(20,Math.max(24,t.turn-30)))){LV.go(t,0,0);trucks.push(t);break;}}}}
 // may this truck have both aisles of its loop? Not while another vehicle has one, nor before a truck that is waiting on the lane in front of it, as that would shut both in
