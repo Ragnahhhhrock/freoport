@@ -32,8 +32,8 @@ function makeCyclists(){
     // stretches where other traffic crosses the lane are booked in one piece
     const hot=[];for(let i=0;i<M;i++){const[hx,hy]=head(i);let h=Math.hypot(o.X[i]-TRAINS.XC.x,o.Y[i]-TRAINS.XC.y)<16;if(!h)RT.laneAt(o.X[i],o.Y[i],2.3,w=>{if(w.e.dx*hx+w.e.dy*hy<.9)h=true;});hot.push(h);if(h){const z=o.H[o.H.length-1],d=o.C[i];if(z&&d-z[1]<5)z[1]=d+1;else o.H.push([d-1,d+1]);}}
     const pass=(x,y,dx,dy,r,put)=>{let b=-1,bd=r;for(let i=0;i<M;i++){const d=Math.hypot(o.X[i]-x,o.Y[i]-y);if(d<bd){const h=head(i);if(h[0]*dx+h[1]*dy>.8){bd=d;b=i;}}}if(b>=0)put(o.C[b]+(x-o.X[b])*dx+(y-o.Y[b])*dy);};
-    SIG.app.forEach(g=>pass(g.x,g.y,g.dx,g.dy,9,d=>o.sg.push([d,g.S,g.g])));SIG.stops.forEach(g=>pass(g[0],g[1],g[2],g[3],6,d=>o.sg.push([d,'stop',g[4]])));SIG.zapp.forEach(g=>pass(g[0],g[1],g[2],g[3],9,d=>o.sg.push([d-3.8,g[4],0])));o.sg.sort((a,b)=>a[0]-b[0]);
-    o.sg=o.sg.reduce((l,g)=>{if(g[1]==='stop'||!l.some(q=>q[1]===g[1]&&g[0]-q[0]<g[1].r*3.4))l.push(g);return l;},[]);o.sg.forEach(g=>{if(g[1].two)o.H.push([g[0]+1,g[0]+g[1].r*1.9]);if(g[1].zeb)o.H.push([g[0]+1.4,g[0]+6]);});
+    SIG.app.forEach(g=>pass(g.x,g.y,g.dx,g.dy,9,d=>o.sg.push([d,g.S,g.g])));SIG.stops.forEach(g=>pass(g[0],g[1],g[2],g[3],6,d=>o.sg.push([d,'stop',g[4]])));SIG.zapp.forEach(g=>pass(g[0],g[1],g[2],g[3],9,d=>o.sg.push([SIG.zstop(o,d,g[4]),g[4],0,d])));o.sg.sort((a,b)=>a[0]-b[0]);
+    o.sg=o.sg.reduce((l,g)=>{if(g[1]==='stop'||!l.some(q=>q[1]===g[1]&&g[0]-q[0]<g[1].r*3.4))l.push(g);return l;},[]);o.sg.forEach(g=>{if(g[1].two)o.H.push([g[0]+1,g[0]+g[1].r*1.9]);if(g[1].zeb)o.H.push([g[0]+1.4,g[3]+2.2,1]);});SIG.tidy(o,1.85);
     // paint: a white line on the traffic side, left out where other roads cross, and a bicycle symbol every 70 m or so. Each stretch is painted once.
     let S=null,mk=-50;for(let i=0;i<M;i++){const e=o.e[i],near=o.H.some(z=>o.C[i]>z[0]-2&&o.C[i]<z[1]+2);if(!e.cyc||used.has(e)||near||hot[i]){S=null;continue;}const[hx,hy]=head(i),t=W-.55;if(!S)lines.push(S=[]);S.push([o.X[i]-hy*t,o.Y[i]+hx*t]);if(o.C[i]-mk>70&&S.length>6){mk=o.C[i];marks.push({x:o.X[i],y:o.Y[i],a:Math.atan2(hy,hx)});}}
     L.forEach(e=>used.add(e));R.push(o);}
@@ -49,9 +49,11 @@ function makeCyclists(){
     v.limAt=q=>{LV.at(v,q);return Math.min(v.top,o.e[v.ai].lim/3.6);};const s=fill||Math.random()<.5?rnd(1.5,o.L-20):1.5;if(o.H.some(h=>h[0]<s+6&&h[1]>s-4))return;
     v.v=v.top*.6;const p=LV.at(v,s);v.px=p[0];v.py=p[1];if(!fill&&rtSeen(v)&&s>2)return; // nobody appears half way along a road in view
     if(!LV.start(v,s))return;LV.go(v,0,0);rtPlace(v);if(fill)v.g=1;V.push(v);}
+  // slow down and stop for anyone getting on or off a bus who is on the road ahead
+  const kerb=v=>{let t=99;if(typeof BUSPAX==='undefined')return t;const c=Math.cos(v.ang),n=Math.sin(v.ang);for(const p of BUSPAX.L){if(p.st==='wait'||p.st==='in'||p.st==='step')continue;const dx=p.x-v.px,dy=p.y-v.py,u=dx*c+dy*n;if(u<-.3||u>16||Math.abs(dy*c-dx*n)>1.3)continue;t=Math.min(t,Math.sqrt(2*2.5*Math.max(0,u-2.4)));}return t;};
   function update(dt){dt=Math.min(dt,.25);const n=want(),rush=rtRush>0;timer-=dt;if(V.length<n&&(rush||timer<=0)){timer=.25;for(let i=0;i<(rush||V.length<n*.7?4:1);i++)spawn(rush||V.length<n*.7);}
     for(const v of V){if(v.out){v.g-=dt*1.6;if(v.g<=0)v.dead=true;}else v.g=Math.min(1,v.g+dt*1.6);
-      const s=v.s,e=LV.go(v,dt,v.out?0:v.top);rtPlace(v);const d=v.s-s;v.mv=dt>0?d/dt:0;v.ph=(v.ph+d*(v.m==='race'?.95:1.25))%6.28318;
+      const s=v.s,e=LV.go(v,dt,v.out?0:Math.min(v.top,kerb(v)));rtPlace(v);const d=v.s-s;v.mv=dt>0?d/dt:0;v.ph=(v.ph+d*(v.m==='race'?.95:1.25))%6.28318;
       if(e||v.s>v.end-.6)v.out=true;const seen=rtSeen(v);
       if(v.wait>(seen?90:45)&&!LV.atBooms(v)||v.wait>6&&rtStuck(v)||V.length>n*1.15+1&&(rush||!seen)&&Math.random()<dt)v.out=true;}
     for(let i=V.length-1;i>=0;i--)if(V[i].dead){LV.free(V[i]);V.splice(i,1);}}

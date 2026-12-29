@@ -12,6 +12,8 @@ The trains have been running to the Transperth timetable, but nobody was ever on
 
 ![Passengers leaving a train at Fremantle station](/blog/img/station-passengers/arrival.jpg)
 
+![Passengers stepping off a train at Fremantle and walking out along the platform](/blog/img/station-passengers/getting-off.mp4)
+
 ## At Fremantle
 
 - The doors slide open on the platform side when a train stops, and close just before it leaves.

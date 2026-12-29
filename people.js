@@ -45,8 +45,7 @@ const PEOPLE=(function(){
   const held=[];let T=0;
   const ped={v:0,s:0,wait:0,cl:[],zn:[],C:[0],L:3,W:3,boom:true,ped:true};
   /* At a painted crossing (l.zeb) drivers stop for anyone waiting, so the wait is only as long as it takes them. At traffic lights (l.sig) people wait until the traffic is held. */
-  function ask(l){if(l.zeb)l.want=T;if(l.held)return T-l.open<5;if(!l.zeb&&T<l.cool||T<l.next)return false;l.next=T+(l.zeb?.15:.4+Math.random()*.3);
-    if(l.sig&&l.sig.some(q=>!SIG.walk(q[0],q[1],Math.min(8,l.road.h*1.3+1))))return false;
+  function ask(l){if(l.held)return T-l.open<5;if(l.sig&&l.sig.some(q=>!SIG.walk(q[0],q[1],Math.min(8,l.road.h*1.3+1))))return false;if(l.zeb)l.want=T;if(!l.zeb&&T<l.cool||T<l.next)return false;l.next=T+(l.zeb?.15:.4+Math.random()*.3);
     for(const o of held)if(Math.hypot(o.x-l.road.x,o.y-l.road.y)<(l.zeb?6:16))return false;
     if(typeof LV==='undefined')return false;const a=mid(l.a,l.k),b=mid(l.b,l.m),L=Math.hypot(b[0]-a[0],b[1]-a[1]),o={v:ped,k:0,t:0,x:l.road.x,y:l.road.y,z:0,c:(b[0]-a[0])/L,s:(b[1]-a[1])/L,hl:l.road.h,hw:2.1};
     if(LV.taken(o,ped))return false;LV.hold(o);l.held=o;l.open=T;held.push(o);return true;}

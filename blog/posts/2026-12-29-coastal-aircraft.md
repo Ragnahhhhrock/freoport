@@ -11,6 +11,8 @@ Look up from the port on a fine day and there is usually something flying. Now t
 
 ![The red and yellow lifesaver helicopter on patrol off the coast](/blog/img/coastal-aircraft/patrol.jpg)
 
+![The lifesaver helicopter in flight, with North Quay below](/blog/img/coastal-aircraft/helicopter.mp4)
+
 ## The lifesaver helicopter
 
 Surf Life Saving WA's Westpac helicopter is based at Rous Head. In the model it lifts off from the heliport, follows the beaches just outside the surf, circles off Port Beach for a closer look, then runs south past the harbour mouth and comes home to land.

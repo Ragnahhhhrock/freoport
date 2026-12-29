@@ -11,6 +11,8 @@ Fremantle is a walking city, and until now the model had nobody walking in it. T
 
 ![The Cappuccino Strip at a Saturday lunchtime](/blog/img/people-in-town/strip.jpg)
 
+![People walking along the Cappuccino Strip on a Saturday](/blog/img/people-in-town/cappuccino-strip.mp4)
+
 ## Where people go
 
 - The Cappuccino Strip on South Terrace, High Street and its mall, Kings Square, FOMO, and the mall beside Fremantle Markets are the busiest places. Quieter streets get a few people too.
