@@ -50,7 +50,7 @@ S.querySelector('.n').onclick=()=>selectShip(null);S.querySelector('.f').onclick
 $('c').addEventListener('pointerdown',()=>{if(follow){follow=null;strip();}});
 /* ---- every frame: follow, the flag over the ship, time-of-day colours ---- */
 {const l=labelShip;labelShip=s=>{if(s!==selected)l(s);};} // the chosen ship has her flag instead of a label
-let tick=0;(function run(){requestAnimationFrame(run);const s=selected;if(follow&&$('autoCam').classList.contains('on')){follow=null;strip();}
+let tick=0;(function run(){requestAnimationFrame(run);const s=selected;if(follow&&$('camPlay').classList.contains('on')){follow=null;strip();}
  if(follow&&!fly){cam.x=follow.x!==undefined?follow.x:follow.px;cam.y=follow.y!==undefined?follow.y:follow.py;}
  const x=s&&(s.x!==undefined?s.x:s.px),p=s&&x!==undefined&&window.R3D?P(x,s.y!==undefined?s.y:s.py,s.berth?38:s.ferry?12:5):null;P3.hidden=!p||p[0]<0||p[0]>innerWidth||p[1]<0||p[1]>innerHeight;if(!P3.hidden)P3.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;
  if(tick++%20)return;const el=env.sunEl,h=perthHour(simDate().getTime());root.dataset.tod=el<-5?'night':el<9?(h<12?'dawn':'dusk'):'noon';

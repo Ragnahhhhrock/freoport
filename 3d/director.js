@@ -1,7 +1,8 @@
 /* Freoport auto camera: cuts between roaming, chase and orbit shots every 15 seconds.
    It only moves the page's own cam {x,y,z,yaw,pitch}, plus cam.h (height of the point looked at) and cam.hk (how strongly cam.h applies).
    Any touch, scroll or control hands the camera straight back to the visitor. Model x,y are metres; heights are metres above the quay.
-   To add a landmark, add a line to LANDMARKS. To add a roaming route, add a line to ROUTES. */
+   To add a landmark, add a line to LANDMARKS. To add a roaming route, add a line to ROUTES.
+   The row of buttons under the port is Auto plus PRESETS: choosing one holds that view until the visitor moves the camera or picks another. */
 const TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
 
 // name, x, y, height looked at, size to fit in the view (m), lowest pitch (degrees)
@@ -25,11 +26,15 @@ const ROUTES=[
   ['Around the moles',[-1280,-830],[-1010,-330],[-540,210],380,11,-35,20],['Port Beach to Rous Head',[1500,-740],[600,-620],[-540,-480],400,15,15,55],
   ['Down the harbour to the sea',[1250,340],[500,340],[-400,265],360,12,-10,-50]];
 
+// preset views: id, button, x, y, height looked at, size to fit in the view (m), camera yaw and pitch (degrees), then size and pitch for tall phone screens if they need their own. The harbour view fits the whole port; the ship view is worked out live.
+export const PRESETS=[['harbour','Harbour',430,120,6,0,-12.6,27],['ship','Follow ship'],['entrance','Harbour entrance',-1044,-351,8,330,13,5,560,9],['terminal','Container terminal',600,-95,14,255,-43,17],
+  ['quay','Victoria Quay',-120,335,8,250,157,11],['town','Old town',-150,712,10,190,-167,17]];
+
 export function makeDirector({TAN,GY,heights,roadPos}){
   const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let on=store('freoportAuto')?store('freoportAuto')==='1':!calm,every=[10,15,30].includes(+store('freoportEvery'))?+store('freoportEvery'):15;
-  let shot=null,t=0,turn=0,idle=null,from=null,ft=0,fade=0,first=true,pt=0,last=[],H0=null,mine=false,up=null;
+  let on=store('freoportAuto')?store('freoportAuto')==='1':!calm,held=on?null:'harbour',key=null;const every=15;
+  let shot=null,t=0,turn=0,idle=null,from=null,ft=0,fade=0,first=true,last=[],H0=null,mine=false,up=null;
 
   /* ---------- what stands in the way: a height grid of everything fixed, read once from above ---------- */
   const top=(x,y)=>{const g=H0;if(!g)return 0;const i=Math.floor((x-g.x0)/g.c),j=Math.floor((y-g.y0)/g.c);return i<0||j<0||i>=g.nx||j>=g.ny?0:g.h[j*g.nx+i];};
@@ -96,6 +101,20 @@ export function makeDirector({TAN,GY,heights,roadPos}){
   let vq=0;
   function vehicle(){for(let i=0;i<VEH.length;i++){const s=VEH[vq++%VEH.length]();if(s)return s;}return null;}
 
+  /* ---------- preset views ---------- */
+  // the ship to follow: one on the move, else the one alongside that was closest to sailing when last asked
+  const toGo=s=>s.d.kind==='sail'?9:s.mode==='load'?.9-s.load:.26+s.load;
+  function target(){const m=ships.filter(sailing);return m.find(s=>s===(key&&key.s))||m[0]||(key&&ships.find(s=>s===key.s&&s.state==='work'))||ships.filter(s=>s.state==='work').sort((a,b)=>toGo(a)-toGo(b))[0]||null;}
+  const stage=s=>!s?'':!under(s)?'work':s.near||s.call?'near':'way';
+  function follow(){const s=target();key={s,g:stage(s)};if(!s)return still('harbour');
+    const at=()=>ships.includes(s)?{x:s.x,y:s.y,h:Math.min(16,s.len*.07),a:s.a||0,v:(s.v||0)*simSpeed}:null,q=at(),n=nice(s.d.name),L=[],way=key.g==='way';
+    const base={name:n+(way?s.state==='arrive'?' arriving':' departing':key.g==='near'?s.state==='arrive'?' berthing':' casting off':' alongside, next to sail'),note:'Following',at,size:s.len*(way?.85:1.05),skip:s.wid,p0:(way?9:14)*D,p1:(way?9:14)*D,k0:1,k1:1};
+    if(way)for(const a of[-34,34,-55,55])L.push({...base,follow:true,o0:a*D,o1:a*D});else for(let i=0;i<24;i++){const a=i*15*D,e=Math.abs(Math.sin(a+Math.PI/4-(Math.PI/2-(s.a||0))));if(e>.5)L.push({...base,o0:a,o1:a});} // alongside: any clear angle that is not end-on
+    return best(L,q)[1];}
+  function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
+  function hold(id){drop();on=false;idle=null;fly=null;held=id;key=id==='ship'?key:null;shot=id==='ship'?follow():still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=null;shot.hold=q;
+    if(calm){from=null;fade=1;}else{from={...cam,h:cam.hk?cam.h:null};ft=0;fade=0;}show();}
+
   /* ---------- running order ---------- */
   const ORDER=['roam','ship','land','veh','roam','land','ship','veh'],MAKE={roam,ship,land,veh:vehicle};
   let hers=false;const go=k=>MAKE[k]()||land();
@@ -113,48 +132,53 @@ export function makeDirector({TAN,GY,heights,roadPos}){
     if(!was||!isCut(s)){from={...cam,h:cam.hk?cam.h:null};ft=0;fade=0;}else fade=1; // near by: fly there; further off: dip to dark and cut
     show();}
   function apply(dt){
-    const s=shot,u=Math.min(1,t/every);let q=s.at(u);if(!q||!isFinite(q.x)){if(s.hold&&t<every-.4&&!s.gone){s.gone=true;t=every-.4;}q=s.hold;if(!q){begin();return;}}s.hold=q;
+    const s=shot,u=held?0:Math.min(1,t/every);let q=s.at(u);if(!q||!isFinite(q.x)){if(s.hold&&t<every-.4&&!s.gone){s.gone=true;t=every-.4;}q=s.hold;if(!q){begin();return;}}s.hold=q;
     if(s.follow)s.head+=wrap((q.a||0)-s.head)*(1-Math.exp(-dt/(s.path?.2:.9)));
     const k=pose(s,q,u,s.head);let d=k.d;if(s.wide){const c={...cam};mine=true;fitRaw();mine=false;d=H/(2*TAN*S0*cam.z)*zoomOf(s,u);Object.assign(cam,c);}
     // look along the way as well, so the camera has risen before a building gets in between
-    let p=see(q,k.yaw,k.p,d,s.skip);if(s.follow&&q.v)p=Math.max(p,see({x:q.x+Math.cos(q.a)*q.v,y:q.y+Math.sin(q.a)*q.v,h:q.h},k.yaw,k.p,d,s.skip));
+    let p=s.fixed?k.p:see(q,k.yaw,k.p,d,s.skip);if(s.follow&&q.v)p=Math.max(p,see({x:q.x+Math.cos(q.a)*q.v,y:q.y+Math.sin(q.a)*q.v,h:q.h},k.yaw,k.p,d,s.skip));
     s.pitch=s.pitch===null?p:s.pitch+(p-s.pitch)*(1-Math.exp(-dt/(p>s.pitch?.45:1.6)));
     const to={x:q.x,y:q.y,z:H/(2*TAN*S0*d),yaw:k.yaw,pitch:s.pitch,h:GY+q.h};
-    if(from){ft+=dt/2.4;if(ft>=1)from=null;else{const e=sm(ft),b=Math.sin(Math.PI*e),h0=from.h===null?GY+Math.min(16,H/(2*TAN*S0*from.z)*.09)*(1-Math.sin(from.pitch)):from.h;
+    if(from){ft+=dt/(held?1.5:2.4);if(ft>=1)from=null;else{const e=sm(ft),b=Math.sin(Math.PI*e),h0=from.h===null?GY+Math.min(16,H/(2*TAN*S0*from.z)*.09)*(1-Math.sin(from.pitch)):from.h;
       to.x=mix(from.x,to.x,e);to.y=mix(from.y,to.y,e);to.z=from.z*Math.pow(to.z/from.z,e)*(1-.3*b);to.yaw=from.yaw+wrap(to.yaw-from.yaw)*e;to.pitch=mix(from.pitch,to.pitch,e)+.12*b;to.h=mix(h0,to.h,e);}}
     cam.x=to.x;cam.y=to.y;cam.z=to.z;cam.yaw=wrap(to.yaw);cam.pitch=to.pitch;cam.h=to.h;cam.hk=1;}
 
   /* ---------- handing over ---------- */
-  function start(to){drop();on=true;idle=null;shot=null;fly=null;pt=0;begin(to);show();}
-  function stop(wait){if(on){drop();on=false;shot=from=null;fade=0;}idle=wait?60:null;show();} // after a touch it takes over again once left alone for a minute; after a chosen view it waits to be asked
+  function start(to){drop();on=true;held=key=null;idle=null;shot=null;fly=null;begin(to);show();}
+  function stop(wait){drop();on=false;held=key=shot=from=null;fade=0;idle=wait?60:null;show();} // after a touch the auto camera takes over again once left alone for a minute; after a chosen view it waits to be asked
   const flyRaw=window.flyTo,fitRaw=window.fit;
   window.flyTo=(...a)=>{stop(false);flyRaw(...a);};window.fit=()=>{if(!mine)stop(false);fitRaw();};
-  const touch=()=>{if(on||idle!==null)stop(true);};
-  cv.addEventListener('pointerdown',touch,true);cv.addEventListener('pointermove',e=>{if(e.buttons)touch();},true);cv.addEventListener('wheel',touch,{capture:true,passive:true});
+  const touch=()=>{if(on||idle!==null)stop(true);else if(held)stop(false);};
+  // a tap that selects a ship leaves a preset view alone; a drag lets go of it
+  let px=0,py=0;cv.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;if(!held)touch();},true);cv.addEventListener('pointermove',e=>{if(e.buttons&&(!held||Math.hypot(e.clientX-px,e.clientY-py)>5))touch();},true);cv.addEventListener('wheel',touch,{capture:true,passive:true});
   addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'&&/^(Arrow|Page|Home$|[qQeE+=-]$)/.test(e.key))touch();},true);
-  document.getElementById('ctl').addEventListener('click',e=>{if(e.target.closest('button'))stop(!e.target.closest('#zr'));},true);
   document.getElementById('mvlist').addEventListener('click',()=>stop(false),true);
 
-  /* ---------- the control ---------- */
-  const bar=document.getElementById('autoCam'),bt=bar.querySelector('.go'),nx=bar.querySelector('.nx'),pv=bar.querySelector('.pv'),tx=bar.querySelector('.tx'),ln=bar.querySelector('i');
-  const PAUSE='<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>',PLAY='<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>';
-  function show(){bt.innerHTML=on?PAUSE:PLAY;bt.setAttribute('aria-label',on?'Pause auto camera':'Start auto camera');bt.title=bt.getAttribute('aria-label');bar.classList.toggle('on',on);
-    const a=on&&shot?shot.note:'Auto camera',b=on&&shot?shot.name:idle!==null?'Paused, resumes in a minute':'Off';tx.innerHTML='<small></small><b></b>';tx.firstChild.textContent=a;tx.lastChild.textContent=b;if(!on)ln.style.transform='scaleX(0)';}
-  bt.onclick=()=>{if(on){stop(false);store('freoportAuto','0');}else{store('freoportAuto','1');start();}};
-  // previous and next also work while paused: they start the camera from that view
-  nx.onclick=()=>{if(on)begin();else start();};pv.onclick=()=>{const s=back();if(on)begin(s);else start(s);};
-  const eb=document.getElementById('everyBtns');if(eb)[10,15,30].forEach(n=>{const b=document.createElement('button');b.textContent=n+' s';b.className=n===every?'on':'';b.setAttribute('aria-pressed',n===every);b.onclick=()=>{every=n;store('freoportEvery',n);[...eb.children].forEach(c=>{c.className=c===b?'on':'';c.setAttribute('aria-pressed',c===b);});};eb.appendChild(b);});
+  /* ---------- the row of views ---------- */
+  const row=document.getElementById('camRow'),cap=document.getElementById('camCap'),btn={};
+  const PAUSE='<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>',PLAY='<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>';
+  // the player: previous, play or pause, next. On a preset view it steps along the row; otherwise it steps through the auto camera's tour, starting it if need be
+  const bar=document.getElementById('camPlay'),pp=bar.querySelector('.go');
+  const step=n=>{if(held){const i=PRESETS.findIndex(v=>v[0]===held),v=PRESETS[(i+n+PRESETS.length)%PRESETS.length];btn[v[0]].click();}else{const s=n<0?back():undefined;if(on)begin(s);else start(s);}};
+  bar.querySelector('.pv').onclick=()=>step(-1);bar.querySelector('.nx').onclick=()=>step(1);
+  pp.onclick=()=>{if(on){stop(false);store('freoportAuto','0');}else{store('freoportAuto','1');start();}};
+  function add(id,label,go){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{go();b.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'});};btn[id]=b;row.appendChild(b);}
+  PRESETS.forEach(v=>add(v[0],v[1],()=>hold(v[0])));
+  function show(){for(const id in btn){const o=held===id;btn[id].classList.toggle('on',o);btn[id].setAttribute('aria-pressed',o);}
+    pp.innerHTML=on?PAUSE:PLAY;pp.title=on?'Pause auto camera':'Start auto camera';pp.setAttribute('aria-label',pp.title);bar.classList.toggle('on',!!(on||held));
+    const s=(on||held)&&shot&&shot.name;cap.textContent=s?shot.note+': '+shot.name:held?PRESETS.find(v=>v[0]===held)[1]:idle!==null?'Auto camera resumes in a minute':'Auto camera paused';}
   show();
 
   let was=performance.now(),ready=0;
-  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},start,stop,top,see,LANDMARKS,ROUTES,
+  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},hold,start,stop,top,see,LANDMARKS,ROUTES,
     // for screenshots and checks: hold one view at a point u (0 to 1) of its run
-    pose(s,u){on=true;shot=s;from=null;fade=0;t=u*every;const q=s.at(u);s.head=q.a||0;s.pitch=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
+    pose(s,u){on=true;held=null;shot=s;from=null;fade=0;t=u*every;const q=s.at(u);s.head=q.a||0;s.pitch=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
     tick(){const now=performance.now(),dt=Math.min(.25,(now-was)/1000);was=now;if(ready<2){if(++ready===2)H0=heights();return;}
+      if(held){if(!shot||held==='ship'&&(target()!==key.s||stage(key.s)!==key.g))hold(held);apply(dt);fade=Math.max(0,fade-dt/.45);return;}
       if(!on){if(cam.hk){cam.hk*=Math.exp(-dt/.35);if(cam.hk<.004)cam.hk=0;}
         if(idle!==null&&!ptrs.size&&(idle-=dt)<=0)start();return;}
       if(!shot)begin();t+=dt;if(t>=every)begin();
       const l=every-t;if(l<.35&&!up)up=ahead();apply(dt);
       fade=up&&isCut(up)?Math.max(fade,1-Math.max(0,l)/.35):Math.max(0,fade-dt/.45);
-      if((pt+=dt)>.2){pt=0;ln.style.transform='scaleX('+(t/every).toFixed(3)+')';}}};
+    }};
 }

@@ -7,7 +7,7 @@ html.flags[data-tod=night]{--paper:#0B1838;--ink:#fff;--soft:#1B2C58;--rule:#3A4
 html.flags{--fp-bg:var(--act-ink);--fp-panel:var(--paper);--fp-panel-hi:var(--soft);--fp-line:var(--rule);--fp-ink:var(--ink);--fp-ink-strong:var(--ink);--fp-muted:var(--quiet);--fp-phosphor:var(--ink);--fp-cyan:var(--ink);--fp-amber:var(--pick);--fp-radius:0px;--fp-shadow:none;
   --fp-font:Archivo,'Arial Black',Arial,sans-serif;--fp-mono:Archivo,Arial,sans-serif}
 .flags body{font-family:var(--fp-font)}
-.flags #menuBtn,.flags #topnav,.flags #sel{display:none!important}
+.flags #menuBtn,.flags #sel{display:none!important}
 .flags #load3d{background:#fff;color:#0A0A0A;font:800 20px Archivo,Arial,sans-serif}.flags #load3d a{color:#0A3A9C}
 .flags :focus-visible{outline:3px solid #FFC81F;outline-offset:2px}
 .flags svg.fl{display:block;flex:none}
@@ -24,8 +24,8 @@ html.flags{--fp-bg:var(--act-ink);--fp-panel:var(--paper);--fp-panel-hi:var(--so
 /* a hair under solid: some browsers leave part of the map unpainted when an opaque panel covers it */
 #fxW,#fxN,#fxL,#fxS,.flags #main,.flags #tod{opacity:.998}
 /* lists and the full menu share one place */
-#fxL,.flags #main{position:fixed;left:244px;top:132px;z-index:21;width:340px;max-height:calc(100% - 160px);overflow:auto;background:var(--paper);color:var(--ink);border:0;padding:16px 18px;font:14px/1.45 var(--fp-font);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transition:background .8s,color .8s}
-.flags body.strip #fxL,.flags body.strip #main{max-height:calc(100% - 330px)}
+#fxL,.flags #main{position:fixed;left:244px;top:132px;z-index:21;width:340px;max-height:calc(100% - 340px);overflow:auto;background:var(--paper);color:var(--ink);border:0;padding:16px 18px;font:14px/1.45 var(--fp-font);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transition:background .8s,color .8s}
+.flags body.strip #fxL,.flags body.strip #main{max-height:calc(100% - 262px - var(--strip))}
 #fxL[hidden]{display:none}
 #fxL h2{margin:0 0 8px;font-size:22px;font-weight:900;font-stretch:125%;line-height:1.1}
 #fxL h3{margin:16px 0 4px;font-size:15px;font-weight:800}
@@ -48,12 +48,14 @@ html.flags{--fp-bg:var(--act-ink);--fp-panel:var(--paper);--fp-panel-hi:var(--so
 .flags #todSlider::-webkit-slider-thumb{background:var(--ink);border-color:var(--paper)}.flags #todSlider::-moz-range-thumb{background:var(--ink);border-color:var(--paper)}
 #fxA{position:fixed;right:24px;top:82px;z-index:5;height:44px;padding:0 16px;display:flex;align-items:center;gap:10px;background:#FFC81F;color:#0A0A0A;font:600 14px/1 var(--fp-font)}
 #fxA b{font-size:19px;font-weight:900;font-stretch:120%}
-.flags #autoCam{right:24px;top:134px;height:50px;width:340px;border:0}.flags #autoCam button{width:46px}.flags #autoCam .go{background:var(--act);color:var(--act-ink)}.flags #autoCam .go:hover{background:var(--pick);color:#0A0A0A}.flags #autoCam b{font-size:14px;font-weight:800}.flags #autoCam small{font-size:12px}
-.flags #autoCam.on{background:var(--paper)}.flags #autoCam i{background:var(--pick);height:4px}
-.flags #ctl{right:24px;bottom:44px;grid-template-columns:42px 42px;gap:2px}
-.flags #ctl button{height:42px;background:var(--paper);color:var(--ink);border:0;font-weight:800}
-.flags #ctl button:hover{background:var(--soft);color:var(--ink)}.flags #ctl button.on{background:var(--pick);color:#0A0A0A}
-.flags #hint{right:24px;bottom:228px}
+.flags #camPlay{height:46px;border:0}.flags #camPlay button{width:48px;color:var(--ink)}.flags #camPlay .go{background:var(--act);color:var(--act-ink)}.flags #camPlay button:hover{background:var(--pick);color:#0A0A0A}
+.flags #camCap{padding:0 18px 0 14px;font:700 15px var(--fp-font);color:var(--ink)}
+.flags #camRow{gap:2px}.flags #camRow button{height:42px;border:0;font-size:15px;font-weight:700;color:var(--ink)}.flags #camRow button.on{background:var(--pick);color:#0A0A0A;font-weight:800}
+.flags #camBar{bottom:96px}.flags body.strip #camBar{bottom:calc(var(--strip) + 14px)}
+/* radio sits under the clock, beside the wind */
+.flags #blogBtn,.flags #aboutBtn{display:none!important}
+.flags #radio{right:24px;top:134px;height:44px;border:0;padding:0 8px}.flags #radio button{height:32px;width:32px}.flags #radioLabel{font:600 14px var(--fp-font);color:var(--ink)}.flags #radioPlay[aria-pressed=true]{background:var(--pick);color:#0A0A0A}
+.flags #hint{right:24px;bottom:34px}
 .flags #coffeeBtn{background:var(--paper);color:var(--ink);border:0;font-weight:700;height:42px;bottom:44px}
 .flags #coffeeBtn b{background:var(--pick);color:#0A0A0A}
 .flags #foot{left:24px}.flags #foot a{color:#fff}
@@ -69,19 +71,20 @@ html.flags{--fp-bg:var(--act-ink);--fp-panel:var(--paper);--fp-panel-hi:var(--so
 #fxS dl{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 44px}
 #fxS dt{font-size:13px;color:var(--quiet)}#fxS dd{margin:1px 0 0;font-size:17px;font-weight:800}
 #fxS p{margin:10px 0 0;font-size:13px;color:var(--quiet)}
-.flags body.strip #ctl{bottom:calc(var(--strip) + 14px)}.flags body.strip #coffeeBtn,.flags body.strip #hint,.flags body.strip #foot{display:none}
+.flags body.strip #coffeeBtn,.flags body.strip #hint,.flags body.strip #foot{display:none}
 /* the flag that follows the chosen ship */
 #fxP{position:fixed;left:0;top:0;z-index:2;pointer-events:none;color:var(--ink)}
 #fxP i{position:absolute;left:0;bottom:0;width:4px;height:84px;background:var(--paper)}
 #fxP b{position:absolute;left:0;bottom:84px;display:flex;align-items:center;gap:12px;padding-right:14px;background:var(--paper);font:800 15px var(--fp-font);font-stretch:112%;white-space:nowrap}
-@media (max-width:1100px){.flags #p30{bottom:96px;left:24px}.flags body.strip #p30{display:none}}
+@media (min-width:1101px){.flags #p30{left:50%;transform:translateX(-50%);top:24px}}
+@media (max-width:1100px){.flags #p30{bottom:200px;left:24px}.flags body.strip #p30{display:none}}
 @media (max-height:640px) and (min-width:601px){.flags #fxN>*{height:42px}}
 /* phones: hoist on top, flags as tabs along the bottom, everything else a sheet */
 @media (max-width:600px){
 #fxW{left:0;right:0;top:0;justify-content:center;grid-template-columns:repeat(8,34px);gap:6px;padding:calc(10px + env(safe-area-inset-top)) 10px 8px;font-size:12px}#fxW svg{width:34px;height:34px}#fxW span{gap:5px}
 .flags #tod{left:0;right:0;top:calc(69px + env(safe-area-inset-top));height:53px;padding-left:14px;border-top:1px solid var(--rule)}.flags #todNow{font-size:22px;width:104px}
 #fxA{right:0;top:calc(122px + env(safe-area-inset-top));height:34px;padding:0 12px;font-size:13px}#fxA b{font-size:15px}
-.flags #autoCam{left:auto;right:0;top:calc(156px + env(safe-area-inset-top));width:284px;height:48px}.flags body.list #p30,.flags body.list #coffeeBtn,.flags body.menu-open #p30,.flags body.menu-open #coffeeBtn{display:none}
+.flags #topnav{display:contents}.flags #radio{position:fixed;left:0;right:auto;top:calc(122px + env(safe-area-inset-top));height:44px;padding:0}.flags body.list #camBar,.flags body.menu-open #camBar,.flags body.strip #camBar{display:none}.flags body.list #p30,.flags body.list #coffeeBtn,.flags body.menu-open #p30,.flags body.menu-open #coffeeBtn{display:none}
 #fxN{left:0;right:0;top:auto;bottom:0;width:auto;flex-direction:row;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--rule);z-index:26}
 .flags #fxN>*{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:5px;height:66px;padding:0;font-size:12px;text-align:center}.flags #fxN>.nb{display:none}#fxN svg{width:30px;height:30px}
 #fxN .lg{display:none}#fxN .sh{display:inline}
@@ -91,8 +94,8 @@ html.flags{--fp-bg:var(--act-ink);--fp-panel:var(--paper);--fp-panel-hi:var(--so
 .flags body.menu-open #scrim{z-index:23}
 #fxS{bottom:calc(67px + env(safe-area-inset-bottom));padding:16px 18px;z-index:24}
 #fxS .hd{flex-direction:column;align-items:stretch;gap:12px}#fxS h2{font-size:30px}.flags #fxS .go .f{flex:1}#fxS dl{gap:6px 22px;margin-top:12px}#fxS dd{font-size:15px}#fxS p{display:none}
-.flags #coffeeBtn{bottom:calc(114px + env(safe-area-inset-bottom));left:10px}.flags #p30{bottom:calc(166px + env(safe-area-inset-bottom));left:10px}
-.flags body #ctl{right:10px;bottom:calc(114px + env(safe-area-inset-bottom));gap:2px}.flags body.strip #ctl{display:none}
+.flags #coffeeBtn{bottom:calc(112px + env(safe-area-inset-bottom));left:10px}.flags #camBar{bottom:calc(162px + env(safe-area-inset-bottom))}.flags #p30{bottom:calc(272px + env(safe-area-inset-bottom));left:10px}.flags #camRow button{height:44px}
+.flags body #hint{display:none}.flags #foot{bottom:calc(70px + env(safe-area-inset-bottom));left:10px;right:10px;font-size:9.5px;line-height:1.2}
 .flags body #hint{display:none}.flags #foot{bottom:calc(70px + env(safe-area-inset-bottom));left:10px;font-size:9.5px;line-height:1.2}
 }
 @media (min-width:601px){#fxN .sh{display:none}}
