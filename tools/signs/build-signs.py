@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds /signs.js: traffic lights, stop signs, give way signs, roundabout entries and speed limits around the port, from OpenStreetMap (ODbL).
    python3 tools/signs/build-signs.py            downloads the map in tiles (about 3 minutes) and writes signs.js
-   Each entry is [x, y, dx, dy]: a point on the road in model metres and the way the traffic it faces is heading. Speed limits add the limit. The page works out where the post can stand."""
+   Each entry is [x, y, dx, dy]: a point on the road in model metres and the way the traffic it faces is heading. For traffic lights that point is the stop line. Speed limits add the limit. The page works out where the post can stand."""
 import json,math,os,sys,time,urllib.request
 import xml.etree.ElementTree as ET
 LON,LAT,A=115.74,-32.05,math.radians(50)
@@ -42,7 +42,11 @@ R=lambda *v:[round(v[0],1),round(v[1],1),round(v[2],2),round(v[3],2),*v[4:]]
 out=dict(sig=[],stop=[],give=[],rbt=[],speed=[])
 for n,(lon,lat,t) in N.items():
     h=t.get('highway');u=on.get(n)
-    if h=='traffic_signals' and u:out['sig'].append([round(c,1) for c in xy(lon,lat)])
+    if h=='traffic_signals' and u: # mapped where traffic stops, with the way that traffic is heading; both ways if the map does not say
+        i,k=u[0];d=t.get('traffic_signals:direction') or ('forward' if ways[i][0].get('oneway')=='yes' else 'both')
+        for q in(['forward','backward'] if d=='both' else [d]):
+            v=head(i,k,q=='backward')
+            if v:out['sig'].append(R(*xy(lon,lat),*v))
     if h in('stop','give_way') and u:
         i,k=u[0];nd=ways[i][1];d=t.get('direction')
         if d not in('forward','backward'):  # not tagged: the sign faces traffic heading for the nearer junction

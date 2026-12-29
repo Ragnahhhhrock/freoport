@@ -2072,12 +2072,17 @@ const LV=(function(){
   function extend(v){const k=v.K+1;if(k*2>v.end+2)return false;if(held(v,v.K*2+v.L/2+1,k*2+v.L/2+1)){unask(v);v.by=RED;v.why='L';return false;}const h=hot(v,k);if(h&&k>v.zK&&!cross(v,k))return false;
     const o=claim(v,k),w=taken(o,v,h||v.zn.length>0);if(w){v.by=w.v;v.why="B"+w.t;return false;}book(v,o);return true;}
   const touching=(B,v)=>{for(const o of B){const i=Math.floor(o.x/C),j=Math.floor(o.y/C);let p=null;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(const w of l){const m=w.v;if(w.t!==0||m===v||m===p||!m.bd&&!m.ped)continue;if(!m.ped)p=m;for(const q of m.ped?[w]:m.bd)if((Math.abs(q.z-o.z)<=4.5||q.end||o.end)&&meet(o,q))return m;}}}return null;};
+  /* A light that turns amber or red: whoever can still stop does, and gives back the road booked past the line. Whoever is too close to stop carries on. */
+  const atRed=v=>{for(const g of v.sg){const d=g[0]-v.s-v.L/2;if(d<0||g[1]==='stop')continue;if(d>70)return false;if(SIG.state(g[1],g[2])===2)continue;const kl=Math.floor((g[0]-v.L/2-1)/2);if(v.v>1&&d-.4<v.v*v.v/((v.B||12)*1.1))return false;
+      const kk=Math.max(kl,Math.ceil(v.s/2));if(v.K>kk){while(v.cl.length&&v.cl[v.cl.length-1].k>kk)del(v.cl.pop());while(v.zn.length&&v.zn[v.zn.length-1].k>kk)del(v.zn.pop());v.K=kk;v.zK=Math.min(v.zK,kk);}return kl*2<=v.s;}return false;};
   function go(v,dt,top){ // advance one step; returns true at the end of the path
-    const B=v.B||12,need=v.v*v.v/(2*B)+v.v*dt+4;if(!(v.retry>simT)||v.retry>simT+1)while(v.K*2<v.s+need)if(extend(v))v.by=null;else{v.retry=v.K*2<v.end?simT+(v.v>1?.08:v.by===RED?.12:.2+.1*Math.random()):0;break;} // no need to ask again every frame
-    const room=Math.max(0,Math.min(v.K*2,v.end)-v.s-(v.K*2<v.end?.3:0));let want=Math.min(top,Math.sqrt(2*B*room)*.95+(v.K*2>=v.end?1:0));
+    const v0=v.v,halt=v.sg&&v.sg.length&&atRed(v);const B=v.B||12,need=v.v*v.v/(2*B)+v.v*dt+4;if(!(v.retry>simT)||v.retry>simT+1)while(v.K*2<v.s+need)if(extend(v))v.by=null;else{v.retry=v.K*2<v.end?simT+(v.v>1?.08:v.by===RED?.12:.2+.1*Math.random()):0;break;} // no need to ask again every frame
+    const room=halt?0:Math.max(0,Math.min(v.K*2,v.end)-v.s-(v.K*2<v.end?.3:0));let want=Math.min(top,Math.sqrt(2*B*room)*.95+(v.K*2>=v.end?1:0));
     for(const o of v.cl){const d=o.k*2-v.s,l=o.lim;if(d<-8)continue;if(l<want){const m=Math.sqrt(l*l+2*B*.6*Math.max(0,d));if(m<want)want=m;}}
     v.v+=clamp(want-v.v,-2.5*B*dt,(v.acc||9)*dt);if(v.v<0)v.v=0;let d=Math.min(v.v*dt,room);v.s+=d;let o=pose(v,v.s),bd=bodies(v,v.s,o);
     const hit=d>0&&v.x!==undefined&&touching(bd,v);if(hit){v.by=hit;v.why='T';v.s-=d;d=0;v.v=0;o=pose(v,v.s);bd=bodies(v,v.s,o);} // last word: the bodies themselves may not touch
+    // brake lights: on while slowing down and while standing in traffic
+    if(dt>0){if(v.v-v0<-1.4*dt)v.bk=simT+.35;v.brake=v.v<.3||v.bk>simT;}
     if(d<.02*dt+1e-4&&v.s<v.end-.3)v.wait+=dt;else if(v.v>2){v.wait=0;unask(v);}
     v.bd=bd;if(v.A)v.pc=v.road?v.np:pieces(v,v.s);const S=v.s-(v.rel||0);while(v.cl.length&&v.cl[0].k*2+1<S)del(v.cl.shift());while(v.zn.length&&v.zn[0].k*2+1<S)del(v.zn.shift());
     v.x=o.x;v.y=o.y;v.a=Math.atan2(o.s,o.c)+(v.rev?Math.PI:0);v.dx=Math.cos(v.a);v.dy=Math.sin(v.a);v.hx=o.c;v.hy=o.s;return v.s>=v.end-.05;}
@@ -2272,6 +2277,7 @@ function rtPick(e,heavy,we){const r=Math.random();
     const m=oneOf(['rCurtain','rTipper','rBin','rCrane'],[46,26,14,14]);
     return{t:'truck',m,L:11,W:2.7,spd:.9,hv:1,col:m==='rTipper'?oneOf(['#d5d9dc','#8f979d','#a8261f','#c9a227'],[50,25,12,13]):m==='rBin'?oneOf(['#3aa0d0','#2f6a45','#c9762a','#5b6167'],[35,30,20,15]):oneOf(['#eef0f0','#2b4f94','#4a5663','#a8261f'],[50,24,16,10])};}
   const c=RT_COL[Math.floor(Math.random()*RT_COL.length)];
+  if(Math.random()<.025)return{t:'moto',m:'moto',L:3.4,W:1.4,spd:1.05,hv:0,col:oneOf(['#1d2023','#a3241f','#27518a','#c9762a','#e9ecec','#3f7a3a'],[36,18,14,10,14,8])}; // share estimated
   if(r<.1)return{t:'van',m:'van',L:7,W:2.3,spd:1,hv:0,col:Math.random()<.85?'#f0f2f2':c};
   if(r<.28){const T=r<.15;return{t:'car',m:T?'uteT':'uteR',L:7.2,W:2.3,spd:1.02,hv:0,col:Math.random()<.45?'#f0f2f2':c};}
   return{t:'car',m:oneOf(['suv','sedan','hatch'],[45,25,30]),L:6.4,W:2.2,spd:1.04,hv:0,col:c};}
@@ -2297,34 +2303,42 @@ function lanePt(e,u,li){const p=RT.nodes[e.a],o=e.lanes[li%e.lanes.length],q=[p[
 function onDeck(o){for(const b of BRG){const dx=o.x-b.g.S[0],dy=o.y-b.g.S[1],u=dx*b.ex+dy*b.ey,s=-dx*b.ey+dy*b.ex,out=Math.max(b.u0-u,u-b.u1);if(out>30||Math.abs(s)>b.hw||Math.abs(o.c*b.ex+o.s*b.ey)<=.75)continue;
   o.end=out>-30;if(out<=0)o.z=Math.max(0,b.top(u,b.L));return;}}
 /* ================= traffic lights and signs (signs.js, from OpenStreetMap) =================
-   Lights within 40 m of each other work as one junction. Each way in gets its own green in turn, longer on bigger roads. Timing is an estimate. */
+   Each light is mapped where its traffic stops, so stop lines are painted exactly there. Lights within 40 m of each other work as one junction.
+   Each way in gets its own green in turn, longer on bigger roads; a slip lane goes with the road it leaves. Timing is an estimate. */
 const SIG=(function(){
-  const P=SIGNS.sig.map(p=>({x:p[0],y:p[1]})),S=[];P.forEach(p=>{const near=S.filter(k=>k.p.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<40)),k={p:[p]};near.forEach(n=>{k.p.push(...n.p);S.splice(S.indexOf(n),1);});S.push(k);});
-  const inn=RT.nodes.map(()=>[]);RT.E.forEach(e=>inn[e.to].push(e));const app=[],sites=[];
-  S.forEach(k=>{k.x=k.p.reduce((a,p)=>a+p.x,0)/k.p.length;k.y=k.p.reduce((a,p)=>a+p.y,0)/k.p.length;const far=Math.max(...k.p.map(p=>Math.hypot(p.x-k.x,p.y-k.y)));let r=0;
-    RT.nodes.forEach((n,i)=>{if(RT.fork[i]){const d=Math.hypot(n[0]-k.x,n[1]-k.y);if(d<far+6)r=Math.max(r,d);}});k.r=clamp(r?r+9:4,4,55);const A=[];
-    RT.E.forEach(e=>{const p=RT.nodes[e.a],q=RT.nodes[e.to],fx=p[0]-k.x,fy=p[1]-k.y,d0=Math.hypot(fx,fy);if(d0<=k.r||d0>k.r+e.len)return;const b=fx*e.dx+fy*e.dy,c=d0*d0-k.r*k.r,D=b*b-c;if(D<=0)return;let u=-b-Math.sqrt(D);if(u<0||u>e.len)return;
-      let f=e,L=0,ok=false;for(let j=0;j<40&&f&&!ok;j++){const a=RT.nodes[f.a];ok=k.p.some(g=>{const w=clamp((g.x-a[0])*f.dx+(g.y-a[1])*f.dy,0,f.len);return Math.hypot(g.x-a[0]-w*f.dx,g.y-a[1]-w*f.dy)<5;});L+=f.len;if(L>k.r*2.2+e.len)break;const o=RT.adj[f.to].filter(h=>h.on&&h.to!==f.a).sort((m,n)=>(n.dx*f.dx+n.dy*f.dy)-(m.dx*f.dx+m.dy*f.dy))[0];f=o&&o.dx*f.dx+o.dy*f.dy>.5?o:null;}
-      if(!ok||e.c<2)return;e.hot.forEach(h=>{if(h[0]<u+2&&h[1]>u-1&&u-h[0]<12)u=Math.max(0,h[0]-.5);});A.push({e,u});});
-    if(!A.length)return;k.i=sites.length;k.off=k.i*17;
+  const P=SIGNS.sig.map(p=>({x:p[0],y:p[1],dx:p[2],dy:p[3]})),S=[];P.forEach(p=>{const near=S.filter(k=>k.p.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<40)),k={p:[p]};near.forEach(n=>{k.p.push(...n.p);S.splice(S.indexOf(n),1);});S.push(k);});
+  const inn=RT.nodes.map(()=>[]);RT.E.forEach(e=>inn[e.to].push(e));const app=[],sites=[],inner=[];
+  const edge=p=>{let b=null,bd=7;RT.E.forEach(e=>{if(e.dx*p.dx+e.dy*p.dy<.8)return;const a=RT.nodes[e.a],u=clamp((p.x-a[0])*e.dx+(p.y-a[1])*e.dy,0,e.len),d=Math.hypot(a[0]+u*e.dx-p.x,a[1]+u*e.dy-p.y);if(d<bd){bd=d;b={e,u,p};}});return b;};
+  // the way a road was heading 45 m before its stop line: a slip lane has turned since, a main road has not
+  const came=(e,u)=>{let L=u,f=e;for(let i=0;i<30&&L<45;i++){const o=inn[f.a].filter(h=>h.a!==f.to).sort((m,n)=>n.c-m.c||(n.dx*f.dx+n.dy*f.dy)-(m.dx*f.dx+m.dy*f.dy)).find(h=>h.dx*f.dx+h.dy*f.dy>.6);if(!o)break;f=o;L+=f.len;}return[f.dx,f.dy];};
+  S.forEach(k=>{k.x=k.p.reduce((a,p)=>a+p.x,0)/k.p.length;k.y=k.p.reduce((a,p)=>a+p.y,0)/k.p.length;const D=p=>Math.hypot(p.x-k.x,p.y-k.y),far=Math.max(...k.p.map(D));
+    k.two=RT.nodes.some((n,i)=>RT.fork[i]&&Math.hypot(n[0]-k.x,n[1]-k.y)<far+6);k.r=clamp(k.two?far+3:4,4,55);
+    const all=k.p.map(edge).filter(a=>a),A=all.filter(a=>k.p.length<5||D(a.p)>far*.5),I=all.filter(a=>!A.includes(a));if(!A.length)return;
+    // never wait inside another lane's path: a line that would do so moves back a little
+    A.forEach(a=>{a.e.hot.forEach(h=>{if(h[0]<a.u+1&&h[1]>a.u-1&&a.u-h[0]<8)a.u=Math.max(0,h[0]-.5);});a.h=came(a.e,a.u);a.slip=a.h[0]*a.e.dx+a.h[1]*a.e.dy<.9&&A.some(b=>b!==a&&b.h&&b.h[0]*a.h[0]+b.h[1]*a.h[1]>.9);});
+    k.i=sites.length;k.off=k.i*17;
     // one turn for each way in; a crossing in the middle of a road has one light for both ways, then a red for people on foot
-    k.ph=[];if(r)A.sort((a,b)=>b.e.c-a.e.c).forEach(a=>{let g=k.ph.findIndex(h=>h.dx*a.e.dx+h.dy*a.e.dy>.8);if(g<0){g=k.ph.length;k.ph.push({dx:a.e.dx,dy:a.e.dy,t:a.e.c>4?24:a.e.c>3?17:a.e.c>2?12:9});}a.g=g;});else{k.ph=[{t:38}];A.forEach(a=>{a.g=0;});}
+    k.ph=[];if(k.two)A.sort((a,b)=>b.e.c-a.e.c).forEach(a=>{let g=k.ph.findIndex(h=>h.dx*a.h[0]+h.dy*a.h[1]>.8);if(g<0){g=k.ph.length;k.ph.push({dx:a.h[0],dy:a.h[1],t:a.e.c>4?24:a.e.c>3?17:a.e.c>2?12:9});}a.g=g;});else{k.ph=[{t:38}];A.forEach(a=>{a.g=0;});}
     if(k.ph.length<2)k.ph.push({t:9});let t0=0;k.ph.forEach(h=>{h.a=t0;t0+=h.t+5;});k.T=t0;
-    A.forEach(a=>{const e=a.e;const q=lanePt(e,a.u,0);(e.gate=e.gate||[]).push([a.u,k,a.g]);app.push({S:k,g:a.g,x:q[0],y:q[1],dx:e.dx,dy:e.dy,e,u:a.u});});k.two=r>0;sites.push(k);});
+    A.forEach(a=>{const e=a.e,q=lanePt(e,a.u,0);(e.gate=e.gate||[]).push([a.u,k,a.g]);app.push({S:k,g:a.g,x:q[0],y:q[1],dx:e.dx,dy:e.dy,e,u:a.u,slip:a.slip});});
+    // a light in the middle of a big junction shows green to whoever has just been let in, so nobody meets a second red
+    I.forEach(a=>{const g=[];A.forEach(b=>{const Q=[[b.e,0]],was=new Set();while(Q.length){const[f,l]=Q.pop();if(f===a.e){if(!g.includes(b.g))g.push(b.g);break;}if(was.has(f)||l>k.r*2.5)continue;was.add(f);RT.adj[f.to].forEach(o=>{if(o.on&&o.to!==f.a)Q.push([o,l+o.len]);});}});if(g.length){const q=lanePt(a.e,a.u,0);inner.push({S:k,g,x:q[0],y:q[1],dx:a.e.dx,dy:a.e.dy,e:a.e});}});
+    sites.push(k);});
   // 2 green, 1 amber, 0 red
-  const state=(k,g)=>{const h=k.ph[g],t=(simT+k.off)%k.T-h.a;return t<0||t>=h.t+3.5?0:t<h.t?2:1;};
+  const state=(k,g)=>{if(g.length)return Math.max(...g.map(q=>state(k,q)));const h=k.ph[g],t=(simT+k.off)%k.T-h.a;return t<0||t>=h.t+3.5?0:t<h.t?2:1;};
   const stops=[];SIGNS.stop.forEach(p=>{let b=null,bd=6;RT.E.forEach(e=>{if(e.dx*p[2]+e.dy*p[3]<.8)return;const a=RT.nodes[e.a],u=clamp((p[0]-a[0])*e.dx+(p[1]-a[1])*e.dy,0,e.len),d=Math.hypot(a[0]+u*e.dx-p[0],a[1]+u*e.dy-p[1]);if(d<bd){bd=d;b=[e,u];}});
     if(b){let u=b[1];b[0].hot.forEach(h=>{if(h[0]<u+2&&h[1]>u-1&&u-h[0]<8)u=Math.max(0,h[0]-.5);});(b[0].gate=b[0].gate||[]).push([u,'stop']);const q=lanePt(b[0],u,0);stops.push([q[0],q[1],b[0].dx,b[0].dy]);}});
   /* Posts stand on the verge: to the left of the traffic (side 1) or the right (side -1), clear of every road, rail line, building and the water. */
   const verge=(x,y,dx,dy,side=1,w=0,max=26)=>{for(let o=1.5;o<max;o+=.5){const px=x+dy*o*side,py=y-dx*o*side,ok=(a,b)=>!nearRoad(a,b,.35)&&!inBld(a,b)&&!onWater(a,b);if(ok(px,py)&&(!w||(ok(px+dy*w*side,py-dx*w*side)&&ok(px+dy*w*side/2,py-dx*w*side/2)))&&!rtDeckAt(px,py))return[px,py];}return null;};
   const posts=[],put=(q,o)=>{if(q&&!posts.some(p=>Math.hypot(p.x-q[0],p.y-q[1])<(o.t===p.t?3:1.1)&&(o.t!=='sig'||p.dx*o.dx+p.dy*o.dy>.7)))posts.push({x:q[0],y:q[1],...o});};
-  app.forEach(a=>{const o={t:'sig',S:a.S,g:a.g,dx:a.dx,dy:a.dy};put(verge(a.x,a.y,a.dx,a.dy),o);
-    if(a.S.r>10){const t=Math.max(12,-((a.x-a.S.x)*a.dx+(a.y-a.S.y)*a.dy)*2);put(verge(a.x+a.dx*t,a.y+a.dy*t,a.dx,a.dy,1),o);if(a.e.c>=4)put(verge(a.x+a.dx*t,a.y+a.dy*t,a.dx,a.dy,-1),o);}});
+  /* The usual Western Australian layout: a light on the left at the stop line, one on the median beside it where there is one, and a pair on the far side of the junction. The posts themselves are not on the map. */
+  app.concat(inner).forEach(a=>{const o={t:'sig',S:a.S,g:a.g,dx:a.dx,dy:a.dy},x=a.x+a.dx*.8,y=a.y+a.dy*.8;put(verge(x,y,a.dx,a.dy,1,0,13)||(a.e.one&&verge(x,y,a.dx,a.dy,-1,0,13))||verge(x,y,a.dx,a.dy,1,0,26),o);if(a.e.one)put(verge(x,y,a.dx,a.dy,-1,0,11),o);if(a.slip||a.g.length)return;
+    const t=a.S.two?Math.max(10,((a.S.x-a.x)*a.dx+(a.S.y-a.y)*a.dy)*2):9;for(const s of a.S.two?[-1,1]:[-1])for(const d of[0,4,-4,8,12]){const q=verge(a.x+a.dx*(t+d),a.y+a.dy*(t+d),a.dx,a.dy,s,0,13);if(q){put(q,o);break;}}});
   const std=(L,t,side)=>L.forEach(p=>put(verge(p[0],p[1],p[2],p[3],side||1),{t,dx:p[2],dy:p[3],v:p[4]}));
   std(SIGNS.stop.map(p=>[p[0]-p[2]*1,p[1]-p[3]*1,p[2],p[3]]),'stop');std(SIGNS.give,'give');std(SIGNS.rbt.map(p=>[p[0]-p[2]*9,p[1]-p[3]*9,p[2],p[3]]),'rbt');std(SIGNS.speed,'speed');
-  // painted stop lines: middle, direction and width
-  const lines=app.map(a=>[a.e,a.u]).concat(RT.E.flatMap(e=>(e.gate||[]).filter(g=>g[1]==='stop').map(g=>[e,g[0]]))).map(([e,u])=>{const a=lanePt(e,u,0),b=lanePt(e,u,e.lanes.length-1);return{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,dx:e.dx,dy:e.dy,w:Math.hypot(a[0]-b[0],a[1]-b[1])+3};}).filter(l=>!rtDeckAt(l.x,l.y)&&!onWater(l.x,l.y));
-  return{app,sites,state,stops,verge,posts,put,lines};
+  // painted stop lines, at the lights, stop signs and level crossing: middle, direction and width
+  const lines=app.map(a=>[a.e,a.u]).concat(RT.E.flatMap(e=>(e.gate||[]).filter(g=>g[1]==='stop').map(g=>[e,g[0]]))).concat(RT.E.flatMap(e=>{const a=RT.nodes[e.a],X=TRAINS.XC,u=(X.x-a[0])*e.dx+(X.y-a[1])*e.dy,d=Math.abs((X.x-a[0])*e.dy-(X.y-a[1])*e.dx);return d<6&&u>13&&u-13<e.len?[[e,u-13]]:[];})).map(([e,u])=>{const a=lanePt(e,u,0),b=lanePt(e,u,e.lanes.length-1);return{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,dx:e.dx,dy:e.dy,w:Math.hypot(a[0]-b[0],a[1]-b[1])+3};}).filter(l=>!rtDeckAt(l.x,l.y)&&!onWater(l.x,l.y));
+  return{app,inner,sites,state,stops,verge,posts,put,lines};
 })();
 /* Direction signs. Text: [the junction ahead x, y], [a point back along the road x, y], colour, rows. Row: [arrow, main text, white street plate, State Route or Tourist Drive number].
    real: worded as in photographs of the actual sign. The others are composed from the published route numbers and destinations of each road. */
@@ -2425,6 +2439,8 @@ function updateRoadTraffic(dt){
   }
   for(let i=RTV.length-1;i>=0;i--)if(RTV[i].dead){LV.free(RTV[i]);RTV.splice(i,1);}
 }
+/* map view: tail lights after dark, brake lights at any hour */
+const tails=(v,x,y,s,z,lit)=>{for(const k of[-s,s]){if(v.brake)box(x-.15,y+k-.3,.3,.6,z+.35,'#ff2a1a','#ff2a1a',false,z-.15);if(lit)lamp(x,y+k,z,v.brake?8:6,'red',v.brake?.95:.7);}};
 /* map view: a tractor and its trailers, each at its own angle */
 function drawArt(v){const lit=env.lights>.04;(v.pc||[]).slice().sort((a,b)=>depth(a[1],a[2])-depth(b[1],b[2])).forEach(p=>{const[k,x,y,a,x0,x1]=p,dk=v.road?rtDeckAt(x,y):null,z=dk?dk.z:0,W=v.W,by=y-W/2;
   withFrame(x,y,a,()=>{if(env.shA>.02&&!dk)shadowRect(x+x0,by,x1-x0,W,4);const wh=q=>q.forEach(o=>box(x+o-.5,by-.1,1,W+.2,z+1,'#1d1f21','#111',false,z));
@@ -2432,7 +2448,7 @@ function drawArt(v){const lit=env.lights>.04;(v.pc||[]).slice().sort((a,b)=>dept
     else{const c=k==='dog'?v.fr2:v.fr;wh(k==='dog'?[2.5,1.25,-.75,-1.95,-3.05]:v.trl==='tipSemi'?[-6.5,-7.75,-9]:v.trl==='curtain'?[-8.2,-9.45,-10.7]:[-7.75,-9,-10.25]);box(x+x0,by+.1,x1-x0,W-.2,z+1.42,c,shade(c,.8),false,z+1.05);
       if(v.trl==='curtain')box(x+x0+.1,by,x1-x0+.2,W,z+4.2,'#e4e7e8',v.col,false,z+1.3);else if(v.trl==='tipSemi')box(x+x0+.1,by,x1-x0,W,z+3.15,'#59616a',v.col,false,z+1.4);
       (v.loaded?[['trl',-5.15,12.19,v.box]]:v.load).forEach(l=>{if(l[0]===k)box(x+l[1]-l[2]/2,by+.05,l[2],W-.1,z+4.02,shade(l[3],1.12),l[3],false,z+1.43);});
-      if(lit&&(k==='dog'||!v.dog)){lamp(x+x0,y-.9,z+1,6,'red',.7);lamp(x+x0,y+.9,z+1,6,'red',.7);}}});});}
+      if(k==='dog'||!v.dog)tails(v,x+x0,y,.9,z+1,lit);}});});}
 const tank0=(x,y,z)=>{for(const s of[-1,1])box(x+1.5,y+s*1.02-.28,1.2,.56,z+1.1,'#c9ced2','#aab1b6',false,z+.5);};
 function drawRoadVeh(v){if(v.t==='semi')return drawArt(v);
   const x=v.px,y=v.py,dk=rtDeckAt(x,y),z=dk?dk.z:0,L=v.L,W=v.W,lit=env.lights>.04;
@@ -2440,10 +2456,12 @@ function drawRoadVeh(v){if(v.t==='semi')return drawArt(v);
     const bx=x-L/2,by=y-W/2;
     if(env.shA>.02&&!dk)shadowRect(bx,by,L,W,4);
     const wh=(ox,len)=>{box(x+ox-len/2,by-.15,len,W+.3,z+1.1,'#1d1f21','#111',false,z);};
-    if(v.t==='car'){wh(-L*.27,1.8);wh(L*.27,1.8);box(bx,by,L,W,z+2.2,v.col,v.col,false,z+.5);box(x-L*.22,by+.35,L*.46,W-.7,z+3.5,'#2c3946','#2c3946',false,z+2.2);}
+    if(v.t==='moto'){box(x-1,y-.12,2,.24,z+.7,'#1d1f21','#111',false,z);box(x-.5,y-.2,1,.4,z+1.1,v.col,v.col,false,z+.6);box(x-.35,y-.3,.45,.6,z+1.8,'#2a3038','#23282e',false,z+1);}
+    else if(v.t==='car'){wh(-L*.27,1.8);wh(L*.27,1.8);box(bx,by,L,W,z+2.2,v.col,v.col,false,z+.5);box(x-L*.22,by+.35,L*.46,W-.7,z+3.5,'#2c3946','#2c3946',false,z+2.2);}
     else if(v.t==='van'){wh(-L*.27,1.8);wh(L*.27,1.8);box(bx,by,L,W,z+3.6,v.col,v.col,false,z+.5);box(x+L*.18,by+.3,L*.3,W-.6,z+3.2,'#2c3946','#2c3946',false,z+2);}
     else if(v.t==='truck'){wh(-L*.3,2);wh(L*.32,2);box(bx,by,L*.3,W,z+4,v.col,v.col,false,z+.6);box(bx+L*.3+.4,by,L*.7-.4,W,z+5.6,'#d9dde0','#aab1b6',false,z+1);}
-    if(lit){const f=x+L/2,s=W*.32;lamp(f,y-s,z+1.6,13,'warm',.8);lamp(f,y+s,z+1.6,13,'warm',.8);lamp(x-L/2,y-s,z+1.6,6,'red',.7);lamp(x-L/2,y+s,z+1.6,6,'red',.7);}
+    if(lit){const f=x+L/2,s=W*.32;lamp(f,y-s,z+1.6,13,'warm',.8);lamp(f,y+s,z+1.6,13,'warm',.8);}
+    tails(v,x-L/2,y,W*.32,z+1.6,lit);
   });}
 const rtVis=v=>v.px>VIS[0]&&v.px<VIS[2]&&v.py>VIS[1]&&v.py<VIS[3]&&!rtHidden(v.px,v.py,rtDeckAt(v.px,v.py)?.z||0);
 function addRoadTraffic(add){RTV.forEach(v=>{if(v.px===undefined||!rtVis(v))return;const dk=rtDeckAt(v.px,v.py);
@@ -2522,7 +2540,7 @@ function drawBus(v){const lit=env.lights>.04;
     for(const w of front&&rear?[-3.6,3.9]:front?[7.8,1.6]:[-4.6])box(x+w-.55,by-.12,1.1,W+.24,z+1.1,'#1d1f21','#111',false,z);
     box(bx,by,L,W,z+1.45,BUSC.body,BUSC.body,false,z+.35);box(bx-.02,by-.02,L+.04,W+.04,z+1.72,BUSC.green,BUSC.green,false,z+1.45);box(bx+.03,by+.03,L-.06,W-.06,z+2.95,BUSC.glass,BUSC.glass,false,z+1.72);box(bx,by,L,W,z+3.4,BUSC.roof,BUSC.body,false,z+2.95);
     if(front)box(x+x1-6.4,by+.5,3.6,W-1,z+3.8,BUSC.roof,BUSC.body,false,z+3.4);if(rear)box(bx+.5,by+.5,2.6,W-1,z+3.75,BUSC.roof,BUSC.body,false,z+3.4);
-    if(lit){if(front){lamp(x+x1,y-.9,z+1,12,'warm',.8);lamp(x+x1,y+.9,z+1,12,'warm',.8);}if(rear){lamp(bx,y-1,z+1.2,6,'red',.7);lamp(bx,y+1,z+1.2,6,'red',.7);}}});};
+    if(lit){if(front){lamp(x+x1,y-.9,z+1,12,'warm',.8);lamp(x+x1,y+.9,z+1,12,'warm',.8);}}if(rear)tails(v,bx,y,1,z+1.2,lit);});};
   if(v.ty==='art'){part(v.jx,v.jy,v.ang2,-8,-.4,false,true);part(v.jx,v.jy,v.ang,-.2,11.8,true,false);}else part(v.px,v.py,v.ang,-7,7,true,true);}
 function addBuses(add){BUSV.forEach(v=>{if(!rtVis(v))return;const dk=rtDeckAt(v.px,v.py);if(dk)add(3,depth(dk.b.cx,dk.b.cy)+.5,()=>drawBus(v));else add(lay(v.px,v.py),depth(v.px,v.py),()=>drawBus(v));});}
 function labelBus(v){const sel=v===selected;if(!sel&&cam.z<(window.R3D?1.5:.9))return;const dk=rtDeckAt(v.px,v.py),q=P(v.px,v.py,(dk?dk.z:0)+6),s=sel?v.trip.h[0]+' '+v.trip.h[1]:v.trip.h[0];ctx.font='600 11px "JetBrains Mono",ui-monospace,monospace';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(8,16,22,.85)';ctx.strokeText(s,q[0],q[1]);ctx.fillStyle=sel?'#ffd166':'#d7f26a';ctx.fillText(s,q[0],q[1]);}
