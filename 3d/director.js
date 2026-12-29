@@ -8,7 +8,7 @@ const LENS=32,TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,
 
 // name, x, y, height looked at, size to fit in the view (m), lowest pitch (degrees)
 const LANDMARKS=[
-  ['Fremantle Town Hall',114,878,15,52,13],['Fremantle Markets',78,1111,5,85,20],['The Cappuccino Strip',-22,985,2,62,24],['High Street Mall',50,811,2,58,24],['FOMO and Kings Square',165,915,3,90,26],['Henderson Street Mall, Fremantle Markets',60,1067,2,58,30],['Fremantle Oval',156,1259,2,150,18],
+  ['Fremantle Town Hall',114,878,15,52,13],['Fremantle Markets',78,1111,5,85,20],['The Cappuccino Strip',-22,985,2,62,24],["Gino's corner, Cappuccino Strip",-40,905,2,40,34],['High Street Mall',50,811,2,58,24],['FOMO and Kings Square',165,915,3,90,26],['Henderson Street Mall, Fremantle Markets',60,1067,2,58,30],['Fremantle Oval',156,1259,2,150,18],
   ['Fremantle Prison',401,1336,8,170,18],['Port Beach',1545,-722,1,110,18],['Bathers Beach',-588,642,1,110,20],
   ['J Shed studios, Bathers Beach',-466,471,3,46,13],['Round House, Arthur Head',-443,528,7,66,14],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
   ['WA Shipwrecks Museum',-452,697,6,75,16],['Fremantle Ports building',-275,408,20,95,10],['Fremantle station',290,508,5,140,14],
@@ -124,6 +124,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     ()=>{const L=CRAFT.filter(c=>c.v>3&&c.x>-150&&c.x<2700),q=L.filter(c=>c.kind!=='pwc');return pick(few(q.length&&Math.random()<.6?q:L).map(c=>chase(c.kind==='pwc'?'Jet ski off Port Beach':c.name+' off Port Beach and Leighton',()=>CRAFT.includes(c)&&c.x>-240&&c.x<2950?{x:c.x,y:c.y,h:1.2,a:c.a,v:c.v*simSpeed}:null,15,9,TRAIL,'Chase',0)));},
     ()=>{const f=a=>()=>AIR.includes(a)&&a.x>-2600&&a.x<3000&&a.y>-1900&&a.y<1900?{x:a.x,y:a.y,h:a.z+2,a:a.a,v:a.v*simSpeed}:null,L=AIR.filter(a=>a.z>20),r=L.includes(rescue)&&Math.random()<.6?[rescue]:few(L,3);return pick(r.map(a=>chase(a.name,f(a),a.len*3.4,9,TRAIL,'Chase',0)));},
     ()=>wild(),
+    ()=>{const o=DRONE.o,p=o.pilot;if(!DRONE.up)return null;return Math.random()<.35?orbit('Flying a drone from the beach',{x:p.x,y:p.y,h:1.2},9,9,null,'Orbit',0):pick([chase('Drone over the beach near Leighton',()=>DRONE.up?{x:o.x,y:o.y,h:o.z,a:o.a,v:o.v*simSpeed}:null,4.5,14,[[14,52],[150,105],[60,18]],'Chase',0)]);},
     ()=>pick(few(trucks).map(k=>chase('Port truck',()=>trucks.includes(k)?{x:k.x,y:k.y,h:2.5,a:Math.atan2(k.dy,k.dx),v:4}:null,32,14,TRAIL))),
     ()=>pick(few(RTV.filter(v=>(v.t==='car'||v.t==='van')&&v.v>5)).map(v=>chase('Traffic in Fremantle',road(v,1.5,()=>RTV),21,15,TRAIL)))];
   /* ---------- a whale or a shark: the auto camera drops what it is doing and follows until it has gone; at any other time a button offers the view ---------- */
@@ -209,7 +210,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     let y0=cam.yaw,c0=9;for(let i=0;i<24;i++){const a=cam.yaw+(i%2?1:-1)*Math.ceil(i/2)*15*D,c=see(q,a,p,d,l[4]*.55)-p+Math.ceil(i/2)*.012;if(c<c0){c0=c;y0=a;}} // start from the nearest side with a clear, low view
     return{name:l[0],note:'Orbit',at:()=>q,size:l[4]*1.1,skip:l[4]*.55,p0:l[5]*D,p1:l[5]*D,k0:1,k1:1,o0:y0,o1:y0,spin:calm?0:TAU/80,spun:0};}
   function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
-  function hold(id,kind){drop();on=false;idle=null;fly=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():LAPS[id]?circle(LAPS[id]):id==='sea'?beast(kind)||still('entrance'):/^(tug|pilot)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=null;shot.hold=q;
+  function hold(id,kind){drop();on=false;idle=null;fly=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():LAPS[id]?circle(LAPS[id]):id==='sea'?beast(kind)||still('entrance'):/^(tug|pilot)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=shot.ride=null;shot.hold=q;
     if(calm){from=null;fade=1;}else{from={...cam,h:cam.hk?cam.h:null};ft=0;fade=0;}show();}
 
   /* ---------- running order ---------- */
@@ -220,22 +221,36 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     hers=false;let k=ORDER[turn++%ORDER.length];if(k==='ship'&&ships.some(sailing))k=ORDER[turn++%ORDER.length];if(k==='ship')hers=true;return go(k);}
   const isCut=s=>{const q=s.at(0);return!(q&&Math.hypot(q.x-cam.x,q.y-cam.y)<450&&fit(s.size)*zoomOf(s,0)<900);};
   // the views shown so far, so the visitor can step back through them and forward again
-  const hist=[];let hi=-1;const alive=s=>{const q=s.at(0);return q&&isFinite(q.x);},fresh=s=>{s.gone=false;s.clk=0;s.hold=s.pitch=null;return s;};
+  const hist=[];let hi=-1;const alive=s=>{const q=s.at(0);return q&&isFinite(q.x);},fresh=s=>{s.gone=false;s.clk=0;s.hold=s.pitch=s.ride=null;return s;};
   function ahead(){while(hi<hist.length-1){const s=hist[++hi];if(alive(s))return fresh(s);}const s=plan();hist.push(s);if(hist.length>40)hist.shift();hi=hist.length-1;return s;}
   function drop(){if(up){up=null;hi--;}} // the next view is lined up just before it is needed: put it back
   function back(){drop();let k=hi-1;while(k>=0&&!alive(hist[k]))k--;if(k>=0)hi=k;if(hi<0||!alive(hist[hi]))return ahead();return fresh(hist[hi]);}
-  function begin(to){if(to)up=null;const s=to||up||ahead(),q=s.at(0),was=shot;up=null;shot=s;t=0;s.head=q?q.a||0:0;s.pitch=null;s.hold=null;
+  function begin(to){if(to)up=null;const s=to||up||ahead(),q=s.at(0),was=shot;up=null;shot=s;t=0;s.head=q?q.a||0:0;s.pitch=s.ride=null;s.hold=null;
     const k=pose(s,q||{x:0,y:0,h:0},0,s.head);from=null;
     if(!was||!isCut(s)){from={...cam,h:cam.hk?cam.h:null};ft=0;fade=0;}else fade=1; // near by: fly there; further off: dip to dark and cut
     show();}
+  /* ---------- keeping a chase shot steady ---------- */
+  // one step of a spring that settles without bouncing: o[k] is the value, o[k+'v'] its speed; tv is the speed of the target, so nothing trails behind at a steady pace
+  const spring=(o,k,to,tv,w,dt)=>{const v=k+'v';o[v]=((o[v]||0)+dt*(w*w*(to-o[k])+2*w*tv))/(1+2*w*dt+w*w*dt*dt);o[k]+=o[v]*dt;};
+  // the camera rides on this point rather than on the vehicle itself, so a hard stop, a kink in a lane or a step on to a bridge moves the vehicle in the picture and not the whole picture
+  function ride(s,q,dt){const r=s.ride;if(!r||Math.hypot(q.x-r.x,q.y-r.y)>60){s.ride={x:q.x,y:q.y,h:q.h,lx:q.x,ly:q.y,lh:q.h,head:s.head,n:0};return q;}
+    if(dt>0){const top=60*Math.max(1,simSpeed),vx=clamp((q.x-r.lx)/dt,-top,top),vy=clamp((q.y-r.ly)/dt,-top,top),vh=clamp((q.h-r.lh)/dt,-top/12,top/12); // faster than any vehicle is a step, to be eased over
+      r.lx=q.x;r.ly=q.y;r.lh=q.h;
+      if(!r.n++){r.xv=vx;r.yv=vy;r.hv=vh;r.x=q.x;r.y=q.y;r.h=q.h;}else{spring(r,'x',q.x,vx,4,dt);spring(r,'y',q.y,vy,4,dt);spring(r,'h',q.h,vh,3,dt);}
+      spring(r,'head',r.head+wrap((q.a||0)-r.head),0,2,dt);s.head=r.head;}
+    return{...q,x:r.x,y:r.y,h:r.h};}
+  // rise in good time for something in the way, and stay up until the view has been clear for a second, so the camera does not bob between one building and the next
+  function rise(s,p,dt){if(s.pitch===null){s.pitch=s.top=p;s.pitchv=s.low=0;return;}
+    if(p>=s.top){s.top=p;s.low=0;}else if((s.low+=dt)>1)s.top+=(p-s.top)*(1-Math.exp(-dt/1.2));
+    spring(s,'pitch',s.top,0,3.6+10*Math.max(0,s.top-s.pitch),dt);} // the more there is to clear, the quicker it goes up
   function apply(dt){
     const s=shot,u=held?0:Math.min(1,t/every);let q=s.at(u);if(!q||!isFinite(q.x)){if(s.hold&&t<every-.4&&!s.gone){s.gone=true;t=every-.4;}q=s.hold;if(!q){begin();return;}}s.hold=q;
-    if(s.follow)s.head+=wrap((q.a||0)-s.head)*(1-Math.exp(-dt/(s.path?.2:.9)));
+    if(s.follow)if(s.path)s.head+=wrap((q.a||0)-s.head)*(1-Math.exp(-dt/.2));else q=ride(s,q,dt);
     const k=s.eye?s.look(dt):pose(s,q,u,s.head);if(s.eye)q=k.q;if(s.spin&&!from)s.spun+=s.spin*dt;if(s.lap)s.lap(dt);if(s.title){const n=s.title();if(n!==s.name){s.name=n;show();}}if(s.spun)k.yaw+=s.spun;let d=k.d;if(s.wide){const c={...cam};mine=true;fitRaw();mine=false;d=H/(2*TAN*S0*cam.z)*zoomOf(s,u);Object.assign(cam,c);}
     // look along the way as well, so the camera has risen before a building gets in between
     let p=s.fixed?k.p:see(q,k.yaw,k.p,d,s.skip);if(s.follow&&q.v)p=Math.max(p,see({x:q.x+Math.cos(q.a)*q.v,y:q.y+Math.sin(q.a)*q.v,h:q.h},k.yaw,k.p,d,s.skip));
     if(s.pull){const r=s.pull(q,k,d,p,dt);q=r.q;k.yaw=r.yaw;d=r.d;p=r.p;}
-    s.pitch=s.pitch===null||s.eye?p:s.pitch+(p-s.pitch)*(1-Math.exp(-dt/(p>s.pitch?.45:1.6)));
+    if(s.eye)s.pitch=p;else rise(s,p,dt);
     const to={x:q.x,y:q.y,z:H/(2*TAN*S0*d),yaw:k.yaw,pitch:s.pitch,h:GY+q.h,fov:s.eye?s.lens():LENS};
     if(from){ft+=dt/(held?1.5:2.4);if(ft>=1)from=null;else{const e=sm(ft),b=Math.sin(Math.PI*e),h0=from.h===null?GY+Math.min(16,H/(2*TAN*S0*from.z)*.09)*(1-Math.sin(from.pitch)):from.h;
       to.x=mix(from.x,to.x,e);to.y=mix(from.y,to.y,e);to.z=from.z*Math.pow(to.z/from.z,e)*(1-.3*b);to.yaw=from.yaw+wrap(to.yaw-from.yaw)*e;to.pitch=mix(from.pitch,to.pitch,e)+.12*b;to.h=mix(h0,to.h,e);to.fov=mix(from.fov||LENS,to.fov,e);}}
@@ -296,8 +311,10 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   let was=performance.now(),ready=0;
   return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,see,LANDMARKS,ROUTES,
     // for screenshots and checks: hold one view at a point u (0 to 1) of its run
-    pose(s,u){on=true;held=null;shot=s;from=null;fade=0;t=u*every;s.clk=t;const q=s.at(u);s.head=q.a||0;s.pitch=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
-    tick(){const now=performance.now(),dt=Math.min(.25,(now-was)/1000);was=now;for(const c of cranes)c.slow=held==='crane'&&shot&&shot.crane===c?4:1;if(ready<2){if(++ready===2)H0=heights();return;}
+    pose(s,u){on=true;held=null;shot=s;from=null;fade=0;t=u*every;s.clk=t;const q=s.at(u);s.head=q.a||0;s.pitch=s.ride=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
+    // step: the time the simulation has just moved on by. The camera has to use the same, or it slips against what it follows
+    get close(){return !!(shot&&(on||held)&&shot.follow&&!shot.path&&shot.size<120);},
+    tick(step){const now=performance.now(),dt=step===undefined?Math.min(.25,(now-was)/1000):step;was=now;for(const c of cranes)c.slow=held==='crane'&&shot&&shot.crane===c?4:1;if(ready<2){if(++ready===2)H0=heights();return;}
       watch();
       if(held==='sea'&&shot&&!alive(shot)){if(about())hold('sea');else stop(false);}
       if(held){if(!shot||(held==='ship'||held==='bridge')&&(target()!==key.s||stage(key.s)!==key.g))hold(held);if((held==='tug'||held==='tugdeck')&&tugNow()!==key.s)hold(held);if(held==='dock'||held==='crane'){const s=worker();if(s!==key.s)hold(held);else if(s&&s.mode!==key.g){key.g=s.mode;shot.name=job(s);show();}}apply(dt);fade=Math.max(0,fade-dt/.45);return;}

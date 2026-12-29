@@ -1,7 +1,7 @@
 ---
 title: Headlights, brake lights and traffic lights in their mapped places
 date: 2026-12-29
-time: 19:04
+time: 19:29
 type: feature
 category: Roads & Traffic
 summary: Every vehicle now has headlights after dark and brake lights day and night, and the traffic lights have moved to their mapped stop lines.
