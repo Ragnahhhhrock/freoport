@@ -30,23 +30,18 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     const y=house(k,w,L0+27,H,W-7,11,W+.4,nd);
     k.box(L0+15,H,0,10,6.4,15,'#eceff0').box(L0+15,H+6.4,0,7.4,11,8,s.fun).box(L0+15,H+17.4,0,7.5,2,8.1,'#23282c').box(L0+15,H+12,0,7.46,2,8.06,'#f3f4f4');for(const[a,b,r]of[[-1.6,-1.8,.6],[1,1.6,.5],[-1.4,1.4,.34]])k.cyl(L0+15+a,H+19.2,b,r,2.2,'#2b3034',r,10);
     for(const e of[-1,1])lifeboat(k,L0+27,H+8,e*(W/2-1.4),e);
-    const list=[],rows=Math.floor((W-.8)/2.52),x0=L0+39,n=Math.floor((L/2-26-x0)/14.4);
-    for(let i=0;i<n;i++){const x=x0+i*14.4+6.2,lim=h.w(Math.min(1,(x+7-L0)/L))-.4;k.box(x,H-.1,0,12.7,1.8,lim*2-.6,'#8b4a3f');for(let q=-lim+2;q<lim-1;q+=5)k.box(x,H+1.7,q,12.7,.12,.3,'#733a31');
-      for(let r=0;r<rows;r++){const z=(r-(rows-1)/2)*2.52;if(Math.abs(z)+1.25>lim)continue;const t=Math.max(1,Math.min(6,Math.round(3.6+1.5*Math.sin(i*1.9+r*.3)+rnd()*1.3)));for(let q=0;q<t;q++)list.push({x,y:H+1.75+q*2.62+1.3,z,q,o:rnd(),i,r});}
+    // the boxes stand where the organiser's stow plan has them (PORT.stow in port.js)
+    const S=PORT.stow(s),x0=L0+39,n=S.bays.length;
+    for(const{x,lim}of S.bays){k.box(x,H-.1,0,12.7,1.8,lim*2-.6,'#8b4a3f');for(let q=-lim+2;q<lim-1;q+=5)k.box(x,H+1.7,q,12.7,.12,.3,'#733a31');
       const lx=x+7.2;for(let z=-lim+.6;z<=lim-.5;z+=(2*lim-1.2)/6)k.box(lx,H,z,.4,8.6,.4,'#b2babd');for(const yy of[4.4,8.6])k.box(lx,H+yy,0,.9,.18,lim*2-1,'#bcc4c7');for(const yy of[5.4,9.5])for(const q of[-.42,.42])k.box(lx+q,H+yy,0,.05,.05,lim*2-1,'#d4dadc');}
     const bx=L/2-17,by=h.y(.93);k.box(bx-4,by-1.4,0,.45,4.4,h.w(.91)*1.7,'#e3e7e9');winch(k,bx+1,by-.7,-3);winch(k,bx+1,by-.7,3);k.beam([bx+7,by,0],[bx+7,by+12,0],.6,'#eef0f0').beam([bx+7,by+9.6,-1.6],[bx+7,by+9.6,1.6],.25,'#eef0f0');for(const z of[-8,0,8])winch(k,L0+4,H,z);
     for(const e of[-1,1])k.beam([bx+4,H*.86,e*(h.w(.93)*.86+.3)],[bx+4,H*.5,e*(h.w(.93)*.68+.4)],.5,'#22262a',1.6);
     rails(k,L,W,H,h,L0+1,L0+38);rails(k,L,W,H,h,L/2-24,L/2-4,4);
     g.add(k.mesh(),w.mesh(winMat));nameBoard(g,s.d&&s.d.name,L,W,H);
-    // every box keeps its place. The cranes lift them off one at a time and put others in the spaces. st[bay][row] lists the boxes in a stack from the bottom up
-    const st=[],n0=list.length;list.forEach((o,k)=>{const b=st[o.i]||(st[o.i]=[]);(b[o.r]||(b[o.r]={x:o.x,z:o.z,b:[]})).b.push(k);});for(let k=0;k<60;k++)list.push({x:0,y:0,z:0});
-    const c=cargo(list),D=new THREE.Object3D(),none=new THREE.Matrix4().makeScale(0,0,0),spare=[],box=[];g.add(c);for(let k=n0;k<n0+60;k++){c.setMatrixAt(k,none);spare.push(k);}
-    const at=q=>H+1.75+q*2.62+1.3,cols=v=>(st[v.bi]||[]).filter(Boolean),rk=q=>q.z*Math.cos(s.a||0); // rows nearest the wharf first
-    s.deck={
-      top(v){const L=cols(v).filter(q=>q.b.length);if(!L.length)return null;L.sort((p,q)=>q.b.length-p.b.length||rk(p)-rk(q));const q=L[0];return{q,z:q.z,x:q.x,y:at(q.b.length-1)};},
-      free(v){const L=cols(v).filter(q=>q.b.length<6);if(!L.length)return null;L.sort((p,q)=>p.b.length-q.b.length||rk(q)-rk(p));const q=L[0];return{q,z:q.z,x:q.x,y:at(q.b.length)};},
-      take(o){const k=o.q.b.pop();if(k===undefined)return newBox();c.setMatrixAt(k,none);c.instanceMatrix.needsUpdate=true;spare.push(k);return box[k]||K.boxOf(c,k);},
-      put(o,bx){const k=spare.shift();if(k===undefined)return;D.position.set(o.x,o.y,o.z);D.scale.set(12.19,2.59,2.44);D.updateMatrix();c.setMatrixAt(k,D.matrix);K.boxStyle(c,k,bx.L,bx.c,bx.w);c.instanceMatrix.needsUpdate=c.instanceColor.needsUpdate=c.geometry.attributes.aRow.needsUpdate=true;box[k]=bx;o.q.b.push(k);}};
+    // every box keeps its place, six high at most. The cranes lift them off one at a time and put others in the places planned for them
+    const cols=S.bays.flatMap(v=>v.cols),at=new Map(cols.map((q,i)=>[q,i*6])),c=K.boxes(Math.max(1,cols.length*6)),D=new THREE.Object3D(),none=new THREE.Matrix4().makeScale(0,0,0);g.add(c);
+    const set=(q,t,b)=>{const i=at.get(q)+t;if(!b){c.setMatrixAt(i,none);return;}D.position.set(q.x,S.high(t),q.z);D.rotation.set(0,(q.i+t)%2?Math.PI:0,0);D.scale.set(12.19,2.59,2.44);D.updateMatrix();c.setMatrixAt(i,D.matrix);K.boxStyle(c,i,b.L,b.c,b.w);};
+    cols.forEach(q=>{for(let t=0;t<6;t++)set(q,t,q.st[t]);});S.on=(q,t,b)=>{set(q,t,b);c.instanceMatrix.needsUpdate=c.instanceColor.needsUpdate=c.geometry.attributes.aRow.needsUpdate=true;};
     const lamps=[[L0+27,y+12,0,5,'red',1],[L/2-10,by+11.5,0,6,'white',.9]];for(let i=0;i<7;i++)lamps.push([x0+i*(L-80)/6,H+9.6,W/2-1,5,'white',.55],[x0+i*(L-80)/6,H+9.6,-W/2+1,5,'white',.55]);
     return{g,lamps,update(){}};}
   function carCarrier(s,L,W){const g=new THREE.Group(),k=new Kit(),w=new Kit(),H=13.5,L0=-L/2;hull(k,L,W,H,{col:s.hull,deck:'#c5ccd0',full:.8,line:0});const len=L-15,cx=-3.5,st=s.fun;

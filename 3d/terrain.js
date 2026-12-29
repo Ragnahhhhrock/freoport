@@ -4,7 +4,7 @@
    - settle(scene, moving): run once when everything fixed has been built. Ground, roads and paint are cut along the grid and bent over it; objects are raised, and flat ones tilted.
    - anything with userData.fixed, and anything on a bridge deck, keeps the height it was built at. Moving things ask lift() for themselves (roadPos in r3d.js, crowd in people.js).
    Port, railway, shore and water have a lift of 0. */
-import {GRID as g} from './terrain-data.js?v=2';
+import {GRID as g} from './terrain-data.js?v=4';
 const C=g.c,NX=g.nx,NY=g.ny,H=new Float32Array(NX*NY),GX=new Float32Array(NX*NY),GZ=new Float32Array(NX*NY);
 {const s=atob(g.d);for(let j=0;j<NY;j++){let v=0;for(let i=0;i<NX;i++){v+=s.charCodeAt(j*NX+i)<<24>>24;H[j*NX+i]=v/10;}}
  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i,a=Math.max(0,i-1),b=Math.min(NX-1,i+1),c=Math.max(0,j-1),d=Math.min(NY-1,j+1);GX[k]=(H[j*NX+b]-H[j*NX+a])/((b-a)*C);GZ[k]=(H[d*NX+i]-H[c*NX+i])/((d-c)*C);}}

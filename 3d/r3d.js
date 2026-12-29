@@ -3,27 +3,27 @@
    Units are metres. Model x = three x (upriver +), model y = three z (south +), height = three y. Ground is GY above the water. */
 import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
-import {makeTerrain,lift} from './terrain.js?v=2';
+import {makeTerrain,lift} from './terrain.js?v=4';
 import {makeKit} from './kit.js?v=9';
-import {makeStructures,setLandmarks} from './structures.js?v=31';
+import {makeStructures,setLandmarks} from './structures.js?v=32';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeRailway} from './railway.js?v=10';
-import {makeVessels,trolleyZ} from './vessels.js?v=23';
+import {makeVessels,trolleyZ} from './vessels.js?v=24';
 import {makeHarbourRail} from './harbourrail.js?v=1';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
-import {makeRoadSigns} from './roadsigns.js?v=5';
-import {makeTwoWheel} from './twowheel.js?v=4';
+import {makeRoadSigns} from './roadsigns.js?v=6';
+import {makeTwoWheel} from './twowheel.js?v=5';
 import {makeVehicleLights} from './vehiclelights.js?v=1';
-import {makeDirector} from './director.js?v=46';
-import {makeBusStops} from './busstops.js?v=8';
+import {makeDirector} from './director.js?v=47';
+import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
-import {makePeople} from './people.js?v=16';
-import {makeDining} from './dining.js?v=7';
+import {makePeople} from './people.js?v=18';
+import {makeDining} from './dining.js?v=9';
 import {makeFerryFolk} from './ferryfolk.js?v=2';
 import {makeDeckFolk} from './deckfolk.js?v=3';
-import {makeTowlines} from './towlines.js?v=2';
-import {makeLinework} from './linework.js?v=1';
+import {makeTowlines} from './towlines.js?v=3';
+import {makeLinework} from './linework.js?v=2';
 import {makeMoleFolk} from './molefolk.js?v=1';
 import {makeBeachCars,inBeachLots} from './beachcars.js?v=1';
 import {makeTruckPark,inTruckArea} from './truckstop.js?v=2';
@@ -41,7 +41,7 @@ async function boot(){
   if(!has3D()){location.replace('/map/');return new Promise(()=>{});}
   /* level of detail, picked on the loading screen (tools/3d/loader.js). high: everything. medium: the lighter counts phones get, and half the wild trees. low: no trees, shadows or moving sea, and a third of the parked cars.
      Files only some levels need are imported here, so the others never download them. */
-  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=3'),import('./ocean.js?v=4')];
+  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=4'),import('./ocean.js?v=4')];
   const [jb,bin]=await Promise.all(['data/harbour.json?v=18','data/landmarks.bin?v=5'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   const [{makeTrees}={},{makeOcean}={}]=await Promise.all(extra);
@@ -95,12 +95,11 @@ async function boot(){
   const afloat=(o,x,y,a,len,wid,k)=>{if(!ocean||!ocean.on){o.position.y=seaHeave(x,y,drawT,k,true);o.rotation.x=o.rotation.z=0;return;}const q=ocean.ride(x,y,a,len,wid);o.rotation.order='YZX';o.position.y=q.y;o.rotation.z=q.p;o.rotation.x=q.r;};let drawT=0;const atAnchor=[];
   await say(87,'Stacking the containers');
   const seaMat=S.seaMat,O=new THREE.Object3D(),Z0=new THREE.Matrix4().makeScale(0,0,0),col=new THREE.Color();
-  const TWO=YROW*YPL*3*2,CAP=Math.max(1,blocks.length*TWO),yard=K.boxes(CAP);let shadowDirty=true;
-  /* The stacks are kept by the simulation (bl.S in map/index.html); this only draws them. Every stack has room for three tiers of one 40 ft or two 20 ft boxes, and is drawn again when a carrier takes a box or sets one down. */
-  blocks.forEach((b,n)=>{const show=(i,s)=>{const L=b.S[i][s].b,x=rowX(b,i),z=placeY(b,s);for(let t=0;t<3;t++)for(let h=0;h<2;h++){const q=n*TWO+((i*YPL+s)*3+t)*2+h,o=L[t],g=o&&(o.length?o[h]:h?null:o);if(!g){yard.setMatrixAt(q,Z0);continue;}
-      O.position.set(x,GY+lev(t)+1.3,o.length?z+(h?3.06:-3.06):z);O.rotation.set(0,-g.a,0);O.scale.set(o.length?6.06:12.19,2.59,2.44);O.updateMatrix();yard.setMatrixAt(q,O.matrix);K.boxStyle(yard,q,g.L,g.c,g.w);}};
-    for(let i=0;i<YROW;i++)for(let s=0;s<YPL;s++)show(i,s);
-    b.show3=(i,s)=>{show(i,s);yard.instanceMatrix.needsUpdate=true;yard.instanceColor.needsUpdate=true;yard.geometry.attributes.aRow.needsUpdate=true;shadowDirty=true;};});
+  /* The port organiser (port.js) says which box is in which position; this draws it there. Boxes stand end-on to the wharf. A position holds one 40 ft box, or two 20 ft ones. */
+  const NP=PORT.cols.length*PORT.TIERS,yard=K.boxes(Math.max(1,NP*2)),yid=new Map(PORT.cols.map((q,i)=>[q,i*PORT.TIERS]));let shadowDirty=true;
+  const show=(q,t,b)=>{const i=(yid.get(q)+t)*2;for(const e of[0,1]){if(!b||e&&!b.b2){yard.setMatrixAt(i+e,Z0);continue;}const L=b.b2?6.06:12.19,g=e?b.b2:b;O.position.set(q.x,GY+.12+t*PORT.TH+1.3,q.y+(b.b2?(e?3.07:-3.07):0));O.rotation.set(0,-(b.a===undefined?Math.PI/2:b.a),0);O.scale.set(L,2.59,2.44);O.updateMatrix();yard.setMatrixAt(i+e,O.matrix);K.boxStyle(yard,i+e,g.L,g.c,g.w);}};
+  PORT.cols.forEach(q=>{for(let t=0;t<PORT.TIERS;t++)show(q,t,q.st[t]);});
+  PORT.onYard=(q,t,b)=>{show(q,t,b);yard.instanceMatrix.needsUpdate=true;yard.instanceColor.needsUpdate=true;yard.geometry.attributes.aRow.needsUpdate=true;shadowDirty=true;};
   scene.add(yard);
 
   /* ---------- moving things: pooled instances ---------- */
@@ -315,7 +314,7 @@ async function boot(){
       // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail
       if(frameNo>40&&!document.hidden){tacc+=dt;slow+=dt>.036?1:-.5;slow=Math.max(0,slow);if(slow>70){slow=0;if(ratio>.8){ratio=Math.max(.75,ratio*.8);size();R.render(scene,camera);}else if(!low&&sun.shadow.mapSize.x>1024){sun.shadow.mapSize.setScalar(sun.shadow.mapSize.x/2);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;}}}}};
   // landmark labels and menu entries
-  one('labels').v.push(['J SHED STUDIOS',-466,471,9]);
+  one('labels').v.push(['J SHED STUDIOS',-466,471,9],['SWAN HOTEL',1864,142,16],['RAILWAY HOTEL',1782,-104,12],['MOJOS',2042,-82,11],['NORTH FREMANTLE TOWN HALL',2106,-97,15]);
   LMK3D.labels.push(...one('labels').v);{const list=document.getElementById('lmlist'),last=list&&list.lastChild;if(last)one('labels').v.forEach(l=>{const d=document.createElement('div');d.className='mv';const b=document.createElement('b');b.textContent=l[0].toLowerCase().replace(/(^|[\s(+&-])([a-z])/g,(m,a,c)=>a+c.toUpperCase());d.appendChild(b);d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(l[1],l[2],2.6);};list.insertBefore(d,last);});}
   updView();
   await say(94,'Opening the harbour');if(!frameNo)R3D.frame(performance.now()/1000,0);LOAD.done(); // the bar stays up until the first picture is drawn

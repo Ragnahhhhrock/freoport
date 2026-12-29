@@ -3,7 +3,7 @@
    Ferries fill and empty with the boarding in ferryfolk.js. A cruise ship's passengers walk out of the Passenger Terminal and along its gangway; she does not sail until the gangway is clear (s.folk, read in map/index.html).
    Numbers of crew and passengers, and what they do, are estimates. */
 import {makeWalkers} from './walkers.js?v=1';
-import {stations,pilotAt} from './linework.js?v=1';
+import {stations,pilotAt} from './linework.js?v=2';
 export const GANG={x:676,up:6,shed:360.6,edge:351.6}; // cruise gangway: model x, height above the wharf, and the fixed part from the terminal to just short of the wharf edge
 export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
   const {walker,step,at,phase}=makeWalkers(),CAP=small?260:760,C=crowd(CAP),was=new Array(CAP).fill(null),P=new THREE.Vector3(),PI=Math.PI,q=[0,0,0],R=Math.random,share=small?.5:1;
