@@ -17,7 +17,8 @@ const LANDMARKS=[
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
   ['Fishing Boat Harbour',-520,985,4,210,14],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
   ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['Northport ferry terminal',-850,-572,4,120,13],
-  ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12]];
+  ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12],
+  ['Rous Head truck stop and Café Rous',668,-712,4,80,16],['Truck Marshalling Area, Rous Head',560,-785,2,180,22]];
 
 // roaming routes: name, start, middle, end, camera distance, pitch, swing away from straight behind (degrees, start and end)
 const ROUTES=[
