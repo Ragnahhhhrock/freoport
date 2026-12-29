@@ -17,10 +17,10 @@ const [N,hour,speed]=[+(process.argv[2]||60),+(process.argv[3]||11),+(process.ar
    const cast=(s,q,L)=>{const v=q.clone().sub(s),n=v.length();if(n<.02)return[];rc.set(s,v.multiplyScalar(1/n));rc.near=0;rc.far=n;return rc.intersectObjects(L,false);},rootOf=m=>{while(m.parent&&m.parent!==R3D.scene)m=m.parent;return m;};
    let found=null;for(const back of[0,1])for(const h of back?cast(e,o,M):cast(o,e,M)){if(found)break;const r=rootOf(h.object),w=WAS.get(r),k=w?o.clone().applyMatrix4(w.clone().invert()).applyMatrix4(r.matrixWorld):o;if(!w||k.distanceTo(o)<.001||(back?cast(e,k,[h.object]):cast(k,e,[h.object])).length)found={at:h.point.toArray().map(Math.round),mesh:M.indexOf(h.object)};}
    return found;};window.WAS=new Map();window.MARK=()=>R3D.scene.children.forEach(r=>WAS.set(r,r.matrixWorld.clone()));},{hour,speed});
- const ids=await p.evaluate(()=>[...document.querySelectorAll('#camRow button')].map(b=>b.textContent));const through=[],times=[];let top=0;
- for(let i=0;i<N;i++){const r=await p.evaluate(({i,n})=>{const row=document.querySelectorAll('#camRow button'),D=DIRECTOR,mode=i%(n*3)<n?'next':i%(n*3)<2*n?'jump':'tour',from=D.shot&&(D.held||D.shot.name);
+ const ids=await p.evaluate(()=>[...document.querySelectorAll('#camMenu button')].map(b=>b.textContent));const through=[],times=[];let top=0;
+ for(let i=0;i<N;i++){const r=await p.evaluate(({i,n})=>{const row=document.querySelectorAll('#camMenu button'),D=DIRECTOR,mode=i%(n*3)<n?'next':i%(n*3)<2*n?'jump':'tour',from=D.shot&&(D.held||D.shot.name);
     if(mode==='next'){if(!D.held)row[0].click();document.querySelector('#camPlay .nx').click();}else if(mode==='jump')row[Math.floor(Math.random()*n)].click();else{if(!D.on)D.start();STEP(.05);STEP(.05);document.querySelector('#camPlay '+(i%4===3?'.pv':'.nx')).click();}
-    const out=[],eye=()=>R3D.camera.position.toArray();let a=eye(),t=0,hi=0,steep=0,dark=D.fade>.9;STEP(.05);let f=D.flight;if(D.fade>.6)a=eye();MARK();
+    const out=[],eye=()=>R3D.camera.position.toArray();MARK();let a=eye(),t=0,hi=0,steep=0,dark=D.fade>.9;STEP(.05);let f=D.flight;if(D.fade>.6){a=eye();MARK();}
     for(let k=0;k<160&&D.flight;k++){STEP(.05);t+=.05;const e=eye();hi=Math.max(hi,e[1]);if(k%2||!D.flight){if(D.fade<.6||D.flight){const h=HIT(a,e);if(h&&!(D.fade>.85))out.push({t:+t.toFixed(2),...h});}a=e;MARK();}}
     const to=D.held||D.shot&&D.shot.name;for(let k=0;k<20;k++)STEP(.05);return{mode,from,to,t:+t.toFixed(1),hi:Math.round(hi),out};},{i,n:ids.length});
   times.push(r.t);top=Math.max(top,r.hi);if(process.env.V)console.log(JSON.stringify(r));if(r.out.length)through.push(r);}

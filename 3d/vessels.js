@@ -1,7 +1,7 @@
 /* Ships, tugs, quay cranes and vehicles. Ship sizes and colours come from the page's vessel list; bow is +x. */
 import {makeRoadVehicles} from './roadvehicles.js?v=2';
-/* Where the trolley of a quay crane is, across the wharf. The row on the ship changes while the trolley is over the wharf: at the start of a cycle when loading, at .7 of one when unloading. */
-export function trolleyZ(c){const s=c.b.ship,row=((Math.floor(c.q+(s&&s.mode==='unload'?.3:0))*7919)%9)-4,t=c.tr;return t<=-8?QN+t-2:QN-10+((s?s.y:QN+18)+row*2.52-QN+10)*Math.min(1,(t+8)/42);}
+/* Where the trolley of a quay crane is, across the wharf. Over the ship it goes to the row of the box it is lifting, or of the space it is filling (c.slot, in the ship's own frame). */
+export function trolleyZ(c){const s=c.b.ship,t=c.tr;return t<=-8?QN+t-2:QN-10+((s?s.y+(c.slot?c.slot.z*Math.cos(s.a||0):0):QN+18)-QN+10)*Math.min(1,(t+8)/42);}
 export function makeVessels({THREE,K,GY,HB,V3}){
   const {M,Kit,vc,rnd,pick,glass,cargo,sign,lampMat,glow}=K,lp=(a,b,t)=>a+(b-a)*t;
   const winMat=M('#26343f',{roughness:.15,metalness:.4,emissive:'#ffd08a',emissiveIntensity:0});glow.push([winMat,1.5]);
@@ -32,15 +32,23 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     for(const e of[-1,1])lifeboat(k,L0+27,H+8,e*(W/2-1.4),e);
     const list=[],rows=Math.floor((W-.8)/2.52),x0=L0+39,n=Math.floor((L/2-26-x0)/14.4);
     for(let i=0;i<n;i++){const x=x0+i*14.4+6.2,lim=h.w(Math.min(1,(x+7-L0)/L))-.4;k.box(x,H-.1,0,12.7,1.8,lim*2-.6,'#8b4a3f');for(let q=-lim+2;q<lim-1;q+=5)k.box(x,H+1.7,q,12.7,.12,.3,'#733a31');
-      for(let r=0;r<rows;r++){const z=(r-(rows-1)/2)*2.52;if(Math.abs(z)+1.25>lim)continue;const t=Math.max(1,Math.min(6,Math.round(3.6+1.5*Math.sin(i*1.9+r*.3)+rnd()*1.3)));for(let q=0;q<t;q++)list.push({x,y:H+1.75+q*2.62+1.3,z,q,o:rnd()});}
+      for(let r=0;r<rows;r++){const z=(r-(rows-1)/2)*2.52;if(Math.abs(z)+1.25>lim)continue;const t=Math.max(1,Math.min(6,Math.round(3.6+1.5*Math.sin(i*1.9+r*.3)+rnd()*1.3)));for(let q=0;q<t;q++)list.push({x,y:H+1.75+q*2.62+1.3,z,q,o:rnd(),i,r});}
       const lx=x+7.2;for(let z=-lim+.6;z<=lim-.5;z+=(2*lim-1.2)/6)k.box(lx,H,z,.4,8.6,.4,'#b2babd');for(const yy of[4.4,8.6])k.box(lx,H+yy,0,.9,.18,lim*2-1,'#bcc4c7');for(const yy of[5.4,9.5])for(const q of[-.42,.42])k.box(lx+q,H+yy,0,.05,.05,lim*2-1,'#d4dadc');}
     const bx=L/2-17,by=h.y(.93);k.box(bx-4,by-1.4,0,.45,4.4,h.w(.91)*1.7,'#e3e7e9');winch(k,bx+1,by-.7,-3);winch(k,bx+1,by-.7,3);k.beam([bx+7,by,0],[bx+7,by+12,0],.6,'#eef0f0').beam([bx+7,by+9.6,-1.6],[bx+7,by+9.6,1.6],.25,'#eef0f0');for(const z of[-8,0,8])winch(k,L0+4,H,z);
     for(const e of[-1,1])k.beam([bx+4,H*.86,e*(h.w(.93)*.86+.3)],[bx+4,H*.5,e*(h.w(.93)*.68+.4)],.5,'#22262a',1.6);
     rails(k,L,W,H,h,L0+1,L0+38);rails(k,L,W,H,h,L/2-24,L/2-4,4);
     g.add(k.mesh(),w.mesh(winMat));nameBoard(g,s.d&&s.d.name,L,W,H);
-    // lowest tiers first, so that lowering the count takes boxes off the top as she discharges
-    list.sort((a,b)=>a.q-b.q||a.o-b.o);const c=cargo(list);g.add(c);const lamps=[[L0+27,y+12,0,5,'red',1],[L/2-10,by+11.5,0,6,'white',.9]];for(let i=0;i<7;i++)lamps.push([x0+i*(L-80)/6,H+9.6,W/2-1,5,'white',.55],[x0+i*(L-80)/6,H+9.6,-W/2+1,5,'white',.55]);
-    return{g,lamps,update(q){const m=Math.round(list.length*Math.min(1,q.load/.95));if(c.count!==m)c.count=m;}};}
+    // every box keeps its place. The cranes lift them off one at a time and put others in the spaces. st[bay][row] lists the boxes in a stack from the bottom up
+    const st=[],n0=list.length;list.forEach((o,k)=>{const b=st[o.i]||(st[o.i]=[]);(b[o.r]||(b[o.r]={x:o.x,z:o.z,b:[]})).b.push(k);});for(let k=0;k<60;k++)list.push({x:0,y:0,z:0});
+    const c=cargo(list),D=new THREE.Object3D(),none=new THREE.Matrix4().makeScale(0,0,0),spare=[],box=[];g.add(c);for(let k=n0;k<n0+60;k++){c.setMatrixAt(k,none);spare.push(k);}
+    const at=q=>H+1.75+q*2.62+1.3,cols=v=>(st[v.bi]||[]).filter(Boolean),rk=q=>q.z*Math.cos(s.a||0); // rows nearest the wharf first
+    s.deck={
+      top(v){const L=cols(v).filter(q=>q.b.length);if(!L.length)return null;L.sort((p,q)=>q.b.length-p.b.length||rk(p)-rk(q));const q=L[0];return{q,z:q.z,x:q.x,y:at(q.b.length-1)};},
+      free(v){const L=cols(v).filter(q=>q.b.length<6);if(!L.length)return null;L.sort((p,q)=>p.b.length-q.b.length||rk(q)-rk(p));const q=L[0];return{q,z:q.z,x:q.x,y:at(q.b.length)};},
+      take(o){const k=o.q.b.pop();if(k===undefined)return newBox();c.setMatrixAt(k,none);c.instanceMatrix.needsUpdate=true;spare.push(k);return box[k]||K.boxOf(c,k);},
+      put(o,bx){const k=spare.shift();if(k===undefined)return;D.position.set(o.x,o.y,o.z);D.scale.set(12.19,2.59,2.44);D.updateMatrix();c.setMatrixAt(k,D.matrix);K.boxStyle(c,k,bx.L,bx.c,bx.w);c.instanceMatrix.needsUpdate=c.instanceColor.needsUpdate=c.geometry.attributes.aRow.needsUpdate=true;box[k]=bx;o.q.b.push(k);}};
+    const lamps=[[L0+27,y+12,0,5,'red',1],[L/2-10,by+11.5,0,6,'white',.9]];for(let i=0;i<7;i++)lamps.push([x0+i*(L-80)/6,H+9.6,W/2-1,5,'white',.55],[x0+i*(L-80)/6,H+9.6,-W/2+1,5,'white',.55]);
+    return{g,lamps,update(){}};}
   function carCarrier(s,L,W){const g=new THREE.Group(),k=new Kit(),w=new Kit(),H=13.5,L0=-L/2;hull(k,L,W,H,{col:s.hull,deck:'#c5ccd0',full:.8,line:0});const len=L-15,cx=-3.5,st=s.fun;
     const sh=new THREE.Shape(),b=W/2-.05;sh.moveTo(-len/2,-b);sh.lineTo(len/2-16,-b);sh.quadraticCurveTo(len/2-2,-b+1,len/2+1,-4);sh.lineTo(len/2+1,4);sh.quadraticCurveTo(len/2-2,b-1,len/2-16,b);sh.lineTo(-len/2,b);k.add(new THREE.ExtrudeGeometry(sh,{depth:15.5,bevelEnabled:false,curveSegments:10}).rotateX(-Math.PI/2).translate(cx,H-.3,0),s.hull);
     for(const e of[-1,1]){k.box(cx-9,H+9.6,e*b,len-22,1.7,.14,st);for(let x=-len/2+7;x<len/2-18;x+=6.6){k.box(cx+x,H+2.2,e*b,2.6,1.1,.16,'#5e6a73').box(cx+x,H+6,e*b,2.6,.9,.16,'#6d7981');}for(let x=-len/2+16;x<len/2-18;x+=14)k.box(cx+x,H,e*b,.14,15.2,.1,'#d3d9db');k.box(-L*.12,4.5,e*(W/2-.1),8,5.4,.4,'#c9d0d3');}
@@ -152,8 +160,8 @@ export function makeVessels({THREE,K,GY,HB,V3}){
      Published size for the ZPMC units: about 104 m to the tip with the boom up, 50 m outreach, 18 m backreach. */
   const cg={};function craneParts(v){if(cg[v])return cg[v];const wht=v!=='org',C=wht?'#e6eaec':'#b5271f',C2=wht?'#c2cacf':'#941d18',G=wht?'#eef1f2':'#b5271f',k=new Kit(),gl=new Kit(),z0=QN-3.4,z1=QN-27.4,H=HB,T=HB+25,s8=9;
     for(const s of[-s8,s8]){for(const z of[z0,z1]){k.beam([s,GY+4,z],[s,H-1,z],1.5,C,1.7);k.box(s,GY+2.6,z,9.4,1.5,1.3,C2);for(const o of[-3.2,3.2]){k.box(s+o,GY+1.5,z,3.2,1.2,1,C2);for(const q of[-.8,.8])k.add(new THREE.CylinderGeometry(.5,.5,.5,12).rotateX(Math.PI/2).translate(s+o+q,GY+.85,z),'#1d2023');}k.box(s+5,GY+2.4,z,.5,1,1,'#d8a21c');}
-      k.beam([s,GY+12.5,z1],[s,GY+12.5,z0],1.2,C,1.5).beam([s,H-1,z1-1],[s,H-1,z0+1.6],1.4,C,2).beam([s,GY+13.4,z1],[s,H-2.4,z0],.7,C2);}
-    for(const z of[z0,z1])k.beam([-s8,H-1,z],[s8,H-1,z],1.4,C,2);k.beam([-s8,GY+12.5,z1],[s8,GY+12.5,z1],1.1,C,1.4);
+      k.beam([s,GY+15,z1],[s,GY+15,z0],1.2,C,1.5).beam([s,H-1,z1-1],[s,H-1,z0+1.6],1.4,C,2).beam([s,GY+15.9,z1],[s,H-2.4,z0],.7,C2);}
+    for(const z of[z0,z1])k.beam([-s8,H-1,z],[s8,H-1,z],1.4,C,2);k.beam([-s8,GY+15,z1],[s8,GY+15,z1],1.1,C,1.4);
     for(let i=0;i<8;i++){const y=GY+3+i*4.2,f=i%2;k.beam([10.9,y,z1+(f?4.2:0)],[10.9,y+4.2,z1+(f?0:4.2)],.85,'#c3cace',.16).beam([11.3,y+1,z1+(f?4.2:0)],[11.3,y+5.2,z1+(f?0:4.2)],.05,'#dfe4e6').box(10.9,y+4.1,z1+(f?-.6:4.8),1.3,.1,1.3,'#c3cace');}
     const truss=(K2,a,b,y,col)=>{const d=Math.sign(b-a),len=Math.abs(b-a),n=Math.round(len/4.6);for(const s of[-2.8,2.8]){for(let i=0;i<n;i++){const p=lp(a,b,i/n),q=lp(a,b,(i+1)/n),m=(p+q)/2,c=typeof col==='function'?col(i,n):col;K2.beam([s,y,p],[s,y,q],.95,c,1.7);K2.beam([s,y+3.1,p],[s,y+3.1,q],.3,c);K2.beam([s,y+.7,p],[s,y+3.1,m],.18,c).beam([s,y+3.1,m],[s,y+.7,q],.18,c);}K2.box(s+Math.sign(s)*1,y-.1,(a+b)/2,.9,.1,len,'#aeb7bb').box(s+Math.sign(s)*1.4,y+.9,(a+b)/2,.05,.05,len,'#d5dbdd');}for(let i=0;i<=n;i+=2)K2.beam([-2.8,y+(i%4?0:3.1),lp(a,b,i/n)],[2.8,y+(i%4?0:3.1),lp(a,b,i/n)],.4,typeof col==='function'?col(i,n):col);};
     truss(k,QN-46,QN-1,H,G);
@@ -176,8 +184,8 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     const txt={wht:'DP WORLD',org:'PATRICK',str:''}[v];if(txt)for(const e of[-1,1]){const m=sign(txt,v==='wht'?12:11,2.1,v==='wht'?'#1d3f8f':'#ffffff');m.position.set(e*(9.8),p.H-1,QN-15.4);m.rotation.y=e*Math.PI/2;root.add(m);}
     const A=new V3(),B=new V3();let lastA=-1;
     return{root,update(c,putBox){const a=c.raise*1.34;if(Math.abs(a-lastA)>.001){lastA=a;boom.rotation.x=-a;for(const m of stays){A.set(m.s*2.2,p.T,QN-5);B.set(m.s*2.7,p.H+Math.sin(a)*m.r+3.1*Math.cos(a),QN-1+Math.cos(a)*m.r-3.1*Math.sin(a));m.position.copy(A);m.scale.z=A.distanceTo(B);m.lookAt(B.x+root.position.x,B.y,B.z);}}
-      const t=c.tr,z=trolleyZ(c),top=p.H-9.5,y=t>5?lp(24,top,Math.max(0,Math.min(1,(c.h-20)/36))):lp(GY+.4,top,Math.max(0,Math.min(1,(c.h-6)/50)));
-      c.sy=y;c.sz=z;tr.position.set(0,p.H,z);sp.position.set(0,y,z);if(c.hang&&c.col)putBox(c.cx,y+1.32,z,0,c.col);for(const m of ropes){m.position.set(m.o[0],y+3.9,z+m.o[1]);m.scale.y=Math.max(.1,p.H-2-y-3.9);}}};}
+      root.position.x=c.cx;const t=c.tr,z=trolleyZ(c),top=p.H-9.5,s=c.b.ship,y=t>5?lp(c.slot?c.slot.y-1.3+(s&&s.hv||0):24,top,Math.max(0,Math.min(1,(c.h-20)/36))):lp(GY+.12,top,Math.max(0,Math.min(1,(c.h-6)/50)));
+      c.sy=y;c.sz=z;tr.position.set(0,p.H,z);sp.position.set(0,y,z);if(c.hang&&c.box)putBox(c.cx,y+1.3,z,0,c.box);if(c.pad)putBox(c.cx,GY+1.42,QN-10,0,c.pad);for(const m of ropes){m.position.set(m.o[0],y+3.9,z+m.o[1]);m.scale.y=Math.max(.1,p.H-2-y-3.9);}}};}
 
   /* ---------- vehicles (real sizes, slightly enlarged so they read from above) ---------- */
   const wheel=(k,x,z,r=.36,w=.28)=>k.add(new THREE.CylinderGeometry(r,r,w,12).rotateX(Math.PI/2).translate(x,r,z),'#15181a'),V={},E=1.12,done=k=>k.geo(E);

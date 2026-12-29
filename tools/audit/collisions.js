@@ -15,7 +15,7 @@ const L={open:async(pg,opt={})=>{
 (async()=>{const[pg,secs,hour,speed]=[process.argv[2]||'/',+(process.argv[3]||600),process.argv[4],+(process.argv[5]||1)];const{p,close}=await L.open(pg,{noraf:true});await p.waitForTimeout(1500);
 const r=await p.evaluate(({secs,hour,speed})=>{
  if(hour){timeMode='manual';manualHour=+hour;}simSpeed=speed;
- const D={car:[5.04,2.05],uteR:[5.95,2.1],uteT:[5.95,2.1],van:[5.85,2.14],bus:[13.4,2.8],truck:[9,2.6]};
+ const D={car:[5.04,2.05],uteR:[5.95,2.1],uteT:[5.95,2.1],van:[5.85,2.14],bus:[13.4,2.8],truck:[9,2.6],moto:[2.4,.85],cyclist:[1.95,.7]};
  const art=(t,v,z)=>v.pc.forEach(([k,x,y,a,x0,x1])=>{const m=(x0+x1)/2,px=x+Math.cos(a)*m,py=y+Math.sin(a)*m;V.push(mk(t,px,py,a,x1-x0,2.5,v,z?(rp({px,py,ang:a})||{z:0}).z:0));});let V=[];
  const c=(x,y,a)=>[x,y,Math.cos(a),Math.sin(a)];
  const hit=(A,B)=>{const dx=B.x-A.x,dy=B.y-A.y;if(dx*dx+dy*dy>(A.L+B.L+A.W+B.W)**2/4)return 0;let m=1e9;for(const Q of[A,B])for(const k of[0,1]){const ux=k?-Q.s:Q.c,uy=k?Q.c:Q.s;const d=Math.abs(dx*ux+dy*uy),r=O=>O.L/2*Math.abs(O.c*ux+O.s*uy)+O.W/2*Math.abs(-O.s*ux+O.c*uy);const pen=r(A)+r(B)-d;if(pen<=0)return 0;m=Math.min(m,pen);}return m;};
@@ -35,6 +35,7 @@ const r=await p.evaluate(({secs,hour,speed})=>{
   if(typeof CRAFT!=='undefined')CRAFT.forEach(c=>{if(!(c.delay>0))W.push(mk(c.kind,c.x,c.y,c.a,(c.len+(c.kind==='rwc'?3:0))*1.25,c.wid*1.25,c));});
   W.forEach(q=>{if(q.t==='irb'||q.t==='rwc'||q.t==='pwc'||q.t==='tug'||q.t==='boat'||q.t==='ferry'||q.t==='ship'||q.t==='leeuwin'){if(!onWater(q.x,q.y)){land[q.t]=(land[q.t]||0)+1;(land.at=land.at||{})[q.t]=[Math.round(q.x),Math.round(q.y)];}const l=lastP.get(q.o);if(l){const d=Math.hypot(q.x-l[0],q.y-l[1])/(dt*2*speed),da=Math.abs(Math.atan2(Math.sin(Math.atan2(q.s,q.c)-l[2]),Math.cos(Math.atan2(q.s,q.c)-l[2])))/(dt*2*speed);const J=jumps[q.t]||(jumps[q.t]=[0,0]);J[0]=Math.max(J[0],d);J[1]=Math.max(J[1],da);}lastP.set(q.o,[q.x,q.y,Math.atan2(q.s,q.c)]);}});
   RTV.forEach(v=>{if(v.px===undefined)return;if(v.pc)return art(v.dog?'train27':'semi',v,1);const q=rp(v);if(q)V.push(mk(v.t,q.x,q.y,v.ang,...(D[v.m]||D[v.t]),v,q.z));});
+  if(typeof CYC!=='undefined')CYC.V.forEach(v=>{if(v.g<.5)return;if(onWater(v.px,v.py))land.cyclist=(land.cyclist||0)+1;V.push(mk('cyclist',v.px,v.py,v.ang,...D.cyclist,v,v.z||0));});
   trucks.forEach(k=>art('ytruck',k));
   movers.forEach(m=>V.push(mk('straddle',m.x,m.y,m.a,9,5.4,m)));
   utes.forEach(u=>V.push(mk('ute',u.x,u.y,u.a||0,5.2,2.1,u)));cars.forEach(k=>V.push(mk('qcar',k.x,k.y,k.a||0,5.04,2.02,k)));
@@ -50,5 +51,5 @@ const r=await p.evaluate(({secs,hour,speed})=>{
      let s=ev[n]||(ev[n]=new WeakMap());let q=s.get(A.o);if(!q)s.set(A.o,q=new WeakMap());if(!q.has(B.o)){q.set(B.o,1);R.pairs=(R.pairs||0)+1;}}}});};
   scan(W,120);scan(V,24);
  }
- return{waiting:typeof BUSPAX!=='undefined'?BUSPAX.waiting:0,people:typeof PEOPLE!=='undefined'?PEOPLE.heads:0,strip:RTV.filter(v=>v.px>-60&&v.px<20&&v.py>860&&v.py<1170).length,res,land,jumps,moves,rtv:RTV.length,want:rtWant(),steps,removed:LV.gaveUp,clearedForTrain:LV.cleared||0,boxes:RTV.filter(v=>v.plan).length,wantBoxes:rtWantBox(),trains:RTV.filter(v=>v.dog).length,stops:RTV.filter(v=>v.wait>5).length,tph:tugs.map(t=>t.ph).join(),q:moverQ.length,trucks:trucks.length,count,buses:typeof BUSV!=='undefined'?BUSV.length:0,busLate:typeof BUSV!=='undefined'?BUSV.filter(v=>v.wait>10).length:0,lag:typeof ferries!=='undefined'?ferries.map(f=>Math.round((f.lag||0)/1e3)):0,done:window.__n};},{secs,hour,speed});
+ return{waiting:typeof BUSPAX!=='undefined'?BUSPAX.waiting:0,people:typeof PEOPLE!=='undefined'?PEOPLE.heads:0,strip:RTV.filter(v=>v.px>-60&&v.px<20&&v.py>860&&v.py<1170).length,res,land,jumps,moves,rtv:RTV.length,motos:RTV.filter(v=>v.t==='moto').length,cyclists:typeof CYC!=='undefined'?[CYC.V.length,CYC.want(),CYC.V.filter(v=>v.wait>5).length]:0,want:rtWant(),steps,removed:LV.gaveUp,clearedForTrain:LV.cleared||0,boxes:RTV.filter(v=>v.plan).length,wantBoxes:rtWantBox(),trains:RTV.filter(v=>v.dog).length,stops:RTV.filter(v=>v.wait>5).length,tph:tugs.map(t=>t.ph).join(),straddles:movers.length,straddleWait:Math.round(Math.max(...movers.map(m=>m.then?m.wait:0))),lifts:cranes.map(c=>Math.round(c.q)),trucks:trucks.length,count,buses:typeof BUSV!=='undefined'?BUSV.length:0,busLate:typeof BUSV!=='undefined'?BUSV.filter(v=>v.wait>10).length:0,lag:typeof ferries!=='undefined'?ferries.map(f=>Math.round((f.lag||0)/1e3)):0,done:window.__n};},{secs,hour,speed});
 console.log(JSON.stringify(r,null,1).replace(/\n\s{3,}/g,' '));await close();})();

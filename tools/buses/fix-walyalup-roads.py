@@ -12,7 +12,7 @@ buf=lambda c,f:LineString(pt(f)).buffer(RW[c]/2,cap_style=1,resolution=3)
 zone=box(1440,200,1850,620)
 def poly(r):return Polygon(pt(r['r'][0]),[pt(h) for h in r['r'][1:]]).buffer(0)
 lay=lambda k:unary_union([poly(r) for r in d if r['k']==k])
-land=lay('land');base=unary_union([buf(c,f) for c,f in G['road']]);new=unary_union([buf(c,f) for c,f in NEW])
+land=lay('land');base=unary_union([buf(c,f) for c,f,*_ in G['road']]);new=unary_union([buf(c,f) for c,f in NEW])
 roads=base.union(new).intersection(land)
 def put(k,g,tol,mn):
     """replace layer k inside the zone only"""
