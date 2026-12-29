@@ -43,7 +43,7 @@ const PT=(function(){
     const t=BUS.day(+p[1]).find(q=>q.id===+p[2]);return t&&{D:+p[1],trip:t,w:p[3]};}
   // where it is now, or null while it is outside the model
   function pos(){if(trk.m){const q=trainOf(trk.d,trk.m);if(!q)return null;const n=q.cars.length,c=q.cars[n>>1];let x=0,y=0;q.cars.forEach(v=>{x+=v.x/n;y+=v.y/n;});return{x,y,a:q.dir==='in'?c.a+Math.PI:c.a,h:c.h,q};}
-    const v=BUSV.find(b=>b.key===trk.D+'|'+trk.trip.id);if(!v)return null;const dk=rtDeckAt(v.px,v.py);return{x:v.px,y:v.py,a:v.ang,h:dk?dk.z:0,v};}
+    const v=BUSV.find(b=>b.key===trk.D+'|'+trk.trip.id);if(!v)return null;const dk=rtDeckAt(v.px,v.py);return{x:v.px,y:v.py,a:v.ang,h:dk?dk.z:window.LIFT?LIFT(v.px,v.py):0,v};}
   // where to wait for it
   function gate(){if(trk.m){if(trk.w==='out')return[262,516];const R=TRAINS.down;return TRAINS.at(R,R.len-60);}
     if(trk.w==='in'){const q=BUS.at(BUS.path(trk.trip.r[0]),20);return[q[0],q[1]];}const s=BUS.B.stops[trk.trip.r[3][spot(trk.trip,'out')]];return[s[1],s[2]];}

@@ -48,6 +48,7 @@ const LAPS={anglers:'Fishing off the North Mole'};for(const v of TOWN)LAPS[v[0]]
 // the menus: button, heading, ids in PRESETS order (previous and next step through them in this order too)
 const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])]];
 
+import {lift} from './terrain.js?v=1';
 export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let on=!calm,held=on?null:'harbour',key=null;const every=15;
@@ -65,8 +66,8 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
 
   /* ---------- flights: from one view to the next the camera climbs over whatever is in between and comes down on the far side, never through it ---------- */
   const TOPS={cont:44,veh:46,cruise:55,gen:39,bulk:39,sail:40}; // height of the masts above the water
-  const lifted=c=>{const d=H/(2*TAN*S0*c.z),a=GY+Math.min(16,d*.09)*(1-Math.sin(c.pitch));return c.hk?a+(c.h-a)*c.hk:a;};
-  const eyeOf=c=>{const d=H/(2*TAN*S0*c.z),f=Math.PI/4+c.yaw,k=Math.cos(c.pitch)*d;return{x:c.x+Math.sin(f)*k,y:c.y+Math.cos(f)*k,h:Math.max(3.2,lifted(c)+Math.sin(c.pitch)*d),yaw:c.yaw,pitch:c.pitch,d,fov:c.fov||LENS};};
+  const lifted=c=>{const d=H/(2*TAN*S0*c.z),a=GY+lift(c.x,c.y)+Math.min(16,d*.09)*(1-Math.sin(c.pitch));return c.hk?a+(c.h-a)*c.hk:a;};
+  const eyeOf=c=>{const d=H/(2*TAN*S0*c.z),f=Math.PI/4+c.yaw,k=Math.cos(c.pitch)*d;const x=c.x+Math.sin(f)*k,y=c.y+Math.cos(f)*k;return{x,y,h:Math.max(3.2+lift(x,y),lifted(c)+Math.sin(c.pitch)*d),yaw:c.yaw,pitch:c.pitch,d,fov:c.fov||LENS};};
   const camAt=(E)=>{const f=Math.PI/4+E.yaw,k=Math.cos(E.pitch)*E.d;return{x:E.x-Math.sin(f)*k,y:E.y-Math.cos(f)*k,z:H/(2*TAN*S0*E.d),yaw:E.yaw,pitch:E.pitch,h:E.h-Math.sin(E.pitch)*E.d,fov:E.fov};};
   const atCrane=(x,y)=>y>QN-52&&y<QN+56&&cranes.some(c=>Math.abs(x-c.cx)<18);
   // fixed things only: the cranes are in the grid as they stood at the start, so they are left out here and added below as they stand now
@@ -109,10 +110,10 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     const g=sm(Math.min(1,e/.8)),g0=1-sm(Math.min(1,e/.8));p[0]+=(N.x+F.off[0]-F.B.x)*g;p[1]+=(N.y+F.off[1]-F.B.y)*g;p[2]+=(N.h+F.off[2]-F.B.h)*g;if(q){p[0]+=(q[0]-F.p0[0])*g0;p[1]+=(q[1]-F.p0[1])*g0;} // the views at both ends may be moving
     const climb=Math.max(0,p[2]-mix(F.A.h,F.B.h,e)),pitch=mix(F.A.pitch,N.pitch,e)+Math.min(.5,.1+climb/200)*bs,geo=F.A.d*Math.pow(N.d/F.A.d,e);
     if(F.dark)fade=Math.max(fade,1-(F.T-F.t)/.35);
-    return camAt({x:p[0],y:p[1],h:p[2],yaw:F.A.yaw+wrap(N.yaw-F.A.yaw)*e,pitch,d:mix(geo,Math.min(geo,Math.max(40,(p[2]-GY)/Math.max(.3,Math.sin(pitch)))),Math.min(1,5*e*(1-e))),fov:mix(F.A.fov,N.fov,e)});}
+    return camAt({x:p[0],y:p[1],h:p[2],yaw:F.A.yaw+wrap(N.yaw-F.A.yaw)*e,pitch,d:mix(geo,Math.min(geo,Math.max(40,(p[2]-GY-lift(p[0],p[1]))/Math.max(.3,Math.sin(pitch)))),Math.min(1,5*e*(1-e))),fov:mix(F.A.fov,N.fov,e)});}
   const put=to=>{cam.x=to.x;cam.y=to.y;cam.z=to.z;cam.yaw=wrap(to.yaw);cam.pitch=to.pitch;cam.h=to.h;cam.hk=1;cam.fov=to.fov;};
   // taken over in mid-flight: stay exactly there, turning about the ground ahead
-  function level(){const E=eyeOf(cam);if(E.pitch>.12&&E.h>GY+12){E.d=(E.h-GY-6)/Math.sin(E.pitch);put(camAt(E));}}
+  function level(){const E=eyeOf(cam),g=GY+lift(E.x,E.y);if(E.pitch>.12&&E.h>g+12){E.d=(E.h-g-6)/Math.sin(E.pitch);put(camAt(E));}}
 
   /* ---------- shots ---------- */
   const fit=size=>size/2/TAN/Math.min(1,Math.max(.6,W/H))*1.22;
@@ -124,7 +125,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   const best=(list,q)=>list.map(s=>[cost(s,s.path?null:q),s]).sort((a,b)=>a[0]-b[0])[0];
   const D=Math.PI/180,ZOOMS=['in','out','inout'];let zi=Math.floor(Math.random()*3);const zoom=()=>ZOOMS[zi=(zi+1)%3];
 
-  function orbit(name,q,size,pitch,at,note='Orbit',skip=size*.55){const L=[],z=zoom(),sweep=(75+Math.random()*35)*D;
+  function orbit(name,q,size,pitch,at,note='Orbit',skip=size*.55){if(!at)q={...q,h:q.h+lift(q.x,q.y)};const L=[],z=zoom(),sweep=(75+Math.random()*35)*D;
     for(let i=0;i<12;i++)for(const s of[-1,1])L.push({name,note,at:at||(()=>q),size,skip,p0:(pitch+13)*D,p1:pitch*D,k0:1.4,k1:.76,o0:i*30*D,o1:i*30*D+s*sweep,zoom:z});
     return best(L,q)[1];}
   // offsets are degrees round from straight behind: 0 follows, 90 is abeam, 180 looks back from ahead
@@ -137,7 +138,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   function roam(){
     if(first){first=false;const[x,y,h,size,tall,p,yaw,sweep]=OPENING;return{name:'Fremantle Harbour',note:'Orbit',opening:true,at:()=>({x,y,h}),size:H>W?tall:size,skip:60,p0:p*D,p1:p*D,k0:1,k1:1,o0:yaw*D,o1:(yaw+sweep)*D};}
     const[name,a,m,b,d,p,o0,o1]=next(rq,ROUTES),c=[2*m[0]-(a[0]+b[0])/2,2*m[1]-(a[1]+b[1])/2];
-    const at=u=>{const v=1-u,x=v*v*a[0]+2*v*u*c[0]+u*u*b[0],y=v*v*a[1]+2*v*u*c[1]+u*u*b[1],dx=v*(c[0]-a[0])+u*(b[0]-c[0]),dy=v*(c[1]-a[1])+u*(b[1]-c[1]);return{x,y,h:8,a:Math.atan2(dy,dx)};};
+    const at=u=>{const v=1-u,x=v*v*a[0]+2*v*u*c[0]+u*u*b[0],y=v*v*a[1]+2*v*u*c[1]+u*u*b[1],dx=v*(c[0]-a[0])+u*(b[0]-c[0]),dy=v*(c[1]-a[1])+u*(b[1]-c[1]);return{x,y,h:8+lift(x,y),a:Math.atan2(dy,dx)};};
     return{name,note:'Roaming',path:true,follow:true,at,size:d*2*TAN/1.22*Math.min(1,Math.max(.6,W/H)),skip:60,p0:(p+4)*D,p1:p*D,k0:1.2,k1:.9,o0:o0*D,o1:o1*D,zoom:zoom()};}
   // people walking on or off a ferry: every third landmark while it is happening
   let bt=0;function ferryStop(){const L=folk.busy();if(!L.length||bt++%3)return null;const b=L[Math.floor(Math.random()*L.length)];return orbit('Passengers '+(b.k==='leaving'?'coming off ':'boarding ')+nice(b.name),{x:b.x,y:b.y,h:1.5},40,30);}
@@ -165,7 +166,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     ()=>pick(few(ferries.filter(f=>f.vis&&f.state==='under way'&&f.x>-1700)).map(f=>chase('Ferry '+f.d.name,()=>f.vis&&f.x>-2300?{x:f.x,y:f.y,h:4,a:f.a,v:6*simSpeed}:null,f.len*1.7,9,TRAIL))),
     ()=>pick(few(pTrains().filter(q=>!q.stop)).map(q=>chase('Fremantle Line train '+(q.dir==='in'?'from':'to')+' Perth',trainAt({dir:q.dir,dep:q.m.dep,arr:q.m.arr}),62,11,TRAIL))),
     ()=>pick(few(BUSV.filter(v=>v.v>2)).map(v=>chase('Bus '+v.trip.h[0]+(v.trip.h[1]?' to '+v.trip.h[1]:''),road(v,2,()=>BUSV),29,14,TRAIL))),
-    ()=>{const L=BUSPAX.S.filter(s=>s&&s.n>1&&inTown(s.x,s.y)).sort((p,q)=>(q.bus?9:0)+q.n-(p.bus?9:0)-p.n).slice(0,5);return pick(few(L).map(s=>chase('Bus stop: '+s.name.replace('Fremantle Stn','Fremantle Station'),()=>({x:s.x-Math.cos(s.a)*4,y:s.y-Math.sin(s.a)*4,h:1.5,a:s.a,v:0}),20,17,[[60,95],[120,85],[250,285]],'Orbit')));},
+    ()=>{const L=BUSPAX.S.filter(s=>s&&s.n>1&&inTown(s.x,s.y)).sort((p,q)=>(q.bus?9:0)+q.n-(p.bus?9:0)-p.n).slice(0,5);return pick(few(L).map(s=>chase('Bus stop: '+s.name.replace('Fremantle Stn','Fremantle Station'),()=>({x:s.x-Math.cos(s.a)*4,y:s.y-Math.sin(s.a)*4,h:1.5+lift(s.x,s.y),a:s.a,v:0}),20,17,[[60,95],[120,85],[250,285]],'Orbit')));},
     ()=>{const L=few(tugs.filter(k=>k.moving));if(!L.length)return null;const n=craftTurn.tug++%3;return n===1?around(L[0]):n===2?deck(L[0]):pick(L.map(k=>chase('Harbour tug',()=>({x:k.x,y:k.y,h:4,a:k.a,v:Math.hypot(k.vx,k.vy)*simSpeed}),62,10,TRAIL)));},
     ()=>pick(few(RTV.filter(v=>v.t!=='car'&&v.t!=='van'&&v.t!=='moto'&&v.v>4)).map(v=>chase(rtName(v),road(v,2,()=>RTV),v.dog?44:v.t==='semi'?35:30,13,TRAIL))),
     ()=>pick(few(CYC.V.filter(v=>v.v>3&&!v.out&&v.o.L-v.s>90)).map(v=>chase('Cyclist on '+v.o.n,road(v,1.2,()=>CYC.V),11,13,TRAIL))),
@@ -247,11 +248,11 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
       return{x:v.x+X*c-Z*n,y:v.y+X*n+Z*c,h:Y-GY+(v.hv||0),head:a,a:b,e};});}
   function craft(id){const v=id[0]==='t'?tugNow():pilotBoat();key={s:v};return id.endsWith('deck')?deck(v):around(v,cam.yaw);}
   // round and round one place, a lap every 80 seconds
-  function circle(name){const l=Array.isArray(name)?name:LANDMARKS.find(v=>v[0]===name),q={x:l[1],y:l[2],h:l[3]},p=l[5]*D,d=fit(l[4]*1.1);
+  function circle(name){const l=Array.isArray(name)?name:LANDMARKS.find(v=>v[0]===name),q={x:l[1],y:l[2],h:l[3]+lift(l[1],l[2])},p=l[5]*D,d=fit(l[4]*1.1);
     let y0=cam.yaw,c0=9;for(let i=0;i<24;i++){const a=cam.yaw+(i%2?1:-1)*Math.ceil(i/2)*15*D,c=see(q,a,p,d,l[4]*.55)-p+Math.ceil(i/2)*.012;if(c<c0){c0=c;y0=a;}} // start from the nearest side with a clear, low view
     if(l[6]!==undefined)y0=l[6]*D; // or from the side it asks for
     return{name:l[0],note:'Orbit',at:()=>q,size:l[4]*1.1,skip:l[4]*.55,p0:l[5]*D,p1:l[5]*D,k0:1,k1:1,o0:y0,o1:y0,spin:calm?0:TAU/80,spun:0};}
-  function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
+  function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]+lift(v[2],v[3])};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
   function hold(id){drop();const was=shot;on=false;idle=null;fly=free=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():LAPS[id]?circle(LAPS[id]):/^(tug|pilot)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=shot.ride=null;shot.hold=q;
     if(calm){from=null;fade=1;}else{from=depart(was,1.5);fade=0;}show();}
 
