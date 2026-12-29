@@ -19,6 +19,9 @@ const LANDMARKS=[
   ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['Northport ferry terminal',-850,-572,4,120,13],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12]];
 
+// the first view on every page load, a slow steady orbit of the Inner Harbour: x, y, height looked at, size to fit in the view (m), the same for tall phone screens, pitch, starting yaw and degrees turned in one view
+const OPENING=[330,60,6,760,900,19,-30,40];
+
 // roaming routes: name, start, middle, end, camera distance, pitch, swing away from straight behind (degrees, start and end)
 const ROUTES=[
   ['Into the Inner Harbour',[-1250,-300],[-450,170],[520,-30],380,11,10,52],['Over the container terminal',[1350,-190],[750,-190],[150,-170],330,20,-20,-75],
@@ -32,9 +35,8 @@ export const PRESETS=[['harbour','Harbour',430,120,6,0,-12.6,27],['ship','Follow
   ['quay','Victoria Quay',-120,335,8,250,157,11],['museum','Maritime Museum']];
 
 export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ}){
-  const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let on=store('freoportAuto')?store('freoportAuto')==='1':!calm,held=on?null:'harbour',key=null;const every=15;
+  let on=!calm,held=on?null:'harbour',key=null;const every=15;
   let shot=null,t=0,turn=0,idle=null,from=null,ft=0,fade=0,first=true,last=[],H0=null,mine=false,up=null;
 
   /* ---------- what stands in the way: a height grid of everything fixed, read once from above ---------- */
@@ -66,7 +68,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ}){
 
   let lq=[],rq=[];const next=(q,all)=>{if(!q.length){q.push(...all.map((v,i)=>i).sort(()=>Math.random()-.5));if(q.length>1&&q[q.length-1]===q.prev)q.unshift(q.pop());}return all[q.prev=q.pop()];};
   function roam(){
-    if(first){first=false;return{name:'Fremantle Port',note:'Roaming',at:()=>({x:430,y:120,h:6}),size:0,skip:40,wide:true,o0:-.22,o1:.33,p0:27*D,p1:19*D,k0:1,k1:.62,zoom:'in'};}
+    if(first){first=false;const[x,y,h,size,tall,p,yaw,sweep]=OPENING;return{name:'Fremantle Harbour',note:'Orbit',at:()=>({x,y,h}),size:H>W?tall:size,skip:60,p0:p*D,p1:p*D,k0:1,k1:1,o0:yaw*D,o1:(yaw+sweep)*D};}
     const[name,a,m,b,d,p,o0,o1]=next(rq,ROUTES),c=[2*m[0]-(a[0]+b[0])/2,2*m[1]-(a[1]+b[1])/2];
     const at=u=>{const v=1-u,x=v*v*a[0]+2*v*u*c[0]+u*u*b[0],y=v*v*a[1]+2*v*u*c[1]+u*u*b[1],dx=v*(c[0]-a[0])+u*(b[0]-c[0]),dy=v*(c[1]-a[1])+u*(b[1]-c[1]);return{x,y,h:8,a:Math.atan2(dy,dx)};};
     return{name,note:'Roaming',path:true,follow:true,at,size:d*2*TAN/1.22*Math.min(1,Math.max(.6,W/H)),skip:60,p0:(p+4)*D,p1:p*D,k0:1.2,k1:.9,o0:o0*D,o1:o1*D,zoom:zoom()};}
@@ -231,13 +233,14 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   const bar=document.getElementById('camPlay'),pp=bar.querySelector('.go');
   const step=n=>{if(held){const i=PRESETS.findIndex(v=>v[0]===held),v=PRESETS[(i+n+PRESETS.length)%PRESETS.length];btn[v[0]].click();}else{const s=n<0?back():undefined;if(on)begin(s);else start(s);}};
   bar.querySelector('.pv').onclick=()=>step(-1);bar.querySelector('.nx').onclick=()=>step(1);
-  pp.onclick=()=>{if(on){stop(false);store('freoportAuto','0');}else{store('freoportAuto','1');start();}};
+  pp.onclick=()=>{if(on)stop(false);else start();};
   function add(id,label,go){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{go();b.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'});};btn[id]=b;row.appendChild(b);}
   PRESETS.forEach(v=>add(v[0],v[1],()=>hold(v[0])));
   function show(){for(const id in btn){const o=held===id;btn[id].classList.toggle('on',o);btn[id].setAttribute('aria-pressed',o);}
     pp.innerHTML=on?PAUSE:PLAY;pp.title=on?'Pause auto camera':'Start auto camera';pp.setAttribute('aria-label',pp.title);bar.classList.toggle('on',!!(on||held));
     const s=(on||held)&&shot&&shot.name;cap.textContent=s?shot.note+': '+shot.name:held?PRESETS.find(v=>v[0]===held)[1]:idle!==null?'Auto camera resumes in a minute':'Auto camera paused';}
   show();
+  if(on){begin();from=null;apply(0);} // already on the opening orbit when the loading screen lifts
 
   let was=performance.now(),ready=0;
   return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,see,LANDMARKS,ROUTES,
