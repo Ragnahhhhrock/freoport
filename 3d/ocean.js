@@ -21,6 +21,8 @@ export function makeOcean({THREE,scene,seaMat,of,small}){
     for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;let v=d[i];if(x<w-1)v=Math.min(v,d[i+1]+1);if(y<h-1){v=Math.min(v,d[i+w]+1);if(x<w-1)v=Math.min(v,d[i+w+1]+r);if(x)v=Math.min(v,d[i+w-1]+r);}d[i]=v;}
     for(let i=0;i<n;i++)d[i]*=CB;return d;};
   const wet=i=>a1[i*4]>127,harb=i=>a2[i*4]>127,dl=dist(i=>!wet(i)),dw=dist(wet),ds=dist(i=>a3[i*4]>127&&dw[i]<40),bed=new Float32Array(n);
+  // the Fishing Boat Harbour is walled: Bathers Beach is just over the road, but its sand must not run down into the basin
+  for(let y=0;y<NBY;y++)for(let x=0;x<NBX;x++){const X=X0+(x+.5)*CB,Y=Y0+(y+.5)*CB;if(X>-700&&X<-500&&Y>794&&Y<1110)ds[y*NBX+x]=1e4;}
   // estimated seabed: beaches shelve gently, moles and quays drop straight into deep water
   for(let i=0;i<n;i++){if(!wet(i)){bed[i]=2.05;continue;}if(harb(i)){bed[i]=-Math.min(DEEP,4+dl[i]*.3);continue;}
     const s=Math.max(0,ds[i]-CB),b=s<30?1.9-.075*s:-.35-.02*(s-30),r=-(3+dl[i]*.12);bed[i]=Math.max(-DEEP,ds[i]<900?Math.max(b,r):r);}
