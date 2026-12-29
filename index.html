@@ -321,7 +321,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script src="/wildlife.js?v=1"></script>
 <script src="/people-data.js?v=1"></script>
 <script src="/people.js?v=1"></script>
-<script src="/riders.js?v=1"></script>
+<script src="/riders.js?v=2"></script>
 <script src="/beach.js?v=1"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('main'),sc=document.getElementById('scrim'),x=document.getElementById('menuClose'),k='freoportMenu',mq=matchMedia('(max-width:600px)'),open;
@@ -2499,6 +2499,7 @@ const rtVis=v=>v.px>VIS[0]&&v.px<VIS[2]&&v.py>VIS[1]&&v.py<VIS[3]&&!rtHidden(v.p
 function addRoadTraffic(add){RTV.forEach(v=>{if(v.px===undefined||!rtVis(v))return;const dk=rtDeckAt(v.px,v.py);
   if(dk)add(3,depth(dk.b.cx,dk.b.cy)+.5,()=>drawRoadVeh(v));else add(lay(v.px,v.py),depth(v.px,v.py),()=>drawRoadVeh(v));});}
 /* ================= buses: every timetabled trip around the port, on its published route (buses.js) ================= */
+const BUSDOOR=1.8; // seconds for bus doors to open or close
 const BUSV=[];let busOff=0,busKey='',busScan=0;
 /* Published bus routes are drawn near the middle of the road. Move each one sideways into its proper lane, so buses and other traffic share the same lanes, and note where it crosses other lanes. */
 function busLane(o){const n=Math.ceil(o.L/4),P=[],raw=d=>{d=clamp(d,0,o.L);let a=0,b=o.s.length-1;while(b-a>1){const m=(a+b)>>1;if(o.s[m]<=d)a=m;else b=m;}const t=(d-o.s[a])/(o.s[a+1]-o.s[a]||1);return[lerp(o.p[a][0],o.p[a+1][0],t),lerp(o.p[a][1],o.p[a+1][1],t)];};
@@ -2538,7 +2539,7 @@ function busPlace(v){const o=v.path,s=v.s;if(v.ty==='art'){const f=BUS.at(o,s+6.
   else{const f=BUS.at(o,s+3.6),r=BUS.at(o,s-3.6),m=[(f[0]+r[0])/2,(f[1]+r[1])/2];v.px=m[0];v.py=m[1];if(Math.hypot(f[0]-r[0],f[1]-r[1])>1)v.ang=Math.atan2(f[1]-r[1],f[0]-r[0]);}
   v.x=v.px;v.y=v.py;v.hx=Math.cos(v.ang);v.hy=Math.sin(v.ang);}
 function busSpawn(t,key,day0,sec,jump){const u=sec-t.t0,ty=BUS.type(t),o=BUS.path(t.r[0]),T=BUS.TY[ty],half=T.L/2+.5;
-  const v={t:'bus',bus:true,key,trip:t,day0,ty,L:T.L,W:3,path:o,s:clamp(BUS.sched(t.r,u),half,o.L-.5),v:0,ang:0,nx:0,hold:0,wait:0,ghost:0,dead:false};
+  const v={t:'bus',bus:true,key,trip:t,day0,ty,L:T.L,W:3,path:o,s:clamp(BUS.sched(t.r,u),half,o.L-.5),v:0,ang:0,nx:0,hold:0,dr:0,wait:0,ghost:0,dead:false};
   while(v.nx<t.r[1].length-1&&t.r[2][v.nx]<u-15)v.nx++;if(t.r[2][v.nx]<u-15)v.nx++;busPlace(v);
   Object.assign(v,{road:true,X:o.X,Y:o.Y,C:o.s,H:o.H,sg:o.sg,end:o.L-T.L/2,B:5,acc:1.6,hv:1,limAt:q=>o.v[clamp(Math.round(q/4),0,o.v.length-1)]});
   if(jump)for(let i=0;i<9;i++){const k=Math.floor(v.s/2),z=LV.taken(LV.claim(v,k),v)||LV.taken(LV.claim(v,k+1),v);if(!z)break;if(z.v.bus||!RTV.includes(z.v)){v.s=Math.max(half,v.s-6);continue;}LV.free(z.v);RTV.splice(RTV.indexOf(z.v),1);}
@@ -2559,8 +2560,9 @@ function updateBuses(dt){
       const stn=inStn(v.px,v.py);if(stn)tgt=Math.min(tgt,5);else tgt=Math.min(tgt,12+clamp((sD-v.s)/40,-4,3));
       const atEnd=v.nx>=r[1].length,ds=atEnd?1e9:Math.min(v.path.L-v.L/2-.5,Math.max(r[1][v.nx],v.L/2+.5))-v.s;
       if(ds<.7){ // at a stop: doors open for a few seconds, then hold until the timetable says go
-        v.v=0;LV.go(v,h,0);v.wait=0;v.hold+=h;const last=v.nx===r[1].length-1;if(last&&r[4]<=r[2][v.nx]+1){if(v.hold>35)v.dead=true;}
-        else if((v.hold>(v.nx===0&&v.trip.stn?0:7)&&u>=r[2][v.nx]-(v.nx?8:0))){v.nx++;v.hold=0;}continue;}
+        v.v=0;LV.go(v,h,0);v.wait=0;v.hold+=h;const last=v.nx===r[1].length-1;let shut=false;if(last&&r[4]<=r[2][v.nx]+1){shut=v.hold>30;if(v.hold>35)v.dead=true;}
+        else{const go=q=>v.hold>(v.nx===0&&v.trip.stn?0:7)-q&&u>=r[2][v.nx]-(v.nx?8:0)-q;shut=go(BUSDOOR);if(go(0)&&v.dr<=0){v.nx++;v.hold=0;}} // the doors start to close early enough to be shut at the time to go
+        v.dr=clamp(v.dr+(shut?-h:v.hold>.5?h:0)/BUSDOOR,0,1);continue;}
       tgt=Math.min(tgt,Math.sqrt(2*1.2*Math.max(ds,0))+.25);
       LV.go(v,h,tgt);if(LV.atBooms(v))v.wait=0;if(v.wait>90||v.s>v.path.L-v.L/2-.1)v.dead=true;}
     busPlace(v);}
@@ -2845,7 +2847,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=41" onerror="LOAD.fail()"></script>
+<script type="module" src="/3d/r3d.js?v=42" onerror="LOAD.fail()"></script>
 <script src="/sound.js?v=4"></script>
 <script>
 (function(){
