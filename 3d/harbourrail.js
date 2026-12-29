@@ -107,6 +107,7 @@ export function makeHarbourRail({THREE,K,GY,scene,small,of,crowd,lampAt}){
       if(!G)continue;
       let v=G.v;if(!G.ok&&G.s>=G.r.stop){v=0;G.hold+=dt;if(G.hold>1.8&&clearOf(c,trains))G.ok=true;}
       else G.s=G.ok?G.s+v*dt:Math.min(G.r.stop,G.s+v*dt);
+      if(G.ok&&G.s-(G.n-1)*GAP<G.r.over&&trains.some(t=>Math.hypot(t[0]-c.q.x,t[1]-c.q.y)<40))G.s=G.r.over+(G.n-1)*GAP; // the clock was moved and a train is suddenly here
       for(let i=0;i<G.n;i++){const p=G.mem[i],s=G.s-i*GAP,w=walk(G.r,s),on=s>0&&s<G.r.len,edge=Math.min(1,Math.max(0,s)/.8,Math.max(0,G.r.len-s)/.8);
         const turn=v===0&&!i?Math.sin(Math.min(1,G.hold/1.8)*Math.PI*2)*.95:0,want=w[2]+turn;if(p.a===null)p.a=want;const d=Math.atan2(Math.sin(want-p.a),Math.cos(want-p.a));p.a+=d*Math.min(1,dt*7);p.ph=(p.ph+(on?v:0)*dt*4.1/p.k)%6.28318;
         const u=Math.abs((w[0]-c.q.x)*c.q.nx+(w[1]-c.q.y)*c.q.ny),h=u<2?TOP:u<U0?TOP-(u-2)/(U0-2)*.09:GY+.21;cr.pose(c.k+i,w[0],on?h:-50,w[1],p.a,on?p.k*Math.max(.02,edge):.001,p.ph,Math.min(.85,v*.36));}
