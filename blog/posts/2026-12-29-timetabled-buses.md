@@ -11,6 +11,8 @@ The model used to scatter a few generic buses at random. They are gone. Every bu
 
 ![A route 111 articulated bus heading for Canning Highway, with the port behind](/blog/img/timetabled-buses/canning-highway.jpg)
 
+![A route 910 bus on its way to Fremantle Station](/blog/img/timetabled-buses/on-the-road.mp4)
+
 ## The routes
 
 - **Canning Highway:** 910, 111, 148 and 158.
