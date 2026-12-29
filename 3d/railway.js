@@ -77,9 +77,21 @@ export function makeRailway({THREE,K,GY,scene,lampAt}){
       cur.nd=nd;prev=cur;}}
   // platforms: red brick paving, cream tactile strip and a yellow line, 1.1 m above the rail
   const PY=RY+1.08,slab=(p,edge)=>{const g=new THREE.ExtrudeGeometry(K.shapeOf([p.flat()]),{depth:PY-GY+.2,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,GY-.2,0);k.add(g,'#a5655a');edge.forEach(([a,b,s])=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l*s,nz=(b[0]-a[0])/l*s,o=(q,d)=>[q[0]+nx*d,PY+.02,q[1]+nz*d];k.skin([o(a,.05),o(b,.05)],[o(a,.35),o(b,.35)],'#d9d4c6');k.skin([o(a,.75),o(b,.75)],[o(a,.9),o(b,.9)],'#e3b423');k.skin([o(a,.9),o(b,.9)],[o(a,1.5),o(b,1.5)],'#ddd2b4');});};
-  const F0=513.62;slab([[122,F0],[361,F0],[361,519.3],[231.4,519.3],[231.4,516.5],[122,516.5]],[[[122,F0],[361,F0],1]]);
+  // the edge follows the track, which drifts 0.7 m towards the Perth end, so trains clear it by the same gap all the way
+  const FE=[122,200,240,280,320,361].map(x=>[x,RIDERS.FY(x)+1.62]);slab([...FE,[361,519.3],[230.5,519.3],[230.5,517.2],[122,517.2]],FE.slice(1).map((q,i)=>[FE[i],q,1]));
+  // doorways from the platform into the station building
+  for(const[x,z]of[[194,525.66],[134.4,526.96]])k.box(x,PY,z,3.5,3,.06,'#d9c9a6').box(x,PY,z-.05,3,2.75,.06,'#1f1c19');
   const NP=(()=>{const a=[],b=[];for(let d=-50;d<=50;d+=10){const q=TR.pose(TR.up,TR.info.nfU+d),nx=-Math.sin(q.a),ny=Math.cos(q.a),w=TR.at(TR.down,TR.near(TR.down,q.x,q.y)),v=(w[0]-q.x)*nx+(w[1]-q.y)*ny;a.push([q.x+nx*1.62,q.y+ny*1.62]);b.push([q.x+nx*(v-1.62),q.y+ny*(v-1.62)]);}return{a,b};})();
   slab([...NP.a,...NP.b.slice().reverse()],[]);for(let i=0;i<10;i++){for(const[L,s]of[[NP.a,1],[NP.b,-1]]){const a=L[i],b=L[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l*s,nz=(b[0]-a[0])/l*s,o=(q,d)=>[q[0]+nx*d,PY+.02,q[1]+nz*d];k.skin([o(a,.05),o(b,.05)],[o(a,.35),o(b,.35)],'#d9d4c6');k.skin([o(a,.75),o(b,.75)],[o(a,.9),o(b,.9)],'#e3b423');k.skin([o(a,.9),o(b,.9)],[o(a,1.5),o(b,1.5)],'#ddd2b4');}}
+  // North Fremantle: a ramp off the Fremantle end of the platform, then a pedestrian crossing over the track from Perth
+  {const Rn=RIDERS,X=Rn.NX,c=(d,o)=>Rn.nf(d,Rn.wid(d)/2+o),g=GY+.17,at=(p,y)=>[p[0],y,p[1]],e=X.end+.1,w=X.w0,p=(d,v,y)=>at(Rn.nf(d,v),y);
+    k.skin([at(c(e,-1.35),PY),at(c(X.foot,-1.35),g)],[at(c(e,1.35),PY),at(c(X.foot,1.35),g)],'#b5aa9a');
+    for(const s of[-1.35,1.35]){k.skin([at(c(e,s),PY),at(c(X.foot,s),g)],[at(c(e,s),GY-.2),at(c(X.foot,s),GY-.2)],'#9c9284').beam(at(c(e,s),PY+1),at(c(X.foot,s),g+1),.06,'#a4acae');for(let i=0;i<=4;i++){const d=e+(X.foot-e)*i/4,y=PY+(g-PY)*i/4;k.beam(at(c(d,s),y),at(c(d,s),y+1),.06,'#a4acae');}}
+    const h=1.35,path=(v0,v1,y,col,q=h)=>k.skin([p(X.d-q,v0,y),p(X.d-q,v1,y)],[p(X.d+q,v0,y),p(X.d+q,v1,y)],col),m=w/2;
+    k.skin([p(X.foot+.1,m-1.35,g-.01),p(X.d-h,m-1.35,g-.01)],[p(X.foot+.1,m+1.35,g-.01),p(X.d-h,m+1.35,g-.01)],'#b5aa9a');path(m+1.3,w-1.7,g-.01,'#b5aa9a');path(w+1.7,w+8,g-.01,'#b5aa9a');
+    {const b=new Kit();for(const[v0,v1]of[[w-1.75,w-.84],[w-.58,w+.58],[w+.84,w+1.75]])b.skin([p(X.d-h,v0,GY+.33),p(X.d-h,v1,GY+.33)],[p(X.d+h,v0,GY+.33),p(X.d+h,v1,GY+.33)],'#8d877c');const bm=b.mesh(M('#fff',{vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-14,polygonOffsetUnits:-42}));bm.castShadow=false;bm.renderOrder=11;scene.add(bm);} // rubber panels between and beside the rails
+    path(w-2.3,w-1.75,g+.02,'#e3b423');path(w+1.75,w+2.3,g+.02,'#e3b423');
+    for(const v of[w-2.1,w+2.1])for(const s of[-1,1]){const q=Rn.nf(X.d+s*1.65,v);k.cyl(q[0],GY,q[1],.05,1.15,'#e3b423');}lamps.push([...at(Rn.nf(X.d-1.7,w+2.6),PY+3),6]);{const q=Rn.nf(X.d-1.7,w+2.6);k.beam([q[0],GY,q[1]],[q[0],PY+3.1,q[1]],.1,'#6b7478');}}
   const mid=i=>[(NP.a[i][0]+NP.b[i][0])/2,(NP.a[i][1]+NP.b[i][1])/2],ang=Math.atan2(mid(9)[1]-mid(1)[1],mid(9)[0]-mid(1)[0]);
   // shelter, seats, lights and name boards
   const shelter=(x,z,a,L,w)=>{const c=Math.cos(a),s=Math.sin(a),o=(u,v,y)=>[x+c*u-s*v,y,z+s*u+c*v];k.box(x,PY+3,z,L,.16,w,'#d6dadb',-a);for(let u=-L/2+1;u<=L/2-1+.01;u+=(L-2)/3)k.beam(o(u,0,PY),o(u,0,PY+3),.16,'#5f686c');k.box(x,PY+.1,z,L*.5,2,.06,'#a9b9bf',-a);for(const u of[-L/4,L/4]){const q=o(u,.7,0);k.box(q[0],PY+.42,q[2],2,.08,.45,'#2f7a58',-a);}lamps.push([...o(0,0,PY+2.8),8]);};
@@ -98,5 +110,8 @@ export function makeRailway({THREE,K,GY,scene,lampAt}){
       g.position.set(x,GY+.15,z);g.rotation.y=Math.atan2(-hy,hx);                                               // +z of the post points across the approach lane
       const v=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),g.rotation.y);if(v.x*(-hy)*-1+v.z*hx*-1<0)g.rotation.y+=0;const toRoad=(X.x-hx*10.5-x)*v.x+(X.y-hy*10.5-z)*v.z;if(toRoad<0)arm.rotation.y=Math.PI;const red=new THREE.MeshBasicMaterial({color:'#ff2a1c'}),li=[-1,1].map(e=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8).scale(.5,1,1),red);m.position.set(0,2.56,e*.34);m.visible=false;g.add(m);return m;});scene.add(g);booms.push({arm,x,z,hx,hy,q:1,li});}}
   function crossing(closed,dt,t,dyn){for(const b of booms){b.q+=Math.max(-dt/6,Math.min(dt/6,(closed?0:1)-b.q));b.arm.rotation.x=-b.q*1.42;b.arm.rotation.order='YXZ';b.li.forEach((m,i)=>m.visible=closed&&(t*1.6%1<.5)===!!i);if(closed)for(const s of[-1,1])if((t*1.6%1<.5)===(s>0))dyn(b.x-b.hx*.15+b.hy*s*.38,GY+2.72,b.z-b.hy*.15-b.hx*s*.38,3.4,'red',1);}}
-  return{cars,shape,crossing,RY,glass};
+  /* open doors on the platform side of a standing train: the lit inside of the car, and the two leaves slid back along the outside. x along the car, z out from its middle, y = 0 at the rail */
+  const way=new Kit(),leaf=new Kit();way.box(0,1.08,1.5,1.5,1.93,.02,'#8f9a9a').box(0,1.08,1.512,1.5,.75,.01,'#4d5a5c').box(0,2,1.512,1.2,.62,.01,'#c9dde4').box(0,2.8,1.512,1.5,.14,.01,'#fff6dc').box(.12,1.08,1.52,.05,1.93,.01,'#e3b423');
+  leaf.box(0,1.08,1.555,.75,1.95,.05,'#cdd1d1').box(0,1.75,1.585,.5,1.02,.02,'#26343d').box(0,1.08,1.585,.06,1.95,.01,'#5d6568');
+  return{cars,shape,crossing,RY,glass,door:{way:way.geo(),leaf:leaf.geo()}};
 }
