@@ -317,7 +317,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script src="/ferries.js?v=3"></script>
 <script src="/aircraft.js?v=1"></script>
 <script src="/watercraft.js?v=1"></script>
-<script src="/wildlife.js?v=2"></script>
+<script src="/wildlife.js?v=4"></script>
 <script src="/people-data.js?v=3"></script>
 <script src="/cafes.js?v=1"></script>
 <script src="/people.js?v=1"></script>
@@ -1946,7 +1946,7 @@ function updateShips(dt){
         if(b.side==='S'&&!s.call)s.load+=(s.mode==='unload'?-1:1)*dt*.011;
         if(s.mode==='unload'&&s.load<=.32)s.mode='load';
         if(s.mode==='load'&&s.load>=(s.d.kind==='cont'?.885:.9)&&!s.call&&(s.d.kind!=='cont'||!onHand(b))&&maySail()&&!yachtDue()&&basinClear())s.call=true;
-        if(s.call&&set){s.call=false;s.state='depart';s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
+        if(s.call&&set&&!s.folk){s.call=false;s.state='depart';s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
     }
     else if(s.state==='depart'){
       const off=!b.sched&&s.s<b.outSw;

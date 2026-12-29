@@ -52,26 +52,46 @@ const WILD=(function(){
   function dolphin(d,dt){const q=d.pod.p.at(d.pod.s+d.o),L=1.55;d.x=q[0]-Math.sin(q[2])*d.w;d.y=q[1]+Math.cos(q[2])*d.w;d.a=q[2];d.u+=dt;
     if(!d.up){d.z=-2.4;d.p=0;if(d.u>=d.T){d.u=0;d.T=rr(4.5,8.5);if(!near(d.x+Math.cos(d.a)*4,d.y+Math.sin(d.a)*4,12,36)){d.up=true;d.leap=R()<.09;}}return;}
     const k=d.u/L;if(k>=1){d.up=false;d.u=0;d.z=-2.4;if(d.leap)splash(d.x,d.y,1.5);return;}const h=d.leap?4.3:1.75;d.z=-1.25+(d.leap?-.4:0)+h*Math.sin(Math.PI*k);d.p=Math.atan2(h*Math.PI/L*Math.cos(Math.PI*k),d.pod.v*1.5);}
+  /* ---------- whales and sharks travel along the coast: always up it (north) or down it (south), never in circles ---------- */
+  // open smooth line through a few points, each listed from south to north
+  const way=p=>{const n=p.length,q=[];for(let i=0;i<n-1;i++)for(let k=0;k<12;k++){const t=k/12,[a,b,c,d]=[-1,0,1,2].map(j=>p[cl(i+j,0,n-1)]);q.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t)));}q.push(p[n-1]);
+    const cum=[0];for(let i=1;i<q.length;i++)cum.push(cum[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));const len=cum[cum.length-1],on=s=>{s=cl(s,0,len);let a=0,b=cum.length-1;while(b-a>1){const m=(a+b)>>1;if(cum[m]<=s)a=m;else b=m;}const t=(s-cum[a])/(cum[b]-cum[a]||1);return[q[a][0]+(q[b][0]-q[a][0])*t,q[a][1]+(q[b][1]-q[a][1])*t];};
+    return{q,len,at(s,dir){const c=on(s),a=on(s-6),b=on(s+6);return[c[0],c[1],Math.atan2((b[1]-a[1])*dir,(b[0]-a[0])*dir)];}};};
+  // the first of each runs off Rous Head, Port Beach and Leighton, the second off the boat harbours, Bathers Beach and South Mole. Whales keep outside the jet ski lanes in watercraft.js; sharks use the gap between two of them, about 200 m off the sand
+  const LANES={whale:[way([[250,-1425],[700,-1400],[1050,-1275],[1390,-1135],[1545,-1180],[1790,-1292],[2110,-1392],[2540,-1455],[2720,-1525],[2860,-1615]]),way([[-1450,1650],[-1395,1350],[-1310,1000],[-1300,700],[-1265,400],[-1215,120]])],
+    shark:[way([[1180,-808],[1400,-870],[1590,-932],[1840,-1052],[2010,-1112],[2140,-1150],[2340,-1175],[2580,-1214],[2700,-1262],[2800,-1303]]),way([[-1335,940],[-1285,720],[-1190,570],[-1090,430],[-1045,290],[-1050,150],[-1095,20],[-1145,-70]])]};
+  // the water's edge, from the land outline and the breakwaters in geo.js
+  let EDGE=null;const edge=()=>{const o=[],add=(p,shut)=>{const n=p.length/2;for(let i=0;i<n-(shut?0:1);i++){const j=(i+1)%n,e=[p[i*2],p[i*2+1],p[j*2],p[j*2+1]];if(Math.min(e[0],e[2])<3300&&Math.max(e[0],e[2])>-2000)o.push(e);}};add(GEO.land,true);GEO.mole.forEach(m=>add(m[2],true));return o;};
+  const place=(x,y)=>y<-500?(x<-1040?'the North Mole':x<870?'Rous Head':x<1950?'Port Beach':'Leighton Beach'):y<290?'South Mole':y<700&&x>-800?'Bathers Beach':y<1045&&x<-690?'Challenger Harbour':'Fishing Boat Harbour';
+  // on a beach the 3D sand slopes on past the edge in geo.js and meets the sea about 28 m further out (see the seabed in 3d/ocean.js), so distances there are to that waterline
+  function shoreOf(x,y){EDGE=EDGE||edge();let B=1e18,X=0,Y=0;for(const[a,b,c,d]of EDGE){const u=c-a,v=d-b,t=cl(((x-a)*u+(y-b)*v)/(u*u+v*v||1),0,1),p=a+u*t,q=b+v*t,e=(p-x)*(p-x)+(q-y)*(q-y);if(e<B){B=e;X=p;Y=q;}}const D=Math.sqrt(B),name=place(X,Y),w=/Beach/.test(name)?Math.min(28,D):0,k=window.R3D&&D?w/D:0;return{x:X+(x-X)*k,y:Y+(y-Y)*k,d:D-w,name};}
+  // set an animal off along a lane, with room to keep going the same way for the whole visit
+  function setOff(o,lane,dir){const run=o.v*o.end+10;o.lane=lane;o.dir=dir;o.s=rr(0,lane.len-run)+(dir<0?run:0);o.t=0;o.track=[];const q=lane.at(o.s,dir);o.x=q[0];o.y=q[1];o.a=q[2];o.shore=shoreOf(o.x,o.y);o.sx=o.shore.x;o.sy=o.shore.y;return o;}
+  function travel(o,dt){o.t+=dt;o.s+=o.dir*o.v*dt;const q=o.lane.at(o.s,o.dir),k=1-Math.exp(-dt/1.5);o.x=q[0];o.y=q[1];o.a=q[2];o.shore=shoreOf(o.x,o.y);o.sx+=(o.shore.x-o.sx)*k;o.sy+=(o.shore.y-o.sy)*k;if(o.t>=o.track.length*6)o.track.push([o.x,o.y]);}
+  const where=o=>Math.round(o.shore.d/10)*10+' m off '+o.shore.name+', heading '+(o.dir>0?'north':'south');
+  const pickLane=(k,i)=>LANES[k][i===undefined?(R()<.75?0:1):i%2],eitherWay=()=>R()<.5?1:-1;
+
   // whales come past one at a time (a cow may have a calf with her): a few breaths, a dive with the tail up, and usually a breach
-  const SPOTS=[[-1450,-1230,.1],[-700,-1270,-.06],[250,-1290,3.1],[-1500,1080,-1.2],[-1650,1350,1.7]];
   let whaleIn=rr(70,200),sharkIn=rr(40,150),whale=null,shark=null,watch=null;
-  function callWhale(i){const q=SPOTS[i===undefined?Math.floor(R()*SPOTS.length):i],mk=(sc,o,w,lag)=>({k:'whale',sc,o,w,lag,x:q[0],y:q[1],z:-7,a:q[2],p:0,r:0,ev:null,n:0});if(whale)animals.splice(0,animals.length,...animals.filter(a=>a.k!=='whale'));
-    whale={name:'Humpback whale',q,t:0,x:q[0],y:q[1],a:q[2],E:[[2,'roll'],[12,'roll'],[22,'roll'],[31,'fluke'],[50,'breach'],[61,'breach'],[73,'roll'],[83,'roll'],[93,'fluke']],m:[mk(1,0,0,0)]};if(R()<.4){whale.name='Humpback whale and calf';whale.m.push(mk(.45,-1,7.5,1.6));}animals.push(...whale.m);return whale;}
+  // humpbacks go north past Perth from June to August and come back south from September to November
+  const bound=()=>{const m=month();return m>=5&&m<=7?1:m>=8&&m<=10?-1:eitherWay();};
+  function callWhale(i,dir){if(whale)animals.splice(0,animals.length,...animals.filter(a=>a.k!=='whale'));
+    whale=setOff({name:'Humpback whale',v:2.4,end:180,E:[[2,'roll'],[12,'roll'],[22,'roll'],[31,'fluke'],[50,'breach'],[61,'breach'],[73,'roll'],[83,'roll'],[93,'fluke'],[112,'roll'],[122,'roll'],[132,'breach'],[145,'roll'],[155,'roll'],[165,'fluke']]},pickLane('whale',i),dir||bound());
+    const mk=(sc,o,w,lag)=>({k:'whale',sc,o,w,lag,x:whale.x,y:whale.y,z:-7,a:whale.a,p:0,r:0,ev:null,n:0});whale.m=[mk(1,0,0,0)];if(R()<.4){whale.name='Humpback whale and calf';whale.m.push(mk(.45,-1,7.5,1.6));}animals.push(...whale.m);return whale;}
   const DUR={roll:6.4,fluke:9,breach:4.6};
   function whales(dt){if(!whale){whaleIn-=dt;if(whaleIn<=0)callWhale();return;}
-    whale.t+=dt;const c=Math.cos(whale.a),n=Math.sin(whale.a);whale.x+=c*1.9*dt;whale.y+=n*1.9*dt;
-    for(const m of whale.m){const t=whale.t-m.lag;m.x=whale.x+c*m.o-n*m.w;m.y=whale.y+n*m.o+c*m.w;const s=m.sc;
+    travel(whale,dt);const c=Math.cos(whale.a),n=Math.sin(whale.a);
+    for(const m of whale.m){const t=whale.t-m.lag;m.x=whale.x+c*m.o-n*m.w;m.y=whale.y+n*m.o+c*m.w;m.a=whale.a;const s=m.sc;
       if(!m.ev&&whale.E[m.n]&&t>=whale.E[m.n][0]){const e=whale.E[m.n++];if(near(m.x,m.y,26,45))m.ev=null;else m.ev={k:e[1]==='breach'&&s<1&&R()<.5?'roll':e[1],t:0};}
       if(!m.ev){m.z+=(-6.5*s-m.z)*Math.min(1,dt*.8);m.p*=1-Math.min(1,dt*2);m.r=0;continue;}
       const e=m.ev,k=(e.t+=dt)/DUR[e.k],S=Math.sin(Math.PI*Math.min(1,k));if(k>=1){m.ev=null;m.r=0;continue;}
       if(e.k==='roll'){m.z=s*(-4.6+4*S);m.p=.2*Math.cos(Math.PI*k);if(!e.b&&k>.2){e.b=true;blow(m.x+c*4.6*s,m.y+n*4.6*s,s);}}
       else if(e.k==='fluke'){const u=k<.35?0:(k-.35)/.65,w=u*u*(3-2*u);m.z=s*(k<.35?-4.6+3.7*Math.sin(Math.PI*k/.7):-.9-3.1*w-5.5*Math.max(0,u-.55)/.45);m.p=k<.35?.18*(1-k/.35):-1.12*Math.min(1,w*1.7);if(!e.b&&k>.1){e.b=true;blow(m.x+c*4.6*s,m.y+n*4.6*s,s);}}
       else{m.z=s*(-9+13.2*Math.sin(Math.PI*Math.min(1,k*1.08)));m.p=k<.5?1.15-.5*k:.9-1.5*(k-.5);m.r=1.5*Math.max(0,k-.15);if(!e.b&&k>.17){e.b=true;splash(m.x,m.y,3*s);}if(!e.c&&k>.76){e.c=true;for(let i=0;i<3;i++)splash(m.x+c*(i-1)*5*s,m.y+n*(i-1)*5*s,4.2*s);}}}
-    if(whale.t>106){whale.m.forEach(m=>animals.splice(animals.indexOf(m),1));whale=null;whaleIn=season()?rr(150,300):rr(330,600);}}
-  // a white shark patrolling well out from the beach: its back fin and tail tip cut the surface for a minute or two
-  const HUNT=[loop([[1180,-1230],[1290,-1215],[1330,-1250],[1240,-1275],[1160,-1262]]),loop([[2030,-1240],[2130,-1235],[2160,-1275],[2070,-1300],[1990,-1275]]),loop([[-1270,420],[-1200,455],[-1215,525],[-1290,520],[-1320,465]])];
-  function callShark(i){if(shark)animals.splice(animals.indexOf(shark),1);const p=HUNT[i===undefined?Math.floor(R()*HUNT.length):i];shark={k:'shark',name:'White shark',path:p,s:R()*p.len,t:0,sc:1,x:0,y:0,z:-4,a:0,p:0,r:0};[shark.x,shark.y,shark.a]=p.at(shark.s);animals.push(shark);return shark;}
-  function sharks(dt){if(!shark){sharkIn-=dt;if(sharkIn<=0)callShark();return;}const s=shark;s.t+=dt;s.s+=2.1*dt;const q=s.path.at(s.s),z=s.t>115||near(q[0],q[1],8,30)?-4:-.62+.12*Math.sin(s.t*.5);s.x=q[0];s.y=q[1];s.a=q[2];s.z+=cl(z-s.z,-.9*dt,.9*dt);if(s.t>121){animals.splice(animals.indexOf(s),1);shark=null;sharkIn=rr(170,360);}}
+    if(whale.t>whale.end){whale.m.forEach(m=>animals.splice(animals.indexOf(m),1));whale=null;whaleIn=season()?rr(150,300):rr(330,600);}}
+  // a white shark cruising along the coast off the beach: its back fin and tail tip cut the surface most of the way
+  function callShark(i,dir){if(shark)animals.splice(animals.indexOf(shark),1);shark=setOff({k:'shark',name:'White shark',v:2.1,end:170,sc:1,z:-3,p:0,r:0},pickLane('shark',i),dir||eitherWay());animals.push(shark);return shark;}
+  function sharks(dt){if(!shark){sharkIn-=dt;if(sharkIn<=0)callShark();return;}const s=shark;travel(s,dt);const z=s.t>s.end-6||near(s.x,s.y,8,20)?-4:-.62+.12*Math.sin(s.t*.5);s.z+=cl(z-s.z,-.9*dt,.9*dt);if(s.t>s.end){animals.splice(animals.indexOf(s),1);shark=null;sharkIn=rr(170,360);}}
 
   function step(dt){T+=dt;const up=awake();
     for(const f of FLOCKS)if((f.flush-=dt)<=0){f.flush=rr(70,200);if(up)birds.forEach(b=>{if(b.f===f&&b.st==='sit')b.t=Math.min(b.t,rr(0,1.6));});} // now and then the whole flock goes up together
@@ -86,8 +106,7 @@ const WILD=(function(){
 
   /* ---------- the menu buttons: go to an animal and stay with it until the visitor moves the camera ---------- */
   const podAt=p=>{const q=p.p.at(p.s-5);return{x:q[0],y:q[1],a:q[2]};};
-  let seen=0;
-  function find(k){if(k==='whale'){if(!whale||whale.t>60)callWhale(seen++%3);return{o:whale,h:2};}if(k==='shark'){if(!shark||shark.t>70)callShark(seen++%2);const q=shark.path.at(shark.s);shark.x=q[0];shark.y=q[1];return{o:shark,h:1};}
+  function find(k){if(k==='whale'){if(!whale||whale.t>whale.end-70)callWhale(0);return{o:whale,h:2};}if(k==='shark'){if(!shark||shark.t>shark.end-70)callShark(0);return{o:shark,h:1};}
     if(k==='dolphin')return{get o(){return podAt(PODS[0]);},h:1};if(k==='sealion')return{o:animals.find(a=>a.k==='sealion'),h:2,still:true};const f=FLOCKS.find(f=>f.id==='port');return{o:f,h:8,still:true};}
   function look(){const o=watch.o;if(!o||(o===whale&&!whale)){watch=null;return;}if((watch.i&&typeof fly!=='undefined'&&fly)||(window.DIRECTOR&&(DIRECTOR.on||DIRECTOR.held))){return;}const e=watch.e=Math.min(1,(watch.e||0)+.02);const q=aim(o,cam.yaw,cam.z);cam.x+=(q[0]-cam.x)*e*.2;cam.y+=(q[1]-cam.y)*e*.2;}
   // the 3D camera looks a little above the ground, so aim short of a swimmer to bring it to the middle of the view
@@ -96,7 +115,7 @@ const WILD=(function(){
     if(k==='birds')birds.forEach(b=>{if(b.f===w.o&&awake())b.t=b.st==='sit'?rr(1,5):Math.max(b.t,60);});const o=w.o,size={whale:46,shark:22,dolphin:34,sealion:17,birds:36}[k],three=!!window.R3D,z=three?H/(2*Math.tan(16*Math.PI/180)*VW.S*size*1.75)*(H>W?.75:1):k==='whale'||k==='shark'?.6:Math.min(3.4,300/size),yaw={whale:-.5,birds:-.75,sealion:3.2,shark:2.2,dolphin:-.6}[k];
     const q=w.still?[o.x,o.y]:aim(o,yaw,z);three?flyTo(q[0],q[1],z,yaw,{birds:.17}[k]||.24):flyTo(o.x,o.y,z);watch=w.still?null:Object.assign(Object.create(null),{get o(){return k==='whale'?whale:k==='shark'?shark:w.o;},i:true,e:0});}
   const stop=()=>{watch=null;};addEventListener('pointerdown',e=>{if(e.target&&e.target.id==='c')stop();},true);addEventListener('wheel',stop,{capture:true,passive:true});addEventListener('keydown',stop,true);
-  return{birds,animals,splashes,puffs,FLOCKS,PODS,RAYS,HUNT,SPOTS,SP,SEATS,update,go,gone,podAt,callWhale,callShark,awake,season,step,get whale(){return whale;},get shark(){return shark;},get T(){return T;}};
+  return{birds,animals,splashes,puffs,FLOCKS,PODS,RAYS,LANES,SP,SEATS,update,go,gone,podAt,callWhale,callShark,where,shoreOf,awake,season,step,get whale(){return whale;},get shark(){return shark;},get T(){return T;}};
 })();
 /* ---------- the map view's drawing ---------- */
 const WSHAPE={dolphin:[[1.9,0],[1.2,.36],[0,.42],[-1.2,.15],[-1.75,.55],[-1.6,0],[-1.75,-.55],[-1.2,-.15],[0,-.42],[1.2,-.36]],whale:[[7.4,0],[5.6,1.35],[3.4,1.7],[1.4,5],[.6,4.8],[1.4,1.8],[-3,.9],[-5.8,.35],[-7.6,2.3],[-6.9,0],[-7.6,-2.3],[-5.8,-.35],[-3,-.9],[1.4,-1.8],[.6,-4.8],[1.4,-5],[3.4,-1.7],[5.6,-1.35]],
@@ -110,10 +129,15 @@ function drawBirds(t){if(cam.z<.5)return;const V=VIS,C={gull:['#fff','#aab2b8'],
     if(b.st==='sit'){L(at(.35,0,.3),at(-.35,0,.2),.34,C[b.sp][0]);return;}const f=Math.sin(b.ph)*.5*b.beat+.12;
     if(env.dirS>.1&&b.z<40){ctx.globalAlpha=.18*env.dirS;const q=[b.x+b.z*env.shV[0],b.y+b.z*env.shV[1]];line3(q[0]-n*k*.8,q[1]+c*k*.8,0,q[0]+n*k*.8,q[1]-c*k*.8,0,.22*k,'#0b1218');ctx.globalAlpha=1;}
     for(const e of[-1,1]){L(at(.05,0,.1),at(.12,e*.45,.1+f*.45),.24,C[b.sp][1]);L(at(.12,e*.45,.1+f*.45),at(-.12,e*.98,.1+f*.7),.15,C[b.sp][1]);}L(at(.42,0,.1),at(-.4,0,.1),.2,C[b.sp][0]);});}
-function labelWild(){const w=WILD.whale,s=WILD.shark,tag=(o,h,n)=>{const p=P(o.x,o.y,h);ctx.font='bold 10px system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(11,18,24,.8)';n=n.toUpperCase();ctx.strokeText(n,p[0],p[1]);ctx.fillStyle='#fff';ctx.fillText(n,p[0],p[1]);};
-  // while the chase camera is pulled back the animal is only a few pixels long: ring it, and name the coast behind it
-  const v=window.DIRECTOR&&(DIRECTOR.on||DIRECTOR.held)&&DIRECTOR.shot,far=v&&v.animal&&v.w>.35?v.animal:null;
-  if(far){const p=P(far.x,far.y,0),r=20;ctx.globalAlpha=Math.min(1,(v.w-.35)*3);for(const[c,l]of[['rgba(11,18,24,.7)',4.5],['#5CF2B0',2]]){ctx.strokeStyle=c;ctx.lineWidth=l;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.stroke();}
-    const put=(n,x,y,size,c)=>{ctx.font='bold '+size+'px system-ui,sans-serif';ctx.lineJoin='round';ctx.textAlign='center';ctx.lineWidth=3.5;ctx.strokeStyle='rgba(11,18,24,.85)';ctx.strokeText(n,x,y);ctx.fillStyle=c;ctx.fillText(n,x,y);};
-    put(far.name.toUpperCase(),p[0],p[1]-r-9,13,'#5CF2B0');const q=P(v.coast[1],v.coast[2],30);put(v.coast[0].replace(/^the /,'').toUpperCase(),q[0],q[1]-14,13,'#fff');ctx.globalAlpha=1;}
-  if(w&&w!==far&&w.t<100&&cam.z>.45)tag(w,9,w.name);if(s&&s!==far&&s.t<112&&cam.z>(window.R3D?.9:.45))tag(s,4,s.name);}
+/* The tracker: where a whale or shark has been, which way it is going, and a dashed line to the nearest shore with the distance on it. Drawn over both views whenever the animal and that bit of shore are both on the screen. */
+function trackWild(o){const v=window.DIRECTOR&&(DIRECTOR.on||DIRECTOR.held)&&DIRECTOR.shot,A=v&&v.animal===o?Math.max(0,Math.min(1,(v.w-.35)*3)):1;if(!A)return 0; // it fades in as the chase camera pulls back
+  const at=(x,y)=>P(x,y,-2.2),p=at(o.x,o.y),q=at(o.sx,o.sy),on=v=>v[0]>8&&v[0]<W-8&&v[1]>8&&v[1]<H-8;if(!on(p)||!on(q))return 0;const L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<60)return 0;
+  const cy='#5CF2B0',am='#FFB547',C=Math.cos(o.a),S=Math.sin(o.a);ctx.save();ctx.globalAlpha=A;ctx.lineCap='round';
+  ctx.fillStyle=cy;o.track.forEach((v,i)=>{const e=at(v[0],v[1]);if(!on(e)||Math.hypot(e[0]-p[0],e[1]-p[1])<16)return;ctx.globalAlpha=A*(.35+.55*i/o.track.length);ctx.beginPath();ctx.arc(e[0],e[1],2.2,0,7);ctx.fill();});ctx.globalAlpha=A;
+  const r=Math.max(12,Math.min(26,L*.07)),ux=(q[0]-p[0])/L,uy=(q[1]-p[1])/L,line=(c,n)=>{ctx.strokeStyle=c;ctx.lineWidth=n;ctx.beginPath();ctx.moveTo(p[0]+ux*r,p[1]+uy*r);ctx.lineTo(q[0],q[1]);ctx.stroke();};
+  ctx.setLineDash([7,6]);line('rgba(11,18,24,.55)',4);line(am,2);ctx.setLineDash([]);ctx.fillStyle=am;ctx.beginPath();ctx.arc(q[0],q[1],4,0,7);ctx.fill();
+  ctx.strokeStyle=cy;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.stroke();
+  const f=at(o.x+C*20,o.y+S*20),h=Math.atan2(f[1]-p[1],f[0]-p[0]),hx=p[0]+Math.cos(h)*(r+13),hy=p[1]+Math.sin(h)*(r+13);ctx.fillStyle=cy;ctx.beginPath();ctx.moveTo(hx,hy);for(const e of[2.5,-2.5])ctx.lineTo(hx+Math.cos(h+e)*11,hy+Math.sin(h+e)*11);ctx.fill();
+  const t=Math.round(o.shore.d/10)*10+' m to '+o.shore.name,mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;ctx.font="500 13px 'JetBrains Mono',ui-monospace,monospace";const b=ctx.measureText(t).width/2+8;ctx.fillStyle='rgba(11,18,24,.88)';ctx.fillRect(mx-b,my-12,b*2,24);ctx.strokeStyle='#24323E';ctx.lineWidth=1;ctx.strokeRect(mx-b,my-12,b*2,24);ctx.textAlign='center';ctx.fillStyle='#fff';CanvasRenderingContext2D.prototype.fillText.call(ctx,t,mx,my+4.5);ctx.restore();return r;}
+function labelWild(){const w=WILD.whale,s=WILD.shark,tag=(o,h,n,r)=>{const p=P(o.x,o.y,r?-2.2:h);if(r)p[1]-=r+20;ctx.font='bold 10px system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(11,18,24,.8)';n=n.toUpperCase();ctx.strokeText(n,p[0],p[1]);ctx.fillStyle='#fff';ctx.fillText(n,p[0],p[1]);};
+  for(const o of[w,s])if(o&&o.t<o.end-6&&cam.z>.45){const r=trackWild(o);if(r||o===w||cam.z>(window.R3D?.9:.45))tag(o,o===w?9:4,o.name,r);}}
