@@ -20,5 +20,6 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
   const ends=BRG.filter(b=>b.g===STIR).flatMap(b=>[-1,b.L+1].map(u=>{const x=b.g.S[0]+b.ex*u,z=b.g.S[1]+b.ey*u;return +(GY+b.top(Math.max(0,Math.min(b.L,u)),b.L)-ground(x,z)).toFixed(2);}));
   // fixed copies: trees, poles, signs, stops
   scene.children.forEach(m=>{if(!m.isInstancedMesh||m.name!=='busstops')return;const a=m.instanceMatrix.array;for(let i=0;i<m.count;i++)test('bus stop',a[i*16+12],a[i*16+13],a[i*16+14],-.3,.4);});
+  R3D.trees.list.flat().forEach((t,i)=>{if(i%6===0&&t.h>3)test('tree',t.x,t.y,t.z,-.45,.45);});
   LIGHTS.forEach(l=>{if(l[2]==='bridge')return;test('street light',l[0],GY+LIFT(l[0],l[1])+.1,l[1],-.3,.4);});
   return{bad,seen,worst,vehiclesUphill:up,stirlingEnds:ends,groundTriangles:tris,sheets:sheets.length};},+(process.argv[2]||240))));await b.close();srv.close();})().catch(e=>{console.error(e);process.exit(1);});
