@@ -17,11 +17,11 @@ const PORT=(function(){
       bl.z=bl.r===3?'E':bl.r===2&&k!=='1'?'I':'S';bl.q=[];
       const fill=bl.z==='E'?.74:bl.z==='I'?.42:.68;
       for(let b=0;b<BAYS;b++)for(let r=0;r<ROWS;r++){const x=bl.x+(r+.5)*PITCH,q={bl,b,r,x,y:bl.y+bl.h/2+(b?6.25:-6.25),st:[],in:0,out:0,own:null,tw:R()<(bl.z==='S'?.3:bl.z==='E'?.1:0)};
-        q.ok=!segInBld(x,QN-46,x,q.y,3.2)&&!nearRoadLine(x,q.y,QN-46);bl.q.push(q);
+        q.ok=!segInBld(x,QN-46,x,q.y,3.2)&&!nearRoadLine(x,q.y,QN-46)&&!PORTLIGHTS.some(l=>Math.abs(l[0]-x)<4.4&&l[1]>q.y-13&&l[1]<QN-40);bl.q.push(q);
         let n=0;for(let t=0;t<TIERS;t++)if(R()<fill)n++;for(let t=0;t<n;t++){const v=box();if(q.tw)v.b2=box();put(v,'yard',{q,t});q.st.push(v);}}
       Object.defineProperty(bl,'tiers',{get(){return Math.max(1,...bl.q.map(q=>q.st.length));}});}
     O.cols=B.flatMap(b=>b.q);};
-  // carriers do not cross a road to reach a stack
+  // carriers do not cross a road to reach a stack, and keep clear of light masts between the blocks (port-lights.js)
   const nearRoadLine=(x,y0,y1)=>{for(let y=y0;y<=y1;y+=3)if(nearRoad(x,y,3))return true;return false;};
   const free=q=>TIERS-q.st.length-q.in,ready=q=>q.st.length-q.out;
   /* the best place to put a box, or to take one from: in the right part of the yard, near x, and not beside the last one, as two carriers cannot work side by side. o: whose plan it is */

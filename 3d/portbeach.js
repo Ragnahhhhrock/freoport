@@ -7,8 +7,8 @@ export function makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offs
   const inP=(x,z,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>z)!==(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])c=!c;return c;};
   const GR=['#6f7d4e','#7f8a5c','#5f7048','#8c9066','#a09c74','#56683f'],pick=a=>a[Math.floor(rnd()*a.length)];
   const lump=(b,x,y,z,r,sy,c,d=0)=>b.put(new THREE.IcosahedronGeometry(r,d).rotateY(rnd()*6).rotateX(rnd()*6).scale(1,sy,1).translate(x,y,z),c);
-  const bush=(b,x,z,r)=>lump(b,x,r*.28,z,r,.62,pick(GR));
-  const pine=(b,x,z,h)=>{b.cyl(x,0,z,h*.018,h*.9,'#6a5442',h*.006,6);const n=small?8:12;for(let i=0;i<n;i++){const t=i/n;b.cyl(x,h*(.14+t*.76),z,h*.19*(1-t*.86),h*.05,i%2?'#3f6438':'#4b7440',h*.03*(1-t),7);}};
+  const bush=(b,x,z,r)=>{const p=at(b,x,0,z);K.plant('shrub',p.x,p.z,r*1.15,r*(.95+rnd()*.5),p.y-.05);};
+  const pine=(b,x,z,h)=>{const p=at(b,x,0,z);K.plant('norfolk',p.x,p.z,h*.2,h,p.y);};
   const brolly=(b,x,z,c,r=1.5)=>b.cyl(x,0,z,.04,2.4,'#d8d5cb',.04,5).cyl(x,2.1,z,r,.5,c,.05,8);
   const table=(b,x,z,c='#a9783f')=>b.box(x,.72,z,1.6,.07,.8,c).box(x,.42,z+.72,1.6,.06,.28,c).box(x,.42,z-.72,1.6,.06,.28,c).box(x,0,z,.12,.72,1.4,'#5b5f61');
   const CAR=['#e9ebea','#e9ebea','#c9cdcf','#8f979b','#3a4046','#23282c','#8c2f2b','#2d5379','#6d7f86','#b9a98a'];

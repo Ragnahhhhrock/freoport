@@ -1,5 +1,11 @@
 /* Shared materials, textures and geometry helpers for the 3D port. */
 export function makeKit(THREE,merge,GY,scene){
+  /* Light from the port's masts after dark (portLightMap in yards.js): a map of how bright the ground is, added to whatever stands there, so boxes, cranes, trucks and paving are lit alike. Tops get more of it than sides, and nothing above the masts gets any. */
+  const portU={map:{value:null},box:{value:new THREE.Vector4(0,0,1,1)},k:{value:0}};
+  const portLit=m=>{const was=m.onBeforeCompile,key='port|'+was.toString();m.onBeforeCompile=(s,r)=>{was.call(m,s,r);s.uniforms.portMap=portU.map;s.uniforms.portBox=portU.box;s.uniforms.portK=portU.k;
+      s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPort;').replace('#include <project_vertex>','#include <project_vertex>\n{vec4 q=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nq=instanceMatrix*q;\n#endif\nvPort=(modelMatrix*q).xyz;}');
+      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPort;uniform sampler2D portMap;uniform vec4 portBox;uniform float portK;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(portK>.01){vec2 q=(vPort.xz-portBox.xy)/portBox.zw;if(q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.)totalEmissiveRadiance+=diffuseColor.rgb*texture2D(portMap,q).rgb*portK*(.42+.58*max(0.,dot(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)))*smoothstep(48.,28.,vPort.y);}');};
+    m.customProgramCacheKey=()=>key;return m;};
   let seed=98;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
   const pick=a=>a[Math.floor(rnd()*a.length)],V3=THREE.Vector3,glow=[];
   const tex=(w,h,fn,rx=1,ry=1)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t;};
@@ -11,6 +17,7 @@ export function makeKit(THREE,merge,GY,scene){
   const steerable=m=>{m.onBeforeCompile=s=>steerVS(s);return m;},vcS=steerable(M('#ffffff',{vertexColors:true,roughness:.62}));
   // road vehicles: the colour of each vehicle goes on its white panels only, so glass, wheels, lights and chrome keep their own
   const paint=M('#ffffff',{vertexColors:true,roughness:.5});paint.onBeforeCompile=s=>{steerVS(s);s.vertexShader=s.vertexShader.replace('#include <color_vertex>','vColor.xyz=color.xyz;\n#ifdef USE_INSTANCING_COLOR\nvColor.xyz*=mix(vec3(1.),instanceColor.xyz,step(.985,min(color.r,min(color.g,color.b))));\n#endif');};
+  portLit(vc);portLit(vcS);portLit(paint);
   const lampMat=(c,i)=>{const m=M(c,{emissive:c,emissiveIntensity:0});glow.push([m,i]);return m;};
   const glass=M('#2b3b48',{roughness:.12,metalness:.35,emissive:'#ffd08a',emissiveIntensity:0});glow.push([glass,1.3]);
   const tint=(g,c)=>{const k=new THREE.Color(c),n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++)k.toArray(a,i*3);g.setAttribute('color',new THREE.BufferAttribute(a,3));return g;};
@@ -55,6 +62,7 @@ export function makeKit(THREE,merge,GY,scene){
   const boxGeo=()=>{const g=new THREE.BoxGeometry(1,1,1),u=g.attributes.uv,sp=[[.6875,.125],[.6875,.125],[.8125,.1875],[.8125,.1875],[0,.6875],[0,.6875]];for(let f=0;f<6;f++)for(let i=0;i<4;i++){const k=f*4+i;u.setXY(k,sp[f][0]+u.getX(k)*sp[f][1],1-u.getY(k));}g.clearGroups();return g;};
   const boxMat=M('#fff',{map:atlas,roughness:.58,metalness:.1});
   boxMat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float aRow;').replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv=vec2(uv.x,(aRow+clamp(uv.y,.02,.98))/'+rows.toFixed(1)+');');};
+  portLit(boxMat);
   const wts=[];LIV.forEach((l,i)=>{for(let k=0;k<l.w;k++)wts.push(i);});
   const boxes=n=>{const g=boxGeo();g.setAttribute('aRow',new THREE.InstancedBufferAttribute(new Float32Array(n),1));const m=new THREE.InstancedMesh(g,boxMat,n);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;for(let i=0;i<n;i++)m.setColorAt(i,col.set('#fff'));return m;};
   const nearest=new Map(),rgb=c=>{col.set(c);return[col.r,col.g,col.b];},LR=LIV.map(l=>rgb(l.c));
@@ -69,5 +77,7 @@ export function makeKit(THREE,merge,GY,scene){
     // o.lit: an illuminated sign, which glows after dark
     const sm=M('#fff',{...(o.lit?{emissive:'#fff',emissiveMap:t,emissiveIntensity:0}:{}),map:t,transparent:!o.bg,alphaTest:o.bg?0:.35,roughness:.7,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,side:o.side||THREE.FrontSide});if(o.lit)glow.push([sm,o.lit]);
     return new THREE.Mesh(new THREE.PlaneGeometry(w,h),sm);};
-  return{M,tex,Kit,inst,flat,glow,vc,paint,vcS,steerable,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,boxOf,cargo,sign,tint,strip,merge};
+  // planting asked for by other files, drawn by trees.js: kind, x, z, crown radius, height, ground height (left out: the ground there)
+  const planted=[],plant=(...a)=>{planted.push(a);};
+  return{portU,portLit,planted,plant,M,tex,Kit,inst,flat,glow,vc,paint,vcS,steerable,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,boxOf,cargo,sign,tint,strip,merge};
 }

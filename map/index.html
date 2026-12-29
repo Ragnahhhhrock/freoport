@@ -77,10 +77,9 @@ details[open] summary::after{content:"\2304"}
 .btns button{font:inherit;border:1px solid #2a3b4a;background:rgba(29,43,56,.92);color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .btns button:hover{background:#2c4256}
 .btns button.on{background:#2f7fc1;color:#fff;border-color:#2f7fc1;font-weight:600}
-#aboutBtn{position:fixed;right:12px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
-#blogBtn{position:fixed;right:84px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+#blogBtn{position:fixed;right:12px;top:10px;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
 #topnav{display:contents}
-#aboutBtn:hover,#blogBtn:hover{background:#2c4256}
+#blogBtn:hover{background:#2c4256}
 input[type=range]{width:100%;margin:4px 0 0}
 #sel{top:auto;bottom:34px;display:none}
 #sel h2{font-size:13px;margin:0 0 4px}
@@ -139,20 +138,20 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 .tag{display:inline-block;background:#fdeccb;color:#7a4c00;border-radius:3px;padding:0 4px;font-size:10px}
 .src{color:#667;font-size:10.5px;margin-top:3px}
 #orgBoard .mv{padding:3px 0;font-size:11.5px;line-height:1.35}#orgBoard .mv b{font-family:var(--fp-mono,monospace)}#orgBoard .mv small{font-size:10.5px;color:var(--fp-muted,#9DB0BF)}
-#radio{position:fixed;right:466px;top:10px;z-index:5;height:34px;display:flex;gap:8px}
+#radio{position:fixed;right:394px;top:10px;z-index:5;height:34px;display:flex;gap:8px}
 #radioPlay,#sfxBtn{display:flex;align-items:center;gap:8px;height:100%;padding:0 12px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 1px 6px rgba(0,0,0,.35));font:500 12px var(--fp-mono,monospace);white-space:nowrap;cursor:pointer;touch-action:manipulation}
 #radioPlay svg,#sfxBtn svg{flex:none;width:14px;height:14px}#sfxBtn[aria-pressed=true] .of,#sfxBtn[aria-pressed=false] .wv,#radioPlay .pa,#radioPlay[aria-pressed=true] .pl{display:none}#radioPlay[aria-pressed=true] .pa{display:block}
 #radioPlay:hover,#sfxBtn:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}
 #radioPlay[aria-pressed=true],#radioPlay[aria-pressed=true]:hover,#sfxBtn[aria-pressed=true],#sfxBtn[aria-pressed=true]:hover{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218)}
 #radioPlay:focus-visible,#sfxBtn:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
-@media (min-width:1101px) and (max-width:1240px){#radio{right:412px}}
+@media (min-width:1101px) and (max-width:1240px){#radio{right:340px}}
 @media (max-width:860px){#radioLabel,#sfxLabel{display:none}}
-@media (max-width:640px) and (min-width:601px){#radio{right:426px}}
+@media (max-width:640px) and (min-width:601px){#radio{right:354px}}
 @media (max-width:600px){#radio{position:static;height:44px}#radioPlay,#sfxBtn{width:46px;padding:0;justify-content:center}#radioPlay svg,#sfxBtn svg{width:16px;height:16px}}
 @media (min-width:601px) and (max-width:660px){#radio{gap:6px}#radioPlay,#sfxBtn{padding:0 8px}}
 @media (max-width:384px){#topnav,#radio{gap:5px}#topnav a{padding:0 10px}#radioPlay,#sfxBtn{width:40px}}
 @media (max-width:350px){#topnav,#radio{gap:4px}#topnav a{padding:0 6px;font-size:14px}#radioPlay,#sfxBtn{width:34px}#menuBtn{padding-left:8px;padding-right:8px}}
-#tod{position:fixed;right:156px;top:10px;z-index:5;display:flex;align-items:center;gap:8px;height:34px;padding:0 0 0 10px;background:var(--fp-panel,#121C25);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 1px 6px rgba(0,0,0,.35));color:var(--fp-ink,#D6E2EA)}
+#tod{position:fixed;right:84px;top:10px;z-index:5;display:flex;align-items:center;gap:8px;height:34px;padding:0 0 0 10px;background:var(--fp-panel,#121C25);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 1px 6px rgba(0,0,0,.35));color:var(--fp-ink,#D6E2EA)}
 #tod>svg{flex:none;width:16px;height:16px}
 #todSlider{-webkit-appearance:none;appearance:none;flex:1;width:150px;min-width:0;height:32px;margin:0;background:transparent;cursor:pointer;touch-action:none}
 #todSlider::-webkit-slider-runnable-track{height:8px;border-radius:2px;background:var(--tod,#3f7fc0);box-shadow:0 0 0 1px var(--fp-line,#24323E)}
@@ -180,14 +179,20 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 #news:hover{background:var(--fp-panel-hi,#1B2A36)}#news:hover span{text-decoration:underline}
 #news:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
 @media (max-width:600px){#news{left:calc(10px + env(safe-area-inset-left));right:auto;top:calc(206px + env(safe-area-inset-top));width:min(264px,calc(100% - 20px));padding:6px 10px 8px;font-size:13px}}
-@media (max-height:480px){#news{display:none}}
-/* phones start tidy: only Menu, Controls and two small link icons over the port; Controls shows the rest (DESIGN.md, "Phone view") */
+/* the newest post's picture: beside the title where room is short, across the top of the panel on taller screens */
+#news.th{display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto 1fr;column-gap:10px;box-sizing:border-box;width:290px;padding:8px}#news.th img{grid-row:1/3;align-self:start;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--fp-radius,2px);background:var(--fp-bg,#0B1218)}
+@media (min-width:601px) and (min-height:761px){#news.th{display:block;width:264px;padding:0 0 10px;overflow:hidden}#news.th img{margin-bottom:8px;border-radius:0}#news.th :is(small,span){margin-left:12px;margin-right:12px}#news.th span{display:block}}
+@media (max-width:600px){#news.th{width:min(290px,calc(100% - 20px))}body.visits #news.th{width:auto;grid-template-columns:52px 1fr;column-gap:8px;padding:6px}body.visits #news.th img{height:100%;aspect-ratio:auto}}
+@media (max-width:389px){body.visits #news.th{grid-template-columns:38px 1fr}}@media (max-width:374px){body.visits #news.th{display:block}body.visits #news.th img{display:none}}
+@media (max-height:480px){#news,#news.th{display:none}}
+/* phones start tidy: only Menu, the sound and radio buttons, Controls and two small link icons over the port; Controls shows the rest (DESIGN.md, "Phone view") */
 #tidyBtn,#foot .sm{display:none}
 body.phone #tidyBtn{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(36px + env(safe-area-inset-bottom));z-index:5;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));font:600 14px var(--fp-font,system-ui,sans-serif);cursor:pointer;touch-action:manipulation}
 #tidyBtn:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
 body.phone #foot .lg{display:none}body.phone #foot .sm{display:inline}
 body.phone #ctl{bottom:calc(92px + env(safe-area-inset-bottom))}
-body.phone.tidy :is(#tod,#topnav,#radio,#blogBtn,#aboutBtn,#wind,#news,#ctl){display:none}
+body.phone.tidy :is(#tod,#blogBtn,#wind,#news,#ctl){display:none}
+body.phone.tidy #radio{right:calc(12px + env(safe-area-inset-right))}
 body.phone.tidy #coffeeBtn{left:calc(10px + env(safe-area-inset-left));transform:none;bottom:calc(36px + env(safe-area-inset-bottom));box-sizing:border-box;width:44px;height:44px;padding:0;justify-content:center;font-size:18px}
 body.phone.tidy #coffeeBtn :is(span,b),body.phone.tidy #p30 span{display:none}
 body.phone.tidy #p30{left:calc(62px + env(safe-area-inset-left));right:auto;top:auto;transform:none;bottom:calc(36px + env(safe-area-inset-bottom));box-sizing:border-box;width:44px;height:44px;min-height:0;padding:0;justify-content:center;border-width:2px;box-shadow:none}
@@ -201,7 +206,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:slnt,wght@-12..0,200..500&display=swap">
-<link rel="stylesheet" href="/freoport.css?v=5">
+<link rel="stylesheet" href="/freoport.css?v=6">
 <script defer src="https://sea.marcusholmes.me/s.js" data-t="w9s9ebas"></script>
 </head>
 <body>
@@ -210,10 +215,10 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 
 <button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
 <div id="tod" role="group" aria-label="Time of day"><svg viewBox="0 0 16 16" fill="none" stroke="#FFD27A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="#FFD27A"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg><input id="todSlider" type="range" min="5" max="29" step="any" value="12" aria-label="Time of day, from day to night"><svg viewBox="0 0 16 16" fill="#B9CBEA" aria-hidden="true"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z"/></svg><button id="todNow" type="button"><span id="todT">--:--</span><small id="todS">live</small></button></div>
-<div id="topnav"><div id="radio"><button id="sfxBtn" type="button" aria-pressed="false" aria-label="Turn port sounds on" title="Port sounds off (N)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6v4H4l3.5 3V3L4 6z" fill="currentColor" stroke-linejoin="round"/><path class="wv" d="M10 5.8a3 3 0 0 1 0 4.4M12 3.6a6 6 0 0 1 0 8.8"/><path class="of" d="m10.5 6 4 4M14.5 6l-4 4"/></svg><span id="sfxLabel">port sounds</span></button><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play Freo Port Radio" title="Play music (M)"><svg class="pl" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg><svg class="pa" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span id="radioLabel">freo port radio</span></button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
+<div id="topnav"><div id="radio"><button id="sfxBtn" type="button" aria-pressed="false" aria-label="Turn port sounds on" title="Port sounds off (N)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6v4H4l3.5 3V3L4 6z" fill="currentColor" stroke-linejoin="round"/><path class="wv" d="M10 5.8a3 3 0 0 1 0 4.4M12 3.6a6 6 0 0 1 0 8.8"/><path class="of" d="m10.5 6 4 4M14.5 6l-4 4"/></svg><span id="sfxLabel">port sounds</span></button><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play Freo Port Radio" title="Play music (M)"><svg class="pl" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg><svg class="pa" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span id="radioLabel">freo port radio</span></button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a></div>
 <a id="coffeeBtn" href="https://donate.stripe.com/5kQ28j521aWh7t66ewaAw0g" target="_blank" rel="noopener" aria-label="Buy me a coffee, $5, opens Stripe checkout">&#9749; <span>Buy me a coffee</span> <b>$5</b></a>
 <div id="wind" role="group" aria-label="Wind"><svg viewBox="0 0 84 84" fill="none" stroke="#fff" aria-hidden="true"><circle cx="42" cy="42" r="33" stroke-width="1" opacity=".75"/><g id="windNorth"><path d="M42 5v8" stroke-width="2"/></g><text id="windNL" text-anchor="middle" fill="#fff" stroke="none" font-size="12" font-weight="500">N</text><g id="windArrow"><path d="M42 66V20M32 31l10-12 10 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span id="windN">-</span><div id="windT"><span id="windU">km/h from the</span><span id="windD"></span><span id="windS"></span><span id="windG"></span></div></div>
-<!-- news:start --><a id="news" href="/blog/fremantle-gets-its-hills/"><small>Latest update</small><span>Fremantle gets its hills</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/fremantles-trees-drawn-as-the-kinds-that-really-grow-there/"><img src="/blog/img/thumbs/trees.jpg?v=658d7fd1dc" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Fremantle's trees, drawn as the kinds that really grow there</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
@@ -316,6 +321,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script src="/bus-people.js?v=4"></script>
 <script src="/signs.js"></script>
 <script src="/lights.js?v=2"></script>
+<script src="/port-lights.js?v=1"></script>
 <script src="/observed.js"></script>
 <script src="/port.js?v=1"></script>
 <script src="/ferries.js?v=3"></script>
@@ -759,9 +765,7 @@ const trees=[];
   for(let k=0,got=0;k<cnt*5&&got<cnt;k++){const x=lerp(L.x0,L.x1,R()),y=lerp(L.y0,L.y1,R());if(inPoly(x,y,L.f)&&!inBld(x,y)&&!nearRoad(x,y,2)){trees.push({x,y,r:4+R()*2.8,h:5+R()*5});got++;}}});})();
 /* ---- port lighting, car parks, boats ---- */
 const poles=[];
-for(let x=80;x<=1340;x+=60)poles.push({x,y:QN-6,z:24,r:55,type:'warm'});
-for(let x=80;x<=1340;x+=80)poles.push({x,y:TL+10,z:20,r:48,type:'warm'});
-berths.filter(b=>b.side==='N').forEach(b=>{[b.x0+10,b.x0+270].forEach(x=>poles.push({x,y:QN-200,z:48,r:90,type:'white'}));[QN-150].forEach(y=>poles.push({x:b.x-20,y,z:48,r:90,type:'white'}));});
+PORTLIGHTS.forEach(([x,y,h])=>poles.push({x,y,z:h,r:h>35?58:h>25?34:26,type:'white'})); // North Quay and the container yards: mapped, see port-lights.js
 for(let x=100;x<=1150;x+=70)poles.push({x,y:QS+6,z:22,r:50,type:'warm'});
 for(let i=poles.length-1;i>=0;i--)if(inBld(poles[i].x,poles[i].y))poles.splice(i,1);
 const lotSlots=[];for(let r=0;r<5;r++)for(let c=0;c<8;c++)lotSlots.push({x:850+c*20,y:376+r*15,car:Math.random()<.55?PAL[Math.floor(Math.random()*PAL.length)]:null,busy:false});
@@ -2953,7 +2957,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script src="/landmarks.js"></script>
-<script src="/sound.js?v=6"></script>
+<script src="/sound.js?v=7"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');

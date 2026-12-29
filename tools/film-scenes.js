@@ -3,6 +3,7 @@
    In the page: until(test) runs the port on until something turns up. follow(at, metres to fill the picture, [yaw from, to], [pitch from, to], secs, skip, behind) holds a camera on a moving thing; with behind, yaw is measured from straight behind it. */
 const SAT='2026-12-26T12:00:00+08:00';
 module.exports={
+  portlights:{slug:'port-lights',file:'lights-coming-on',hour:18.9,pre:20,secs:9,still:.9,crf:25,setup:()=>{show(follow(()=>({x:860,y:-330,h:8,a:0}),360,[-36,-6],[19,16],9));},each:u=>{setTime(18.9+Math.min(1,u*1.15)*1.7);}},
   crane:{settle:75,slug:'crane-operator-view',file:'lift',hour:11,pre:20,secs:9,setup:()=>{DIRECTOR.hold('crane');}},
   whale:{slug:'wildlife',file:'whale-breach',hour:10,pre:20,secs:6,still:.5,setup:()=>{const w=WILD.callWhale(0);until(()=>WILD.whale.t>48);show(follow(()=>({x:w.x,y:w.y,h:1.5,a:w.a}),21,[65,80],[8,7],6,0,true));}},
   dolphins:{slug:'wildlife',file:'dolphins-surfacing',hour:10,pre:20,secs:9,setup:()=>{const p=WILD.PODS[0];until(()=>WILD.animals.find(d=>d.pod===p&&d.leap&&d.up));FILM.skip(3);show(follow(()=>{const L=WILD.animals.filter(d=>d.pod===p),n=L.length;return{x:L.reduce((a,d)=>a+d.x,0)/n,y:L.reduce((a,d)=>a+d.y,0)/n,h:-1,a:L[0].a}},10,[60,80],[14,12],9,0,true));}},
