@@ -15,7 +15,7 @@ const LANDMARKS=[
   ['Norfolk pines and Ferris wheel',-430,935,14,85,10],['Rainbow containers',1703,669,4,40,12],
   ['North Mole Lighthouse',-1280,-845,9,50,7],['South Mole Lighthouse',-972,-145,9,50,7],
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
-  ['Fishing Boat Harbour',-520,985,4,210,14],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
+  ['Fishing Boat Harbour',-520,985,4,210,14],['The Deck at Little Creatures',-552,970,2,46,26],['Little Creatures',-503,964,4,62,16],["Cicerello's Landing",-546,1015,2,46,24],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
   ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['Northport ferry terminal',-850,-572,4,120,13],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12]];
 

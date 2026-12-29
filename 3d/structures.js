@@ -1,4 +1,4 @@
-import {makeLandmarks,REPLACED} from './landmarks.js?v=4';
+import {makeLandmarks,REPLACED} from './landmarks.js?v=5';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and trees. */
 import {notchLand,makeFerryPort} from './ferryport.js?v=1';
 export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
