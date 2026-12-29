@@ -34,8 +34,16 @@ Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `
 
 ## Road traffic
 
-A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, vans, buses, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
+A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, vans, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
 
+
+## Buses
+
+`buses.js` holds every timetabled bus trip that passes through the model: 21 routes, their stops, times and service days (21 Dec 2026 to 21 Mar 2027). After the last date, the same weekday of the final week is used. This data is available free of charge from [www.transperth.wa.gov.au](https://www.transperth.wa.gov.au/About/Spatial-Data-Access); its licence does not allow the operator's trademarks to be used with it, so the buses carry the livery colours but no name or logo.
+
+- To refresh: download and unzip the GTFS feed, then run `python3 tools/buses/build-buses.py <folder>` (needs numpy, pandas, shapely). It moves each route line onto the model's road centre lines, offsets it to the left lane, ends it where the model's roads end, and prints a check for water, buildings and off-road running.
+- The simulation is in `map/index.html` (`BUS`, `BUSV`, `updateBuses`). Buses run to the timetable clock, stop at their stops, wait for time, and queue with other traffic. Positions are not live.
+- Bodies are in `3d/vessels.js` (`busOpt`, `busGas`, `busArtF`, `busArtR`), modelled from photos. The mix of types follows enthusiast depot lists (Dec 2026); which bus works which trip is estimated.
 
 ## Rainbow (Containbow)
 
@@ -48,3 +56,18 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `3d/landmarks.js` holds the landmarks rebuilt from photographs (Town Hall, markets, station, prison, churches, Round House, Ports building, Customs House, museums, civic centre, O'Connor statue), built with the masonry, arch and roof helpers in `3d/builder.js`. Reference photos are listed in `tools/refs/SOURCES.md`. Plans follow the OSM footprints; heights and details are scaled off the photos.
 - `tools/3d/strip.py` removes the older baked versions of those landmarks from `3d/data/`; run it after `prep.py`.
 - `3d/data/` is baked by `tools/3d/bake.py` and `tools/3d/prep.py` from the live model's geometry.
+
+Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA Traffic Digest, CC BY 4.0. The Commissioner of Main Roads is the creator and owner of that data. It is a static snapshot (29 Dec 2026) of average daily counts, not a live feed; the hourly pattern is an estimate.
+## Trains (Transperth Fremantle Line)
+
+- `trains.js` holds the timetable, track paths, rail heights and train positions for both views. Times are from the Transperth Fremantle Line timetable effective 1 November 2026. Positions are worked out from the clock, not from a live feed.
+- When Transperth issues a new timetable, update `TT` in `trains.js`. Public holidays are listed in `HOL` to the end of 2027 and need extending after that.
+- `3d/railway.js` holds the A-series and B-series cars, platforms, ramps, wiring and the level crossing.
+- `tools/3d/rail-ramps.py` cuts ground-level track out of `3d/data/harbour.json` under the ramps. Run it after `prep.py`.
+- Estimated: train type and length per trip, gradients, and empty trains at the start and end of the day.
+
+## Rottnest ferries
+- `ferries.js` (shared by both views) holds the Rottnest Express and SeaLink timetables, the fleet, berths, harbour tracks and the day planner. Boat positions depend only on the Perth time shown, so they follow the time slider.
+- Loaded times: Rottnest Express 29 Dec 2026 to 31 Jan 2027, SeaLink to 27 Apr 2027. Later dates use the nearest pattern and the board says so. To extend, add patterns to `FT_REX` / `FT_SL` and dates to `ferryTable()`.
+- Published: times and terminals. Assumed: which boat runs which sailing, positioning runs, berths, tracks and speeds.
+- `3d/ferryport.js` builds O'Connor Landing, the stripped B Shed wharf deck, the boarding area, temporary offices and the Northport terminal. `ferry()` in `3d/vessels.js` builds the boats. When the B Shed works finish (about Aug 2028), remove `notchLand`, the compound and the `LAYERS.road` detour in `map/index.html`.

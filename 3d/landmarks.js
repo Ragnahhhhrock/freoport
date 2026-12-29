@@ -1,6 +1,6 @@
 /* Landmarks rebuilt from reference photographs (sources listed in /tools/refs/SOURCES.md). Sizes come from the surveyed OSM footprints and published figures;
    everything else is scaled off the photos. Each model sits in its own frame, in metres, on its real plot. */
-import {makeBuilder} from './builder.js';
+import {makeBuilder} from './builder.js?v=1';
 /* plain footprints that these models stand in for, by plan centre */
 export const REPLACED=[[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565]];
 export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim}){
@@ -158,7 +158,7 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim}){
    run(b,77,107,{bay:5,door:1});for(const x of[82.4,102.4]){arc(b,x,HH,-.1,2.1,.45);b.bx(x-2.5,x+2.5,HH-.1,HH+.12,-.5,.25,ST);}
    {const w=b.wall([80.5,0],[106,0]),d=reach(w,2.6);if(d)w.face([[0,4.1,.1],[w.L,4.1,.1],[w.L,3.35,d],[0,3.35,d]],'#a9b1b3','corr').bx(0,w.L,3.2,3.36,d-.12,d,GR);if(d)for(let i=0;i<=6;i++)w.rod([i*w.L/6,0,d-.1],[i*w.L/6,3.3,d-.1],.07,GR);}
    // platform side: gabled iron roof on timber posts over the platform
-   {const z0=-21.1,z1=-11.6;b.bx(-3.5,106.5,0,1,z0,z1,'#8f8b82','conc').bx(-3.5,106.5,1,1.04,z0,z0+.7,'#d9b83a').gable(-3.5,106.5,z0+.4,z1,5.3,3,'#98a3a6',{ov:.3,end:.3,fascia:'#4b4038'});for(let x=-1;x<106;x+=7.6){for(const z of[z0+1.6,z1-.8])b.bx(x-.15,x+.15,1,5.4,z-.15,z+.15,'#5a3a2c').beam([x,4.4,z],[x+1.1,5.3,z],.12,'#5a3a2c').beam([x,4.4,z],[x-1.1,5.3,z],.12,'#5a3a2c');b.beam([x,5.35,z0+.5],[x,5.35,z1],.16,'#5a3a2c').beam([x,5.35,z0+1.6],[x,8,(z0+z1)/2],.12,'#5a3a2c').beam([x,5.35,z1-.8],[x,8,(z0+z1)/2],.12,'#5a3a2c');light(b,x,5,(z0+z1)/2,5);}for(const x of[-3.4,106.4])b.face([[x,5.4,z0+.6],[x,5.4,z1],[x,8.2,(z0+z1)/2]],'#aab2b4','corr');}
+   {const z0=-21.1,z1=-11.6;b.bx(-3.5,106.5,0,1.36,z0,z1,'#9a7a6c','conc').gable(-3.5,106.5,z0+.4,z1,5.3,3,'#98a3a6',{ov:.3,end:.3,fascia:'#4b4038'});for(let x=-1;x<106;x+=7.6){for(const z of[z0+1.6,z1-.8])b.bx(x-.15,x+.15,1,5.4,z-.15,z+.15,'#5a3a2c').beam([x,4.4,z],[x+1.1,5.3,z],.12,'#5a3a2c').beam([x,4.4,z],[x-1.1,5.3,z],.12,'#5a3a2c');b.beam([x,5.35,z0+.5],[x,5.35,z1],.16,'#5a3a2c').beam([x,5.35,z0+1.6],[x,8,(z0+z1)/2],.12,'#5a3a2c').beam([x,5.35,z1-.8],[x,8,(z0+z1)/2],.12,'#5a3a2c');light(b,x,5,(z0+z1)/2,5);}for(const x of[-3.4,106.4])b.face([[x,5.4,z0+.6],[x,5.4,z1],[x,8.2,(z0+z1)/2]],'#aab2b4','corr');}
    put(b,'Railway Station');}
 
   /* ---------- Fremantle Markets, 1897 ---------- */

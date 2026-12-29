@@ -43,7 +43,7 @@ The old models gave every church the same tower and spire. St Patrick's Basilica
 - **Fremantle Ports building.** The office slab, the taller service tower behind it, the round signal station and the folded concrete canopy.
 - **WA Maritime Museum.** The grey seaward wall now has its barred oval opening, with the concrete stair on the wharf side.
 - **Bridges.** The Walyalup Bridge has its slotted towers and coloured paths, the railway bridge has blue girders on two-legged piers, and Stirling Bridge has its tapered columns.
-- **B Shed and E Shed** are in their current greens, and both lighthouses and the old dock cranes have more detail.
+- **E Shed** is in its current green, and both lighthouses and the old dock cranes have more detail.
 
 ![The Fremantle Ports building from the harbour side](/blog/img/landmarks-from-photos/port-authority.jpg)
 

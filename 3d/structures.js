@@ -1,5 +1,6 @@
-import {makeLandmarks,REPLACED} from './landmarks.js';
+import {makeLandmarks,REPLACED} from './landmarks.js?v=1';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and trees. */
+import {notchLand,makeFerryPort} from './ferryport.js?v=1';
 export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
   const {M,tex,Kit,inst,flat,glow,vc,rnd,pick,lampMat,glass,shapeOf,sign}=K,lamps=[],wetMats=[],anim=[];
   const add=(...o)=>o.forEach(m=>scene.add(m)),lamp=(x,y,z,r,t='warm',a=1)=>lamps.push([x,y,z,r,t,a]),lp=(a,b,t)=>a+(b-a)*t;
@@ -9,9 +10,9 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
   /* water: one flat colour, no waves or animation */
   const seaMat=new THREE.MeshPhysicalMaterial({color:'#28667a',roughness:.46,metalness:0,specularIntensity:.4,envMapIntensity:.9});
   {const m=new THREE.Mesh(new THREE.CircleGeometry(16000,64).rotateX(-Math.PI/2),seaMat);m.receiveShadow=true;add(m);}
-  {const g=new THREE.ExtrudeGeometry(of('land').map(o=>shapeOf(o.r)),{depth:GY+5,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,-5,0);const m=new THREE.Mesh(g,[wet(M('#fff',{map:noise('#a9a189','#938b73')}),1),M('#8f8879',{roughness:.95})]);m.receiveShadow=true;add(m);}
+  {const g=new THREE.ExtrudeGeometry(of('land').map(o=>shapeOf(notchLand(o.r))),{depth:GY+5,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,-5,0);const m=new THREE.Mesh(g,[wet(M('#fff',{map:noise('#a9a189','#938b73')}),1),M('#8f8879',{roughness:.95})]);m.receiveShadow=true;add(m);}
   {const g=new THREE.ExtrudeGeometry(of('pier').map(o=>shapeOf(o.r)),{depth:.5,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,1.1,0);const m=new THREE.Mesh(g,M('#93836d',{roughness:1}));m.castShadow=m.receiveShadow=true;add(m);}
-  flat(of('ind'),GY+.05,wet(M('#fff',{map:noise('#96948c','#84827b',7000)}),.95),1);
+  flat(of('ind').map(o=>({...o,r:notchLand(o.r)})),GY+.05,wet(M('#fff',{map:noise('#96948c','#84827b',7000)}),.95),1);
   flat(of('sand'),GY+.07,M('#dccb9f',{roughness:1}),2);
   flat(of('park'),GY+.09,M('#fff',{map:noise('#74904f','#5d7a3c',7000,40),roughness:1}),3);
   flat(of('lot'),GY+.11,wet(M('#6a6d70'),.95),4);
@@ -83,7 +84,11 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
     if(s.deck){k.box(0,.05,h/2+s.deck/2,w,.35,s.deck,'#9d8a70');k.skin([[-w/2,4.6,h/2],[w/2,4.6,h/2]],[[-w/2,3.8,h/2+s.deck],[w/2,3.8,h/2+s.deck]],'#eef0ec');for(let x=-w/2;x<=w/2+.1;x+=w/Math.round(w/5))k.beam([x,.3,h/2+s.deck-.3],[x,3.8,h/2+s.deck-.3],.22,'#b58c5a');}
     g.add(k.mesh(),gl.mesh(glass));if(s.sign){const m=sign(s.sign,Math.min(w*.5,s.sign.length*1.5),2.2,s.ink||'#2c4a6b');m.position.set(0,E+rh*.55+.5,h/2-bw*.24);m.rotation.x=-Math.PI/2+Math.atan2(rh,bw/2);g.add(m);}
     for(let x=-w/2+8;x<w/2;x+=24)for(const e of[-1,1])L(x,4.6,e*(h/2+.6),5);});
-  named('B Shed').forEach(o=>shed(o,{n:2,e:5.4,wall:'#a9bfa5',base:'#8fa891',roof:'#b3b9ae',trim:'#4d7a58',door:'#d8cdb4',door2:'#c4d2c0',bay:6,gable:'#6f9379',letter:'B',raise:1}));
+  named('B Shed').forEach(o=>shed(o,{n:1,e:5.6,wall:'#c3cdb2',base:'#93a187',roof:'#e6eaea',trim:'#7f9273',door:'#aebb9d',door2:'#d8b54a',bay:6}));
+  /* B Shed ends: two raised cross-gables at each end with slatted fronts and a yellow B panel, and the glazed bay with its row of sail fins facing the ferry landing */
+  named('B Shed').forEach(o=>frame(o,(g,w,h,L)=>{const k=new Kit(),gl=new Kit(),z=h/2+.35;for(const s of[-1,1])for(const u of[8.5,16]){const x=s*(w/2-u),E=6.1,R=11.3,q=3.1;
+      k.skin([[x-q,E,-z],[x,R,-z]],[[x-q,E,z],[x,R,z]],'#f3f5f4').skin([[x,R,-z],[x+q,E,-z]],[[x,R,z],[x+q,E,z]],'#8ba6bd');for(const e of[-1,1]){k.face([[x-q+.2,4.6,e*(z-.25)],[x+q-.2,4.6,e*(z-.25)],[x+q-.2,E,e*(z-.25)],[x,R-.3,e*(z-.25)],[x-q+.2,E,e*(z-.25)]],'#8d9a9c');for(let i=-2.4;i<=2.4;i+=.6)k.box(x+i,4.7,e*(z-.18),.14,5.9-Math.abs(i)*1.75,.08,'#6f7c7f');if(u===16){k.box(x,5,e*(z-.1),1.5,3.6,.1,'#e0ab22');const t=sign('B',1.2,1.4,'#23282a');t.position.set(x,6.9,e*(z-.02));if(e<0)t.rotation.y=Math.PI;g.add(t);}}}
+    const x=-w/2-.1;gl.box(x,.5,0,.2,4,h-3,'#fff');for(let i=-h/2+1.5;i<h/2-1;i+=2.4)k.box(x-.1,0,i,.18,5,.18,'#22272a');k.box(x-.1,4.7,0,.3,.35,h-2.4,'#22272a');for(let i=0;i<4;i++){const a=-h/2+2.4+i*(h-4.8)/3;k.face([[x+4,5.8,a-2.4],[x-2,5,a-2.6],[x-1.6,7.3,a+1.6],[x+4,6.6,a+2.2]],'#f4f3ee');}g.add(k.mesh(),gl.mesh(glass));}));
   named('C Shed').forEach(o=>shed(o,{n:2,e:6,wall:'#e9e2cd',base:'#b2a88f',roof:'#cfd4d3',trim:'#9b6a4d',door:'#c7b994',door2:'#7f8f92'}));
   named('D Shed').forEach(o=>shed(o,{n:2,e:6,wall:'#e6dfca',base:'#aaa089',roof:'#c9cfce',trim:'#8c6b52',door:'#bfb18d',door2:'#87989a'}));
   named('E Shed Markets').forEach(o=>shed(o,{n:3,e:5.6,wall:'#c3d3bf',base:'#a9c2a8',roof:'#b9c0bb',trim:'#4f8262',door:'#e3e6da',door2:'#8fae92',gable:'#7ba086',letter:'E',sign:'E SHED MARKETS',ink:'#2f5a45'}));
@@ -159,7 +164,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
        for(const u of STIR.piers){const q=at(u,c,0);{const T=sof(u),B0=.8,c4=(y,a,d)=>[[-a,-d],[a,-d],[a,d],[-a,d]].map(z=>at(u+z[0],c+z[1],y)),lo=c4(B0,.85,.8),hi=c4(T,.95,2.1);for(let i=0;i<4;i++)k.face([lo[i],lo[(i+1)%4],hi[(i+1)%4],hi[i]],i%2?'#c9c5b8':'#b9b5a8');if(e>0){const m=at(u,0,0);k.box(m[0],-3,m[2],4.2,3.9,16,'#aeaa9d',ry);}}}for(let u=20;u<L-10;u+=32){if(e<0||u%64!==20)continue;const q=at(u,0,0);k.beam([q[0],top(u),q[2]],[q[0],top(u)+14,q[2]],.22,'#a3abae');for(const z of[-1,1]){const r=at(u,z*1.7,0);k.beam([q[0],top(u)+13.8,q[2]],[r[0],top(u)+14.1,r[2]],.12,'#a3abae');k.box(r[0],top(u)+14,r[2],.9,.16,.4,'#e9ebea',ry);}lamp(q[0],top(u)+14,q[2],9);}}
      for(const u of[0,L]){const q=at(u,0,0);k.box(q[0],GY-1,q[2],3,top(u)-GY+.4,STIR.W,'#b9b4a5',ry);}});
    // Fremantle Railway Bridge (1964): blue steel plate girders on two-legged concrete piers with haunched heads, single masts either side, fender barges below
-   run(RAILB,(at,L,ry)=>{const b=GY+8,t=GY+10.4,W=RAILB.W/2,us=[0,L],f=y=>()=>y,BL='#3b82ad',n=RAILB.spans.length,A=RAILB.A,sp=(L-2*A)/n;strip(at,us,-W,W,f(t),'#7f7768');
+   run(RAILB,(at,L,ry)=>{const b=GY+8,t=GY+10.2,W=RAILB.W/2,us=[0,L],f=y=>()=>y,BL='#3b82ad',n=RAILB.spans.length,A=RAILB.A,sp=(L-2*A)/n;strip(at,us,-W,W,f(t),'#7f7768');
      for(const e of[-1,1]){const g=e*(W-1.3);k.skin(us.map(u=>at(u,g,t-.35)),us.map(u=>at(u,g,b)),BL);strip(at,us,g-.45,g+.45,f(b),'#2f6c93');k.beam(at(0,g+e*.3,b+.06),at(L,g+e*.3,b+.06),.5,BL,.14);k.beam(at(0,g+e*.3,t-.42),at(L,g+e*.3,t-.42),.5,'#5c9cc0',.14);for(let u=2;u<L;u+=2.6)k.beam(at(u,g+e*.12,t-.4),at(u,g+e*.12,b),.12,'#34769e');
        k.beam(at(0,e*(W-.1),t-.05),at(L,e*(W-.1),t-.05),.25,'#c3beb0',.4);for(let u=2.6;u<L;u+=5.2)k.beam(at(u,g,b+1.2),at(u,e*(W-.1),t-.2),.12,'#34769e');k.beam(at(0,e*W,t+1.2),at(L,e*W,t+1.2),.07,'#aab1b3');k.beam(at(0,e*W,t+.7),at(L,e*W,t+.7),.05,'#aab1b3');for(let u=0;u<L;u+=2.6)k.beam(at(u,e*W,t),at(u,e*W,t+1.2),.06,'#aab1b3');}
      strip(at,us,-W+1.3,W-1.3,f(b+.9),'#4b5a60');for(const v of[-2.4,2.4])for(const o of[-.72,.72])k.beam(at(0,v+o,t+.2),at(L,v+o,t+.2),.14,'#b9b1a5');for(let u=1;u<L;u+=1.4)for(const v of[-2.4,2.4])k.beam(at(u,v-1.25,t+.08),at(u,v+1.25,t+.08),.24,'#6b5d50',.12);
@@ -212,6 +217,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
    add(k.mesh(),hd.mesh(lampMat('#ffe2b0',5)));
    const pool=new THREE.MeshBasicMaterial({color:'#ffc27a',transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,map:tex(128,128,(g,w)=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'#fff');q.addColorStop(.35,'#777');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(0,0,w,w);})});
    const m=inst(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),pool,g,false);m.receiveShadow=false;m.renderOrder=12;add(m);makePool=pool;}
+  makeFerryPort({THREE,K,GY,scene,add,lamp,anim});
   return{seaMat,wetMats,lamps,pool:makePool,update(t,env){anim.forEach(f=>f(t));}};
 }
 let makePool=null,landmarks=null;
