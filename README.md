@@ -60,6 +60,14 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - Direction signs are the `DIRS` list. Three are worded as photographed (`real:1`). The rest are composed from published route numbers and destinations, so their exact wording is not confirmed.
 - Estimated: light timing, exact post positions, and the wording of the truck sign on Canning Highway (its existence is documented by expressway.net.au).
 
+## Cyclists and motorcyclists
+
+- `cyclists.js` (shared by both views) holds the on-road cycling lanes (`CYCLE_LANES`, OpenStreetMap `cycleway=lane`, read 29 Dec 2026), joins them into rides and moves the cyclists. `3d/twowheel.js` builds the bicycles, motorcycles and riders and paints the lanes.
+- A lane is only used on model roads of class 3 or above that are not `nw`; narrower ones have no room beside the traffic. Riders sit 0.55 m from the road edge, which keeps their booked space clear of cars, trucks and standard buses.
+- Cyclists book road space through `LV` like other vehicles, stop at lights and stop signs, and book each junction in one piece. Off-road shared paths are not modelled.
+- Motorcycles are ordinary road traffic (`t:'moto'` in `rtPick`), with `RT_MOTO` as their share of light vehicles.
+- Estimated: numbers of both, hours, rain effect, speeds and painted lane width.
+
 ## Buses
 
 `buses.js` holds every timetabled bus trip that passes through the model: 21 routes, their stops, times and service days (21 Dec 2026 to 21 Mar 2027). After the last date, the same weekday of the final week is used. This data is available free of charge from [www.transperth.wa.gov.au](https://www.transperth.wa.gov.au/About/Spatial-Data-Access); its licence does not allow the operator's trademarks to be used with it, so the buses carry the livery colours but no name or logo.
@@ -81,9 +89,16 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `3d/landmarks.js` holds the landmarks rebuilt from photographs (Town Hall, markets, station, prison, churches, Round House, Ports building, Customs House, museums, civic centre, O'Connor statue), built with the masonry, arch and roof helpers in `3d/builder.js`. Reference photos are listed in `tools/refs/SOURCES.md`. Plans follow the OSM footprints; heights and details are scaled off the photos.
 - `3d/jshed.js` holds the J Shed artists' studios at Bathers Beach, built from photos. The shed is set back 2.2 m so its eaves stay off the service lane's kerbs.
 - `tools/3d/strip.py` removes the older baked versions of those landmarks from `3d/data/`; run it after `prep.py`.
+- `tools/3d/roof-clip.py` pulls pitched-roof buildings in `3d/data/harbour.json` back out of the roads. Run it after `prep.py` and `strip.py`.
 - `3d/data/` is baked by `tools/3d/bake.py` and `tools/3d/prep.py` from the live model's geometry.
 
 Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA Traffic Digest, CC BY 4.0. The Commissioner of Main Roads is the creator and owner of that data. It is a static snapshot (29 Dec 2026) of average daily counts, not a live feed; the hourly pattern is an estimate.
+## Public transport menu
+
+- `transport.js` (shared by both views) builds the Public transport menu: trains and buses into or out of Fremantle, on the move and next due, and the camera that follows the one picked. It reads `TRAINS` and `BUS`; it holds no times of its own and moves nothing but the camera.
+- `PT.track(key)` follows a service and `PT.drop()` lets it go. Keys come from `PT.trains('in')`, `PT.buses('out')` and so on. Choosing another view, a preset or the auto camera also ends it.
+- After changing `transport.js`, raise its `?v=` number in `map/index.html`.
+
 ## Trains (Transperth Fremantle Line)
 
 - `trains.js` holds the timetable, track paths, rail heights and train positions for both views. Times are from the Transperth Fremantle Line timetable effective 1 November 2026. Positions are worked out from the clock, not from a live feed.
@@ -124,6 +139,13 @@ No two moving things may overlap, in either view.
 - **Land:** `LV` in `map/index.html`. Every vehicle books the ground ahead of it before it moves, and books a crossing as one piece. Buses are shifted into the traffic lanes (`busLane`) and use the same system; the level crossing is booked while a train passes. Divided roads run one way on each side, with two lanes on the main ones. A vehicle boxed in for too long is taken off the road.
 - **Time jumps:** when the clock is changed, `settle()` finishes any ship movement under way.
 - **Check:** `node tools/audit/collisions.js / 1800 16.5` lists any overlap. Run it after changing anything that moves.
+
+## Quay cranes and straddle carriers
+
+- A container is always somewhere: on the ship (`s.deck` in `3d/vessels.js`), on the hook (`c.box`), on the wharf (`c.pad`), on a straddle carrier (`m.box`), on a truck (`t.bx`) or in a stack (`put3` / `take3` in `3d/r3d.js`). Each step hands the same box object to the next. Never make or drop one part way.
+- `updCrane()` in `map/index.html` runs a crane. It starts to unload only with a carrier waiting beside it, holds a box in the air until the wharf is clear, and waits for a box when loading. A ship sails only when `onHand()` is 0.
+- `strThink()` runs the carriers, two to a crane, never made or removed. A trip across the wharf is booked from end to end before it starts, so carriers cannot block each other.
+- Assumed: two carriers a crane, about 45 boxes off and on for each call, and all timings. The slide of a box between a vehicle and its place in the stack is simplified.
 
 ## Auto camera
 

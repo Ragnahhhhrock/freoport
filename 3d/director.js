@@ -114,7 +114,9 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     ()=>pick(few(BUSV.filter(v=>v.v>2)).map(v=>chase('Bus '+v.trip.h[0]+(v.trip.h[1]?' to '+v.trip.h[1]:''),road(v,2,()=>BUSV),29,14,TRAIL))),
     ()=>{const L=BUSPAX.S.filter(s=>s&&s.n>1&&inTown(s.x,s.y)).sort((p,q)=>(q.bus?9:0)+q.n-(p.bus?9:0)-p.n).slice(0,5);return pick(few(L).map(s=>chase('Bus stop: '+s.name.replace('Fremantle Stn','Fremantle Station'),()=>({x:s.x-Math.cos(s.a)*4,y:s.y-Math.sin(s.a)*4,h:1.5,a:s.a,v:0}),20,17,[[60,95],[120,85],[250,285]],'Orbit')));},
     ()=>{const L=few(tugs.filter(k=>k.moving));if(!L.length)return null;const n=craftTurn.tug++%3;return n===1?around(L[0]):n===2?deck(L[0]):pick(L.map(k=>chase('Harbour tug',()=>({x:k.x,y:k.y,h:4,a:k.a,v:Math.hypot(k.vx,k.vy)*simSpeed}),62,10,TRAIL)));},
-    ()=>pick(few(RTV.filter(v=>v.t!=='car'&&v.t!=='van'&&v.v>4)).map(v=>chase(rtName(v),road(v,2,()=>RTV),v.dog?44:v.t==='semi'?35:30,13,TRAIL))),
+    ()=>pick(few(RTV.filter(v=>v.t!=='car'&&v.t!=='van'&&v.t!=='moto'&&v.v>4)).map(v=>chase(rtName(v),road(v,2,()=>RTV),v.dog?44:v.t==='semi'?35:30,13,TRAIL))),
+    ()=>pick(few(CYC.V.filter(v=>v.v>3&&!v.out&&v.o.L-v.s>90)).map(v=>chase('Cyclist on '+v.o.n,road(v,1.2,()=>CYC.V),11,13,TRAIL))),
+    ()=>pick(few(RTV.filter(v=>v.t==='moto'&&v.v>4)).map(v=>chase(v.m==='mScoot'?'Scooter in traffic':'Motorcyclist',road(v,1.2,()=>RTV),13,13,TRAIL))),
     ()=>pick(few(movers).map(m=>chase('Straddle carrier',()=>movers.includes(m)?{x:m.x,y:m.y,h:6,a:m.a,v:4}:null,40,16,TRAIL))),
     ()=>{const o=frNow,ok=()=>frNow&&frNow.moving&&frNow.v===o.v&&frNow.phase===o.phase,car=i=>()=>{if(!ok())return null;const c=frNow.cars[i];return c&&c.x>-740&&(i>0||c.k==='loco')?{x:c.x,y:c.y,h:c.h+3,a:c.a+(frNow.dir>0?0:Math.PI),v:frNow.speed}:null;};return o&&o.moving&&o.cars.length>12&&o.cars[0].k==='loco'?pick([chase('Container train '+(o.dir>0?'to North Quay':'to '+o.v.to),car(0),70,11,TRAIL)]):null;},
     ()=>{const b=pilotBoat(),n=craftTurn.pilot++%3;return n===1?around(b):n===2?deck(b):pick([chase('Pilot boat',()=>({x:b.x,y:b.y,h:2,a:b.a,v:b.v*simSpeed}),b.len*2.6,10,TRAIL)]);},
@@ -145,7 +147,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     if(way)for(const a of[-34,34,-55,55])L.push({...base,follow:true,o0:a*D,o1:a*D});else for(let i=0;i<24;i++){const a=i*15*D,e=Math.abs(Math.sin(a+Math.PI/4-(Math.PI/2-(s.a||0))));if(e>.5)L.push({...base,o0:a,o1:a});} // alongside: any clear angle that is not end-on
     return best(L,q)[1];}
   // an observer on the wharf beside a crane, eyes 1.7 m up. The head turns a little with the box on the hook; dragging looks around, scrolling or pinching narrows the view
-  function worker(){const L=ships.filter(s=>s.state==='work'&&!s.call&&s.d.kind==='cont'),un=L.filter(s=>s.mode==='unload'),k=key&&key.s;return un.includes(k)?k:un.sort((a,b)=>b.load-a.load)[0]||(L.includes(k)?k:L[0])||null;}
+  function worker(){const L=ships.filter(s=>s.state==='work'&&!s.call&&s.d.kind==='cont'),un=L.filter(s=>s.mode==='unload'),k=key&&key.s;return un.includes(k)?k:un.sort((a,b)=>b.load-a.load)[0]||(L.includes(k)&&k.load<.885?k:L.find(s=>s.load<.885)||L[0])||null;} // a ship still being worked before one waiting to sail
   const job=s=>s?nice(s.d.name)+(s.mode==='unload'?' unloading':' loading'):'waiting for the next container ship';
   // a pair of eyes: gaze() gives where they are, which way is ahead, and where to look by default (radians from ahead, and up)
   function eyes(o,low,gaze){let az=null,el=0,oa=0,oe=0,free=false,lens=0;
@@ -159,8 +161,8 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     return eyes({name:job(s),note:'Crane cab',crane:c,reach:16},-1.48,()=>{const h=HB-CAB[0],z=trolleyZ(c),drop=h-(c.sy===undefined?h-3:c.sy+2),e=-Math.atan2(drop,CAB[1]);
       return{x:c.cx,y:z-CAB[1],h:h-GY,head:Math.PI/2,a:0,e:s?(calm?-.85:E0+(e-E0)*.8):-.3};});}
   function dock(){const s=worker();key={s,g:s&&s.mode};const c=craneFor(s);
-    const x=c.cx+23,y=QN-14,h=1.7,A0=Math.atan2(15,-29),E0=14*D;
-    return eyes({name:job(s),note:'Dockside'},-.3,()=>{const dx=c.cx-x,dz=c.sz-y,on=!calm&&c.sz!==undefined&&c.raise<.2;
+    const y=QN-5,h=1.7,A0=Math.atan2(4,-31),E0=14*D; // at the water's edge, clear of the straddle carriers' way out
+    return eyes({name:job(s),note:'Dockside'},-.3,()=>{const x=c.cx+33,dx=c.cx-x,dz=c.sz-y,on=!calm&&c.sz!==undefined&&c.raise<.2;
       return{x,y,h,head:A0,a:on?wrap(Math.atan2(dz,dx)-A0)*.45:0,e:E0+(on?(Math.atan2(c.sy+1-GY-h,Math.hypot(dx,dz))-E0)*.32:0)};});}
   /* The captain's eyes. Under way she is conned from the wheelhouse windows; berthing, casting off and alongside, from the bridge wing on the wharf side.
      Positions are in the ship's own frame and match the bridges in vessels.js: [metres forward of midships, height above the water, metres out to the wing] */
