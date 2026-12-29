@@ -1,7 +1,7 @@
 ---
 title: Containers now obey gravity
 date: 2026-12-29
-time: TIME
+time: 21:30
 type: fix
 category: Port Operations
 summary: A container was seen flying off a truck and onto a stack with nothing holding it. Every box in the yard is now lifted, carried and set down by a machine.
@@ -30,7 +30,7 @@ DP World lists straddle carriers among the equipment at its Fremantle terminal, 
 
 ## Under the cranes
 
-![A quay crane works above the wharf while a straddle carrier waits beside it](/blog/img/boxes-obey-gravity/under-the-crane.mp4)
+![A quay crane sets a box down on the wharf while a straddle carrier waits to collect it](/blog/img/boxes-obey-gravity/under-the-crane.mp4)
 
 Cranes set boxes down on the wharf and carriers collect them from there. Everything is slower too: carriers used to reach 144 km/h, and now top out at 36. Cranes, carriers and trucks still work faster than real ones, so there is something to watch.
 

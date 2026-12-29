@@ -37,13 +37,13 @@ Header + nav, post card (16:9 screenshot at left, stacked above the text on phon
 - Always say when the figure is a sample or a preset. "The Doctor is in" shows only for a live, dry, 20 to 39 km/h wind from the south to west between 11:00 and 20:00.
 
 ### Latest update
-`#news` on the model: a small panel under the wind readout with a phosphor mono label and the newest post's title, linked to the post. Hidden on screens under 480px tall, where there is no room.
+`#news` on the model: a small panel under the wind readout with the newest post's card thumbnail, a phosphor mono label and the post's title, linked to the post. The picture runs across the top of the panel on screens at least 761px tall and 601px wide, and sits beside the title on smaller ones; beside the visit counter it is left out under 375px wide. `tools/build-blog.js` writes the block. Hidden on screens under 480px tall, where there is no room.
 
 ### Phone view
-On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and 30 Products icons, and a short footer show. Controls reveals the time slider, sound, Blog, About, wind, latest update and the camera player. Every menu section starts closed. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
+On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the sound and radio buttons, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and 30 Products icons, and a short footer show. Controls reveals the time slider, Blog, wind, latest update and the camera player. Every menu section starts closed. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
 
 ### View menus
-`#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle), always on show, phones included. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS` and `TOWN` in `3d/director.js`; do not add loose view buttons to the row. The only exception is the whale or shark sighting button.
+`#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle), always on show, phones included. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS` and `TOWN` in `3d/director.js`; do not add loose view buttons to the row.
 
 `#camPlay`, the camera player, is a fixed width (full width on phones) and must never resize or move when the view changes. Captions take the space left over: one line on desktop, up to two on phones. Nothing in `#camRow` may change width when selected, so mark the active button without changing its font weight, and the sighting button sits above the player, out of the flow.
 

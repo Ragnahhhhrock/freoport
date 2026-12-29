@@ -9,7 +9,7 @@ export const WALK=[[-557.4,1005.2],[-559.7,1000.1],[-580.7,995.4],[-565.4,926.5]
 export const SOLID=[[[-501.2,978.6],[-506.9,965.6],[-546.8,983],[-541.1,996.1]],[[-535.7,966.4],[-533.6,958.6],[-527,955.8],[-520.2,958.7],[-517,966],[-511.9,964],[-508,967.6],[-546.8,984],[-550.4,979.6],[-548,960.6],[-540,958.6],[-537.7,966.2]],
   [[-570.2,952.4],[-574.2,969.4],[-549,975.4],[-545,958.3]],[[-569,971.2],[-570,975.1],[-551,979.5],[-549.8,972]],[[-561.7,928.3],[-565.1,943.2],[-550.5,946.6],[-547.1,931.6]],[[-572.7,980.2],[-576,994.8],[-561.4,998.1],[-558.1,983.5]],[[-563.3,943.8],[-565.1,952.4],[-555.8,954.5],[-554,945.8]],
   [[-550.5,946.6],[-538.1,949.5],[-540,957.2],[-552.4,954.3]],[[-550.8,981.2],[-547.8,979.9],[-546.5,982.9],[-549.5,984.2]]];
-export function makeFishHarbour({small,THREE,GY,root,put,at,light,text,flag,offset,W,anim}){
+export function makeFishHarbour({small,THREE,K,GY,root,put,at,light,text,flag,offset,W,anim}){
   const V3=THREE.Vector3,WH='#f2f1ec',DK='#3a3e42',GL='#22323c',DECK='#8d6a55';
   let sd=4242;const R=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;},pick=a=>a[Math.floor(R()*a.length)];
   const loc=(w,p)=>{const v=new V3(p[0],GY,p[1]).applyMatrix4(w.m.clone().invert());return[v.x,v.z];};
@@ -59,7 +59,7 @@ export function makeFishHarbour({small,THREE,GY,root,put,at,light,text,flag,offs
    rail(b,[-591.6,820.1],[-578.7,810.7],.16,'#d5d9da');rail(b,[-599.4,810.2],[-592.4,819.9],.16,'#d5d9da');
    for(let i=0;i<5;i++)light(w,x0+(i+.5)*(x1-x0)/5,2.8,2,8);light(w,x0+2.5*g,E+1.3,1.4,6,'cool');
    // the date palm by the walkway
-   {const x=-595.4,z=776.2;if(!nearRoad(x,z,1)){b.cyl(x,0,z,.42,8.6,'#7a6248',.34,8).ball(x,8.7,z,.75,'#6d5a3c',.9,7);for(let i=0;i<(small?14:26);i++){const a=i*2.4,u=.35+.65*((i*7)%10)/10;let p=[x,9,z];for(let k=1;k<=4;k++){const t=k/4,l=3.6*t,q=[x+Math.cos(a)*l,9+u*2.6*t-(1.1+u*1.6)*t*t*1.6,z+Math.sin(a)*l];b.beam(p,q,.5*(1.15-t),i%3?'#4b6a35':'#5d7a40',.05);p=q;}}}}
+   {const x=-595.4,z=776.2;if(!nearRoad(x,z,1)){const p=at(b,x,0,z);K.plant('palm',p.x,p.z,3.7,11.6,p.y);}}
    put(b,"Kailis'");}
 
   /* ---------- Char Char, 44b Mews Road: white-roofed glass box with a dark fascia that sweeps up towards the water, small white gables behind, curved canopy to the road ---------- */

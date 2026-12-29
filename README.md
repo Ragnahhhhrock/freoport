@@ -6,6 +6,14 @@ Fremantle Port, visualised. Site for [freoport.com](https://freoport.com).
 
 Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) from OpenStreetMap data, (c) OpenStreetMap contributors, licensed under the ODbL. The geometry is stored in `geo.js` and the harbour frame is rotated 50 degrees so the quays run east-west. Building heights are estimates. Building footprints are clipped so that no structure overlaps a road, the rail line, the water or the open sea, and landmark models and their verandahs are fitted inside that clipped footprint.
 
+## Hills (3D home page)
+
+- Heights are adapted from [2 metre contours (DPIRD-072)](https://catalogue.data.wa.gov.au/dataset/dpird-2-metre-contours), Department of Primary Industries and Regional Development, Western Australia, CC BY 4.0. They come from a 10 m grid surveyed 1998 to 2000.
+- `tools/terrain/build-terrain.py` smooths them onto a 15 m grid (`3d/terrain-data.js`); `3d/terrain.js` bends the ground, roads and paint over it and raises everything that stands on it. True vertical scale, no exaggeration.
+- Kept level: the port, the railway and the land on its coast side, the water's edge, and plots under hand-built landmarks and Fremantle Oval. The contours stop short of the coast, so the West End, Victoria Quay and Rous Head have no survey heights here. Arthur Head keeps its own model.
+- Estimated: the approaches to Stirling Bridge are graded to meet the modelled deck (about 7 m above the smoothed survey at the south end), and the steepest banks are eased.
+- `/map/` stays flat.
+
 ## Live sea and wind data
 
 Wind speed, direction and gusts come from the Open-Meteo forecast API (refreshed every 5 minutes). Swell, wind-sea, water temperature and tide come from the Open-Meteo marine API for Gage Roads (refreshed every 15 minutes). These are model values, not a tide gauge or buoy, and the page falls back to sample values if the feeds can't be reached.
@@ -169,7 +177,7 @@ No two moving things may overlap, in either view.
 ## Birds and marine life
 
 - `wildlife.js` (shared by both views) moves the animals and draws them on the map; `3d/wildlife.js` builds the 3D bodies. Flocks are the `FLOCKS` list, dolphin tracks `PODS`, whale and shark tracks `LANES`.
-- Whales and sharks always travel up or down the coast: each visit runs one way along a lane for 180 s (whale, 2.4 m/s) or 170 s (shark, 2.1 m/s). Humpbacks go north June to August and south September to November; outside those months, and for sharks, the direction is random. `shoreOf()` finds the nearest shore and distance; `trackWild()` draws the track, heading and distance line in both views, once the camera has pulled back.
+- Whales and sharks always travel up or down the coast: each visit runs one way along a lane for 180 s (whale, 2.4 m/s) or 170 s (shark, 2.1 m/s). Humpbacks go north June to August and south September to November; outside those months, and for sharks, the direction is random. `shoreOf()` finds the nearest shore and distance; `trackWild()` draws the track, heading and distance line in both views whenever the animal and that shore are on screen. They have no camera view of their own: the auto camera does not follow them and there are no buttons for them.
 - Known: species; dolphins in the Inner Harbour all year (Fremantle Ports); humpbacks June to November (WA whale watch operators); the Rous Head fairy tern sanctuary (Fremantle Ports). Assumed: numbers, places, timing and tracks. Whales and sharks appear far more often than in life.
 - Birds circle over fixed places clear of ship, ferry and boat tracks. Swimmers stay under while a hull is near. Bodies are enlarged, and distant birds more so.
 - Resting places are read off the finished 3D scene: run `node tools/wildlife/seats.js` after moving a beach, mole, shed or terminal.

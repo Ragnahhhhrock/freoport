@@ -1009,3 +1009,19 @@ Looked at only; none of these photographs are copied into this repository or sho
 - Patrick Terminals, BEV Terminal Trucks at Fremantle Port, Infrastructure Design Report, June 2026: https://arena.gov.au/knowledge-bank/patrick-terminals-bev-terminal-trucks-at-fremantle-port-infrastructure-design-report/
 - "Port Traffic WA, Australia; Oct26", Transport Australia, sampled at a few points: https://www.youtube.com/watch?v=ho4tNFDRPl8
 - Estimated: which aisles are paired, direction of each, where trucks stand. Not modelled: the short reverse into a loading lane used at some terminals
+
+## Port lights and container yards (29 Dec 2026)
+- Positions, shadows and box colours: Esri World Imagery, Vantor WV02, 6 December 2025, 0.5 m. Sampled, not stored or shown.
+- Mast shapes and heights: Google Street View, Rudderham Drive (May 2026), Port Beach Road (May 2026) and the port road beside Rudderham Drive (Oct 2020). Looked at, not stored or shown.
+- Lease and yard outlines: OpenStreetMap contributors, ODbL.
+
+## Trees and foliage (3d/trees.js, tools/trees)
+
+- Mapped trees, tree rows, parks and scrub: OpenStreetMap API, read 29 Dec 2026 (ODbL)
+- Other crowns: measured from Esri World Imagery, level 18; the pictures are not stored
+- Heights: canopy height maps by Meta and the World Resources Institute, versions 1 and 2 (AWS open data, dataforgood-fb-data/forests)
+- Street tree species list: City of Fremantle, https://www.fremantle.wa.gov.au/?p=12482
+- Esplanade Reserve pines (about 100, first planted 1908): inHerit place 20630; Norfolk Street pines: inHerit place 21385
+- Proclamation Tree, Moreton Bay fig: inHerit, corner of Adelaide and Parry Streets
+- Register of Significant Trees, City of Fremantle Local Planning Policy 2.23, March 2025
+- Look of each kind and kinds by street: Google Street View, 2018 to 2026, viewed only, not stored
