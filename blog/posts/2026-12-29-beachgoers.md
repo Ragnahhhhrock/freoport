@@ -1,10 +1,10 @@
 ---
 title: Beachgoers arrive at Port Beach and Bathers Beach
 date: 2026-12-29
-time: 17:35
+time: 17:39
 type: feature
 category: Scenery
-summary: People now sunbake, sit and swim at Port Beach and Bathers Beach, with towels, umbrellas and sand that slopes into the water.
+summary: People now sunbake, sit and swim at Port Beach and Bathers Beach, with towels and umbrellas, and more of them on hot days.
 image: /blog/img/beachgoers/port.jpg
 ---
 
@@ -22,13 +22,9 @@ It is summer in Fremantle, and the beaches in the model were empty. Now they hav
 
 ## In the water
 
-People wade in the shallows, tread water further out and swim laps along the shore. At Port Beach, more of them stay near the red and yellow flags.
+People wade in the shallows, tread water further out and swim laps along the shore. They rise and fall with the live swell. At Port Beach, more of them stay near the red and yellow flags.
 
 ![In the water at Port Beach](/blog/img/beachgoers/swim.jpg)
-
-## A proper water's edge
-
-The sand used to end in a dark wall above the sea. From Port Beach to Leighton, and at Bathers Beach, it now slopes down into the water, darker where it is wet.
 
 ![Bathers Beach below Arthur Head](/blog/img/beachgoers/bathers.jpg)
 
