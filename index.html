@@ -2587,7 +2587,7 @@ function endPtr(e){
   drag=null;
 }
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
-const LM=[['North Mole Lighthouse (red, 1906)',-1280,-845,1.7],['South Mole Lighthouse (green, 1903)',-972,-145,1.9],['Port Beach',800,-960,.7],['WA Maritime Museum + HMAS Ovens',-500,252,1.8],['A Shed, Gage Roads Brewery',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],2],['B to E Sheds, Victoria Quay',-40,380,1.4],['E Shed Markets',-126,421,2],['Round House, Arthur Head',-443,528,2.4],['Fremantle Ports building',-275,408,2],['Passenger terminal, Victoria Quay',670,376,1.3],['North Quay container terminal',650,-190,.8],["O'Connor Landing, Rottnest ferries",-90,335,2.6],['Northport ferry terminal',-870,-560,2.4],['Rous Head',-560,-500,.8],['Challenger Harbour',-900,860,1.2],['Fremantle station and trains',250,512,1.6],['North Fremantle station',2459,-605,1.6],['Fremantle Town Hall',115,874,1.6],['Fremantle Markets',78,1111,1.5],['Whole port',420,40,0]];
+const LM=[['North Mole Lighthouse (red, 1906)',-1280,-845,1.7],['South Mole Lighthouse (green, 1903)',-972,-145,1.9],['Port Beach',1600,-680,1.8],['Leighton Beach',2330,-850,1.6],['WA Maritime Museum + HMAS Ovens',-500,252,1.8],['A Shed, Gage Roads Brewery',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],2],['B to E Sheds, Victoria Quay',-40,380,1.4],['E Shed Markets',-126,421,2],['Round House, Arthur Head',-443,528,2.4],['Fremantle Ports building',-275,408,2],['Passenger terminal, Victoria Quay',670,376,1.3],['North Quay container terminal',650,-190,.8],["O'Connor Landing, Rottnest ferries",-90,335,2.6],['Northport ferry terminal',-870,-560,2.4],['Rous Head',-560,-500,.8],['Challenger Harbour',-900,860,1.2],['Fremantle station and trains',250,512,1.6],['North Fremantle station',2459,-605,1.6],['Fremantle Town Hall',115,874,1.6],['Fremantle Markets',78,1111,1.5],['Whole port',420,40,0]];
 {const go=(x,y,z)=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(x,y,z);};let k=0;$('trGo').onclick=()=>{const q=pTrains();if(!q.length){go(290,505,2.2);return;}const c=q[k++%q.length].cars[0];go(c.x,c.y,2.4);};$('trFre').onclick=()=>go(290,505,2.2);$('trNF').onclick=()=>go(2459,-605,2.2);}
 LM.forEach(l=>{const d=document.createElement('div');d.className='mv';d.innerHTML='<b>'+l[0]+'</b>';d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();if(l[3]===0){fit();return;}flyTo(l[1],l[2],l[3]);};$('lmlist').appendChild(d);});
 const VIEWS3D=[['Whole port',430,120,0,-.22,27],['North Quay',640,-60,3.6,.35,12],['Rottnest ferries',-62,328,6.2,2.75,14],['Northport',-845,-575,7,2.1,16],['On the wharf',470,-86,11,.95,5],['Crane height',560,-40,5.2,-.75,20],['From the water',620,40,3.6,-.15,4],['Victoria Quay',-120,330,2.6,2.75,13],['Harbour mouth',-700,0,1.7,-1.75,12],['Bridges',1660,430,2.6,.75,13],['Bus station',180,566,6.5,.12,15],['Fremantle town',90,860,2.6,.25,28],['Fremantle station',300,508,7,-.5,9],['North Fremantle station',2459,-605,6,.2,12]];
@@ -2596,7 +2596,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=10"></script>
+<script type="module" src="/3d/r3d.js?v=11"></script>
 <script>
 /* Visitor counter: one hit per browser session, reads the total otherwise. Fails silently. */
 (function(){

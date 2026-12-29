@@ -2,9 +2,10 @@
    everything else is scaled off the photos. Each model sits in its own frame, in metres, on its real plot. */
 import {makeBuilder} from './builder.js?v=1';
 /* plain footprints that these models stand in for, by plan centre */
-export const REPLACED=[[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565]];
+import {makePortBeach} from './portbeach.js?v=1';
+export const REPLACED=[[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653]];
 export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim}){
-  const {B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
+  const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
   const root=(x,z,a=0,y=GY)=>new B({},new THREE.Matrix4().makeRotationY(-a).setPosition(x,y,z));
   const put=(b,name)=>{const g=b.build();g.name=name;scene.add(g);return g;};
@@ -17,7 +18,7 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim}){
   const edge=(b,p,i,y=0)=>{const q=p[i],r=p[(i+1)%p.length];return area(p)>0?b.wall(r,q,y):b.wall(q,r,y);};
   const mid=p=>[p.reduce((s,q)=>s+q[0],0)/p.length,p.reduce((s,q)=>s+q[1],0)/p.length];
   /* how far a verandah can come out before it reaches a kerb or the water */
-  const reach=(w,max)=>{for(let d=max;d>.6;d-=.2){let ok=true;for(let i=0;i<=8&&ok;i++){const p=at(w,w.L*i/8,0,d);if(onWater(p.x,p.z)||nearRoad(p.x,p.z,.5))ok=false;}if(ok)return d;}return 0;};
+  const reach=(w,max,m=.5)=>{for(let d=max;d>.6;d-=.2){let ok=true;for(let i=0;i<=8&&ok;i++){const p=at(w,w.L*i/8,0,d);if(onWater(p.x,p.z)||nearRoad(p.x,p.z,m))ok=false;}if(ok)return d;}return 0;};
   const cross2=(q,x,y,z,c='#e7d8b4')=>q.bx(x-.08,x+.08,y,y+1.3,z-.08,z+.08,c).bx(x-.4,x+.4,y+.7,y+.86,z-.08,z+.08,c);
   const flag=(b,x,y,z,h,c='#eef0ee')=>b.cyl(x,y,z,.1,h,c,.05,8).ball(x,y+h,z,.14,'#c9a227');
 
@@ -343,5 +344,138 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim}){
    for(let i=0;i<8;i++){const x=30+i*2.4,z=.6+1.4*Math.sin((i+.5)/8*Math.PI);e.bx(Math.min(v(x),v(x+2.45)),Math.max(v(x),v(x+2.45)),0,7.4,z-.35,z,i%2?CN:'#d2cec2','conc');}tri([[36,4.6],[36,6.9],[41.5,6.9],[43,4.6]],2.1,.12,'#3f7fae');
    e.bx(Math.min(v(3),v(27)),Math.max(v(3),v(27)),4.4,6.6,-.9,-.65,'#2f6f9c','glass');for(let x=3;x<=27;x+=2)e.bx(v(x)-.07,v(x)+.07,4.3,6.7,-.7,-.55,'#eef0ef');e.bx(Math.min(v(3),v(27)),Math.max(v(3),v(27)),3.9,4.4,-.9,-.5,'#eef0ef');
    put(b,'WA Maritime Museum details');}
+  /* ---------- hotels and corner buildings: shared parts ---------- */
+  /* round off corner i of a plan with n steps, r metres back along each side */
+  const nip=(p,i,r,n=1)=>{const N=p.length,c=p[i],a=p[(i+N-1)%N],b=p[(i+1)%N],to=q=>{const l=Math.hypot(q[0]-c[0],q[1]-c[1]);return[c[0]+(q[0]-c[0])*r/l,c[1]+(q[1]-c[1])*r/l];},A=to(a),E=to(b),o=[];for(let k=0;k<=n;k++){const t=k/n;o.push([(1-t)*(1-t)*A[0]+2*t*(1-t)*c[0]+t*t*E[0],(1-t)*(1-t)*A[1]+2*t*(1-t)*c[1]+t*t*E[1]]);}return[...p.slice(0,i),...o,...p.slice(i+1)];};
+  /* street verandah on a wall frame: posts, brackets, lace balustrade on the decks at the heights in lv, and an iron roof at the top height */
+  const verandah=(w,x0,x1,lv,top,o)=>{const d=o.d||reach(w,o.max||3,.12),L=x1-x0;if(d<.75||L<2)return 0;const n=Math.max(1,Math.round(L/(o.bay||3.6))),bw=L/n,P=o.post,C=o.lace;for(let i=0;i<=n;i++){const x=x0+i*bw;w.cyl(x,0,d-.12,.11,.9,P,.09,7).cyl(x,.9,d-.12,.065,top-.9,P,.06,7);for(const y of[...lv,top])for(const s of[-1,1]){if((i===0&&s<0)||(i===n&&s>0))continue;w.ext([[x,y-.95],[x,y-.32],[x+s*.8,y-.32],[x+s*.28,y-.5]],d-.15,.05,C);}}
+    for(const y of lv){w.bx(x0,x1,y-.18,y,.02,d,o.deck||'#8a8274').bx(x0,x1,y-.34,y+.02,d-.1,d,o.fascia||C).bx(x0,x1,y+.98,y+1.06,d-.16,d-.08,P).bx(x0,x1,y+.1,y+.16,d-.16,d-.08,P);const m=Math.round(L/(o.bs||(small?.5:.3)));for(let i=0;i<=m;i++)w.bx(x0+i*L/m-.03,x0+i*L/m+.03,y+.12,y+1,d-.14,d-.1,C);w.bx(x0,x1,y+.5,y+.6,d-.14,d-.1,C);}
+    const k=o.rise||.7;w.face([[x0,top+k,.05],[x1,top+k,.05],[x1,top,d+.15],[x0,top,d+.15]],o.roof||'#9ba4a6','corr').bx(x0,x1,top-.3,top,d-.1,d,o.fascia||C);for(let x=x0+2;x<x1;x+=7)light(w,x,2.8,d*.5,4.5);return d;};
+  /* balustraded parapet with piers and ball finials */
+  const parapet=(w,x0,x1,y,c,o={})=>{const n=Math.max(1,Math.round((x1-x0)/(o.bay||4))),b=(x1-x0)/n,m=Math.round((x1-x0)/.42);w.bx(x0,x1,y,y+.22,-.45,.1,c).bx(x0,x1,y+1,y+1.18,-.45,.12,c);for(let i=0;i<m;i++)w.bx(x0+(i+.5)*(x1-x0)/m-.09,x0+(i+.5)*(x1-x0)/m+.09,y+.2,y+1,-.27,-.07,c);for(let i=0;i<=n;i++){const x=Math.min(x1-.25,Math.max(x0+.25,x0+i*b));w.bx(x-.25,x+.25,y,y+1.25,-.45,.14,c).ball(x,y+1.5,-.16,.24,c,1.1,8);}};
+  const ped=(w,x,y,h,c,z=0,d=.4,f)=>w.ext([[x-h*1.9,y],[x+h*1.9,y],[x,y+h]],z,d,f||c).beam([x-h*2-.1,y,z+d/2],[x,y+h+.15,z+d/2],d+.2,c,.18).beam([x+h*2+.1,y,z+d/2],[x,y+h+.15,z+d/2],d+.2,c,.18).bx(x-h*2,x+h*2,y-.18,y,z,z+d+.12,c);
+  const mansardless=(b,P,H,c)=>b.prism(offset(P,-.5),H-.02,H+.05,c||'#9aa3a5');
+  const near2=(w,x,z)=>{const q=at(w,0,0,0);return Math.hypot(q.x-x,q.z-z)<3;};
 
+  /* ---------- Sail and Anchor Hotel: weatherboard-pale two-storey corner pub, lace verandahs, balustraded parapet with a pedimented panel ---------- */
+  {const P=nip([[-2,1047],[32,1041],[36,1063],[3,1069]],3,3,1),b=root(0,0),S='#d9d6c4',C='#8d959c',H=9.2;b.prism(P,0,H,S).prism(P,0,.9,'#3c4148','plain',.06).prism(P,H-.5,H,C,'plain',.35).prism(P,H-.15,H,C,'plain',.5);mansardless(b,P,H);
+   P.forEach((q,i)=>{const e=edge(b,P,i),L=e.L;if(i===0||i===1){for(let x=2.5;x<L-1;x+=4)e.open(x,1.2,1.1,1.7,'rect',{s:C,bars:[0,1]}).open(x,5.3,1.1,1.7,'rect',{s:C,bars:[0,1]});return;}
+     const n=Math.max(1,Math.round(L/3.7)),bw=L/n;for(let k=0;k<n;k++){const x=(k+.5)*bw;if(k%2===1||n===1)e.open(x,.05,1.5,2.4,'round',{s:'#c9c6b4',sw:.25,g:'#33404a',gm:'glass',sill:0,bars:[1,1],f:'#5d666e'});else e.open(x,.95,2.1,1.5,'round',{s:'#c9c6b4',sw:.22,bars:[2,1],f:'#5d666e'});e.open(x,5,1.1,2.2,'rect',{s:C,sw:.14,g:'#2f3a42',gm:'glass',sill:0,bars:[1,1],f:'#7d868d'});}
+     verandah(e,0,L,[4.5],8,{post:'#6c757d',lace:'#9aa3aa',fascia:'#d9d6c4',deck:'#7d7a70',bay:3.7});parapet(e,0,L,H,C);if(L>15){const x=L/2;e.bx(x-1.5,x+1.5,H,H+2.4,-.4,.2,C).bx(x-1.1,x+1.1,H+.5,H+2,.2,.28,S);ped(e,x,H+2.4,.9,C,-.4,.6);e.ball(x,H+3.7,-.1,.24,C);}});
+   flag(b,4.5,H,1066,6);put(b,'Sail and Anchor');}
+
+  /* ---------- National Hotel: three brick storeys with cream bands, two tiers of verandah, arched dormers and the domed corner tower ---------- */
+  {const P0=[[13.2,761.4],[3.6,777.8],[-14,767],[-5,751]],P=nip(P0,1,2.6,1),b=root(0,0),BR='#8e4334',C='#e8e0cc',GN='#57675f',H=11.8;b.prism(P,0,H,BR,'brick').prism(P,0,3.4,'#4b4540','ash',.05).prism(P,0,.5,'#35312e','plain',.12);for(const y of[3.9,5.6,7.7,9.6])b.prism(P,y,y+.32,C,'plain',.05);b.prism(P,H-.7,H-.3,C,'plain',.25).prism(P,H-.3,H,C,'plain',.5);mansardless(b,P,H,'#7a6f6a');
+   P.forEach((q,i)=>{const e=edge(b,P,i),L=e.L;if(i===3||i===4){for(let x=2;x<L-1;x+=3.4)for(const y of[1.2,4.9,8.6])e.open(x,y,1,1.6,'seg',{s:C,bars:[0,1]});return;}const n=Math.max(1,Math.round(L/2.9)),bw=L/n;
+     for(let k=0;k<n;k++){const x=(k+.5)*bw;e.open(x,k%2?.05:.9,1.35,k%2?2.3:1.5,'round',{s:'#6a625b',sw:.28,g:k%2?'#5a2a20':undefined,sill:k%2?0:1,bars:[1,0],f:'#8c7a66'}).open(x,4.6,1.05,1.9,'seg',{s:C,sw:.2,bars:[1,1],f:'#d8cfb8',sill:0}).open(x,8.4,1.05,1.75,'round',{s:C,sw:.28,key:1,bars:[1,1],f:'#d8cfb8',sill:0});
+       // dormer with a round pediment on the parapet
+       if(n>1){const g=new THREE.Shape();g.absarc(0,0,.75,0,Math.PI,false);e.bx(x-.75,x+.75,H,H+1.5,-1.2,.05,C).sub(x,H+1.5,-1.2).ext(g,0,1.28,C);e.bx(x-.35,x+.35,H+.4,H+1.4,.05,.1,'#3a4a55','glass');e.bx(x+bw/2-.18,x+bw/2+.18,H,H+1,-.4,.1,C).ball(x+bw/2,H+1.2,-.15,.2,C);}}
+     if(n>1)e.face([[0,H,-.4],[L,H,-.4],[L-1.5,H+2.2,-2.6],[1.5,H+2.2,-2.6]],'#76665f','slate');verandah(e,0,L,[3.75,7.5],10.6,{post:GN,lace:C,fascia:C,roof:'#7b3f35',bay:2.9,deck:'#6f6a5e'});if(n===1||L<5)text(e,'NATIONAL HOTEL',L/2,4.35,e.dd||2.55,3,.5,'#7c2e26');});
+   {const c=mid([P[1],P[2]]),e=edge(b,P,1),t=e.sub(e.L/2,H,-1.9),R=1.9;t.ngon(0,0,0,R+.3,.9,C).ngon(0,.9,0,R,3.2,'#aebcb4',R*.95).ngon(0,2.2,0,R+.12,.16,C).ngon(0,4.1,0,R+.35,.4,C,R+.2);for(let i=0;i<8;i++){const q=t.sub(0,0,0,i*Math.PI/4),z=R*Math.cos(Math.PI/8);if(i%2===0)q.put(new THREE.TorusGeometry(.48,.13,6,18).translate(0,2.9,z),C).put(new THREE.CylinderGeometry(.44,.44,.06,18).rotateX(Math.PI/2).translate(0,2.9,z),'#26343d','glass');q.sub(0,0,0,Math.PI/8).bx(-.13,.13,.9,4.1,R-.1,R+.1,C);}
+    t.dome(0,4.5,0,1.75,1.5,'#7f5148',12,'slate').cyl(0,5.95,0,.3,.35,C,.2,8);flag(t,0,6.2,0,4);light(t,0,3,2.2,6);}
+   put(b,'National Hotel');}
+
+  /* ---------- Orient Hotel, 1903: cream three-storey corner with a rounded prow, pink quoins, a top-floor loggia and one deep lace verandah each side ---------- */
+  {const P=nip([[-224,662],[-203,674],[-220,704],[-230,698],[-221,682],[-232,676]],1,3.2,4),b=root(0,0),S='#e6d3a6',Q='#d3a995',C='#efe3c4',H=12.4;b.prism(P,0,H,S).prism(P,0,.7,'#c7b78f','plain',.1).prism(P,4,4.3,C,'plain',.14).prism(P,7.9,8.2,Q,'plain',.16).prism(P,11.6,11.9,C,'plain',.2).prism(P,11.9,12.4,'#3c4a55','plain',.45);mansardless(b,P,H+.02);
+   P.forEach((q,i)=>{const e=edge(b,P,i),L=e.L;if(L>20){const m=6.4;
+      // solid end bays with paired windows and pediments, loggia and verandah between
+      for(const x0 of[0,L-m]){e.bx(x0,x0+m,.7,11.6,0,.18,S);for(const s of[.35,m-.35])for(let k=0;k<18;k++)e.bx(x0+s-(k%2?.3:.42),x0+s+(k%2?.3:.42),.75+k*.6,1.3+k*.6,.1,.24,k>11?Q:S);for(const x of[x0+m*.33,x0+m*.67])e.open(x,1.2,.95,1.9,'rect',{z:.18,s:C,bars:[0,1]}).open(x,5,.95,1.9,'rect',{z:.18,s:C,bars:[0,1]}).open(x,8.8,.95,1.75,'rect',{z:.18,s:C,hood:1,bars:[0,1]});ped(e,x0+m/2,H+.2,1.3,C,-.3,.6,S);for(const s of[.6,m-.6])e.bx(x0+s-.4,x0+s+.4,H,H+1.9,-.6,.3,S).bx(x0+s-.5,x0+s+.5,H+1.9,H+2.1,-.7,.4,C);}
+      const a=m,z=L-m,n=Math.round((z-a)/2.3),bw=(z-a)/n;for(let k=0;k<n;k++){const x=a+(k+.5)*bw;e.open(x,8.6,1.45,1.55,'round',{s:C,sw:.18,g:'#4a4236',sill:0}).open(x,.05,1.4,2.3,'round',{s:'#d5c193',sw:.3,g:k%2?'#4f3a2a':'#2f3a42',sill:0}).open(x,4.6,1.2,2.3,'rect',{s:C,bars:[1,1],sill:0});e.column(x-bw/2,8.3,.16,.17,2.9,C);}for(let x=a;x<z;x+=.35)e.bx(x,x+.1,8.3,9,.1,.2,C);
+      verandah(e,a,z,[4.1],7.4,{post:'#33434d',lace:'#4d5f77',fascia:'#33434d',roof:'#59656c',bay:3.2});}
+     else if(L<3){if(i===3)e.open(L/2,.05,1.1,2.6,'rect',{s:'#2b2f33',g:'#24282b',sill:0}).open(L/2,5,1,2,'rect',{s:C}).open(L/2,8.8,1,1.8,'rect',{s:C});}
+     else for(let x=2;x<L-1;x+=3.4)for(const y of[1.3,5,8.8])e.open(x,y,.95,1.7,'rect',{s:C,bars:[0,1]});});
+   put(b,'Orient Hotel');}
+
+  /* ---------- Hotel Fremantle: cream stone, three storeys, rounded corner, first-floor loggia and an urned parapet; no verandah ---------- */
+  {const P=nip([[-296,563],[-302,573],[-304,572],[-315,592],[-330.6,583],[-313.5,552.3]],4,3.4,5),b=root(0,0),S='#d8cdab',C='#e8dfc3',H=12;b.prism(P,0,H,S,'ash').prism(P,0,.8,'#8d8674','plain',.1).prism(P,4,4.35,C,'plain',.2).prism(P,7.9,8.15,C,'plain',.14).prism(P,11.2,11.5,C,'plain',.25).prism(P,11.5,11.75,C,'plain',.45).prism(P,H,H+1,S,'ash').prism(P,H+1,H+1.2,C,'plain',.12).prism(offset(P,-.5),H+1,H+1.22,'#9aa3a5');
+   P.forEach((q,i)=>{const e=edge(b,P,i),L=e.L;if(i>9)return;if(L<2.4){if(L>.5&&i%2===0)e.open(L/2,5.1,.7,1.7,'seg',{s:C,sw:.12}).open(L/2,8.9,.7,1.4,'seg',{s:C,sw:.12});return;}if(i<2)return;const n=Math.max(1,Math.round(L/3.1)),bw=L/n,lo=L>26;for(let k=0;k<n;k++){const x=(k+.5)*bw,g=lo&&k>=3&&k<8;if(k===Math.floor(n/2))e.open(x,.05,1.3,2.6,'round',{s:C,sw:.3,g:'#214a3c',sill:0,hood:1});else e.open(x,1.1,1.1,2.1,'rect',{s:C,hood:1,bars:[0,1]});
+       if(g){e.bx(x-bw/2,x+bw/2,4.4,7.7,.02,.06,'#3a3833').column(x-bw/2,4.4,.14,.19,3.3,C);for(let j=0;j<9;j++)e.bx(x-bw/2+j*bw/9,x-bw/2+j*bw/9+.06,4.4,5.3,.1,.16,'#3d4a44');}else e.open(x,5.1,1.1,1.8,'round',{s:C,bars:[0,1],key:1});e.open(x,8.9,1.05,1.5,'seg',{s:C,bars:[0,1]});e.lathe(x+bw/2-.2,H+1.2,-.15,[[.2,0],[.1,.15],[.24,.4],[.16,.62],[0,.75]],C,8);}if(L>14)ped(e,L/2,H+1.2,.9,C,-.4,.5);});
+   put(b,'Hotel Fremantle');}
+
+  /* ---------- Esplanade Hotel: long white hotel on the park, two tiers of verandah, set-back attic floor, porch gable, cupola, and the 1890s wing with its domed turret ---------- */
+  {const P=[[-271,928],[-268,999],[-259,1009],[-179,1023],[-179,1021],[-122,1031],[-121,1022],[-123,1021],[-118,990],[-134,988],[-138,1011],[-177,1004],[-177,1007],[-182,1006],[-178,985],[-192,983],[-196,1005],[-222,999],[-218,974],[-232,971],[-230,958],[-207,961],[-203,935],[-250,926],[-256,927],[-256,924],[-267,925]],b=root(0,0),W1='#f1f0ea',G='#c9ccca',H=8.4;
+   b.prism(P,0,H,W1).prism(P,0,.8,'#3d4247','plain',.05).prism(P,4,4.25,G,'plain',.1).prism(P,H,H+.25,G,'plain',.35).prism(offset(P,-2.4),H,H+3,W1).prism(offset(P,-1.9),H+3,H+3.2,'#d5d8d5');
+   {const A=offset(P,-2),B2=offset(P,-6),n=P.length;for(let i=0;i<n;i++){const j=(i+1)%n;if(Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1])<12)continue;b.face([[A[i][0],H+3.2,A[i][1]],[A[j][0],H+3.2,A[j][1]],[B2[j][0],H+5,B2[j][1]],[B2[i][0],H+5,B2[i][1]]],'#dfe2df','corr');}b.prism(B2,H+3.2,H+5,'#dfe2df','plain');}
+   P.forEach((q,i)=>{const e=edge(b,P,i),L=e.L;if(L<6)return;const st=[0,1,2,4,22].includes(i),n=Math.max(1,Math.round(L/3.6)),bw=L/n;for(let k=0;k<n;k++){const x=(k+.5)*bw;e.open(x,st?.4:1.2,1.5,st?2:1.4,'round',{s:G,sw:.15,bars:[1,1],f:W1,sill:0}).open(x,4.7,1.1,2.2,'rect',{s:G,sw:.12,bars:[1,1],f:W1,sill:0});const u=e.sub(x,0,-2.4);u.open(0,H+.8,1.2,1.4,'rect',{s:G,sw:.1,bars:[1,0],f:W1});}
+     if(st){verandah(e,.2,L-.2,[4.3],7.7,{post:'#eceee9',lace:'#f4f4ef',fascia:'#f4f4ef',roof:'#dfe2df',deck:'#b9b9b0',bay:3.6,max:2.8,bs:.6});const m=Math.round(L/.8);e.bx(0,L,H+1.1,H+1.2,-.5,-.38,W1);for(let j=0;j<=m;j++)e.bx(j*L/m-.05,j*L/m+.05,H+.25,H+1.1,-.48,-.4,W1);}});
+   // cupola over the corner and gabled porch
+   {const c=b.sub(-257,0,994,-.72);c.bx(-2.6,2.6,H+4,H+7,-2.6,2.6,W1).hip(-2.6,2.6,-2.6,2.6,H+7,1.6,'#dfe2df',{ov:.9});for(let i=0;i<4;i++)c.sub(0,0,0,i*Math.PI/2).bx(-1.9,1.9,H+5,H+6.4,2.6,2.68,'#5c6970','glass');}
+   {const e=edge(b,P,1),d=Math.min(5,reach(e,5));if(d>2.4){const x=e.L/2;e.sub(x,0,d/2,Math.PI/2).gable(-d/2,d/2,-3.2,3.2,8,2.2,'#e3e6e3',{ov:.3,end:.3,wall:W1});for(const s of[-1,1])e.bx(x+s*3-.25,x+s*3+.25,0,8,d-.6,d-.1,W1);e.bx(x-3.2,x+3.2,4.1,4.4,0,d,W1);text(e,'ESPLANADE HOTEL',x,8.55,d+.36,3.6,.5,'#3c4650');}}
+   // 1890s wing: balustraded parapet and drum with a grey dome
+   {const e=edge(b,P,22),x=near2(e,-203,935)?e.L-24:0;parapet(e,x+2,x+22,H+.2,W1);text(e,'ESPLANADE HOTEL',x+12,H-.15,.4,8,.6,'#3c4650');const t=b.sub(-259.5,H,931.5);t.cyl(0,0,0,2.3,2.8,W1,2.3,20).cyl(0,2.8,0,2.6,.3,G,2.6,20).dome(0,3.1,0,2.2,1.9,'#8b979c',18,'metal').cyl(0,4.9,0,.35,.5,W1,.25,8);for(let i=0;i<8;i++){const a=t.sub(0,0,0,i*Math.PI/4);a.sub(0,0,2.27).open(0,.7,.55,1,'round',{s:G,sw:.1,sill:0});a.sub(0,0,0,Math.PI/8).cyl(0,0,2.36,.14,2.8,G,.12,8);}flag(t,0,5.3,0,3);}
+   put(b,'Esplanade Hotel');}
+
+  /* ---------- Fremantle Post Office, 1907: brick and cream stucco, arched corner porch, ornate shaped gable on Market Street and steep iron roofs ---------- */
+  {const P=nip([[49,642],[53,635],[78.9,649],[72.4,660.1],[60,681],[32,665],[39,654],[27,648],[35,634]],2,2.2,1),b=root(0,0),BR='#9a4636',C='#e6dab4',S='#8d8468',H=9;b.prism(P,0,H,BR,'brick').prism(P,0,1.1,S,'ash',.1).prism(P,4.4,5.5,C,'plain',.1).prism(P,5.5,5.7,C,'plain',.25).prism(P,H-.4,H,C,'plain',.2);for(const y of[1.9,2.7,3.5,6.4,7.3,8.1])b.prism(P,y,y+.22,C,'plain',.03);mansardless(b,P,H);
+   const fin=(w,x,y)=>w.bx(x-.32,x+.32,y,y+1.1,-.4,.2,C).lathe(x,y+1.1,-.1,[[.42,0],[.3,.12],[.34,.4],[.12,.75],[.14,.95],[0,1.2]],C,10);
+   P.forEach((q,i)=>{const e=edge(b,P,i),L=e.L;if(i>4){for(let x=2;x<L-1;x+=3.6)for(const y of[1.4,6])e.open(x,y,1,1.6,'rect',{s:C,bars:[0,1]});return;}if(L<4){e.open(L/2,.05,1.9,2.3,'round',{s:C,sw:.45,sd:.3,g:'#2c3a35',sill:0});return;}
+     const n=Math.max(1,Math.round(L/2.9)),bw=L/n;for(let k=0;k<n;k++){const x=(k+.5)*bw;e.open(x,1.4,1,2.1,'rect',{s:C,sw:.2,bars:[0,1]}).open(x,6.2,1,1.5,'round',{s:C,sw:.26,key:1,bars:[0,1]});}});
+   // Market Street front: two edges in line, with the great gable near the far end; Short Street has two plainer gables
+   {const w=W(b,[78.9,649],[60,681],[50,655]),L=w.L,u=near2(w,60,681)?x=>x:x=>L-x,x=u(11.5),h=5.2;text(w,'FREMANTLE POST OFFICE',u(22),5,.22,9,.6,'#5a4a34');w.bx(x-h,x+h,H,H+1.6,-.5,.25,BR,'brick').bx(x-h-.1,x+h+.1,H+1.6,H+1.85,-.6,.45,C).ext([[x-h+.6,H+1.85],[x+h-.6,H+1.85],[x+2.6,H+3.9],[x+1.4,H+4.1],[x,H+5.7],[x-1.4,H+4.1],[x-2.6,H+3.9]],-.45,.65,BR,'brick').bx(x-2.8,x+2.8,H+3.75,H+3.95,-.5,.4,C);for(const s of[-1,1])w.beam([x+s*(h-.4),H+1.8,-.1],[x+s*2.6,H+4,-.1],.8,C,.22).beam([x+s*1.6,H+4,-.1],[x,H+5.9,-.1],.8,C,.22);for(let k=-2;k<=2;k++)w.open(x+k*1.25,H+2.1,.6,.9-Math.abs(k)*.15,'round',{s:C,sw:.14,z:.2});for(const s of[-h+.2,-2.4,2.4,h-.2])fin(w,x+s,H+(Math.abs(s)>3?1.85:3.9));fin(w,x,H+5.7);for(const s of[-1,1])w.bx(x+s*(h-.3)-.4,x+s*(h-.3)+.4,5.7,H+1.6,0,.35,C);
+    w.open(u(33),.05,2,2.3,'round',{s:C,sw:.45,sd:.3,g:'#2c3a35',sill:0});w.bx(Math.min(u(27),u(35)),Math.max(u(27),u(35)),H,H+1.6,-3,.1,C);for(let k=0;k<7;k++)w.bx(u(27.8+k)-.36,u(27.8+k)+.36,H+.35,H+1.35,.1,.15,'#4a5a64','glass');}
+   {const w=W(b,[53,635],[78.9,649],[50,655]),L=w.L;for(const x of[L*.3,L*.78]){w.ext([[x-3.6,H],[x+3.6,H],[x,H+4.2]],-.4,.6,BR,'brick').beam([x-3.8,H,-.1],[x,H+4.4,-.1],.8,C,.22).beam([x+3.8,H,-.1],[x,H+4.4,-.1],.8,C,.22);fin(w,x,H+4.2);for(const k of[-1,0,1])w.open(x+k*1.1,H+.6,.5,1.1,'round',{s:C,sw:.12,z:.2});}}
+   {const g=b.sub(54,0,658,-2.1);g.gable(-14,14,-7.5,7.5,H,4.6,'#7f97ab',{ov:0,end:-1});g.bx(-1,1,H+4.2,H+6,-1,1,C).dome(0,H+6,0,1.1,1.1,C,12);}
+   put(b,'Fremantle Post Office');}
+
+  /* ---------- Fremantle Arts Centre, 1861-1902: limestone ranges round a court, shaped gables with bell pinnacles, tiled roofs. Plan surveyed (OSM relation 721631) ---------- */
+  {const b=root(1045.4,804.1,Math.atan2(.5223,.8528)),S='#d8c9a2',C='#e3d7b6',T='#a9684b',H=8;b.m=new THREE.Matrix4().makeBasis(new V3(.8528,0,.5223),new V3(0,1,0),new V3(-.5223,0,.8528)).setPosition(1045.4,GY,804.1);// local x runs back from Ord Street, z runs south-west along it
+   const wing=(x0,x1,z0,z1,h,r,ax)=>{b.bx(x0,x1,0,h,z0,z1,S,'lime').bx(x0-.08,x1+.08,0,.6,z0-.08,z1+.08,C).bx(x0-.06,x1+.06,h*.5,h*.5+.2,z0-.06,z1+.06,C);const W2=ax?x1-x0:z1-z0,L=ax?z1-z0:x1-x0,g=b.sub((x0+x1)/2,0,(z0+z1)/2,ax?Math.PI/2:0);g.gable(-L/2,L/2,-W2/2,W2/2,h,r,T,{mat:'tile',ov:.25,end:-.3,wall:S,wm:'lime'});};
+   const wins=(x0,z0,ry,L,h)=>{const w=b.sub(x0,0,z0,ry);for(let x=2;x<L-1.2;x+=3.1)w.open(x,1.2,.95,1.7,'rect',{s:C,bars:[1,2],f:'#efe9d8'}).open(x,h*.5+.9,.95,1.5,'rect',{s:C,bars:[1,2],f:'#efe9d8'});};
+   // shaped gable: concave shoulders, attached bell pinnacle on top
+   const shaped=(x,z,ry,w,h,r)=>{const f=b.sub(x,0,z,ry),q=w/2,g=new THREE.Shape();g.moveTo(-q,0);g.lineTo(q,0);g.lineTo(q,h+.5);g.quadraticCurveTo(q*.98,h+r*.45,q*.62,h+r*.55);g.lineTo(q*.55,h+r*.75);g.quadraticCurveTo(q*.4,h+r*1.1,q*.14,h+r*1.12);g.lineTo(-q*.14,h+r*1.12);g.quadraticCurveTo(-q*.4,h+r*1.1,-q*.55,h+r*.75);g.lineTo(-q*.62,h+r*.55);g.quadraticCurveTo(-q*.98,h+r*.45,-q,h+.5);g.lineTo(-q,0);f.ext(g,-.55,.6,S,'lime');
+     f.bx(-.55,.55,h+r*1.1,h+r*1.1+2,-.6,.25,C).bx(-.25,.25,h+r*1.1+.5,h+r*1.1+1.5,-.62,.27,'#4b4336').sub(0,h+r*1.1+2,-.17).pyr(0,0,0,1.2,1,C,'plain');for(const y of[1.2,h*.5+.9])for(const x2 of w>7.5?[-2.4,0,2.4]:[-1.5,1.5])f.open(x2,y,.95,1.6,'rect',{s:C,bars:[1,2],f:'#efe9d8'});f.open(0,h+r*.35,.35,.9,'rect',{s:C,sw:.12});f.bx(-q,q,h*.5,h*.5+.2,0,.12,C);};
+   wing(0,27.8,-.2,10,H+.6,4.8,0);wing(2.4,16.6,10,19.7,H-1,3.6,1);wing(0,26.1,19.7,32,H,4.4,0);wing(6,46,32,38.7,H-.8,3.6,0);wing(6.2,14.7,38.7,57,H-.8,3.4,1);wing(28.7,41.1,38.7,54.1,H-.8,4,1);wing(0,44.6,57,69.7,H+.8,5.2,0);wing(12,29.2,69.7,74.6,5,1.8,0);
+   shaped(-.02,3.7,-Math.PI/2,7.9,H+.6,4.6);shaped(-.02,19.6+3.2,-Math.PI/2,7,H,4);shaped(-.3,35.5,-Math.PI/2,7,H-.4,3.8);shaped(-.02,63.6,-Math.PI/2,9,H+.8,5);shaped(27.85,4.9,Math.PI/2,9.6,H+.6,4.6);shaped(44.65,63.3,Math.PI/2,10,H+.8,5);shaped(26.15,25.8,Math.PI/2,10,H,4.2);
+   b.bx(-.3,6,0,H-.4,32,39,S,'lime').sub(3,0,35.5).gable(-3.2,3.2,-3.5,3.5,H-.4,3.6,T,{mat:'tile',ov:.1,end:0});
+   // arcaded verandah between the gables, tall paired chimneys
+   for(const[z0,z1]of[[7.6,15.8],[23.5,32],[39,59.2]]){b.bx(.5,2.6,0,3.9,z0,z1,S,'lime').bx(.4,2.7,3.9,4.15,z0,z1,C);const f=b.sub(.5,0,z0,-Math.PI/2);for(let x=1.4;x<z1-z0-.6;x+=2.4)f.open(-(-x),.05,1.5,2,'round',{s:C,sw:.2,g:'#3d382f',sill:0});}
+   for(const[x,z]of[[4,41],[4,45],[9,12],[20,26],[36,60],[34,42]])b.bx(x-.45,x+.45,H-2,H+5.4,z-.45,z+.45,S,'lime').bx(x-.6,x+.6,H+5.4,H+5.7,z-.6,z+.6,C).cyl(x,H+5.7,z,.25,.8,'#a4553f',.2,8);
+   wins(2,-.2,Math.PI,2,H);wins(27.8,-.22,Math.PI,26,H+.6);wins(0,69.72,0,11.5,H+.8);wins(44.6,69.72-12.75,Math.PI,3,H);wins(41.12,54,Math.PI/2,15,H-.8);wins(30,69.72,0,14,H+.8);
+   light(b,0,4,3.7,7);light(b,0,4,35,7);light(b,20,3,48,8);
+   put(b,'Fremantle Arts Centre');}
+
+  /* ---------- Little Creatures: glazed portal-framed boat sheds in pale steel, ridge vents, steel silos and the umbrella terrace ---------- */
+  {const ST='#aeb7ba',WH='#d9dddc',GL='#1f2a31';
+   const hall=(q,p,D,e,r,name)=>{const c=[(q[0]+p[0])/2-Math.sign(1)*0,(q[1]+p[1])/2],b=root(0,0),w=W(b,q,p,[-560,968]),L=w.L;w.bx(0,L,0,e,-D,-.4,ST,'corr').bx(.2,L-.2,0,e,-.4,-.25,GL,'glass').ext([[.2,e],[L-.2,e],[L/2,e+r-.1]],-.35,.1,GL,'glass').sub(L/2,0,-D/2,Math.PI/2).gable(-D/2,D/2,-L/2,L/2,e,r,name?'#b9c1c3':WH,{ov:.35,end:.9,wall:ST});
+     // portal frame and braces in front of the glass
+     const fr=(a,z)=>w.beam([a[0],a[1],0],[z[0],z[1],0],.22,WH,.25);fr([.1,0],[.1,e]);fr([L-.1,0],[L-.1,e]);fr([.1,e],[L/2,e+r]);fr([L-.1,e],[L/2,e+r]);fr([0,e],[L,e]);fr([0,3.4],[L,3.4]);for(let i=1;i<5;i++){const x=L*i/5;w.bx(x-.07,x+.07,0,e+r*(1-Math.abs(i/2.5-1))-.1,-.2,-.06,'#8d989c');}for(const s of[-1,1])w.beam([L/2+s*L*.3,e,-.1],[L/2,e+r-.3,-.1],.12,'#8d989c').beam([L/2+s*L*.3,e,-.1],[L/2+s*L*.1,3.4,-.1],.12,'#8d989c');
+     for(let z=4;z<D-2;z+=6)w.cyl(L/2,e+r-.2,-z,.5,1,'#98a2a6',.5,10).cyl(L/2,e+r+.8,-z,.75,.4,'#aab3b6',.55,10);if(name)text(w,name,L*.4,e+.1,.2,6.2,1.1,'#b23a2e',{bg:'#ddd9cc'});light(w,L/2,4,1.5,9);b.L=w;put(b,'Little Creatures '+(name?'hall':'shed'));return w;};
+   const a=[-500.9,979.4],z=[-514,949.6],m=[(a[0]+z[0])/2,(a[1]+z[1])/2],w1=hall(a,m,35,7.2,5.4,'LITTLE CREATURES');hall(m,z,26,7.2,5.4);const w3=hall([-537,948.9],[-541.7,967.4],27,8,6.4);
+   {const b=root(0,0),S1=[-550.1,945.7],S2=[-546.8,931.9];for(let i=0;i<5;i++){const t=(i+.5)/5,x=S1[0]+(S2[0]-S1[0])*t-3.2,y=S1[1]+(S2[1]-S1[1])*t-.6;b.cyl(x,2,y,1.32,8.6,'#c3cacd',1.32,20,'metal').cyl(x,.8,y,.4,1.2,'#aeb6ba',1.3,16,'metal').cyl(x,10.6,y,1.32,.8,'#d3d9db',.3,20,'metal');for(const s of[-1,1])for(const u of[-1,1])b.bx(x+s*.9-.07,x+s*.9+.07,0,2.2,y+u*.9-.07,y+u*.9+.07,'#8d979b');for(const h of[4.5,7.5])b.cyl(x,h,y,1.35,.08,'#98a2a6',1.35,20);}
+    b.beam([S1[0]-3.2,12,S1[1]-2],[S2[0]-3.2,12,S2[1]+.8],1.1,'#8d979b',.12);for(const o of[-.5,.5])b.beam([S1[0]-3.2+o,12.9,S1[1]-2],[S2[0]-3.2+o,12.9,S2[1]+.8],.06,'#b9c1c4');
+    const t=W(b,a,z,[-540,970]),d=reach(t,8);if(d>3){t.bx(1,t.L-1,0,.12,.2,d,'#a88f6c','board').bx(1,t.L-1,0,.95,d-.35,d,'#d5c7a0','lime');for(let i=0;i<7;i++)for(const v of d>6?[2.4,d-2]:[d*.5]){const x=3+i*(t.L-6)/6;t.cyl(x,.1,v,.04,2.6,'#9c8a6c',.04,5).pyr(x,2.4,v,2.9,.7,'#f0eee4','plain').box(x,.75,v,1.5,.07,.9,'#9a7850');}}
+    put(b,'Little Creatures silos and terrace');}}
+
+  /* ---------- Cicerello's: navy weatherboard sheds with a row of white-trimmed gables and red lettering on the road, brown timber gables to the harbour ---------- */
+  {const P=[[-500,981],[-488,1009],[-498,1013],[-494,1022],[-521,1034],[-523,1028],[-528,1031],[-536,1013],[-534,1012],[-538,1002],[-541,1003],[-542,1000]],b=root(0,0),N='#24427a',WH='#eceeea',BN='#5d4436',RF='#ccd2d1',c=[-516,1008],E=4.4;b.prism(P,0,E,N,'board').prism(P,0,.4,'#1b2f58','plain',.05).prism(offset(P,-.25),E-.02,E+.12,RF,'corr').prism(P,E-.25,E,WH,'plain',.08);
+   const e=W(b,[-500,981],[-488,1009],c),L=e.L,D=36,n=3,g=L/n;for(let i=0;i<n;i++){const x=(i+.5)*g,d=i===2?9:D-3;e.sub(x,0,-d/2,Math.PI/2).gable(-d/2,d/2,-g/2,g/2,E,3.4,RF,{ov:.12,end:.35,fascia:WH});e.ext([[i*g,E],[i*g+g,E],[x,E+3.4]],-.1,.12,N,'board').beam([i*g,E,.15],[x,E+3.5,.15],.3,WH,.2).beam([i*g+g,E,.15],[x,E+3.5,.15],.3,WH,.2);e.bx(x-.45,x+.45,E+.9,E+1.8,.02,.08,'#e7ebe8');for(let k=-2;k<=2;k++)e.bx(x+k*1.3-.28,x+k*1.3+.28,1.9,2.5,.01,.07,'#cfd8dc','glass');flag(e,x,E+3.2,-.4,3.6);}
+   text(e,"Cicerello's",L*.5,E+1.55,.45,8.6,1.9,'#c8262c');
+   // corner sign tower with a pyramid cap
+   {const t=e.sub(L-.2,0,-3);t.bx(-1.8,1.8,0,5.4,-1.8,1.8,'#3a3230','board').sub(0,5.4,0).pyr(0,0,0,4.8,2,RF,'corr');flag(t,0,7,0,3);for(const r of[0,Math.PI/2])text(t.sub(0,0,0,r),'FISH & CHIPS',0,3.8,1.84,2.9,.7,'#dfe6ea');}
+   // two-storey harbour side
+   {const w=W(b,[-528,1031],[-536,1013],c),w2=W(b,[-494,1022],[-521,1034],c);for(const q of[w,w2]){const M=q.L,k=Math.max(2,Math.round(M/8)),bw=M/k;q.bx(0,M,E,7,-7,0,BN,'board');for(let i=0;i<k;i++){const x=(i+.5)*bw;q.sub(x,0,-3.5,Math.PI/2).gable(-3.5,3.5,-bw/2,bw/2,7,3,'#7b7168',{ov:.15,end:.4,wall:BN,wm:'board',fascia:'#e4dfd2'});for(const o of[-bw*.24,bw*.24])q.open(x+o,4.8,bw*.34,1.4,'rect',{s:'#e4dfd2',sw:.12,bars:[2,0],f:'#e4dfd2',sill:0}).open(x+o,.3,bw*.36,2.3,'rect',{s:'#e4dfd2',sw:.1,bars:[2,1],f:'#e4dfd2',sill:0});}
+      q.face([[0,3.9,.1],[M,3.9,.1],[M,3.1,2.4],[0,3.1,2.4]],'#eef0ec');const d=reach(q,9);if(d>4)for(let i=0;i<Math.floor(M/4.2);i++){const x=2.2+i*4.2;q.cyl(x,0,d-2,.04,2.5,'#9c8a6c',.04,5).pyr(x,2.3,d-2,2.9,.7,'#f3f1e8','plain').box(x,.7,d-2,1.7,.07,.9,'#a07c50');}for(let x=3;x<M;x+=8)light(q,x,3,2,6);}
+    text(w2,"Cicerello's LANDING",w2.L/2,4.1,.5,7,.9,'#c8262c',{bg:'#d9e4ec'});}
+   put(b,"Cicerello's");}
+
+  /* ---------- A Shed (Gage Roads): twin-gabled timber wharf shed, orange-brown trims, the brewery sign in the valley, painted silo ---------- */
+  {const b=root(0,0),w=W(b,[-291,302],[-299,322],[-344,292]),L=w.L,D=104,E=5,h=L/2,WB='#d5d9d4',BL='#8fa0a8',OR='#a9663c',WH='#eef0ec';w.bx(.3,L-.3,0,E,-D+4,0,WB,'board').bx(.2,L-.2,0,1.5,-D+3.9,.06,BL,'board');
+   for(let k=0;k<2;k++){const x=h*(k+.5);w.sub(x,0,-D/2+2,Math.PI/2).gable(-D/2+2,D/2-2,-h/2,h/2,E,2.5,'#cdd2ce',{ov:.1,end:.7,wall:BL,wm:'board',fascia:WH});w.beam([h*k,E,.6],[x,E+2.6,.6],.3,WH,.12).beam([h*k+h,E,.6],[x,E+2.6,.6],.3,WH,.12);w.cyl(x,E+2.2,-1.2,.13,2.4,'#aab2b5',.13,8);for(let z=12;z<D-8;z+=16)w.cyl(x,E+2.3,-z,.35,.7,'#b9c0c1',.35,10).cyl(x,E+3,-z,.6,.3,'#c9cfcf',.2,10);}
+   w.open(h*.5,.05,4.2,3.2,'rect',{s:'#5a4a40',sw:.2,bars:[3,1],f:'#33383b',sill:0}).open(h*1.42,.05,3,3.1,'rect',{s:OR,sw:.25,g:'#dcd8cb',sill:0}).open(h*1.8,2,1.5,1.2,'rect',{s:OR,sw:.2,bars:[2,2],f:OR});text(w,'GAGE ROADS',h,E+1.7,.75,6.6,1.25,'#27519a');text(w,'Brew Co',h,E+.75,.75,2.6,.65,'#27519a');text(w,'A',h*.18,4,.12,1.1,1.3,'#2a2f33');
+   for(const s of[0,1]){const q=w.sub(s?L-.3:.3,0,s?0:-D+4,s?Math.PI/2:-Math.PI/2),n=17,bw=(D-4)/n;for(let i=0;i<n;i++){const x=(i+.5)*bw;q.bx(x-1.5,x+1.5,.1,3.2,.05,.12,i%4===1?'#b9c4c6':'#e6e4da','board');for(const e2 of[-1.6,1.6])q.bx(x+e2-.1,x+e2+.1,0,3.4,.05,.17,OR);q.bx(x-1.7,x+1.7,3.2,3.4,.05,.17,OR).bx(x-1.6,x+1.6,3.8,4.6,.04,.1,'#46545c','glass');for(let k=-2;k<=2;k++)q.bx(x+k*.64-.05,x+k*.64+.05,3.8,4.6,.08,.13,OR);}for(let x=6;x<D-6;x+=20)light(q,x,3.5,.8,5);}
+   // courtyard tables and the painted silo beside the car park
+   const d=reach(w,11);for(let i=0;i<4;i++)for(let j=0;j<2;j++){const x=3+i*4.6,z=3+j*4;if(z>d-1.4)continue;w.cyl(x,0,z,.05,2.6,'#dfe2e0',.05,5).pyr(x,2.4,z,3,.7,(i+j)%3?'#2f6fb5':'#e8c23c','plain').box(x,.75,z,1.8,.08,.8,'#a9783f').box(x,.45,z+.75,1.8,.06,.25,'#a9783f').box(x,.45,z-.75,1.8,.06,.25,'#a9783f');}
+   {const t=b.sub(-312,0,324);t.cyl(0,2.4,0,1.9,1.6,'#e0b071',1.9,24).cyl(0,4,0,1.9,1.5,'#2f6fa8',1.9,24).cyl(0,5.5,0,1.9,.7,'#e9eef0',1.9,24).cyl(0,6.2,0,1.9,.9,'#2a5f94',1.9,24).cyl(0,7.1,0,1.9,.8,'#f2b23e',1.9,24).cyl(0,7.9,0,1.9,.9,'#e0703a',1.9,24).cyl(0,8.8,0,1.95,.8,'#c7cdcf',.5,24).cyl(0,1,0,.4,1.4,'#c3a06a',1.85,20);for(const s of[-1,1])for(const u of[-1,1])t.bx(s*1.4-.09,s*1.4+.09,0,2.6,u*1.4-.09,u*1.4+.09,'#a4adb1');for(let i=0;i<1;i++)t.cyl(-3.4,.8,0,1,5.2,'#c3cacd',1,18,'metal').cyl(-3.4,6,0,1,.5,'#d3d9db',.3,18,'metal');}
+   put(b,'A Shed');}
+
+  /* ---------- prison perimeter wall: surveyed line (OSM), broken where a road or a building already stands ---------- */
+  {const b=root(0,0),run=(pts,h,t,c='#d5c8a6')=>{const S=[];for(let i=0;i<pts.length-1;i++){const[a,z]=[pts[i],pts[i+1]],l=Math.hypot(z[0]-a[0],z[1]-a[1]),n=Math.max(1,Math.round(l/1.5));let s=null;const ok=q=>!nearRoad(q[0],q[1],t/2+.45)&&!onWater(q[0],q[1]);for(let k=0;k<=n;k++){const at0=[a[0]+(z[0]-a[0])*k/n,a[1]+(z[1]-a[1])*k/n],g=ok(at0);if(g&&!s)s=at0;if(s&&(!g||k===n)){const e=g?at0:[a[0]+(z[0]-a[0])*(k-1)/n,a[1]+(z[1]-a[1])*(k-1)/n];if(Math.hypot(e[0]-s[0],e[1]-s[1])>1)S.push([s,e]);s=null;}}}
+     for(const[p,q]of S){const w=b.wall(p,q);w.bx(-t/2,w.L+t/2,0,h,-t/2,t/2,c,'lime').bx(-t/2-.08,w.L+t/2+.08,h,h+.22,-t/2-.1,t/2+.1,'#e6dcc0');}};
+   run([[321,1319],[253.1,1384.1],[252.3,1384.6],[264.4,1396.5],[282,1414.6],[299.2,1432],[338.9,1474.6],[343.9,1479.6],[368.8,1503.9],[561.8,1313],[493,1243.9],[443.2,1193.9],[427.8,1209.4],[414.8,1222.4],[407.2,1230.1],[382.5,1254.9]],4.8,.9);
+   for(const p of[[[487.7,1320.1],[494,1328.2],[485.3,1336.5],[454.2,1366.5],[426.8,1392.8],[395.8,1422.1]],[[426.8,1392.8],[398.1,1363]],[[404.9,1413.8],[376,1384.6]],[[411.5,1407.4],[382.7,1378]],[[491.3,1242.2],[455.5,1278.3],[407.2,1230.1]],[[424.8,1336.8],[454.2,1366.5]],[[443.5,1318.5],[472.9,1348.4]],[[414.8,1222.4],[407.9,1215.6],[398.3,1225.8]]])run(p,4.2,.6);
+   // guard towers at the two far corners
+   for(const[x,z]of[[561.8,1313],[368.8,1503.9]])if(!nearRoad(x,z,2.6))b.bx(x-1.5,x+1.5,0,6.6,z-1.5,z+1.5,'#d5c8a6','lime').bx(x-1.7,x+1.7,6.6,8.8,z-1.7,z+1.7,'#e9ebe6').bx(x-1.72,x+1.72,7.4,8.5,z-1.72,z+1.72,'#3a4750','glass').sub(x,8.8,z).pyr(0,0,0,4.4,1.1,'#a7b0b2','corr');
+   const o=[[1043.9,799.8],[982,903.1]];run(o,1.5,.5);run([[1043.9,799.8],[1105.7,836.2],[1130.5,850.8],[1152.3,863.7],[1185.9,883.5]],1.8,.5);
+   put(b,'Prison and Arts Centre walls');}
+makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offset});
 }

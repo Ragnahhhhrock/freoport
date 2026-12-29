@@ -1,13 +1,15 @@
 """Removes baked landmark models that 3d/landmarks.js now draws from scratch. Usage: strip.py <original landmarks.bin> <original harbour.json> <foot.json> type[:name] ...
-The originals are the files at commit e646b64; tools/3d/foot.json is <foot.json>. Current list: townhall portauth statue markets station church civic.
+The originals are the files at commit e646b64; tools/3d/foot.json is <foot.json>. Current list: townhall portauth statue markets station church civic gage cicerellos@14 creatures "pub:Sail" "pub:National" "pub:Orient" "pub:Hotel Fremantle".
 foot.json holds the landmark rectangles (LMK3D.L3) dumped from the map page."""
 import sys,json,struct,math
 B,J,F,*kill=sys.argv[1:];b=open(B,'rb').read();v=len(b)//20;R=json.load(open(J));L3=json.load(open(F))['L3']
+# a type may carry its own clearance, e.g. cicerellos@14
+MG={k.split('@')[0].split(':')[0]:float(k.split('@')[1]) for k in kill if '@' in k};kill=[k.split('@')[0] for k in kill]
 hit=lambda L:any(k.split(':')[0]==L['t'] and (':' not in k or (k.split(':')[1] in (L['n'] or ''))) for k in kill)
 def inside(L,x,y,m):
     o=L['o'];c,s=math.cos(o['a']),math.sin(o['a']);dx,dy=x-o['ox'],y-o['oy'];return abs(dx*c+dy*s)<o['w']/2+m and abs(-dx*s+dy*c)<o['h']/2+m
 K=[L for L in L3 if hit(L)];O=[L for L in L3 if not hit(L)]
-drop=lambda x,y:any(inside(L,x,y,4.5) for L in K) and not any(inside(L,x,y,.3) for L in O)
+drop=lambda x,y:any(inside(L,x,y,MG.get(L['t'],4.5)) for L in K) and not any(inside(L,x,y,.3) for L in O)
 keep=[]
 for t in range(0,v,3):
     p=[struct.unpack_from('<3f',b,(t+i)*12) for i in range(3)]
@@ -36,6 +38,7 @@ def clip(k):
 R=clip('road');R=clip('kerb')
 open('3d/data/harbour.json','w').write('[\n'+',\n'.join(json.dumps(o,separators=(',',':')) for o in R)+'\n]')
 for r in R:
-    if r['k']=='labels':r['v']+=[['FREMANTLE PRISON',401,1336,24],['CUSTOMS HOUSE',-112,575,16],['SHIPWRECKS MUSEUM',-452,697,18],['WHALERS TUNNEL',-415,544,8]]
+    if r['k']=='labels':r['v']+=[['FREMANTLE PRISON',401,1336,24],['CUSTOMS HOUSE',-112,575,16],['SHIPWRECKS MUSEUM',-452,697,18],['WHALERS TUNNEL',-415,544,8],['POST OFFICE',60,660,20],['ARTS CENTRE',1045,834,20],['ESPLANADE HOTEL',-215,975,20],
+     ['COAST PORT BEACH',1634,-678,12],['ALCHEMY SAUNAS',1598,-666,8],['PORT BEACH TOILETS',1553,-655,9],['SURF CLUB ANNEXE',1525,-653,8],['FREMANTLE SURF LIFE SAVING CLUB',2296,-830,14],['ORANGE BOX',2343,-842,10]]
 open('3d/data/harbour.json','w').write('[\n'+',\n'.join(json.dumps(o,separators=(',',':')) for o in R)+'\n]')
 print('triangles',v//3,'->',len(keep)//3,[L['t']+':'+str(L['n']) for L in K])

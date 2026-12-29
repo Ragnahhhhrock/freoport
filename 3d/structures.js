@@ -1,4 +1,4 @@
-import {makeLandmarks,REPLACED} from './landmarks.js?v=1';
+import {makeLandmarks,REPLACED} from './landmarks.js?v=2';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and trees. */
 import {notchLand,makeFerryPort} from './ferryport.js?v=1';
 export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
@@ -211,7 +211,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
    const rg=new THREE.DodecahedronGeometry(1,0);add(inst(rg,M('#fff',{roughness:1,flatShading:true}),one('rocks').v.filter((q,i)=>!small||i%2).map(([x,z,y,s])=>({x,y,z,sx:s,sy:s*.72,sz:s*.9,a:rnd()*6,rx:rnd(),c:pick(['#b3ab98','#a39b88','#bfb7a3','#968f7e','#a8a294'])}))));
    const fb=new Kit();fb.box(-.5,.1,0,8,1.3,3.1,'#ffffff').box(-1.4,1.4,0,3.4,1.7,2.2,'#f6f7f7').box(-1.4,2.2,0,3.45,.6,2.25,'#2c3a46').box(-1.4,3.1,0,3.8,.15,2.6,'#e4e8ea').cyl(-2,3.2,0,.07,3.4,'#d0d5d8').face([[3.5,1.4,-1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#dfe3e4').face([[3.5,.1,-1.5],[5.4,1.7,0],[3.5,1.4,-1.5]],'#ffffff').face([[3.5,.1,1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#ffffff');
    add(inst(fb.geo(),vc,one('fish').v.map(([x,z,a,l])=>({x,y:0,z,a:-a,sx:l/10.5,sy:l/10.5,sz:l/10.5,c:pick(['#ffffff','#ffffff','#dfe9f2','#f3e6d8','#cfe0ea'])}))));
-   const k=new Kit();for(const[x,z,r,h]of one('tanks').v){k.cyl(x,GY,z,r,h,'#e6eaec',r,30).cyl(x,GY+h,z,r,1.1,'#cdd3d6',r*.2,30);for(let i=0;i<18;i++){const a=2.2+i*.13;k.box(x+Math.cos(a)*(r+.4),GY+i*h/18,z+Math.sin(a)*(r+.4),.8,.12,.8,'#aeb6ba',-a);}}
+   const k=new Kit();for(const[x,z,r,h]of one('tanks').v){if(z>300&&z<320&&x<0)continue;k.cyl(x,GY,z,r,h,'#e6eaec',r,30).cyl(x,GY+h,z,r,1.1,'#cdd3d6',r*.2,30);for(let i=0;i<18;i++){const a=2.2+i*.13;k.box(x+Math.cos(a)*(r+.4),GY+i*h/18,z+Math.sin(a)*(r+.4),.8,.12,.8,'#aeb6ba',-a);}}
    const P=one('poles').v,hd=new Kit(),g=[];for(const[x,z,h]of P){const hi=h>30,Q=hi?32:h>21?14:12;k.cyl(x,GY,z,hi?.45:.16,Q,'#a5adb1',hi?.2:.09,8);if(hi){hd.box(x,GY+Q,z,3.6,.5,1.6,'#fff');k.box(x,GY+Q+.5,z,4,.15,2,'#8b9498');}else{k.beam([x,GY+Q,z],[x,GY+Q+.3,z+(z>0?1.8:-1.8)],.12,'#a5adb1');hd.box(x,GY+Q+.1,z+(z>0?1.8:-1.8),.9,.18,.45,'#fff');}lamp(x,GY+Q,z,hi?16:7,hi?'white':'warm',.9);const s=hi?110:44;g.push({x,y:GY+.45,z,sx:s,sz:s});}
    ANGLERS.forEach(a=>{const x=NMA[0]+NMU[0]*a.d+NMN[0]*(a.off-3),z=NMA[1]+NMU[1]*a.d+NMN[1]*(a.off-3),y=GY+.1,s=a.sit?.55:1;k.box(x,y,z,.34,.85*s,.3,'#3b4d63').box(x,y+.85*s,z,.46,.62,.3,a.sh).ball(x,y+1.62*s+(a.sit?.2:0),z,.13,'#d9a982').cyl(x,y+1.7*s+(a.sit?.2:0),z,.2,.07,a.hat,.2,10).beam([x,y+1.1*s,z],[x+NMN[0]*3,y+2.7*s,z+NMN[1]*3],.035,'#2a2420');if(a.bucket)k.cyl(x+.8,y,z+.4,.17,.32,'#3b82c4',.2,10);});
    add(k.mesh(),hd.mesh(lampMat('#ffe2b0',5)));

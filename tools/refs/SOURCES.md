@@ -647,3 +647,185 @@ The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from t
 - [Western Australian Maritime Museum, HMAS Ovens and submarine slipway, September 2020 02.jpg](https://commons.wikimedia.org/wiki/File:Western_Australian_Maritime_Museum,_HMAS_Ovens_and_submarine_slipway,_September_2020_02.jpg), Calistemon, CC BY-SA 4.0
 - [Western Australian Maritime Museum, HMAS Ovens and submarine slipway, September 2020 04.jpg](https://commons.wikimedia.org/wiki/File:Western_Australian_Maritime_Museum,_HMAS_Ovens_and_submarine_slipway,_September_2020_04.jpg), Calistemon, CC BY-SA 4.0
 - [Western Australian Maritime Museum, HMAS Ovens and submarine slipway, September 2020 06.jpg](https://commons.wikimedia.org/wiki/File:Western_Australian_Maritime_Museum,_HMAS_Ovens_and_submarine_slipway,_September_2020_06.jpg), Calistemon, CC BY-SA 4.0
+
+## Sail and Anchor (16)
+
+- [2018-01-30 095428 Fremantle anagoria.jpg](https://commons.wikimedia.org/wiki/File:2018-01-30_095428_Fremantle_anagoria.jpg), Anagoria, CC BY 3.0
+- [AUS Perth, Fremantle, Henderson Street 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Henderson_Street_001.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, South Terrace 035.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_South_Terrace_035.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, South Terrace 036.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_South_Terrace_036.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, South Terrace 037.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_South_Terrace_037.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, South Terrace 038.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_South_Terrace_038.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, South Terrace 067.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_South_Terrace_067.jpg), -wuppertaler, CC BY 4.0
+- [Corridor at the Sail and Anchor Hotel.jpg](https://commons.wikimedia.org/wiki/File:Corridor_at_the_Sail_and_Anchor_Hotel.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Freopedia survey 2014-05-31 Sail and Anchor Hotel.JPG](https://commons.wikimedia.org/wiki/File:Freopedia_survey_2014-05-31_Sail_and_Anchor_Hotel.JPG), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 2.5 au
+- [Sail and Anchor on South Terrace.jpg](https://commons.wikimedia.org/wiki/File:Sail_and_Anchor_on_South_Terrace.jpg), User:JarrahTree, CC BY 2.5 au
+- [Sail n Anchor gnangarra-1.jpg](https://commons.wikimedia.org/wiki/File:Sail_n_Anchor_gnangarra-1.jpg), User:Gnangarra, CC BY 2.5 au
+- [Sail n Anchor gnangarra-2.jpg](https://commons.wikimedia.org/wiki/File:Sail_n_Anchor_gnangarra-2.jpg), User:Gnangarra, CC BY 2.5 au
+- [Top of the staircase in the Sail and Anchor.jpg](https://commons.wikimedia.org/wiki/File:Top_of_the_staircase_in_the_Sail_and_Anchor.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [WTF Fred Oostryck Film crew at Sail and Anchor.jpg](https://commons.wikimedia.org/wiki/File:WTF_Fred_Oostryck_Film_crew_at_Sail_and_Anchor.jpg), Fred Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Fred Oostryck People filming outside the Sail and Anchor.jpg](https://commons.wikimedia.org/wiki/File:WTF_Fred_Oostryck_People_filming_outside_the_Sail_and_Anchor.jpg), Fred Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Sail and Anchor.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Sail_and_Anchor.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+
+## National Hotel (12)
+
+- [AUS Perth, Fremantle, High Street 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_High_Street_001.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Market Street 003.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Market_Street_003.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Market Street 004.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Market_Street_004.jpg), -wuppertaler, CC BY 4.0
+- [High Street side of the National Hotel, Fremantle, May 2026.jpg](https://commons.wikimedia.org/wiki/File:High_Street_side_of_the_National_Hotel,_Fremantle,_May_2026.jpg), Calistemon, CC BY-SA 4.0
+- [National hotel Fremantle gn.jpg](https://commons.wikimedia.org/wiki/File:National_hotel_Fremantle_gn.jpg), Gnangcomapp, CC BY-SA 4.0
+- [National Hotel, Fremantle, 2022.jpg](https://commons.wikimedia.org/wiki/File:National_Hotel,_Fremantle,_2022.jpg), Kgbo, CC BY-SA 4.0
+- [National Hotel, Fremantle, 2026 (01).jpg](https://commons.wikimedia.org/wiki/File:National_Hotel,_Fremantle,_2026_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [National Hotel, Fremantle, Western Australia.jpg](https://commons.wikimedia.org/wiki/File:National_Hotel,_Fremantle,_Western_Australia.jpg), Nachoman-au, CC BY-SA 3.0
+- [National Hotel, Fremantle.JPG](https://commons.wikimedia.org/wiki/File:National_Hotel,_Fremantle.JPG), Gruyere, CC BY-SA 3.0
+- [Removing render at the National Hotel.jpg](https://commons.wikimedia.org/wiki/File:Removing_render_at_the_National_Hotel.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 4.0
+- [Renovations at the National Hotel, Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Renovations_at_the_National_Hotel,_Fremantle.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 4.0
+- [WTF Marlene Oostryck National Hotel.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_National_Hotel.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+
+## Orient Hotel (12)
+
+- [AUS Perth, Fremantle, Henry Street 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Henry_Street_001.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, High Street 009.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_High_Street_009.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, High Street 035.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_High_Street_035.jpg), -wuppertaler, CC BY 4.0
+- [Bar Orient, January 2026 (01).jpg](https://commons.wikimedia.org/wiki/File:Bar_Orient,_January_2026_(01).jpg), Sam Wilson, CC BY-SA 4.0
+- [Bar Orient, January 2026 (03).jpg](https://commons.wikimedia.org/wiki/File:Bar_Orient,_January_2026_(03).jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Freopedia survey 2014-05-31 Orient Hotel.JPG](https://commons.wikimedia.org/wiki/File:Freopedia_survey_2014-05-31_Orient_Hotel.JPG), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 2.5 au
+- [Orient Hotel gnangarra-7.jpg](https://commons.wikimedia.org/wiki/File:Orient_Hotel_gnangarra-7.jpg), User:Gnangarra, CC BY 2.5 au
+- [Orient Hotel, Fremantle, May 2026 02.jpg](https://commons.wikimedia.org/wiki/File:Orient_Hotel,_Fremantle,_May_2026_02.jpg), Calistemon, CC BY-SA 4.0
+- [Orient Hotel, Fremantle, May 2026 03.jpg](https://commons.wikimedia.org/wiki/File:Orient_Hotel,_Fremantle,_May_2026_03.jpg), Calistemon, CC BY-SA 4.0
+- [Orient Hotel, Fremantle, May 2026 05.jpg](https://commons.wikimedia.org/wiki/File:Orient_Hotel,_Fremantle,_May_2026_05.jpg), Calistemon, CC BY-SA 4.0
+- [Orient Hotel, Fremantle, May 2026 06.jpg](https://commons.wikimedia.org/wiki/File:Orient_Hotel,_Fremantle,_May_2026_06.jpg), Calistemon, CC BY-SA 4.0
+- [WTF Josh Bluntschli Aussie bloke.jpg](https://commons.wikimedia.org/wiki/File:WTF_Josh_Bluntschli_Aussie_bloke.jpg), Josh Bluntschli (Wiki Takes Fremantle participant), CC BY 3.0
+
+## Hotel Fremantle (8)
+
+- [AUS Perth, Fremantle, Cliff Street 013.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Cliff_Street_013.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Cliff Street 014.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Cliff_Street_014.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Cliff Street 016.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Cliff_Street_016.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, High Street 026.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_High_Street_026.jpg), -wuppertaler, CC BY 4.0
+- [Fremantle Hotel 1926.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Hotel_1926.jpg), John Henry Harvey (1855-1938), Public domain
+- [Freopedia survey 2014-05-31 Hotel Fremantle.JPG](https://commons.wikimedia.org/wiki/File:Freopedia_survey_2014-05-31_Hotel_Fremantle.JPG), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 2.5 au
+- [Hotel Fremantle, May 2026 01.jpg](https://commons.wikimedia.org/wiki/File:Hotel_Fremantle,_May_2026_01.jpg), Calistemon, CC BY-SA 4.0
+- [Hotel Fremantle, May 2026 02.jpg](https://commons.wikimedia.org/wiki/File:Hotel_Fremantle,_May_2026_02.jpg), Calistemon, CC BY-SA 4.0
+
+## Esplanade Hotel (16)
+
+- [AUS Perth, Fremantle, Esplanade Hotel 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_001.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 002.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_002.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 004.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_004.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 006.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_006.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 007.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_007.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 009.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_009.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 011.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_011.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 012.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_012.jpg), -wuppertaler, CC BY 4.0
+- [Esplanade Hotel entrance Fremantle 2013.jpg](https://commons.wikimedia.org/wiki/File:Esplanade_Hotel_entrance_Fremantle_2013.jpg), User:JarrahTree, CC BY 2.5 au
+- [Esplanade Hotel Fremantle2.jpg](https://commons.wikimedia.org/wiki/File:Esplanade_Hotel_Fremantle2.jpg), user:Moondyne, Public domain
+- [Esplanade Hotel verandah.jpg](https://commons.wikimedia.org/wiki/File:Esplanade_Hotel_verandah.jpg), Sam Wilson  (taken with LG G6), CC BY-SA 2.0
+- [Freo lumpers bench, Esplanade Hotel.jpg](https://commons.wikimedia.org/wiki/File:Freo_lumpers_bench,_Esplanade_Hotel.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Seats and front door of Esplanade Hotel, Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Seats_and_front_door_of_Esplanade_Hotel,_Fremantle.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Sofa at Esplanade Hotel Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Sofa_at_Esplanade_Hotel_Fremantle.jpg), Orderinchaos, CC BY-SA 4.0
+- [WMAU Perth Wikimania bid 2020 151118 gnangarra-12.jpg](https://commons.wikimedia.org/wiki/File:WMAU_Perth_Wikimania_bid_2020_151118_gnangarra-12.jpg), Gnangarra, CC BY 2.5 au
+- [WTF Marlene Oostryck Esplanade Hotel, new section.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Esplanade_Hotel,_new_section.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+
+## Fremantle Post Office (12)
+
+- [Fremantle Post Office 2.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Post_Office_2.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Fremantle Post Office after a storm 01.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Post_Office_after_a_storm_01.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle Post Office after a storm 02.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Post_Office_after_a_storm_02.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle Post Office after a storm 03.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Post_Office_after_a_storm_03.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle Post Office after a storm 05.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Post_Office_after_a_storm_05.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle post office hail.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_post_office_hail.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Fremantle Post Office, May 2026 01.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Post_Office,_May_2026_01.jpg), Calistemon, CC BY-SA 4.0
+- [Fremantle Post Office, May 2026 03.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Post_Office,_May_2026_03.jpg), Calistemon, CC BY-SA 4.0
+- [Freo PO (1).jpg](https://commons.wikimedia.org/wiki/File:Freo_PO_(1).jpg), Dan arndt, CC BY-SA 4.0
+- [Freo PO (2).jpg](https://commons.wikimedia.org/wiki/File:Freo_PO_(2).jpg), Dan arndt, CC BY-SA 4.0
+- [Rear loading area of Fremantle Post Office.jpg](https://commons.wikimedia.org/wiki/File:Rear_loading_area_of_Fremantle_Post_Office.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Side wall of Fremantle Post Office.jpg](https://commons.wikimedia.org/wiki/File:Side_wall_of_Fremantle_Post_Office.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+
+## Fremantle Arts Centre (15)
+
+- [AU-fremantle-artscentre.jpg](https://commons.wikimedia.org/wiki/File:AU-fremantle-artscentre.jpg), Balou46, CC BY-SA 4.0
+- [Courtyard Music at Fremantle Arts Centre.jpg](https://commons.wikimedia.org/wiki/File:Courtyard_Music_at_Fremantle_Arts_Centre.jpg), Isabel Kruger, Public domain
+- [Fremantle Arts Centre (24119851705).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Arts_Centre_(24119851705).jpg), David Stanley from Nanaimo, Canada, CC BY 2.0
+- [Fremantle Arts Centre.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Arts_Centre.jpg), user:Moondyne, Public domain
+- [FremantleArtsCenter.JPG](https://commons.wikimedia.org/wiki/File:FremantleArtsCenter.JPG), Ghostieguide, CC BY-SA 3.0
+- [FremantleArtsCentre July 2005 SMC.jpg](https://commons.wikimedia.org/wiki/File:FremantleArtsCentre_July_2005_SMC.jpg), User:SeanMack, CC BY-SA 3.0
+- [Freo Arts Centre 2010.jpg](https://commons.wikimedia.org/wiki/File:Freo_Arts_Centre_2010.jpg), JarrahTree, CC BY 2.5 au
+- [Freo Arts Centre view.jpg](https://commons.wikimedia.org/wiki/File:Freo_Arts_Centre_view.jpg), User:JarrahTree, CC BY 2.5 au
+- [FreoArtsCentre 29.jpg](https://commons.wikimedia.org/wiki/File:FreoArtsCentre_29.jpg), User:JarrahTree, CC BY 2.5 au
+- [Front of the US Navy laundry.jpg](https://commons.wikimedia.org/wiki/File:Front_of_the_US_Navy_laundry.jpg), Sam Wilson, CC BY-SA 4.0
+- [WTF Tom Wilson FAC counter with man browsing.jpg](https://commons.wikimedia.org/wiki/File:WTF_Tom_Wilson_FAC_counter_with_man_browsing.jpg), Tom Wilson, http://tmwilson.org/ (Wiki Takes Fremantle parti, CC BY 3.0
+- [WTF Tom Wilson FAC counter.jpg](https://commons.wikimedia.org/wiki/File:WTF_Tom_Wilson_FAC_counter.jpg), Tom Wilson, http://tmwilson.org/ (Wiki Takes Fremantle parti, CC BY 3.0
+- [WTF Tom Wilson FAC main gate, off-centre.jpg](https://commons.wikimedia.org/wiki/File:WTF_Tom_Wilson_FAC_main_gate,_off-centre.jpg), Tom Wilson, https://tmwilson.org/ (Wiki Takes Fremantle part, CC BY 3.0
+- [WTF Tom Wilson FAC seats in courtyard.jpg](https://commons.wikimedia.org/wiki/File:WTF_Tom_Wilson_FAC_seats_in_courtyard.jpg), Tom Wilson, http://tmwilson.org/ (Wiki Takes Fremantle parti, CC BY 3.0
+- [WTF Tom Wilson Man cleaning kitchen benchtop.jpg](https://commons.wikimedia.org/wiki/File:WTF_Tom_Wilson_Man_cleaning_kitchen_benchtop.jpg), Tom Wilson, http://tmwilson.org/ (Wiki Takes Fremantle parti, CC BY 3.0
+
+## Little Creatures (10)
+
+- [2011-11-20 1118 Little Creatures from the ferriswheel.jpg](https://commons.wikimedia.org/wiki/File:2011-11-20_1118_Little_Creatures_from_the_ferriswheel.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 2.0
+- [Beer in Australia pinhole.jpg](https://commons.wikimedia.org/wiki/File:Beer_in_Australia_pinhole.jpg), Aatu Dorochenko, CC BY-SA 4.0
+- [Fremantle WA 6160, Australia - panoramio (21).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_WA_6160,_Australia_-_panoramio_(21).jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Fremantle WA 6160, Australia - panoramio (23).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_WA_6160,_Australia_-_panoramio_(23).jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Little Creatures (33407071706).jpg](https://commons.wikimedia.org/wiki/File:Little_Creatures_(33407071706).jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 2.0
+- [Little Creatures Brewery Photo September 2010.JPG](https://commons.wikimedia.org/wiki/File:Little_Creatures_Brewery_Photo_September_2010.JPG), Agsftw, CC BY-SA 3.0
+- [Little Creatures from the water.jpg](https://commons.wikimedia.org/wiki/File:Little_Creatures_from_the_water.jpg), JarrahTree, CC BY 2.5 au
+- [Little creatures gnangarra 001.JPG](https://commons.wikimedia.org/wiki/File:Little_creatures_gnangarra_001.JPG), Gnangarra, CC BY 2.5 au
+- [WTFr Nov 2011 gnangarra-8.jpg](https://commons.wikimedia.org/wiki/File:WTFr_Nov_2011_gnangarra-8.jpg), User:Gnangarra, CC BY 2.5 au
+- [WTFr Nov 2011 gnangarra-9.jpg](https://commons.wikimedia.org/wiki/File:WTFr_Nov_2011_gnangarra-9.jpg), User:Gnangarra, CC BY 2.5 au
+
+## Cicerello's (14)
+
+- [Chowder Large, Cicerello's Fremantle, 2025 (01).jpg](https://commons.wikimedia.org/wiki/File:Chowder_Large,_Cicerello%27s_Fremantle,_2025_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Cicerello's Fremantle, 2017 (01).jpg](https://commons.wikimedia.org/wiki/File:Cicerello%27s_Fremantle,_2017_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Cicerello's Fremantle, 2026 (01).jpg](https://commons.wikimedia.org/wiki/File:Cicerello%27s_Fremantle,_2026_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Cicerello's Fremantle, 2026 (02).jpg](https://commons.wikimedia.org/wiki/File:Cicerello%27s_Fremantle,_2026_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [Cicerello's Fremantle, 2026 (03).jpg](https://commons.wikimedia.org/wiki/File:Cicerello%27s_Fremantle,_2026_(03).jpg), Bahnfrend, CC BY-SA 4.0
+- [Cicerello's Wharf. Fremantle. - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Cicerello%27s_Wharf._Fremantle._-_panoramio.jpg), grumpylumixuser, CC BY 3.0
+- [Cicerellos Fremantle (3137955304).jpg](https://commons.wikimedia.org/wiki/File:Cicerellos_Fremantle_(3137955304).jpg), Michael_Spencer from Perth, WA, Australia, CC BY 2.0
+- [Deluxe Fish & Chips, Cicerello's Fremantle, 2026 (01).jpg](https://commons.wikimedia.org/wiki/File:Deluxe_Fish_%26_Chips,_Cicerello%27s_Fremantle,_2026_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Rebuilding the boardwalk at Fishing Boat Harbour.jpg](https://commons.wikimedia.org/wiki/File:Rebuilding_the_boardwalk_at_Fishing_Boat_Harbour.jpg), Sam Wilson  (taken with LG G3), CC BY-SA 4.0
+- [WTF Marlene Oostryck Cicerellos Landing.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Cicerellos_Landing.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Cicerellos umbrellas.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Cicerellos_umbrellas.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Cicerellos.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Cicerellos.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTFr Nov 2011 gnangarra-14.jpg](https://commons.wikimedia.org/wiki/File:WTFr_Nov_2011_gnangarra-14.jpg), User:Gnangarra, CC BY 2.5 au
+- [WTFr Nov 2011 gnangarra-15.jpg](https://commons.wikimedia.org/wiki/File:WTFr_Nov_2011_gnangarra-15.jpg), User:Gnangarra, CC BY 2.5 au
+
+## Gage Roads, A Shed (24)
+
+- [Alby Crisp Lager, Gage Roads Brewing Company, WA, 01.jpg](https://commons.wikimedia.org/wiki/File:Alby_Crisp_Lager,_Gage_Roads_Brewing_Company,_WA,_01.jpg), Kgbo, CC BY-SA 4.0
+- [Alby Crisp Lager, Gage Roads Brewing Company, WA, 02.jpg](https://commons.wikimedia.org/wiki/File:Alby_Crisp_Lager,_Gage_Roads_Brewing_Company,_WA,_02.jpg), Kgbo, CC BY-SA 4.0
+- [Alby Crisp Lager, Gage Roads Brewing Company, WA, 03.jpg](https://commons.wikimedia.org/wiki/File:Alby_Crisp_Lager,_Gage_Roads_Brewing_Company,_WA,_03.jpg), Kgbo, CC BY-SA 4.0
+- [Alby Crisp Lager, Gage Roads Brewing Company, WA, 04.jpg](https://commons.wikimedia.org/wiki/File:Alby_Crisp_Lager,_Gage_Roads_Brewing_Company,_WA,_04.jpg), Kgbo, CC BY-SA 4.0
+- [Milky Lane Burger meal, Milky Lane Elizabeth Quay, 2026 (01).jpg](https://commons.wikimedia.org/wiki/File:Milky_Lane_Burger_meal,_Milky_Lane_Elizabeth_Quay,_2026_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Milky Lane Burger meal, Milky Lane Elizabeth Quay, 2026 (02).jpg](https://commons.wikimedia.org/wiki/File:Milky_Lane_Burger_meal,_Milky_Lane_Elizabeth_Quay,_2026_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [Pinky's Sunset Pink Lady Cider, Milky Lane Elizabeth Quay, 2026 (01).jpg](https://commons.wikimedia.org/wiki/File:Pinky%27s_Sunset_Pink_Lady_Cider,_Milky_Lane_Elizabeth_Quay,_2026_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [A shed, gage road gn.jpg](https://commons.wikimedia.org/wiki/File:A_shed,_gage_road_gn.jpg), Gnangcomapp, CC BY-SA 4.0
+- [AUS Perth, Fremantle, Victoria Quay 019.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Victoria_Quay_019.jpg), -wuppertaler, CC BY 4.0
+- [Eastern end of Gage Roads Freo Brewery at the A Shed, July 2024 01.jpg](https://commons.wikimedia.org/wiki/File:Eastern_end_of_Gage_Roads_Freo_Brewery_at_the_A_Shed,_July_2024_01.jpg), Calistemon, CC BY-SA 4.0
+- [Eastern end of Gage Roads Freo Brewery at the A Shed, July 2024 02.jpg](https://commons.wikimedia.org/wiki/File:Eastern_end_of_Gage_Roads_Freo_Brewery_at_the_A_Shed,_July_2024_02.jpg), Calistemon, CC BY-SA 4.0
+- [Eastern end of Gage Roads Freo Brewery at the A Shed, July 2024 03.jpg](https://commons.wikimedia.org/wiki/File:Eastern_end_of_Gage_Roads_Freo_Brewery_at_the_A_Shed,_July_2024_03.jpg), Calistemon, CC BY-SA 4.0
+- [Eastern end of Gage Roads Freo Brewery at the A Shed, July 2024 04.jpg](https://commons.wikimedia.org/wiki/File:Eastern_end_of_Gage_Roads_Freo_Brewery_at_the_A_Shed,_July_2024_04.jpg), Calistemon, CC BY-SA 4.0
+- [Eastern end of Gage Roads Freo Brewery at the A Shed, November 2024.jpg](https://commons.wikimedia.org/wiki/File:Eastern_end_of_Gage_Roads_Freo_Brewery_at_the_A_Shed,_November_2024.jpg), Calistemon, CC BY-SA 4.0
+- [Fish & Chips, Gage Roads Freo, 2026 (01).jpg](https://commons.wikimedia.org/wiki/File:Fish_%26_Chips,_Gage_Roads_Freo,_2026_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Fish & Chips, Gage Roads Freo, 2026 (02).jpg](https://commons.wikimedia.org/wiki/File:Fish_%26_Chips,_Gage_Roads_Freo,_2026_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [Gage Roads Brewing Company, Victoria Quay, Fremantle, WA, 2022, 01.jpg](https://commons.wikimedia.org/wiki/File:Gage_Roads_Brewing_Company,_Victoria_Quay,_Fremantle,_WA,_2022,_01.jpg), Kgbo, CC BY-SA 4.0
+- [Gage Roads Brewing Company, Victoria Quay, Fremantle, WA, 2022, 02.jpg](https://commons.wikimedia.org/wiki/File:Gage_Roads_Brewing_Company,_Victoria_Quay,_Fremantle,_WA,_2022,_02.jpg), Kgbo, CC BY-SA 4.0
+- [Gage Roads Brewing Company, Victoria Quay, Fremantle, WA, 2022, 03.jpg](https://commons.wikimedia.org/wiki/File:Gage_Roads_Brewing_Company,_Victoria_Quay,_Fremantle,_WA,_2022,_03.jpg), Kgbo, CC BY-SA 4.0
+- [Gage Roads Huey Coastal Lager, Gage Roads Freo, 2026 (01).jpg](https://commons.wikimedia.org/wiki/File:Gage_Roads_Huey_Coastal_Lager,_Gage_Roads_Freo,_2026_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Gage Roads Huey Coastal Lager, Gage Roads Freo, 2026 (02).jpg](https://commons.wikimedia.org/wiki/File:Gage_Roads_Huey_Coastal_Lager,_Gage_Roads_Freo,_2026_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [Gage Roads playground and tables.jpg](https://commons.wikimedia.org/wiki/File:Gage_Roads_playground_and_tables.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Gage Roads, A Shed, Fremantle, January 2022 01.jpg](https://commons.wikimedia.org/wiki/File:Gage_Roads,_A_Shed,_Fremantle,_January_2022_01.jpg), Calistemon, CC BY-SA 4.0
+- [Gage Roads, A Shed, Fremantle, January 2022 02.jpg](https://commons.wikimedia.org/wiki/File:Gage_Roads,_A_Shed,_Fremantle,_January_2022_02.jpg), Calistemon, CC BY-SA 4.0
+
+## Port Beach and Leighton Beach
+
+Commons has almost nothing usable here, so `3d/portbeach.js` was shaped by looking at photographs and aerial views on the web. None are copied into this repository. Footprints and paths are from OpenStreetMap.
+
+- Coast: beachfront, garden entrance and aerial photographs from Coast (coastportbeach.com), Function Rooms Perth and the City of Fremantle
+- Alchemy Saunas: photographs from alchemysaunas.com.au and Perth is OK
+- Port Beach toilets and change rooms: City of Fremantle photographs of the renovation
+- Fremantle Surf Life Saving Club: club photographs (fremantlesurfclub.com.au) and Bib & Tucker's
+- Orange Box and Leighton change rooms: Visit Fremantle and visitor photographs
+- Layout of all sites: Google Maps aerial and 3D views
+
+Estimated, because no clear photograph was found: walls and colours of the surf club's Port Beach annexe, the long sides of the Port Beach toilet block, and all heights.
