@@ -1,7 +1,7 @@
 ---
 title: Wheels now turn when vehicles do
 date: 2026-12-29
-time: 17:40
+time: 17:49
 type: feature
 category: Roads & Traffic
 summary: Cars, buses, trucks, straddle carriers and trains now point their wheels the way they are going when they turn a corner.
@@ -9,6 +9,8 @@ image: /blog/img/steering-wheels/ute.jpg
 ---
 
 Until now every vehicle went round corners with its wheels pointing straight ahead. The wheels now turn with the vehicle.
+
+![A car, then a bus, steering round a corner](/blog/img/steering-wheels/turning.mp4)
 
 ![A ute turning a corner with its front wheels steered into the bend](/blog/img/steering-wheels/ute.jpg)
 
