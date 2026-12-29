@@ -35,7 +35,7 @@ export function makeDirector({TAN,GY,heights,roadPos}){
   const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let on=store('freoportAuto')?store('freoportAuto')==='1':!calm,held=on?null:'harbour',key=null;const every=15;
-  let shot=null,t=0,turn=0,idle=null,from=null,ft=0,fade=0,first=true,last=[],H0=null,mine=false,up=null;
+  let shot=null,t=0,turn=0,idle=null,from=null,free=null,fade=0,first=true,last=[],H0=null,mine=false,up=null;
 
   /* ---------- what stands in the way: a height grid of everything fixed, read once from above ---------- */
   const top=(x,y)=>{const g=H0;if(!g)return 0;const i=Math.floor((x-g.x0)/g.c),j=Math.floor((y-g.y0)/g.c);return i<0||j<0||i>=g.nx||j>=g.ny?0:g.h[j*g.nx+i];};
@@ -44,6 +44,57 @@ export function makeDirector({TAN,GY,heights,roadPos}){
     const X=q.x+dx*d,Y=q.y+dy*d,h=h0+dh*d;for(const[a,b]of[[0,0],[7,0],[-7,0],[0,7],[0,-7]])if(top(X+a,Y+b)>h-2.5)return false;return h>GY+1.5;};
   // lowest pitch, from the one asked for upwards, that sees the subject
   const see=(q,yaw,p,d,skip)=>{for(let a=p;a<=1;a+=.07)if(clear(q,yaw,a,d,skip))return a;return Math.max(p,.85);}; // nothing clear: settle at a high three-quarter view
+
+  /* ---------- flights: from one view to the next the camera climbs over whatever is in between and comes down on the far side, never through it ---------- */
+  const TOPS={cont:44,veh:46,cruise:55,gen:39,bulk:39,sail:40}; // height of the masts above the water
+  const lifted=c=>{const d=H/(2*TAN*S0*c.z),a=GY+Math.min(16,d*.09)*(1-Math.sin(c.pitch));return c.hk?a+(c.h-a)*c.hk:a;};
+  const eyeOf=c=>{const d=H/(2*TAN*S0*c.z),f=Math.PI/4+c.yaw,k=Math.cos(c.pitch)*d;return{x:c.x+Math.sin(f)*k,y:c.y+Math.cos(f)*k,h:Math.max(3.2,lifted(c)+Math.sin(c.pitch)*d),yaw:c.yaw,pitch:c.pitch,d,fov:c.fov||LENS};};
+  const camAt=(E)=>{const f=Math.PI/4+E.yaw,k=Math.cos(E.pitch)*E.d;return{x:E.x-Math.sin(f)*k,y:E.y-Math.cos(f)*k,z:H/(2*TAN*S0*E.d),yaw:E.yaw,pitch:E.pitch,h:E.h-Math.sin(E.pitch)*E.d,fov:E.fov};};
+  const atCrane=(x,y)=>y>QN-52&&y<QN+56&&cranes.some(c=>Math.abs(x-c.cx)<18);
+  // fixed things only: the cranes are in the grid as they stood at the start, so they are left out here and added below as they stand now
+  const solid=(x,y)=>{const v=top(x,y);return v>32&&atCrane(x,y)?16:v;};
+  // everything that moves, where it is now and where it will be after T seconds: {x, y, cos, sin, half length, half width, top}
+  function hulls(T){const B=[],add=(x,y,a,l,w,top,v=0)=>{const c=Math.cos(a||0),s=Math.sin(a||0),k=v*T*simSpeed;B.push({x,y,c,s,l:l/2,w:w/2,top});if(Math.abs(k)>2)B.push({x:x+c*k,y:y+s*k,c,s,l:l/2,w:w/2,top});};
+    for(const s of[...ships,...anchored])add(s.x,s.y,s.a,s.len,s.wid,TOPS[s.kind||(s.d&&s.d.kind)]||46,s.v||0);
+    for(const s of ships)if(s.near||s.call||(under(s)&&Math.abs(Math.sin(s.a||0))>.05))add(s.x,s.y,0,s.len+20,s.len+20,TOPS[s.d.kind]||46); // swinging round or moving sideways: keep clear of the whole circle
+    for(const f of ferries)if(f.vis)add(f.x,f.y,f.a,f.len,f.wid||10,13,f.state==='under way'?6:0);
+    for(const k of tugs)add(k.x,k.y,k.a,30,12,19,Math.hypot(k.vx||0,k.vy||0));for(const b of boats)add(b.x,b.y,b.a,b.len,b.len*.35,9,b.v||0);for(const m of movers)add(m.x,m.y,m.a,10,6,17,4);
+    for(const c of cranes){add(c.cx,QN-22,0,26,52,GY+66);add(c.cx,QN+7,0,14,24,GY+95);if(c.raise<.98)add(c.cx,QN+27,0,14,60,GY+44+52*Math.sin(c.raise*1.34));} // a boom may go up or down during the flight, so allow for both
+    return B;}
+  const boxTop=(B,x,y,r)=>{let m=0;for(const b of B){if(b.top<=m)continue;const X=x-b.x,Y=y-b.y;if(Math.abs(X*b.c+Y*b.s)<b.l+r&&Math.abs(Y*b.c-X*b.s)<b.w+r)m=b.top;}return m;};
+  const tallest=(B,x,y,r)=>{let m=boxTop(B,x,y,r);for(let a=-r;a<=r;a+=Math.min(4,r))for(let b=-r;b<=r;b+=Math.min(4,r)){const v=solid(x+a,y+b);if(v>m)m=v;}return m;};
+  // under a lowered crane boom: the nearest spot to one side with open sky above
+  function openSky(E){for(const c of cranes)if(E.y>QN-4&&E.y<QN+58&&Math.abs(E.x-c.cx)<11&&E.h<GY+42)return{x:c.cx+(E.x<c.cx?-11.5:11.5),y:E.y,h:E.h};return null;}
+  // the way from eye A to eye B: a line pulled tight over everything in between, then rounded off. Gives points an equal distance apart
+  function route(A,B,T){const all=hulls(T),a=openSky(A)||A,b=openSky(B)||B,L=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(2,Math.min(1200,Math.ceil(L/2.5))),N=[],px=i=>a.x+(b.x-a.x)*i/n,py=i=>a.y+(b.y-a.y)*i/n;
+    for(let i=0;i<=n;i++){const e=Math.min(i,n-i)/n*L;N.push(i===0?a.h:i===n?b.h:tallest(all,px(i),py(i),Math.min(9,3+e*.12))+Math.min(12,2+e*.25));}
+    const M=260,line=()=>{const top=[];for(let i=0;i<=n;i++){while(top.length>1){const p=top[top.length-2],q=top[top.length-1];if((N[q]-N[p])*(i-p)<=(N[i]-N[p])*(q-p))top.pop();else break;}top.push(i);}
+      const P=top.map(i=>[px(i),py(i),N[i]]);if(a!==A)P.unshift([A.x,A.y,A.h]);if(b!==B)P.push([B.x,B.y,B.h]);
+      const S=[0];for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]));const len=S[S.length-1],R=[];let j=0;
+      for(let i=0;i<=M;i++){const s=len*i/M;while(j<P.length-2&&S[j+1]<s)j++;const u=S[j+1]>S[j]?(s-S[j])/(S[j+1]-S[j]):0;R.push([0,1,2].map(k=>mix(P[j][k],P[j+1][k],Math.min(1,u))));}return{R,len};};
+    const round=R=>{for(let pass=0;pass<2;pass++){const C=[[0,0,0]];R.forEach((p,i)=>C.push(p.map((v,k)=>C[i][k]+v)));R=R.map((p,i)=>{const w=Math.min(i,M-i,16);return p.map((v,k)=>(C[i+w+1][k]-C[i-w][k])/(2*w+1));});}return R;};
+    let out,len;for(let go=0;go<5;go++){const l=line();len=l.len;out=round(l.R);let bad=0; // rounding cuts corners: where that brings it too low, pull the line up there and try again
+      for(let i=1;i<M;i++){const p=out[i],k=L>1?((p[0]-a.x)*(b.x-a.x)+(p[1]-a.y)*(b.y-a.y))/L/L*n:0,q=Math.round(k);if(q<1||q>n-1)continue;const e=Math.min(q,n-q)/n*L,z=tallest(all,p[0],p[1],Math.min(5,2+e*.1))+Math.min(6,1+e*.12)-p[2];if(z>0){bad++;for(let j=Math.max(1,q-3);j<=Math.min(n-1,q+3);j++)N[j]=Math.max(N[j],p[2]+z+4+go*4);}}
+      for(const f of AIR)for(let i=4;i<M-4;i+=2){let u=i/M;for(let c=0;c<4;c++)u-=(sm(u)-i/M)/Math.max(.2,6*u*(1-u));const k=f.v*simSpeed*u*T,p=out[i];if(Math.hypot(p[0]-f.x-Math.cos(f.a)*k,p[1]-f.y-Math.sin(f.a)*k,p[2]-f.z-GY)<30&&L>1){bad++;const q=Math.round(((p[0]-a.x)*(b.x-a.x)+(p[1]-a.y)*(b.y-a.y))/L/L*n);if(q>0&&q<n)N[q]=Math.max(N[q],f.z+GY+45);}}
+      if(!bad)break;if(go===4)out=line().R;}
+    return{R:out,len,M};}
+  // a view from a wheelhouse, or from inside something, is entered and left through a moment of dark: the flight itself starts and ends just outside
+  const outside=(E,s)=>{const d=s&&s.door&&s.door();if(d)return{...E,...d};const v=s&&s.eye?0:solid(E.x,E.y);return v>E.h?{...E,h:v+8}:E;};
+  const spot=s=>{if(!s||s.path||s.wide)return null;const q=s.at(0);return q&&isFinite(q.x)?[q.x,q.y]:null;};
+  function depart(prev,least){return{A:eyeOf(cam),prev:from?null:prev,least};}
+  function lay(F,to,s,v){const A0=F.A,B0=eyeOf({...to,hk:1}),A=outside(A0,F.prev),B={...outside(B0,s)},far=Math.hypot(B.x-A.x,B.y-A.y,B.h-A.h),T=Math.max(F.least,Math.min(4.6,1.5+far/520));
+    const off=[B.x-B0.x,B.y-B0.y,B.h-B0.h];if(v){B.x+=v[0]*T;B.y+=v[1]*T;}
+    const w=route(A,B,T);Object.assign(F,w,{A,B,off,T:Math.max(F.least,Math.min(4.8,1.4+w.len/560)),t:0,p0:spot(F.prev),dark:off.some(o=>o!==0)});if(A!==A0)fade=1;}
+  // where the camera is on its way: null once it has arrived
+  function along(F,to,s,dt){if(!F.R)lay(F,to,s,s.v0);F.t+=dt;const u=F.t/F.T;if(u>=1){if(F.dark)fade=1;return null;}
+    const e=sm(u),i=Math.min(F.M-1,Math.floor(e*F.M)),k=e*F.M-i,p=[0,1,2].map(j=>mix(F.R[i][j],F.R[i+1][j],k)),N=eyeOf({...to,hk:1}),q=F.p0&&spot(F.prev),bs=Math.sin(Math.PI*e);
+    const g=e*e;p[0]+=(N.x+F.off[0]-F.B.x)*g;p[1]+=(N.y+F.off[1]-F.B.y)*g;p[2]+=(N.h+F.off[2]-F.B.h)*g;if(q){p[0]+=(q[0]-F.p0[0])*(1-e);p[1]+=(q[1]-F.p0[1])*(1-e);} // the views at both ends may be moving
+    const climb=Math.max(0,p[2]-mix(F.A.h,F.B.h,e)),pitch=mix(F.A.pitch,N.pitch,e)+Math.min(.5,.1+climb/200)*bs,geo=F.A.d*Math.pow(N.d/F.A.d,e);
+    if(F.dark)fade=Math.max(fade,1-(F.T-F.t)/.35);
+    return camAt({x:p[0],y:p[1],h:p[2],yaw:F.A.yaw+wrap(N.yaw-F.A.yaw)*e,pitch,d:mix(geo,Math.min(geo,Math.max(40,(p[2]-GY)/Math.max(.3,Math.sin(pitch)))),Math.min(1,5*e*(1-e))),fov:mix(F.A.fov,N.fov,e)});}
+  const put=to=>{cam.x=to.x;cam.y=to.y;cam.z=to.z;cam.yaw=wrap(to.yaw);cam.pitch=to.pitch;cam.h=to.h;cam.hk=1;cam.fov=to.fov;};
+  // taken over in mid-flight: stay exactly there, turning about the ground ahead
+  function level(){const E=eyeOf(cam);if(E.pitch>.12&&E.h>GY+12){E.d=(E.h-GY-6)/Math.sin(E.pitch);put(camAt(E));}}
 
   /* ---------- shots ---------- */
   const fit=size=>size/2/TAN/Math.min(1,Math.max(.6,W/H))*1.22;
@@ -155,15 +206,15 @@ export function makeDirector({TAN,GY,heights,roadPos}){
   // eye positions match the wheelhouses in vessels.js: [metres forward of midships, height above the water, metres to starboard]
   const HELM={tug:[2.2,10.3,0],pilot:[-.15,3.75,0]};
   function deck(v){const P=v.pilot,[X,Y,Z]=HELM[P?'pilot':'tug'];
-    return eyes({name:craftName(v),title:()=>craftName(v),note:'On board',id:P?'pilotdeck':'tugdeck',aboard:v,reach:16},-1.1,()=>{const a=v.a,c=Math.cos(a),n=Math.sin(a),s=!P&&v.b.ship;let b=0,e=P?-.06:-.1;
+    return eyes({name:craftName(v),title:()=>craftName(v),note:'On board',id:P?'pilotdeck':'tugdeck',aboard:v,reach:16,door:()=>{const c=Math.cos(v.a),n=Math.sin(v.a),f=X+(P?4:5);return{x:v.x+f*c,y:v.y+f*n,h:Y+.5+(v.hv||0)};}},-1.1,()=>{const a=v.a,c=Math.cos(a),n=Math.sin(a),s=!P&&v.b.ship;let b=0,e=P?-.06:-.1;
       if(!P){if(v.line){b=wrap(Math.atan2(v.line[1]-v.y,v.line[0]-v.x)-a);e=-.02;}else if(v.ph==='round')e=.04;else if(v.ph==='escort'&&s)b=wrap(Math.atan2(s.y-v.y,s.x-v.x)-a)*.45;} // watch the line, or the ship she is minding
       return{x:v.x+X*c-Z*n,y:v.y+X*n+Z*c,h:Y-GY+(v.hv||0),head:a,a:b,e};});}
   function craft(id){const v=id[0]==='t'?tugNow():pilotBoat();key={s:v};return id.endsWith('deck')?deck(v):around(v,cam.yaw);}
   // round and round the museum, a lap every 80 seconds
   function museum(){const l=LANDMARKS.find(v=>v[0]==='WA Maritime Museum'),q={x:l[1],y:l[2],h:l[3]},y0=cam.yaw;return{name:'WA Maritime Museum',note:'Orbit',at:()=>q,size:l[4]*1.1,skip:l[4]*.55,p0:l[5]*D,p1:l[5]*D,k0:1,k1:1,o0:y0,o1:y0,spin:calm?0:TAU/80,spun:0};}
   function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
-  function hold(id){drop();on=false;idle=null;fly=null;held=id;key=/^(ship|dock|bridge|tug|pilot)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='museum'?museum():/^(tug|pilot)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=null;shot.hold=q;
-    if(calm){from=null;fade=1;}else{from={...cam,h:cam.hk?cam.h:null};ft=0;fade=0;}show();}
+  function hold(id){drop();const was=shot;on=false;idle=null;fly=free=null;held=id;key=/^(ship|dock|bridge|tug|pilot)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='museum'?museum():/^(tug|pilot)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=null;shot.hold=q;
+    if(calm){from=null;fade=1;}else{from=depart(was,1.5);fade=0;}show();}
 
   /* ---------- running order ---------- */
   const ORDER=['roam','ship','land','veh','roam','land','ship','veh'],MAKE={roam,ship,land,veh:vehicle};
@@ -177,9 +228,8 @@ export function makeDirector({TAN,GY,heights,roadPos}){
   function ahead(){while(hi<hist.length-1){const s=hist[++hi];if(alive(s))return fresh(s);}const s=plan();hist.push(s);if(hist.length>40)hist.shift();hi=hist.length-1;return s;}
   function drop(){if(up){up=null;hi--;}} // the next view is lined up just before it is needed: put it back
   function back(){drop();let k=hi-1;while(k>=0&&!alive(hist[k]))k--;if(k>=0)hi=k;if(hi<0||!alive(hist[hi]))return ahead();return fresh(hist[hi]);}
-  function begin(to){if(to)up=null;const s=to||up||ahead(),q=s.at(0),was=shot;up=null;shot=s;t=0;s.head=q?q.a||0:0;s.pitch=null;s.hold=null;
-    const k=pose(s,q||{x:0,y:0,h:0},0,s.head);from=null;
-    if(!was||!isCut(s)){from={...cam,h:cam.hk?cam.h:null};ft=0;fade=0;}else fade=1; // near by: fly there; further off: dip to dark and cut
+  function begin(to,asked){if(to)up=null;const s=to||up||ahead(),q=s.at(0),was=shot;up=null;shot=s;t=0;s.head=q?q.a||0:0;s.pitch=null;s.hold=null;
+    if(asked&&!calm||!was||!isCut(s)){from=depart(was,2.4);fade=0;}else{from=null;fade=1;} // near by, or asked for with next or previous: fly there; on the tour's own changes further off: dip to dark and cut
     show();}
   function apply(dt){
     const s=shot,u=held?0:Math.min(1,t/every);let q=s.at(u);if(!q||!isFinite(q.x)){if(s.hold&&t<every-.4&&!s.gone){s.gone=true;t=every-.4;}q=s.hold;if(!q){begin();return;}}s.hold=q;
@@ -189,17 +239,17 @@ export function makeDirector({TAN,GY,heights,roadPos}){
     let p=s.fixed?k.p:see(q,k.yaw,k.p,d,s.skip);if(s.follow&&q.v)p=Math.max(p,see({x:q.x+Math.cos(q.a)*q.v,y:q.y+Math.sin(q.a)*q.v,h:q.h},k.yaw,k.p,d,s.skip));
     s.pitch=s.pitch===null||s.eye?p:s.pitch+(p-s.pitch)*(1-Math.exp(-dt/(p>s.pitch?.45:1.6)));
     const to={x:q.x,y:q.y,z:H/(2*TAN*S0*d),yaw:k.yaw,pitch:s.pitch,h:GY+q.h,fov:s.eye?s.lens():LENS};
-    if(from){ft+=dt/(held?1.5:2.4);if(ft>=1)from=null;else{const e=sm(ft),b=Math.sin(Math.PI*e),h0=from.h===null?GY+Math.min(16,H/(2*TAN*S0*from.z)*.09)*(1-Math.sin(from.pitch)):from.h;
-      to.x=mix(from.x,to.x,e);to.y=mix(from.y,to.y,e);to.z=from.z*Math.pow(to.z/from.z,e)*(1-.3*b);to.yaw=from.yaw+wrap(to.yaw-from.yaw)*e;to.pitch=mix(from.pitch,to.pitch,e)+.12*b;to.h=mix(h0,to.h,e);to.fov=mix(from.fov||LENS,to.fov,e);}}
-    cam.x=to.x;cam.y=to.y;cam.z=to.z;cam.yaw=wrap(to.yaw);cam.pitch=to.pitch;cam.h=to.h;cam.hk=1;cam.fov=to.fov;}
+    if(from){if(!from.R)s.v0=!s.eye&&q.v?[Math.cos(q.a)*q.v,Math.sin(q.a)*q.v]:null;const w=along(from,to,s,dt);if(w)return put(w);from=null;}
+    put(to);}
 
   /* ---------- handing over ---------- */
-  function start(to){drop();on=true;held=key=null;idle=null;shot=null;fly=null;begin(to);show();}
-  function stop(wait){drop();on=false;held=key=shot=from=null;fade=0;idle=wait?60:null;show();} // after a touch the auto camera takes over again once left alone for a minute; after a chosen view it waits to be asked
+  function start(to,asked){drop();on=true;held=key=null;idle=null;fly=free=null;begin(to,asked);show();}
+  function stop(wait){drop();if(from||free)level();free=null;on=false;held=key=shot=from=null;fade=0;idle=wait?60:null;show();} // after a touch the auto camera takes over again once left alone for a minute; after a chosen view it waits to be asked
   const flyRaw=window.flyTo,fitRaw=window.fit;
-  window.flyTo=(...a)=>{stop(false);flyRaw(...a);};window.fit=()=>{if(!mine)stop(false);fitRaw();};
+  window.flyTo=(x,y,z,yaw,p)=>{const was=shot;stop(false);if(calm){flyRaw(x,y,z,yaw,p);return;} // places chosen from the menu
+    const c={x,y,z:yaw===undefined?z*1.9:z,yaw:yaw===undefined?cam.yaw:yaw,pitch:p===undefined?Math.max(.2,Math.min(cam.pitch,26*D)):p,fov:LENS},d=H/(2*TAN*S0*c.z);c.pitch=see({x,y,h:lifted(c)-GY},c.yaw,c.pitch,d,40);c.h=lifted(c);free={F:depart(was,1.5),to:c};};window.fit=()=>{if(!mine)stop(false);fitRaw();};
   const eye=()=>held&&shot&&shot.eye; // on the wharf the visitor turns their head instead of moving the camera
-  const touch=()=>{if(eye())return;if(on&&shot&&shot.id){key={s:shot.aboard};hold(shot.id);return;} // on board during the tour: stay there and look around
+  const touch=()=>{if(free){free=null;level();}if(eye())return;if(on&&shot&&shot.id){key={s:shot.aboard};hold(shot.id);return;} // on board during the tour: stay there and look around
     if(on||idle!==null)stop(true);else if(held)stop(false);};
   // a tap or left click moves on to the next view; a drag or a second finger takes over the camera
   let px=0,py=0,tap=0;cv.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;tap=e.button===0&&!ptrs.size&&!e.shiftKey&&!e.ctrlKey?performance.now():0;if(ptrs.size)touch();},true);
@@ -216,7 +266,7 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   const PAUSE='<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>',PLAY='<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>';
   // the player: previous, play or pause, next. On a preset view it steps along the row; otherwise it steps through the auto camera's tour, starting it if need be
   const bar=document.getElementById('camPlay'),pp=bar.querySelector('.go');
-  const step=n=>{if(held){const i=PRESETS.findIndex(v=>v[0]===held),v=PRESETS[(i+n+PRESETS.length)%PRESETS.length];btn[v[0]].click();}else{const s=n<0?back():undefined;if(on)begin(s);else start(s);}};
+  const step=n=>{if(held){const i=PRESETS.findIndex(v=>v[0]===held),v=PRESETS[(i+n+PRESETS.length)%PRESETS.length];btn[v[0]].click();}else{const s=n<0?back():undefined;if(on)begin(s,true);else start(s,true);}};
   bar.querySelector('.pv').onclick=()=>step(-1);bar.querySelector('.nx').onclick=()=>step(1);
   pp.onclick=()=>{if(on){stop(false);store('freoportAuto','0');}else{store('freoportAuto','1');start();}};
   function add(id,label,go){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{go();b.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'});};btn[id]=b;row.appendChild(b);}
@@ -227,14 +277,16 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   show();
 
   let was=performance.now(),ready=0;
-  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,see,LANDMARKS,ROUTES,
+  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},get flight(){return from||(free&&free.F);},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,see,LANDMARKS,ROUTES,
     // for screenshots and checks: hold one view at a point u (0 to 1) of its run
     pose(s,u){on=true;held=null;shot=s;from=null;fade=0;t=u*every;const q=s.at(u);s.head=q.a||0;s.pitch=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
     tick(){const now=performance.now(),dt=Math.min(.25,(now-was)/1000);was=now;if(ready<2){if(++ready===2)H0=heights();return;}
       if(held){if(!shot||(held==='ship'||held==='bridge')&&(target()!==key.s||stage(key.s)!==key.g))hold(held);if((held==='tug'||held==='tugdeck')&&tugNow()!==key.s)hold(held);if(held==='dock'){const s=worker();if(s!==key.s)hold(held);else if(s&&s.mode!==key.g){key.g=s.mode;shot.name=job(s);show();}}apply(dt);fade=Math.max(0,fade-dt/.45);return;}
+      if(!on&&free){const w=along(free.F,free.to,{},dt);put(w||free.to);if(!w)free=null;fade=Math.max(0,fade-dt/.45);return;}
       if(!on){if(cam.hk){cam.hk*=Math.exp(-dt/.35);if(cam.hk<.004)cam.hk=0;}const m=1-Math.exp(-dt/.35);if(cam.fov)cam.fov=Math.abs(cam.fov-LENS)<.05?0:mix(cam.fov,LENS,m);if(!fly&&cam.pitch<.1)cam.pitch=mix(cam.pitch,.12,m);
         if(idle!==null&&!ptrs.size&&(idle-=dt)<=0)start();return;}
-      if(!shot)begin();t+=dt;if(t>=every)begin();
+      if(!shot)begin();if(!from)t+=dt; // a view's time starts once the camera has arrived
+      if(t>=every)begin();
       const l=every-t;if(l<.35&&!up)up=ahead();apply(dt);
       fade=up&&isCut(up)?Math.max(fade,1-Math.max(0,l)/.35):Math.max(0,fade-dt/.45);
     }};

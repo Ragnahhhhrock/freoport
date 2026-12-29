@@ -9,7 +9,7 @@ import {makeVessels} from './vessels.js?v=10';
 import {makeRailway} from './railway.js?v=6';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=1';
-import {makeDirector} from './director.js?v=9';
+import {makeDirector} from './director.js?v=10';
 import {makePeople} from './people.js?v=1';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
