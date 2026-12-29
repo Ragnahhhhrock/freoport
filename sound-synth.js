@@ -34,6 +34,10 @@ const LOOP={
   emu(){const n=4*SR,x=level(filt(noise(n),'bp',380,.6),.2,9);return mixIn(x,tone(n,[[330,1],[660,.6],[995,.4],[1490,.22]]),.06);},
   // wheels over rail joints: each bogie knocks twice, two bogies a car, with the roar of steel on steel between
   wheels(){const n=3*SR,x=new Float32Array(n),M=[[118,.03,1],[290,.02,.8],[760,.012,.6],[1900,.007,.4],[3150,.005,.22]];for(let c=0;c<3;c++)for(const[o,a]of[[0,1],[.115,.85],[.42,.95],[.535,.8]])knock(x,Math.floor((c+o)*SR+R()*90),M,a*(.85+R()*.3),true);level(x,.2,2.2);return mixIn(x,level(filt(noise(n),'bp',520,.5),.2,9),.32);},
+  // light aircraft: a flat four and a two-blade propeller, both at about 80 beats a second
+  prop(){const x=engine(5,80,4,[[82,.012,1],[165,.01,1],[331,.007,.75],[660,.004,.45],[1240,.002,.25]],.16,.3,900),n=x.length;for(let i=0;i<n;i++)x[i]*=.88+.12*Math.sin(TAU*3*i/n);return x;},
+  // helicopter: blade slap over turbine whine
+  heli(){const n=4*SR,x=new Float32Array(n),N=4*20;for(let k=0;k<N;k++)knock(x,Math.floor(k*n/N),[[46,.02,1],[92,.018,1],[185,.013,.75],[390,.007,.45]],k%4?.92:1.06,true);level(x,.2,9);const h=level(filt(noise(n),'bp',700,.5),.2,9);for(let i=0;i<n;i++)h[i]*=.4+.6*Math.pow(.5+.5*Math.sin(TAU*N*i/n),2);mixIn(x,h,.45);return mixIn(x,tone(n,[[1460,1],[2190,.5],[2920,.3]]),.018);},
   crane(){const n=3*SR,x=tone(n,[[98,1],[196,.7],[392,.45],[588,.3],[1180,.12]]);level(x,.2);return mixIn(x,level(filt(noise(n),'bp',1100,.8),.2,9),.35);},
   // the whole terminal heard from a distance: dozens of engines, fans and generators, with steel ringing somewhere in it
   yard(){const n=9*SR,x=level(filt(noise(n),'lp',210,.7),.2,9);mixIn(x,level(filt(noise(n),'bp',560,.5),.2,9),.5);

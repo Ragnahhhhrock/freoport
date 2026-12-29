@@ -250,6 +250,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 <script src="/buses.js"></script>
 <script src="/observed.js"></script>
 <script src="/ferries.js?v=2"></script>
+<script src="/aircraft.js?v=1"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('main'),sc=document.getElementById('scrim'),x=document.getElementById('menuClose'),k='freoportMenu',mq=matchMedia('(max-width:600px)'),open;
 function stored(){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -1962,7 +1963,7 @@ function step(dt){
   berths.forEach(b=>{if(b.sched)return;if(!b.ship){b.timer-=dt;if(b.timer<=0&&(chanBusy()||yachtDue()||!spawnShip(b,false)))b.timer=chanBusy()?1:6;}});
   // STS Leeuwin II follows the published schedule: sail out when a voyage or day sail starts, come back alongside when it ends
   berths.filter(b=>b.sched).forEach(b=>{if(!b.ship&&leeuwinAt(vNow()).here&&!chanBusy()&&ferriesClear(55,120,yachtTrack))spawnLeeuwin(b,false);});
-  updateShips(dt);updateTugs(dt);updateBoats(dt);updateFerries(dt);
+  updateShips(dt);updateTugs(dt);updateBoats(dt);updateFerries(dt);updateAir(dt);
   // cranes
   cranes.forEach(c=>{
     const s=c.b.ship,act=s&&s.state==='work'&&!s.call&&s.d.kind==='cont';
@@ -2437,15 +2438,16 @@ function draw(t){
   add(3,depth(-972,-145),()=>drawLight(-972,-145,'#2f8f55','#257244','green',true));
   [[RAILB,drawRailBridge],[WALY,drawTrafficBridge],[STIR,drawStirlingBridge]].forEach(([g,fn])=>{const cx=(g.S[0]+g.N[0])/2,cy=(g.S[1]+g.N[1])/2;if(inV({x0:cx-160,x1:cx+160,y0:cy-160,y1:cy+160},VIS))add(3,depth(cx,cy),fn);});
   if(typeof LMK3D!=='undefined')LMK3D.dyn(add,t);
-  add(3,depth(-530,254),drawSub);ferries.forEach(f=>{if(f.vis)add(f.y<-440&&f.x<-700?1:2,depth(f.x,f.y),()=>drawFerry(f));});add(3,depth(-93,340),drawLanding);add(1,depth(...npXY(-22,-20)),drawNorthport);
+  add(1,depth(HELIPAD.x,HELIPAD.y),drawPad);add(3,depth(-530,254),drawSub);ferries.forEach(f=>{if(f.vis)add(f.y<-440&&f.x<-700?1:2,depth(f.x,f.y),()=>drawFerry(f));});add(3,depth(-93,340),drawLanding);add(1,depth(...npXY(-22,-20)),drawNorthport);
   addPTrains(add);
   (sgn>0?[1,2,3]:[3,2,1]).forEach(L=>{if(L!==2)blit(C[L]);items.filter(i=>i.l===L).sort((a,b)=>a.k-b.k).forEach(i=>i.f());});
+  drawAir(t);
   // cloud shadows
   if(env.dirS>.03||env.cloud>.2){
     const al=.2*env.cloud*(.35+.65*env.dirS)*env.day;
     if(al>.01)cloudBlobs.forEach(c=>{const q=P(c.x,c.y,0),r=c.r*cam.z*1.22;ctx.save();ctx.translate(q[0],q[1]);ctx.scale(1,VW.sp);const g=ctx.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba(0,0,0,'+al.toFixed(3)+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(-r,-r,2*r,2*r);ctx.restore();});
   }
-  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);
+  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);AIR.forEach(labelAir);
   if(cam.z>.45)pTrains().forEach(q=>labelTrain(q));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',700,-980,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
@@ -2629,7 +2631,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script src="/landmarks.js"></script>
-<script src="/sound.js?v=1"></script>
+<script src="/sound.js?v=2"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');

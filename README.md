@@ -102,3 +102,10 @@ No two moving things may overlap, in either view.
 - Terminals work in rushes (`rush`), scaled by how many of the berth's cranes are working.
 - Off until the visitor presses the button (N key); the choice is kept in `localStorage` as `fpSfx`.
 - After changing either file, raise its `?v=` number (in `map/index.html` for `sound.js`, in `sound.js` for `sound-synth.js`).
+
+## Aircraft
+
+- `aircraft.js` (shared by both views) flies the lifesaver helicopter and the light aircraft; `3d/aircraft.js` builds their bodies and the Rous Head pad. The map view draws its own simple shapes.
+- Each route has its own height, at least 25 m from any other, and carries one aircraft at a time, so none can meet. Keep to that when adding a route to `R`.
+- Published: heliport position (YFTL, [helis.com](https://www.helis.com/database/gps/YFTL/)), patrol season and area ([SLSWA](https://www.mybeach.com.au/?p=602)), hours 06:30 to 17:00 ([2012 notice](https://www.helihub.com/?p=46501)), Jandakot tracks ([Airservices](https://aircraftnoise.airservicesaustralia.com/2023/03/21/jandakot-airport-flight-path/)), coastal lane and the 1,500 ft limit ([CASA](https://www.casa.gov.au/node/187230), [CASA](https://www.casa.gov.au/node/187116)).
+- Estimated: exact tracks, heights below the limit, frequency (far more patrols than in reality), aircraft types and colours. The current lifesaver helicopter type and livery were not confirmed.
