@@ -15,7 +15,7 @@ export function makePeople({THREE,K,GY,scene,small}){
     vB=part<.5?vec3(-1.):part<1.5?cP:part<2.5?cS:part<3.5?cH:cT;float L=abs(limb),sd=sign(limb);
     if(L>.5&&L<1.5){vec2 q=transformed.xy;if(an.z>.5){if(q.y<.459)q=vec2(.44+q.x,q.y+.42);else q=vec2(0.,.88)+vec2(.88-q.y,q.x);}
       else{float w=an.x+(sd>0.?0.:3.14159);if(q.y<.459)q=vec2(0.,.46)+rt(q-vec2(0.,.46),-an.y*1.3*max(0.,cos(w)));q=vec2(0.,.9)+rt(q-vec2(0.,.9),sin(w)*an.y);}transformed.xy=q;}
-    else if(L>1.5){float w=an.x+(sd>0.?3.14159:0.);vec2 q=transformed.xy-vec2(0.,1.4);float a=an.z>.5?.75:an.z<-.5?2.7:sin(w)*an.y*.85;transformed.xy=vec2(0.,1.4)+rt(q,a);}
+    else if(L>1.5){float w=an.x+(sd>0.?3.14159:0.);vec2 q=transformed.xy-vec2(0.,1.4);float a=an.z>.5?.75+max(0.,sd)*an.y:an.z<-.5?2.7:sin(w)*an.y*.85;transformed.xy=vec2(0.,1.4)+rt(q,a);}
     if(an.z>.5)transformed.y-=.42;`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;').replace('#include <color_fragment>','#include <color_fragment>\nif(vB.x>-.5)diffuseColor.rgb=vB;');};
   const col=new THREE.Color(),OB=new THREE.Object3D(),Z=new THREE.Matrix4().makeScale(0,0,0);
@@ -36,9 +36,9 @@ export function makePeople({THREE,K,GY,scene,small}){
     let n=0,c=false;for(const o of RIDERS.at(ms)){if(small&&o.p.kk>1.0)continue;if(n>=RC)break;if(on[n]!==o.p){on[n]=o.p;tr.look(n,o.p);c=true;}tr.pose(n++,o.x,GY+o.z,o.y,o.a,o.p.kk*o.s,o.ph,o.wait?.05:Math.min(.85,o.mv*.36));}tr.m.count=n;tr.dirty(c);}
   const RIDERS_AT=[[290,515],[2459,-605]];
 
-  /* ---------- café tables, two or three chairs each, some with an umbrella ---------- */
+  /* ---------- café tables, two or three chairs each, some with an umbrella. The Cappuccino Strip's are in dining.js ---------- */
   const seats=[],tb=[],ch=[],um=[],h=i=>((i*2654435761)>>>0)/4294967296;
-  WALKS.t.forEach(([x,z,a,k],i)=>{const c=Math.cos(a),s=Math.sin(a),n=h(i)<.35?3:2;tb.push({x,y:Y,z,c:['#5b4636','#d9d4c8','#33383c'][i%3]});
+  WALKS.t.forEach(([x,z,a,k],i)=>{if(k===0)return;const c=Math.cos(a),s=Math.sin(a),n=h(i)<.35?3:2;tb.push({x,y:Y,z,c:['#5b4636','#d9d4c8','#33383c'][i%3]});
     [[-.72,0,0],[.72,0,Math.PI],[0,-.6,Math.PI/2]].slice(0,n).forEach(([u,v,f],j)=>{const X=x+u*c-v*s,Q=z+u*s+v*c;ch.push({x:X,y:Y,z:Q,a:-(a+f),c:i%2?'#2f3336':'#a8683c'});seats.push([X,Q,a+f,h(i*7+j*13+5)]);});
     if((k===0?h(i+90)<.3:h(i+90)<.5))um.push({x,y:Y,z,a:h(i)*3,c:['#f3efe4','#f3efe4','#8d2f2b','#2f5b49','#e8dcc0'][Math.floor(h(i+40)*5)]});});
   {const k=new K.Kit();k.cyl(0,.7,0,.36,.04,'#ffffff',.36,12).cyl(0,0,0,.03,.7,'#8a8f92',.03,5).cyl(0,0,0,.2,.03,'#8a8f92',.2,8);scene.add(inst(k.geo(),vc,tb));

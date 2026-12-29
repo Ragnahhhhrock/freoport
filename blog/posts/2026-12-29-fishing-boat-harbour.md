@@ -1,7 +1,7 @@
 ---
 title: Fishing Boat Harbour and Bathers Beach, rebuilt from photos
 date: 2026-12-29
-time: 18:50
+time: 19:05
 type: feature
 category: Scenery
 image: /blog/img/fishing-boat-harbour/harbour.jpg
@@ -26,6 +26,10 @@ The restaurants round Fishing Boat Harbour were mostly plain blocks, and one was
 ![Little Creatures from the water](/blog/img/fishing-boat-harbour/little-creatures.jpg)
 
 The boardwalk, its curly blue lamp posts, the Bon Scott statue and the fishermen on The Jetty are in too. Blue trawlers are tied up at the wharf, rocking gently.
+
+![Cicerello's neon from Mews Road](/blog/img/fishing-boat-harbour/cicerellos-night.jpg)
+
+The diners added earlier today have moved with the buildings. They now eat on the Landing, along the front of Cicerello's and on both Little Creatures decks.
 
 ## At Bathers Beach
 

@@ -9,8 +9,8 @@ hit=lambda L:any(k.split(':')[0]==L['t'] and (':' not in k or (k.split(':')[1] i
 def inside(L,x,y,m):
     o=L['o'];c,s=math.cos(o['a']),math.sin(o['a']);dx,dy=x-o['ox'],y-o['oy'];return abs(dx*c+dy*s)<o['w']/2+m and abs(-dx*s+dy*c)<o['h']/2+m
 K=[L for L in L3 if hit(L)];O=[L for L in L3 if not hit(L)]
-drop=lambda x,y:any(inside(L,x,y,MG.get(L['t'],4.5)) for L in K) and not any(inside(L,x,y,.3) for L in O)
-keep=[]
+drop=lambda x,y:(-558<x<-522 and 944<y<971) or any(inside(L,x,y,MG.get(L['t'],4.5)) for L in K) and not any(inside(L,x,y,.3) for L in O)
+keep=[] # the box in drop() is the first Little Creatures deck and tanks, replaced by 3d/dining.js
 for t in range(0,v,3):
     p=[struct.unpack_from('<3f',b,(t+i)*12) for i in range(3)]
     if not drop(sum(q[0] for q in p)/3,sum(q[1] for q in p)/3):keep+=[t,t+1,t+2]

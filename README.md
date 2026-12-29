@@ -79,10 +79,17 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `/map/` is the original canvas map view. Browsers without WebGL 2 are sent there from the home page. `/3d/` redirects to `/`.
 - `3d/r3d.js` (renderer), `structures.js` (land, buildings, landmarks, bridges), `vessels.js` (ships, tugs, cranes, vehicles) and `kit.js` (materials and helpers) are edited by hand. three.js is vendored in `3d/vendor/`.
 - `3d/landmarks.js` holds the landmarks rebuilt from photographs (Town Hall, markets, station, prison, churches, Round House, Ports building, Customs House, museums, civic centre, O'Connor statue), built with the masonry, arch and roof helpers in `3d/builder.js`. Reference photos are listed in `tools/refs/SOURCES.md`. Plans follow the OSM footprints; heights and details are scaled off the photos.
+- `3d/jshed.js` holds the J Shed artists' studios at Bathers Beach, built from photos. The shed is set back 2.2 m so its eaves stay off the service lane's kerbs.
 - `tools/3d/strip.py` removes the older baked versions of those landmarks from `3d/data/`; run it after `prep.py`.
 - `3d/data/` is baked by `tools/3d/bake.py` and `tools/3d/prep.py` from the live model's geometry.
 
 Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA Traffic Digest, CC BY 4.0. The Commissioner of Main Roads is the creator and owner of that data. It is a static snapshot (29 Dec 2026) of average daily counts, not a live feed; the hourly pattern is an estimate.
+## Public transport menu
+
+- `transport.js` (shared by both views) builds the Public transport menu: trains and buses into or out of Fremantle, on the move and next due, and the camera that follows the one picked. It reads `TRAINS` and `BUS`; it holds no times of its own and moves nothing but the camera.
+- `PT.track(key)` follows a service and `PT.drop()` lets it go. Keys come from `PT.trains('in')`, `PT.buses('out')` and so on. Choosing another view, a preset or the auto camera also ends it.
+- After changing `transport.js`, raise its `?v=` number in `map/index.html`.
+
 ## Trains (Transperth Fremantle Line)
 
 - `trains.js` holds the timetable, track paths, rail heights and train positions for both views. Times are from the Transperth Fremantle Line timetable effective 1 November 2026. Positions are worked out from the clock, not from a live feed.
