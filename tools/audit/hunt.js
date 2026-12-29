@@ -11,7 +11,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
  r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const cx=await b.newContext(phone?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1000,height:680}}),p=await cx.newPage();p.setDefaultTimeout(240000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
-await p.addInitScript(k=>localStorage.setItem(k,'medium'),'freoport.detail');await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.goto('http://localhost:'+srv.address().port+'/');await p.waitForFunction(()=>window.HUNT&&!document.getElementById('load3d'));await p.waitForTimeout(2500);
+await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.goto('http://localhost:'+srv.address().port+'/?detail=high');await p.waitForFunction(()=>window.HUNT&&!document.getElementById('load3d'));await p.waitForTimeout(2500);
 await p.evaluate(()=>{R3D.renderer.setPixelRatio(.3);R3D.renderer.setSize(W,H,false);R3D.renderer.shadowMap.autoUpdate=false;}); // a coarse picture is enough here, and much quicker
 const cdp=phone?await cx.newCDPSession(p):null,frame=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
 const touch=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([x,y],id)=>({x,y,id}))});
