@@ -20,11 +20,11 @@ const PT=(function(){
   const spot=(t,w)=>{const l=t.r[3];return w==='in'?l.length-1:Math.max(0,l.findIndex(isStn));}; // the stop whose time is shown
   function buses(w){const r=[],ms=busNow(),d0=Math.floor(ms/864e5)*864e5,sec=(ms-d0)/1e3,live=new Map(BUSV.map(v=>[v.key,v]));
     for(const b of[1,0,-1]){const D=d0-b*864e5,now=sec+b*86400;for(const t of BUS.day(D)){
-      if(now>t.t1+600||t.t0-now>43200||kind(t)!==w)continue;const i=spot(t,w),s=t.t0+t.r[2][i]-now,v=live.get(D+'|'+t.id);
+      if(now>t.t1+1500||t.t0-now>43200||kind(t)!==w)continue;const i=spot(t,w),s=t.t0+t.r[2][i]-now,v=live.get(D+'|'+t.id);
       const go=!!v&&(w==='in'||v.nx>i),l=t.r[3];if(!v&&(w==='in'?now>t.t0+90:s<-20))continue;
-      const nx=v&&l[v.nx]!==undefined?v.nx:-1,held=v&&v.v<.1&&v.hold>0;
+      const nx=v&&l[v.nx]!==undefined?v.nx:-1,held=v&&v.v<.1&&v.hold>0,late=nx<0||!go?0:Math.round((now-t.t0-t.r[2][nx])/60);
       r.push({k:'B|'+D+'|'+t.id+'|'+w,t:busHM(t.t0+t.r[2][i]),s,go,rt:t.h[0],ti:w==='in'?'via '+stop(l[0]).split(/ (?:After|Before|At) /)[0]:'to '+t.h[1],
-        sub:go?(nx<0?'Leaving the model':(held?'At ':'Next: ')+stop(l[nx])):w==='in'?'Due '+mins(s):stand(l[i])+', leaves '+mins(s)});}}
+        sub:go?(nx<0?'Leaving the model':(held?'At ':'Next: ')+stop(l[nx])+(late>1?', '+late+' min late':'')):w==='in'?'Due '+mins(s):stand(l[i])+', leaves '+mins(s)});}}
     return r.sort((a,b)=>a.s-b.s);}
 
   /* ---------- the menu ---------- */

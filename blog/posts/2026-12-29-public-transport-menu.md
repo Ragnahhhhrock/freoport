@@ -1,7 +1,7 @@
 ---
 title: Follow any train or bus into or out of Fremantle
 date: 2026-12-29
-time: 18:45
+time: 18:41
 type: feature
 category: Interface
 image: /blog/img/public-transport-menu/train-bridge.jpg
@@ -25,4 +25,4 @@ A panel shows when the service is due, where it is now and, for buses, the next 
 
 ## Not live tracking
 
-Positions are worked out from the published timetables, so a real train or bus running late will not show as late here. Check with the operator before you travel. Bus data is available free of charge from [www.transperth.wa.gov.au](https://www.transperth.wa.gov.au/About/Spatial-Data-Access).
+Positions are worked out from the published timetables, so real delays do not show here (a bus can run late in the model, but only because of the model's own traffic). Check with the operator before you travel. Bus data is available free of charge from [www.transperth.wa.gov.au](https://www.transperth.wa.gov.au/About/Spatial-Data-Access).

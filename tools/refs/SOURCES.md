@@ -965,3 +965,9 @@ Estimated, because no clear photograph was found: walls and colours of the surf 
 
 - Screenshots supplied by the site owner (29 Dec 2026), viewed only, not stored: three Google Maps aerial views (imagery credited to Airbus, Maxar and Vexcel), Google Street View of the canopies and café, and visitor photos of the café and price sign
 - Canopy, café and lot outlines: OpenStreetMap
+
+## J Shed studios (3d/jshed.js)
+
+- Photographs viewed only, not copied (29 Dec 2026): https://www.visitfremantle.com.au/j-shed-studios , https://freotopia.org/buildings/jshed.html , https://gregjamessculpture.com/studio-gallery and https://en.wikipedia.org/wiki/J_Shed
+- Plan: OpenStreetMap, checked against Google Maps aerial imagery (credited to Airbus, Maxar and Vexcel)
+- History: Visit Fremantle and Freotopia
