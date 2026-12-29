@@ -27,7 +27,7 @@ Blog category colours live in `CATS` in `tools/build-blog.js`; they are used for
 Radius 2px everywhere. Border `1px solid var(--fp-line)`. Spacing scale 4, 8, 12, 16, 24, 32, 48px (`--fp-s1`…`--fp-s7`). Shadow only on floating map controls.
 
 ## Components
-Header + nav, post card, category label, filter pill, pager, figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls. See `/design/` for live examples.
+Header + nav, post card (16:9 screenshot at left, stacked above the text on phones), category label, filter pill, pager, figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls. See `/design/` for live examples.
 
 ### Wind readout
 `#wind` on the model borrows from "The Doctor" design proposal; it is the only element that does. Everything else stays Control Room.

@@ -67,6 +67,23 @@ const posts = fs.readdirSync(postsDir).filter(f => f.endsWith('.md')).map(parse)
 const seen = {};
 for (const p of posts) { if (seen[p.slug]) throw new Error('Duplicate permalink "' + p.slug + '" (' + p.id + ' and ' + seen[p.slug] + ')'); seen[p.slug] = p.id; }
 
+// ---- Card thumbnails: blog/img/thumbs/<id>.jpg, made from each post's image when missing or changed ----
+const thumbDir = path.join(root, 'blog', 'img', 'thumbs');
+fs.mkdirSync(thumbDir, { recursive: true });
+const manifestFile = path.join(thumbDir, 'sources.json');           // which image each thumbnail was made from
+const made = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : {};
+const sources = {}, jobs = [];
+for (const p of posts) {
+  if (!p.ogImage) { console.warn('No image for the blog card: ' + p.id); continue; }
+  const src = path.join(root, p.ogImage), dest = path.join(thumbDir, p.id + '.jpg');
+  if (!fs.existsSync(src)) throw new Error(p.id + ': image not found: ' + p.ogImage);
+  sources[p.id] = p.ogImage + '#' + require('crypto').createHash('sha1').update(fs.readFileSync(src)).digest('hex').slice(0, 10);
+  if (sources[p.id] !== made[p.id] || !fs.existsSync(dest)) jobs.push(src, dest);
+  p.thumb = `/blog/img/thumbs/${p.id}.jpg?v=${sources[p.id].slice(-10)}`;
+}
+if (jobs.length) require('child_process').execFileSync('python3', [path.join(__dirname, 'blog-thumbs.py'), ...jobs], { stdio: 'inherit' });
+fs.writeFileSync(manifestFile, JSON.stringify(sources, null, 1) + '\n');
+
 const page = ({ title, desc, url, og, body, current, extraHead = '', image, imageAlt = 'freoport_ on a dark console background beside a map of Fremantle Inner Harbour', robots = 'index, follow' }) => `<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -103,7 +120,7 @@ ${extraHead}<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/freoport.css?v=2">
+<link rel="stylesheet" href="/freoport.css?v=3">
 <script defer src="https://sea.marcusholmes.me/s.js" data-t="w9s9ebas"></script>
 </head>
 <body>
@@ -170,10 +187,12 @@ ${Array.from({ length: pages }, (_, i) => i + 1).map(i => i === n ? `    <span a
   <h1>${cat ? esc(cat) : 'Blog'}</h1>
   <p class="lede">${cat ? esc(CATS[cat].blurb) : 'Every feature added and bug fixed in the Freoport model, newest first.'}</p>
   ${pills(cat)}
-${slice.map(p => `  <article class="post" style="--c:${CATS[p.category].color}">
+${slice.map((p, i) => `  <article class="post${p.thumb ? ' has-thumb' : ''}" style="--c:${CATS[p.category].color}">
+${p.thumb ? `    <a class="thumb" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${p.thumb}" alt="" width="720" height="405"${i > 2 ? ' loading="lazy"' : ''}></a>\n` : ''}    <div class="txt">
     <div class="meta">${catPill(p)}<span class="tag">${TYPES[p.type]}</span>${fmt(p.date)}</div>
     <h2><a href="/blog/${p.slug}/">${esc(p.title)}</a></h2>
     <p>${esc(p.summary)}</p>
+    </div>
   </article>`).join('\n')}
 ${pager}  <a class="cta" href="/">See the port in the model</a>
 </main>`,

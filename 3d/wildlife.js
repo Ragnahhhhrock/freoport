@@ -1,6 +1,6 @@
 /* Bodies for the sea birds and marine life in the 3D view. wildlife.js moves them. Everything is built nose along +x at real size, then enlarged a little so it reads from the ground (E, and the scales below).
    The sea is a solid flat surface, so what is under it is shown as a dark shape on the surface that fades with depth. Splashes and blows are short-lived and tied to an animal: there are no wakes. */
-export function makeWildlife({THREE,K,GY,scene,small}){
+export function makeWildlife({THREE,K,GY,scene,small,lift}){
   const {Kit,vc}=K,root=new THREE.Group();root.name='wildlife';scene.add(root);const C=c=>new THREE.Color(c),TAU=Math.PI*2;
   const mat=(o={})=>new THREE.MeshStandardMaterial({color:'#fff',vertexColors:true,roughness:.75,...o});
   /* smooth body through elliptical sections [x, half width, bottom, top]; paint(u along 0..1, s height -1..1) gives the colour */
@@ -71,8 +71,8 @@ export function makeWildlife({THREE,K,GY,scene,small}){
       else{const s=Math.sin(b.ph),amp=b.beat*(b.sp==='pel'?.42:.62);O.position.set(b.x,GY+b.z-s*.05*b.beat*e,b.y);O.rotation.set(b.bank,-b.a,b.pitch);O.scale.setScalar(e);O.updateMatrix();q.a.setMatrixAt(q.na,O.matrix);const dive=b.st==='dive';q.f.setXY(q.na++,dive?.9:.1+s*amp,dive?.5:-.14+.45*Math.sin(b.ph-.9)*amp);}}
     for(const k in flock){const q=flock[k];q.a.count=q.na;q.r.count=q.nr;q.a.instanceMatrix.needsUpdate=q.r.instanceMatrix.needsUpdate=q.f.needsUpdate=true;}
     for(const a of WILD.animals){let g=live.get(a);if(!g)live.set(a,g=body(a));const e=SC[a.k]*a.sc,deep={whale:8*a.sc,ray:3}[a.k]||3.4;
-      if(g.m){g.m.visible=a.land||a.z>-(a.k==='whale'?8:1.6)*a.sc;g.m.position.set(a.x,(a.land?GY:0)+a.z,a.y);g.m.rotation.set(a.r,-a.a+(a.land?.12*Math.sin(t*.23+a.ph):0),a.p+(a.land?.03*Math.sin(t*.9+a.ph):0));g.m.scale.setScalar(e);}
-      if(g.s){const o=a.z>deep*.3?0:.5*Math.max(0,1+Math.min(0,a.z)/deep);g.s.visible=o>.01;g.s.material.opacity=o;const p=Math.cos(a.p);g.s.position.set(a.x,.05,a.y);g.s.rotation.y=-a.a;g.s.scale.set(e*Math.max(.25,p),1,e*(a.k==='ray'?1+.1*Math.sin(t*2.6+a.sc*9):1));}}
+      if(g.m){g.m.visible=a.land||a.z>-(a.k==='whale'?8:1.6)*a.sc;g.m.position.set(a.x,(a.land?GY:lift?lift(a.x,a.y):0)+a.z,a.y);g.m.rotation.set(a.r,-a.a+(a.land?.12*Math.sin(t*.23+a.ph):0),a.p+(a.land?.03*Math.sin(t*.9+a.ph):0));g.m.scale.setScalar(e);}
+      if(g.s){const o=a.z>deep*.3?0:.5*Math.max(0,1+Math.min(0,a.z)/deep);g.s.visible=o>.01;g.s.material.opacity=o;const p=Math.cos(a.p);g.s.position.set(a.x,lift?lift(a.x,a.y)+.15:.05,a.y);g.s.rotation.y=-a.a;g.s.scale.set(e*Math.max(.25,p),1,e*(a.k==='ray'?1+.1*Math.sin(t*2.6+a.sc*9):1));}}
     live.forEach((g,a)=>{if(!WILD.animals.includes(a)){for(const m of[g.m,g.s])if(m)root.remove(m);if(g.s)g.s.material.dispose();live.delete(a);}});
     let n=0;const put=(x,y,z,r,o)=>{if(n>=NP||r<.01||o<.01)return;pp[n*3]=x;pp[n*3+1]=y;pp[n*3+2]=z;pq[n*2]=r*2;pq[n*2+1]=o;n++;};
     for(const s of WILD.splashes){const m=Math.round(12+s.s*(small?8:16)),u=s.t/1.5;for(let i=0;i<m;i++){const a=i*2.4+s.k*6,v=(.3+h1(i+s.k*99))*(.9+s.s*.8),up=1.6+Math.sqrt(s.s)*4*Math.pow(h1(i*3+s.k*7),.7),y=up*s.t-5*s.t*s.t;put(s.x+Math.cos(a)*v*s.t,Math.max(.1,y),s.y+Math.sin(a)*v*s.t,(.12+.34*Math.sqrt(s.s)*h1(i*7+1))*(1+u*(y<.1?1.6:.6)),.8*(1-u)*(y<.1?.55:1));}}
