@@ -31,7 +31,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
       for(let x=x0+7;x<x1;x+=21){if(!inW(x,z+s*3)||inW(x,z-s*3))continue;k.box(x,-.1,z+s*.9,2.2,2.1,1.1,'#1f2226');k.cyl(x+9,GY+.1,z-s*1.3,.32,.55,'#d2a024',.42,10).cyl(x+9,GY+.6,z-s*1.3,.5,.18,'#d2a024',.5,10);}};
     edge(64,1352,QN,1);edge(78,1163,QS,-1);
     for(const z of[QN-3.4,QN-27.4]){k.box(710,GY+.06,z,1270,.14,.9,'#77746c');k.box(710,GY+.16,z,1270,.1,.14,'#b9b2a6');}
-    for(const z of[QN-33,QN-37,QN-41])for(let x=95;x<1335;x+=10)k.box(x,GY+.07,z,5,.04,.2,'#e8dfa8');
+    for(const z of[QN-30.5,QN-36.5,QN-42.5])for(let x=95;x<1335;x+=10)k.box(x,GY+.07,z,5,.04,.2,'#e8dfa8');
     k.box(44,GY+.1,QN-258,56,.08,36,'#55585a'); // where the yard trucks turn round
     k.box(710,GY+.07,QN-1.9,1270,.05,.22,'#e6c23a');add(k.mesh());}
 

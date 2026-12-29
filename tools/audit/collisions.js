@@ -1,6 +1,6 @@
 /* Runs the live simulation in headless Chrome and lists every pair of moving things that ever overlaps, plus any vessel found on land.
    node tools/audit/collisions.js [page=/] [simulated seconds=600] [hour of day] [speed]   e.g. node tools/audit/collisions.js / 1800 16.5
-   Needs playwright; set CHROME to a Chrome binary if it has none. "res" and "land" must come back empty. */
+   Needs playwright; set CHROME to a Chrome binary if it has none. "res" and "land" must come back empty. A straddle carrier standing over the truck it is serving is left out here and checked by boxes.js. */
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'../..');
 const L={open:async(pg,opt={})=>{
@@ -51,7 +51,7 @@ const r=await p.evaluate(({secs,hour,speed})=>{
   if(typeof BUSPAX!=='undefined')BUSPAX.L.forEach(p=>{if(onWater(p.x,p.y))land.people=(land.people||0)+1;V.push(mk('passenger',p.x,p.y,p.a,.3,.5,PEOPLE));});
   if(typeof RIDERS!=='undefined')RIDERS.at(trMs).forEach(o=>{if(o.in)return;if(onWater(o.x,o.y))land.riders=(land.riders||0)+1;V.push(mk('rider',o.x,o.y,o.a,.3,.5,RIDERS));}); // train passengers, except while stepping through a door
   const scan=(L,cell)=>{const g=new Map();L.forEach((o,i)=>{const R=(o.L+o.W)/2,x0=Math.floor((o.x-R)/cell),x1=Math.floor((o.x+R)/cell),y0=Math.floor((o.y-R)/cell),y1=Math.floor((o.y+R)/cell);for(let a=x0;a<=x1;a++)for(let b=y0;b<=y1;b++){const k=a*100000+b;let l=g.get(k);if(!l)g.set(k,l=[]);l.push(i);}});const seen=new Set();
-   g.forEach(l=>{for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const A=L[l[i]],B=L[l[j]];if(A.o===B.o||Math.abs(A.z-B.z)>3.5)continue;const kk=Math.min(l[i],l[j])*20000+Math.max(l[i],l[j]);if(seen.has(kk))continue;seen.add(kk);const m=hit(A,B);if(m>.05){const n=[A.t,B.t].sort().join('|'),R=res[n]||(res[n]={frames:0,max:0});R.frames++;if(m>R.max){R.max=+m.toFixed(2);R.at=[Math.round(A.x),Math.round(A.y),+t.toFixed(1),A.o.mode||A.o.state||'',B.o.mode||B.o.state||''];}
+   g.forEach(l=>{for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const A=L[l[i]],B=L[l[j]];if(A.o===B.o||A.o.over===B.o||B.o.over===A.o||Math.abs(A.z-B.z)>3.5)continue;const kk=Math.min(l[i],l[j])*20000+Math.max(l[i],l[j]);if(seen.has(kk))continue;seen.add(kk);const m=hit(A,B);if(m>.05){const n=[A.t,B.t].sort().join('|'),R=res[n]||(res[n]={frames:0,max:0});R.frames++;if(m>R.max){R.max=+m.toFixed(2);R.at=[Math.round(A.x),Math.round(A.y),+t.toFixed(1),A.o.mode||A.o.state||'',B.o.mode||B.o.state||''];}
      let s=ev[n]||(ev[n]=new WeakMap());let q=s.get(A.o);if(!q)s.set(A.o,q=new WeakMap());if(!q.has(B.o)){q.set(B.o,1);R.pairs=(R.pairs||0)+1;}}}});};
   scan(W,120);scan(V,24);
  }
