@@ -1,7 +1,7 @@
 ---
 title: Follow any train or bus into or out of Fremantle
 date: 2026-12-29
-time: 18:41
+time: 18:44
 type: feature
 category: Interface
 image: /blog/img/public-transport-menu/train-bridge.jpg
