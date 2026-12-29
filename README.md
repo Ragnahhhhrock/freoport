@@ -131,6 +131,13 @@ No two moving things may overlap, in either view.
 - **Time jumps:** when the clock is changed, `settle()` finishes any ship movement under way.
 - **Check:** `node tools/audit/collisions.js / 1800 16.5` lists any overlap. Run it after changing anything that moves.
 
+## Quay cranes and straddle carriers
+
+- A container is always somewhere: on the ship (`s.deck` in `3d/vessels.js`), on the hook (`c.box`), on the wharf (`c.pad`), on a straddle carrier (`m.box`), on a truck (`t.bx`) or in a stack (`put3` / `take3` in `3d/r3d.js`). Each step hands the same box object to the next. Never make or drop one part way.
+- `updCrane()` in `map/index.html` runs a crane. It starts to unload only with a carrier waiting beside it, holds a box in the air until the wharf is clear, and waits for a box when loading. A ship sails only when `onHand()` is 0.
+- `strThink()` runs the carriers, two to a crane, never made or removed. A trip across the wharf is booked from end to end before it starts, so carriers cannot block each other.
+- Assumed: two carriers a crane, about 45 boxes off and on for each call, and all timings. The slide of a box between a vehicle and its place in the stack is simplified.
+
 ## Auto camera
 
 - `3d/director.js` runs the home page camera. Every page load opens on a slow orbit of the Inner Harbour (`OPENING`), then the view changes every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
