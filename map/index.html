@@ -1615,6 +1615,7 @@ function drawGroundStatic(t){
   berths.filter(b=>b.side==='N').forEach(b=>{rectG(b.x0-8,QN-196,6*46+14,162,'#5d5c55');for(let r=0;r<5;r++)line3(b.x0-8,QN-188+r*34,0,b.x0+6*46+6,QN-188+r*34,0,.5,shade('#e9e3c8',env.kG*.7));});
   rectG(GX-10,TL-8.2,1330,16.4,'#8d897d');rectG(GX-10,TL-7,1330,14,'#2d3034');rectG(17,TL-18.2,48,36.4,'#8d897d');rectG(18,TL-17,46,34,'#2d3034'); // with the trucks' turning area at the seaward end
   {const a=P(GX,TL),b=P(GX+1310,TL);ctx.setLineDash([8*cam.z,10*cam.z]);ctx.strokeStyle=shade('#d8d38a',env.kG);ctx.lineWidth=Math.max(.6,cam.z);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);}
+  if(cam.z>.5){const kc=shade('#e9e3c8',env.kG);yardArrows().forEach(([x,y,d])=>{line3(x,y-3*d,0,x,y+3*d,0,.35,kc);line3(x-1,y+1.4*d,0,x,y+3*d,0,.35,kc);line3(x+1,y+1.4*d,0,x,y+3*d,0,.35,kc);});}
   rectG(60,QN-10,1293,10,'#74726a');
   if(cam.z>.5)for(let x=80;x<=1340;x+=30)box(x,QN-3,1.6,1.6,1.8,'#2a2d30','#1c1e20',false);
   for(let x=77;x<1165;x+=8)if(!rectInBld(x,QS,8,10,2))rectG(x,QS,8.4,10,'#74726a');
@@ -2081,7 +2082,7 @@ const LV=(function(){
   const unask=v=>{if(v.ask){v.ask.forEach(del);v.ask=null;}};
   function free(v){unask(v);v.cl.forEach(del);v.cl.length=0;v.zn.forEach(del);v.zn.length=0;v.zK=-1;}
   const book=(v,o)=>{o.t=0;add(o);v.cl.push(o);v.K=o.k;};
-  function start(v,s){v.s=s;v.v=v.v||0;v.wait=v.wait||0;v.cl=[];v.zn=[];v.zK=-1;v.rel=v.A&&v.road?v.L-2:0;const k=Math.floor(s/2),L=[];for(let j=k-Math.ceil(v.rel/2);j<=k+1;j++){const o=claim(v,j);if(taken(o,v))return false;L.push(o);}L.forEach(o=>book(v,o));return true;}
+  function start(v,s,own){v.s=s;v.v=v.v||0;v.wait=v.wait||0;v.cl=[];v.zn=[];v.zK=-1;v.rel=v.A&&v.road?v.L-2:0;const k=Math.floor(s/2),L=[];for(let j=k-Math.ceil(v.rel/2);j<=k+1;j++){const o=claim(v,j);if(!own&&taken(o,v))return false;L.push(o);}L.forEach(o=>book(v,o));return true;} // own: v already stands there and only changes path, so it keeps its ground
   /* Book a crossing. Vehicles queuing in the same lane share it, as on one green light; anyone else has to wait until it is clear. No one enters without room to leave on the far side. */
   // the light a vehicle is going through, or is first at; vehicles let go by the same green share the junction, and the ground each one books keeps them apart
   const bend=(v,g)=>{if(g.b===undefined){const p=at(v,g[0]-1),q=at(v,g[0]+1),e=g[0]+g[1].r*2,m=at(v,e-1),n=at(v,e+1),a=q[0]-p[0],b=q[1]-p[1],c=n[0]-m[0],d=n[1]-m[1];g.b=Math.atan2(a*d-b*c,a*c+b*d);}return g.b;}; // how far it turns there, right is positive: lanes may go together if their paths do not cross
@@ -2099,7 +2100,7 @@ const LV=(function(){
   const RED={boom:true};
   const held=(v,a,b)=>{if(v.sg)for(const g of v.sg)if(g[0]>=a&&g[0]<b){if(g[1]==='stop'){if(v.okS===g[0])continue;if(v.v<.6&&g[0]-v.s-v.L/2<9){v.okS=g[0];continue;}return true;}if(SIG.state(g[1],g[2])!==2)return true;}return false;};
   function extend(v){const k=v.K+1;if(k*2>v.end+2)return false;if(k>v.rk||held(v,v.K*2+v.L/2+1,k*2+v.L/2+1)){unask(v);v.by=RED;v.why='L';return false;}const h=hot(v,k);if(h&&k>v.zK&&!cross(v,k))return false;
-    const o=claim(v,k),w=taken(o,v,h||v.zn.length>0);if(w){v.by=w.v;v.why="B"+w.t;return false;}book(v,o);return true;}
+    const o=claim(v,k),w=taken(o,v,h||v.zn.length>0&&!v.loop);if(w){v.by=w.v;v.why="B"+w.t;return false;}book(v,o);return true;}
   const touching=(B,v)=>{for(const o of B){const i=Math.floor(o.x/C),j=Math.floor(o.y/C);let p=null;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(const w of l){const m=w.v;if(w.t!==0||m===v||m===p||!m.bd&&!m.ped)continue;if(!m.ped)p=m;for(const q of m.ped?[w]:m.bd)if((Math.abs(q.z-o.z)<=4.5||q.end||o.end)&&meet(o,q))return m;}}}return null;};
   /* A light that turns amber or red: whoever can still stop does, and gives back the road booked past the line. Whoever is too close to stop carries on.
      The crossing is given back even if no road past the line was booked yet, and nothing past v.rk is booked until the light is green: a vehicle standing at a red must never keep the junction from those with a green. */
@@ -2181,7 +2182,7 @@ function strGo(m,pts,then){
   for(const k of[0,1])if(LV.taken(LV.claim(n,k),m))return false;
   const sl=(m.c.slow||1)>1;LV.free(m);Object.assign(m,{X:n.X,Y:n.Y,C:n.C,cor:n.cor,len:n.len,end:n.end,H:n.H,cap:200,rev:n.rev,v:0,wait:0,retry:0,vmax:sl?15:40,acc:sl?4:20,B:sl?14:36});
   m.limAt=s=>m.cor.some(k=>s>k[0]-2&&s<k[1]+2)?(sl?7:15):m.vmax;LV.start(m,0);m.then=then;return true;}
-const strOp=(m,t,fn)=>{m.t=t;m.fin=fn;},strHop=(a,b,out)=>{const d=Math.abs(a-b),l=b>a?QN-34:QN-43;return d<.5?[]:d<20?(out?[[a,QN-28],[b,QN-46]]:[[a,QN-46],[b,QN-28]]):[[a,l],[b,l]];};
+const strOp=(m,t,fn)=>{m.t=t;m.fin=fn;},strHop=(a,b,out)=>{const d=Math.abs(a-b),l=b>a?QN-34:QN-41.5;return d<.5?[]:d<20?(out?[[a,QN-28],[b,QN-46]]:[[a,QN-46],[b,QN-28]]):[[a,l],[b,l]];};
 // drive to a stack, from under the crane or from another stack
 function strTo(m,bl,then){const ax=aisleOf(bl),y=bl.y+bl.h/2,pad=m.at==='pad',c=m.c,x0=pad?c.cx+22:m.ax;let p;
   if(!pad&&ax===m.ax){if(Math.abs(y-m.y)<1){then();return true;}p=[[ax,m.y],[ax,y]];}
@@ -2190,7 +2191,8 @@ function strTo(m,bl,then){const ax=aisleOf(bl),y=bl.y+bl.h/2,pad=m.at==='pad',c=
   if(ax!==m.ax){aisles.add(ax);m.old=m.ax;m.oldS=pad?0:QN-42-m.y;m.ax=ax;}m.fromPad=pad;m.at='go';return true;}
 function strStage(m){const c=m.c,xi=c.cx-34;if(!strGo(m,[[m.ax,m.y],...strHop(m.ax,xi,false),[xi,PADY],[padX(c),PADY]],()=>{m.at='stage';}))return false;c.stage=m;m.old=m.ax;m.oldS=QN-42-m.y;m.ax=null;m.at='go';return true;}
 // the stack to use: near the crane, with its aisle free, and the one that is owed a box (or has one too many)
-function strBlock(m,put,not){const x=m.c.cx;let r=null,q=1e9;for(const bl of blocks){const ax=aisleOf(bl);if(bl.noYard||bl===not||Math.abs(ax-x)>130||aisles.has(ax)&&ax!==m.ax||trucks.some(k=>k.ax===ax&&k.state==='in'&&!k.locked&&k.turn-k.s<170)||!(put?canPut(bl):canTake(bl)))continue;const d=Math.abs(ax-x)/46+(put?bl.k:-bl.k)*.5+Math.random()*1.5;if(d<q){q=d;r=bl;}}return r;}
+const truckWants=ax=>LOOPS.some(l=>l.t0&&!l.has.includes(ax)&&(l.down===ax||l.up===ax)); // a truck is waiting on the lane for this aisle
+function strBlock(m,put,not){const x=m.c.cx;let r=null,q=1e9;for(const bl of blocks){const ax=aisleOf(bl);if(bl.noYard||bl===not||truckWants(ax)||Math.abs(ax-x)>130||aisles.has(ax)&&ax!==m.ax||!(put?canPut(bl):canTake(bl)))continue;const d=Math.abs(ax-x)/46+(put?bl.k:-bl.k)*.5+Math.random()*1.5;if(d<q){q=d;r=bl;}}return r;}
 const strPut=(m,bl)=>{m.job=null;strOp(m,1.4,()=>{});const b=m.box;m.box=null;yardPut(bl,b,m);},strTake=(m,bl)=>{const b=yardTake(bl,m);strOp(m,1.4,()=>{m.box=b;m.lift=1;});};
 function strThink(m){const c=m.c,s=c.b.ship,act=working(c),still=Math.abs(m.x-padX(c))<.5,low=!c.at0&&(c.mode==='unload'?c.q%1>.49995&&c.q%1<.7:c.q%1<.2);
   // loading: fetch a box while the ship has room for it and this crane has finished unloading
@@ -2212,6 +2214,7 @@ function strThink(m){const c=m.c,s=c.b.ship,act=working(c),still=Math.abs(m.x-pa
   // in an aisle
   if(m.box){if(m.job==='ship'&&act){if(!c.stage)strStage(m);return;}const bl=strBlock(m,true,m.src);if(bl)strTo(m,bl,()=>strPut(m,bl));return;}
   if(m.job==='ship')m.job=null;
+  if(truckWants(m.ax)){const bl=strBlock(m,true)||strBlock(m,false);if(bl&&strTo(m,bl,()=>{}))return;} // make way for the truck
   if(want){const bl=strBlock(m,false);if(bl&&strTo(m,bl,()=>strTake(m,bl)))m.job='ship';return;}
   if(!c.stage){strStage(m);return;}
   if(act&&s.mode==='unload')return; // next in line for this crane
@@ -2233,25 +2236,49 @@ function updateMovers(dt){
     if(!u.X){const y0=QN-18.5,y1=QN-23.5;lvPath(u,[[600,y0],[1290,y0],[1303,y0+4],[1311,(y0+y1)/2],[1303,y1-4],[1290,y1],[112,y1],[99,y1-4],[91,(y0+y1)/2],[99,y0+4],[112,y0],[600,y0]],5);u.L=6;u.W=2.4;u.vmax=26;u.B=14;u.wait=0;u.limAt=s=>{const p=LV.at(u,s);return p[0]>1285||p[0]<117?7:26;};if(!LV.start(u,20+i*620)){u.X=null;return;}}
     if(LV.go(u,dt,26)){const v=u.v;LV.free(u);LV.start(u,.01);u.v=v;}});
 }
-/* Yard trucks are a fixed set, never made or removed. Each runs a circuit: along the inner lane, down an aisle to give or take a box, back out, along the outer lane, round the turning area at the seaward end and in again. */
-const TL_IN=TL-3.5,TL_OUT=TL+3.5,TLOOP=[[62,TL_OUT],[50,TL+13],[26,TL+13],[26,TL-13],[50,TL-13],[62,TL_IN]];
-function truckRun(t,from){ // pick a stack no other truck is heading for, near a working ship if there is one
-  const act=b=>b.ship&&b.ship.state==='work'&&b.ship.d.kind==='cont',all=blocks.filter(q=>!q.noTruck&&!trucks.some(k=>k!==t&&k.ax===aisleOf(q))),L=all.filter(q=>act(q.b)&&(t.loaded?canPut(q):canTake(q))),l=L.length?L:all,b=l[Math.floor(Math.random()*l.length)];
-  t.bl=b;t.ax=aisleOf(b);t.locked=false;t.rev=false;t.state='in';lvPath(t,[...from,[t.ax,TL_IN],[t.ax,b.y+b.h/2+20]],15);t.end=t.len-20;t.turn=t.cor[t.cor.length-1][0];t.H=[[t.turn-4,t.len]];}
+/* Yard trucks only ever drive forwards. The aisles between the stacks work in one-way pairs (LOOPS): in along the north lane, down one aisle, across behind the wharf, up the next aisle and out along the south lane.
+   A truck stops beside its stack in either aisle, is loaded or unloaded, and carries on the same way. Patrick's truck area at North Quay is laid out like this: bays you drive through, with one-way arrows on the road at each end (aerial view). Pairing the aisles is our estimate. */
+const TL_IN=TL-3.5,TL_OUT=TL+3.5,XL=QN-49; // a 10 m corner on this line keeps a trailer 1.2 m off the stacks
+const LOOPS=(()=>{const L=[];berths.filter(b=>b.side==='N').forEach(b=>{const A=[...new Set(blocks.filter(q=>q.b===b).map(aisleOf))].sort((p,q)=>p-q).filter(x=>!segInBld(x,TL,x,XL,4));
+  for(let i=0;i<A.length-1;i++)if(A[i+1]-A[i]<50){L.push({b,down:A[i],up:A[i+1],has:[]});i++;}});return L;})();
+const loopPts=l=>[[l.down,TL_IN],[l.down,XL],[l.up,XL],[l.up,TL_OUT],[l.up-60,TL_OUT]];
+// ground the yard trucks sweep: light poles standing in it are left out, here and in 3d/structures.js
+const truckWay=(x,y,m=2.6)=>(x>10&&x<66&&Math.abs(y-TL)<17)||(x>GX-10&&x<1290&&y>TL_IN-m&&y<TL_OUT+m)||LOOPS.some(l=>y>TL&&y<XL+m&&(Math.abs(x-l.down)<m||Math.abs(x-l.up)<m||(y<TL_OUT+16&&(Math.abs(x-l.down)<m+7||Math.abs(x-l.up)<m+7))||(y>XL-m&&x>l.down&&x<l.up)));
+for(let i=poles.length-1;i>=0;i--)if(truckWay(poles[i].x,poles[i].y))poles.splice(i,1);
+const yardArrows=()=>LOOPS.flatMap(l=>[TL+66,TL+138,XL-9].flatMap(y=>[[l.down,y,1],[l.up,y,-1]])).filter(q=>!nearRoad(q[0],q[1],4)); // [x, y, 1 towards the wharf or -1 away from it]
+// how many trucks are on their way to a loop or in it
+const loopers=(l,not)=>trucks.filter(k=>k!==not&&k.loop===l&&!k.past).length;
+/* A fixed set of trucks, never made or removed. Each drives a circuit: in along the inner lane, round its loop, out along the outer lane, round the turning area at the seaward end and in again. */
+const TLOOP=[[62,TL_OUT],[50,TL+13],[26,TL+13],[26,TL-13],[50,TL-13],[62,TL_IN]];
+function truckRun(t,from){ // pick a loop, beside a working ship if there is one. One loop at a time to a berth, with up to two trucks in it: the straddle carriers need the other aisles
+  const act=b=>b.ship&&b.ship.state==='work'&&b.ship.d.kind==='cont',able=q=>t.loaded?canPut(q):canTake(q),of=l=>blocks.filter(q=>aisleOf(q)===l.down||aisleOf(q)===l.up);
+  const open=LOOPS.filter(l=>loopers(l,t)<2&&!LOOPS.some(q=>q!==l&&q.b===l.b&&loopers(q,t))),L=open.filter(l=>act(l.b)&&of(l).some(able)),A=L.length?L:open.length?open:LOOPS,l=A[Math.floor(Math.random()*A.length)];
+  const S=of(l),G=S.filter(able),B=G.length?G:S,b=B[Math.floor(Math.random()*B.length)],y=b.y+b.h/2,up=aisleOf(b)===l.up;
+  t.bl=b;t.loop=l;t.locked=t.past=false;t.state='in';lvPath(t,[...from,...loopPts(l)],10);const c=t.c=t.cor.slice(-4); // the four corners of the loop
+  t.stopS=up?Math.max(c[2][1]+12,c[2][1]+(XL-10-y)):Math.min(c[1][0]-12,c[0][1]+(y-TL_IN-10)); // where it stands beside its stack: straight in the aisle, clear of the corner
+  t.turn=c[0][0];t.H=[[c[0][0]-4,c[0][1]+4],[c[3][0]-4,c[3][1]+4]];t.end=t.stopS;}
 function startTrucks(){
   for(let i=0;i<OBS.trucks;i++){const t={...boxTruck('semi','skel'),B:20,acc:9,wait:0,v:0,loaded:i%2===0,bx:newBox(),sp:rnd(24,30),cap:400};t.box=t.bx.c;
-    t.limAt=s=>t.cor.some(c=>s>c[0]-3&&s<c[1]+3)?8:s>t.len-90&&t.state==='in'?14:40;
+    t.limAt=s=>t.cor.some(q=>s>q[0]-3&&s<q[1]+3)?8:s>t.c[0][0]-40&&s<t.c[3][1]?14:40;
     for(let k=0;k<20;k++){truckRun(t,[[GX,TL_IN]]);if(t.turn<60)continue;if(LV.start(t,rnd(20,t.turn-30))){LV.go(t,0,0);trucks.push(t);break;}}}}
+// both aisles, or neither for long: a truck that has waited 15 s for the second gives the first back, so a carrier with a box is never shut out
+const loopHeld=l=>{if(l.has.length<2&&l.off>simT)return false;for(const x of[l.down,l.up])if(!l.has.includes(x)&&!aisles.has(x)){aisles.add(x);l.has.push(x);}
+  if(l.has.length===2){l.t0=0;return true;}if(!l.t0)l.t0=simT;else if(simT-l.t0>15&&!trucks.some(k=>k.loop===l&&k.locked)){l.has.forEach(x=>aisles.delete(x));l.has=[];l.t0=0;l.off=simT+6;}return false;};
 function updTruck(t,dt){
-  if(t.state==='stop'){t.hold-=dt;if(t.hold>0)return;if(t.pend){t.box=t.pend.c;t.bx=t.pend;t.pend=null;t.loaded=true;}const y=t.bl.y+t.bl.h/2;LV.free(t);t.rev=true;t.state='back';lvPath(t,[[t.ax,y+20],[t.ax,TL_OUT],[t.ax+46,TL_OUT]],15);t.end=t.len-20;t.H=[[0,t.len]];t.v=0;LV.start(t,20);}
-  if(t.state==='in'&&!t.locked){ // take the aisle before turning into it, or wait on the lane
-    if(!aisles.has(t.ax)){if(t.s>t.turn-90){aisles.add(t.ax);t.locked=true;t.end=t.len-20;}}else if(t.s<=t.turn-20)t.end=Math.max(t.s+.2,Math.floor(t.turn/2-10)*2);
-    if(!t.locked&&t.end<t.len-20&&t.s>=t.end-1){t.v=0;return;}}
-  if(!LV.go(t,dt,t.state==='back'?9:t.sp))return;
+  const c=t.c,l=t.loop;
+  if(t.state==='stop'){t.hold-=dt;if(t.hold>0)return;if(t.pend){t.box=t.pend.c;t.bx=t.pend;t.pend=null;t.loaded=true;}t.state='out';t.end=t.len-20;t.retry=0;}
+  if(t.state==='in'&&!t.locked){ // the pair of aisles is taken before turning in; until then the truck waits on the lane
+    if(t.s>c[0][0]-90&&loopHeld(l)){t.locked=true;t.end=t.stopS;t.retry=0;}
+    else if(t.s<=c[0][0]-20)t.end=Math.max(t.s+.2,Math.floor(c[0][0]/2-10)*2);
+    if(!t.locked&&t.s>=t.end-1){t.v=0;return;}}
+  const end=LV.go(t,dt,t.sp);
+  if(t.locked&&t.s-t.L/2>c[1][1]+4&&l.has.includes(l.down)&&!trucks.some(k=>k.loop===l&&k.locked&&k.s-k.L/2<=c[1][1]+4)){aisles.delete(l.down);l.has=l.has.filter(x=>x!==l.down);} // out of the first aisle: a straddle carrier may have it
+  if(t.state==='out'&&t.locked&&t.s-t.L/2>c[3][1]+2){t.locked=false;t.past=true;if(!trucks.some(k=>k.loop===l&&k.locked)){l.has.forEach(x=>aisles.delete(x));l.has=[];l.t0=0;}} // the last one out hands the aisles back
+  if(!end)return;
   if(t.state==='in'){if(!t.locked)return;t.state='stop';t.hold=rnd(2.5,4.5);
     if(t.loaded){if(canPut(t.bl)){t.loaded=false;yardPut(t.bl,t.bx,t);}}else if(canTake(t.bl))t.pend=yardTake(t.bl,t);
     count++;}
-  else{LV.free(t);aisles.delete(t.ax);const x=t.ax+46;truckRun(t,[[x,TL_OUT],...TLOOP]);t.v=0;LV.start(t,20);}
+  else{const v=t.v;LV.free(t);truckRun(t,[[l.up-20,TL_OUT],...TLOOP]);LV.start(t,20,true);t.v=v;}
 }
 /* cars on and off the vehicle carrier: in by the aisle east of a bay, out by the aisle west of it, one direction at a time */
 function updateQuayCars(dt){
