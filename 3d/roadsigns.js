@@ -1,6 +1,6 @@
 /* Traffic lights and road signs. Positions and light timing come from SIG and DIRS in the page (signs.js); this file only draws them.
    Shapes and colours follow photographs of the signs on Canning Highway and at Rous Head: yellow signal and sign poles, black target boards with a white edge, green direction signs with blue route shields. */
-import {lift} from './terrain.js?v=2';
+import {lift} from './terrain.js?v=3';
 export function makeRoadSigns({THREE,K,scene,GY}){
   const TAU=Math.PI*2,{tex,Kit,inst,M,vc}=K,YL='#e0a21a',GV='#9aa2a7',BK='#14171a',WH='#f4f5f3',S=1.15,D=new THREE.Object3D(),col=new THREE.Color();
   const by=t=>SIG.posts.filter(p=>p.t===t),yaw=p=>Math.atan2(p.dy,p.dx); // heading of the traffic; a sign faces back along it
