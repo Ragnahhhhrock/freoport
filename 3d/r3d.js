@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeKit} from './kit.js?v=2';
 import {makeStructures,setLandmarks} from './structures.js?v=10';
-import {makeVessels} from './vessels.js?v=10';
+import {makeVessels,trolleyZ} from './vessels.js?v=11';
 import {makeRailway} from './railway.js?v=7';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
@@ -240,7 +240,7 @@ async function boot(){
     const f=scene.fog,cc=R.getClearColor(new THREE.Color()),ca=R.getClearAlpha();scene.overrideMaterial=m;scene.fog=null;R.setClearColor(0,1);R.setRenderTarget(rt);R.clear();R.render(scene,o);R.readRenderTargetPixels(rt,0,0,nx,ny,px);
     R.setRenderTarget(null);R.setClearColor(cc,ca);scene.overrideMaterial=null;scene.fog=f;hide.forEach(q=>q[0].visible=q[1]);rt.dispose();m.dispose();shadowDirty=true;
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)h[j*nx+i]=px[((ny-1-j)*nx+i)*4]/2;return{x0,y0,c,nx,ny,h};}
-  const director=window.DIRECTOR=makeDirector({TAN,GY,heights,roadPos});
+  const director=window.DIRECTOR=makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ});
 
   let frameNo=0,slow=0,tacc=0;
   window.R3D={size,ocean,camera,scene,renderer:R,

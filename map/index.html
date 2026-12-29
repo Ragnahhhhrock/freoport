@@ -1985,15 +1985,15 @@ function step(dt){
     const s=c.b.ship,act=s&&s.state==='work'&&!s.call&&s.d.kind==='cont';
     c.raise+=((act?0:1)-c.raise)*Math.min(1,dt*.6);
     if(act&&c.raise<.12){
-      const pq=c.q;c.q+=dt/c.T;
-      const pose=cranePose(c);c.tr=pose.tr;c.h=pose.h;c.hang=pose.hang;
+      const pq=c.q,slow=c.slow||1;c.q+=dt/(c.T*slow); // slow: the crane seen from its own cab runs nearer to real speed, and each box counts for more so the ship still sails on time
+      const pose=cranePose(c),go=(a,b,r)=>a+clamp(b-a,-r*dt/slow,r*dt/slow);c.tr=go(c.tr,pose.tr,60);c.h=go(c.h,pose.h,130);c.hang=pose.hang; // a limit on speed, so nothing jumps when work starts or turns from unloading to loading
       if(!c.col)c.col=newBox().c;
       const crossed=th=>Math.floor(c.q-th)>Math.floor(pq-th),mode=s.mode;
       if(crossed(.12)){c.col=newBox().c;
         if(mode==='load'){const bl=stackFor(c.b,c.cx,false);if(bl){bl.tiers=Math.max(1,bl.tiers-1);carry(bl,c.cx,c.col,null);}}}
       if(crossed(.62)){count++;
-        if(mode==='unload'){s.load=Math.max(0,s.load-.014);const bl=stackFor(c.b,c.cx,true);if(bl)carry(c.cx,bl,c.col,()=>{addTier(bl);});}
-        else s.load=Math.min(1,s.load+.014);}
+        if(mode==='unload'){s.load=Math.max(0,s.load-.014*slow);const bl=stackFor(c.b,c.cx,true);if(bl)carry(c.cx,bl,c.col,()=>{addTier(bl);});}
+        else s.load=Math.min(1,s.load+.014*slow);}
     }else{c.tr+=(-14-c.tr)*Math.min(1,dt*2);c.h+=(56-c.h)*Math.min(1,dt*2);c.hang=false;}
   });
   // straddle carriers (crane work + ambient yard moves)

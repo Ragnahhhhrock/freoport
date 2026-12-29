@@ -191,7 +191,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <body>
 <canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>
 <script>window.LOAD=(function(){
-  var F={"/geo.js":[142],"/trains.js":[5],"/buses.js":[42],"/signs.js":[4],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[9],"/people-data.js":[81],"/people.js":[9],"/riders.js":[5],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/director.js":[13],"/3d/ferryport.js":[7],"/3d/kit.js":[4],"/3d/landmarks.js":[34],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[5],"/3d/portbeach.js":[12],"/3d/r3d.js":[14],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/structures.js":[16],"/3d/vessels.js":[16],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[511,1747802],"/3d/data/landmarks.bin":[83,608160]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  var F={"/geo.js":[142],"/trains.js":[5],"/buses.js":[42],"/signs.js":[4],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[9],"/people-data.js":[81],"/people.js":[9],"/riders.js":[5],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/director.js":[14],"/3d/ferryport.js":[7],"/3d/kit.js":[4],"/3d/landmarks.js":[34],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[5],"/3d/portbeach.js":[12],"/3d/r3d.js":[14],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/structures.js":[16],"/3d/vessels.js":[17],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[511,1747788],"/3d/data/landmarks.bin":[83,608160]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
   for(var k in F)sum+=F[k][0];
   function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
   function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
@@ -2009,15 +2009,15 @@ function step(dt){
     const s=c.b.ship,act=s&&s.state==='work'&&!s.call&&s.d.kind==='cont';
     c.raise+=((act?0:1)-c.raise)*Math.min(1,dt*.6);
     if(act&&c.raise<.12){
-      const pq=c.q;c.q+=dt/c.T;
-      const pose=cranePose(c);c.tr=pose.tr;c.h=pose.h;c.hang=pose.hang;
+      const pq=c.q,slow=c.slow||1;c.q+=dt/(c.T*slow); // slow: the crane seen from its own cab runs nearer to real speed, and each box counts for more so the ship still sails on time
+      const pose=cranePose(c),go=(a,b,r)=>a+clamp(b-a,-r*dt/slow,r*dt/slow);c.tr=go(c.tr,pose.tr,60);c.h=go(c.h,pose.h,130);c.hang=pose.hang; // a limit on speed, so nothing jumps when work starts or turns from unloading to loading
       if(!c.col)c.col=newBox().c;
       const crossed=th=>Math.floor(c.q-th)>Math.floor(pq-th),mode=s.mode;
       if(crossed(.12)){c.col=newBox().c;
         if(mode==='load'){const bl=stackFor(c.b,c.cx,false);if(bl){bl.tiers=Math.max(1,bl.tiers-1);carry(bl,c.cx,c.col,null);}}}
       if(crossed(.62)){count++;
-        if(mode==='unload'){s.load=Math.max(0,s.load-.014);const bl=stackFor(c.b,c.cx,true);if(bl)carry(c.cx,bl,c.col,()=>{addTier(bl);});}
-        else s.load=Math.min(1,s.load+.014);}
+        if(mode==='unload'){s.load=Math.max(0,s.load-.014*slow);const bl=stackFor(c.b,c.cx,true);if(bl)carry(c.cx,bl,c.col,()=>{addTier(bl);});}
+        else s.load=Math.min(1,s.load+.014*slow);}
     }else{c.tr+=(-14-c.tr)*Math.min(1,dt*2);c.h+=(56-c.h)*Math.min(1,dt*2);c.hang=false;}
   });
   // straddle carriers (crane work + ambient yard moves)
@@ -2817,7 +2817,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=31" onerror="LOAD.fail()"></script>
+<script type="module" src="/3d/r3d.js?v=32" onerror="LOAD.fail()"></script>
 <script src="/sound.js?v=3"></script>
 <script>
 (function(){
