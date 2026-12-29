@@ -17,7 +17,7 @@ The roads look right after dark now, and the traffic lights stand where the real
 - **After dark:** cars, utes, vans, trucks, road trains, buses, motorcycles and scooters have headlights that light the road ahead, and red tail lights.
 - **Day and night:** brake lights come on when a vehicle slows down, and stay on while it waits.
 
-![Brake lights on at a red light, with a motorcycle waiting at the left](/blog/img/headlights-and-lights/stop-line.jpg)
+![Brake lights on a car and a motorcycle at the Stirling Highway stop line, just as the light turns green](/blog/img/headlights-and-lights/stop-line.jpg)
 
 ## Traffic lights
 
