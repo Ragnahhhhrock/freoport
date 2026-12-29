@@ -18,6 +18,9 @@ export function makeRoadSigns({THREE,K,scene,GY}){
   /* ---------- stop lines ---------- */
   if(SIG.lines.length){const m=inst(new THREE.PlaneGeometry(.45,1).rotateX(-Math.PI/2),M('#e9e9e2',{roughness:.7,polygonOffset:true,polygonOffsetFactor:-9,polygonOffsetUnits:-36}),SIG.lines.map(l=>({x:l.x,y:GY+.235,z:l.y,a:-Math.atan2(l.dy,l.dx),sz:l.w})),false);m.renderOrder=9;scene.add(m);}
 
+  /* ---------- pedestrian crossings ---------- */
+  {const L=SIG.zebs.flatMap(z=>z.bars.map(b=>({x:b[0],y:GY+.236,z:b[1],a:-Math.atan2(z.dy,z.dx)})));if(L.length){const m=inst(new THREE.PlaneGeometry(3.6,.6).rotateX(-Math.PI/2),M('#f0f0ea',{roughness:.7,polygonOffset:true,polygonOffsetFactor:-9,polygonOffsetUnits:-36}),L,false);m.renderOrder=9;scene.add(m);}}
+
   /* ---------- standard signs: one texture per kind ---------- */
   const face=(w,h,fn,px=256)=>new THREE.MeshStandardMaterial({map:tex(px,Math.round(px*h/w),fn),roughness:.55,alphaTest:.5});
   const F='"Arial Narrow",Arial,Helvetica,sans-serif';

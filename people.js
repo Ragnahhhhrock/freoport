@@ -35,7 +35,7 @@ const PEOPLE=(function(){
   /* ---------- where people can walk ---------- */
   const W=WALKS.w.map(a=>{const p=[];for(let i=0;i<a.length;i+=4)p.push([a[i]/10,a[i+1]/10,a[i+2]/10,a[i+3]/10]);const q=p[1],r=p[0],mx=(q[0]+q[2]-r[0]-r[2])/2,my=(q[1]+q[3]-r[1]-r[3])/2;return{p,n:p.length,left:(r[2]-r[0])*my-(r[3]-r[1])*mx>0?1:0,at:new Map()};}); // left: the second edge is on the left going forwards
   const cum=[[],[],[],[]],ref=[];WALKS.d.forEach((a,i)=>{let k=0;for(let j=0;j<a.length;j+=5)for(let c=0;c<a[j];c++){for(let q=0;q<4;q++)cum[q].push((cum[q].length?cum[q][cum[q].length-1]:0)+a[j+1+q]);ref.push(i,k++);}});
-  const LK=WALKS.l.map(l=>({a:l[0],k:l[1],b:l[2],m:l[3],road:l[4]?{x:l[4][0],y:l[4][1],h:l[4][2]}:null,n:0,q:0,cool:0,held:null,open:0}));
+  const LK=WALKS.l.map(l=>({a:l[0],k:l[1],b:l[2],m:l[3],road:l[4]?{x:l[4][0],y:l[4][1],h:l[4][2]}:null,n:0,q:0,cool:0,held:null,open:0,want:-9}));
   LK.forEach(l=>{for(const[w,k]of[[l.a,l.k],[l.b,l.m]]){const M=W[w].at;if(!M.has(k))M.set(k,[]);M.get(k).push(l);}});
   const edge=(w,s)=>{const P=W[w].p,k=Math.max(0,Math.min(W[w].n-2,Math.floor(s))),f=Math.max(0,Math.min(1,s-k)),a=P[k],b=P[k+1];return[0,1,2,3].map(i=>a[i]+(b[i]-a[i])*f);};
   const mid=(w,k)=>{const q=W[w].p[k];return[(q[0]+q[2])/2,(q[1]+q[3])/2];};
@@ -44,8 +44,10 @@ const PEOPLE=(function(){
   /* ---------- crossing a road: people wait for a gap, then book the crossing in the same way vehicles book road space, so traffic gives way until they are over ---------- */
   const held=[];let T=0;
   const ped={v:0,s:0,wait:0,cl:[],zn:[],C:[0],L:3,W:3,boom:true,ped:true};
-  function ask(l){if(l.held)return T-l.open<5;if(T<l.cool||T<l.next)return false;l.next=T+.4+Math.random()*.3;
-    for(const o of held)if(Math.hypot(o.x-l.road.x,o.y-l.road.y)<16)return false;
+  /* At a painted crossing (l.zeb) drivers stop for anyone waiting, so the wait is only as long as it takes them. At traffic lights (l.sig) people wait until the traffic is held. */
+  function ask(l){if(l.zeb)l.want=T;if(l.held)return T-l.open<5;if(!l.zeb&&T<l.cool||T<l.next)return false;l.next=T+(l.zeb?.15:.4+Math.random()*.3);
+    if(l.sig&&l.sig.some(q=>!SIG.walk(q[0],q[1],Math.min(8,l.road.h*1.3+1))))return false;
+    for(const o of held)if(Math.hypot(o.x-l.road.x,o.y-l.road.y)<(l.zeb?6:16))return false;
     if(typeof LV==='undefined')return false;const a=mid(l.a,l.k),b=mid(l.b,l.m),L=Math.hypot(b[0]-a[0],b[1]-a[1]),o={v:ped,k:0,t:0,x:l.road.x,y:l.road.y,z:0,c:(b[0]-a[0])/L,s:(b[1]-a[1])/L,hl:l.road.h,hw:2.1};
     if(LV.taken(o,ped))return false;LV.hold(o);l.held=o;l.open=T;held.push(o);return true;}
   function release(l){LV.drop(l.held);held.splice(held.indexOf(l.held),1);l.held=null;l.cool=T+rnd(14,26);}
@@ -80,7 +82,7 @@ const PEOPLE=(function(){
     // slow down behind someone going the same way
     const c=cells.get(key(g.x+Math.cos(g.a),g.y+Math.sin(g.a)));if(c)for(const o of c)if(o!==g){const dx=o.x-g.x,dy=o.y-g.y,f=dx*Math.cos(g.a)+dy*Math.sin(g.a);if(f>.15&&f<1.5&&Math.abs(-dx*Math.sin(g.a)+dy*Math.cos(g.a))<.5&&Math.cos(o.a-g.a)>.5&&o.mv<=v)v=Math.max(.35,o.mv*.96);}
     if(g.L){const l=g.L,p=l.p[l.i],q=l.p[l.i+1],d=Math.hypot(q[0]-p[0],q[1]-p[1]);
-      if(l.i===1&&!l.on){if(l.l.road&&!ask(l.l)){l.wait+=dt;g.mv=0;if(l.wait>28){l.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.dir=-g.dir;g.o=.5;g.to=lane(g);place(g,0);}return false;}l.on=true;l.l.n++;if(l.l.road)l.l.q-=g.mem.length;}
+      if(l.i===1&&!l.on){if(l.l.road&&!ask(l.l)){l.wait+=dt;g.mv=0;if(l.wait>(l.l.sig?95:28)){l.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.dir=-g.dir;g.o=.5;g.to=lane(g);place(g,0);}return false;}l.on=true;l.l.n++;if(l.l.road)l.l.q-=g.mem.length;}
       if(l.l.road&&l.i===1)v=1.55;l.u+=v*dt;g.mv=v;
       if(l.u>=d){if(l.i===0){l.i=1;l.u=0;}else{l.l.n--;g.L=null;g.w=l.w;g.s=l.s;g.dir=g.s<1?1:g.s>W[g.w].n-2?-1:Math.random()<.5?1:-1;g.o=.5;g.to=lane(g);g.seen=l.s;}}
       place(g,dt);return false;}
@@ -146,6 +148,6 @@ const PEOPLE=(function(){
     const n=Math.max(1,Math.ceil(dt/.2)),h=dt/n;for(let i=L.length-1;i>=0;i--){let end=false;for(let k=0;k<n&&!end;k++)end=walk(L[i],h);if(end)drop(i);}
     for(const l of LK)if(l.held&&!l.n&&T-l.open>.5)release(l);
     matchStep(dt,ms,jump);S.total=heads;}
-  return{FIX,KIT,PH,S,L,M,LK,O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
+  return{FIX,KIT,PH,S,L,M,LK,mid,get T(){return T;},O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
 })();
 if(typeof module!=='undefined')module.exports=PEOPLE;

@@ -32,8 +32,8 @@ function makeCyclists(){
     // stretches where other traffic crosses the lane are booked in one piece
     const hot=[];for(let i=0;i<M;i++){const[hx,hy]=head(i);let h=Math.hypot(o.X[i]-TRAINS.XC.x,o.Y[i]-TRAINS.XC.y)<16;if(!h)RT.laneAt(o.X[i],o.Y[i],2.3,w=>{if(w.e.dx*hx+w.e.dy*hy<.9)h=true;});hot.push(h);if(h){const z=o.H[o.H.length-1],d=o.C[i];if(z&&d-z[1]<5)z[1]=d+1;else o.H.push([d-1,d+1]);}}
     const pass=(x,y,dx,dy,r,put)=>{let b=-1,bd=r;for(let i=0;i<M;i++){const d=Math.hypot(o.X[i]-x,o.Y[i]-y);if(d<bd){const h=head(i);if(h[0]*dx+h[1]*dy>.8){bd=d;b=i;}}}if(b>=0)put(o.C[b]+(x-o.X[b])*dx+(y-o.Y[b])*dy);};
-    SIG.app.forEach(g=>pass(g.x,g.y,g.dx,g.dy,9,d=>o.sg.push([d,g.S,g.g])));SIG.stops.forEach(g=>pass(g[0],g[1],g[2],g[3],6,d=>o.sg.push([d,'stop'])));o.sg.sort((a,b)=>a[0]-b[0]);
-    o.sg=o.sg.reduce((l,g)=>{if(g[1]==='stop'||!l.some(q=>q[1]===g[1]&&g[0]-q[0]<g[1].r*3.4))l.push(g);return l;},[]);o.sg.forEach(g=>{if(g[1].two)o.H.push([g[0]+1,g[0]+g[1].r*1.9]);});
+    SIG.app.forEach(g=>pass(g.x,g.y,g.dx,g.dy,9,d=>o.sg.push([d,g.S,g.g])));SIG.stops.forEach(g=>pass(g[0],g[1],g[2],g[3],6,d=>o.sg.push([d,'stop',g[4]])));SIG.zapp.forEach(g=>pass(g[0],g[1],g[2],g[3],9,d=>o.sg.push([d-3.8,g[4],0])));o.sg.sort((a,b)=>a[0]-b[0]);
+    o.sg=o.sg.reduce((l,g)=>{if(g[1]==='stop'||!l.some(q=>q[1]===g[1]&&g[0]-q[0]<g[1].r*3.4))l.push(g);return l;},[]);o.sg.forEach(g=>{if(g[1].two)o.H.push([g[0]+1,g[0]+g[1].r*1.9]);if(g[1].zeb)o.H.push([g[0]+1.4,g[0]+6]);});
     // paint: a white line on the traffic side, left out where other roads cross, and a bicycle symbol every 70 m or so. Each stretch is painted once.
     let S=null,mk=-50;for(let i=0;i<M;i++){const e=o.e[i],near=o.H.some(z=>o.C[i]>z[0]-2&&o.C[i]<z[1]+2);if(!e.cyc||used.has(e)||near||hot[i]){S=null;continue;}const[hx,hy]=head(i),t=W-.55;if(!S)lines.push(S=[]);S.push([o.X[i]-hy*t,o.Y[i]+hx*t]);if(o.C[i]-mk>70&&S.length>6){mk=o.C[i];marks.push({x:o.X[i],y:o.Y[i],a:Math.atan2(hy,hx)});}}
     L.forEach(e=>used.add(e));R.push(o);}
@@ -46,7 +46,7 @@ function makeCyclists(){
   const V=[];let timer=0;
   function spawn(fill){if(!R.length)return;let r=Math.random()*total,o=R[0];for(const q of R){r-=q.L;if(r<0){o=q;break;}}
     const kind=oneOf(['race','town','pack'],[45,30,25]),v={t:'cyclist',m:kind,road:true,cyclist:true,L:1.85,W:.7,X:o.X,Y:o.Y,C:o.C,H:o.H,sg:o.sg,end:o.end-1,o,ln:-1,z:0,B:4,acc:1.1,wait:0,dead:false,g:0,ph:Math.random()*6.28,k:rnd(.95,1.05),top:kind==='race'?rnd(7,9.2):rnd(4.4,6.2),col:any(JR),pt:any(PT),sk:any(SK)};
-    v.limAt=()=>v.top;const s=fill||Math.random()<.5?rnd(1.5,o.L-20):1.5;if(o.H.some(h=>h[0]<s+6&&h[1]>s-4))return;
+    v.limAt=q=>{LV.at(v,q);return Math.min(v.top,o.e[v.ai].lim/3.6);};const s=fill||Math.random()<.5?rnd(1.5,o.L-20):1.5;if(o.H.some(h=>h[0]<s+6&&h[1]>s-4))return;
     v.v=v.top*.6;const p=LV.at(v,s);v.px=p[0];v.py=p[1];if(!fill&&rtSeen(v)&&s>2)return; // nobody appears half way along a road in view
     if(!LV.start(v,s))return;LV.go(v,0,0);rtPlace(v);if(fill)v.g=1;V.push(v);}
   function update(dt){dt=Math.min(dt,.25);const n=want(),rush=rtRush>0;timer-=dt;if(V.length<n&&(rush||timer<=0)){timer=.25;for(let i=0;i<(rush||V.length<n*.7?4:1);i++)spawn(rush||V.length<n*.7);}
