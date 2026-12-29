@@ -1,7 +1,7 @@
 ---
 title: Crew and passengers now move about on deck
 date: 2026-12-29
-time: 19:33
+time: 19:38
 type: feature
 category: Port Operations
 image: /blog/img/deck-people/pool-deck.jpg

@@ -1,7 +1,7 @@
 ---
 title: Ship watchers on the North and South Moles
 date: 2026-12-29
-time: 19:34
+time: 19:39
 type: feature
 category: Scenery
 image: /blog/img/mole-ship-watchers/watching.jpg
