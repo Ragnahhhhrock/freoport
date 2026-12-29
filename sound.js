@@ -88,7 +88,7 @@ function tick(){
     go(.16,(x,y)=>hit('bang',x,y,8,.85+R()*.35,.5+R()*.5));go(.7,(x,y)=>hit('clunk',x,y,8,.8+R()*.5,.3+R()*.5));go(.5,(x,y)=>hit('rods',x,y,14,.85+R()*.4,.5+R()*.5));if(N)go(.12,(x,y)=>hit('toot',x,QN-30-R()*110,3,.85+R()*.4));
     if(box){if(now>(r.st||0)&&R()<.06*lv*dt){r.st=now+5+R()*6;r.sx=b.x+(R()-.5)*120;}if(now<r.st&&r.sx!==undefined&&lv>.1)put('w'+i,'siren',r.sx,QN-12,5,1,1);}});
   cranes.forEach((c,i)=>{if(c.raise>.13&&c.raise<.95&&c.b.ship)put('u'+i,'siren',c.cx,QN-12,20,1,.94);}); // booms going up or down
-  if(env.day>.3&&R()<.09*dt){const x=ear.x+(R()-.5)*160,y=ear.y+(R()-.5)*160;if(ear.h<160&&Math.abs(y-138)<330&&x>-1300&&x<1500)hit('gull',x,y,25,.9+R()*.25);} // gulls round the harbour by day
+  if(env.day>.3&&R()<.16*dt){const G=WILD.birds.filter(b=>b.sp==='gull'&&b.st!=='sit'&&Math.hypot(b.x-ear.x,b.y-ear.y,b.z-ear.h)<420);if(G.length){const b=G[Math.floor(R()*G.length)];hit('gull',b.x,b.y,b.z,.9+R()*.25);}} // the gulls on screen do the crying
 
   // the loudest get the voices
   C.sort((a,b)=>b.g-a.g);const n={},keep=new Set();for(const q of C){if(keep.size>=VOICES)break;n[q.k]=(n[q.k]||0)+1;if(CAP[q.k]&&n[q.k]>CAP[q.k])continue;let v=voices.get(q.id);

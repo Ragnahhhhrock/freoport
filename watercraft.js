@@ -37,7 +37,7 @@ function craftPose(c,dt){const q=WCR.at(c.r,c.s),b=WCR.at(c.r,Math.max(0,c.s-5))
   const d=c.a===undefined?0:Math.atan2(Math.sin(h-c.a),Math.cos(h-c.a)),w=dt>0?d/dt:0,k=dt>0?Math.min(1,dt*3):1;c.bank=(c.bank||0)+(clamp(Math.atan(w*c.v/9.8),-.42,.42)-(c.bank||0))*k;c.trim=(c.trim||0)+(clamp(c.v/14,0,1)*.075-(c.trim||0))*k;c.a=h;c.x=q[0];c.y=q[1];}
 function addCraft(o,s){const c={v:0,wid:1.7,ph:Math.random()*6,...o,s};craftPose(c,0);CRAFT.push(c);return c;}
 function rideOut(lane,part){const r=WCR.lanes[lane],n=Math.random()<.45?2:Math.random()<.25?3:1,sp=rnd(14,18.5),top=r.len*part;
-  for(let i=0;i<n;i++){const k=one(SKIS);addCraft({kind:'pwc',lane,name:'Jet ski',r,sp,shape:k[0],len:k[1],wid:k[2],col:k[3],trim2:k[4],crew:Array.from({length:Math.random()<.3?2:1},()=>[one(VESTS),one(SKINS)])},Math.max(0,top-i*48)).delay=top?0:i*48/sp;}}
+  for(let i=0;i<n;i++){const k=one(SKIS);addCraft({kind:'pwc',lane,name:'Jet ski',r,sp,shape:k[0],len:k[1],wid:k[2],col:k[3],trim2:k[4],crew:Array.from({length:Math.random()<.3?2:1},()=>[one(VESTS),one(SKINS)])},Math.max(0,top-i*48));const c=CRAFT[CRAFT.length-1];c.delay=top?0:i*48/sp;c.vis=!(c.delay>0);}} // vis is false until a rider has set off
 let skiTimer=5,craftStart=true;
 function updateCraft(dt){
   const club=clubOn(),day=skiDay();let irb=CRAFT.find(c=>c.kind==='irb'),ski=CRAFT.find(c=>c.kind==='rwc');
@@ -48,7 +48,7 @@ function updateCraft(dt){
   skiTimer-=dt;if(skiTimer<=0){const wk=isWeekend();skiTimer=wk?rnd(35,90):rnd(80,200);const free=[0,1,2].filter(l=>!CRAFT.some(c=>c.lane===l));if(day&&free.length>(wk?0:1))rideOut(one(free),0);}
   for(let i=CRAFT.length-1;i>=0;i--){const c=CRAFT[i];
     if(env.sunEl<-3||(!club&&c.kind==='irb'&&c.s<1)){CRAFT.splice(i,1);continue;} // dark, or packed up for the day
-    if(c.delay>0){c.delay-=dt;continue;}
+    if(c.delay>0){c.delay-=dt;c.vis=c.delay<=0;continue;}
     if(c.hold>0){c.hold-=dt;c.v=0;if(c.turn!==undefined){c.a+=clamp(Math.atan2(Math.sin(c.turn-c.a),Math.cos(c.turn-c.a)),-.5*dt,.5*dt);}continue;} // held in the shallows, swung round to face out
     delete c.turn;let want=c.sp;const left=c.r.len-c.s;
     if(c.kind==='irb'){if(c.s<70||left<70)want=4;if(left<16)want=1.6;} // under 8 knots within 50 m of the beach

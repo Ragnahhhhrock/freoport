@@ -35,8 +35,8 @@ export function makeWatercraft({THREE,K,scene}){
   const M=new Map(),lib=new Map();
   // the rescue craft share one body each; private jet skis are built as they come out
   function body(c){let m;if(c.kind==='irb'||c.kind==='rwc'){m=lib.get(c.kind);if(!m)lib.set(c.kind,m=c.kind==='irb'?boat():ski(c.len,c.wid,RED,YEL,[],false,true));m=m.clone();}else{m=ski(c.len,c.wid,c.col,c.trim2,c.crew,c.shape==='light');m.own=true;}m.scale.setScalar(E);m.rotation.order='YZX';root.add(m);return m;}
-  function sync(t,dyn){CRAFT.forEach(c=>{let m=M.get(c);if(!m)M.set(c,m=body(c));m.visible=!(c.delay>0);if(!m.visible)return;m.position.set(c.x,craftLift(c,t),c.y);m.rotation.set(c.bank||0,-c.a,(c.trim||0)+(c.v>3?.012*Math.sin(t*3.1+c.ph+1):0));
-      if(c.kind==='irb'||c.kind==='rwc'){if(env.lights>.04)dyn(c.x,1.9,c.y,2.4,'white',.7);}});
+  function sync(t,dyn,ocean){CRAFT.forEach(c=>{let m=M.get(c);if(!m)M.set(c,m=body(c));m.visible=!(c.delay>0);if(!m.visible)return;const q=ocean?ocean.ride(c.x,c.y,c.a,c.len*E,c.wid*E):null,lift=q?q.y+.06:craftLift(c,t);m.position.set(c.x,lift,c.y);m.rotation.set((c.bank||0)+(q?q.r:0),-c.a,(c.trim||0)+(q?q.p:0)+(c.v>3?.012*Math.sin(t*3.1+c.ph+1):0));
+      if(c.kind==='irb'||c.kind==='rwc'){if(env.lights>.04)dyn(c.x,lift+1.9,c.y,2.4,'white',.7);}});
     M.forEach((m,c)=>{if(!CRAFT.includes(c)){root.remove(m);if(m.own)m.geometry.dispose();M.delete(c);}});}
   return{root,sync};
 }
