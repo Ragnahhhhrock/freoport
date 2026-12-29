@@ -67,9 +67,9 @@ export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
     const x=(cat?-.398:-.413)*L,y=cat?H:H-.1,z=W/2-1;for(const g of[-1,1])A.push(walker('crew',[[x,y,g*.5],[x,y,g*z]],{lo:0,face:g*PI/2,when:1,rest:[8,30]}));
     return A;}
 
-  /* ---------- tugs and the pilot boat ---------- */
+  /* ---------- tugs and the pilot boat (the tug's deckhand works the towline: towlines.js) ---------- */
   function tugCrew(){const y=x=>3.48+((x+14.5)/29>.78?1.8*(((x+14.5)/29-.78)/.22)**2:0),r=a=>a.map(([x,z])=>[x,y(x),z]);
-    return[walker('port',r([[-6.8,.4],[-7.9,.8],[-7.9,4.25],[7,4.3],[7.7,1.5]]),{lo:1}),walker('port',r([[-6.8,-.4],[-7.9,-.8],[-7.9,-4.25],[7,-4.3],[7.7,-1.5]]),{lo:1})];}
+    return[walker('port',r([[-6.8,-.4],[-7.9,-.8],[-7.9,-4.25],[7,-4.3],[7.7,-1.5]]),{lo:1})];}
   const pilotCrew=()=>[walker('port',[[-7.15,1.6,.6],[-7.9,1.6,.6],[-7.9,1.6,-1.5]],{lo:1,rest:[10,40]})];
 
   /* ---------- the cruise gangway: a fixed bridge off the terminal's promenade, and a part that slides out to the ship ---------- */
