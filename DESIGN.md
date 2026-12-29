@@ -36,6 +36,9 @@ Header + nav, post card, category label, filter pill, pager, figure, primary and
 - The arrow points the way the air is moving across the model as seen, so it and the N tick turn with the camera.
 - Always say when the figure is a sample or a preset. "The Doctor is in" shows only for a live, dry, 20 to 39 km/h wind from the south to west between 11:00 and 20:00.
 
+### Latest update
+`#news` on the model: a small panel under the wind readout with a phosphor mono label and the newest post's title, linked to the post. Hidden on screens under 480px tall, where there is no room.
+
 ## Rules
 - Phosphor is the only primary action colour. Amber is for alerts.
 - Colour is never the only signal.
