@@ -8,14 +8,14 @@ import {makeKit} from './kit.js?v=9';
 import {makeStructures,setLandmarks} from './structures.js?v=31';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeRailway} from './railway.js?v=10';
-import {makeVessels,trolleyZ} from './vessels.js?v=22';
+import {makeVessels,trolleyZ} from './vessels.js?v=23';
 import {makeHarbourRail} from './harbourrail.js?v=1';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=6';
 import {makeTwoWheel} from './twowheel.js?v=5';
 import {makeVehicleLights} from './vehiclelights.js?v=1';
-import {makeDirector} from './director.js?v=45';
+import {makeDirector} from './director.js?v=46';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=17';
@@ -30,6 +30,7 @@ import {makeFences} from './fences.js?v=3';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
 import {makeCannon} from './cannon.js?v=1';
+import {makeHunt} from './hunt.js?v=1';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // moves the loading bar (tools/3d/loader.js) and lets the browser paint it
@@ -94,12 +95,11 @@ async function boot(){
   const afloat=(o,x,y,a,len,wid,k)=>{if(!ocean||!ocean.on){o.position.y=seaHeave(x,y,drawT,k,true);o.rotation.x=o.rotation.z=0;return;}const q=ocean.ride(x,y,a,len,wid);o.rotation.order='YZX';o.position.y=q.y;o.rotation.z=q.p;o.rotation.x=q.r;};let drawT=0;const atAnchor=[];
   await say(87,'Stacking the containers');
   const seaMat=S.seaMat,O=new THREE.Object3D(),Z0=new THREE.Matrix4().makeScale(0,0,0),col=new THREE.Color();
-  const TWO=YROW*YPL*3*2,CAP=Math.max(1,blocks.length*TWO),yard=K.boxes(CAP);let shadowDirty=true;
-  /* The stacks are kept by the simulation (bl.S in map/index.html); this only draws them. Every stack has room for three tiers of one 40 ft or two 20 ft boxes, and is drawn again when a carrier takes a box or sets one down. */
-  blocks.forEach((b,n)=>{const show=(i,s)=>{const L=b.S[i][s].b,x=rowX(b,i),z=placeY(b,s);for(let t=0;t<3;t++)for(let h=0;h<2;h++){const q=n*TWO+((i*YPL+s)*3+t)*2+h,o=L[t],g=o&&(o.length?o[h]:h?null:o);if(!g){yard.setMatrixAt(q,Z0);continue;}
-      O.position.set(x,GY+lev(t)+1.3,o.length?z+(h?3.06:-3.06):z);O.rotation.set(0,-g.a,0);O.scale.set(o.length?6.06:12.19,2.59,2.44);O.updateMatrix();yard.setMatrixAt(q,O.matrix);K.boxStyle(yard,q,g.L,g.c,g.w);}};
-    for(let i=0;i<YROW;i++)for(let s=0;s<YPL;s++)show(i,s);
-    b.show3=(i,s)=>{show(i,s);yard.instanceMatrix.needsUpdate=true;yard.instanceColor.needsUpdate=true;yard.geometry.attributes.aRow.needsUpdate=true;shadowDirty=true;};});
+  /* The port organiser (port.js) says which box is in which position; this draws it there. Boxes stand end-on to the wharf. A position holds one 40 ft box, or two 20 ft ones. */
+  const NP=PORT.cols.length*PORT.TIERS,yard=K.boxes(Math.max(1,NP*2)),yid=new Map(PORT.cols.map((q,i)=>[q,i*PORT.TIERS]));let shadowDirty=true;
+  const show=(q,t,b)=>{const i=(yid.get(q)+t)*2;for(const e of[0,1]){if(!b||e&&!b.b2){yard.setMatrixAt(i+e,Z0);continue;}const L=b.b2?6.06:12.19,g=e?b.b2:b;O.position.set(q.x,GY+.12+t*PORT.TH+1.3,q.y+(b.b2?(e?3.07:-3.07):0));O.rotation.set(0,-(b.a===undefined?Math.PI/2:b.a),0);O.scale.set(L,2.59,2.44);O.updateMatrix();yard.setMatrixAt(i+e,O.matrix);K.boxStyle(yard,i+e,g.L,g.c,g.w);}};
+  PORT.cols.forEach(q=>{for(let t=0;t<PORT.TIERS;t++)show(q,t,q.st[t]);});
+  PORT.onYard=(q,t,b)=>{show(q,t,b);yard.instanceMatrix.needsUpdate=true;yard.instanceColor.needsUpdate=true;yard.geometry.attributes.aRow.needsUpdate=true;shadowDirty=true;};
   scene.add(yard);
 
   /* ---------- moving things: pooled instances ---------- */
@@ -282,7 +282,7 @@ async function boot(){
   /* ---------- labels on the 2D overlay: a label is skipped where it would cover one already drawn ---------- */
   const placed=[],fT=ctx.fillText.bind(ctx),sT=ctx.strokeText.bind(ctx),room=(s,x,y)=>{if(x<-200||x>W+200||y<0||y>H)return false;const w=ctx.measureText(s).width/2+4;for(const p of placed)if(p.s===s&&Math.abs(p.x-x)<2)return true;for(const p of placed)if(Math.abs(p.x-x)<p.w+w&&Math.abs(p.y-y)<13)return false;placed.push({s,x,y,w});return true;};
   ctx.fillText=(s,x,y)=>{if(room(s,x,y))fT(s,x,y);};ctx.strokeText=(s,x,y)=>{if(room(s,x,y))sT(s,x,y);};
-  function overlay(t){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);placed.length=0;labelMax=cam.pitch<.2?Math.max(420,dist*2.6):Math.max(2500,dist*3);if(window.R3D_LABELS)window.R3D_LABELS();labelMax=0;if(env.flash>.01){ctx.fillStyle='rgba(235,240,255,'+(env.flash*.4).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
+  function overlay(t){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);placed.length=0;labelMax=cam.pitch<.2?Math.max(420,dist*2.6):Math.max(2500,dist*3);if(window.R3D_LABELS&&!hunt.on)window.R3D_LABELS();labelMax=0;if(env.flash>.01){ctx.fillStyle='rgba(235,240,255,'+(env.flash*.4).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
     if(director.fade>.01){ctx.fillStyle='rgba(11,18,24,'+Math.min(1,director.fade).toFixed(3)+')';ctx.fillRect(0,0,W,H);}}
 
   /* ---------- auto camera ---------- */
@@ -304,10 +304,11 @@ async function boot(){
     hide.forEach(q=>q[0].visible=q[1]);rt.dispose();m.dispose();shadowDirty=true;
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)h[j*nx+i]=px[((ny-1-j)*nx+i)*4]/2;return{x0,y0,c,nx,ny,h,peak};}
   const director=window.DIRECTOR=makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk});
+  const hunt=makeHunt({THREE,K,GY,scene,camera,director,TAN}); // the game: no labels while it is on, as they would give the answers away
 
   let frameNo=0,slow=0,tacc=0;
   window.R3D={detail:lod,trees:veg,hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,ocean,camera,scene,renderer:R,folk,tow,deck:dkf,mole:mof,
-    frame(t,dt){frameNo++;director.tick(dt);updView();sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);shadows();
+    frame(t,dt){frameNo++;director.tick(dt);updView();sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);hunt.tick(t,dt);shadows();
       R.info.render.frame++; // three.js uploads instance positions once per frame number, and a shadow pass uses up the next one: without this, people and vehicles are drawn one step behind after every shadow update
       R.render(scene,camera);overlay(t);
       // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail

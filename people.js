@@ -68,10 +68,16 @@ const PEOPLE=(function(){
     g.x=x;g.y=y;const a=Math.atan2(ty,tx);if(!dt)g.a=a;else{let d=a-g.a;d=Math.atan2(Math.sin(d),Math.cos(d));g.a+=d*Math.min(1,dt*5);}}
   // where each member of the group stands: side by side where there is room, else in file
   function member(g,i){const n=g.mem.length;if(n===1)return[g.x,g.y,g.a];
-    if(g.L){const c=Math.cos(g.a),s=Math.sin(g.a),o=(i-(n-1)/2)*.62;return[g.x-s*o,g.y+c*o,g.a];}
+    if(g.L){const c=Math.cos(g.a),s=Math.sin(g.a),k=g.L.l.road?g.L.file:0,o=(i-(n-1)/2)*.62*(1-k),b=i*.46*k;return[g.x-s*o-c*b,g.y+c*o-s*b,g.a];} // one behind the other at the kerb, side by side once the road is theirs
     const w=Math.max(.3,width(g.w,g.s)),side=w>1.7?2:1,row=Math.floor(i/side),col=side===1?0:(i%2?1:-1)*.31/w,s=Math.max(0,Math.min(W[g.w].n-1,g.s-g.dir*row*.3)),e=edge(g.w,s),o=Math.max(.04,Math.min(.96,g.o+(n%2&&row===((n-1)>>1)?0:col)));return[e[0]+(e[2]-e[0])*o,e[1]+(e[3]-e[1])*o,g.a];}
-  function take(g,l){const here=l.a===g.w&&Math.abs(l.k-g.s)<1.2,A=here?mid(l.a,l.k):mid(l.b,l.m),B=here?mid(l.b,l.m):mid(l.a,l.k),d=Math.hypot(B[0]-A[0],B[1]-A[1]),px=-(B[1]-A[1])/d,py=(B[0]-A[0])/d,r=l.road?Math.max(0,1.25-(g.mem.length-1)*.31):0,o=rnd(-r,r),bk=l.road?rnd(0,Math.min(.9,width(g.w,here?l.k:l.m)*.4)):0,cx=(B[0]-A[0])/d,cy=(B[1]-A[1])/d;if(l.road)l.q+=g.mem.length;
-    const a=[A[0]+px*o-cx*bk,A[1]+py*o-cy*bk],b=[B[0]+px*o,B[1]+py*o];g.L={l,p:[[g.x,g.y],a,b],i:0,u:0,w:here?l.b:l.a,s:here?l.m:l.k,wait:0,on:false};}
+  // is there a cycling lane within r metres of here? Looks in a grid of 2 m cells, made the first time it is asked
+  let grid=null;const byLane=(x,y,r)=>{const K=(i,j)=>i*20000+j;if(!grid){grid=new Map();for(const o of CYC.R)o.X.forEach((X,j)=>{const k=K(Math.floor(X/2),Math.floor(o.Y[j]/2));let l=grid.get(k);if(!l)grid.set(k,l=[]);l.push(X,o.Y[j]);});}
+    const i=Math.floor(x/2),j=Math.floor(y/2);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=grid.get(K(i+a,j+b));if(l)for(let q=0;q<l.length;q+=2)if(Math.hypot(l[q]-x,l[q+1]-y)<r)return true;}return false;};
+  /* How far to either side of a crossing people may wait: up to 1.25 m, less where that would leave someone standing in a cycling lane. Worked out once for each end of each crossing. */
+  const spread=(l,here,A,ux,uy)=>{const k=here?'ra':'rb';if(l[k])return l[k];const clear=o=>[0,1,2,3].every(i=>{const x=A[0]-uy*o-ux*i*.46,y=A[1]+ux*o-uy*i*.46;return!byLane(x,y,.8);});
+    return l[k]=[-1,1].map(s=>{let o=0;while(o<1.25&&clear(s*(o+.05)))o+=.05;return s*o;});};
+  function take(g,l){const here=l.a===g.w&&Math.abs(l.k-g.s)<1.2,A=here?mid(l.a,l.k):mid(l.b,l.m),B=here?mid(l.b,l.m):mid(l.a,l.k),d=Math.hypot(B[0]-A[0],B[1]-A[1]),px=-(B[1]-A[1])/d,py=(B[0]-A[0])/d,r=l.road?Math.max(0,1.25-(g.mem.length-1)*.31):0,S=l.road?spread(l,here,A,(B[0]-A[0])/d,(B[1]-A[1])/d):[0,0],o=rnd(Math.max(-r,S[0]),Math.min(r,S[1])),bk=l.road?rnd(0,Math.min(.9,width(g.w,here?l.k:l.m)*.4)):0,cx=(B[0]-A[0])/d,cy=(B[1]-A[1])/d;if(l.road)l.q+=g.mem.length;
+    const a=[A[0]+px*o-cx*bk,A[1]+py*o-cy*bk],b=[B[0]+px*o,B[1]+py*o];g.L={l,p:[[g.x,g.y],a,b],i:0,u:0,w:here?l.b:l.a,s:here?l.m:l.k,wait:0,on:false,file:0};}
   function drop(i){const g=L[i];if(g.L){if(g.L.on)g.L.l.n--;else if(g.L.l.road)g.L.l.q-=g.mem.length;}cnt[g.ch]-=g.mem.length;heads-=g.mem.length;g.mem.forEach(p=>{if(p.slot>=0&&free)free(p);});L[i]=L[L.length-1];L.pop();}
   let free=null;
   const cells=new Map(),key=(x,y)=>Math.floor(x/2)*4096+Math.floor(y/2);
@@ -80,7 +86,7 @@ const PEOPLE=(function(){
     let v=g.v;if(g.stop>0){g.stop-=dt;g.mv=0;return false;}
     // slow down behind someone going the same way
     const c=cells.get(key(g.x+Math.cos(g.a),g.y+Math.sin(g.a)));if(c)for(const o of c)if(o!==g){const dx=o.x-g.x,dy=o.y-g.y,f=dx*Math.cos(g.a)+dy*Math.sin(g.a);if(f>.15&&f<1.5&&Math.abs(-dx*Math.sin(g.a)+dy*Math.cos(g.a))<.5&&Math.cos(o.a-g.a)>.5&&o.mv<=v)v=Math.max(.35,o.mv*.96);}
-    if(g.L){const l=g.L,p=l.p[l.i],q=l.p[l.i+1],d=Math.hypot(q[0]-p[0],q[1]-p[1]);
+    if(g.L){const l=g.L,p=l.p[l.i],q=l.p[l.i+1],d=Math.hypot(q[0]-p[0],q[1]-p[1]);l.file=Math.max(0,Math.min(1,l.file+(l.on?-1:1)*dt/.5));
       if(l.i===1&&!l.on){if(l.l.road&&!ask(l.l)){l.wait+=dt;g.mv=0;if(l.wait>(l.l.sig?95:28)){l.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.dir=-g.dir;g.o=.5;g.to=lane(g);place(g,0);}return false;}l.on=true;l.l.n++;if(l.l.road)l.l.q-=g.mem.length;}
       if(l.l.road&&l.i===1)v=1.55;l.u+=v*dt;g.mv=v;
       if(l.u>=d){if(l.i===0){l.i=1;l.u=0;}else{l.l.n--;g.L=null;g.w=l.w;g.s=l.s;g.dir=g.s<1?1:g.s>W[g.w].n-2?-1:Math.random()<.5?1:-1;g.o=.5;g.to=lane(g);g.seen=l.s;}}
@@ -139,7 +145,10 @@ const PEOPLE=(function(){
     S.open=!!mk&&h>=mk[0]&&h<mk[1];S.day=D*dry;S.night=N*dry;S.market=S.open?(k==='fri'?90:200)*Math.min(1,D/600)*dry:0;
     const big=m&&m.f.comp==='WAFL';S.match=0;S.crowd=0;if(m){const u=m.u,e=m.end,F=big?1:.45;S.match=F*dry*(u<0?curve([[-75,20],[-25,290],[-5,240],[0,150]],u):u<e?curve([[0,150],[12,25],[e-4,25],[e,90]],u):curve([[e,320],[e+18,220],[e+35,10]],u));S.crowd=F*(1-.35*wet)*(u<0?curve([[-75,20],[-30,380],[-5,1080],[0,1200]],u):u<e?curve([[0,1200],[12,1320],[e,1320]],u):curve([[e,1300],[e+6,700],[e+20,90],[e+35,0]],u));}
     S.seat=Math.min(.94,(D/900*.95+N/470*.7)*(1-.75*wet));S.stand=Math.min(1,N/430)*(1-.5*wet);}
-  function update(dt){const ms=now();T+=dt;const jump=Math.abs(ms-lastMs)>4e5;lastMs=ms;scan-=dt;if(scan<=0||jump){scan=.5;plan(ms);}
+  // a few footpath edges were traced right beside a cycling lane: bring those in, so nobody walking there is brushed by a rider. Done once, when the lanes are known
+  let trimmed=false;function trim(){trimmed=true;const by=(x,y)=>byLane(x,y,.85);
+    for(const w of W)for(const q of w.p)for(const[i,k]of[[0,2],[2,0]]){const x=q[i],y=q[i+1],dx=q[k]-x,dy=q[k+1]-y;let f=0;while(f<.7&&by(x+dx*f,y+dy*f))f+=.05;if(f){q[i]=x+dx*f;q[i+1]=y+dy*f;}}}
+  function update(dt){if(!trimmed)trim();const ms=now();T+=dt;const jump=Math.abs(ms-lastMs)>4e5;lastMs=ms;scan-=dt;if(scan<=0||jump){scan=.5;plan(ms);}
     const want=[S.day,S.night,S.market,S.match].map(v=>v*cap),fan=matchAt(ms).live,col=fan?KIT[fan.f.away][0]:null;
     if(jump)for(let i=L.length-1;i>=0;i--)if(!L[i].L||!L[i].L.on)drop(i);
     for(let c=0;c<4;c++){let n=jump?3000:Math.max(1,Math.ceil(want[c]*dt/6));while(cnt[c]<want[c]&&n-->0){const g=spawn(c,col);if(jump){g.g=1;g.age=rnd(0,g.life*.8);}}if(cnt[c]>want[c]*1.05+4){let n=Math.ceil(cnt[c]*dt/8);for(const g of L)if(g.ch===c&&g.age<g.life&&!g.L){g.life=g.age;if(--n<=0)break;}}}
@@ -147,6 +156,6 @@ const PEOPLE=(function(){
     const n=Math.max(1,Math.ceil(dt/.2)),h=dt/n;for(let i=L.length-1;i>=0;i--){let end=false;for(let k=0;k<n&&!end;k++)end=walk(L[i],h);if(end)drop(i);}
     for(const l of LK)if(l.held&&!l.n&&T-l.open>.5)release(l);
     matchStep(dt,ms,jump);S.total=heads;}
-  return{FIX,KIT,PH,S,L,M,LK,mid,get T(){return T;},O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
+  return{W,FIX,KIT,PH,S,L,M,LK,mid,get T(){return T;},O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
 })();
 if(typeof module!=='undefined')module.exports=PEOPLE;

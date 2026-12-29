@@ -1,7 +1,7 @@
 ---
 title: Every vehicle now obeys the road rules
 date: 2026-12-29
-time: 23:30
+time: 23:14
 type: feature
 category: Roads & Traffic
 summary: No speeding, stop at red, go at green, give way at signs, and stop for people at pedestrian crossings. It applies to everything that drives or rides in the model.
@@ -16,7 +16,7 @@ Cars, vans, trucks, buses, motorcycles and bicycles now follow the road rules ev
 
 - **Speed limits:** traffic used to drive at a typical speed for each type of road, which could be above the posted limit. Now every road carries its own limit from OpenStreetMap, and nobody goes over it.
 - **Traffic lights:** vehicles stop at red and go at green. They wait at a green light only while the junction ahead is still blocked.
-- **Pedestrian crossings:** 52 crossings without lights are now painted on the roads. Drivers stop for anyone on a crossing or waiting at one, and do not queue across it.
+- **Pedestrian crossings:** 52 crossings without lights are now painted on the roads. Drivers stop for anyone on a crossing or waiting at one, and try not to queue across it.
 - **Stop and give way signs:** drivers come to a full stop at stop signs. At give way signs, roundabouts and right turns they wait for a gap.
 - **In the terminal:** straddle carriers and cars on the quay keep to 30 km/h, and yard trucks and utes to 40 km/h.
 - **On foot:** people near a painted crossing walk to it, and people crossing beside traffic lights wait until the traffic is held.
