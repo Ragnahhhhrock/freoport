@@ -124,6 +124,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     ()=>{const L=CRAFT.filter(c=>c.v>3&&c.x>-150&&c.x<2700),q=L.filter(c=>c.kind!=='pwc');return pick(few(q.length&&Math.random()<.6?q:L).map(c=>chase(c.kind==='pwc'?'Jet ski off Port Beach':c.name+' off Port Beach and Leighton',()=>CRAFT.includes(c)&&c.x>-240&&c.x<2950?{x:c.x,y:c.y,h:1.2,a:c.a,v:c.v*simSpeed}:null,15,9,TRAIL,'Chase',0)));},
     ()=>{const f=a=>()=>AIR.includes(a)&&a.x>-2600&&a.x<3000&&a.y>-1900&&a.y<1900?{x:a.x,y:a.y,h:a.z+2,a:a.a,v:a.v*simSpeed}:null,L=AIR.filter(a=>a.z>20),r=L.includes(rescue)&&Math.random()<.6?[rescue]:few(L,3);return pick(r.map(a=>chase(a.name,f(a),a.len*3.4,9,TRAIL,'Chase',0)));},
     ()=>wild(),
+    ()=>{const o=DRONE.o,p=o.pilot;if(!DRONE.up)return null;return Math.random()<.35?orbit('Flying a drone from the beach',{x:p.x,y:p.y,h:1.2},9,9,null,'Orbit',0):pick([chase('Drone over the beach near Leighton',()=>DRONE.up?{x:o.x,y:o.y,h:o.z,a:o.a,v:o.v*simSpeed}:null,4.5,14,[[14,52],[150,105],[60,18]],'Chase',0)]);},
     ()=>pick(few(trucks).map(k=>chase('Port truck',()=>trucks.includes(k)?{x:k.x,y:k.y,h:2.5,a:Math.atan2(k.dy,k.dx),v:4}:null,32,14,TRAIL))),
     ()=>pick(few(RTV.filter(v=>(v.t==='car'||v.t==='van')&&v.v>5)).map(v=>chase('Traffic in Fremantle',road(v,1.5,()=>RTV),21,15,TRAIL)))];
   /* ---------- a whale or a shark: the auto camera drops what it is doing and follows until it has gone; at any other time a button offers the view ---------- */

@@ -10,7 +10,7 @@ const btn=document.getElementById('sfxBtn'),AC=window.AudioContext||window.webki
 const SR=24000,R=Math.random,three=!!document.getElementById('ov'),coarse=matchMedia('(pointer:coarse)').matches,VOICES=coarse?14:26;
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-const KIND={shipIdle:[.55,60,520],shipRun:[.95,70,750],tug:[.7,40,420],ferry:[.7,45,480],launch:[.5,25,260],diesel:[.62,24,280],bus:[.6,24,280],straddle:[.5,26,280],petrol:[.2,12,110],tyre:[.42,16,200],loco:[.85,45,520],emu:[.5,32,380],wheels:[.8,36,430],crane:[.32,40,330],beep:[.05,22,200],bell:[.3,30,300],yard:[.75,190,1500],siren:[.07,45,520],prop:[.6,110,1700],heli:[.85,120,1900]};
+const KIND={shipIdle:[.55,60,520],shipRun:[.95,70,750],tug:[.7,40,420],ferry:[.7,45,480],launch:[.5,25,260],diesel:[.62,24,280],bus:[.6,24,280],straddle:[.5,26,280],petrol:[.2,12,110],tyre:[.42,16,200],loco:[.85,45,520],emu:[.5,32,380],wheels:[.8,36,430],crane:[.32,40,330],beep:[.05,22,200],bell:[.3,30,300],yard:[.75,190,1500],siren:[.07,45,520],prop:[.6,110,1700],heli:[.85,120,1900],drone:[.3,14,260]};
 const CAP={yard:3,siren:1,tyre:4,petrol:2,diesel:4,bus:3,straddle:3,crane:3,shipIdle:3,beep:1,tug:3,ferry:2};
 const HIT={bang:[1.7,75,1100],rods:[.45,40,420],gull:[.3,60,500],toot:[.6,45,560],clunk:[1.6,60,800],clank:[.55,42,420],hornBig:[1.5,170,2200],hornMid:[1.4,150,1900],hornFerry:[1.1,110,1300],hornTrain:[1.1,90,1000],hornFreight:[1.2,100,1200]};
 
@@ -19,7 +19,7 @@ let ac=null,out=null,on=false,timer=0,last=0;const bufs={},voices=new Map(),seen
 const toBuf=x=>{const b=ac.createBuffer(1,x.length,SR);b.getChannelData(0).set(x);return b;};
 const MANY={clunk:7,clank:5,bang:4,rods:4,gull:4,toot:2};
 const pick=k=>bufs[k]&&bufs[k][Math.floor(R()*bufs[k].length)]; // undefined until the worker has made it
-function makeAll(){let w;try{w=new Worker('/sound-synth.js?v=2');}catch(e){return;}const Q=['yard','clunk','clank','shipIdle','diesel','straddle','crane','tyre','bus','bang'];for(const k of[...Object.keys(KIND),...Object.keys(HIT)])if(!Q.includes(k))Q.push(k);for(const k in MANY)for(let i=1;i<MANY[k];i++)Q.push(k);
+function makeAll(){let w;try{w=new Worker('/sound-synth.js?v=3');}catch(e){return;}const Q=['yard','clunk','clank','shipIdle','diesel','straddle','crane','tyre','bus','bang'];for(const k of[...Object.keys(KIND),...Object.keys(HIT)])if(!Q.includes(k))Q.push(k);for(const k in MANY)for(let i=1;i<MANY[k];i++)Q.push(k);
   let left=Q.length;w.onmessage=e=>{(bufs[e.data[0]]=bufs[e.data[0]]||[]).push(toBuf(e.data[1]));if(!--left){w.terminate();FP.ready=true;}};Q.forEach(k=>w.postMessage([k]));}
 const ear={x:0,y:0,h:0},rush={};
 function placeEar(){const zoom=cam.z*VW.S*Math.tan(16*Math.PI/180)*2,dist=innerHeight/zoom,k=dist*(three?.5:.25),cp=Math.cos(cam.pitch);ear.x=cam.x+VW.s*cp*k;ear.y=cam.y+VW.c*cp*k;ear.h=(three&&cam.hk?6+(cam.h-6)*cam.hk:6)+VW.sp*k;}
@@ -48,6 +48,8 @@ function tick(){
   CRAFT.forEach(c=>{if(c.delay>0)return;c.sid=c.sid||'w'+Math.random();const r=cl(c.v/15,0,1);put(c.sid,'launch',c.x,c.y,1,c.v<.2?.12:.3+.6*r,(c.kind==='irb'?1.15:1.35)+.75*r);}); // small two-stroke outboard, and the higher note of a jet ski
 
   AIR.forEach((a,i)=>{const p=a.spool===undefined?1:a.spool;if(a.heli)put('h'+a.id,'heli',a.x,a.y,a.z+3,p*(a.state==='pad'?.55:a.type==='rescue'?1:.75),(a.type==='rescue'?1:.76)*(.45+.55*p));else put('h'+a.id,'prop',a.x,a.y,a.z+2,1,a.type==='low'?1.08:1);});
+
+  {const o=DRONE.o;if(o.here&&o.spin>.05)put('drone','drone',o.x,o.y,o.z+1,o.spin,.55+.4*o.spin+.012*o.v+.05*Math.max(-1,Math.min(1,o.vz/3)));} // four small propellers: higher as it climbs or speeds up
 
   // quay cranes: motors while the trolley and hoist move, twistlocks as a box is picked up, a clunk as it lands
   cranes.forEach((c,i)=>{const id='c'+i,y=QN+c.tr;let t=seen.get(id);if(!t)seen.set(id,t={q:c.q,tr:c.tr,h:c.h,m:0});t.t=stamp;const mv=(Math.abs(c.tr-t.tr)+Math.abs(c.h-t.h))/dt/speed;t.m+=(cl(mv/26,0,1)-t.m)*Math.min(1,dt*6);
