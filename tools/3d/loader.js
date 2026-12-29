@@ -10,7 +10,7 @@ window.LOAD=(function(){
   var note;function wait(){note=setTimeout(function(){if(!dead)$('ldNote').textContent='Still going. The first visit takes longest, and slower connections and older phones need a little more time.';},6000);}
   /* ---------- level of detail ----------
      Asked for once, before the port is built. The choice is kept in this browser, and can be changed from the menu, which loads the page again. ?detail=low, medium or high in the address skips the question without saving anything (the tools use it). */
-  var KEY='freoport.detail',L=['low','medium','high'],SAY=['Fastest to load. No trees or shadows, a still sea, and fewer people and parked cars.','A lighter port. The avenues are complete, with half of the other trees and fewer people.','Everything: all the trees, full shadows and the moving sea. Takes the longest to load.'];
+  var KEY='freoport.detail',L=['low','medium','high'],SAY=['Fastest to load. No trees or shadows, a still sea, and fewer people and parked cars.','Lighter to run than high, and a little quicker to load. Half of the wild trees and fewer people.','Everything: all the trees, full shadows and the moving sea. Takes the longest to load.'];
   var ONLY={low:['/3d/trees.js','/3d/trees-data.js','/3d/ocean.js']}; // files a level does without
   function saved(){try{var v=localStorage.getItem(KEY);return L.indexOf(v)<0?null:v}catch(e){return null}}
   function save(v){try{localStorage.setItem(KEY,v);return true}catch(e){return false}}
