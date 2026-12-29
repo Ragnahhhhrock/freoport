@@ -71,7 +71,7 @@ const TRAINS=(function(){
   function trains(ms){const r=[],d0=dayOf(ms);for(const d of[d0-1,d0]){const t=(ms+PT-d*DAY)/1000;for(const m of day(d)){if(t<(m.arr-12)*60||t>(m.dep+12)*60)continue;const q=place(m,t);if(!q)continue;
       const R=q.dir==='in'?down:up,n=+m.f[1],L=n*LEN[m.f[0]],s0=q.dir==='in'?sP.in:sP.out,sn=q.dir==='in'?nfD:nfU;
       const k=Math.max(0,Math.min(1,(q.s-s0)/(sn-s0))),pe=q.s+L/2*k;                                          // Perth end; eases from end-aligned to centred on the island platform
-      if(pe-L>R.len)continue;const cars=[];for(let i=0;i<n;i++){const s=pe-(i+.5)*LEN[m.f[0]];if(s>R.len-1||s<1)continue;const c=pose(R,s);c.i=i;c.n=n;cars.push(c);}
+      if(pe-L>R.len)continue;const cars=[];for(let i=0;i<n;i++){const s=pe-(i+.5)*LEN[m.f[0]];if(s>R.len-1||s<1)continue;const c=pose(R,s);c.i=i;c.n=n;c.s=s;cars.push(c);}
       if(cars.length)r.push({f:m.f,m,d,dir:q.dir,s:q.s,stop:!!q.stop,nf:!!q.nf,out:q.dir==='in'?m.ein:m.eout,cars,R});}}return r;}
   // level crossing at Peter Hughes Drive, Victoria Quay: closed from about 25 s before a train until it has cleared
   const XC={x:1121.5,y:483};let xm=-1,xv=false;
