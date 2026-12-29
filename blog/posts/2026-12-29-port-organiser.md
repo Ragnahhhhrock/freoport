@@ -10,7 +10,7 @@ image: /blog/img/port-organiser/ship-to-stack.jpg
 
 Boxes already moved in a [physically believable way](/blog/containers-now-obey-gravity/), but each one went to whichever stack was handy. Now every move is planned before the first box is lifted.
 
-![A straddle carrier collects a box from under the crane, drives over the row and lowers it into its position](/blog/img/port-organiser/ship-to-stack.mp4)
+![A straddle carrier brings a box over the row and lowers it into the position it was given](/blog/img/port-organiser/ship-to-stack.mp4)
 
 ## How a ship is worked
 
