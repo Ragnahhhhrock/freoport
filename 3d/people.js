@@ -16,7 +16,7 @@ export function makePeople({THREE,K,GY,scene,small}){
     vB=part<.5?vec3(-1.):part<1.5?cP:part<2.5?cS:part<3.5?cH:cT;float L=abs(limb),sd=sign(limb);
     if(L>.5&&L<1.5){vec2 q=transformed.xy;if(an.z>.5){if(q.y<.459)q=vec2(.44+q.x,q.y+.42);else q=vec2(0.,.88)+vec2(.88-q.y,q.x);}
       else{float w=an.x+(sd>0.?0.:3.14159);if(q.y<.459)q=vec2(0.,.46)+rt(q-vec2(0.,.46),-an.y*1.3*max(0.,cos(w)));q=vec2(0.,.9)+rt(q-vec2(0.,.9),sin(w)*an.y);}transformed.xy=q;}
-    else if(L>1.5){float w=an.x+(sd>0.?3.14159:0.);vec2 q=transformed.xy-vec2(0.,1.4);float a=an.z>.5?.75+max(0.,sd)*an.y:an.z<-1.5?(sd>0.?2.55+.35*sin(an.x):.08):an.z<-.5?2.7:an.z<-.2?1.45:sin(w)*an.y*.85;transformed.xy=vec2(0.,1.4)+rt(q,a);}
+    else if(L>1.5){float w=an.x+(sd>0.?3.14159:0.);vec2 q=transformed.xy-vec2(0.,1.4);float a=an.z>.5?.75+max(0.,sd)*an.y:an.z<-1.5?(sd>0.?2.55+.35*sin(an.x):.08):an.z<-.5?2.7:an.z<-.2?1.45:an.z<-.1?1.22+.42*sin(w):sin(w)*an.y*.85;transformed.xy=vec2(0.,1.4)+rt(q,a);}
     if(an.z>.5)transformed.y-=.42;`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;').replace('#include <color_fragment>','#include <color_fragment>\nif(vB.x>-.5)diffuseColor.rgb=vB;');};
   const col=new THREE.Color(),OB=new THREE.Object3D(),Z=new THREE.Matrix4().makeScale(0,0,0);

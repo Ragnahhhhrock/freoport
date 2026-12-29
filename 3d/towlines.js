@@ -31,10 +31,11 @@ export function makeTowlines({THREE,K,scene,small,crowd,hb,tugM}){
     const lean=o.mv?0:haul;v.set(o.p[0]-Math.cos(o.a)*lean,typeof y==='function'?y(o.p[0]):y,o.p[1]-Math.sin(o.a)*lean).applyMatrix4(root.matrix);if(shown[cn]!==o){shown[cn]=o;C.look(cn,o.look);dirty=true;}C.pose(cn++,v.x,v.y,v.z,a+o.a,o.look.k,(o.d*4.1)%6.283,o.mv?.47:.04,o.mv?0:arm);}
   function people(i,t,s,pt,sr,dt){const l=t.ln,st=l?l.st:'',k=l?l.k:0,o=who[i]||(who[i]={a:mk('deck'),b:mk('deck'),c:mk('port')}),e=pt.e,R=tugM[i];
     const pull=Math.sin(simT*5.2)*.09;
-    if(!pt.shut){const z=e*(pt.hw-.62),gone=t.ph==='back'||t.ph==='escort',far=gone||st==='fast'||st==='ease';
+    if(!pt.shut){const z=e*(pt.hw-.62),gone=t.ph==='back'||!l&&(t.ph==='shift'||t.ph==='push'||t.ph==='slip'),far=gone||st==='fast'||st==='ease';
       const busy=st==='heave'||st==='haul'||st==='lower',arm=st==='throw'?(k<.3?-.3:k<.5?-1:-.3):busy||st==='bend'?-.3:0;
-      stand(o.a,pt.x+(gone?5.5+9*(pt.g<0):far?5.5:.95),pt.y,z,e*PI/2,arm,dt,sr,s.a||0,st==='heave'?pull:0);
-      stand(o.b,gone?pt.x-15:far?pt.x-6.5:pt.bx-(st==='eye'||st==='lift'?.75:1.3),pt.y,z,st==='eye'||st==='lift'?0:e*PI/2,st==='eye'||st==='lift'||busy?-.3:0,dt,sr,s.a||0,busy?-pull:0);}
+      if(pt.aft){stand(o.a,pt.x+(far?2.4:.8),pt.y,e*.85,PI,arm,dt,sr,s.a||0,st==='heave'?pull:0);stand(o.b,pt.bx,pt.y,e*(pt.bz+(st==='eye'||st==='lift'?.75:1.3)),-e*PI/2,st==='eye'||st==='lift'||busy?-.3:0,dt,sr,s.a||0,busy?-pull:0);}
+      else{stand(o.a,pt.x+(gone?5.5+9*(pt.g<0):far?5.5:.95),pt.y,z,e*PI/2,arm,dt,sr,s.a||0,st==='heave'?pull:0);
+      stand(o.b,gone?pt.x-15:far?pt.x-6.5:pt.bx-(st==='eye'||st==='lift'?.75:1.3),pt.y,z,st==='eye'||st==='lift'?0:e*PI/2,st==='eye'||st==='lift'||busy?-.3:0,dt,sr,s.a||0,busy?-pull:0);}}
     const fwd=st==='bend'||st==='heave'&&k<.35||st==='tail';
     stand(o.c,fwd?11.35:7.3,deckY,fwd?1.5:2.5,fwd?(st==='bend'?-1.9:-.35):-.25,fwd?-.3:st==='lower'||st==='haul'?-.3:0,dt,R,t.a,st==='tail'?pull:0);}
 
@@ -52,7 +53,8 @@ export function makeTowlines({THREE,K,scene,small,crowd,hb,tugM}){
     for(let i=1;i<n;i++)for(const g of l.free?[n]:[0,n]){const j=i*3,m=g*3,R=Math.abs(i-g)*rest,dx=p[j]-p[m],dy=p[j+1]-p[m+1],dz=p[j+2]-p[m+2],d=Math.hypot(dx,dy,dz);if(d>R){const c=R/d;p[j]=p[m]+dx*c;p[j+1]=p[m+1]+dy*c;p[j+2]=p[m+2]+dz*c;}}
     // against the ship's side, on the tug's deck, and on the water
     for(let i=1;i<n;i++){const j=i*3;v.set(p[j],p[j+1],p[j+2]);w.copy(v).applyMatrix4(inv);let hit=false;
-      if(w.y<pt.y+(pt.shut?20:.25)){const hw=pt.W/2*hb(w.x/pt.L+.5,cl(w.y/pt.H,0,1),pt.F)+.07;if(pt.e*w.z<hw){w.z=pt.e*hw;v.copy(w).applyMatrix4(sr.matrix);hit=true;}}
+      if(pt.aft){if(w.y<pt.y+(pt.shut?20:.25)&&w.x>-pt.L/2-.07&&w.x<0&&Math.abs(w.z)<pt.W*.44){w.x=-pt.L/2-.07;v.copy(w).applyMatrix4(sr.matrix);hit=true;}}
+      else if(w.y<pt.y+(pt.shut?20:.25)){const hw=pt.W/2*hb(w.x/pt.L+.5,cl(w.y/pt.H,0,1),pt.F)+.07;if(pt.e*w.z<hw){w.z=pt.e*hw;v.copy(w).applyMatrix4(sr.matrix);hit=true;}}
       w.copy(v).applyMatrix4(invT);if(w.x>-14&&w.x<14.6&&Math.abs(w.z)<4.6){const y=deckY(w.x)+.12;if(w.y<y&&w.y>y-2.5){w.y=y;v.copy(w).applyMatrix4(tr.matrix);hit=true;}}
       const sea=wave(v.x,v.z)+.03;if(v.y<sea){v.y=sea;hit=true;}
       if(hit){p[j]=v.x;p[j+1]=v.y;p[j+2]=v.z;for(let c=0;c<3;c++)q[j+c]=mix(q[j+c],p[j+c],.35);}}}
@@ -67,7 +69,7 @@ export function makeTowlines({THREE,K,scene,small,crowd,hb,tugM}){
 
   function rope(i,t,s,pt,sr,dt,cam,wave){const l=lines[i],ln=t.ln,tr=tugM[i],k=ln.k,st=ln.st,e=pt.e;
     inv.copy(sr.matrix).invert();invT.copy(tr.matrix).invert();
-    const chock=at(new V3(),pt.x,pt.y+.5,e*(pt.hw+(pt.shut?.06:-.12)),sr.matrix),hand=at(new V3(),pt.x+.95,pt.y+1.45,e*(pt.hw+(pt.shut?.1:-.05)),sr.matrix),stp=at(new V3(),...STAPLE,tr.matrix),grip=at(new V3(),11.6,deckY(11.6)+1.2,.95,tr.matrix),land=at(new V3(),11.3,deckY(11.3)+.12,.5,tr.matrix);
+    const chock=pt.aft?at(new V3(),pt.x-(pt.shut?.62:.05),pt.y+.5,pt.z0,sr.matrix):at(new V3(),pt.x,pt.y+.5,e*(pt.hw+(pt.shut?.06:-.12)),sr.matrix),hand=pt.aft?at(new V3(),pt.x,pt.y+1.45,pt.z0+e*.8,sr.matrix):at(new V3(),pt.x+.95,pt.y+1.45,e*(pt.hw+(pt.shut?.1:-.05)),sr.matrix),stp=at(new V3(),...STAPLE,tr.matrix),grip=at(new V3(),11.6,deckY(11.6)+1.2,.95,tr.matrix),land=at(new V3(),11.3,deckY(11.3)+.12,.5,tr.matrix);
     l.T0.copy(l.T);l.B0.copy(l.B);l.free=false;let L,fist=false;const hv=pt.shut?chock:hand;
     if(st==='throw'){ // he swings the coil, throws, and the fist flies free under gravity to the tug's foredeck
       l.T.copy(hv);const f=cl((k-.32)/.5,0,1),T=.5*ln.L[0][1];fist=true;
@@ -92,7 +94,7 @@ export function makeTowlines({THREE,K,scene,small,crowd,hb,tugM}){
     // points to draw: inboard run, span (smoothed), and the run from the staple back to the drum
     const pts=[],p=l.p,add=(x,y,z,s0)=>pts.push({x,y,z,s:s0,k:kindAt(l,s0)});l.eye.visible=false;
     if(!pt.shut&&(st==='eye'||st==='fast'||st==='ease'||st==='lift')){ // the eye comes in through the chock, is walked to the bitts and dropped over the post
-      const g=st==='eye'?k:st==='lift'?1-k:1,go=sm(g/.62),dr=sm((g-.62)/.38),lift=Math.sin(Math.min(1,g/.8)*PI)*.35+(1-dr)*.55*go,O=at(new V3(),mix(pt.x+.25,pt.bx+.36+.6,go),pt.y+.5+lift*(1-dr*.6)-.02*dr,e*mix(pt.hw+.5,pt.bz,go),sr.matrix),D=O.clone().sub(chock).negate();if(D.lengthSq()<.01)D.set(0,0,1);putEye(l,O,D,true);
+      const g=st==='eye'?k:st==='lift'?1-k:1,go=sm(g/.62),dr=sm((g-.62)/.38),lift=Math.sin(Math.min(1,g/.8)*PI)*.35+(1-dr)*.55*go,O=at(new V3(),pt.aft?mix(pt.x-.5,pt.bx-.2,go):mix(pt.x+.25,pt.bx+.36+.6,go),pt.y+.5+lift*(1-dr*.6)-.02*dr,e*(pt.aft?pt.bz*go*.86:mix(pt.hw+.5,pt.bz,go)),sr.matrix),D=O.clone().sub(chock).negate();if(D.lengthSq()<.01)D.set(0,0,1);putEye(l,O,D,true);
       const E=O.clone().addScaledVector(D.normalize(),Math.min(.78,O.distanceTo(chock)));add(E.x,E.y,E.z,-.6);}
     const cr=(a,b,c,d,f)=>.5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f*f*f),rs=l.L/(N-1),I=q=>cl(q,0,N-1)*3;
     for(let a=0;a<N;a++){add(p[a*3],p[a*3+1],p[a*3+2],a*rs);if(a<N-1){const A=I(a-1),B=I(a),C0=I(a+1),D=I(a+2);add(cr(p[A],p[B],p[C0],p[D],.5),cr(p[A+1],p[B+1],p[C0+1],p[D+1],.5),cr(p[A+2],p[B+2],p[C0+2],p[D+2],.5),(a+.5)*rs);}}
@@ -103,9 +105,9 @@ export function makeTowlines({THREE,K,scene,small,crowd,hb,tugM}){
 
   return{meshes:[...meshes,C.m],lines,
     draw(dt,camera,live,sea){dt=Math.min(.25,dt)*simSpeed;cn=0;dirty=false;const cam=camera.position;cam.k=Math.tan(camera.fov*PI/360)/.28675;
-      tugs.forEach((t,i)=>{const l=lines[i],s=t.b.ship,g=s&&live.get(s),root=g&&g.root,off=()=>{if(l.on){l.on=false;l.m.visible=l.eye.visible=l.fist.visible=false;l.out=0;}};
-        const pt=g&&g.tug&&g.tug.find(p=>p.g===(t.bow?1:-1)&&p.e===(t.b.side==='N'?-1:1)),D=Math.hypot(t.x-cam.x,cam.y,t.y-cam.z);
-        const hands=pt&&(t.ph==='round'||t.ph==='draw'||t.ph==='cast'||t.ph==='go'&&s.call||t.ph==='escort'||t.ph==='back'&&who[i]);
+      tugs.forEach((t,i)=>{const l=lines[i],s=t.s,g=s&&live.get(s),root=g&&g.root,off=()=>{if(l.on){l.on=false;l.m.visible=l.eye.visible=l.fist.visible=false;l.out=0;}};
+        const pt=g&&g.tug&&t.role!=='quarter'&&g.tug.find(p=>t.side?p.g===1&&p.e===t.side:p.g===0&&p.e===(s.berth.side==='N'?1:-1)),D=Math.hypot(t.x-cam.x,cam.y,t.y-cam.z);
+        const hands=pt&&(t.ln||t.ph==='tow'||t.ph==='draw'||t.ph==='go'&&s.call||t.ph==='wait'&&s.clear||who[i]&&t.ph!=='home');
         if(!hands)who[i]=null;if(!pt||!hands){off();return;}root.updateMatrix();tugM[i].updateMatrix();const y=tugM[i].position.y;
         if(D<460)people(i,t,s,pt,root,dt);
         if(t.ln&&D<2600)rope(i,t,s,pt,root,dt,cam,sea||(()=>y));else off();});
