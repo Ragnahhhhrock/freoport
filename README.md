@@ -86,5 +86,7 @@ No two moving things may overlap, in either view.
 - `3d/director.js` runs the home page camera. It is on by default and changes view every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
 - Add landmarks to `LANDMARKS` and roaming routes to `ROUTES` at the top of the file.
 - `heights()` in `3d/r3d.js` reads a 4 m height grid of everything fixed once at load. The camera uses it to pick a clear angle and rise over buildings.
-- Dragging, scrolling or using a camera button pauses it for a minute. Choosing a view or landmark from the menu turns it off until Play is pressed. Visitors whose device asks for reduced motion start with it off.
+- The row of buttons under the port is Auto plus six preset views: Harbour, Follow ship, Harbour entrance, Container terminal, Victoria Quay and Old town. Edit them in `PRESETS`. It replaced the zoom, rotate, tilt and drag-mode buttons and the menu's Camera views section on the home page; `/map/` keeps its buttons.
+- Follow ship picks a ship on the move, or the one alongside closest to sailing.
+- Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. Visitors whose device asks for reduced motion start with it off.
 - `/map/` has no auto camera.
