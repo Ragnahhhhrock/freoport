@@ -10,13 +10,13 @@ const LENS=32,TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,
 const LANDMARKS=[
   ['Fremantle Town Hall',114,878,15,52,13],['Fremantle Markets',78,1111,5,85,20],['The Cappuccino Strip',-22,985,2,62,24],['High Street Mall',50,811,2,58,24],['FOMO and Kings Square',165,915,3,90,26],['Henderson Street Mall, Fremantle Markets',60,1067,2,58,30],['Fremantle Oval',156,1259,2,150,18],
   ['Fremantle Prison',401,1336,8,170,18],['Port Beach',1545,-722,1,110,18],['Bathers Beach',-588,642,1,110,20],
-  ['Round House, Arthur Head',-443,528,7,66,14],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
+  ['J Shed studios, Bathers Beach',-466,471,3,46,13],['Round House, Arthur Head',-443,528,7,66,14],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
   ['WA Shipwrecks Museum',-452,697,6,75,16],['Fremantle Ports building',-275,408,20,95,10],['Fremantle station',290,508,5,140,14],
   ["St Patrick's Basilica",525,789,11,70,15],["St John's Church",187,860,8,55,18],['Scots Church',35,1145,9,46,18],
   ['Norfolk pines and Ferris wheel',-430,935,14,85,10],['Rainbow containers',1703,669,4,40,12],
   ['North Mole Lighthouse',-1280,-845,9,50,7],['Fishing off the North Mole',-1069,-630,2,28,13],['South Mole Lighthouse',-972,-145,9,50,7],
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
-  ['Fishing Boat Harbour',-520,985,4,210,14],['Harbour railway, Esplanade crossing',-448,957,2,46,16],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
+  ['Fishing Boat Harbour',-520,985,4,210,14],['The Deck at Little Creatures',-552,970,2,46,26],['Little Creatures',-503,964,4,62,16],["Cicerello's Landing",-546,1015,2,46,24],['Harbour railway, Esplanade crossing',-448,957,2,46,16],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
   ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['North Quay Rail Terminal',800,-430,4,150,14],['Northport ferry terminal',-850,-572,4,120,13],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12],
   ['Rous Head truck stop and Café Rous',668,-712,4,80,16],['Truck Marshalling Area, Rous Head',560,-785,2,180,22]];
@@ -36,7 +36,7 @@ const ROUTES=[
 const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['townhall','Town Hall','Fremantle Town Hall'],['markets','Fremantle Markets','Fremantle Markets'],['prison','Fremantle Prison','Fremantle Prison'],
   ['museum','Maritime Museum','WA Maritime Museum'],['ovens','HMAS Ovens','HMAS Ovens'],['wrecks','Shipwrecks Museum','WA Shipwrecks Museum'],['station','Railway Station','Fremantle station'],
   ['strip','Cappuccino Strip','The Cappuccino Strip'],['mall','High Street Mall','High Street Mall'],['kings','Kings Square and FOMO','FOMO and Kings Square'],['oval','Fremantle Oval','Fremantle Oval'],
-  ['wheel','Ferris wheel','Norfolk pines and Ferris wheel'],['esplanade','Esplanade Hotel',['Esplanade Hotel',-215,975,8,85,18]],['fishing','Fishing Boat Harbour','Fishing Boat Harbour'],['arts','Arts Centre',['Fremantle Arts Centre',1045,834,7,95,20]],
+  ['wheel','Ferris wheel','Norfolk pines and Ferris wheel'],['esplanade','Esplanade Hotel',['Esplanade Hotel',-215,975,8,85,18]],['fishing','Fishing Boat Harbour','Fishing Boat Harbour'],['creatures','Little Creatures','Little Creatures'],['cicerellos',"Cicerello's","Cicerello's Landing"],['jshed','J Shed studios','J Shed studios, Bathers Beach'],['arts','Arts Centre',['Fremantle Arts Centre',1045,834,7,95,20]],
   ['basilica',"St Patrick's Basilica","St Patrick's Basilica"],['stjohns',"St John's Church","St John's Church"],['scots','Scots Church','Scots Church'],['portsbuilding','Fremantle Ports building','Fremantle Ports building'],['oconnor',"C.Y. O'Connor statue","C.Y. O'Connor statue"]];
 
 // preset views: id, button, x, y, height looked at, size to fit in the view (m), camera yaw and pitch (degrees), then size and pitch for tall phone screens if they need their own. The harbour view fits the whole port; views with only an id and a button are worked out live in hold().

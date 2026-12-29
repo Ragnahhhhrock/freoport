@@ -1,11 +1,11 @@
 ---
 title: Camera views now sit in four menus, with Fremantle's landmarks added
 date: 2026-12-29
-time: 18:42
+time: 18:45
 type: feature
 category: Interface
 image: /blog/img/view-menus/town.jpg
-summary: The long row of view buttons is now four menus, and a new Town of Fremantle menu takes you to 21 landmarks.
+summary: The long row of view buttons is now four menus, and a new Town of Fremantle menu takes you to 24 landmarks.
 ---
 The row of views under the port had grown to 15 buttons. It is now four menus: Harbour, Ships, Cranes and Town of Fremantle.
 
@@ -18,7 +18,7 @@ Tap or click a menu to see the views in it, then choose one. Tap anywhere else, 
 - **Harbour:** the whole harbour, the harbour entrance, Victoria Quay, the harbour railway and the anglers on the North Mole.
 - **Ships:** follow a ship, the captain's view, and the tug and pilot boat views.
 - **Cranes:** the container terminal, the dockside and the crane operator's cab.
-- **Town of Fremantle:** 21 landmarks, including the Round House, Town Hall, Fremantle Markets, Fremantle Prison, the Maritime Museum and the Arts Centre.
+- **Town of Fremantle:** 24 landmarks, including the Round House, Town Hall, Fremantle Markets, Fremantle Prison, the Maritime Museum and the Arts Centre.
 
 ![The Town of Fremantle menu open on the model](/blog/img/view-menus/town.jpg)
 
