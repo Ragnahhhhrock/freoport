@@ -58,14 +58,16 @@ export function makeKit(THREE,merge,GY,scene){
   const wts=[];LIV.forEach((l,i)=>{for(let k=0;k<l.w;k++)wts.push(i);});
   const boxes=n=>{const g=boxGeo();g.setAttribute('aRow',new THREE.InstancedBufferAttribute(new Float32Array(n),1));const m=new THREE.InstancedMesh(g,boxMat,n);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;for(let i=0;i<n;i++)m.setColorAt(i,col.set('#fff'));return m;};
   const nearest=new Map(),rgb=c=>{col.set(c);return[col.r,col.g,col.b];},LR=LIV.map(l=>rgb(l.c));
-  function boxStyle(m,i,L,c){ // livery row; a colour without a livery goes to the closest plain or painted one
+  function boxStyle(m,i,L,c,wear){ // livery row; a colour without a livery goes to the closest plain or painted one
     let r=L?LIV.indexOf(L):-1;if(r<0){r=nearest.get(c);if(r===undefined){const q=rgb(c);let b=1e9;LR.forEach((p,k)=>{const d=(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2;if(d<b){b=d;r=k;}});nearest.set(c,r);}}
-    m.geometry.attributes.aRow.setX(i,r);const h=((i*2654435761)>>>0)/4294967296,w=.72+.3*h;m.setColorAt(i,col.setRGB(w,w*(.97+.03*h),w*(.93+.06*h)));}
+    m.geometry.attributes.aRow.setX(i,r);const h=((i*2654435761)>>>0)/4294967296,w=wear||.72+.3*h;m.setColorAt(i,col.setRGB(w,w*(.97+.03*h),w*(.93+.06*h)));}
+  // the box drawn at place i, so that it looks the same when it is moved: L livery, c colour, w weathering
+  const boxOf=(m,i)=>{const L=LIV[m.geometry.attributes.aRow.getX(i)];m.getColorAt(i,col);return{L,c:L.c,w:col.r};};
   const cargo=list=>{const m=boxes(list.length);list.forEach((o,i)=>{D.position.set(o.x,o.y,o.z);D.rotation.set(0,i%2?Math.PI:0,0);D.scale.set(o.L||12.19,2.59,2.44);D.updateMatrix();m.setMatrixAt(i,D.matrix);boxStyle(m,i,LIV[pick(wts)]);});return m;};
   /* flat lettering */
   const sign=(txt,w,h,color,o={})=>{const f=Math.max(64,Math.min(1024,Math.round(w/h*128))),t=tex(f,128,(g)=>{if(o.bg){g.fillStyle=o.bg;g.fillRect(0,0,f,128);}g.fillStyle=color;let s=100;g.font=(o.font||'700 ')+s+'px Arial,Helvetica,sans-serif';const m=g.measureText(txt).width;s=Math.min(s,s*f*.94/m);g.font=(o.font||'700 ')+s+'px Arial,Helvetica,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,f/2,68);});
     // o.lit: an illuminated sign, which glows after dark
     const sm=M('#fff',{...(o.lit?{emissive:'#fff',emissiveMap:t,emissiveIntensity:0}:{}),map:t,transparent:!o.bg,alphaTest:o.bg?0:.35,roughness:.7,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,side:o.side||THREE.FrontSide});if(o.lit)glow.push([sm,o.lit]);
     return new THREE.Mesh(new THREE.PlaneGeometry(w,h),sm);};
-  return{M,tex,Kit,inst,flat,glow,vc,paint,vcS,steerable,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,cargo,sign,tint,strip,merge};
+  return{M,tex,Kit,inst,flat,glow,vc,paint,vcS,steerable,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,boxOf,cargo,sign,tint,strip,merge};
 }

@@ -43,7 +43,7 @@ def spot(P,s0,X,Y):  # a reading in a 110 m window laid along the chord of the l
 # the middle of each highway as the model draws it: halfway between the two carriageways, or the line itself where there is only one
 _g=open(R+'/geo.js').read();GEO=json.JSONDecoder().raw_decode(_g[_g.index('{'):])[0]['road']
 def middle(P,cl):
-    L=[[(r[i],r[i+1]) for i in range(0,len(r),2)] for c,r in GEO if c in cl];o=[];n=int(ln(P)//12)
+    L=[[(r[i],r[i+1]) for i in range(0,len(r),2)] for c,r,*_ in GEO if c in cl];o=[];n=int(ln(P)//12)
     for i in range(n+1):
         x,y=at(P,i*ln(P)/n*.9999);a,b=at(P,max(0,i*ln(P)/n-3)),at(P,min(ln(P)*.9999,i*ln(P)/n+3));d=math.dist(a,b);ux,uy=(b[0]-a[0])/d,(b[1]-a[1])/d;h=[]
         for l in L:

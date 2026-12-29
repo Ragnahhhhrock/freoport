@@ -8,7 +8,7 @@ summary: Diners now fill the tables on the Cappuccino Strip and beside the harbo
 image: /blog/img/eating-out/deck.jpg
 ---
 
-*Update, same evening: the harbour buildings have since been [rebuilt from photos](/blog/fishing-boat-harbour-and-bathers-beach-rebuilt-from-photos/) and Cicerello's moved to its real site, so the tables there are laid out differently from the pictures below.*
+Update, same evening: the harbour buildings have since been [rebuilt from photos](/blog/fishing-boat-harbour-and-bathers-beach-rebuilt-from-photos/) and Cicerello's moved to its real site, so the tables there are laid out differently from the pictures below.
 
 Fremantle is a place to eat outside, so the model now has people doing it.
 
