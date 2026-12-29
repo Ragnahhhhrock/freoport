@@ -38,6 +38,8 @@ const LOOP={
   prop(){const x=engine(5,80,4,[[82,.012,1],[165,.01,1],[331,.007,.75],[660,.004,.45],[1240,.002,.25]],.16,.3,900),n=x.length;for(let i=0;i<n;i++)x[i]*=.88+.12*Math.sin(TAU*3*i/n);return x;},
   // helicopter: blade slap over turbine whine
   heli(){const n=4*SR,x=new Float32Array(n),N=4*20;for(let k=0;k<N;k++)knock(x,Math.floor(k*n/N),[[46,.02,1],[92,.018,1],[185,.013,.75],[390,.007,.45]],k%4?.92:1.06,true);level(x,.2,9);const h=level(filt(noise(n),'bp',700,.5),.2,9);for(let i=0;i<n;i++)h[i]*=.4+.6*Math.pow(.5+.5*Math.sin(TAU*N*i/n),2);mixIn(x,h,.45);return mixIn(x,tone(n,[[1460,1],[2190,.5],[2920,.3]]),.018);},
+  // quadcopter: four two-blade propellers, each at its own speed, so they beat against each other
+  drone(){const n=5*SR,x=new Float32Array(n);for(const[f,w]of[[176,2],[181.4,3],[187,1],[191.6,2]]){let p=R()*TAU;for(let i=0;i<n;i++){p+=TAU*Math.round(f*5)/5/SR;const q=p+.5*Math.sin(TAU*w*i/n);x[i]+=.5*Math.sin(q)+.55*Math.sin(2*q)+.4*Math.sin(3*q)+.3*Math.sin(4*q)+.18*Math.sin(6*q)+.1*Math.sin(9*q);}}level(x,.2,9);return mixIn(x,level(filt(noise(n),'bp',2400,.6),.2,9),.35);},
   crane(){const n=3*SR,x=tone(n,[[98,1],[196,.7],[392,.45],[588,.3],[1180,.12]]);level(x,.2);return mixIn(x,level(filt(noise(n),'bp',1100,.8),.2,9),.35);},
   // the whole terminal heard from a distance: dozens of engines, fans and generators, with steel ringing somewhere in it
   yard(){const n=9*SR,x=level(filt(noise(n),'lp',210,.7),.2,9);mixIn(x,level(filt(noise(n),'bp',560,.5),.2,9),.5);

@@ -3,7 +3,7 @@
    Everyone waiting is waiting for one timetabled bus. The bus holds until they are on and everyone getting off is on the footpath. */
 const BUSPAX=(function(){
   const DOOR={b8:[5.66,.39],b7:[5.66,.39],gas:[5.82,.5],art:[8.6,3.5]}; // front and middle door, metres ahead of the middle of the bus
-  const SIDE=1.68,IN=.6,GAP=1.2; // where someone stands beside the bus; how far inside that they appear or disappear; how far short of the post the front door stops
+  const SIDE=1.68,IN=1.35,GAP=1.2; // where someone stands beside the bus; how far in from there they walk, which is out of sight behind the wall inside the doorway; how far short of the post the front door stops
   const L=[],calls=new Map(),AHEAD=480;let T=0,scan=0,hour=12,rush=1;
   const S=BUSSTOPS.map((s,i)=>{if(!s)return null;const w=[],q=[];for(let k=0;k<s.w.length;k+=2)w.push([s.w[k],s.w[k+1]]);for(let k=0;k<s.q.length;k+=3)q.push({x:s.q[k],y:s.q[k+1],sit:s.q[k+2],p:null});
     const c=[];if(s.c)for(let k=0;k<s.c.length;k+=2)c.push([s.c[k],s.c[k+1]]);return{i,x:s.p[0],y:s.p[1],a:s.a,w,at:s.i,q,c,shelter:s.s||null,name:BUSDATA.stops[i][0],n:0,bus:null};});
@@ -39,7 +39,7 @@ const BUSPAX=(function(){
   function pass(v,u){if(v.nx===0||last(v)||u<v.trip.r[2][v.nx]-30)return false;load(v);const c=callOf(v);return!v.off&&!(c&&(c.list.length||c.due.length));}
   function serve(v,dt){ // called while the bus stands at a stop; true while people are still using the doors. Nobody steps on or off until they are fully open (v.dr = 1)
     load(v);const s=stopOf(v),c=callOf(v);s.bus=v;v.open=true;v.tick=(v.tick||0)-dt;let use=false;
-    if(v.off>0){use=true;if(v.tick<=0&&v.dr>=1){v.tick=.95+Math.random()*.35;v.off--;v.load--;const d=doorAt(v,1),o=doorAt(v,1,SIDE-IN),p=add(s,'off',o[0],o[1],v.ang-Math.PI/2);p.bus=v;const j=near(s.w,d[0],d[1]);
+    if(v.off>0){use=true;if(v.tick<=0&&v.dr>=1){v.tick=.95+Math.random()*.35;v.off--;v.load--;const d=doorAt(v,1),o=doorAt(v,1,SIDE-IN),p=add(s,'off',o[0],o[1],v.ang-Math.PI/2);p.bus=v;p.g=p.up=1;const j=near(s.w,d[0],d[1]);
         const K=s.c.length&&Math.hypot(s.c[0][0]-d[0],s.c[0][1]-d[1])<6?[s.c[0]]:[s.w[j]];p.after=K[0]===s.c[0]?[...s.c.slice(1),...s.w.slice(0,near(s.w,...s.c[s.c.length-1])+1).reverse()]:null;send(p,[d,...K],'off');}}
     for(const p of L)if(p.bus===v&&(p.st==='off'||p.st==='on'||p.st==='step'))use=true;
     if(c){const w=c.list.filter(p=>p.st==='wait');if(c.list.some(p=>p.st==='in')&&v.hold<30)use=true;
@@ -65,14 +65,14 @@ const BUSPAX=(function(){
   function update(dt,ms){T+=dt;scan-=dt;if(scan<=0){scan=.5;plan(ms);}
     for(const c of calls.values())while(c.due.length&&c.due[c.due.length-1]<=ms){const late=ms-c.due.pop();enter(c,late>2e4);}
     for(let i=L.length-1;i>=0;i--){const p=L[i];
-      if(p.st==='step'){p.g-=dt/.6;p.mv=.8;p.up=Math.min(1,1.6*(1-p.g));p.x+=p.ix*dt/.6;p.y+=p.iy*dt/.6;if(p.g<=0)drop(i);continue;} // through the door
+      if(p.st==='step'){p.in+=dt;p.mv=IN;p.up=Math.min(1,p.in/.4);p.x+=p.ix*dt;p.y+=p.iy*dt;if(p.in>=1)drop(i);continue;} // through the door
       p.g=Math.min(1,p.g+dt/.6);
       if(p.st==='wait'){const s=p.s,v=s.bus;turn(p,p.sit?s.a+Math.PI/2:v?Math.atan2(v.py-p.y,v.px-p.x):s.a+Math.PI-.45+p.turn,dt*2.2);continue;}
       const a=p.path[p.k0],b=p.path[p.k0+1];if(!b){end(p,i);continue;}
-      const d=Math.hypot(b[0]-a[0],b[1]-a[1]);p.u+=p.v*dt;p.mv=p.v;const f=Math.min(1,p.u/d);p.up=p.st==='off'&&!p.k0?1-f:0;p.x=a[0]+(b[0]-a[0])*f;p.y=a[1]+(b[1]-a[1])*f;turn(p,Math.atan2(b[1]-a[1],b[0]-a[0]),dt*7);
+      const d=Math.hypot(b[0]-a[0],b[1]-a[1]);p.u+=p.v*dt;p.mv=p.v;const f=Math.min(1,p.u/d);p.up=p.st==='off'&&!p.k0?Math.min(1,(1-f)/.35):0;p.x=a[0]+(b[0]-a[0])*f;p.y=a[1]+(b[1]-a[1])*f;turn(p,Math.atan2(b[1]-a[1],b[0]-a[0]),dt*7);
       if(p.st==='away'&&p.k0>=p.path.length-3){p.fade=(p.fade===undefined?1:p.fade)-dt/1.6;p.g=Math.max(0,Math.min(p.g,p.fade));if(p.g<=0){drop(i);continue;}}
       if(p.u>=d){p.u-=d;p.k0++;if(p.k0>=p.path.length-1)end(p,i);}}}
-  function end(p,i){if(p.st==='in')stand(p);else if(p.st==='on'){p.st='step';const o=doorAt(p.bus,0),q=doorAt(p.bus,0,SIDE-IN);p.ix=q[0]-o[0];p.iy=q[1]-o[1];p.a=Math.atan2(p.iy,p.ix);p.bus.load=(p.bus.load||0)+1;}else if(p.st==='off'){p.bus=null;if(p.after&&p.after.length)send(p,p.after,'away');else away(p);if(p.path.length<2)drop(i);}else drop(i);}
+  function end(p,i){if(p.st==='in')stand(p);else if(p.st==='on'){p.st='step';p.in=0;const o=doorAt(p.bus,0),q=doorAt(p.bus,0,SIDE-IN);p.ix=q[0]-o[0];p.iy=q[1]-o[1];p.a=Math.atan2(p.iy,p.ix);p.bus.load=(p.bus.load||0)+1;}else if(p.st==='off'){p.bus=null;if(p.after&&p.after.length)send(p,p.after,'away');else away(p);if(p.path.length<2)drop(i);}else drop(i);}
   function gone(v){for(const p of L)if(p.bus===v){if(p.st==='step')continue;away(p);if(p.path.length<2)p.path.push([p.x+.1,p.y]);}}
   function clear(){for(let i=L.length-1;i>=0;i--)drop(i);calls.clear();done.clear();scan=0;}
   return{L,S,DOOR,calls,target,pass,serve,go,gone,clear,update,get waiting(){let n=0;for(const p of L)if(p.st==='wait'||p.st==='in')n++;return n;}};

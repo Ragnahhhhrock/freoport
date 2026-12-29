@@ -10,7 +10,7 @@ image: /blog/img/moving-doors/bus.jpg
 
 Bus doors used to switch between open and shut in an instant. Now you can watch every bus and train door move.
 
-![Route 148 opens its doors, lets passengers on, and closes them again](/blog/img/moving-doors/bus.mp4)
+![Route 148 opens its doors, lets a passenger on, and closes them again](/blog/img/moving-doors/bus.mp4)
 
 ## Buses
 

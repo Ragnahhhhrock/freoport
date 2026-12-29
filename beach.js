@@ -30,7 +30,8 @@ const BEACH=(function(){
     const dry=(x,y)=>O.every(o=>{const X=x+o[0],Y=y+o[1];return inS(X,Y)&&!onWater(X,Y)&&!inBld(X,Y)&&!nearRoad(X,Y,1);});
     for(const b in AREA){const A=AREA[b],S=SHORE[b],port=b==='port',far=(l,x,y,m)=>l.every(q=>Math.hypot(q[0]-x,q[1]-y)>m);
       // the patrol tent, its rescue boards and the flags already stand at Port Beach
-      const keep=port?[[1552,dune(1552)-12,5],[1556.5,dune(1552)-12,3.4],[1534,dune(1534)-16,2],[1570,dune(1570)-16,2]]:[];const gulls=typeof WILD==='undefined'?[]:WILD.SEATS[port?'port':'bathers']||[];keep.push(...gulls.map(q=>[q[0],q[1],4]));const spots=[]; // room for the gulls that rest on the sand
+      const keep=port?[[1552,dune(1552)-12,5],[1556.5,dune(1552)-12,3.4],[1534,dune(1534)-16,2],[1570,dune(1570)-16,2]]:[[-584,707,8.5]]; // Bathers Beach House's sun lounges
+const gulls=typeof WILD==='undefined'?[]:WILD.SEATS[port?'port':'bathers']||[];keep.push(...gulls.map(q=>[q[0],q[1],4]));const spots=[]; // room for the gulls that rest on the sand
       for(let i=0,n=0;i<6000&&n<A.groups;i++){const s=port&&R()<.4?rn(355,500):rn(...A.s),d=-rn(2.4,A.back),size=1+Math.floor(R()*R()*4.4),out=S.out(s),turn=rn(-.45,.45),a=Math.atan2(out[1],out[0])+turn,c=Math.cos(a),q=Math.sin(a),[x,y]=S.at(s,d),half=(size-1)*.6;
         const at=u=>[x-q*u,y+c*u],P=Array.from({length:size},(_,j)=>at((j-(size-1)/2)*1.2));
         if(!P.every(p=>dry(...p)&&(!port||p[1]<dune(p[0])-4.6)&&keep.every(k=>Math.hypot(k[0]-p[0],k[1]-p[1])>k[2]))||spots.some(o=>Math.hypot(o[0]-x,o[1]-y)<o[2]+half+2.5))continue;
