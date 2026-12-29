@@ -24,7 +24,7 @@ sub('Ships follow sample Voyager movements; cranes, stacks and trucks are simula
 {const cut=(a,b)=>{const i=t.indexOf(a),j=t.indexOf(b,i);if(i<0||j<0)throw new Error('Not found: '+a);t=t.slice(0,i)+t.slice(j);};cut('<div id="ctl">','<div id="foot">');cut("$('zi').onclick","cv.addEventListener('wheel'");}
 sub('Drag: <span id="hintMode">pan</span> &middot;','Click: next view &middot; drag: move &middot;');sub("if(wasClick&&e.type==='pointerup')","if(false)"); // a tap goes to the next view here, see 3d/director.js
 sub('two fingers: pinch/twist','arrows, Q/E, Page Up/Down, +/&minus;: keyboard');
-sub('One finger: <span id="hintMode">pan</span> (&#10021; button switches)<br>Pinch: zoom &middot; twist: rotate','Tap: next view &middot; drag: move &middot; pinch: zoom<br>Two fingers: twist to turn, up or down to tilt');
+sub('One finger: <span id="hintMode">pan</span><br>Pinch: zoom &middot; twist: rotate','Tap: next view &middot; drag: move &middot; pinch: zoom<br>Two fingers: twist to turn, up or down to tilt');
 sub('ang:Math.atan2(b.y-a.y,b.x-a.x)};drag=null;','ang:Math.atan2(b.y-a.y,b.x-a.x),my:(a.y+b.y)/2};drag=null;');
 sub('rotate(da);pinch={d,ang};','rotate(da);const my=(a.y+b.y)/2;tilt((pinch.my-my)*.003);pinch={d,ang,my};');
 // labels: reuse the live model's own label code on the overlay canvas
