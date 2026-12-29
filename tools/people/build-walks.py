@@ -68,6 +68,7 @@ for wi,w in enumerate(geo['road']):
                 d=(5.5 if wi in NARROW else RW[w[0]])/2;ok=[]
                 while d<(5.5 if wi in NARROW else RW[w[0]])/2+7:
                     q=(x+nx*d,y+ny*d);f=open_(*q) and not g(ROAD,*q)
+                    if f and -48<x<0 and 862<y<1049:f=all(open_(q[0]+tx*o,q[1]+ty*o) for o in(-1.5,-1,-.5,.5,1,1.5))  # among the café tables: look between the cross-sections too
                     if f:ok.append(d)
                     elif ok:break
                     elif g(SOLID,*q):break
@@ -178,7 +179,7 @@ for w in walks:
     P=w['p'];k=2;every=0
     while k<len(P)-2:
         q=P[k];t=w['t'][k];wd=min(math.dist(P[j][:2],P[j][2:]) for j in(k-1,k,k+1))
-        if t in TAB and wd>=TAB[t]:
+        if t in TAB and wd>=TAB[t] and not(t=='strip' and 862<q[1]<1049):  # the Cappuccino Strip's own tables are in cafes.js
             ex,ey=(q[2]-q[0])/math.dist(q[:2],q[2:]),(q[3]-q[1])/math.dist(q[:2],q[2:])
             sides=[1] if w['street'] else [0,1]
             for s in sides:

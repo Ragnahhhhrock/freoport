@@ -4,8 +4,9 @@ import {makeBuilder} from './builder.js?v=1';
 /* plain footprints that these models stand in for, by plan centre */
 import {makePortBeach} from './portbeach.js?v=2';
 import {makeNorthMole} from './northmole.js?v=1';
+import {makeStrip,STRIP_PLOTS} from './strip.js?v=1';
 import {makeTruckStop} from './truckstop.js?v=1';
-export const REPLACED=[[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724]];
+export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724]];
 export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
@@ -479,6 +480,7 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
    for(const[x,z]of[[561.8,1313],[368.8,1503.9]])if(!nearRoad(x,z,2.6))b.bx(x-1.5,x+1.5,0,6.6,z-1.5,z+1.5,'#d5c8a6','lime').bx(x-1.7,x+1.7,6.6,8.8,z-1.7,z+1.7,'#e9ebe6').bx(x-1.72,x+1.72,7.4,8.5,z-1.72,z+1.72,'#3a4750','glass').sub(x,8.8,z).pyr(0,0,0,4.4,1.1,'#a7b0b2','corr');
    const o=[[1043.9,799.8],[982,903.1]];run(o,1.5,.5);run([[1043.9,799.8],[1105.7,836.2],[1130.5,850.8],[1152.3,863.7],[1185.9,883.5]],1.8,.5);
    put(b,'Prison and Arts Centre walls');}
+makeStrip({small,THREE,K,GY,root,put,at,light,text,scene,verandah,parapet,ped});
 makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offset});
 makeNorthMole({THREE,K,GY,scene,rocks,root,put,anim});
 makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene});

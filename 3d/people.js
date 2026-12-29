@@ -19,8 +19,24 @@ export function makePeople({THREE,K,GY,scene,small}){
     if(an.z>.5)transformed.y-=.42;`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;').replace('#include <color_fragment>','#include <color_fragment>\nif(vB.x>-.5)diffuseColor.rgb=vB;');};
   const col=new THREE.Color(),OB=new THREE.Object3D(),Z=new THREE.Matrix4().makeScale(0,0,0);
-  function crowd(n){const g=body.clone(),A={};for(const k of['cP','cS','cH','cT','an']){A[k]=new THREE.InstancedBufferAttribute(new Float32Array(n*3),3);g.setAttribute(k,A[k]);}
-    const m=new THREE.InstancedMesh(g,mat,n);m.frustumCulled=false;m.castShadow=!small;m.receiveShadow=true;m.count=0;for(let i=0;i<n;i++){m.setMatrixAt(i,Z);m.setColorAt(i,col.set('#fff'));}scene.add(m);
+  /* Diners: the same person with something in the right hand. Seated, the elbows bend; an.y says what is held (0 nothing, 1 cup, 2 glass, 3 fork, 4 food) and the hand goes up to the mouth now and then. */
+  const uT={value:0};let dinerBody=null,dinerMat=null;
+  function diners(){const p=parts.filter(g=>g.attributes.part.getX(0)!==4),n0=parts.length;add(new THREE.CylinderGeometry(.036,.027,.075,8).translate(0,.02,0),4,3);p.push(parts.pop());if(parts.length!==n0)throw 0;dinerBody=K.merge(p);
+    dinerMat=M('#fff',{roughness:.8});dinerMat.onBeforeCompile=s=>{s.uniforms.uT=uT;s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
+    attribute float part,limb;attribute vec3 cP,cS,cH,cT;attribute vec3 an;varying vec3 vB;uniform float uT;
+    vec2 rt(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(p.x*c-p.y*s,p.x*s+p.y*c);}
+    vec2 fwd(float a,float l){return vec2(sin(a),-cos(a))*l;}`).replace('#include <begin_vertex>',`vec3 transformed=position;
+    vB=part<.5?vec3(-1.):part<1.5?cP:part<2.5?cS:part<3.5?cH:cT;float L=abs(limb),sd=sign(limb);
+    float per=an.y>2.5?4.2:7.5,cy=fract(uT/per+an.x),up=an.y<.5?0.:smoothstep(.04,.16,cy)*(1.-smoothstep(an.y>2.5?.26:.34,an.y>2.5?.4:.48,cy));
+    float talk=sin(uT*.9+an.x*40.)*.5+sin(uT*2.3+an.x*17.)*.25;
+    float r=L>2.5||sd>0.?up:max(0.,talk-.45)*.9,s1=mix(.45,.75,r),s2=s1+mix(1.12,2.36,r);vec2 el=vec2(0.,1.4)+fwd(s1,.27),hd=el+fwd(s2,.31);
+    if(L>.5&&L<1.5){vec2 q=transformed.xy;if(q.y<.459)q=vec2(.44+q.x,q.y+.42);else q=vec2(0.,.88)+vec2(.88-q.y,q.x);transformed.xy=q;}
+    else if(L>1.5&&L<2.5){vec2 q=transformed.xy;if(q.y>1.145)q=vec2(0.,1.4)+rt(q-vec2(0.,1.4),s1);else{float t=clamp((1.15-q.y)/.31,0.,1.);transformed.z*=mix(1.,mix(.8,.3,r),t);q=el+rt(q-vec2(0.,1.15),s2);}transformed.xy=q;}
+    else if(L>2.5){if(an.y<.5)transformed=vec3(0.,1.2,0.);else{vec3 q=transformed*(an.y<1.5?vec3(1.):an.y<2.5?vec3(.95,1.9,.95):an.y<3.5?vec3(.16,2.1,.16):vec3(1.25,.35,1.25));q.xy=rt(q.xy,up*(an.y<2.5?.95:.3));transformed=vec3(hd.x+.03,hd.y+.02,.235*mix(.8,.3,up))+q;}}
+    if(L<.5||L>1.5){float k=max(0.,transformed.y-.95);transformed.x+=k*(talk*.05+up*.06);transformed.z+=k*sin(uT*.5+an.x*30.)*.05;}
+    transformed.y-=.42;`);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;').replace('#include <color_fragment>','#include <color_fragment>\nif(vB.x>-.5)diffuseColor.rgb=vB;');};}
+  function crowd(n,bd=body,mt=mat){const g=bd.clone(),A={};for(const k of['cP','cS','cH','cT','an']){A[k]=new THREE.InstancedBufferAttribute(new Float32Array(n*3),3);g.setAttribute(k,A[k]);}
+    const m=new THREE.InstancedMesh(g,mt,n);m.frustumCulled=false;m.castShadow=!small;m.receiveShadow=true;m.count=0;for(let i=0;i<n;i++){m.setMatrixAt(i,Z);m.setColorAt(i,col.set('#fff'));}scene.add(m);
     const put=(a,i,c)=>{col.set(c);a.setXYZ(i,col.r,col.g,col.b);};
     return{m,A,look(i,p){m.setColorAt(i,col.set(p.sh));put(A.cP,i,p.pt);put(A.cS,i,p.sk);put(A.cH,i,p.hr);put(A.cT,i,p.tr||p.sh);},pose(i,x,y,z,a,k,ph,sw,sit=0){OB.position.set(x,y,z);OB.rotation.set(0,-a,0);OB.scale.setScalar(k);OB.updateMatrix();m.setMatrixAt(i,OB.matrix);A.an.setXYZ(i,ph,sw,sit);},
       dirty(c){m.instanceMatrix.needsUpdate=A.an.needsUpdate=true;if(c)m.instanceColor.needsUpdate=A.cP.needsUpdate=A.cS.needsUpdate=A.cH.needsUpdate=A.cT.needsUpdate=true;}};}
@@ -66,13 +82,19 @@ export function makePeople({THREE,K,GY,scene,small}){
       for(let i=0;i<nc&&n<STILL;i++){const x=WALKS.c[i*2]/10,z=WALKS.c[i*2+1]/10,p=V.look(false);if(Math.random()<.42)p.sh=Math.random()<.7?(Math.random()<.6?'#d6202a':'#ffffff'):ac;st.look(n,p);st.pose(n++,x,GY+.08,z,Math.atan2(ov[1]-z,ov[0]-x)+(Math.random()-.5)*.5,p.k,0,.05,0);}}
     finally{Math.random=R;}
     st.m.count=n;st.dirty(true);}
+  /* ---------- the Cappuccino Strip: the same share of seats is taken as elsewhere, and only taken places are laid. Waiters walk the aisles. ---------- */
+  const CS=CAFES.S,CW=CAFES.W;diners();const cf=crowd(CS.length,dinerBody,dinerMat),wt=crowd(CW.length);let ckey=-1,wOn=0;
+  {let s=1978;const R=Math.random;Math.random=()=>{s=(s*16807)%2147483647;return s/2147483647;};try{CS.forEach((q,i)=>{const p=V.look(false),hd=K.cafe.hold[i];p.tr=hd[1];cf.look(i,p);q.k=.97+(p.k-1)*.4;});CW.forEach((q,i)=>{const p=V.look(false);p.sh=i%2?'#f4f4f0':'#1d2024';p.pt='#1d2024';wt.look(i,p);q.k=p.k;});}finally{Math.random=R;}
+   cf.dirty(true);wt.dirty(true);cf.m.count=CS.length;}
+  function cafes(){const ns=Math.min(.94,V.S.seat*1.4),key=Math.round(ns*60);if(key===ckey)return;ckey=key;const here=CS.map(q=>q.r<ns);CS.forEach((q,i)=>{if(here[i])cf.pose(i,q.x,Y+q.h,q.y,q.a,q.k,q.r*7.31%1,K.cafe.hold[i][0],1);else cf.m.setMatrixAt(i,Z);});cf.dirty(true);K.cafe.serve(here);wOn=ns>.08?CW.length:0;wt.m.count=wOn;}
+  function waiters(){if(!wOn)return;CW.forEach((w,i)=>{const dx=w.q[0]-w.p[0],dy=w.q[1]-w.p[1],l=Math.hypot(dx,dy),go=l/.85,st=5,C=2*(go+st),t=(uT.value+i*9.7)%C,back=t>=C/2,u=t%(C/2),mv=u<go,f=Math.min(1,u/go),e=back?1-f:f,a=Math.atan2(dy,dx)+(back?Math.PI:0)+(mv?0:Math.PI*Math.min(1,Math.max(0,u-go-st+1)));wt.pose(i,w.p[0]+dx*e,Y+w.h,w.p[1]+dy*e,a,w.k,u*.85*4.1%6.28318,mv?.3:.03);});wt.dirty(false);}
   let shown=true;
-  return{crowd,meshes:[go.m,st.m,tr.m,ball],height:Y,riders,
-    draw(dt,cam,far){const vis=far<1700;if(vis!==shown){shown=vis;go.m.visible=st.m.visible=vis;}if(!vis){ball.visible=false;return;}
+  return{crowd,meshes:[go.m,st.m,tr.m,cf.m,wt.m,ball],height:Y,riders,
+    draw(dt,cam,far){const vis=far<1700;if(vis!==shown){shown=vis;go.m.visible=st.m.visible=cf.m.visible=wt.m.visible=vis;}if(!vis){ball.visible=false;return;}
       const put=(p,x,z,y,a,k,mv)=>{if(!slot(p))return;p.ph=(p.ph+mv*dt*4.1/p.k)%6.28318;go.pose(p.slot,x,y,z,a,p.k*k,p.ph,Math.min(.85,mv*.36));};
       for(const g of V.L){const k=g.g*(2-g.g);for(let i=0;i<g.mem.length;i++){const q=V.member(g,i);put(g.mem[i],q[0],q[1],Y+(g.L&&g.L.i===1&&g.L.l.road?.06:0),q[2],k,g.mv);}}
       for(const p of V.M.pl)put(p,p.x,p.y,GY+.1,p.a,p.off?0:1,p.mv||0);
       ball.visible=!!V.M.ball;if(V.M.ball){ball.position.set(V.M.ball[0],GY+.1+V.M.ball[2],V.M.ball[1]);ball.rotation.z+=dt*9;}
-      go.m.count=top;go.dirty(fresh);fresh=false;if((was+=dt)>.5){was=0;still();}},
-    refresh:still};
+      go.m.count=top;go.dirty(fresh);fresh=false;uT.value=(uT.value+dt)%5040;waiters();if((was+=dt)>.5){was=0;still();cafes();}},
+    refresh(){still();cafes();}};
 }
