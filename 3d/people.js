@@ -63,8 +63,9 @@ export function makePeople({THREE,K,GY,scene,small}){
   let shown=true;
   return{meshes:[go.m,st.m,ball],height:Y,
     draw(dt,cam,far){const vis=far<1700;if(vis!==shown){shown=vis;go.m.visible=st.m.visible=vis;}if(!vis){ball.visible=false;return;}
-      const put=(p,x,z,y,a,k,mv)=>{if(!slot(p))return;p.ph=(p.ph+mv*dt*4.1/p.k)%6.28318;go.pose(p.slot,x,y,z,a,p.k*k,p.ph,Math.min(.85,mv*.36));};
+      const put=(p,x,z,y,a,k,mv,sit=0)=>{if(!slot(p))return;p.ph=(p.ph+mv*dt*4.1/p.k)%6.28318;go.pose(p.slot,x,y,z,a,p.k*k,p.ph,Math.min(.85,mv*.36),sit);};
       for(const g of V.L){const k=g.g*(2-g.g);for(let i=0;i<g.mem.length;i++){const q=V.member(g,i);put(g.mem[i],q[0],q[1],Y+(g.L&&g.L.i===1&&g.L.l.road?.06:0),q[2],k,g.mv);}}
+      for(const p of BUSPAX.L)put(p,p.x,p.y,Y+(p.st==='on'||p.st==='off'||p.st==='step'?.03:0),p.a,p.g*(2-p.g),p.mv,p.sit);
       for(const p of V.M.pl)put(p,p.x,p.y,GY+.1,p.a,p.off?0:1,p.mv||0);
       ball.visible=!!V.M.ball;if(V.M.ball){ball.position.set(V.M.ball[0],GY+.1+V.M.ball[2],V.M.ball[1]);ball.rotation.z+=dt*9;}
       go.m.count=top;go.dirty(fresh);fresh=false;if((was+=dt)>.5){was=0;still();}},
