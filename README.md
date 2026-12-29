@@ -108,8 +108,9 @@ No two moving things may overlap, in either view.
 - `3d/director.js` runs the home page camera. It is on by default and changes view every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
 - Add landmarks to `LANDMARKS` and roaming routes to `ROUTES` at the top of the file.
 - `heights()` in `3d/r3d.js` reads a 4 m height grid of everything fixed once at load. The camera uses it to pick a clear angle and rise over buildings.
-- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
+- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Crane operator, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
 - Captain's view (`bridge()`) and Dockside (`dock()`) are eye-level views built with `eyes()`: dragging turns the head, scrolling or pinching narrows the view. `BRIDGE` holds the eye position for each kind of ship and must match the bridges in `3d/vessels.js`.
+- Crane operator (`cab()`) rides in the cab of the crane Dockside watches. `CAB` must match the cab in `craneParts()` in `3d/vessels.js`. While it is on screen that crane runs at a quarter of the usual speed (`c.slow`), and each box counts four times towards the ship's load, so ship movements keep their timing.
 - Tug and pilot boat views: `around()` laps the craft and turns back rather than pass through another hull (`hidden()`); `deck()` is the view from the helm. `HELM` holds the eye positions and must match the wheelhouses in `tug()` and `pilot()` in `3d/vessels.js`. `tugNow()` picks the working tug.
 - A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Movements in the menu.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
@@ -146,3 +147,11 @@ No two moving things may overlap, in either view.
 - Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads (`SEA_URL` in `map/index.html`), checked every 15 minutes (a failed first try is repeated after 15 seconds). It is a forecast model, not the Cottesloe or Rottnest wave buoy. A weather preset in the panel uses that preset's sea instead.
 - Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves, and swimmers follow the surface.
 - Estimated: seabed depth, sheltering, surf, foam and the beach slope.
+
+## Surf rescue craft and jet skis
+
+- `watercraft.js` (shared by both views) moves the surf club's inflatable rescue boat (IRB) and rescue jet ski, and private jet skis. `3d/watercraft.js` builds their bodies. The map view draws its own simple shapes.
+- Every craft or group has its own lane off the beach, at least 24 m from the next, so none can meet. Keep to that when adding one. The IRB comes in to the shallows at the surf club but never onto the sand.
+- They ride the moving sea in `3d/ocean.js` and draw no wakes.
+- Published: craft, patrol area, season and days ([Fremantle SLSC](https://fremantlesurfclub.com.au/patrol/)), 8 knot limit within 50 m of the shore or people ([WA Transport](https://transport.wa.gov.au/imarine/speed-limits.asp)), jet ski sizes ([Sea-Doo](https://sea-doo.brp.com/au/en/discover/technologies/vehicle-technologies/idf.html)), IRB length ([Wikipedia](https://en.wikipedia.org/wiki/Inflatable_rescue_boat)) and beam ([London Fire Brigade tender](https://london-fire.gov.uk/media/7802/pn0706-230623.pdf)).
+- Estimated: patrol hours (08:00 to 17:00), weekday training runs (06:00 to 08:00 and 16:30 to 18:45), tracks, speeds, weather limits, number of riders and colours. Bodies are drawn 1.25 times real size.

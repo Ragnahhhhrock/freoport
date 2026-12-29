@@ -45,7 +45,7 @@ a.cat:hover{filter:brightness(1.15)}
 .pill:hover{background:var(--fp-panel-hi);color:var(--fp-ink-strong)}
 .pill[aria-current=page]{background:var(--c);color:#fff}
 .pill small{font-weight:500;opacity:.8;margin-left:4px}
-figure{margin:14px 0 20px}figure img{display:block;width:100%;height:auto;border-radius:var(--fp-radius);border:var(--fp-border)}figcaption{font-size:13px;color:var(--fp-muted);margin-top:6px}
+figure{margin:14px 0 20px}figure img,figure video{display:block;width:100%;height:auto;border-radius:var(--fp-radius);border:var(--fp-border)}figcaption{font-size:13px;color:var(--fp-muted);margin-top:6px}
 .post{background:var(--fp-panel);border:var(--fp-border);border-left:6px solid var(--c);border-radius:var(--fp-radius);padding:16px 20px;margin:0 0 14px}
 .post h2{margin:6px 0 4px}.post h2 a{color:var(--fp-ink-strong);text-decoration:none}.post h2 a:hover{color:var(--fp-phosphor)}
 .post p{margin:0}.post .meta{margin:0}
