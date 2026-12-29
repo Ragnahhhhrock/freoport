@@ -12,6 +12,8 @@ The sea around the 3D port now moves. Its waves follow the swell height, period 
 
 ![Swell breaking along Port Beach](/blog/img/live-swell/port-beach.jpg)
 
+![Waves breaking and running up the sand at Port Beach, with the swell set to 2.4 metres](/blog/img/live-swell/port-beach-waves.mp4)
+
 ## What changed
 
 - Waves are drawn at their true height, length and speed.

@@ -23,6 +23,8 @@ Lengths come from the operators. Shapes and colours follow their photos. Tap a b
 
 ![Rottnest Express and SeaLink ferries side by side](/blog/img/rottnest-ferries/fleet.jpg)
 
+![Quokka 3 passing South Mole Lighthouse](/blog/img/rottnest-ferries/under-way.mp4)
+
 ## Victoria Quay
 B Shed is being rebuilt as a ferry terminal, due for completion in August 2028. For now the wharf deck beside it is stripped back to piles and beams, O'Connor Landing still stands along the water, and people board from the C Shed side. The model shows that, along with the closed road, the site fence and the red temporary ticket office on the lawn. Road traffic takes the lane past E Shed. A queue forms in the half hour before each sailing.
 

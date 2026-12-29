@@ -15,6 +15,8 @@ A slow lap around a harbour tug. It picks a tug that is working and stays with h
 
 ![A tug pushing a container ship onto her berth](/blog/img/tug-and-pilot-views/tug-orbit.jpg)
 
+![Circling a tug as she pushes a container ship round](/blog/img/tug-and-pilot-views/tug-at-work.mp4)
+
 ## Aboard the tug
 
 The view from the wheelhouse. You look back along the line while she leads a ship in, and forward at the hull while she pushes. The caption says which ship she is working with.
