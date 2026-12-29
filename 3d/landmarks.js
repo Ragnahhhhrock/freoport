@@ -4,7 +4,9 @@ import {makeBuilder} from './builder.js?v=1';
 /* plain footprints that these models stand in for, by plan centre */
 import {makePortBeach} from './portbeach.js?v=2';
 import {makeNorthMole} from './northmole.js?v=1';
-export const REPLACED=[[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653]];
+import {makeTruckStop} from './truckstop.js?v=1';
+import {makeJShed} from './jshed.js?v=1';
+export const REPLACED=[[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724]];
 export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
@@ -444,7 +446,7 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
    const a=[-500.9,979.4],z=[-514,949.6],m=[(a[0]+z[0])/2,(a[1]+z[1])/2],w1=hall(a,m,35,7.2,5.4,'LITTLE CREATURES');hall(m,z,26,7.2,5.4);const w3=hall([-537,948.9],[-541.7,967.4],27,8,6.4);
    {const b=root(0,0),S1=[-550.1,945.7],S2=[-546.8,931.9];for(let i=0;i<5;i++){const t=(i+.5)/5,x=S1[0]+(S2[0]-S1[0])*t-3.2,y=S1[1]+(S2[1]-S1[1])*t-.6;b.cyl(x,2,y,1.32,8.6,'#c3cacd',1.32,20,'metal').cyl(x,.8,y,.4,1.2,'#aeb6ba',1.3,16,'metal').cyl(x,10.6,y,1.32,.8,'#d3d9db',.3,20,'metal');for(const s of[-1,1])for(const u of[-1,1])b.bx(x+s*.9-.07,x+s*.9+.07,0,2.2,y+u*.9-.07,y+u*.9+.07,'#8d979b');for(const h of[4.5,7.5])b.cyl(x,h,y,1.35,.08,'#98a2a6',1.35,20);}
     b.beam([S1[0]-3.2,12,S1[1]-2],[S2[0]-3.2,12,S2[1]+.8],1.1,'#8d979b',.12);for(const o of[-.5,.5])b.beam([S1[0]-3.2+o,12.9,S1[1]-2],[S2[0]-3.2+o,12.9,S2[1]+.8],.06,'#b9c1c4');
-    const t=W(b,a,z,[-540,970]),d=reach(t,8);if(d>3){t.bx(1,t.L-1,0,.12,.2,d,'#a88f6c','board').bx(1,t.L-1,0,.95,d-.35,d,'#d5c7a0','lime');for(let i=0;i<7;i++)for(const v of d>6?[2.4,d-2]:[d*.5]){const x=3+i*(t.L-6)/6;t.cyl(x,.1,v,.04,2.6,'#9c8a6c',.04,5).pyr(x,2.4,v,2.9,.7,'#f0eee4','plain').box(x,.75,v,1.5,.07,.9,'#9a7850');}}
+    const t=W(b,a,z,[-540,970]),d=reach(t,8);if(d>3){t.bx(1,t.L-1,0,.12,.2,d,'#a88f6c','board');for(const[x0,x1]of[[1,6.4],[9.8,t.L-1]])t.bx(x0,x1,0,.95,d-.35,d,'#d5c7a0','lime');} // the gap is the way in; tables and people are in dining.js
     put(b,'Little Creatures silos and terrace');}}
 
   /* ---------- Cicerello's: navy weatherboard sheds with a row of white-trimmed gables and red lettering on the road, brown timber gables to the harbour ---------- */
@@ -455,7 +457,7 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
    {const t=e.sub(L-.2,0,-3);t.bx(-1.8,1.8,0,5.4,-1.8,1.8,'#3a3230','board').sub(0,5.4,0).pyr(0,0,0,4.8,2,RF,'corr');flag(t,0,7,0,3);for(const r of[0,Math.PI/2])text(t.sub(0,0,0,r),'FISH & CHIPS',0,3.8,1.84,2.9,.7,'#dfe6ea');}
    // two-storey harbour side
    {const w=W(b,[-528,1031],[-536,1013],c),w2=W(b,[-494,1022],[-521,1034],c);for(const q of[w,w2]){const M=q.L,k=Math.max(2,Math.round(M/8)),bw=M/k;q.bx(0,M,E,7,-7,0,BN,'board');for(let i=0;i<k;i++){const x=(i+.5)*bw;q.sub(x,0,-3.5,Math.PI/2).gable(-3.5,3.5,-bw/2,bw/2,7,3,'#7b7168',{ov:.15,end:.4,wall:BN,wm:'board',fascia:'#e4dfd2'});for(const o of[-bw*.24,bw*.24])q.open(x+o,4.8,bw*.34,1.4,'rect',{s:'#e4dfd2',sw:.12,bars:[2,0],f:'#e4dfd2',sill:0}).open(x+o,.3,bw*.36,2.3,'rect',{s:'#e4dfd2',sw:.1,bars:[2,1],f:'#e4dfd2',sill:0});}
-      q.face([[0,3.9,.1],[M,3.9,.1],[M,3.1,2.4],[0,3.1,2.4]],'#eef0ec');const d=reach(q,9);if(d>4)for(let i=0;i<Math.floor(M/4.2);i++){const x=2.2+i*4.2;q.cyl(x,0,d-2,.04,2.5,'#9c8a6c',.04,5).pyr(x,2.3,d-2,2.9,.7,'#f3f1e8','plain').box(x,.7,d-2,1.7,.07,.9,'#a07c50');}for(let x=3;x<M;x+=8)light(q,x,3,2,6);}
+      q.face([[0,3.9,.1],[M,3.9,.1],[M,3.1,2.4],[0,3.1,2.4]],'#eef0ec');for(let x=3;x<M;x+=8)light(q,x,3,2,6);}
     text(w2,"Cicerello's LANDING",w2.L/2,4.1,.5,7,.9,'#c8262c',{bg:'#d9e4ec'});}
    put(b,"Cicerello's");}
 
@@ -480,4 +482,6 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
    put(b,'Prison and Arts Centre walls');}
 makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offset});
 makeNorthMole({THREE,K,GY,scene,rocks,root,put,anim});
+makeJShed({THREE,K,GY,root,put,light,text});
+makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene});
 }

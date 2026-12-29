@@ -9,8 +9,8 @@ hit=lambda L:any(k.split(':')[0]==L['t'] and (':' not in k or (k.split(':')[1] i
 def inside(L,x,y,m):
     o=L['o'];c,s=math.cos(o['a']),math.sin(o['a']);dx,dy=x-o['ox'],y-o['oy'];return abs(dx*c+dy*s)<o['w']/2+m and abs(-dx*s+dy*c)<o['h']/2+m
 K=[L for L in L3 if hit(L)];O=[L for L in L3 if not hit(L)]
-drop=lambda x,y:any(inside(L,x,y,MG.get(L['t'],4.5)) for L in K) and not any(inside(L,x,y,.3) for L in O)
-keep=[]
+drop=lambda x,y:(-558<x<-522 and 944<y<971) or any(inside(L,x,y,MG.get(L['t'],4.5)) for L in K) and not any(inside(L,x,y,.3) for L in O)
+keep=[] # the box in drop() is the first Little Creatures deck and tanks, replaced by 3d/dining.js
 for t in range(0,v,3):
     p=[struct.unpack_from('<3f',b,(t+i)*12) for i in range(3)]
     if not drop(sum(q[0] for q in p)/3,sum(q[1] for q in p)/3):keep+=[t,t+1,t+2]
@@ -39,6 +39,7 @@ R=clip('road');R=clip('kerb')
 open('3d/data/harbour.json','w').write('[\n'+',\n'.join(json.dumps(o,separators=(',',':')) for o in R)+'\n]')
 for r in R:
     if r['k']=='labels':r['v']+=[['FREMANTLE PRISON',401,1336,24],['CUSTOMS HOUSE',-112,575,16],['SHIPWRECKS MUSEUM',-452,697,18],['WHALERS TUNNEL',-415,544,8],['POST OFFICE',60,660,20],['ARTS CENTRE',1045,834,20],['ESPLANADE HOTEL',-215,975,20],
-     ['COAST PORT BEACH',1634,-678,12],['ALCHEMY SAUNAS',1598,-666,8],['PORT BEACH TOILETS',1553,-655,9],['SURF CLUB ANNEXE',1525,-653,8],['FREMANTLE SURF LIFE SAVING CLUB',2296,-830,14],['ORANGE BOX',2343,-842,10]]
+     ['COAST PORT BEACH',1634,-678,12],['ALCHEMY SAUNAS',1598,-666,8],['PORT BEACH TOILETS',1553,-655,9],['SURF CLUB ANNEXE',1525,-653,8],['FREMANTLE SURF LIFE SAVING CLUB',2296,-830,14],['ORANGE BOX',2343,-842,10],
+     ['ROUS HEAD TRUCK STOP',656,-723,10],['CAFÉ ROUS',680,-692,8],['TRUCK MARSHALLING AREA',556,-790,8]]
 open('3d/data/harbour.json','w').write('[\n'+',\n'.join(json.dumps(o,separators=(',',':')) for o in R)+'\n]')
 print('triangles',v//3,'->',len(keep)//3,[L['t']+':'+str(L['n']) for L in K])

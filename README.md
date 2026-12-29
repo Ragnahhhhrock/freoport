@@ -34,6 +34,9 @@ Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `
 
 `3d/portbeach.js` draws Port Beach and Leighton Beach: Coast, Alchemy Saunas, the public toilets, the surf club's Port Beach annexe, the Fremantle Surf Life Saving Club, the Orange Box, the Leighton change rooms and oval, dunes, the rock wall and beach paths. Plans are from OSM; heights are estimates. References are listed in `tools/refs/SOURCES.md`.
 
+`3d/truckstop.js` draws the Ampol Rous Head truck stop, Café Rous and the Truck Marshalling Area. `makeTruckStop` builds the paving, canopies, café and yard; `makeTruckPark` places the waiting trucks and parked cars. Canopy and café plans are from OSM; bays (`BLOCKS`), footpaths (`PATHS`) and beds are traced from aerial views fitted to the map (about 3 m). Bay count, occupancy (`WAIT` for trucks, `SHOP` for the pumps and café) and heights are estimates. Parked trucks never drive, and a bay is dropped if a truck in it would touch a road, building, footpath or the tank compound. The canopies stand over the ends of their own fuelling lanes.
+`beach.js` and `3d/beach.js` add the people at Port Beach and Bathers Beach (sunbaking, sitting, wading, swimming), their towels and umbrellas, and the slope of sand into the water. Numbers follow the hour, day, month and weather, and are estimates.
+
 `3d/beachcars.js` fills the Port Beach car parks. `beachDemand()` turns the day's forecast top temperature (Open-Meteo), current sky, rain and wind, the hour on the time slider, season, weekends, holidays and school holidays into a share of bays taken. The curve, bay layout and bay count are estimates. Rows of bays are the `ROWS` list; a bay is dropped if it would touch a road, building, sign, the coffee van or another bay. Leighton's parked cars are fixed and stay in `3d/portbeach.js`.
 
 ## Road traffic
@@ -62,6 +65,7 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 `buses.js` holds every timetabled bus trip that passes through the model: 21 routes, their stops, times and service days (21 Dec 2026 to 21 Mar 2027). After the last date, the same weekday of the final week is used. This data is available free of charge from [www.transperth.wa.gov.au](https://www.transperth.wa.gov.au/About/Spatial-Data-Access); its licence does not allow the operator's trademarks to be used with it, so the buses carry the livery colours but no name or logo.
 
 - To refresh: download and unzip the GTFS feed, then run `python3 tools/buses/build-buses.py <folder>` (needs numpy, pandas, shapely). It moves each route line onto the model's road centre lines, offsets it to the left lane, ends it where the model's roads end, and prints a check for water, buildings and off-road running.
+- Stops: `bus-stops.js` holds the 87 stops that fit the model (post, shelter, waiting places, footway), built by `tools/buses/stop-ground.js` and `tools/buses/build-stops.py`. `bus-people.js` moves the passengers: they walk up, wait for one timetabled bus, board by the front door and get off by the middle door. `3d/busstops.js` draws the stops and open doors. Passenger numbers and which stops have shelters are estimates.
 - The simulation is in `map/index.html` (`BUS`, `BUSV`, `updateBuses`). Buses run to the timetable clock, stop at their stops, wait for time, and queue with other traffic. Positions are not live.
 - Bodies are in `3d/vessels.js` (`busOpt`, `busGas`, `busArtF`, `busArtR`), modelled from photos. The mix of types follows enthusiast depot lists (Dec 2026); which bus works which trip is estimated.
 
@@ -75,10 +79,17 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `/map/` is the original canvas map view. Browsers without WebGL 2 are sent there from the home page. `/3d/` redirects to `/`.
 - `3d/r3d.js` (renderer), `structures.js` (land, buildings, landmarks, bridges), `vessels.js` (ships, tugs, cranes, vehicles) and `kit.js` (materials and helpers) are edited by hand. three.js is vendored in `3d/vendor/`.
 - `3d/landmarks.js` holds the landmarks rebuilt from photographs (Town Hall, markets, station, prison, churches, Round House, Ports building, Customs House, museums, civic centre, O'Connor statue), built with the masonry, arch and roof helpers in `3d/builder.js`. Reference photos are listed in `tools/refs/SOURCES.md`. Plans follow the OSM footprints; heights and details are scaled off the photos.
+- `3d/jshed.js` holds the J Shed artists' studios at Bathers Beach, built from photos. The shed is set back 2.2 m so its eaves stay off the service lane's kerbs.
 - `tools/3d/strip.py` removes the older baked versions of those landmarks from `3d/data/`; run it after `prep.py`.
 - `3d/data/` is baked by `tools/3d/bake.py` and `tools/3d/prep.py` from the live model's geometry.
 
 Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA Traffic Digest, CC BY 4.0. The Commissioner of Main Roads is the creator and owner of that data. It is a static snapshot (29 Dec 2026) of average daily counts, not a live feed; the hourly pattern is an estimate.
+## Public transport menu
+
+- `transport.js` (shared by both views) builds the Public transport menu: trains and buses into or out of Fremantle, on the move and next due, and the camera that follows the one picked. It reads `TRAINS` and `BUS`; it holds no times of its own and moves nothing but the camera.
+- `PT.track(key)` follows a service and `PT.drop()` lets it go. Keys come from `PT.trains('in')`, `PT.buses('out')` and so on. Choosing another view, a preset or the auto camera also ends it.
+- After changing `transport.js`, raise its `?v=` number in `map/index.html`.
+
 ## Trains (Transperth Fremantle Line)
 
 - `trains.js` holds the timetable, track paths, rail heights and train positions for both views. Times are from the Transperth Fremantle Line timetable effective 1 November 2026. Positions are worked out from the clock, not from a live feed.
@@ -87,6 +98,23 @@ Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA
 - `3d/railway.js` holds the A-series and B-series cars, platforms, ramps, wiring and the level crossing.
 - `tools/3d/rail-ramps.py` cuts ground-level track out of `3d/data/harbour.json` under the ramps. Run it after `prep.py`.
 - Estimated: train type and length per trip, gradients, and empty trains at the start and end of the day.
+
+## Freight trains (North Quay Rail Terminal)
+
+- `freight.js` (shared by both views) holds the container train: route, heights, timetable, loads, terminal work and level crossings. Positions depend only on the Perth time shown.
+- Route, from OpenStreetMap: up the coast past the Round House and Victoria Quay, over the river on the Perth-bound passenger track, over Tydeman Road on a bridge, back across it on the level, into North Quay.
+- Published: five return services a day, three to Forrestfield and two to Kenwick ([Intermodal Group](https://intermodal.net.au/operational-structure/)); up to 100 TEU a train ([Fremantle Ports](https://fremantleports.com.au/news/new-rail-wagons-mean-more-trucks-off-road)); one locomotive, first train out 05:10 and last in about 00:50 ([Fremantle Shipping News, 2022](https://fremantleshippingnews.com.au/2022/03/15/trains-trucks-containers-the-future-of-freo/)); 50 wagons ([Watco](https://www.watco.com/a-sweet-surprise-for-western-australia-motorists/)); no freight on the passenger line on weekdays 06:15 to 09:30 and 15:15 to 18:30 (Main Roads WA).
+- Estimated: all other times, four services at weekends, speeds, gradients, wagon loads, the locomotive's paint layout, boom gates, and how the terminal works a train. Boxes between the trackside row and the stacks are not animated.
+- `slot()` moves each run by up to a few minutes to find a gap between passenger trains. Times are `TT` in `freight.js`.
+- Drawing: `V.loco`, `V.wagon` and `V.stacker` in `3d/vessels.js`, `drawFreight()` in `3d/r3d.js`, ramps and crossings in `3d/railway.js`. Run `tools/3d/rail-ramps.py` if the ramps change.
+
+## Railway past Fishing Boat Harbour
+
+- `3d/harbourrail.js` draws the freight line from the Round House to the south edge: ballast, sleepers, dual-gauge rails, fences, ten pedestrian crossings (`FOOT`) and the people using them. Home page only.
+- The centre line is `GEO.rail[3]`, smoothed the same way as in `freight.js`, so the train sits on the rails. Change both together.
+- `tools/3d/harbour-rail.py` puts the surveyed points into `geo.js` and removes the flat baked track there. Run it after `prep.py` and `rail-ramps.py`.
+- People hold at the yellow line while any wagon or locomotive is within 170 m.
+- From OpenStreetMap: track, gauges, crossing positions, which have a maze or gate, fences. Estimated: maze layout, signs, lamps, which rail is shared, number of people. The two Mews Road crossings are moved 2 m and 6 m along the track to clear the model's wider road.
 
 ## Rottnest ferries
 - `ferries.js` (shared by both views) holds the Rottnest Express and SeaLink timetables, the fleet, berths, harbour tracks and the day planner. Boat positions depend only on the Perth time shown, so they follow the time slider.
@@ -105,15 +133,16 @@ No two moving things may overlap, in either view.
 
 ## Auto camera
 
-- `3d/director.js` runs the home page camera. It is on by default and changes view every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
+- `3d/director.js` runs the home page camera. Every page load opens on a slow orbit of the Inner Harbour (`OPENING`), then the view changes every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
 - Add landmarks to `LANDMARKS` and roaming routes to `ROUTES` at the top of the file.
 - `heights()` in `3d/r3d.js` reads a 4 m height grid of everything fixed once at load. The camera uses it to pick a clear angle and rise over buildings.
-- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
+- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Crane operator, Harbour entrance, Container terminal, Harbour railway, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
 - Captain's view (`bridge()`) and Dockside (`dock()`) are eye-level views built with `eyes()`: dragging turns the head, scrolling or pinching narrows the view. `BRIDGE` holds the eye position for each kind of ship and must match the bridges in `3d/vessels.js`.
+- Crane operator (`cab()`) rides in the cab of the crane Dockside watches. `CAB` must match the cab in `craneParts()` in `3d/vessels.js`. While it is on screen that crane runs at a quarter of the usual speed (`c.slow`), and each box counts four times towards the ship's load, so ship movements keep their timing.
 - Tug and pilot boat views: `around()` laps the craft and turns back rather than pass through another hull (`hidden()`); `deck()` is the view from the helm. `HELM` holds the eye positions and must match the wheelhouses in `tug()` and `pilot()` in `3d/vessels.js`. `tugNow()` picks the working tug.
 - A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Movements in the menu.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
-- Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. Visitors whose device asks for reduced motion start with it off.
+- Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. A pause is not remembered between visits. Visitors whose device asks for reduced motion start with it off.
 - `/map/` has no auto camera.
 
 ## Birds and marine life
@@ -146,3 +175,11 @@ No two moving things may overlap, in either view.
 - Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads (`SEA_URL` in `map/index.html`), checked every 15 minutes (a failed first try is repeated after 15 seconds). It is a forecast model, not the Cottesloe or Rottnest wave buoy. A weather preset in the panel uses that preset's sea instead.
 - Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves, and swimmers follow the surface.
 - Estimated: seabed depth, sheltering, surf, foam and the beach slope.
+
+## Surf rescue craft and jet skis
+
+- `watercraft.js` (shared by both views) moves the surf club's inflatable rescue boat (IRB) and rescue jet ski, and private jet skis. `3d/watercraft.js` builds their bodies. The map view draws its own simple shapes.
+- Every craft or group has its own lane off the beach, at least 24 m from the next, so none can meet. Keep to that when adding one. The IRB comes in to the shallows at the surf club but never onto the sand.
+- They ride the moving sea in `3d/ocean.js` and draw no wakes.
+- Published: craft, patrol area, season and days ([Fremantle SLSC](https://fremantlesurfclub.com.au/patrol/)), 8 knot limit within 50 m of the shore or people ([WA Transport](https://transport.wa.gov.au/imarine/speed-limits.asp)), jet ski sizes ([Sea-Doo](https://sea-doo.brp.com/au/en/discover/technologies/vehicle-technologies/idf.html)), IRB length ([Wikipedia](https://en.wikipedia.org/wiki/Inflatable_rescue_boat)) and beam ([London Fire Brigade tender](https://london-fire.gov.uk/media/7802/pn0706-230623.pdf)).
+- Estimated: patrol hours (08:00 to 17:00), weekday training runs (06:00 to 08:00 and 16:30 to 18:45), tracks, speeds, weather limits, number of riders and colours. Bodies are drawn 1.25 times real size.
