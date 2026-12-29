@@ -12,14 +12,14 @@ const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 const KIND={shipIdle:[.55,60,520],shipRun:[.95,70,750],tug:[.7,40,420],ferry:[.7,45,480],launch:[.5,25,260],diesel:[.62,24,280],bus:[.6,24,280],straddle:[.5,26,280],petrol:[.2,12,110],tyre:[.42,16,200],loco:[.85,45,520],emu:[.5,32,380],wheels:[.8,36,430],crane:[.32,40,330],beep:[.05,22,200],bell:[.3,30,300],yard:[.75,190,1500],siren:[.07,45,520],prop:[.6,110,1700],heli:[.85,120,1900],drone:[.3,14,260]};
 const CAP={yard:3,siren:1,tyre:4,petrol:2,diesel:4,bus:3,straddle:3,crane:3,shipIdle:3,beep:1,tug:3,ferry:2};
-const HIT={bang:[1.7,75,1100],rods:[.45,40,420],gull:[.3,60,500],toot:[.6,45,560],clunk:[1.6,60,800],clank:[.55,42,420],hornBig:[1.5,170,2200],hornMid:[1.4,150,1900],hornFerry:[1.1,110,1300],hornTrain:[1.1,90,1000],hornFreight:[1.2,100,1200]};
+const HIT={bang:[1.7,75,1100],rods:[.45,40,420],cannon:[2.4,190,2600],gull:[.3,60,500],toot:[.6,45,560],clunk:[1.6,60,800],clank:[.55,42,420],hornBig:[1.5,170,2200],hornMid:[1.4,150,1900],hornFerry:[1.1,110,1300],hornTrain:[1.1,90,1000],hornFreight:[1.2,100,1200]};
 
 /* ---------- playing them ---------- */
-let ac=null,out=null,on=false,timer=0,last=0;const bufs={},voices=new Map(),seen=new Map(),ids=new WeakMap(),lastHit={};let idn=0;
+let ac=null,out=null,on=false,timer=0,last=0;const bufs={},voices=new Map(),seen=new Map(),ids=new WeakMap(),lastHit={};let idn=0,shots=null;
 const toBuf=x=>{const b=ac.createBuffer(1,x.length,SR);b.getChannelData(0).set(x);return b;};
 const MANY={clunk:7,clank:5,bang:4,rods:4,gull:4,toot:2};
 const pick=k=>bufs[k]&&bufs[k][Math.floor(R()*bufs[k].length)]; // undefined until the worker has made it
-function makeAll(){let w;try{w=new Worker('/sound-synth.js?v=3');}catch(e){return;}const Q=['yard','clunk','clank','shipIdle','diesel','straddle','crane','tyre','bus','bang'];for(const k of[...Object.keys(KIND),...Object.keys(HIT)])if(!Q.includes(k))Q.push(k);for(const k in MANY)for(let i=1;i<MANY[k];i++)Q.push(k);
+function makeAll(){let w;try{w=new Worker('/sound-synth.js?v=4');}catch(e){return;}const Q=['yard','clunk','clank','shipIdle','diesel','straddle','crane','tyre','bus','bang'];for(const k of[...Object.keys(KIND),...Object.keys(HIT)])if(!Q.includes(k))Q.push(k);for(const k in MANY)for(let i=1;i<MANY[k];i++)Q.push(k);
   let left=Q.length;w.onmessage=e=>{(bufs[e.data[0]]=bufs[e.data[0]]||[]).push(toBuf(e.data[1]));if(!--left){w.terminate();FP.ready=true;}};Q.forEach(k=>w.postMessage([k]));}
 const ear={x:0,y:0,h:0},rush={};
 function placeEar(){const zoom=cam.z*VW.S*Math.tan(16*Math.PI/180)*2,dist=innerHeight/zoom,k=dist*(three?.5:.25),cp=Math.cos(cam.pitch);ear.x=cam.x+VW.s*cp*k;ear.y=cam.y+VW.c*cp*k;ear.h=(three&&cam.hk?6+(cam.h-6)*cam.hk:6)+VW.sp*k;}
@@ -93,6 +93,9 @@ function tick(){
     if(box){if(now>(r.st||0)&&R()<.06*lv*dt){r.st=now+5+R()*6;r.sx=b.x+(R()-.5)*120;}if(now<r.st&&r.sx!==undefined&&lv>.1)put('w'+i,'siren',r.sx,QN-12,5,1,1);}});
   cranes.forEach((c,i)=>{if(c.raise>.13&&c.raise<.95&&c.b.ship)put('u'+i,'siren',c.cx,QN-12,20,1,.94);}); // booms going up or down
   if(env.day>.3&&R()<.16*dt){const G=WILD.birds.filter(b=>b.sp==='gull'&&b.st!=='sit'&&Math.hypot(b.x-ear.x,b.y-ear.y,b.z-ear.h)<420);if(G.length){const b=G[Math.floor(R()*G.length)];hit('gull',b.x,b.y,b.z,.9+R()*.25);}} // the gulls on screen do the crying
+
+  // the Round House gun (3d/cannon.js): the boom arrives later the further away it is heard
+  if(window.CANNON&&CANNON.shots!==shots){if(shots!==null){const{x,y,h}=CANNON;setTimeout(()=>{if(on&&ac.state==='running')hit('cannon',x,y,h,.96+R()*.08);},Math.min(4000,Math.hypot(x-ear.x,y-ear.y)/343*1000));}shots=CANNON.shots;}
 
   // the loudest get the voices
   C.sort((a,b)=>b.g-a.g);const n={},keep=new Set();for(const q of C){if(keep.size>=VOICES)break;n[q.k]=(n[q.k]||0)+1;if(CAP[q.k]&&n[q.k]>CAP[q.k])continue;let v=voices.get(q.id);

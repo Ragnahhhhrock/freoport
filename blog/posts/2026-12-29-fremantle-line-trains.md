@@ -11,6 +11,8 @@ The old train was a plain white shape that shuttled in and out of the station ev
 
 ![An A-series train on the Fremantle Railway Bridge](/blog/img/fremantle-line-trains/bridge.jpg)
 
+![A train crossing the Fremantle Railway Bridge](/blog/img/fremantle-line-trains/crossing-the-river.mp4)
+
 ## The trains
 
 - A-series: two-car sets, usually coupled as four, with the white cab, red band and green roofline.

@@ -21,6 +21,8 @@ The radio has gone from the top bar. In its place is a slider that runs from day
 
 ![The port just before sunset](/blog/img/day-to-night-slider/dusk.jpg)
 
+![Late afternoon to night in ten seconds](/blog/img/day-to-night-slider/day-to-night.mp4)
+
 ![The port at night with its lights on](/blog/img/day-to-night-slider/night.jpg)
 
 ## Getting back to now

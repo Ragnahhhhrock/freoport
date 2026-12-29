@@ -6,6 +6,14 @@ Fremantle Port, visualised. Site for [freoport.com](https://freoport.com).
 
 Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) from OpenStreetMap data, (c) OpenStreetMap contributors, licensed under the ODbL. The geometry is stored in `geo.js` and the harbour frame is rotated 50 degrees so the quays run east-west. Building heights are estimates. Building footprints are clipped so that no structure overlaps a road, the rail line, the water or the open sea, and landmark models and their verandahs are fitted inside that clipped footprint.
 
+## Hills (3D home page)
+
+- Heights are adapted from [2 metre contours (DPIRD-072)](https://catalogue.data.wa.gov.au/dataset/dpird-2-metre-contours), Department of Primary Industries and Regional Development, Western Australia, CC BY 4.0. They come from a 10 m grid surveyed 1998 to 2000.
+- `tools/terrain/build-terrain.py` smooths them onto a 15 m grid (`3d/terrain-data.js`); `3d/terrain.js` bends the ground, roads and paint over it and raises everything that stands on it. True vertical scale, no exaggeration.
+- Kept level: the port, the railway and the land on its coast side, the water's edge, and plots under hand-built landmarks and Fremantle Oval. The contours stop short of the coast, so the West End, Victoria Quay and Rous Head have no survey heights here. Arthur Head keeps its own model.
+- Estimated: the approaches to Stirling Bridge are graded to meet the modelled deck (about 7 m above the smoothed survey at the south end), and the steepest banks are eased.
+- `/map/` stays flat.
+
 ## Live sea and wind data
 
 Wind speed, direction and gusts come from the Open-Meteo forecast API (refreshed every 5 minutes). Swell, wind-sea, water temperature and tide come from the Open-Meteo marine API for Gage Roads (refreshed every 15 minutes). These are model values, not a tide gauge or buoy, and the page falls back to sample values if the feeds can't be reached.
@@ -22,7 +30,7 @@ The three Swan River crossings are drawn in 3D at their OSM positions: Fremantle
 
 ## Blog
 
-Design system: see `DESIGN.md` and `/design/`.
+Design system: see `DESIGN.md`.
 
 Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `node tools/build-blog.js`. Every feature or bug fix gets a post in the same commit. See `CLAUDE.md`.
 
@@ -53,6 +61,8 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `tools/roads/build-leach.py` adds the High Street roundabout, slip lanes and about 500 m of highway from OpenStreetMap. A third value on a `GEO.road` entry marks a one-way road (2: trucks prefer it). Run it after `prep.py`.
 - Published: 2,050 container trucks in a 12-hour working day and how full they are (port truck survey, Nov 2018, reported by FreightWaves). Estimated: gates, short hauls to Rous Head, night and weekend shares, tractor and trailer mix (from the photos), other trucks.
 
+- Yard trucks (`spawnTruck`, `updTruck`) never reverse. `LOOPS` pairs the aisles between the stacks: down one, across behind the wharf on `XL`, up the next. `truckWay()` is the ground they sweep; poles and spare stacks are left out of it. `yardArrows()` places the painted arrows. The pairing is an estimate; the drive-through layout follows aerial views of Patrick's truck area.
+
 ## Traffic lights and signs
 
 - `signs.js` holds traffic lights, stop, give way and roundabout signs and speed limits from OpenStreetMap. Rebuild with `python3 tools/signs/build-signs.py`.
@@ -74,8 +84,9 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 `buses.js` holds every timetabled bus trip that passes through the model: 21 routes, their stops, times and service days (21 Dec 2026 to 21 Mar 2027). After the last date, the same weekday of the final week is used. This data is available free of charge from [www.transperth.wa.gov.au](https://www.transperth.wa.gov.au/About/Spatial-Data-Access); its licence does not allow the operator's trademarks to be used with it, so the buses carry the livery colours but no name or logo.
 
 - To refresh: download and unzip the GTFS feed, then run `python3 tools/buses/build-buses.py <folder>` (needs numpy, pandas, shapely). It moves each route line onto the model's road centre lines, offsets it to the left lane, ends it where the model's roads end, and prints a check for water, buildings and off-road running.
-- Stops: `bus-stops.js` holds the 87 stops that fit the model (post, shelter, waiting places, footway), built by `tools/buses/stop-ground.js` and `tools/buses/build-stops.py`. `bus-people.js` moves the passengers: they walk up, wait for one timetabled bus, board by the front door and get off by the middle door. `3d/busstops.js` draws the stops and open doors. Passenger numbers and which stops have shelters are estimates.
+- Stops: `bus-stops.js` holds the 87 stops that fit the model (post, shelter, waiting places, footway), built by `tools/buses/stop-ground.js` and `tools/buses/build-stops.py`. `bus-people.js` moves the passengers: they walk up, wait for one timetabled bus, board by the front door and get off by the middle door. `3d/busstops.js` draws the stops. Passenger numbers and which stops have shelters are estimates.
 - The simulation is in `map/index.html` (`BUS`, `BUSV`, `updateBuses`). Buses run to the timetable clock, stop at their stops, wait for time, and queue with other traffic. Positions are not live.
+- Doors: `v.dr` runs steadily from 0 (shut) to 1 (open) over `BUSDOOR` seconds in `updateBuses`; `busDoors` in `3d/r3d.js` eases it and swings the leaves (`busLeaf`) in the doorways listed in `busDoors` in `3d/vessels.js`. Train doors take `q` from `RIDERS.doors` and use the same `ease`.
 - Bodies are in `3d/vessels.js` (`busOpt`, `busGas`, `busArtF`, `busArtR`), modelled from photos. The mix of types follows enthusiast depot lists (Dec 2026); which bus works which trip is estimated.
 
 ## Rainbow (Containbow)
@@ -88,6 +99,7 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `/map/` is the original canvas map view. Browsers without WebGL 2 are sent there from the home page. `/3d/` redirects to `/`.
 - `3d/r3d.js` (renderer), `structures.js` (land, buildings, landmarks, bridges), `vessels.js` (ships, tugs, cranes, vehicles) and `kit.js` (materials and helpers) are edited by hand. three.js is vendored in `3d/vendor/`.
 - `3d/landmarks.js` holds the landmarks rebuilt from photographs (Town Hall, markets, station, prison, churches, Round House, Ports building, Customs House, museums, civic centre, O'Connor statue), built with the masonry, arch and roof helpers in `3d/builder.js`. Reference photos are listed in `tools/refs/SOURCES.md`. Plans follow the OSM footprints; heights and details are scaled off the photos.
+- `3d/cannon.js` holds the one o'clock gun at the Round House: the gun deck, the time ball, smoke, crew and visitors, and the firing times (13:00, every tenth minute from 10:30 to 15:30, and on arrival at its camera view). The boom is `cannon` in `sound-synth.js`. Sizes, deck layout, crowd and the extra shots are estimates or invented.
 - `3d/jshed.js` holds the J Shed artists' studios at Bathers Beach, built from photos. The shed is set back 2.2 m so its eaves stay off the service lane's kerbs.
 - `tools/3d/strip.py` removes the older baked versions of those landmarks from `3d/data/`; run it after `prep.py`.
 - `tools/3d/roof-clip.py` pulls pitched-roof buildings in `3d/data/harbour.json` back out of the roads. Run it after `prep.py` and `strip.py`.
@@ -165,7 +177,7 @@ No two moving things may overlap, in either view.
 ## Birds and marine life
 
 - `wildlife.js` (shared by both views) moves the animals and draws them on the map; `3d/wildlife.js` builds the 3D bodies. Flocks are the `FLOCKS` list, dolphin tracks `PODS`, whale and shark tracks `LANES`.
-- Whales and sharks always travel up or down the coast: each visit runs one way along a lane for 180 s (whale, 2.4 m/s) or 170 s (shark, 2.1 m/s). Humpbacks go north June to August and south September to November; outside those months, and for sharks, the direction is random. `shoreOf()` finds the nearest shore and distance; `trackWild()` draws the track, heading and distance line in both views, once the camera has pulled back.
+- Whales and sharks always travel up or down the coast: each visit runs one way along a lane for 180 s (whale, 2.4 m/s) or 170 s (shark, 2.1 m/s). Humpbacks go north June to August and south September to November; outside those months, and for sharks, the direction is random. `shoreOf()` finds the nearest shore and distance; `trackWild()` draws the track, heading and distance line in both views whenever the animal and that shore are on screen. They have no camera view of their own: the auto camera does not follow them and there are no buttons for them.
 - Known: species; dolphins in the Inner Harbour all year (Fremantle Ports); humpbacks June to November (WA whale watch operators); the Rous Head fairy tern sanctuary (Fremantle Ports). Assumed: numbers, places, timing and tracks. Whales and sharks appear far more often than in life.
 - Birds circle over fixed places clear of ship, ferry and boat tracks. Swimmers stay under while a hull is near. Bodies are enlarged, and distant birds more so.
 - Resting places are read off the finished 3D scene: run `node tools/wildlife/seats.js` after moving a beach, mole, shed or terminal.
