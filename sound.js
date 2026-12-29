@@ -52,13 +52,13 @@ function tick(){
   // quay cranes: motors while the trolley and hoist move, twistlocks as a box is picked up, a clunk as it lands
   cranes.forEach((c,i)=>{const id='c'+i,y=QN+c.tr;let t=seen.get(id);if(!t)seen.set(id,t={q:c.q,tr:c.tr,h:c.h,m:0});t.t=stamp;const mv=(Math.abs(c.tr-t.tr)+Math.abs(c.h-t.h))/dt/speed;t.m+=(cl(mv/26,0,1)-t.m)*Math.min(1,dt*6);
     put(id,'crane',c.cx,QN-10,42,t.m,.75+.55*t.m);const past=k=>c.q-t.q<1.5&&Math.floor(c.q-k)>Math.floor(t.q-k);
-    if(past(.12))hit('clank',c.cx,y,c.h*.5,1);if(past(.62))hit('clunk',c.cx,y,c.b.ship&&c.b.ship.mode==='load'?16:3,.9+R()*.2);t.q=c.q;t.tr=c.tr;t.h=c.h;});
+    if(past(.12))hit('clank',c.cx,y,c.h*.5,1);if(past(.62))hit('clunk',c.cx,y,c.mode==='load'?16:3,.9+R()*.2);t.q=c.q;t.tr=c.tr;t.h=c.h;});
   // straddle carriers: a clank as they lift a box, a clunk as they set it on the stack
-  movers.forEach(m=>{const id='m'+idOf(m),t=track(id,m.x,m.y),r=cl(t.v/30,0,1);if(!t.box){t.box=true;if(FP.ticks)hit('clank',m.x,m.y,6,.9);}put(id,'straddle',m.x,m.y,7,.5+.5*r,.8+.5*r);});
+  movers.forEach(m=>{const id='m'+idOf(m),t=track(id,m.x,m.y),r=cl(t.v/30,0,1);if(t.box!==!!m.box){if(FP.ticks&&t.box!==undefined)hit(m.box?'clank':'clunk',m.x,m.y,6,.9);t.box=!!m.box;}put(id,'straddle',m.x,m.y,7,.5+.5*r,.8+.5*r);});
   trucks.forEach(k=>{const id='k'+idOf(k),t=track(id,k.x,k.y),r=cl(t.v/32,0,1);put(id,'diesel',k.x,k.y,2,.55+.45*r,.85+.75*r);if(k.state==='back')put(id,'beep',k.x,k.y,2,1,1);if(t.st==='in'&&k.state==='stop')hit('clunk',k.x,k.y,3,1.05+R()*.15,.8);t.st=k.state;});
   const road=(id,x,y,ty)=>{const t=track(id,x,y),r=cl(t.v/18,0,1);
-    if(ty==='bus')put(id,'bus',x,y,2,.6+.4*r,.82+.8*r);else if(ty==='truck'||ty==='semi')put(id,'diesel',x,y,2,(ty==='semi'?.6:.45)+.4*r,(ty==='semi'?.85:1.05)+.75*r);else put(id,'petrol',x,y,1,ty==='van'?1:.8,.7+1.3*r);
-    put(id,'tyre',x,y,1,r*(ty==='car'?.8:1),.75+.4*r);};
+    if(ty==='bus')put(id,'bus',x,y,2,.6+.4*r,.82+.8*r);else if(ty==='truck'||ty==='semi')put(id,'diesel',x,y,2,(ty==='semi'?.6:.45)+.4*r,(ty==='semi'?.85:1.05)+.75*r);else put(id,'petrol',x,y,1,ty==='van'?1:ty==='moto'?1.15:.8,ty==='moto'?1.05+1.9*r:.7+1.3*r);
+    put(id,'tyre',x,y,1,r*(ty==='car'?.8:ty==='moto'?.4:1),.75+.4*r);};
   const nearby=(x,y)=>Math.abs(x-ear.x)<300&&Math.abs(y-ear.y)<300;
   RTV.forEach(v=>{if(v.px!==undefined&&nearby(v.px,v.py))road('r'+idOf(v),v.px,v.py,v.t);});BUSV.forEach(v=>{if(nearby(v.px,v.py))road('r'+idOf(v),v.px,v.py,'bus');});
   utes.forEach(v=>{if(v.x!==undefined)road('r'+idOf(v),v.x,v.y,'van');});cars.forEach(v=>road('r'+idOf(v),v.x,v.y,'car'));

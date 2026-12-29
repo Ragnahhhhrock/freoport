@@ -16,7 +16,10 @@ window.LOAD=(function(){
       if(!r.body||!r.body.getReader||!f){var b=await r.arrayBuffer();file(u,1);return b;}
       var rd=r.body.getReader(),a=[],n=0,q;while(!(q=await rd.read()).done){a.push(q.value);n+=q.value.length;file(u,Math.min(1,n/f[1]));}
       var o=new Uint8Array(n),i=0;a.forEach(function(c){o.set(c,i);i+=c.length});file(u,1);return o.buffer;},
-    done:function(){to(100);stop();var l=$('load3d');if(l){l.classList.add('done');setTimeout(function(){l.remove()},400);}},
+    // if everything was ready before the name finished typing, let it finish (never more than 2.5 seconds)
+    done:function(){to(100);stop();var l=$('load3d'),n=$('ldName'),a=n&&n.lastChild.getAnimations&&n.lastChild.getAnimations()[0],gone=false;
+      function out(){if(gone||!l)return;gone=true;l.classList.add('done');setTimeout(function(){l.remove()},400);}
+      if(a&&a.playState!=='finished'){a.finished.then(function(){setTimeout(out,450)},out);setTimeout(out,2500);}else out();},
     fail:function(){stop();var l=$('load3d');if(l)l.innerHTML='<span role="alert">The 3D view could not start in this browser. <a href="/map/">Open the map view</a> instead.</span>';}
   };
 })();

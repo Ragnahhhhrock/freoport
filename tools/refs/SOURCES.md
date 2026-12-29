@@ -966,6 +966,17 @@ Estimated, because no clear photograph was found: walls and colours of the surf 
 - Screenshots supplied by the site owner (29 Dec 2026), viewed only, not stored: three Google Maps aerial views (imagery credited to Airbus, Maxar and Vexcel), Google Street View of the canopies and café, and visitor photos of the café and price sign
 - Canopy, café and lot outlines: OpenStreetMap
 
+## Fishing Boat Harbour and Bathers Beach (3d/fishharbour.js)
+
+Looked at only; none of these photographs are copied into this repository or shown on the site. Plans: OpenStreetMap footprints (ways 47121723, 49733440, 49733443, 49733502, 49733516, 49733517, 49733530, 49733555, 1085722496, 1085722502 to 1085722504), checked against Esri World Imagery, 29 Dec 2026.
+
+- Kailis', Cicerello's, Char Char, Twin Fin, Bathers Beach House and the harbour from the air: https://www.fremantlefishingboatharbour.com/eat/ and each venue's page there
+- Kailis': https://kailisfremantle.com/
+- Bathers Beach House: https://bathersbeachhouse.com.au/
+- Little Creatures, new venue opened March 2026: https://www.beerandbrewer.com/little-creatures-fremantle-opens-new-venue/ and https://theshout.com.au/australian-hotelier/little-creatures-reopens-fremantle-brewpub/
+- Joe's Fish Shack, Kailis' terrace and the trawlers: https://freoview.wordpress.com/tag/joes-fish-shack/ and https://freoview.wordpress.com/tag/fishing-boat-harbour/
+- Kidogo Arthouse: https://en.wikipedia.org/wiki/Old_Kerosene_Store and https://www.kidogo.com.au/
+
 ## Highway street lights (3d/streetlights.js, tools/lights)
 
 - Google Maps aerial views (imagery credited to Airbus, Maxar and Vexcel) and Google Street View (2023 to 2026) of Stirling Highway, Stirling Bridge and Canning Highway, viewed 29 Dec 2026 for pole positions and shapes; not stored
