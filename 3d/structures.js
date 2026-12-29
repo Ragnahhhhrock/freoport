@@ -1,8 +1,8 @@
 import {GANG} from './deckfolk.js?v=1';
-import {makeLandmarks,REPLACED} from './landmarks.js?v=12';
+import {makeLandmarks,REPLACED} from './landmarks.js?v=13';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and trees. */
 import {makeYards} from './yards.js?v=1';
-import {lift} from './terrain.js?v=1';
+import {lift} from './terrain.js?v=2';
 import {makeStreetLights} from './streetlights.js?v=1';
 import {notchLand,makeFerryPort} from './ferryport.js?v=2';
 export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3,terrain}){
