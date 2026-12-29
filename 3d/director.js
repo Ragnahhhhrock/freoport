@@ -224,10 +224,10 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     return eyes({name:nice(s.d.name)+(key.g==='way'?s.state==='arrive'?' arriving':' departing':key.g==='near'?s.state==='arrive'?' berthing':' casting off':' alongside, next to sail'),note:'On the bridge'},-1.1,()=>{if(!ships.includes(s))return null;const a=s.a||0,c=Math.cos(a),n=Math.sin(a);
       return{x:s.x+X*c-Z*n,y:s.y+X*n+Z*c,h:p[1]+(near?0:1.1)-GY+(s.hv||0),head:a,a:near?w*.42:0,e:near?-.24:-.07};});}
   /* ---------- the tugs and the pilot boat: a slow lap round each, and the view from the helm ---------- */
-  const pilotBoat=()=>boats.find(b=>b.pilot),TUGRANK={round:0,tow:1,draw:1,escort:2,go:3,wait:4,back:5,home:9};
+  const pilotBoat=()=>boats.find(b=>b.pilot),TUGRANK={round:0,draw:0,cast:0,tow:1,escort:2,go:3,wait:4,back:5,home:9};
   // the tug to watch: stay with the one on screen until she is back on her berth, then take the busiest
   function tugNow(){const k=key&&tugs.includes(key.s)?key.s:null;if(k&&k.ph!=='home')return k;const b=[...tugs].sort((p,q)=>TUGRANK[p.ph]-TUGRANK[q.ph])[0];return k&&b.ph==='home'?k:b;}
-  function craftName(v){if(v.pilot)return'Pilot boat'+(v.v<2?' holding clear':'');const s=v.b.ship,n=s?nice(s.d.name):'';return'Harbour tug'+({home:' at Victoria Quay',go:n?' heading out to '+n:'',wait:n?' waiting for '+n:'',tow:' bringing in '+n,round:' berthing '+n,draw:' drawing '+n+' off',escort:' seeing '+n+' out',back:' heading home'}[v.ph]||'');}
+  function craftName(v){if(v.pilot)return'Pilot boat'+(v.v<2?' holding clear':'');if(v.ln&&v.ln.on&&v.ln.st!=='fast'&&v.b.ship)return'Harbour tug making fast to '+nice(v.b.ship.d.name);const s=v.b.ship,n=s?nice(s.d.name):'';return'Harbour tug'+({home:' at Victoria Quay',go:n?' heading out to '+n:'',wait:n?' waiting for '+n:'',tow:' bringing in '+n,round:' berthing '+n,draw:' drawing '+n+' off',cast:' letting go '+n,escort:' seeing '+n+' out',back:' heading home'}[v.ph]||'');}
   // is another hull in the way when looking at craft v from this side? [list, height]
   function hidden(v,yaw,p,R,h){const f=Math.PI/4+yaw,dx=Math.sin(f),dy=Math.cos(f),t=Math.tan(p);
     for(const[L,top]of[[ships,46],[anchored,46],[ferries,12],[tugs,13],[boats,8]])for(const w of L){if(w===v||w.vis===false)continue;const X=w.x-v.x,Y=w.y-v.y,r=w.len/2+R+10;if(X*X+Y*Y>r*r)continue;const c=Math.cos(w.a||0),n=Math.sin(w.a||0);
