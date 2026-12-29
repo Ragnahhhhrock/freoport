@@ -1946,7 +1946,7 @@ function updateShips(dt){
         if(b.side==='S'&&!s.call)s.load+=(s.mode==='unload'?-1:1)*dt*.011;
         if(s.mode==='unload'&&s.load<=.32)s.mode='load';
         if(s.mode==='load'&&s.load>=(s.d.kind==='cont'?.885:.9)&&!s.call&&(s.d.kind!=='cont'||!onHand(b))&&maySail()&&!yachtDue()&&basinClear())s.call=true;
-        if(s.call&&set){s.call=false;s.state='depart';s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
+        if(s.call&&set&&!s.folk){s.call=false;s.state='depart';s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
     }
     else if(s.state==='depart'){
       const off=!b.sched&&s.s<b.outSw;
@@ -2098,12 +2098,13 @@ const LV=(function(){
      Room that is already booked past a line stays booked, so nobody brakes for a light that changes too late. */
   const RED={boom:true};
   const held=(v,a,b)=>{if(v.sg)for(const g of v.sg)if(g[0]>=a&&g[0]<b){if(g[1]==='stop'){if(v.okS===g[0])continue;if(v.v<.6&&g[0]-v.s-v.L/2<9){v.okS=g[0];continue;}return true;}if(SIG.state(g[1],g[2])!==2)return true;}return false;};
-  function extend(v){const k=v.K+1;if(k*2>v.end+2)return false;if(held(v,v.K*2+v.L/2+1,k*2+v.L/2+1)){unask(v);v.by=RED;v.why='L';return false;}const h=hot(v,k);if(h&&k>v.zK&&!cross(v,k))return false;
+  function extend(v){const k=v.K+1;if(k*2>v.end+2)return false;if(k>v.rk||held(v,v.K*2+v.L/2+1,k*2+v.L/2+1)){unask(v);v.by=RED;v.why='L';return false;}const h=hot(v,k);if(h&&k>v.zK&&!cross(v,k))return false;
     const o=claim(v,k),w=taken(o,v,h||v.zn.length>0);if(w){v.by=w.v;v.why="B"+w.t;return false;}book(v,o);return true;}
   const touching=(B,v)=>{for(const o of B){const i=Math.floor(o.x/C),j=Math.floor(o.y/C);let p=null;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(const w of l){const m=w.v;if(w.t!==0||m===v||m===p||!m.bd&&!m.ped)continue;if(!m.ped)p=m;for(const q of m.ped?[w]:m.bd)if((Math.abs(q.z-o.z)<=4.5||q.end||o.end)&&meet(o,q))return m;}}}return null;};
-  /* A light that turns amber or red: whoever can still stop does, and gives back the road booked past the line. Whoever is too close to stop carries on. */
-  const atRed=v=>{for(const g of v.sg){const d=g[0]-v.s-v.L/2;if(d<0||g[1]==='stop')continue;if(d>70)return false;if(SIG.state(g[1],g[2])===2)continue;const kl=Math.floor((g[0]-v.L/2-1)/2);if(v.v>1&&d-.4<v.v*v.v/((v.B||12)*1.1))return false;
-      const kk=Math.max(kl,Math.ceil(v.s/2));if(v.K>kk){while(v.cl.length&&v.cl[v.cl.length-1].k>kk)del(v.cl.pop());while(v.zn.length&&v.zn[v.zn.length-1].k>kk)del(v.zn.pop());v.K=kk;v.zK=Math.min(v.zK,kk);}return kl*2<=v.s;}return false;};
+  /* A light that turns amber or red: whoever can still stop does, and gives back the road booked past the line. Whoever is too close to stop carries on.
+     The crossing is given back even if no road past the line was booked yet, and nothing past v.rk is booked until the light is green: a vehicle standing at a red must never keep the junction from those with a green. */
+  const atRed=v=>{v.rk=1e9;for(const g of v.sg){const d=g[0]-v.s-v.L/2;if(d<0||g[1]==='stop')continue;if(d>70)return false;if(SIG.state(g[1],g[2])===2)continue;const kl=Math.floor((g[0]-v.L/2-1)/2);if(v.v>1&&d-.4<v.v*v.v/((v.B||12)*1.1))return false;
+      const kk=Math.max(kl,Math.ceil(v.s/2));v.rk=kk;while(v.cl.length&&v.cl[v.cl.length-1].k>kk)del(v.cl.pop());while(v.zn.length&&v.zn[v.zn.length-1].k>kk)del(v.zn.pop());v.K=Math.min(v.K,kk);v.zK=Math.min(v.zK,kk);return kl*2<=v.s;}return false;};
   function go(v,dt,top){ // advance one step; returns true at the end of the path
     const v0=v.v,halt=v.sg&&v.sg.length&&atRed(v);const B=v.B||12,need=v.v*v.v/(2*B)+v.v*dt+4;if(!(v.retry>simT)||v.retry>simT+1)while(v.K*2<v.s+need)if(extend(v))v.by=null;else{v.retry=v.K*2<v.end?simT+(v.v>1?.08:v.by===RED?.12:.2+.1*Math.random()):0;break;} // no need to ask again every frame
     const room=halt?0:Math.max(0,Math.min(v.K*2,v.end)-v.s-(v.K*2<v.end?.3:0));let want=Math.min(top,Math.sqrt(2*B*room)*.95+(v.K*2>=v.end?1:0));
