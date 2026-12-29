@@ -5,14 +5,11 @@
    The model's drive is a little narrower and closer in than the real one, so the podium sits 0.9 m, and the small memorials beside the drive 2 to 3.5 m, from their surveyed places to stay off it.
    Faces are named as on the memorial. In model coordinates west (towards the harbour) is -z, north +x, east +z, south -x. */
 export const MON={x:811.2,z:1402.7},TORP={x:837.6,z:1374.2,a:-Math.PI*3/4},PERI={x:872.7,z:1321.8};
-// the reserve, from OSM: the made-up trees inside it give way to the surveyed ones below
+// the reserve, from OSM. Its trees are in trees-data.js (3d/trees.js)
 const PARK=[805,1524,736,1461,691,1414,687,1410,688,1397,691,1386,730,1365,818,1316,861,1291,867,1289,885,1300,938,1329,975,1353,1007,1375,1010,1378,1009,1382,932,1437];
-export const inReserve=(x,z)=>inPoly(x,z,PARK);
-// Canary Island palms, each one surveyed in OSM
+// Canary Island palms, each one surveyed in OSM; Norfolk Island pines from aerial imagery: x, z, height
 const PALMS=[953,1367,952,1356,942,1356,942,1369,931,1367,932,1355,936,1346,929,1342,925,1354,940,1335,919,1364,913,1350,908,1361,901,1346,898,1358,892,1342,887,1353,875,1337,821,1326,822,1343,776,1354,755,1363,736,1374,716,1385,702,1402,727,1422,692,1420,701,1429,709,1437,717,1445,727,1455,749,1443,762,1434,785,1472,780,1468,793,1491,805,1500,740,1468,752,1481,763,1493,776,1505,819,1521,831,1513,843,1504,854,1496,867,1487,879,1479,890,1471,903,1462,914,1454,926,1446,938,1438,949,1430,961,1421,974,1413,985,1405,997,1396,985,1395,963,1410,928,1383,953,1388,958,1394];
-// Norfolk Island pines, and the peppermint groves either side of the path, placed from aerial imagery: [x, z, height] and [x, z, crown radius, trunk height]
-export const RESERVE_PINES=[[889,1322,22],[947,1344,19],[979,1357,17],[972,1382,20],[947,1391,18],[995,1375,16],[788,1503,15],[924,1307,17]];
-export const RESERVE_TREES=[[863,1393,4.6,4],[871,1390,5,4.4],[880,1387,5.2,4.5],[889,1389,4.8,4.3],[895,1382,5.2,4.6],[904,1373,5,4.6],[913,1369,4.8,4.5],[921,1375,5,4.8],[863,1408,4.4,3.9],[872,1410,4.8,4.2],[881,1412,5,4.4],[890,1409,5,4.4],[907,1408,4.8,4.4],[914,1416,5.2,4.7],[917,1399,5,4.8],[927,1398,5.2,4.8],[923,1423,4.6,4.4],[912,1430,4.8,4.4],[921,1410,5,4.7],[911,1445,4.6,4.4],[866,1348,3.6,2.8],[872,1351,3.8,2.9],[748,1453,5.4,5.6],[776,1461,4.6,4.6],[767,1476,4.6,4.8]].filter(t=>!(Math.abs(t[1]-(1402+(t[0]-860)*.02))<3.5&&t[0]<890));
+const PINES=[889,1322,22,947,1344,19,979,1357,17,972,1382,20,947,1391,18,995,1375,16,924,1307,17];
 
 export function makeMonument({small,THREE,K,GY,scene,root,put,light,text,mats}){
   const TAU=Math.PI*2,STONE='#ffffff',PEACH='#dba67f',PEACHL='#e6b792',PEACHD='#c98f69',CONC='#cfc3ac',BRONZE='#4a3a33',COPPER='#4c4a40',ROCK='#a8a08c';
@@ -168,11 +165,8 @@ export function makeMonument({small,THREE,K,GY,scene,root,put,light,text,mats}){
     if([P,Q,M].some(v=>nearRoad(v[0],v[1],2.6)||inBld(v[0],v[1])||Math.hypot(v[0]-932,v[1]-1436)<4||Math.hypot(v[0]-803,v[1]-1523)<4||Math.hypot(v[0]-689,v[1]-1412)<2||Math.hypot(v[0]-875,v[1]-1294)<2))continue;const w=o.wall(P,Q);w.bx(-.03,w.L+.03,0,.42,-.16,.16,'#d8a878').bx(-.03,w.L+.03,.42,.5,-.21,.21,'#e2b98d');}}
   put(o,'Monument Hill grounds');
 
-  /* Canary Island palms */
-  {const k=new K.Kit(),n=small?22:40;k.cyl(0,0,0,.42,.5,'#6f5f4b',.34,9).cyl(0,.5,0,.32,5.9,'#7b6a54',.3,9);for(let i=0;i<9;i++)k.cyl(0,.7+i*.62,0,.35,.1,'#665742',.33,9);k.ball(0,6.55,0,.62,'#8a6b3c',.95,9);
-   for(let i=0;i<n;i++){const a=i*2.39996,u=i/n,up=1.25-u*1.75,R1=3.1+.35*Math.sin(i*5),pts=[];for(let j=0;j<=5;j++){const s=j/5,h=Math.cos(up)*R1*s*(1-.12*s*s),y=6.75+Math.sin(up)*R1*s-1.75*s*s*(1-.35*Math.max(0,up));pts.push([h,y]);}
-     const W=[.1,.3,.42,.38,.24,.02],ca=Math.cos(a),sa=Math.sin(a),at=(j,v)=>{const w=W[j]*v;return[ca*pts[j][0]-sa*w,pts[j][1]-Math.abs(v)*W[j]*.42,sa*pts[j][0]+ca*w];},c=['#55722f','#4b6829','#638039','#415c26'][i%4];
-     for(const v of[-1,1])k.skin(pts.map((_,j)=>at(j,0)),pts.map((_,j)=>at(j,v)),c,false);}
-   const L=[];for(let i=0;i<PALMS.length;i+=2){const x=PALMS[i],z=PALMS[i+1];if(nearRoad(x,z,.9)||inBld(x,z))continue;const s=.95+K.rnd()*.45;L.push({x,y:GY,z,sx:s*1.05,sy:s*(.9+K.rnd()*.3),sz:s*1.05,a:K.rnd()*6});}
-   scene.add(K.inst(k.geo(),K.M('#fff',{vertexColors:true,side:THREE.DoubleSide,roughness:.85}),L));}
+  /* planting. The heritage listing gives palms, Norfolk Island pines and peppermints for the reserve, so the crowns that trees-data.js could only guess at become peppermints, and the surveyed palms and pines take the place of whatever it has on the same spot */
+  const own=[];for(let i=0;i<PALMS.length;i+=2){const x=PALMS[i],z=PALMS[i+1],k=.9+K.rnd()*.3;if(nearRoad(x,z,.7)||inBld(x,z))continue;own.push([x,z]);K.plant('palm',x,z,3.3*k,9.2*k);}
+  for(let i=0;i<PINES.length;i+=3){const[x,z,h]=PINES.slice(i,i+3);if(nearRoad(x,z,1)||inBld(x,z))continue;own.push([x,z]);K.plant('norfolk',x,z,h/5.4,h);}
+  (K.replant=K.replant||[]).push((k,x,z)=>!inPoly(x,z,PARK)?k:own.some(q=>Math.hypot(q[0]-x,q[1]-z)<(k==='palm'?5:3.4))?null:k==='shrub'||k==='palm'||k==='norfolk'?k:'peppermint');
 }

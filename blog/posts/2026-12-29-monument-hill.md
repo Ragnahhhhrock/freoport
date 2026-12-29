@@ -1,7 +1,7 @@
 ---
 title: Monument Hill's war memorial and torpedo
 date: 2026-12-29
-time: 21:08
+time: 21:46
 type: feature
 category: Scenery
 summary: The Fremantle War Memorial, the submariners' torpedo and the park around them have been rebuilt from photographs, aerial imagery and the state heritage listing.
@@ -33,7 +33,7 @@ The torpedo remembers the United States submariners who died in the Second World
 
 - The periscope from the British submarine HMS Tabard, beside the High Street drive.
 - The smaller naval memorials, the four eternal flame pillars and the entrance gates.
-- More than 50 Canary Island palms, each at its mapped position, with Norfolk Island pines, peppermint groves and the park's paths.
+- The reserve's mapped Canary Island palms, with Norfolk Island pines, peppermint groves and paths.
 
 ![The reserve from above](/blog/img/monument-hill/reserve.jpg)
 

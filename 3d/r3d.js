@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=2';
-import {makeKit} from './kit.js?v=8';
-import {makeStructures,setLandmarks} from './structures.js?v=25';
+import {makeKit} from './kit.js?v=9';
+import {makeStructures,setLandmarks} from './structures.js?v=26';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeRailway} from './railway.js?v=10';
 import {makeVessels,trolleyZ} from './vessels.js?v=18';
@@ -25,11 +25,12 @@ import {makeFerryFolk} from './ferryfolk.js?v=2';
 import {makeDeckFolk} from './deckfolk.js?v=1';
 import {makeMoleFolk} from './molefolk.js?v=1';
 import {makeBeachCars,inBeachLots} from './beachcars.js?v=1';
-import {makeTruckPark,inTruckArea} from './truckstop.js?v=1';
+import {makeTruckPark,inTruckArea} from './truckstop.js?v=2';
 import {makeFences} from './fences.js?v=3';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
 import {makeCannon} from './cannon.js?v=1';
+import {makeTrees} from './trees.js?v=2';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // moves the loading bar (tools/3d/loader.js) and lets the browser paint it
@@ -78,6 +79,7 @@ async function boot(){
 
   /* ---------- fixed world ---------- */
   setLandmarks(bin);const S=makeStructures(ctxS);
+  const veg=makeTrees({...ctxS,gy:S.gy});
   await say(82,'Launching the ships');
   const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS),dining=makeDining({...ctxS,crowd:ppl.crowd,lampAt:(...l)=>S.lamps.push(l)}),folk=makeFerryFolk({...ctxS,crowd:ppl.crowd}),hrl=makeHarbourRail({...ctxS,crowd:ppl.crowd,lampAt:(x,y,z,r)=>S.lamps.push([x,y,z,r,'white',.85])}),bch=makeBeach(ctxS),gun=makeCannon({...ctxS,crowd:ppl.crowd,blTop:Math.max(0,...of('bluff').map(b=>b.z))}),dkf=makeDeckFolk({...ctxS,crowd:ppl.crowd,hb:ves.hb,folk}),mof=makeMoleFolk({...ctxS,crowd:ppl.crowd,rocks:one('rocks').v,land:of('land')});
 
@@ -278,7 +280,7 @@ async function boot(){
     [...tk,...two.pools,pSign,pB1,pB2,pBF,pBR,pBD,pIn,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].forEach(p=>p.end());
     VL.end();loose.count=ln;loose.instanceMatrix.needsUpdate=true;loose.instanceColor.needsUpdate=true;loose.geometry.attributes.aRow.needsUpdate=true;
     if(env.lights>.04)gg.attributes.position.needsUpdate=gg.attributes.gcol.needsUpdate=gg.attributes.sz.needsUpdate=true;gg.setDrawRange(0,stat.length+gn);
-    S.update(t,env);if(beach.update(t))shadowDirty=true;if(tma.update(t))shadowDirty=true;
+    S.update(t,env);if(veg.update(t,env.windE||env.wind||0,camera.position))shadowDirty=true;if(beach.update(t))shadowDirty=true;if(tma.update(t))shadowDirty=true;
   }
   /* ---------- shadows follow the view ---------- */
   function shadows(){const c=sun.shadow.camera,e=Math.max(70,Math.min(1500,dist*.8)),st=2*e/sun.shadow.mapSize.x;if(Math.abs(c.right-e)>e*.08){c.left=c.bottom=-e;c.right=c.top=e;c.near=100;c.far=5200;c.updateProjectionMatrix();sun.shadow.normalBias=Math.max(.06,st*1.3);shadowDirty=true;}
@@ -312,7 +314,7 @@ async function boot(){
   const director=window.DIRECTOR=makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk});
 
   let frameNo=0,slow=0,tacc=0;
-  window.R3D={hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,ocean,camera,scene,renderer:R,folk,deck:dkf,mole:mof,
+  window.R3D={trees:veg,hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,ocean,camera,scene,renderer:R,folk,deck:dkf,mole:mof,
     frame(t,dt){frameNo++;director.tick(dt);updView();sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);shadows();
       R.info.render.frame++; // three.js uploads instance positions once per frame number, and a shadow pass uses up the next one: without this, people and vehicles are drawn one step behind after every shadow update
       R.render(scene,camera);overlay(t);
