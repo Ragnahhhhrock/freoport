@@ -42,7 +42,7 @@ export function makeTwoWheel({THREE,K,scene,GY,pool}){
   const PB={},PJ={};for(const k in B){PB[k]=pool(B[k],K.paint,50);PJ[k]=pool(J[k],K.paint,50);}
   const pools=[...Object.values(P),pTh,pSn,pCk,pSh,...Object.values(PB),...Object.values(PJ)];
   /* ---------- lane paint: edge line and bicycle symbol ---------- */
-  const paint=o=>M('#e9e9e2',{roughness:.7,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-20,...o});
+  const paint=o=>M('#e9e9e2',{roughness:.7,polygonOffset:true,polygonOffsetFactor:-9,polygonOffsetUnits:-36,...o});
   {const pos=[],idx=[],w=.08;for(const l of CYC.lines){if(l.length<2)continue;const b=pos.length/3;l.forEach((p,i)=>{const a=l[Math.max(0,i-1)],c=l[Math.min(l.length-1,i+1)],d=Math.hypot(c[0]-a[0],c[1]-a[1])||1,nx=-(c[1]-a[1])/d*w,ny=(c[0]-a[0])/d*w;pos.push(p[0]+nx,GY+.236,p[1]+ny,p[0]-nx,GY+.236,p[1]-ny);if(i){const q=b+i*2;idx.push(q-2,q,q-1,q-1,q,q+1);}});}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(pos.map((_,i)=>i%3===1?1:0)),3));g.setIndex(idx);const m=new THREE.Mesh(g,paint({side:THREE.DoubleSide}));m.receiveShadow=true;m.renderOrder=9;scene.add(m);}
   if(CYC.marks.length){const T=tex(128,224,g=>{g.clearRect(0,0,128,224);g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=11;g.lineCap=g.lineJoin='round';const C=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.stroke();};g.save();g.translate(0,64);g.scale(1,1.45);C(30,70,22);C(98,70,22);g.beginPath();g.moveTo(30,70);g.lineTo(48,32);g.lineTo(84,32);g.lineTo(62,70);g.lineTo(30,70);g.moveTo(62,70);g.lineTo(44,22);g.moveTo(34,20);g.lineTo(54,20);g.moveTo(98,70);g.lineTo(80,16);g.lineTo(94,14);g.stroke();g.restore();});

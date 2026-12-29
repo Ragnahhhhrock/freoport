@@ -45,6 +45,8 @@ On phones (600px wide or less, or a touch screen 480px tall or less) the model s
 ### View menus
 `#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle), always on show, phones included. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS` and `TOWN` in `3d/director.js`; do not add loose view buttons to the row. The only exception is the whale or shark sighting button.
 
+`#camPlay`, the camera player, is a fixed width (full width on phones) and must never resize or move when the view changes. Captions take the space left over: one line on desktop, up to two on phones. Nothing in `#camRow` may change width when selected, so mark the active button without changing its font weight, and the sighting button sits above the player, out of the flow.
+
 ### Loading screen
 `#ldName` above the loading bar types out "freo port" one letter at a time, led by the phosphor underscore, which then blinks until the port is ready. Letters and timings are in `typed` in `tools/3d/build.js`. Only opacity is animated, so it stays smooth while the page is busy. With reduced motion the name is simply there.
 

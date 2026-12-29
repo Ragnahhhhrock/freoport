@@ -165,7 +165,8 @@ No two moving things may overlap, in either view.
 
 ## Birds and marine life
 
-- `wildlife.js` (shared by both views) moves the animals and draws them on the map; `3d/wildlife.js` builds the 3D bodies. Flocks are the `FLOCKS` list, dolphin tracks `PODS`, whale places `SPOTS`, shark tracks `HUNT`.
+- `wildlife.js` (shared by both views) moves the animals and draws them on the map; `3d/wildlife.js` builds the 3D bodies. Flocks are the `FLOCKS` list, dolphin tracks `PODS`, whale and shark tracks `LANES`.
+- Whales and sharks always travel up or down the coast: each visit runs one way along a lane for 180 s (whale, 2.4 m/s) or 170 s (shark, 2.1 m/s). Humpbacks go north June to August and south September to November; outside those months, and for sharks, the direction is random. `shoreOf()` finds the nearest shore and distance; `trackWild()` draws the track, heading and distance line in both views, once the camera has pulled back.
 - Known: species; dolphins in the Inner Harbour all year (Fremantle Ports); humpbacks June to November (WA whale watch operators); the Rous Head fairy tern sanctuary (Fremantle Ports). Assumed: numbers, places, timing and tracks. Whales and sharks appear far more often than in life.
 - Birds circle over fixed places clear of ship, ferry and boat tracks. Swimmers stay under while a hull is near. Bodies are enlarged, and distant birds more so.
 - Resting places are read off the finished 3D scene: run `node tools/wildlife/seats.js` after moving a beach, mole, shed or terminal.
