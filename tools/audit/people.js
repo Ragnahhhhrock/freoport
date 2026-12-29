@@ -11,7 +11,7 @@ const PLACES=[['cappuccino strip',12.8,'2026-12-26',-31,981],['fremantle station
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});let bad=0;
 for(const P of PLACES){if(only&&!P[0].includes(only))continue;const p=await b.newPage({viewport:{width:500,height:320}});p.setDefaultTimeout(900000);p.on('pageerror',e=>{bad++;console.error('PAGEERR',e.message);});
  await p.addInitScript(day=>{const RD=Date,off=RD.parse(day+'T10:00:00+08:00')-RD.now();window.Date=class extends RD{constructor(...a){a.length?super(...a):super(RD.now()+off);}static now(){return RD.now()+off;}};},P[2]);
- await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.goto('http://localhost:'+srv.address().port+'/');await p.waitForFunction(()=>window.R3D&&!document.getElementById('load3d'));
+ await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.goto('http://localhost:'+srv.address().port+'/?detail=high');await p.waitForFunction(()=>window.R3D&&!document.getElementById('load3d'));
  const r=await p.evaluate(({P,secs})=>{const[,hour,,X,Y,match]=P;window.requestAnimationFrame=()=>0;R3D.renderer.render=()=>{};DIRECTOR.stop(false);wxMode='clear';if(match)PEOPLE.preview=PEOPLE.FIX.find(f=>f.comp==='WAFL');setTime(hour);window.fly=null;fly=null;cam.x=X;cam.y=Y;cam.z=6;cam.pitch=.7;
   const W=.285,dt=1/20,T={hits:0,raw:0,most:0,stray:0,at:{},checked:0,widest:0};let n=0,t=100,ms=0,calls=0;const step=SPACE.step;SPACE.step=d=>{const a=performance.now();step(d);if(n>200){ms+=performance.now()-a;calls++;}};
   for(let s=-20;s<secs;s+=dt){t+=dt;updateEnv(dt);update(dt);R3D.frame(t,dt);if(s<0)continue;n++;if(n%2)continue;

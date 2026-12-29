@@ -1,7 +1,7 @@
 ---
 title: People no longer walk through each other
 date: 2026-12-29
-time: 21:42
+time: 23:15
 type: feature
 category: Scenery
 summary: Everyone in the model now watches where others are going, and steps aside, slows down or waits instead of walking through them.

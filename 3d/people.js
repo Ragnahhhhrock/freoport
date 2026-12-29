@@ -1,6 +1,6 @@
 /* Draws the people from people.js: walkers, café tables and who is at them, the crowd outside the pubs, and Fremantle Oval with its markings, posts, players and spectators.
    Everyone shares one small body. The legs and arms swing in the vertex shader, so a walking person costs no more than a parked one. */
-import {lift} from './terrain.js?v=1';
+import {lift} from './terrain.js?v=4';
 export function makePeople({THREE,K,GY,scene,small}){
   const {vc,inst,M}=K,V=PEOPLE,Y=GY+.17,CAP=small?900:2600,STILL=small?1100:2700,O=V.O;V.cap=small?.55:1;
   /* ---------- body: facing +x, 1.72 m tall. part: 0 shirt, 1 trousers, 2 skin, 3 hair, 4 stripe. limb: +-1 leg, +-2 arm ---------- */
