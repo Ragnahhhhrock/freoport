@@ -22,7 +22,7 @@ The three Swan River crossings are drawn in 3D at their OSM positions: Fremantle
 
 ## Blog
 
-Design system: see `DESIGN.md` and `/design/`.
+Design system: see `DESIGN.md`.
 
 Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `node tools/build-blog.js`. Every feature or bug fix gets a post in the same commit. See `CLAUDE.md`.
 
