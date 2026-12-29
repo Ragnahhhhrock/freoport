@@ -16,7 +16,7 @@ const LANDMARKS=[
   ['North Mole Lighthouse',-1280,-845,9,50,7],['South Mole Lighthouse',-972,-145,9,50,7],
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
   ['Fishing Boat Harbour',-520,985,4,210,14],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
-  ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['Northport ferry terminal',-850,-572,4,120,13],
+  ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['North Quay Rail Terminal',800,-430,4,150,14],['Northport ferry terminal',-850,-572,4,120,13],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12]];
 
 // roaming routes: name, start, middle, end, camera distance, pitch, swing away from straight behind (degrees, start and end)
@@ -97,7 +97,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ}){
     ()=>{const L=few(tugs.filter(k=>k.moving));if(!L.length)return null;const n=craftTurn.tug++%3;return n===1?around(L[0]):n===2?deck(L[0]):pick(L.map(k=>chase('Harbour tug',()=>({x:k.x,y:k.y,h:4,a:k.a,v:Math.hypot(k.vx,k.vy)*simSpeed}),62,10,TRAIL)));},
     ()=>pick(few(RTV.filter(v=>v.t!=='car'&&v.t!=='van'&&v.v>4)).map(v=>chase(rtName(v),road(v,2,()=>RTV),v.dog?44:v.t==='semi'?35:30,13,TRAIL))),
     ()=>pick(few(movers).map(m=>chase('Straddle carrier',()=>movers.includes(m)?{x:m.x,y:m.y,h:6,a:m.a,v:4}:null,40,16,TRAIL))),
-    ()=>{const T=train;return T&&FREIGHT&&T.x>80&&T.x<FREIGHT.len*.7?pick([chase('Freight train',()=>{if(train!==T)return null;const s=T.x-30;if(s<0||s>FREIGHT.len)return null;const q=routeAt(FREIGHT,s);return{x:q.x,y:q.y,h:3,a:q.a,v:22*simSpeed};},75,12,TRAIL)]):null;},
+    ()=>{const o=frNow,ok=()=>frNow&&frNow.moving&&frNow.v===o.v&&frNow.phase===o.phase,car=i=>()=>{if(!ok())return null;const c=frNow.cars[i];return c&&c.x>-740&&(i>0||c.k==='loco')?{x:c.x,y:c.y,h:c.h+3,a:c.a+(frNow.dir>0?0:Math.PI),v:frNow.speed}:null;};return o&&o.moving&&o.cars.length>12&&o.cars[0].k==='loco'?pick([chase('Container train '+(o.dir>0?'to North Quay':'to '+o.v.to),car(0),70,11,TRAIL)]):null;},
     ()=>{const b=pilotBoat(),n=craftTurn.pilot++%3;return n===1?around(b):n===2?deck(b):pick([chase('Pilot boat',()=>({x:b.x,y:b.y,h:2,a:b.a,v:b.v*simSpeed}),b.len*2.6,10,TRAIL)]);},
     ()=>pick(boats.filter(b=>!b.pilot).map(b=>chase('Small boat in the harbour',()=>({x:b.x,y:b.y,h:2,a:b.a,v:b.v*simSpeed}),b.len*2.6,10,TRAIL))),
     ()=>{const L=CRAFT.filter(c=>c.v>3&&c.x>-150&&c.x<2700),q=L.filter(c=>c.kind!=='pwc');return pick(few(q.length&&Math.random()<.6?q:L).map(c=>chase(c.kind==='pwc'?'Jet ski off Port Beach':c.name+' off Port Beach and Leighton',()=>CRAFT.includes(c)&&c.x>-240&&c.x<2950?{x:c.x,y:c.y,h:1.2,a:c.a,v:c.v*simSpeed}:null,15,9,TRAIL,'Chase',0)));},
