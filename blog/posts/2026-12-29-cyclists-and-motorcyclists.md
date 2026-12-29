@@ -1,7 +1,7 @@
 ---
 title: Cyclists ride the bike lanes and motorcyclists join the traffic
 date: 2026-12-29
-time: 17:44
+time: 18:08
 type: feature
 category: Roads & Traffic
 summary: Fremantle's on-road cycling lanes are now painted on the model with cyclists riding in them, and motorcycles and scooters share the roads with the cars.
@@ -11,6 +11,8 @@ image: /blog/img/cyclists-and-motorcyclists/lane.jpg
 The roads had cars, buses and trucks, but nobody on two wheels. Now they do.
 
 ![A cyclist in the bike lane, with a bicycle symbol painted on the road](/blog/img/cyclists-and-motorcyclists/lane.jpg)
+
+![A motorcyclist passes a cyclist](/blog/img/cyclists-and-motorcyclists/riding.mp4)
 
 ## Cycling lanes
 

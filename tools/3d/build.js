@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path'),root=path.join(__dirname,'../..');le
 // loading bar: every file the page waits for, with its compressed size in kB as its share of the bar (data files also carry their full size, as they are read in pieces)
 function loader(){const gz=require('zlib').gzipSync,F={},add=(u,raw)=>{const b=fs.readFileSync(root+u),k=Math.max(1,Math.round(gz(b).length/1024));F[u]=raw?[k,b.length]:[k];};
   for(const m of t.matchAll(/<script src="(\/[^"?]+)/g))if(m[1]!=='/landmarks.js'&&m[1]!=='/observed.js')add(m[1]);
-  for(const d of['/3d/','/3d/vendor/'])for(const f of fs.readdirSync(root+d).sort())if(f.endsWith('.js')&&f!=='ocean.js'&&f!=='sea-panel.js')add(d+f); // those two are only for /sea-preview/
+  for(const d of['/3d/','/3d/vendor/'])for(const f of fs.readdirSync(root+d).sort())if(f.endsWith('.js'))add(d+f);
   add('/3d/data/harbour.json',1);add('/3d/data/landmarks.bin',1);
   return fs.readFileSync(__dirname+'/loader.js','utf8').replace(/^\/\*[^]*?\*\/\n/,'').replace('__FILES__',()=>JSON.stringify(F)).trim();}
 const sub=(a,b,n=1)=>{const c=t.split(a).length-1;if(c!==n)throw new Error('Expected '+n+' of: '+a+' (found '+c+')');t=t.split(a).join(b);};
@@ -17,7 +17,7 @@ sub('</style>\n<link rel="apple-touch-icon"','#ov{position:fixed;inset:0;pointer
 sub('<canvas id="c"></canvas>','<canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>\n<script>'+loader()+'</script>\n<div id="camBar" role="group" aria-label="Camera views"><div id="camPlay" role="group" aria-label="Camera player"><button class="pv" type="button" aria-label="Previous view" title="Previous view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M14 2 6 8l8 6zM2 2h2.5v12H2z"/></svg></button><button class="go" type="button"></button><button class="nx" type="button" aria-label="Next view" title="Next view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 2l8 6-8 6zM11.5 2H14v12h-2.5z"/></svg></button><span id="camCap"></span></div><div id="camRow"></div></div>');
 sub("const cv=document.getElementById('c');let ctx=cv.getContext('2d');","const cv=document.getElementById('c'),ov=document.getElementById('ov');let ctx=ov.getContext('2d');");
 sub("cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';}","ov.width=W*DPR;ov.height=H*DPR;for(const e of[cv,ov]){e.style.width=W+'px';e.style.height=H+'px';}if(window.R3D)R3D.size();}");
-sub('<script src="/geo.js"></script>','<script src="/geo.js"></script>');sub('<script src="/observed.js"></script>','<script src="/3d/observed.js"></script>');sub('<script src="/landmarks.js"></script>','<script>const LMK3D={labels:[]};</script>\n<script type="module" src="/3d/r3d.js?v=29" onerror="LOAD.fail()"></script>');
+sub('<script src="/geo.js"></script>','<script src="/geo.js"></script>');sub('<script src="/observed.js"></script>','<script src="/3d/observed.js"></script>');sub('<script src="/landmarks.js"></script>','<script>const LMK3D={labels:[]};</script>\n<script type="module" src="/3d/r3d.js?v=33" onerror="LOAD.fail()"></script>');
 sub('updateEnv(dt);update(dt);draw(now/1000);','updateEnv(dt);update(dt);if(window.R3D)R3D.frame(now/1000,dt);');
 // crane positions and colours follow the Victoria Quay harbourcam (29 Dec 2026): white at the seaward terminal, one with a striped boom, red and yellow upriver
 sub("[-60,0,60].forEach(o=>cranes.push({b,cx:b.x+o,liv:(b.id==='CT3'||b.id==='CT4')?'wht':'org'","({CT1:[-30],CT2:[-66,0,58],CT3:[-80,64],CT4:[-66,0,62]})[b.id].forEach(o=>cranes.push({b,cx:b.x+o,liv:b.id==='CT1'||b.id==='CT2'?'wht':b.id==='CT3'&&o<0?'str':'org'");
@@ -30,13 +30,11 @@ sub('Ships follow sample Voyager movements; cranes, stacks and trucks are simula
 {const cut=(a,b)=>{const i=t.indexOf(a),j=t.indexOf(b,i);if(i<0||j<0)throw new Error('Not found: '+a);t=t.slice(0,i)+t.slice(j);};cut('<div id="ctl">','<div id="foot">');cut("$('zi').onclick","cv.addEventListener('wheel'");}
 sub('Drag: <span id="hintMode">pan</span> &middot;','Click: next view &middot; drag: move &middot;');sub("if(wasClick&&e.type==='pointerup')","if(false)"); // a tap goes to the next view here, see 3d/director.js
 sub('two fingers: pinch/twist','arrows, Q/E, Page Up/Down, +/&minus;: keyboard');
-sub('One finger: <span id="hintMode">pan</span> (&#10021; button switches)<br>Pinch: zoom &middot; twist: rotate','Tap: next view &middot; drag: move &middot; pinch: zoom<br>Two fingers: twist to turn, up or down to tilt');
+sub('One finger: <span id="hintMode">pan</span><br>Pinch: zoom &middot; twist: rotate','Tap: next view &middot; drag: move &middot; pinch: zoom<br>Two fingers: twist to turn, up or down to tilt');
 sub('ang:Math.atan2(b.y-a.y,b.x-a.x)};drag=null;','ang:Math.atan2(b.y-a.y,b.x-a.x),my:(a.y+b.y)/2};drag=null;');
 sub('rotate(da);pinch={d,ang};','rotate(da);const my=(a.y+b.y)/2;tilt((pinch.my-my)*.003);pinch={d,ang,my};');
 // labels: reuse the live model's own label code on the overlay canvas
 {const a=t.indexOf('  ships.forEach(s=>labelShip(s));'),b=t.indexOf('  // rain ripples on water');if(a<0||b<a)throw new Error('label block');const code=t.slice(a,b).replace('ships.forEach(s=>labelShip(s));','ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});');sub('let fly=null;\n','window.R3D_LABELS=function(){\n'+code+'};\nlet fly=null;\n');}
 t=t.replace('<!DOCTYPE html>','<!DOCTYPE html>\n<!-- Generated by tools/3d/build.js from /map/index.html. Edit that file or 3d/*.js, not this one. -->');
 fs.writeFileSync(root+'/index.html',t);
-// /sea-preview/: the same page with the moving, live-swell sea (3d/ocean.js). Not linked or indexed.
-{const one=(s,a,b)=>{if(s.split(a).length!==2)throw new Error('sea preview: '+a);return s.replace(a,b);};let q=one(t,'<title>Freoport — Fremantle Port in 3D</title>','<title>Freoport sea preview</title>\n<script>window.FREO_SEA=1;</script>');q=one(q,'<meta name="robots" content="index, follow">','<meta name="robots" content="noindex">');fs.mkdirSync(root+'/sea-preview',{recursive:true});fs.writeFileSync(root+'/sea-preview/index.html',q);}
 console.log('index.html',t.length);

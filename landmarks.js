@@ -642,7 +642,12 @@ function plaza(P0){
 const drawLeaf=t=>drawTree({x:t.x,y:t.y,r:t.r,h:t.h});
 
 /* ---------- Ferris wheel on the Esplanade Reserve (animated) ---------- */
-const WH={x:-318,y:842,R:15,zc:18.5,a:.42};
+// beside the railway on the west edge of the reserve, facing east and west: placed from satellite imagery lined up with this map (29 Dec 2026)
+const WH={x:-430.4,y:935.3,R:15,zc:18.5,a:2.339};
+/* keep trees clear of the wheel: a pine beside it moves back, small trees in its way go */
+(function(){const c=Math.cos(WH.a),s=Math.sin(WH.a),off=t=>[(t.x-WH.x)*c+(t.y-WH.y)*s,(t.y-WH.y)*c-(t.x-WH.x)*s],near=t=>{const o=off(t);return Math.abs(o[0])<18&&Math.abs(o[1])<12;};
+  TREES.forEach(t=>{if(!near(t))return;const o=off(t),k=(o[1]<0?-13:13)-o[1];t.x-=s*k;t.y+=c*k;});
+  for(let i=trees.length-1;i>=0;i--)if(near(trees[i]))trees.splice(i,1);})();
 function drawWheel(t){
   const u=[Math.cos(WH.a),Math.sin(WH.a)],pr=[-u[1],u[0]],N=44,spin=t*.05;
   const pt=(th,R,off)=>{const c=Math.cos(th)*R;return[WH.x+u[0]*c+pr[0]*(off||0),WH.y+u[1]*c+pr[1]*(off||0),WH.zc+Math.sin(th)*R];};

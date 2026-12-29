@@ -10,7 +10,7 @@ Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) fr
 
 Wind speed, direction and gusts come from the Open-Meteo forecast API (refreshed every 5 minutes). Swell, wind-sea, water temperature and tide come from the Open-Meteo marine API for Gage Roads (refreshed every 15 minutes). These are model values, not a tide gauge or buoy, and the page falls back to sample values if the feeds can't be reached.
 
-- Swell height, period and direction drive the long wave crests, surf on the open coast, and how much vessels rock (strongest outside the moles, weak inside the harbour). Ship heave is exaggerated so it is visible at this scale.
+- Swell height, period and direction drive the long wave crests, surf on the open coast, and how much vessels rock (strongest outside the moles, weak inside the harbour). See Moving sea below.
 - Wind drives chop, whitecaps and gust patches on the water.
 - Tide shows in the Sea state panel (with a 24 hour curve) and in the wet band on the quay walls.
 - Water colour comes from a depth map built once from the shoreline: turquoise shallows, deep ocean blue, murky green in the harbour.
@@ -33,6 +33,8 @@ Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `
 
 
 `3d/portbeach.js` draws Port Beach and Leighton Beach: Coast, Alchemy Saunas, the public toilets, the surf club's Port Beach annexe, the Fremantle Surf Life Saving Club, the Orange Box, the Leighton change rooms and oval, dunes, the rock wall and beach paths. Plans are from OSM; heights are estimates. References are listed in `tools/refs/SOURCES.md`.
+
+`3d/beachcars.js` fills the Port Beach car parks. `beachDemand()` turns the day's forecast top temperature (Open-Meteo), current sky, rain and wind, the hour on the time slider, season, weekends, holidays and school holidays into a share of bays taken. The curve, bay layout and bay count are estimates. Rows of bays are the `ROWS` list; a bay is dropped if it would touch a road, building, sign, the coffee van or another bay. Leighton's parked cars are fixed and stay in `3d/portbeach.js`.
 
 ## Road traffic
 
@@ -82,6 +84,7 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `3d/r3d.js` (renderer), `structures.js` (land, buildings, landmarks, bridges), `vessels.js` (ships, tugs, cranes, vehicles) and `kit.js` (materials and helpers) are edited by hand. three.js is vendored in `3d/vendor/`.
 - `3d/landmarks.js` holds the landmarks rebuilt from photographs (Town Hall, markets, station, prison, churches, Round House, Ports building, Customs House, museums, civic centre, O'Connor statue), built with the masonry, arch and roof helpers in `3d/builder.js`. Reference photos are listed in `tools/refs/SOURCES.md`. Plans follow the OSM footprints; heights and details are scaled off the photos.
 - `tools/3d/strip.py` removes the older baked versions of those landmarks from `3d/data/`; run it after `prep.py`.
+- `tools/3d/roof-clip.py` pulls pitched-roof buildings in `3d/data/harbour.json` back out of the roads. Run it after `prep.py` and `strip.py`.
 - `3d/data/` is baked by `tools/3d/bake.py` and `tools/3d/prep.py` from the live model's geometry.
 
 Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA Traffic Digest, CC BY 4.0. The Commissioner of Main Roads is the creator and owner of that data. It is a static snapshot (29 Dec 2026) of average daily counts, not a live feed; the hourly pattern is an estimate.
@@ -114,8 +117,9 @@ No two moving things may overlap, in either view.
 - `3d/director.js` runs the home page camera. It is on by default and changes view every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
 - Add landmarks to `LANDMARKS` and roaming routes to `ROUTES` at the top of the file.
 - `heights()` in `3d/r3d.js` reads a 4 m height grid of everything fixed once at load. The camera uses it to pick a clear angle and rise over buildings.
-- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
+- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Crane operator, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
 - Captain's view (`bridge()`) and Dockside (`dock()`) are eye-level views built with `eyes()`: dragging turns the head, scrolling or pinching narrows the view. `BRIDGE` holds the eye position for each kind of ship and must match the bridges in `3d/vessels.js`.
+- Crane operator (`cab()`) rides in the cab of the crane Dockside watches. `CAB` must match the cab in `craneParts()` in `3d/vessels.js`. While it is on screen that crane runs at a quarter of the usual speed (`c.slow`), and each box counts four times towards the ship's load, so ship movements keep their timing.
 - Tug and pilot boat views: `around()` laps the craft and turns back rather than pass through another hull (`hidden()`); `deck()` is the view from the helm. `HELM` holds the eye positions and must match the wheelhouses in `tug()` and `pilot()` in `3d/vessels.js`. `tugNow()` picks the working tug.
 - A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Movements in the menu.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
@@ -146,9 +150,17 @@ No two moving things may overlap, in either view.
 - Published: heliport position (YFTL, [helis.com](https://www.helis.com/database/gps/YFTL/)), patrol season and area ([SLSWA](https://www.mybeach.com.au/?p=602)), hours 06:30 to 17:00 ([2012 notice](https://www.helihub.com/?p=46501)), Jandakot tracks ([Airservices](https://aircraftnoise.airservicesaustralia.com/2023/03/21/jandakot-airport-flight-path/)), coastal lane and the 1,500 ft limit ([CASA](https://www.casa.gov.au/node/187230), [CASA](https://www.casa.gov.au/node/187116)).
 - Estimated: exact tracks, heights below the limit, frequency (far more patrols than in reality), aircraft types and colours. The current lifesaver helicopter type and livery were not confirmed.
 
-## Sea preview (`/sea-preview/`)
+## Moving sea (home page)
 
-- A trial of a moving sea, not linked or indexed. The home page keeps its flat sea. `tools/3d/build.js` generates the page, which sets `FREO_SEA` so `3d/r3d.js` loads `3d/ocean.js` (waves) and `3d/sea-panel.js` (live reading and buttons).
-- Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads, checked every 10 minutes. It is a forecast model, not the Cottesloe or Rottnest wave buoy.
-- Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves.
+- `3d/ocean.js` draws the waves on the home page. `/map/` keeps one flat colour. If the ocean cannot start, the home page falls back to the flat sea too.
+- Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads (`SEA_URL` in `map/index.html`), checked every 15 minutes (a failed first try is repeated after 15 seconds). It is a forecast model, not the Cottesloe or Rottnest wave buoy. A weather preset in the panel uses that preset's sea instead.
+- Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves, and swimmers follow the surface.
 - Estimated: seabed depth, sheltering, surf, foam and the beach slope.
+
+## Surf rescue craft and jet skis
+
+- `watercraft.js` (shared by both views) moves the surf club's inflatable rescue boat (IRB) and rescue jet ski, and private jet skis. `3d/watercraft.js` builds their bodies. The map view draws its own simple shapes.
+- Every craft or group has its own lane off the beach, at least 24 m from the next, so none can meet. Keep to that when adding one. The IRB comes in to the shallows at the surf club but never onto the sand.
+- They ride the moving sea in `3d/ocean.js` and draw no wakes.
+- Published: craft, patrol area, season and days ([Fremantle SLSC](https://fremantlesurfclub.com.au/patrol/)), 8 knot limit within 50 m of the shore or people ([WA Transport](https://transport.wa.gov.au/imarine/speed-limits.asp)), jet ski sizes ([Sea-Doo](https://sea-doo.brp.com/au/en/discover/technologies/vehicle-technologies/idf.html)), IRB length ([Wikipedia](https://en.wikipedia.org/wiki/Inflatable_rescue_boat)) and beam ([London Fire Brigade tender](https://london-fire.gov.uk/media/7802/pn0706-230623.pdf)).
+- Estimated: patrol hours (08:00 to 17:00), weekday training runs (06:00 to 08:00 and 16:30 to 18:45), tracks, speeds, weather limits, number of riders and colours. Bodies are drawn 1.25 times real size.

@@ -39,12 +39,15 @@ Header + nav, post card (16:9 screenshot at left, stacked above the text on phon
 ### Latest update
 `#news` on the model: a small panel under the wind readout with a phosphor mono label and the newest post's title, linked to the post. Hidden on screens under 480px tall, where there is no room.
 
+### Phone view
+On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the Controls button (`#tidyBtn`, bottom right), the coffee and 30 Products icons, and a short footer show. Controls reveals the time slider, sound, Blog, About, wind, latest update and camera views. Every menu section starts closed. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
+
 ## Rules
 - Phosphor is the only primary action colour. Amber is for alerts.
 - Colour is never the only signal.
 - Focus outline is 2px phosphor; never remove it.
 - Wordmark is lowercase `freoport_` with a phosphor underscore (CSS `::after` on `header .brand`).
-- The sea on the map stays one flat colour: no waves, animation or distortion.
+- The sea on the 3D home page moves with the live swell. The sea on `/map/` stays one flat colour: no waves, animation or distortion.
 
 ## Metadata and brand assets
 - `favicon.svg` (rounded), `tools/icon-full.svg` (full bleed source), `apple-touch-icon.png` 180, `icon-192.png`, `icon-512.png`.
