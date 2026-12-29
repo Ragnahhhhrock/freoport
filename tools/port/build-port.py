@@ -27,6 +27,7 @@ for y,X in rows.items():
         if x>b+1:strips.append(box(a-.55,y-.55,b+.55,y+.55));a=x
         b=x
 used=unary_union(strips)
+way=unary_union([box(x-.55,y-.55,x+.55,y+.55) for x,y in occ['way']])  # the yard trucks' one-way loops (truckWay in map/index.html), whether or not one drove there during the scan
 B=occ['blocks'];blocks=unary_union([box(x,y,x+w,y+h) for x,y,w,h in B])
 QN,TL=-74,-332
 aisles=unary_union([box(x+w+.2,TL,x+w+7.8,QN-26) for x,y,w,h in B]+[box(16,TL-6.2,1345,TL+6.2),box(55,QN-52,1345,QN)])      # aisles, truck lane and wharf: kept clear for any carrier or truck
@@ -34,7 +35,7 @@ stk=box(366,-433,1166,-409.5)                                                   
 f=open(R+'/3d/fences-data.js').read();FN=[json.loads(f[f.index('FENCES=')+7:f.index(';\n',f.index('FENCES='))]),json.loads(f[f.index('GATES=')+6:f.index(';\n',f.index('GATES='))])]
 fence=unary_union([LineString(list(zip(p[::2],p[1::2]))) for L in FN for _,p in L])
 tanks=unary_union([Point(x,z).buffer(r) for x,z,r,h in V('tanks')]);trees=unary_union([Point(t[0],t[1]).buffer(1.2) for t in V('trees')]+[Point(t[0],t[1]).buffer(1.2) for t in V('pines')]);stop=box(484,-905,706,-680);cars=unary_union([box(x-3.4,y-1.6,x+3.4,y+1.6) for x,y in occ['parked']])
-base=unary_union([kerb.buffer(.6),rail.buffer(1.4),bld.buffer(.6),fence.buffer(1.3),used.buffer(1),aisles,stk,tanks.buffer(1),trees,stop,cars.buffer(.4)]).union(AREA.difference(land.buffer(-3)))
+base=unary_union([kerb.buffer(.6),rail.buffer(1.4),bld.buffer(.6),fence.buffer(1.3),used.buffer(1),way,aisles,stk,tanks.buffer(1),trees,stop,cars.buffer(.4)]).union(AREA.difference(land.buffer(-3)))
 def cells(q):
     x0,y0,x1,y1,ax,n,*r=q;L=12.3 if (r[0] if r else 12)==12 else 6.15;deg=r[1] if len(r)>1 else 0;auto=len(r)>2
     w,h=x1-x0,y1-y0;cx,cy=(x0+x1)/2,(y0+y1)/2;lw,lh=(w,h) if ax=='x' else (h,w)
@@ -72,7 +73,7 @@ for name,q,c in all_:
     placed.append(g);out.append((name,x,y,a,L,n,m,sat,lum,(i,j,nl,nw)))
 # ---- lights ----
 stacks=unary_union(placed);R0={'tee':1.5,'crate':2,'crown':2,'post':.8,'low':.7}
-nolight=unary_union([kerb.buffer(.5),rail.buffer(1.6),bld.buffer(.5),fence.buffer(.5),used.buffer(.9),blocks.buffer(.6),stacks.buffer(.25),aisles,stk,tanks.buffer(.6),cars.buffer(.3)]).union(AREA.difference(land.buffer(-2)))
+nolight=unary_union([kerb.buffer(.5),rail.buffer(1.6),bld.buffer(.5),fence.buffer(.5),used.buffer(.9),way,blocks.buffer(.6),stacks.buffer(.25),aisles,stk,tanks.buffer(.6),cars.buffer(.3)]).union(AREA.difference(land.buffer(-2)))
 lit=[];mv=[];lost=[]
 for x,y,h,k,how in LIGHTS:
     r=R0[k];N=prep(nolight.intersection(box(x-32,y-32,x+32,y+32)).buffer(r));best=None
@@ -105,7 +106,7 @@ for name,L in by.items():
         rec.append([round(x,2),round(y,2),round(a%math.pi,3),1 if ln>8 else 0,[ix(random.choice(near)[6]) for _ in range(k-1)]+[ix(m)]])
 # ---- buildings, ground and painted slots ----
 bs=[]
-block_=unary_union([kerb.buffer(.3),rail,bld,fence.buffer(.3),used.buffer(.6),blocks.buffer(.4),aisles,stacks]+[Point(l[:2]).buffer(2.1) for l in lit])
+block_=unary_union([kerb.buffer(.3),rail,bld,fence.buffer(.3),used.buffer(.6),way,blocks.buffer(.4),aisles,stacks]+[Point(l[:2]).buffer(2.1) for l in lit])
 for x,y,w,d,t,h,k in BUILD:  # as read, or up to 9 m away and down to four fifths of the size
     near=block_.intersection(Point(x,y).buffer(60));best=None
     for sc in(1,.9,.8):

@@ -1,7 +1,7 @@
 ---
 title: North Quay's real light masts and container yards
 date: 2026-12-29
-time: 20:40
+time: 20:46
 type: feature
 category: Port Operations
 summary: 71 light masts and about 6,500 stacked containers now stand where an aerial photo shows them, and the masts light up the whole port after dark.
