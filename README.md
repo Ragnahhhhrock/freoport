@@ -71,3 +71,12 @@ Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA
 - Loaded times: Rottnest Express 29 Dec 2026 to 31 Jan 2027, SeaLink to 27 Apr 2027. Later dates use the nearest pattern and the board says so. To extend, add patterns to `FT_REX` / `FT_SL` and dates to `ferryTable()`.
 - Published: times and terminals. Assumed: which boat runs which sailing, positioning runs, berths, tracks and speeds.
 - `3d/ferryport.js` builds O'Connor Landing, the stripped B Shed wharf deck, the boarding area, temporary offices and the Northport terminal. `ferry()` in `3d/vessels.js` builds the boats. When the B Shed works finish (about Aug 2028), remove `notchLand`, the compound and the `LAYERS.road` detour in `map/index.html`.
+
+## Collisions
+
+No two moving things may overlap, in either view.
+
+- **Water:** one large ship manoeuvres at a time, and only when `ferriesClear()` finds a gap in the ferry timetable. Tugs beside a ship are steered in the ship's own frame; everywhere else `hullAt()` stops a craft before its hull meets another. Ferries run beside the channel (`fLane` in `ferries.js`) and hold briefly if a hull is in the way (`f.lag`).
+- **Land:** `LV` in `map/index.html`. Every vehicle books the ground ahead of it before it moves, and books a crossing as one piece. Buses are shifted into the traffic lanes (`busLane`) and use the same system; the level crossing is booked while a train passes. Divided roads run one way on each side, with two lanes on the main ones. A vehicle boxed in for too long is taken off the road.
+- **Time jumps:** when the clock is changed, `settle()` finishes any ship movement under way.
+- **Check:** `node tools/audit/collisions.js / 1800 16.5` lists any overlap. Run it after changing anything that moves.

@@ -56,25 +56,26 @@ function berthPose(id,v){const b=FBERTH[id];if(b.t==='B'){const w=wharfAt(b.x),o
 function inWorks(x,y){const w=wharfAt(-113),dx=x+113,dy=y-w.y,u=dx*Math.cos(w.b)+dy*Math.sin(w.b),v=-dx*Math.sin(w.b)+dy*Math.cos(w.b);return u>-44&&u<43&&v>-2&&v<24;}
 /* ---------- tracks and speeds: 9 knots inside the moles, slower near a berth, 24 knots outside ---------- */
 const F_RIV=[[2900,250],[2700,400],[2500,500],[2350,565],[2200,620],[2087,641],[1900,600],[1800,530],[1722,492],[1664,453],[1630,422],[1600,402],[1566,381],[1515,300],[1440,205]];
-const F_OUT=[[-300,75],[-540,-30],[-790,-210],[-1035,-392]],F_IN=[[-1040,-365],[-790,-165],[-540,15],[-300,112]];
-const F_SEAO=[[-1600,-500],[-2300,-640],[-3800,-900]],F_SEAI=[[-3800,-780],[-2300,-540],[-1600,-440]];
+/* Ferries keep out of the ship channel: Victoria Quay boats run along its south side, Northport boats along its north side. fLane gives points beside the channel line, o metres to the south (north if negative). */
+const fLane=(xs,o)=>xs.map(x=>{const R=berths[3].route;let a=0,b=R.p.length-1;while(b-a>1){const m=(a+b)>>1;if(R.p[m][0]<=x)a=m;else b=m;}const q=routeAt(R,R.cum[a]);return[q.x-Math.sin(q.a)*o,q.y+Math.cos(q.a)*o];});
+const FX=[-300,-420,-540,-660,-790,-900,-1000,-1100,-1300],FSX=[-1600,-1900,-2250];
 const ROUS_O=[[-850,-640],[-930,-658],[-1000,-644],[-1040,-592]],ROUS_I=[[-1036,-592],[-1000,-630],[-930,-645]];
 function ferryPath(kind,v,A,B){ // A = berth left, B = berth reached
   const p=[];let astern=0,lock=0;
   const pa=A&&berthPose(A,v),pb=B&&berthPose(B,v);
-  if(pa){if(FBERTH[A].t==='B'){p.push([pa.x,pa.y],[pa.x-14,pa.y-9],[pa.x-48,pa.y-34],[pa.x-95,pa.y-112]);if(pa.x>-60)p.push([-215,132]);}
+  if(pa){if(FBERTH[A].t==='B'){p.push([pa.x,pa.y],[pa.x-1,pa.y-12],[pa.x-8,pa.y-25],[pa.x-48,pa.y-46],[pa.x-95,pa.y-112]);if(pa.x>-60)p.push([-215,132]);}
     else{const f=k=>[pa.x+NP.n[0]*k,pa.y+NP.n[1]*k];p.push(f(0),f(30),f(58));astern=1;}}
-  if(kind==='BR')p.push(...F_OUT,...F_SEAO);
-  else if(kind==='NR')p.push(...ROUS_O,[-1085,-520],[-1300,-480],...F_SEAO.slice(1));
-  else if(kind==='RB')p.push(...F_SEAI,...F_IN);
-  else if(kind==='RN')p.push(...F_SEAI.slice(0,2),[-1330,-425],[-1100,-500],...ROUS_I);
-  else if(kind==='BN')p.push(...F_OUT.slice(0,3),[-945,-318],[-1052,-425],[-1072,-515],...ROUS_I);
-  else if(kind==='NB')p.push(...ROUS_O,[-1072,-515],[-1052,-425],[-945,-300],...F_IN.slice(1));
-  else if(kind==='PR')p.push(...F_RIV,[1300,112],[900,108],[300,108],[-60,108],...F_OUT,...F_SEAO);
-  else if(kind==='RP')p.push(...F_SEAI,...F_IN,[-60,168],[300,170],[900,170],[1300,168],...F_RIV.slice().reverse());
-  if(pb){lock=1;if(FBERTH[B].t==='B')p.push([Math.min(-100,pb.x-60),168],[pb.x+36,pb.y-140],[pb.x+88,pb.y-98],[pb.x+72,pb.y-44],[pb.x+34,pb.y-15],[pb.x+10,pb.y-5],[pb.x,pb.y]);
+  if(kind==='BR')p.push(...fLane(FX,42),...fLane(FSX,42),[-3800,-820]);
+  else if(kind==='NR')p.push(...ROUS_O,[-1085,-520],[-1300,-490],...fLane(FSX,-48),[-3800,-920]);
+  else if(kind==='RB')p.push([-3800,-740],...fLane(FSX.slice().reverse(),68),...fLane(FX.slice().reverse(),68));
+  else if(kind==='RN')p.push([-3800,-980],...fLane(FSX.slice().reverse(),-78),[-1330,-520],[-1110,-548],...ROUS_I);
+  else if(kind==='BN')p.push(...fLane(FX.slice(0,5),42),[-930,-275],[-1025,-400],[-1062,-470],[-1072,-530],...ROUS_I);
+  else if(kind==='NB')p.push(...ROUS_O,[-1072,-515],[-1052,-425],[-945,-270],...fLane(FX.slice(0,5).reverse(),68));
+  else if(kind==='PR')p.push(...F_RIV,[1300,112],[900,108],[300,108],[-60,130],...fLane(FX,42),...fLane(FSX,42),[-3800,-820]);
+  else if(kind==='RP')p.push([-3800,-740],...fLane(FSX.slice().reverse(),68),...fLane(FX.slice().reverse(),68),[-60,168],[300,170],[900,170],[1300,168],...F_RIV.slice().reverse());
+  if(pb){lock=1;if(FBERTH[B].t==='B')p.push([Math.min(-100,pb.x-60),168],[pb.x+36,pb.y-140],[pb.x+88,pb.y-98],[pb.x+70,pb.y-56],[pb.x+32,pb.y-38],[pb.x+4,pb.y-32],[pb.x,pb.y-20],[pb.x,pb.y]);
     else{const f=k=>[pb.x+NP.n[0]*k,pb.y+NP.n[1]*k];const q=f(46);p.push([q[0]-40,q[1]-46],[q[0]-14,q[1]-46],[q[0]+8,q[1]-39],[q[0]+19,q[1]-22],[q[0]+13,q[1]-9],q,f(24),f(0));}}
-  const r=mkRoute(p,4),n=Math.ceil(r.len/4),T=[0];r.kind=kind;r.astern=astern;r.lock=lock;r.a0=pa?pa.a:0;r.a1=pb?pb.a:0;
+  const r=mkRoute(p,4),n=Math.ceil(r.len/4),T=[0];r.kind=kind;r.astern=astern;r.lock=lock;r.wharf=!!B&&FBERTH[B].t==='B';r.a0=pa?pa.a:0;r.a1=pb?pb.a:0;
   const sp=s=>{const q=routeXY(r,s);let u=q[0]>-1060?4.6:lerp(4.6,12.3,clamp((-1060-q[0])/450,0,1));if(q[0]<-780&&q[0]>-1060&&q[1]<-545)u=3.2;if(pa)u=Math.min(u,.6+.05*s);if(pb)u=Math.min(u,.55+(FBERTH[B].t==='N'?.026:.045)*(r.len-s));return u;};
   for(let i=1;i<=n;i++)T.push(T[i-1]+(r.len/n)/((sp((i-1)*r.len/n)+sp(i*r.len/n))/2));
   r.T=T;r.n=n;r.dur=T[n];
@@ -83,8 +84,8 @@ function ferryPath(kind,v,A,B){ // A = berth left, B = berth reached
   return r;}
 function onPath(r,t){t=clamp(t,0,r.dur);let lo=0,hi=r.n;while(hi-lo>1){const m=(lo+hi)>>1;if(r.T[m]<=t)lo=m;else hi=m;}const f=(t-r.T[lo])/((r.T[hi]-r.T[lo])||1),s=(lo+f)*r.len/r.n,q=routeAt(r,s);let a=q.a;
   if(r.astern&&s<120)a=angLerp(r.a0,a,ease(clamp((s-34)/80,0,1)));           // back off the jetty, then swing the bow to the entrance
-  else if(r.a0&&!r.astern&&s<40)a=angLerp(r.a0,a,ease(s/40));
-  if(r.lock&&r.len-s<55)a=angLerp(a,r.a1,ease(1-clamp((r.len-s-8)/47,0,1)));   // square up and slide in sideways
+  else if(r.a0&&!r.astern&&s<66)a=angLerp(r.a0,a,ease(clamp((s-22)/44,0,1)));           // straight off the wharf, past the boats either side, then turn
+  const sq=r.wharf?24:8;if(r.lock&&r.len-s<sq+47)a=angLerp(a,r.a1,ease(1-clamp((r.len-s-sq)/47,0,1)));   // square up and slide in sideways
   return{x:q.x,y:q.y,a,v:(r.len/r.n)/((r.T[hi]-r.T[lo])||1),s};}
 
 /* ---------- the day plan. A service day runs 05:00 to 05:00, like the time slider ---------- */
@@ -138,7 +139,10 @@ function ferryAt(b,t){ // -> pose, or null when she is at Rottnest, in Perth or 
   for(const m of b.mv)if(t>=m.s0&&t<m.s1){const q=onPath(m.r,(t-m.s0)/1e3);return{x:q.x,y:q.y,a:q.a,v:q.v,m};}
   for(const s of b.stays)if(t>=s.a&&t<=s.z){const p=berthPose(s.id,b.v);return{x:p.x,y:p.y,a:p.a,v:0,s};}
   return null;}
-function updateFerries(){const t=ferryNow(),day=ferryDay(serviceDay(t));ferries.forEach(f=>{const b=day.boats.find(b=>b.v===f.d),q=ferryAt(b,t);f.b=b;f.vis=!!q;f.now=q;if(q){f.x=q.x;f.y=q.y;f.a=q.a;f.v=q.v;f.state=q.m?'under way':'berthed';}else f.state='away';});}
+/* She keeps to the timetable. If a hull is in her way she waits, then makes up the time (f.lag, ms behind). */
+function updateFerries(dt=0){const t=ferryNow(),day=ferryDay(serviceDay(t));ferries.forEach(f=>{const b=day.boats.find(b=>b.v===f.d);if(Math.abs(t-(f.t||0))>6e4)f.lag=0;f.t=t;f.lag=f.lag||0;
+  let q=ferryAt(b,t-f.lag);if(q&&q.m&&dt){for(const u of[0,2e3,5e3]){const n=ferryAt(b,t-f.lag+u);if(n&&n.m&&(hullAt(f,{x:n.x,y:n.y,a:n.a,len:f.len,wid:f.wid},.3)||(u&&[ships,tugs,boats].some(L=>L.some(w=>hullsMeet({x:n.x,y:n.y,a:n.a,len:f.len,wid:f.wid},w,4)))))){f.lag+=dt*1e3;q=ferryAt(b,t-f.lag);break;}else if(u===5e3)f.lag=Math.max(0,f.lag-dt*400);}}
+  f.b=b;f.vis=!!q;f.now=q;if(q){f.x=q.x;f.y=q.y;f.a=q.a;f.v=q.v;f.state=q.m?'under way':'berthed';}else f.state='away';});}
 const fhm=t=>new Date(t+8*36e5).toISOString().slice(11,16);
 function ferryStatus(f){const q=f.now,t=ferryNow();
   if(!q){const m=f.b.mv.find(m=>m.s0>t);if(!m)return'Away until tomorrow';return m.k[0]==='P'||(m.k==='RP')?(m.k[0]==='P'?'In Perth or on the Swan River':'At Rottnest Island'):'At Rottnest Island or on the crossing';}
