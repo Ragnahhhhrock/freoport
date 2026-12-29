@@ -1,7 +1,8 @@
 import {GANG} from './deckfolk.js?v=1';
-import {makeLandmarks,REPLACED} from './landmarks.js?v=12';
+import {makeLandmarks,REPLACED} from './landmarks.js?v=13';
+import {inReserve,RESERVE_PINES,RESERVE_TREES} from './monument.js?v=1';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and trees. */
-import {lift} from './terrain.js?v=1';
+import {lift} from './terrain.js?v=2';
 import {makeStreetLights} from './streetlights.js?v=1';
 import {notchLand,makeFerryPort} from './ferryport.js?v=2';
 export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3,terrain}){
@@ -211,11 +212,11 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3,terrain}){
 
   /* ---------- planting, rocks, small craft, tanks, light poles ---------- */
   {const leaf=(()=>{const gs=[];for(const[x,y,z,r]of[[0,0,0,1],[.55,-.15,.3,.66],[-.5,-.1,.35,.7],[.05,-.2,-.6,.68],[-.1,.5,.05,.7]]){const g=new THREE.IcosahedronGeometry(r,small?0:1),p=g.attributes.position;for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getY(i),c=p.getZ(i),s=.88+.22*Math.abs(Math.sin(a*8+b*5+c*9));p.setXYZ(i,a*s,b*s,c*s);}g.translate(x,y,z);gs.push(K.strip(g));}const g=K.merge(gs);g.computeVertexNormals();return g;})();
-   const T=one('trees').v.filter(t=>!(t[0]>120&&t[0]<200&&t[1]>877&&t[1]<920)).concat(one('pines').v.filter(p=>p[4]&&!(p[0]>120&&p[0]<200&&p[1]>877&&p[1]<920)).map(p=>[p[0],p[1],p[3],p[2]*.6])),lm=M('#fff',{roughness:1,flatShading:true}),bark=M('#6a5442',{roughness:1});
+   const T=one('trees').v.filter(t=>!(t[0]>120&&t[0]<200&&t[1]>877&&t[1]<920)&&!inReserve(t[0],t[1])).concat(RESERVE_TREES).concat(one('pines').v.filter(p=>p[4]&&!(p[0]>120&&p[0]<200&&p[1]>877&&p[1]<920)).map(p=>[p[0],p[1],p[3],p[2]*.6])),lm=M('#fff',{roughness:1,flatShading:true}),bark=M('#6a5442',{roughness:1});
    add(inst(leaf,lm,T.map(([x,z,r,h])=>({x,y:gy(x,z)+h*.8+r*.3,z,sx:r*.86,sy:r*.74,sz:r*.86,a:rnd()*6,c:pick(['#6b8a4c','#587a42','#7c9558','#4a6b3a','#83935c'])}))),inst(new THREE.CylinderGeometry(.16,.32,1,7),bark,T.map(([x,z,r,h])=>({x,y:gy(x,z)+h*.42,z,sy:h*.95})),false));
    // Norfolk Island pines: whorls of drooping branches
    const pine=(()=>{const k=new Kit();for(let i=0;i<11;i++){const y=.16+i*.078,r=.25*(1-i/12);for(let j=0;j<7;j++){const a=j/7*6.283+i*.45;k.beam([0,y,0],[Math.cos(a)*r,y-.012+.02*(i>7),Math.sin(a)*r],.03*(1-i/16),i%2?'#3a6237':'#446f3e',.02);}k.add(new THREE.ConeGeometry(r*.55,.075,7).translate(0,y+.02,0),'#335a32');}k.cyl(0,0,0,.018,.98,'#6b5842',.004,7);return k.geo();})();
-   const pn=one('pines').v.filter(p=>!p[4]);if(pn.length)add(inst(pine,M('#fff',{vertexColors:true,roughness:1}),pn.map(([x,z,h])=>({x,y:GY,z,sx:h*1.05,sy:h,sz:h*1.05,a:rnd()*6}))));
+   const pn=one('pines').v.filter(p=>!p[4]).concat(RESERVE_PINES);if(pn.length)add(inst(pine,M('#fff',{vertexColors:true,roughness:1}),pn.map(([x,z,h])=>({x,y:GY,z,sx:h*1.05,sy:h,sz:h*1.05,a:rnd()*6}))));
    const onJetty=(x,z)=>{const a=x-NP.o[0],b=z-NP.o[1];return Math.abs(a*NP.e[0]+b*NP.e[1])<3.4&&Math.abs(a*NP.n[0]+b*NP.n[1])<4.2;}; // no rocks standing on the foot of the ferry jetty
    const rg=new THREE.DodecahedronGeometry(1,0);add(inst(rg,M('#fff',{roughness:1,flatShading:true}),one('rocks').v.filter((q,i)=>!small||i%2).map(([x,z,y,s])=>({x,y:onJetty(x,z)?-6:y,z,sx:s,sy:s*.72,sz:s*.9,a:rnd()*6,rx:rnd(),c:pick(['#b3ab98','#a39b88','#bfb7a3','#968f7e','#a8a294'])}))));
    const fb=new Kit();fb.box(-.5,.1,0,8,1.3,3.1,'#ffffff').box(-1.4,1.4,0,3.4,1.7,2.2,'#f6f7f7').box(-1.4,2.2,0,3.45,.6,2.25,'#2c3a46').box(-1.4,3.1,0,3.8,.15,2.6,'#e4e8ea').cyl(-2,3.2,0,.07,3.4,'#d0d5d8').face([[3.5,1.4,-1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#dfe3e4').face([[3.5,.1,-1.5],[5.4,1.7,0],[3.5,1.4,-1.5]],'#ffffff').face([[3.5,.1,1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#ffffff');

@@ -3,9 +3,9 @@
    Units are metres. Model x = three x (upriver +), model y = three z (south +), height = three y. Ground is GY above the water. */
 import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
-import {makeTerrain,lift} from './terrain.js?v=1';
+import {makeTerrain,lift} from './terrain.js?v=2';
 import {makeKit} from './kit.js?v=6';
-import {makeStructures,setLandmarks} from './structures.js?v=23';
+import {makeStructures,setLandmarks} from './structures.js?v=24';
 import {makeRailway} from './railway.js?v=10';
 import {makeVessels,trolleyZ} from './vessels.js?v=18';
 import {makeHarbourRail} from './harbourrail.js?v=1';
@@ -14,7 +14,7 @@ import {makeWatercraft} from './watercraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=4';
 import {makeTwoWheel} from './twowheel.js?v=3';
 import {makeVehicleLights} from './vehiclelights.js?v=1';
-import {makeDirector} from './director.js?v=42';
+import {makeDirector} from './director.js?v=43';
 import {makeBusStops} from './busstops.js?v=6';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makeOcean} from './ocean.js?v=4';
