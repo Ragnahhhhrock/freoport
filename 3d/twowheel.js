@@ -1,5 +1,6 @@
 /* Cyclists, motorcyclists and the painted cycling lanes. Positions come from cyclists.js and the road traffic in the page; this file only draws them.
    +x is forward, y is up, metres. White parts take the colour given to each rider. Drawn 12% over, like the cars around them. No brands are shown. */
+import {lift} from './terrain.js?v=1';
 export function makeTwoWheel({THREE,K,scene,GY,pool}){
   const {Kit,tex,M}=K,E=1.12,BK='#17191c',DK='#2a2e33',CH='#c3c8cc',GL='#26323d',TY='#141618',W='#ffffff',HM='#f1f2ef',LT='#f6f3e2',RD='#b3211c';
   const torus=(k,x,y,r,t,c,z=0)=>k.add(new THREE.TorusGeometry(r,t,6,20).translate(x,y,z),c),ball=(k,x,y,z,r,c,sx=1,sy=1,sz=1)=>k.add(new THREE.SphereGeometry(r,10,7).scale(sx,sy,sz).translate(x,y,z),c);
@@ -50,7 +51,7 @@ export function makeTwoWheel({THREE,K,scene,GY,pool}){
   /* ---------- draw ---------- */
   const seg=(p,x,y,z,a,u0,w0,u1,w1,side,c,k)=>{const cs=Math.cos(a),sn=Math.sin(a),L=Math.hypot(u1-u0,w1-w0);p.put(x+(cs*u0-sn*side)*k,y+w0*k,z+(sn*u0+cs*side)*k,a,c,L*k,k,k,Math.atan2(w1-w0,u1-u0));};
   return{pools,
-    cyclists(night,dyn,far){for(const v of CYC.V){const g=v.g*(2-v.g);if(g<.02)continue;const x=v.px,z=v.py,y=GY+.24,a=v.ang,cs=Math.cos(a),sn=Math.sin(a),k=E*g;P[v.m].put(x,y,z,a,v.col,g,g,g);
+    cyclists(night,dyn,far){for(const v of CYC.V){const g=v.g*(2-v.g);if(g<.02)continue;const x=v.px,z=v.py,y=GY+.24+lift(x,z),a=v.ang,cs=Math.cos(a),sn=Math.sin(a),k=E*g;P[v.m].put(x,y,z,a,v.col,g,g,g);
       const d=Math.hypot(x-cam.x,z-cam.y);if(d<Math.max(500,far*.4))for(const s of[-1,1]){const t=-(v.ph+(s>0?Math.PI:0)),fx=BB[0]+Math.cos(t)*CR,fy=BB[1]+Math.sin(t)*CR+.04,hx=HIP[0],hy=HIP[1]-.03,dx=fx-hx,dy=fy-hy,D=Math.min(TH*1.998,Math.hypot(dx,dy)),h=Math.sqrt(TH*TH-D*D/4),nx=-dy/D,ny=dx/D,kx=(hx+fx)/2+nx*h,ky=(hy+fy)/2+ny*h; // the knee bends forward
         seg(pTh,x,y,z,a,hx,hy,kx,ky,s*.09,v.pt,k);seg(pSn,x,y,z,a,kx,ky,fx,fy,s*.1,v.m==='race'?v.sk:v.pt,k);
         pCk.put(x+(cs*BB[0]-sn*s*.07)*k,y+BB[1]*k,z+(sn*BB[0]+cs*s*.07)*k,a,null,k,k,k,t);pSh.put(x+(cs*fx-sn*s*.11)*k,y+(fy-.02)*k,z+(sn*fx+cs*s*.11)*k,a,null,k,k,k);}

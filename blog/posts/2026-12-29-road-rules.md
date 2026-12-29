@@ -18,7 +18,7 @@ Cars, vans, trucks, buses, motorcycles and bicycles now follow the road rules ev
 - **Traffic lights:** vehicles stop at red and go at green. They wait at a green light only while the junction ahead is still blocked.
 - **Pedestrian crossings:** 52 crossings without lights are now painted on the roads. Drivers stop for anyone on a crossing or waiting at one, and do not queue across it.
 - **Stop and give way signs:** drivers come to a full stop at stop signs. At give way signs, roundabouts and right turns they wait for a gap.
-- **In the terminal:** straddle carriers now keep to 30 km/h, and yard trucks and utes to 40 km/h. They used to go far faster, so cranes now lift at a calmer pace too.
+- **In the terminal:** straddle carriers and cars on the quay keep to 30 km/h, and yard trucks and utes to 40 km/h.
 - **On foot:** people near a painted crossing walk to it, and people crossing beside traffic lights wait until the traffic is held.
 
 ## Good to know

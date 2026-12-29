@@ -2,12 +2,13 @@
    everything else is scaled off the photos. Each model sits in its own frame, in metres, on its real plot. */
 import {makeBuilder} from './builder.js?v=1';
 /* plain footprints that these models stand in for, by plan centre */
-import {makePortBeach} from './portbeach.js?v=2';
+import {makePortBeach} from './portbeach.js?v=3';
 import {makeNorthMole} from './northmole.js?v=1';
 import {makeStrip,STRIP_PLOTS} from './strip.js?v=1';
-import {makeTruckStop} from './truckstop.js?v=1';
-import {makeFishHarbour,HARBOUR_REPLACED} from './fishharbour.js?v=1';
+import {makeTruckStop} from './truckstop.js?v=2';
+import {makeFishHarbour,HARBOUR_REPLACED} from './fishharbour.js?v=2';
 import {makeJShed} from './jshed.js?v=1';
+import {makeGunDeck,MAST} from './cannon.js?v=1';
 export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],...HARBOUR_REPLACED];
 export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
@@ -53,11 +54,10 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
     for(let i=-4;i<=4;i++)p.bx(i*.36-.03,i*.36+.03,0,1.9+Math.sqrt(Math.max(0,3.06-(i*.36)**2)),-.35,-.3,'#2a2b2c');
     for(const q of[-1,1]){p.ext(q>0?[[3.6,0],[9.6,0],[9.6,.7],[3.6,4.7]]:[[-3.6,0],[-3.6,4.7],[-9.6,.7],[-9.6,0]],-1,.55,L,'lime').beam([q*3.6,4.75,-.72],[q*9.7,.75,-.72],.75,Lt,.18);for(let i=0;i<9;i++)p.bx(Math.min(q*(3.6+i*.62),q*(4.22+i*.62)),Math.max(q*(3.6+i*.62),q*(4.22+i*.62)),0,4.1-i*.44,-2.6,-1,'#cbbd98');p.bx(q*9.9-.45,q*9.9+.45,0,1.5,-1.3,-.3,L,'lime').bx(q*9.9-.55,q*9.9+.55,1.5,1.7,-1.4,-.2,Lt);}
     light(p,0,2.6,.6,5);put(p,'Whalers Tunnel');}
-   // signal station mast with its yard, gaff and black time ball, the gun deck and cannon
-   {const m=root(-457,535,0,GY+blTop),w='#f3f4f2';m.cyl(0,0,0,.24,17,w,.1,10).beam([-4.6,10.8,0],[4.6,10.8,0],.15,w).beam([0,12.5,0],[-2.8,15.2,0],.09,w).ball(-2.1,9.3,0,.72,'#17191b').rod([-2.1,10,0],[-2.1,10.8,0],.03,'#333').cyl(0,10.3,0,.5,.12,'#26292b');
-    for(const[x,z]of[[-6,-3.4],[-6,3.4],[4.4,-3.6],[4.4,3.8]])m.rod([x,.3,z],[0,12.4,0],.022,'#c9cdd0',4);for(const s of[-4.5,4.5])m.rod([s,10.8,0],[0,13.8,0],.02,'#c9cdd0',4);
-    m.bx(-9.5,-3.4,0,.18,-2.4,2.4,'#8a7c69','board');for(const[a,c,d,f]of[[-9.9,-9.3,-2.8,2.8],[-9.9,-3.4,-2.8,-2.3],[-9.9,-3.4,2.3,2.8]])m.bx(a,c,0,1.15,d,f,'#d3c397','lime');
-    m.bx(-7.6,-5.7,.45,.85,-.4,.4,'#7c2f22');for(const x of[-7.3,-6])for(const z of[-.5,.5])m.put(new THREE.CylinderGeometry(.24,.24,.14,12).rotateX(Math.PI/2).translate(x,.42,z),'#6d281d');m.rod([-8.7,1.35,0],[-6,1.05,0],.17,'#1e2022',12).rod([-6.6,1.1,0],[-5.8,1.02,0],.23,'#1e2022',12);put(m,'Signal mast');}
+   // signal station mast with its yard and gaff, and the line the time ball runs on. The ball itself, the gun and its smoke are in cannon.js
+   {const m=root(MAST.x,MAST.z,0,GY+blTop),w='#f3f4f2';m.cyl(0,0,0,.24,17,w,.1,10).beam([-4.6,10.8,0],[4.6,10.8,0],.15,w).beam([0,12.5,0],[-2.8,15.2,0],.09,w).rod([-2.1,.1,0],[-2.1,10.8,0],.03,'#333').cyl(0,10.3,0,.5,.12,'#26292b');
+    for(const[x,z]of[[-6,-3.4],[-6,3.4],[4.4,-3.6],[4.4,3.8]])m.rod([x,.3,z],[0,12.4,0],.022,'#c9cdd0',4);for(const s of[-4.5,4.5])m.rod([s,10.8,0],[0,13.8,0],.02,'#c9cdd0',4);put(m,'Signal mast');}
+   makeGunDeck({THREE,root,put,GY,blTop});
    put(b,'Round House');}
 
   /* ---------- Fremantle Town Hall, 1887 ---------- */
@@ -462,7 +462,7 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
    put(b,'Prison and Arts Centre walls');}
 makeStrip({small,THREE,K,GY,root,put,at,light,text,scene,verandah,parapet,ped});
 makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offset});
-makeFishHarbour({small,THREE,GY,root,put,at,light,text,flag,offset,W,anim});
+makeFishHarbour({small,THREE,K,GY,root,put,at,light,text,flag,offset,W,anim});
 makeNorthMole({THREE,K,GY,scene,rocks,root,put,anim});
 makeJShed({THREE,K,GY,root,put,light,text});
 makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene});

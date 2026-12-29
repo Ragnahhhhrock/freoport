@@ -1,5 +1,6 @@
 /* Traffic lights and road signs. Positions and light timing come from SIG and DIRS in the page (signs.js); this file only draws them.
    Shapes and colours follow photographs of the signs on Canning Highway and at Rous Head: yellow signal and sign poles, black target boards with a white edge, green direction signs with blue route shields. */
+import {lift} from './terrain.js?v=1';
 export function makeRoadSigns({THREE,K,scene,GY}){
   const TAU=Math.PI*2,{tex,Kit,inst,M,vc}=K,YL='#e0a21a',GV='#9aa2a7',BK='#14171a',WH='#f4f5f3',S=1.15,D=new THREE.Object3D(),col=new THREE.Color();
   const by=t=>SIG.posts.filter(p=>p.t===t),yaw=p=>Math.atan2(p.dy,p.dx); // heading of the traffic; a sign faces back along it
@@ -54,5 +55,5 @@ export function makeRoadSigns({THREE,K,scene,GY}){
     const k=new Kit();for(const s of[-1,1])k.cyl(0,0,s*w*.3,.08,y0+h*(d.finger&&s?.9:.94),GV,.08,8);g.add(m,b,k.mesh());g.position.set(d.x,GY+.1,d.y);g.rotation.y=-Math.atan2(d.dy,d.dx);scene.add(g);made.push(g);});
 
   return{made,update(night,dyn){let ch=false;sig.forEach((p,n)=>{const s=SIG.state(p.S,p.g);if(s!==p.st){p.st=s;for(let i=0;i<3;i++)lens.setColorAt(n*3+i,col.set(i===2-0&&s===2||i===1&&s===1||i===0&&s===0?ON[i]:OFF[i]));ch=true;}
-      if(night&&Math.abs(p.x-cam.x)<700&&Math.abs(p.y-cam.y)<700)dyn(p.x-p.dx*.4,GY+.1+LY(s),p.y-p.dy*.4,3.2,s===2?'green':s===1?'amber':'red',1);});if(ch)lens.instanceColor.needsUpdate=true;}};
+      if(night&&Math.abs(p.x-cam.x)<700&&Math.abs(p.y-cam.y)<700)dyn(p.x-p.dx*.4,GY+.1+LY(s)+lift(p.x,p.y),p.y-p.dy*.4,3.2,s===2?'green':s===1?'amber':'red',1);});if(ch)lens.instanceColor.needsUpdate=true;}};
 }

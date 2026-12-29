@@ -130,19 +130,19 @@ ${extraHead}<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/freoport.css?v=5">
+<link rel="stylesheet" href="/freoport.css?v=6">
 <script defer src="https://sea.marcusholmes.me/s.js" data-t="w9s9ebas"></script>
 </head>
 <body>
 <header>
   <div class="in">
     <a class="brand" href="/">Freoport</a>
-    <nav aria-label="Main"><a href="/">Model</a><a href="/about.html">About</a><a href="/blog/"${current ? ' aria-current="page"' : ''}>Blog</a></nav>
+    <nav aria-label="Main"><a href="/">Model</a><a href="/blog/"${current ? ' aria-current="page"' : ''}>Blog</a></nav>
   </div>
 </header>
 ${body}
 <footer>
-  <p>Freoport is an illustrative simulation, not for navigation, and is not affiliated with Fremantle Ports. <a href="/design/">Design system</a>. Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>.</p>
+  <p>Freoport is an illustrative simulation, not for navigation, and is not affiliated with Fremantle Ports. Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>.</p>
   <p style="margin:14px 0 0"><a href="https://30products30days.com/?ref=badge" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 20px 6px 8px;background:#16234F;color:#F2F5FA;border:3px solid #F2F5FA;border-radius:999px;box-shadow:4px 4px 0 0 #050A1F;font:700 15px/1.2 'DM Sans',Arial,sans-serif;text-decoration:none"><img src="https://30products30days.com/brand/logos/launch-badge.svg" alt="" width="32" height="32" style="display:block"><span>Part of 30 Products 30 Days</span></a></p>
 </footer>
 </body>
@@ -279,17 +279,17 @@ ${posts.map(p => `<item><title>${esc(p.title)}</title><link>${SITE}/blog/${p.slu
 // ---- Sitemap ----
 const today = new Date().toISOString().slice(0, 10);
 const newest = posts[0] ? posts[0].date : today;
-const urls = [[`${SITE}/`, today], [`${SITE}/map/`, today], [`${SITE}/about.html`, today], [`${SITE}/design/`, today], ...listingUrls.map(u => [u, newest]), ...posts.map(p => [`${SITE}/blog/${p.slug}/`, p.updated || p.date])];
+const urls = [[`${SITE}/`, today], [`${SITE}/map/`, today], ...listingUrls.map(u => [u, newest]), ...posts.map(p => [`${SITE}/blog/${p.slug}/`, p.updated || p.date])];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-// ---- "Latest update" block on the model ----
+// ---- "Latest update" block on the model: the newest post's card thumbnail and title ----
 if (posts[0]) {
   const f = path.join(root, 'map', 'index.html'), t = fs.readFileSync(f, 'utf8'), re = /<!-- news:start -->[\s\S]*?<!-- news:end -->/;
   if (!re.test(t)) throw new Error('map/index.html: news markers missing');
-  fs.writeFileSync(f, t.replace(re, () => `<!-- news:start --><a id="news" href="/blog/${posts[0].slug}/"><small>Latest update</small><span>${esc(posts[0].title)}</span></a><!-- news:end -->`));
+  fs.writeFileSync(f, t.replace(re, () => `<!-- news:start --><a id="news"${posts[0].thumb ? ' class="th"' : ''} href="/blog/${posts[0].slug}/">${posts[0].thumb ? `<img src="${posts[0].thumb}" alt="" width="720" height="405" loading="lazy">` : ''}<small>Latest update</small><span>${esc(posts[0].title)}</span></a><!-- news:end -->`));
   require('./3d/build.js');
 }
 console.log(`Built ${posts.length} post(s), ${listingUrls.length} listing page(s).`);

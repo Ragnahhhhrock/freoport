@@ -5,6 +5,7 @@
    where a road, a rail line or anything that moves crosses it, the fence is left open and gets a gate. The wharf edge stays open, as on the quay itself."""
 import json,math,os,sys,urllib.request,xml.etree.ElementTree as ET
 from shapely.geometry import Polygon,LineString,MultiLineString,Point,box
+from shapely import affinity
 from shapely.ops import unary_union,linemerge,substring
 root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..')
 LON,LAT,C,S=115.74,-32.05,math.cos(math.radians(50)),math.sin(math.radians(50))
@@ -29,8 +30,10 @@ for y,X in rows.items():
         if x>b+1:strips.append(box(a-.55,y-.55,b+.55,y+.55));a=x
         b=x
 used=unary_union(strips).buffer(.3)
-stacks=unary_union([box(x,y,x+n*13,y+18) for x,y,n,_ in V('depot')]+[box(*b[:2],b[0]+b[2],b[1]+b[3]) for b in occ['blocks']])
-hard=unary_union([kerb.buffer(.6),ballast.buffer(1.4),used.buffer(.9),bld.buffer(.35),stacks.buffer(1.2)]+[Point(p).buffer(.8) for p in occ['poles']]+[box(x-3.4,y-1.6,x+3.4,y+1.6) for x,y in occ['parked']]+[box(x-1.4,y-2.9,x+1.4,y+2.9) for x,y in V('newcars')]).simplify(.08)
+_y=open(root+'/3d/yards-data.js').read();_y=json.loads(_y[_y.index('STACKS=')+7:_y.index(';\n',_y.index('STACKS='))])  # container yards: tools/port/build-port.py
+_l=open(root+'/port-lights.js').read();_l=json.loads(_l[_l.index('PORTLIGHTS=')+11:_l.rindex(';')])
+stacks=unary_union([affinity.translate(affinity.rotate(box(-6.1 if l else -3.03,-1.22,6.1 if l else 3.03,1.22),math.degrees(a),origin=(0,0)),x,y) for x,y,a,l,_ in _y]+[box(*b[:2],b[0]+b[2],b[1]+b[3]) for b in occ['blocks']])
+hard=unary_union([kerb.buffer(.6),ballast.buffer(1.4),used.buffer(.9),bld.buffer(.35),stacks.buffer(1.2)]+[Point(p[:2]).buffer(2.3 if p[3] in('crate','crown') else 1.8 if p[3]=='tee' else 1) for p in _l]+[box(x-3.4,y-1.6,x+3.4,y+1.6) for x,y in occ['parked']]+[box(x-1.4,y-2.9,x+1.4,y+2.9) for x,y in V('newcars')]).simplify(.08)
 # the wharf edge stays open: drop whatever runs along the water, but let a side fence come out to it
 shore=unary_union([g.boundary for g in (land.geoms if land.geom_type=='MultiPolygon' else [land])])
 def inland(line):
