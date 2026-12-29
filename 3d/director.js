@@ -179,19 +179,17 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     ()=>pick(few(trucks).map(k=>chase('Port truck',()=>trucks.includes(k)?{x:k.x,y:k.y,h:2.5,a:Math.atan2(k.dy,k.dx),v:4}:null,32,14,TRAIL))),
     ()=>pick(few(RTV.filter(v=>(v.t==='car'||v.t==='van')&&v.v>5)).map(v=>chase('Traffic in Fremantle',road(v,1.5,()=>RTV),21,15,TRAIL)))];
   /* ---------- a whale or a shark: the auto camera drops what it is doing and follows until it has gone; at any other time a button offers the view ---------- */
-  let seen=null,left=null;const about=()=>{const w=WILD.whale,s=WILD.shark;return w&&w.t<100?w:s&&s.t>2.5&&s.t<112?s:null;};
+  let seen=null,left=null;const about=()=>{const w=WILD.whale,s=WILD.shark;return w&&w.t<w.end-6?w:s&&s.t<s.end-6?s:null;};
   // left: the animal the visitor has moved on from. The auto camera leaves it alone from then on; its button still goes back to it
   const tracked=()=>about()!==left?beast():null;
-  // stretches of coast that show where an animal is: name, x, y
-  const COAST=[['the North Mole',-1010,-650],['the South Mole',-800,40],['Bathers Beach',-588,642],['Fishing Boat Harbour',-620,1000],['Rous Head',300,-770],['Port Beach',1545,-722],['Leighton Beach',2240,-930]];
-  // each view starts close in, then pulls back and turns to face the nearest coast, so that the animal and the land are in one picture. A view chosen by the visitor goes in and out in turn
-  const PULL={shut:4,out:4.5,wide:9,back:4},WIDEP=15*D;
+  // each view starts close in, then pulls back until the animal and the nearest shore are in one picture, and tracks it along the coast from there. A view chosen by the visitor goes in and out in turn
+  const PULL={shut:4,out:4,wide:24,back:4};
   function pulled(t){const{shut,out,wide,back}=PULL;t%=shut+out+wide+back;return t<shut?0:t<shut+out?sm((t-shut)/out):t<shut+out+wide?1:1-sm((t-shut-out-wide)/back);}
-  function beast(kind){const c=kind?WILD[kind]:about();if(!c)return null;const w=c===WILD.whale,near=COAST.reduce((a,b)=>Math.hypot(b[1]-c.x,b[2]-c.y)<Math.hypot(a[1]-c.x,a[2]-c.y)?b:a);
-    const s=pick([chase(c.name+' off '+near[0],()=>(w?WILD.whale:WILD.shark)===c&&c.t<(w?101:113)?{x:c.x,y:c.y,h:w?0:-1.8,a:c.a,v:(w?1.9:2.1)*simSpeed}:null,w?33:12,w?9:14,[[60,95],[125,80],[35,75]],'Chase',0)]);if(!s)return null;
-    const side=(Math.random()<.5?-1:1)*(H>W?6:14)*D;
-    return Object.assign(s,{animal:c,coast:near,clk:0,w:0,pull(q,k,d,p,dt){this.clk+=dt;const e=this.w=calm?1:pulled(this.clk),dx=near[1]-q.x,dy=near[2]-q.y,L=Math.max(380,Math.hypot(dx,dy)),far=Math.min(1900,L*1.65),z=d*Math.pow(far/d,e),o=.3*L*Math.max(0,(z-d)/(far-d)),yaw=k.yaw+wrap(behind(Math.atan2(dy,dx))+side-k.yaw)*e,f=Math.PI/4+yaw; // looking a little past the animal, along the line of sight, keeps it in the middle of the picture and below the coast
-      return{q:{...q,x:q.x-Math.sin(f)*o,y:q.y-Math.cos(f)*o,h:mix(q.h,0,e)},yaw,d:z,p:mix(p,WIDEP,e)};}});}
+  function beast(kind){const c=kind?WILD[kind]:about();if(!c)return null;const w=c===WILD.whale,name=()=>c.name+', '+WILD.where(c);
+    const s=pick([chase(name(),()=>(w?WILD.whale:WILD.shark)===c&&c.t<c.end-5?{x:c.x,y:c.y,h:w?0:-1.8,a:c.a,v:c.v*simSpeed}:null,w?33:12,w?9:14,[[60,95],[125,80],[35,75]],'Chase',0)]);if(!s)return null;
+    // pulled back: on a wide screen the camera looks along the coast, with the animal on one side and the shore on the other; on a tall one it looks in from the sea
+    return Object.assign(s,{title:name,animal:c,clk:0,w:0,pull(q,k,d,p,dt){this.clk+=dt;const e=this.w=calm?1:pulled(this.clk),tall=H>W,b=Math.atan2(c.sy-c.y,c.sx-c.x),L=Math.hypot(c.sx-c.x,c.sy-c.y),far=fit(Math.max(110,L*(tall?1.15:1))),z=d*Math.pow(far/d,e),o=.5*Math.max(0,Math.min(1,(z-d)/(far-d)));
+      return{q:{...q,x:mix(q.x,c.sx,o),y:mix(q.y,c.sy,o),h:mix(q.h,0,e)},yaw:k.yaw+wrap(behind(tall?b:c.a+wrap(b-c.a)*.3)-k.yaw)*e,d:z,p:mix(p,(tall?38:27)*D,e)};}});}
   // otherwise a pod of dolphins or a flock of gulls
   function wild(){const b=tracked();if(b)return b;
     const p=WILD.PODS[Math.floor(Math.random()*2)],F=WILD.FLOCKS.filter(f=>f.sp==='gull'&&WILD.birds.some(b=>b.f===f&&b.st!=='sit'));if(F.length&&Math.random()<.5){const f=F[Math.floor(Math.random()*F.length)];return orbit('Silver gulls',{x:f.x,y:f.y,h:f.z+2},f.r*1.7,12,null,'Wildlife');}
