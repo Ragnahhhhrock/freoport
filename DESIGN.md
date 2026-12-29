@@ -29,6 +29,13 @@ Radius 2px everywhere. Border `1px solid var(--fp-line)`. Spacing scale 4, 8, 12
 ## Components
 Header + nav, post card, category label, filter pill, pager, figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls. See `/design/` for live examples.
 
+### Wind readout
+`#wind` on the model borrows from "The Doctor" design proposal; it is the only element that does. Everything else stays Control Room.
+- No panel: white Geologica set straight on the scene with a soft dark shadow, top right (below the time slider on phones). It never takes clicks.
+- The slant follows the wind: 0.32 degrees per km/h, up to 12.
+- The arrow points the way the air is moving across the model as seen, so it and the N tick turn with the camera.
+- Always say when the figure is a sample or a preset. "The Doctor is in" shows only for a live, dry, 20 to 39 km/h wind from the south to west between 11:00 and 20:00.
+
 ## Rules
 - Phosphor is the only primary action colour. Amber is for alerts.
 - Colour is never the only signal.

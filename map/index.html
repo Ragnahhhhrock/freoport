@@ -153,11 +153,20 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 @media (min-width:1101px) and (max-width:1240px){#todSlider{width:96px}}
 @media (max-width:640px) and (min-width:601px){#todSlider{width:110px}}
 @media (max-width:600px){#tod{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(62px + env(safe-area-inset-top));height:48px;padding-left:12px;gap:10px}#todSlider{height:46px}#todSlider::-webkit-slider-thumb{width:22px;height:32px;margin-top:-12px}#todSlider::-moz-range-thumb{width:18px;height:28px}#todNow{width:92px;font-size:16px}#todNow small{font-size:11px}}
+/* wind readout: large light figure straight on the water, no panel; the slant follows the wind speed (DESIGN.md, "Wind readout") */
+#wind{position:fixed;right:20px;top:64px;z-index:2;display:flex;align-items:center;gap:16px;color:#fff;font:400 15px/1.35 Geologica,var(--fp-font,system-ui,sans-serif);text-shadow:0 0 3px rgba(5,13,32,.75),0 1px 14px rgba(5,13,32,.6);pointer-events:none}
+#wind svg{flex:none;width:84px;height:84px;overflow:visible;filter:drop-shadow(0 0 3px rgba(5,13,32,.7))}
+#windN{min-width:1.1em;text-align:right;font-size:104px;font-weight:250;line-height:.8;letter-spacing:-.05em;padding-right:.06em;font-variant-numeric:tabular-nums;transition:font-variation-settings .6s}
+#windT{width:168px}#windT span{display:block}#windU{font-size:18px}
+@media (max-width:600px){#wind{left:calc(16px + env(safe-area-inset-left));right:auto;top:calc(122px + env(safe-area-inset-top));gap:12px;font-size:13px}#wind svg{width:56px;height:56px}#windN{font-size:68px}#windU{font-size:15px}#windT{width:150px}}
+@media (max-height:480px){#wind svg{width:52px;height:52px}#windN{font-size:60px}}
+@media (prefers-reduced-motion:reduce){#windN{transition:none}}
 </style>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:slnt,wght@-12..0,200..500&display=swap">
 <link rel="stylesheet" href="/freoport.css?v=2">
 <script defer src="https://sea.marcusholmes.me/s.js" data-t="w9s9ebas"></script>
 </head>
@@ -168,6 +177,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 <div id="tod" role="group" aria-label="Time of day"><svg viewBox="0 0 16 16" fill="none" stroke="#FFD27A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="#FFD27A"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg><input id="todSlider" type="range" min="5" max="29" step="any" value="12" aria-label="Time of day, from day to night"><svg viewBox="0 0 16 16" fill="#B9CBEA" aria-hidden="true"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z"/></svg><button id="todNow" type="button"><span id="todT">--:--</span><small id="todS">live</small></button></div>
 <div id="topnav"><div id="radio"><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play Freo Port Radio" title="Play music (M)"><svg class="pl" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg><svg class="pa" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span id="radioLabel">freo port radio</span></button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
 <a id="coffeeBtn" href="https://donate.stripe.com/5kQ28j521aWh7t66ewaAw0g" target="_blank" rel="noopener" aria-label="Buy me a coffee, $5, opens Stripe checkout">&#9749; Buy me a coffee <b>$5</b></a>
+<div id="wind" role="group" aria-label="Wind"><svg viewBox="0 0 84 84" fill="none" stroke="#fff" aria-hidden="true"><circle cx="42" cy="42" r="33" stroke-width="1" opacity=".75"/><g id="windNorth"><path d="M42 5v8" stroke-width="2"/></g><text id="windNL" text-anchor="middle" fill="#fff" stroke="none" font-size="12" font-weight="500">N</text><g id="windArrow"><path d="M42 66V20M32 31l10-12 10 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span id="windN">-</span><div id="windT"><span id="windU">km/h from the</span><span id="windD"></span><span id="windS"></span><span id="windG"></span></div></div>
 <div id="scrim"></div>
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
@@ -2463,17 +2473,42 @@ function flyTo(x,y,z){fly={x0:cam.x,y0:cam.y,z0:cam.z,x1:x,y1:y,z1:z,t:0};}
 function frame(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
   if(fly){fly.t=Math.min(1,fly.t+dt/1.1);const e=ease(fly.t);cam.x=lerp(fly.x0,fly.x1,e);cam.y=lerp(fly.y0,fly.y1,e);cam.z=lerp(fly.z0,fly.z1,e);if(fly.t>=1)fly=null;}
-  updateEnv(dt);update(dt);draw(now/1000);
+  windView();updateEnv(dt);update(dt);draw(now/1000);
   statT+=dt;if(statT>.5){statT=0;stats();}
   requestAnimationFrame(frame);
 }
 
 /* ================= UI ================= */
+/* wind readout. The arrow points the way the air is moving across the model as it is seen now, so it turns with the camera; the N tick turns with it. */
+const DIRW=['north','north-north-east','north-east','east-north-east','east','east-south-east','south-east','south-south-east','south','south-south-west','south-west','west-south-west','west','west-north-west','north-west','north-north-west'];
+const viewDeg=v=>Math.atan2(v[0]*VW.c-v[1]*VW.s,-(v[0]*VW.s+v[1]*VW.c))/rad;
+let windKey='';
+function windView(){
+  const a=viewDeg(toward(env.windDir)),n=viewDeg(toward(180)),k=a.toFixed(1)+'|'+n.toFixed(1);if(k===windKey)return;windKey=k;
+  $('windArrow').setAttribute('transform','rotate('+a.toFixed(1)+' 42 42)');$('windNorth').setAttribute('transform','rotate('+n.toFixed(1)+' 42 42)');
+  $('windNL').setAttribute('x',(42+46*Math.sin(n*rad)).toFixed(1));$('windNL').setAttribute('y',(46-46*Math.cos(n*rad)).toFixed(1));
+}
+/* the Fremantle Doctor is the south-westerly sea breeze of a dry afternoon; the name shows only when the live wind fits */
+function windName(w){
+  const h=perthHour(Date.now()),d=((env.windDir%360)+360)%360;
+  if(w<6)return'Glassed off';if(w>=40)return'Hold your hat';
+  if(w>=20&&d>=180&&d<=260&&h>=11&&h<20&&env.rain<.15&&wxMode==='live'&&liveWx)return'The Doctor is in';
+  return w<20?'Light breeze':'Fresh breeze';
+}
+function windStats(){
+  const w=Math.round(env.wind),set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t;};
+  set('windN',''+w);$('windN').style.fontVariationSettings="'slnt' -"+Math.min(12,env.wind*.32).toFixed(1);
+  set('windD',DIRW[CMP.indexOf(compass(env.windDir))]);
+const live=wxMode==='live';
+  set('windS',live&&!liveWx?'Sample, not live':windName(w)+(live?'':' (preset)'));
+  set('windG','Gusts '+Math.round(Math.max(env.gust,env.wind))+(live&&liveWx&&timeMode!=='live'?', wind now':''));
+}
 function stats(){
   const d=simDate();renderTrains();
   $('clock').textContent=d.toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'2-digit',minute:'2-digit',hour12:false})+(timeMode==='live'?' (live)':' (set)');
   $('wxDesc').textContent=describeSky();
   $('wxNums').textContent=Math.round(env.temp)+'°C / '+compass(env.windDir)+' '+Math.round(env.wind)+' km/h (gusts '+Math.round(Math.max(env.gust,env.wind))+')';
+  windStats();
   $('wArrow').style.transform='rotate('+Math.round(env.windDir+180)+'deg)';
   $('seaSwell').textContent=env.swH.toFixed(1)+' m, '+Math.round(env.swT)+' s, from '+compass(env.swDir);
   $('seaWind').textContent=env.wwH.toFixed(1)+' m, from '+compass(env.wwDir);
