@@ -41,9 +41,3 @@ Header + nav, post card, category label, filter pill, pager, figure, primary and
 - `og-image.png` 1200x630 and `twitter-card.png` 1200x600, rendered with headless Chrome from `tools/brand/og.html` (the Twitter version sets `--h:600px`; map crop is `tools/brand/map.jpg`).
 - Every page has `theme-color` and `color-scheme` (#0B1218, dark), canonical URL, Open Graph (`og:image` with type, width, height, alt) and Twitter `summary_large_image` tags including `twitter:image:alt`. Blog posts use their own screenshot as the social image when `image:` is set, else the defaults above.
 - `site.webmanifest` uses the same colours and PNG icons.
-
-## Theme preview: Code Flags
-Add `?theme=flags` to the home page. Files: `themes/flags.css`, `themes/flags.js`, hooked in by `tools/3d/build.js`. Not linked from the site and marked noindex.
-- Real signal flags are the icons, used close to their meaning at sea, always with words beside them.
-- `data-tod` on `<html>` (dawn, noon, dusk, night) follows the model's sun and sets the panel colours.
-- The sea stays one flat colour. Its night, day, dusk and overcast values come from `FP_SEA`; day is a deep signal blue, `#0A369A`.
