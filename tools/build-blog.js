@@ -13,15 +13,16 @@ const SITE = 'https://freoport.com';
 const PER_PAGE = 10;
 const AUTHOR = 'Malcolm Gordon';
 
-// Category -> colour (white text on each; all >= 4.5:1 contrast). Add new categories here.
+// Category -> colour, one each (bright, as dark text sits on it; >= 4.5:1 contrast). Add new categories here.
 const CATS = {
-  'Scenery':         { color: '#2e7d32', blurb: 'Buildings, landmarks and people that make the Fremantle scene.' },
-  'Sea':             { color: '#0b6aa8', blurb: 'Water, swell, tide and weather in the model.' },
-  'Port Operations': { color: '#a84a05', blurb: 'Ships, cranes, containers and how the port works.' },
-  'Roads & Traffic': { color: '#6a3d9a', blurb: 'Roads, bridges and vehicles around the port.' },
-  'Interface':       { color: '#00796b', blurb: 'Menus, controls and how the model works on your device.' },
-  'Changelog':       { color: '#4e5a66', blurb: 'Roundups of everything that has changed.' },
+  'Scenery':         { color: '#7ED957', blurb: 'Buildings, landmarks and people that make the Fremantle scene.' },
+  'Sea':             { color: '#4DA3FF', blurb: 'Water, swell, tide and weather in the model.' },
+  'Port Operations': { color: '#FF8A4C', blurb: 'Ships, cranes, containers and how the port works.' },
+  'Roads & Traffic': { color: '#B794FF', blurb: 'Roads, bridges and vehicles around the port.' },
+  'Interface':       { color: '#FF7EB6', blurb: 'Menus, controls and how the model works on your device.' },
+  'Changelog':       { color: '#F2DC4E', blurb: 'Roundups of everything that has changed.' },
 };
+if (new Set(Object.values(CATS).map(c => c.color.toLowerCase())).size < Object.keys(CATS).length) throw new Error('Two categories share a colour in CATS');
 const TYPES = { feature: 'Feature', fix: 'Fix', update: 'Update' };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -129,7 +130,7 @@ ${extraHead}<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/freoport.css?v=4">
+<link rel="stylesheet" href="/freoport.css?v=5">
 <script defer src="https://sea.marcusholmes.me/s.js" data-t="w9s9ebas"></script>
 </head>
 <body>
@@ -163,7 +164,7 @@ for (const id of legacy) if (byId[id] && byId[id].slug !== id) fs.rmSync(path.jo
 // ---- Category filter pills ----
 const catList = Object.keys(CATS).filter(c => posts.some(p => p.category === c));
 const pills = active => `<nav aria-label="Filter posts by category"><ul class="pills">
-    <li><a class="pill" style="--c:#0b3d5c" href="/blog/"${active ? '' : ' aria-current="page"'}>All<small>${posts.length}</small></a></li>
+    <li><a class="pill" style="--c:#D6E2EA" href="/blog/"${active ? '' : ' aria-current="page"'}>All<small>${posts.length}</small></a></li>
 ${catList.map(c => `    <li><a class="pill" style="--c:${CATS[c].color}" href="${catUrl(slugify(c))}"${active === c ? ' aria-current="page"' : ''}>${esc(c)}<small>${posts.filter(p => p.category === c).length}</small></a></li>`).join('\n')}
   </ul></nav>`;
 

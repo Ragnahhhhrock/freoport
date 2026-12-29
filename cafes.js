@@ -14,7 +14,7 @@ const CAFES=(function(){
     {n:'Yo-Chi',L:[-7.35,1009.4],R:[-6.35,1016.8],rows:[1.1],gap:2.4,chair:'#f2f1ec',top:'#f7f6f1',menu:['yoghurt'],fence:2.3},
     {n:"Gino's",L:[-42.3,918],R:[-44.85,900.2],rows:[.95,2.4],gap:2.5,chair:'#e4e0d6',top:'#fbfaf6',um:['#b5283a'],umr:1,menu:['coffee','pasta','coffee','pizza','coffee','wine'],waiter:1},
     {n:"Ben & Jerry's",L:[-39.75,934],R:[-40.85,928],rows:[1],gap:2.7,chair:'#2c2f31',top:'#33383c',menu:['icecream']},
-    {n:'San Churro',L:[-37.15,948.4],R:[-39.1,937.6],rows:[.9,2.2],gap:2.5,chair:'#5a3d2b',top:'#f6f3ea',menu:['churros','coffee','coffee','churros'],waiter:1},
+    {n:'San Churro',L:[-37.85,945],R:[-39.2,937],rows:[.9,2.2],gap:2.5,chair:'#5a3d2b',top:'#f6f3ea',menu:['churros','coffee','coffee','churros'],waiter:1},
     {n:"Grill'd",L:[-34.05,973.6],R:[-34.75,966.6],rows:[1.75],gap:2.3,picnic:true,menu:['burger','beer','burger','burger']},
     {n:'Mexican Kitchen',L:[-32.7,980.4],R:[-33.9,974.7],rows:[1],gap:2.5,chair:'#c8372e',top:'#e8b93a',menu:['plate','beer','plate']},
     {n:'Utopia',L:[-31.05,991.6],R:[-31.5,988],rows:[1],gap:1.9,chair:'#e8762f',top:'#ffffff',menu:['tea']},

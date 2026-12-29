@@ -27,6 +27,7 @@ HOT=[('strip',(-22,865),(16,1168),24,22,22,5,4),('high',(-60,745),(22,790),17,6,
 EXTRA=[('mall',[(16,791),(50,811),(86,831)],7),('mall',[(88,833),(104,824),(136,816)],3),('square',[(126,846),(150,840),(180,834),(214,824)],3.5),('square',[(116,850),(150,868),(186,886),(224,908)],4.5),
  ('square',[(213,830),(217,870),(225,905)],5),('square',[(155,842),(162,858),(168,874)],4),('fomo',[(116,940),(150,936),(232,925)],6),('fomo',[(155,939),(160,972),(167,1003)],5),
  ('market',[(1,1076),(60,1068),(125,1058)],5),('park',[(-440,815),(-380,900),(-318,1050)],2),('park',[(-300,900),(-380,930),(-440,890)],2),
+ ('fishing',[(-539.6,1035.4),(-543.9,1026),(-552.6,1007)],1.2), # Cicerello's boardwalk
  ('oval',[(66,1172),(78,1186),(96,1199)],4),('oval',[(262,1172),(250,1190),(240,1215),(243,1250),(234,1290),(212,1322),(186,1346)],4),('oval',[(92,1206),(84,1240),(77,1275)],2)]
 def resample(p,st):
     o=[];acc=0
@@ -174,7 +175,7 @@ for i,w in enumerate(walks):
 deg={}
 for l in links:deg[l[0]]=deg.get(l[0],0)+1;deg[l[2]]=deg.get(l[2],0)+1
 # café tables: on the building side of the wider pavements of the strip, FOMO, the mall and the harbour; people keep to the rest
-TAB={'strip':2.3,'mall':6,'fomo':4,'fishing':2.8,'high':2.8,'market':4};tables=[]
+TAB={'strip':2.3,'mall':6,'fomo':4,'high':2.8,'market':4};tables=[]
 for w in walks:
     P=w['p'];k=2;every=0
     while k<len(P)-2:
@@ -184,17 +185,17 @@ for w in walks:
             sides=[1] if w['street'] else [0,1]
             for s in sides:
                 e=(q[2],q[3],-1) if s else (q[0],q[1],1);c=(e[0]+ex*e[2]*.55,e[1]+ey*e[2]*.55)
-                if all(open_(c[0]+a*.5,c[1]+b*.5) and not(g(ROAD,c[0]+a,c[1]+b) and w['street']) for a in(-1,0,1) for b in(-1,0,1)):
+                if all(open_(c[0]+a*.5,c[1]+b*.5) and not(g(ROAD,c[0]+a,c[1]+b) and (w['street'] or t=='strip')) for a in(-1,0,1) for b in(-1,0,1)):
                     tables.append([round(c[0],1),round(c[1],1),round(math.atan2(P[k+1][1]-P[k-1][1],P[k+1][0]-P[k-1][0]),2),t])
                     for j in(k-1,k,k+1):
                         r=P[j];ln=math.dist(r[:2],r[2:]);f=1.25/ln
                         if s:r[2]-=(r[2]-r[0])*f;r[3]-=(r[3]-r[1])*f
                         else:r[0]+=(r[2]-r[0])*f;r[1]+=(r[3]-r[1])*f
                         w.setdefault('cut',set()).add(j)
-            every+=1;k+=2 if every%5 else 4
+            every+=1;k+=(1 if every%6 else 2) if t=='strip' else 2 if every%5 else 4 # the strip is lined with tables
         else:k+=1
 # outside the pubs: people standing along the shop fronts after dark. name, x, y, how many
-PUBS=[('Sail and Anchor',6,1052,22),('Norfolk Hotel',-24,1176,20),('National Hotel',6,770,22),('Orient Hotel',-214,680,14),('South Terrace',-28,905,16),('South Terrace',-36,968,18),('Esplanade Hotel',-215,945,10),('FOMO',160,960,18),('Little Creatures',-530,977,14),('Markets corner',6,1086,10)]
+PUBS=[('Sail and Anchor',6,1052,22),('Norfolk Hotel',-24,1176,20),('National Hotel',6,770,22),('Orient Hotel',-214,680,14),('South Terrace',-28,905,16),('South Terrace',-36,968,18),('Esplanade Hotel',-215,945,10),('FOMO',160,960,18),('Markets corner',6,1086,10)]
 import random;random.seed(6160);stand=[]
 for n,x,y,cap in PUBS:
     c=[]
