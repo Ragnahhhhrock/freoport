@@ -70,7 +70,7 @@ const WILD=(function(){
     if(whale.t>106){whale.m.forEach(m=>animals.splice(animals.indexOf(m),1));whale=null;whaleIn=season()?rr(150,300):rr(330,600);}}
   // a white shark patrolling well out from the beach: its back fin and tail tip cut the surface for a minute or two
   const HUNT=[loop([[1180,-1230],[1290,-1215],[1330,-1250],[1240,-1275],[1160,-1262]]),loop([[2030,-1240],[2130,-1235],[2160,-1275],[2070,-1300],[1990,-1275]]),loop([[-1270,420],[-1200,455],[-1215,525],[-1290,520],[-1320,465]])];
-  function callShark(i){if(shark)animals.splice(animals.indexOf(shark),1);const p=HUNT[i===undefined?Math.floor(R()*HUNT.length):i];shark={k:'shark',name:'White shark',path:p,s:R()*p.len,t:0,sc:1,x:0,y:0,z:-4,a:0,p:0,r:0};animals.push(shark);return shark;}
+  function callShark(i){if(shark)animals.splice(animals.indexOf(shark),1);const p=HUNT[i===undefined?Math.floor(R()*HUNT.length):i];shark={k:'shark',name:'White shark',path:p,s:R()*p.len,t:0,sc:1,x:0,y:0,z:-4,a:0,p:0,r:0};[shark.x,shark.y,shark.a]=p.at(shark.s);animals.push(shark);return shark;}
   function sharks(dt){if(!shark){sharkIn-=dt;if(sharkIn<=0)callShark();return;}const s=shark;s.t+=dt;s.s+=2.1*dt;const q=s.path.at(s.s),z=s.t>115||near(q[0],q[1],8,30)?-4:-.62+.12*Math.sin(s.t*.5);s.x=q[0];s.y=q[1];s.a=q[2];s.z+=cl(z-s.z,-.9*dt,.9*dt);if(s.t>121){animals.splice(animals.indexOf(s),1);shark=null;sharkIn=rr(170,360);}}
 
   function step(dt){T+=dt;const up=awake();
@@ -92,7 +92,8 @@ const WILD=(function(){
   function look(){const o=watch.o;if(!o||(o===whale&&!whale)){watch=null;return;}if((watch.i&&typeof fly!=='undefined'&&fly)||(window.DIRECTOR&&(DIRECTOR.on||DIRECTOR.held))){return;}const e=watch.e=Math.min(1,(watch.e||0)+.02);const q=aim(o,cam.yaw,cam.z);cam.x+=(q[0]-cam.x)*e*.2;cam.y+=(q[1]-cam.y)*e*.2;}
   // the 3D camera looks a little above the ground, so aim short of a swimmer to bring it to the middle of the view
   const aim=(o,yaw,z)=>{if(!window.R3D)return[o.x,o.y];const k=.27*H/(2*Math.tan(16*Math.PI/180)*VW.S*z),f=Math.PI/4+yaw;return[o.x+Math.sin(f)*k,o.y+Math.cos(f)*k];};
-  function go(k){const w=find(k);if(!w.o)return;if(k==='birds')birds.forEach(b=>{if(b.f===w.o&&awake())b.t=b.st==='sit'?rr(1,5):Math.max(b.t,60);});const o=w.o,size={whale:46,shark:22,dolphin:34,sealion:17,birds:36}[k],three=!!window.R3D,z=three?H/(2*Math.tan(16*Math.PI/180)*VW.S*size*1.75)*(H>W?.75:1):Math.min(3.4,300/size),yaw={whale:-.5,birds:-.75,sealion:3.2,shark:2.2,dolphin:-.6}[k];
+  function go(k){const w=find(k);if(!w.o)return;if((k==='whale'||k==='shark')&&window.DIRECTOR){watch=null;DIRECTOR.hold('sea',k);return;} // the chase camera also pulls back to show the coast
+    if(k==='birds')birds.forEach(b=>{if(b.f===w.o&&awake())b.t=b.st==='sit'?rr(1,5):Math.max(b.t,60);});const o=w.o,size={whale:46,shark:22,dolphin:34,sealion:17,birds:36}[k],three=!!window.R3D,z=three?H/(2*Math.tan(16*Math.PI/180)*VW.S*size*1.75)*(H>W?.75:1):k==='whale'||k==='shark'?.6:Math.min(3.4,300/size),yaw={whale:-.5,birds:-.75,sealion:3.2,shark:2.2,dolphin:-.6}[k];
     const q=w.still?[o.x,o.y]:aim(o,yaw,z);three?flyTo(q[0],q[1],z,yaw,{birds:.17}[k]||.24):flyTo(o.x,o.y,z);watch=w.still?null:Object.assign(Object.create(null),{get o(){return k==='whale'?whale:k==='shark'?shark:w.o;},i:true,e:0});}
   const stop=()=>{watch=null;};addEventListener('pointerdown',e=>{if(e.target&&e.target.id==='c')stop();},true);addEventListener('wheel',stop,{capture:true,passive:true});addEventListener('keydown',stop,true);
   return{birds,animals,splashes,puffs,FLOCKS,PODS,RAYS,HUNT,SPOTS,SP,SEATS,update,go,gone,podAt,callWhale,callShark,awake,season,step,get whale(){return whale;},get shark(){return shark;},get T(){return T;}};
@@ -109,4 +110,10 @@ function drawBirds(t){if(cam.z<.5)return;const V=VIS,C={gull:['#fff','#aab2b8'],
     if(b.st==='sit'){L(at(.35,0,.3),at(-.35,0,.2),.34,C[b.sp][0]);return;}const f=Math.sin(b.ph)*.5*b.beat+.12;
     if(env.dirS>.1&&b.z<40){ctx.globalAlpha=.18*env.dirS;const q=[b.x+b.z*env.shV[0],b.y+b.z*env.shV[1]];line3(q[0]-n*k*.8,q[1]+c*k*.8,0,q[0]+n*k*.8,q[1]-c*k*.8,0,.22*k,'#0b1218');ctx.globalAlpha=1;}
     for(const e of[-1,1]){L(at(.05,0,.1),at(.12,e*.45,.1+f*.45),.24,C[b.sp][1]);L(at(.12,e*.45,.1+f*.45),at(-.12,e*.98,.1+f*.7),.15,C[b.sp][1]);}L(at(.42,0,.1),at(-.4,0,.1),.2,C[b.sp][0]);});}
-function labelWild(){const w=WILD.whale,s=WILD.shark,tag=(o,h,n)=>{const p=P(o.x,o.y,h);ctx.font='bold 10px system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(11,18,24,.8)';n=n.toUpperCase();ctx.strokeText(n,p[0],p[1]);ctx.fillStyle='#fff';ctx.fillText(n,p[0],p[1]);};if(w&&w.t<100&&cam.z>.45)tag(w,9,w.name);if(s&&s.t<112&&cam.z>.9)tag(s,4,s.name);}
+function labelWild(){const w=WILD.whale,s=WILD.shark,tag=(o,h,n)=>{const p=P(o.x,o.y,h);ctx.font='bold 10px system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(11,18,24,.8)';n=n.toUpperCase();ctx.strokeText(n,p[0],p[1]);ctx.fillStyle='#fff';ctx.fillText(n,p[0],p[1]);};
+  // while the chase camera is pulled back the animal is only a few pixels long: ring it, and name the coast behind it
+  const v=window.DIRECTOR&&(DIRECTOR.on||DIRECTOR.held)&&DIRECTOR.shot,far=v&&v.animal&&v.w>.35?v.animal:null;
+  if(far){const p=P(far.x,far.y,0),r=20;ctx.globalAlpha=Math.min(1,(v.w-.35)*3);for(const[c,l]of[['rgba(11,18,24,.7)',4.5],['#5CF2B0',2]]){ctx.strokeStyle=c;ctx.lineWidth=l;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.stroke();}
+    const put=(n,x,y,size,c)=>{ctx.font='bold '+size+'px system-ui,sans-serif';ctx.lineJoin='round';ctx.textAlign='center';ctx.lineWidth=3.5;ctx.strokeStyle='rgba(11,18,24,.85)';ctx.strokeText(n,x,y);ctx.fillStyle=c;ctx.fillText(n,x,y);};
+    put(far.name.toUpperCase(),p[0],p[1]-r-9,13,'#5CF2B0');const q=P(v.coast[1],v.coast[2],30);put(v.coast[0].replace(/^the /,'').toUpperCase(),q[0],q[1]-14,13,'#fff');ctx.globalAlpha=1;}
+  if(w&&w!==far&&w.t<100&&cam.z>.45)tag(w,9,w.name);if(s&&s!==far&&s.t<112&&cam.z>(window.R3D?.9:.45))tag(s,4,s.name);}

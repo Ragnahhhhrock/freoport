@@ -193,6 +193,13 @@ No two moving things may overlap, in either view.
 - Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves, and swimmers follow the surface.
 - Estimated: seabed depth, sheltering, surf, foam and the beach slope.
 
+## Beach drone
+
+- `drone.js` (shared by both views) flies a quadcopter from the sand between Port Beach and Leighton and turns its pilot to watch it. `3d/drone.js` builds both. The map view draws its own simple shapes. The sound is `drone` in `sound-synth.js`.
+- Check after any change to it, the beachgoers, gulls, small craft or helicopter routes: `node tools/audit/drone.js 7200 11`; `bad` must be empty. To see a flight at once, run `DRONE.launch()` in the console.
+- Published: under 120 m, 30 m from people and never over them, in sight, daylight only, not in cloud or fog, and land when a helicopter is near ([CASA](https://www.casa.gov.au/sites/default/files/2021-07/know-your-drone-flying-for-fun.pdf), [CASA](https://www.casa.gov.au/node/566)).
+- Estimated: that anyone flies here, places, tracks, heights, speeds, timing and the wind limit. Local council rules were not checked. It is drawn 1.25 times real size beside the pilot, and up to about 9 times when high and far away.
+
 ## Surf rescue craft and jet skis
 
 - `watercraft.js` (shared by both views) moves the surf club's inflatable rescue boat (IRB) and rescue jet ski, and private jet skis. `3d/watercraft.js` builds their bodies. The map view draws its own simple shapes.
