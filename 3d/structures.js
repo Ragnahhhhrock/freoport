@@ -31,6 +31,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
     edge(64,1352,QN,1);edge(78,1163,QS,-1);
     for(const z of[QN-3.4,QN-27.4]){k.box(710,GY+.06,z,1270,.14,.9,'#77746c');k.box(710,GY+.16,z,1270,.1,.14,'#b9b2a6');}
     for(const z of[QN-33,QN-37,QN-41])for(let x=95;x<1335;x+=10)k.box(x,GY+.07,z,5,.04,.2,'#e8dfa8');
+    k.box(44,GY+.1,QN-258,56,.08,36,'#55585a'); // where the yard trucks turn round
     k.box(710,GY+.07,QN-1.9,1270,.05,.22,'#e6c23a');add(k.mesh());}
 
   /* ---------- general buildings ---------- */

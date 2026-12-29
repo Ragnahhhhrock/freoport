@@ -21,7 +21,7 @@ import {makeDining} from './dining.js?v=2';
 import {makeFerryFolk} from './ferryfolk.js?v=1';
 import {makeBeachCars,inBeachLots} from './beachcars.js?v=1';
 import {makeTruckPark,inTruckArea} from './truckstop.js?v=1';
-import {makeFences} from './fences.js?v=1';
+import {makeFences} from './fences.js?v=2';
 import {makeBeach} from './beach.js?v=1';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
