@@ -147,3 +147,11 @@ No two moving things may overlap, in either view.
 - Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads (`SEA_URL` in `map/index.html`), checked every 15 minutes (a failed first try is repeated after 15 seconds). It is a forecast model, not the Cottesloe or Rottnest wave buoy. A weather preset in the panel uses that preset's sea instead.
 - Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves, and swimmers follow the surface.
 - Estimated: seabed depth, sheltering, surf, foam and the beach slope.
+
+## Surf rescue craft and jet skis
+
+- `watercraft.js` (shared by both views) moves the surf club's inflatable rescue boat (IRB) and rescue jet ski, and private jet skis. `3d/watercraft.js` builds their bodies. The map view draws its own simple shapes.
+- Every craft or group has its own lane off the beach, at least 24 m from the next, so none can meet. Keep to that when adding one. The IRB comes in to the shallows at the surf club but never onto the sand.
+- They ride the moving sea in `3d/ocean.js` and draw no wakes.
+- Published: craft, patrol area, season and days ([Fremantle SLSC](https://fremantlesurfclub.com.au/patrol/)), 8 knot limit within 50 m of the shore or people ([WA Transport](https://transport.wa.gov.au/imarine/speed-limits.asp)), jet ski sizes ([Sea-Doo](https://sea-doo.brp.com/au/en/discover/technologies/vehicle-technologies/idf.html)), IRB length ([Wikipedia](https://en.wikipedia.org/wiki/Inflatable_rescue_boat)) and beam ([London Fire Brigade tender](https://london-fire.gov.uk/media/7802/pn0706-230623.pdf)).
+- Estimated: patrol hours (08:00 to 17:00), weekday training runs (06:00 to 08:00 and 16:30 to 18:45), tracks, speeds, weather limits, number of riders and colours. Bodies are drawn 1.25 times real size.
