@@ -575,7 +575,7 @@ reg(fnd('Fremantle Wesley Uniting Church')[0],'church',{nh:9,th:17,sh:9,wall:'#d
 reg(fnd('Scots Presbyterian Church')[0],'church',{nh:9,th:16,sh:9,wall:'#d6c89c'},'SCOTS CHURCH',null);
 reg(fnd("St Teresa's Library")[0],'pub',{H:10,roof:'#7a6a5c',vcol:'#7a6a5c'});
 /* unnamed OSM footprints at the known sites (best-fit from the geometry) */
-const cicBld=biggestAt(-518,1012,30),lcBld=biggestAt(-538,962,40),mojBld=nearestUnnamed(1862,42,260);
+const cicBld=biggestAt(-538,827,30),lcBld=biggestAt(-538,962,40),mojBld=nearestUnnamed(1862,42,260);
 reg(cicBld,'cicerellos',{lz:12},"CICERELLO'S","Cicerello's, Fishing Boat Harbour");
 if(lcBld&&lcBld!==cicBld)reg(lcBld,'creatures',{lz:16},'LITTLE CREATURES','Little Creatures Brewery');
 reg(mojBld,'mojos',{lz:10},'MOJOS (APPROX.)','Mojos Bar, North Fremantle (approx.)');

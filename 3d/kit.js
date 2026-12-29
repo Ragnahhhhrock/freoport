@@ -66,6 +66,8 @@ export function makeKit(THREE,merge,GY,scene){
   const cargo=list=>{const m=boxes(list.length);list.forEach((o,i)=>{D.position.set(o.x,o.y,o.z);D.rotation.set(0,i%2?Math.PI:0,0);D.scale.set(o.L||12.19,2.59,2.44);D.updateMatrix();m.setMatrixAt(i,D.matrix);boxStyle(m,i,LIV[pick(wts)]);});return m;};
   /* flat lettering */
   const sign=(txt,w,h,color,o={})=>{const f=Math.max(64,Math.min(1024,Math.round(w/h*128))),t=tex(f,128,(g)=>{if(o.bg){g.fillStyle=o.bg;g.fillRect(0,0,f,128);}g.fillStyle=color;let s=100;g.font=(o.font||'700 ')+s+'px Arial,Helvetica,sans-serif';const m=g.measureText(txt).width;s=Math.min(s,s*f*.94/m);g.font=(o.font||'700 ')+s+'px Arial,Helvetica,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,f/2,68);});
-    return new THREE.Mesh(new THREE.PlaneGeometry(w,h),M('#fff',{map:t,transparent:!o.bg,alphaTest:o.bg?0:.35,roughness:.7,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,side:o.side||THREE.FrontSide}));};
+    // o.lit: an illuminated sign, which glows after dark
+    const sm=M('#fff',{...(o.lit?{emissive:'#fff',emissiveMap:t,emissiveIntensity:0}:{}),map:t,transparent:!o.bg,alphaTest:o.bg?0:.35,roughness:.7,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,side:o.side||THREE.FrontSide});if(o.lit)glow.push([sm,o.lit]);
+    return new THREE.Mesh(new THREE.PlaneGeometry(w,h),sm);};
   return{M,tex,Kit,inst,flat,glow,vc,paint,vcS,steerable,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,boxOf,cargo,sign,tint,strip,merge};
 }

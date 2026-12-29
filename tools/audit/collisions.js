@@ -25,8 +25,12 @@ const r=await p.evaluate(({secs,hour,speed})=>{
  const three=!!document.getElementById('ov');
  const along=s=>{if(!three||typeof berthY!=='undefined')return 0;const b=s.berth;if(!b||b.sched)return 0;const want=b.side==='N'?QN+s.wid/2+1.6:QS-s.wid/2-1.6;return(want-b.y)*(1-Math.min(1,Math.abs(s.y-b.y)/70))*(Math.abs(s.x-b.x)<40?1:0);};
  const res={},ev={},land={};let steps=0;const active=new Set();let maxShips=0,arr=0,moves={};const jumps={};const lastP=new Map();
- const dt=.05;
- for(let t=0;t<secs;t+=dt*speed){update(dt);steps++;if(steps%2)continue;
+ const dt=.05;let fleet='';const team=[],was=new Map();
+ for(let t=0;t<secs;t+=dt*speed){update(dt);steps++;
+  // the port's own carriers and trucks are permanent: the same ones throughout, never jumping
+  if(!team.length)team.push(...movers,...trucks);if(movers.length+trucks.length!==team.length||team.some(m=>!movers.includes(m)&&!trucks.includes(m)))fleet='changed at '+t.toFixed(1);
+  team.forEach(m=>{const l=was.get(m);if(l&&Math.hypot(m.x-l[0],m.y-l[1])>dt*speed*42+.3)fleet='jump at '+t.toFixed(1)+' '+[l,m.x,m.y].join();was.set(m,[m.x,m.y]);});
+  if(steps%2)continue;
   const W=[];V=[];
   ships.forEach(s=>{W.push(mk(s.d.kind==='sail'?'leeuwin':'ship',s.x,s.y+along(s),s.a||0,s.len,s.wid,s));moves[s.state]=(moves[s.state]||0)+1;});
   anchored.forEach(s=>W.push(mk('anchored',s.x,s.y,s.a,s.len,s.wid,s)));
@@ -51,5 +55,5 @@ const r=await p.evaluate(({secs,hour,speed})=>{
      let s=ev[n]||(ev[n]=new WeakMap());let q=s.get(A.o);if(!q)s.set(A.o,q=new WeakMap());if(!q.has(B.o)){q.set(B.o,1);R.pairs=(R.pairs||0)+1;}}}});};
   scan(W,120);scan(V,24);
  }
- return{waiting:typeof BUSPAX!=='undefined'?BUSPAX.waiting:0,people:typeof PEOPLE!=='undefined'?PEOPLE.heads:0,strip:RTV.filter(v=>v.px>-60&&v.px<20&&v.py>860&&v.py<1170).length,res,land,jumps,moves,rtv:RTV.length,motos:RTV.filter(v=>v.t==='moto').length,cyclists:typeof CYC!=='undefined'?[CYC.V.length,CYC.want(),CYC.V.filter(v=>v.wait>5).length]:0,want:rtWant(),steps,removed:LV.gaveUp,clearedForTrain:LV.cleared||0,boxes:RTV.filter(v=>v.plan).length,wantBoxes:rtWantBox(),trains:RTV.filter(v=>v.dog).length,stops:RTV.filter(v=>v.wait>5).length,tph:tugs.map(t=>t.ph).join(),straddles:movers.length,straddleWait:Math.round(Math.max(...movers.map(m=>m.then?m.wait:0))),lifts:cranes.map(c=>Math.round(c.q)),trucks:trucks.length,count,buses:typeof BUSV!=='undefined'?BUSV.length:0,busLate:typeof BUSV!=='undefined'?BUSV.filter(v=>v.wait>10).length:0,lag:typeof ferries!=='undefined'?ferries.map(f=>Math.round((f.lag||0)/1e3)):0,done:window.__n};},{secs,hour,speed});
+ return{waiting:typeof BUSPAX!=='undefined'?BUSPAX.waiting:0,people:typeof PEOPLE!=='undefined'?PEOPLE.heads:0,strip:RTV.filter(v=>v.px>-60&&v.px<20&&v.py>860&&v.py<1170).length,res,land,jumps,moves,rtv:RTV.length,motos:RTV.filter(v=>v.t==='moto').length,cyclists:typeof CYC!=='undefined'?[CYC.V.length,CYC.want(),CYC.V.filter(v=>v.wait>5).length]:0,want:rtWant(),steps,removed:LV.gaveUp,clearedForTrain:LV.cleared||0,boxes:RTV.filter(v=>v.plan).length,wantBoxes:rtWantBox(),trains:RTV.filter(v=>v.dog).length,stops:RTV.filter(v=>v.wait>5).length,tph:tugs.map(t=>t.ph).join(),straddles:movers.length,trucksStuck:trucks.filter(m=>m.wait>240).length,fleet,straddleWait:Math.round(Math.max(...movers.map(m=>m.then?m.wait:0))),lifts:cranes.map(c=>Math.round(c.q)),trucks:trucks.length,count,buses:typeof BUSV!=='undefined'?BUSV.length:0,busLate:typeof BUSV!=='undefined'?BUSV.filter(v=>v.wait>10).length:0,lag:typeof ferries!=='undefined'?ferries.map(f=>Math.round((f.lag||0)/1e3)):0,done:window.__n};},{secs,hour,speed});
 console.log(JSON.stringify(r,null,1).replace(/\n\s{3,}/g,' '));await close();})();

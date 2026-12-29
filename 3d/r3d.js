@@ -3,8 +3,8 @@
    Units are metres. Model x = three x (upriver +), model y = three z (south +), height = three y. Ground is GY above the water. */
 import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
-import {makeKit} from './kit.js?v=5';
-import {makeStructures,setLandmarks} from './structures.js?v=16';
+import {makeKit} from './kit.js?v=6';
+import {makeStructures,setLandmarks} from './structures.js?v=17';
 import {makeRailway} from './railway.js?v=10';
 import {makeVessels,trolleyZ} from './vessels.js?v=15';
 import {makeHarbourRail} from './harbourrail.js?v=1';
@@ -12,16 +12,16 @@ import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=1';
 import {makeTwoWheel} from './twowheel.js?v=1';
-import {makeDirector} from './director.js?v=26';
+import {makeDirector} from './director.js?v=28';
 import {makeBusStops} from './busstops.js?v=1';
 import {makeWildlife} from './wildlife.js?v=2';
-import {makeOcean} from './ocean.js?v=3';
+import {makeOcean} from './ocean.js?v=4';
 import {makePeople} from './people.js?v=8';
-import {makeDining} from './dining.js?v=1';
+import {makeDining} from './dining.js?v=2';
 import {makeFerryFolk} from './ferryfolk.js?v=1';
 import {makeBeachCars,inBeachLots} from './beachcars.js?v=1';
 import {makeTruckPark,inTruckArea} from './truckstop.js?v=1';
-import {makeFences} from './fences.js?v=1';
+import {makeFences} from './fences.js?v=2';
 import {makeBeach} from './beach.js?v=1';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
@@ -31,7 +31,7 @@ const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // m
 const has3D=()=>{try{return!!document.createElement('canvas').getContext('webgl2');}catch(e){return false;}};
 async function boot(){
   if(!has3D()){location.replace('/map/');return new Promise(()=>{});}
-  const [jb,bin]=await Promise.all(['data/harbour.json?v=13','data/landmarks.bin?v=5'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const [jb,bin]=await Promise.all(['data/harbour.json?v=14','data/landmarks.bin?v=5'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   await say(70,'Building the port');
 
