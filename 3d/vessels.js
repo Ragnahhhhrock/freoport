@@ -1,5 +1,7 @@
 /* Ships, tugs, quay cranes and vehicles. Ship sizes and colours come from the page's vessel list; bow is +x. */
 import {makeRoadVehicles} from './roadvehicles.js?v=2';
+/* Where the trolley of a quay crane is, across the wharf. The row on the ship changes while the trolley is over the wharf: at the start of a cycle when loading, at .7 of one when unloading. */
+export function trolleyZ(c){const s=c.b.ship,row=((Math.floor(c.q+(s&&s.mode==='unload'?.3:0))*7919)%9)-4,t=c.tr;return t<=-8?QN+t-2:QN-10+((s?s.y:QN+18)+row*2.52-QN+10)*Math.min(1,(t+8)/42);}
 export function makeVessels({THREE,K,GY,HB,V3}){
   const {M,Kit,vc,rnd,pick,glass,cargo,sign,lampMat,glow}=K,lp=(a,b,t)=>a+(b-a)*t;
   const winMat=M('#26343f',{roughness:.15,metalness:.4,emissive:'#ffd08a',emissiveIntensity:0});glow.push([winMat,1.5]);
@@ -159,8 +161,13 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     for(const s of[-1,1]){k.beam([s*6.4,H,z0],[s*2.2,T,z0-1.5],.95,C).beam([s*6.4,H,z1+6],[s*2.2,T-.5,z0-2],.55,C2).beam([s*2.2,T,z0-1.6],[s*2.6,H+3,QN-43],.2,'#d3d9dc').beam([s*4.6,H+12,z0-.8],[s*4.4,H+11.6,z0-9],.35,C2);}k.beam([-2.6,T,z0-1.6],[2.6,T,z0-1.6],1,C).beam([-4.3,H+12.4,z0-.9],[4.3,H+12.4,z0-.9],.6,C).box(0,T+.5,z0-1.6,6,.12,2,'#b9c1c5');for(let i=-2;i<=2;i++)k.box(i*1.4,T+.6,z0-.6,.05,1,.05,'#dfe4e6');
     const bk=new Kit(),bl=52,stripe=(i,n)=>i%2?'#c8352a':'#f1f3f3';truss(bk,0,bl,0,v==='str'?stripe:G);
     const lampK=new Kit(),redK=new Kit();for(const s of[-s8,s8])lampK.box(s,H-2.6,z0+1,1.2,.6,.4,'#fff');for(const z of[QN-14,QN-20])lampK.box(-3.8,H-1.3,z,.8,.35,.8,'#fff');redK.box(0,T+.9,z0-1.6,.6,.7,.6,'#f00');const bLamp=new Kit();for(const r of[8,20,34])bLamp.box(3.8,-1.1,r,.8,.35,.8,'#fff');const bRed=new Kit().box(0,3.5,bl,.6,.7,.6,'#f00');
-    const tr=new Kit().box(0,-2,0,6.4,1.4,5,'#454c52').box(0,-.7,0,5.6,.7,3.6,'#5a636a').box(4.5,-5.2,.4,2.2,2.6,2.8,wht?'#f1f3f4':'#e9b32a'),tg=new Kit().box(4.5,-4.7,.5,2.26,1.6,2.86,'#fff').box(4.5,-5.25,.6,1.7,.1,2.2,'#fff');
-    const sp=new Kit().box(0,2.75,0,12.1,.42,.7,'#eeb027').box(0,2.72,0,3.2,.7,2.2,'#eeb027').box(0,3.4,0,2.2,.6,1.8,'#3b4248');for(const s of[-6,6])sp.box(s,2.6,0,.35,.55,2.4,'#eeb027');
+    const tr=new Kit().box(0,-2,0,6.4,1.4,5,'#454c52').box(0,-.7,0,5.6,.7,3.6,'#5a636a'),tg=new Kit(),cw=wht?'#f1f3f4':'#e9b32a';
+    // operator's cab, hung behind the trolley and facing the water: glass front and floor. The eye position in director.js (CAB) must match
+    tr.box(0,-5.2,-4.2,2.3,2.6,2.8,cw).box(0,-2.6,-4.2,2.5,.14,3,cw).box(0,-2.46,-3.9,.9,1.8,.9,'#454c52').box(0,-1,-2.6,1.2,.3,3,'#454c52');tg.box(0,-5.23,-4.05,2.36,2.2,2.84,'#fff');
+    // seen only from inside: window posts, floor bars, armrest consoles with joysticks, a screen and the headlining
+    const dk='#20272d',pf='#39434b';for(const s of[-1,1]){tr.box(s*1.1,-5.15,-2.8,.07,2.5,.07,pf).box(s*1.1,-5.18,-4.1,.07,.08,2.5,pf).box(s*1.1,-3.95,-4.1,.04,.05,2.5,pf).box(s*.88,-4.5,-3.95,.24,.16,.7,dk).box(s*.88,-4.34,-3.95,.19,.02,.62,'#4c5861').cyl(s*.88,-4.33,-3.74,.02,.12,'#0d1114').ball(s*.88,-4.19,-3.74,.036,'#14191d').box(s*.83,-4.32,-3.95,.035,.02,.035,s<0?'#d8362a':'#38b56a').box(s*.92,-4.32,-3.95,.035,.02,.035,'#e6b422');}
+    tr.box(0,-5.18,-2.8,2.2,.08,.07,pf).box(0,-2.7,-2.8,2.2,.1,.08,pf).box(1,-3.75,-3.05,.05,.36,.3,'#10161b').box(.97,-3.7,-3.05,.02,.27,.24,'#2f6f62').box(0,-2.68,-4.2,2.2,.05,2.7,'#d9dcd8');
+    const sp=new Kit().box(0,2.75,0,12.1,.42,.7,'#eeb027').box(0,3.1,0,1.1,.4,1.8,'#eeb027');for(const z of[-.9,.9]){sp.box(0,3.35,z,5.3,.34,.34,'#3b4248');for(const x of[-2.4,2.4])sp.box(x,3.55,z,.5,.42,.2,'#59636b');}for(const x of[-1.6,1.6])sp.box(x,3.1,0,.3,.3,1.8,'#3b4248');for(const s of[-6,6])sp.box(s,2.6,0,.35,.55,2.4,'#eeb027');
     return cg[v]={k:k.geo(),gl:gl.geo(),b:bk.geo(),lamp:lampK.geo(),red:redK.geo(),bl:bLamp.geo(),br:bRed.geo(),tr:tr.geo(),tg:tg.geo(),sp:sp.geo(),T,H,blen:bl};}
   const ropeM=M('#22262a'),stayM=M('#d3d9dc',{metalness:.3,roughness:.4});
   function crane(c){const v=c.liv,p=craneParts(v),root=new THREE.Group(),me=(g,m,par=root)=>{const q=new THREE.Mesh(g,m);q.castShadow=q.receiveShadow=true;par.add(q);return q;};root.position.x=c.cx;me(p.k,vc);me(p.gl,winMat);me(p.lamp,flood);me(p.red,beacon);
@@ -169,7 +176,7 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     const txt={wht:'DP WORLD',org:'PATRICK',str:''}[v];if(txt)for(const e of[-1,1]){const m=sign(txt,v==='wht'?12:11,2.1,v==='wht'?'#1d3f8f':'#ffffff');m.position.set(e*(9.8),p.H-1,QN-15.4);m.rotation.y=e*Math.PI/2;root.add(m);}
     const A=new V3(),B=new V3();let lastA=-1;
     return{root,update(c,putBox){const a=c.raise*1.34;if(Math.abs(a-lastA)>.001){lastA=a;boom.rotation.x=-a;for(const m of stays){A.set(m.s*2.2,p.T,QN-5);B.set(m.s*2.7,p.H+Math.sin(a)*m.r+3.1*Math.cos(a),QN-1+Math.cos(a)*m.r-3.1*Math.sin(a));m.position.copy(A);m.scale.z=A.distanceTo(B);m.lookAt(B.x+root.position.x,B.y,B.z);}}
-      const row=((Math.floor(c.q)*7919)%9)-4,ship=c.b.ship,sz=ship?ship.y:QN+18,t=c.tr;let z;if(t<=-8)z=QN+t-2;else z=lp(QN-10,sz+row*2.52,Math.min(1,(t+8)/42));const top=p.H-9.5,y=t>5?lp(24,top,Math.max(0,Math.min(1,(c.h-20)/36))):lp(GY+.4,top,Math.max(0,Math.min(1,(c.h-6)/50)));
+      const t=c.tr,z=trolleyZ(c),top=p.H-9.5,y=t>5?lp(24,top,Math.max(0,Math.min(1,(c.h-20)/36))):lp(GY+.4,top,Math.max(0,Math.min(1,(c.h-6)/50)));
       c.sy=y;c.sz=z;tr.position.set(0,p.H,z);sp.position.set(0,y,z);if(c.hang&&c.col)putBox(c.cx,y+1.32,z,0,c.col);for(const m of ropes){m.position.set(m.o[0],y+3.9,z+m.o[1]);m.scale.y=Math.max(.1,p.H-2-y-3.9);}}};}
 
   /* ---------- vehicles (real sizes, slightly enlarged so they read from above) ---------- */

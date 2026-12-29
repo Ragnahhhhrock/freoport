@@ -3,14 +3,15 @@
    Units are metres. Model x = three x (upriver +), model y = three z (south +), height = three y. Ground is GY above the water. */
 import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
-import {makeKit} from './kit.js?v=3';
+import {makeKit} from './kit.js?v=4';
 import {makeStructures,setLandmarks} from './structures.js?v=10';
-import {makeVessels} from './vessels.js?v=11';
 import {makeRailway} from './railway.js?v=8';
+import {makeVessels,trolleyZ} from './vessels.js?v=12';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=1';
-import {makeDirector} from './director.js?v=10';
+import {makeDirector} from './director.js?v=11';
 import {makeWildlife} from './wildlife.js?v=2';
+import {makeOcean} from './ocean.js?v=3';
 import {makePeople} from './people.js?v=2';
 import {makeBeachCars,inBeachLots} from './beachcars.js?v=1';
 
@@ -64,8 +65,10 @@ async function boot(){
   const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS);
 
   /* ---------- container yard: every box in the simulated stacks, straddle-carrier style (up to three high, wheel gaps between rows) ---------- */
-  // the moving sea is a preview (/sea-preview/ sets FREO_SEA); without it the sea stays one flat colour
-  let ocean=null,seaPanel=null;if(window.FREO_SEA){const[o,p]=await Promise.all([import('./ocean.js?v=1'),import('./sea-panel.js?v=1')]);ocean=o.makeOcean({THREE,scene,seaMat:S.seaMat,of,small});seaPanel=p.makeSeaPanel(ocean);}
+  // the moving sea follows the live swell and wind (or the chosen weather preset); if it cannot start, the sea stays one flat colour
+  let ocean=null;try{ocean=makeOcean({THREE,scene,seaMat:S.seaMat,of,small});}catch(e){console.error(e);}
+  const seaT0=performance.now(),seaNow=()=>{if(wxMode==='live'&&!liveSea&&performance.now()-seaT0<8500)return null; // give the live feed a moment before using the sample reading
+    const s=pickSea(),wH=Math.max(s.wwH,Math.min(.35,env.wind*.006));return{H:s.swH,T:s.swT,dir:s.swDir,H2:s.sw2H||0,T2:s.sw2T||12,dir2:s.sw2Dir||s.swDir,wH,wT:s.wwT||Math.min(8,Math.max(1.6,3.9*Math.sqrt(wH))),wDir:s.wwDir,wind:env.wind};};
   const afloat=(o,x,y,a,len,wid,k)=>{if(!ocean||!ocean.on){o.position.y=seaHeave(x,y,simT,k,true);o.rotation.x=o.rotation.z=0;return;}const q=ocean.ride(x,y,a,len,wid);o.rotation.order='YZX';o.position.y=q.y;o.rotation.z=q.p;o.rotation.x=q.r;};let simT=0;const atAnchor=[];
   await say(87,'Stacking the containers');
   const seaMat=S.seaMat,O=new THREE.Object3D(),Z0=new THREE.Matrix4().makeScale(0,0,0),col=new THREE.Color();
@@ -194,7 +197,7 @@ async function boot(){
   const near=(a,b,k)=>1-Math.min(1,Math.abs(a-b)/k);
 
   function sync(t,dt){
-    simT=t;if(ocean){ocean.set(seaPanel.state());ocean.frame(Math.min(dt,.1),camera,env,dir,seaMat.color);atAnchor.forEach(([o,s])=>afloat(o,s.x,s.y,s.a,s.len,s.wid,0));}
+    simT=t;if(ocean){ocean.set(seaNow());ocean.frame(Math.min(dt,.1),camera,env,dir,seaMat.color);atAnchor.forEach(([o,s])=>afloat(o,s.x,s.y,s.a,s.len,s.wid,0));}
     ln=0;gn=0;[...tk,pSign,pB1,pB2,pBF,pBR,pStr,pUte,pLoc,pWag,pBoat,...rails].forEach(p=>p.begin());
     const heave=(x,y,k)=>seaHeave(x,y,t,k,true);
     ships.forEach(s=>{let g=live.get(s);if(!g){g=ves.ship(s);live.set(s,g);scene.add(g.root);}
@@ -246,10 +249,10 @@ async function boot(){
     const f=scene.fog,cc=R.getClearColor(new THREE.Color()),ca=R.getClearAlpha();scene.overrideMaterial=m;scene.fog=null;R.setClearColor(0,1);R.setRenderTarget(rt);R.clear();R.render(scene,o);R.readRenderTargetPixels(rt,0,0,nx,ny,px);
     R.setRenderTarget(null);R.setClearColor(cc,ca);scene.overrideMaterial=null;scene.fog=f;hide.forEach(q=>q[0].visible=q[1]);rt.dispose();m.dispose();shadowDirty=true;
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)h[j*nx+i]=px[((ny-1-j)*nx+i)*4]/2;return{x0,y0,c,nx,ny,h};}
-  const director=window.DIRECTOR=makeDirector({TAN,GY,heights,roadPos});
+  const director=window.DIRECTOR=makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ});
 
   let frameNo=0,slow=0,tacc=0;
-  window.R3D={size,steer:o=>(turn.get(o)||{s:0}).s,ocean,seaPanel,camera,scene,renderer:R,
+  window.R3D={size,steer:o=>(turn.get(o)||{s:0}).s,ocean,camera,scene,renderer:R,
     frame(t,dt){frameNo++;director.tick();updView();sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);shadows();R.render(scene,camera);overlay(t);
       // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail
       if(frameNo>40&&!document.hidden){tacc+=dt;slow+=dt>.036?1:-.5;slow=Math.max(0,slow);if(slow>70){slow=0;if(ratio>.8){ratio=Math.max(.75,ratio*.8);size();R.render(scene,camera);}else if(sun.shadow.mapSize.x>1024){sun.shadow.mapSize.setScalar(sun.shadow.mapSize.x/2);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;}}}}};

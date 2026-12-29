@@ -10,7 +10,7 @@ Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) fr
 
 Wind speed, direction and gusts come from the Open-Meteo forecast API (refreshed every 5 minutes). Swell, wind-sea, water temperature and tide come from the Open-Meteo marine API for Gage Roads (refreshed every 15 minutes). These are model values, not a tide gauge or buoy, and the page falls back to sample values if the feeds can't be reached.
 
-- Swell height, period and direction drive the long wave crests, surf on the open coast, and how much vessels rock (strongest outside the moles, weak inside the harbour). Ship heave is exaggerated so it is visible at this scale.
+- Swell height, period and direction drive the long wave crests, surf on the open coast, and how much vessels rock (strongest outside the moles, weak inside the harbour). See Moving sea below.
 - Wind drives chop, whitecaps and gust patches on the water.
 - Tide shows in the Sea state panel (with a 24 hour curve) and in the wet band on the quay walls.
 - Water colour comes from a depth map built once from the shoreline: turquoise shallows, deep ocean blue, murky green in the harbour.
@@ -108,8 +108,9 @@ No two moving things may overlap, in either view.
 - `3d/director.js` runs the home page camera. It is on by default and changes view every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
 - Add landmarks to `LANDMARKS` and roaming routes to `ROUTES` at the top of the file.
 - `heights()` in `3d/r3d.js` reads a 4 m height grid of everything fixed once at load. The camera uses it to pick a clear angle and rise over buildings.
-- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
+- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Crane operator, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
 - Captain's view (`bridge()`) and Dockside (`dock()`) are eye-level views built with `eyes()`: dragging turns the head, scrolling or pinching narrows the view. `BRIDGE` holds the eye position for each kind of ship and must match the bridges in `3d/vessels.js`.
+- Crane operator (`cab()`) rides in the cab of the crane Dockside watches. `CAB` must match the cab in `craneParts()` in `3d/vessels.js`. While it is on screen that crane runs at a quarter of the usual speed (`c.slow`), and each box counts four times towards the ship's load, so ship movements keep their timing.
 - Tug and pilot boat views: `around()` laps the craft and turns back rather than pass through another hull (`hidden()`); `deck()` is the view from the helm. `HELM` holds the eye positions and must match the wheelhouses in `tug()` and `pilot()` in `3d/vessels.js`. `tugNow()` picks the working tug.
 - A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Movements in the menu.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
@@ -140,9 +141,9 @@ No two moving things may overlap, in either view.
 - Published: heliport position (YFTL, [helis.com](https://www.helis.com/database/gps/YFTL/)), patrol season and area ([SLSWA](https://www.mybeach.com.au/?p=602)), hours 06:30 to 17:00 ([2012 notice](https://www.helihub.com/?p=46501)), Jandakot tracks ([Airservices](https://aircraftnoise.airservicesaustralia.com/2023/03/21/jandakot-airport-flight-path/)), coastal lane and the 1,500 ft limit ([CASA](https://www.casa.gov.au/node/187230), [CASA](https://www.casa.gov.au/node/187116)).
 - Estimated: exact tracks, heights below the limit, frequency (far more patrols than in reality), aircraft types and colours. The current lifesaver helicopter type and livery were not confirmed.
 
-## Sea preview (`/sea-preview/`)
+## Moving sea (home page)
 
-- A trial of a moving sea, not linked or indexed. The home page keeps its flat sea. `tools/3d/build.js` generates the page, which sets `FREO_SEA` so `3d/r3d.js` loads `3d/ocean.js` (waves) and `3d/sea-panel.js` (live reading and buttons).
-- Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads, checked every 10 minutes. It is a forecast model, not the Cottesloe or Rottnest wave buoy.
-- Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves.
+- `3d/ocean.js` draws the waves on the home page. `/map/` keeps one flat colour. If the ocean cannot start, the home page falls back to the flat sea too.
+- Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads (`SEA_URL` in `map/index.html`), checked every 15 minutes (a failed first try is repeated after 15 seconds). It is a forecast model, not the Cottesloe or Rottnest wave buoy. A weather preset in the panel uses that preset's sea instead.
+- Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves, and swimmers follow the surface.
 - Estimated: seabed depth, sheltering, surf, foam and the beach slope.

@@ -418,22 +418,22 @@ async function fetchWeather(){
     clearTimeout(to);const j=await r.json(),c=j.current;
     liveWx=wmo(c.weather_code,c.cloud_cover,c.precipitation,c.wind_speed_10m,c.wind_direction_10m,c.temperature_2m);liveWx.max=j.daily&&j.daily.temperature_2m_max?j.daily.temperature_2m_max[0]:null;liveWx.gust=c.wind_gusts_10m==null?c.wind_speed_10m*1.35:c.wind_gusts_10m;
     liveWx.stamp=new Date().toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'numeric',minute:'2-digit'})+' Perth';wxStatus='live';
-  }catch(e){wxStatus='sample';}
+  }catch(e){if(!liveWx){wxStatus='sample';setTimeout(fetchWeather,15000);}}
   updateWxSrc();
 }
-const SEA_URL='https://marine-api.open-meteo.com/v1/marine?latitude=-32.05&longitude=115.70&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_period,swell_wave_direction,wind_wave_height,wind_wave_direction,sea_surface_temperature&hourly=sea_level_height_msl&past_days=1&forecast_days=3&timeformat=unixtime&timezone=Australia%2FPerth';
+const SEA_URL='https://marine-api.open-meteo.com/v1/marine?latitude=-32.05&longitude=115.70&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_period,swell_wave_peak_period,swell_wave_direction,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction,wind_wave_height,wind_wave_period,wind_wave_direction,sea_surface_temperature&hourly=sea_level_height_msl&past_days=1&forecast_days=3&timeformat=unixtime&timezone=Australia%2FPerth';
 async function fetchSea(){
   try{
     const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),8000);
     const r=await fetch(SEA_URL,{signal:ctl.signal});clearTimeout(to);const j=await r.json(),c=j.current,h=j.hourly;
     if(!c||!h||!h.time||!h.sea_level_height_msl)throw new Error('no marine data');
     const nz=(v,d)=>(v==null||isNaN(v))?d:v;
-    liveSea={swH:nz(c.swell_wave_height,nz(c.wave_height,1)),swT:nz(c.swell_wave_period,nz(c.wave_period,9)),swDir:nz(c.swell_wave_direction,nz(c.wave_direction,230)),
-      wwH:nz(c.wind_wave_height,.1),wwDir:nz(c.wind_wave_direction,200),sst:nz(c.sea_surface_temperature,20),
+    liveSea={swH:nz(c.swell_wave_height,nz(c.wave_height,1)),swT:nz(c.swell_wave_peak_period,nz(c.swell_wave_period,nz(c.wave_period,9))),swDir:nz(c.swell_wave_direction,nz(c.wave_direction,230)),
+      wwH:nz(c.wind_wave_height,.1),wwDir:nz(c.wind_wave_direction,200),wwT:nz(c.wind_wave_period,0),sw2H:nz(c.secondary_swell_wave_height,0),sw2T:nz(c.secondary_swell_wave_period,0),sw2Dir:nz(c.secondary_swell_wave_direction,230),sst:nz(c.sea_surface_temperature,20),
       tideT:h.time.map(x=>x*1000),tideH:h.sea_level_height_msl.map(v=>v==null?0:v),
       stamp:new Date().toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'numeric',minute:'2-digit'})+' Perth'};
     seaStatus='live';tideChartKey='';
-  }catch(e){seaStatus='sample';}
+  }catch(e){if(!liveSea){seaStatus='sample';setTimeout(fetchSea,15000);}}
   updateWxSrc();
 }
 /* tide height (m, vs mean sea level) from the hourly marine-model series, cosine-eased between hours; synthetic diurnal fallback */
@@ -1984,15 +1984,15 @@ function step(dt){
     const s=c.b.ship,act=s&&s.state==='work'&&!s.call&&s.d.kind==='cont';
     c.raise+=((act?0:1)-c.raise)*Math.min(1,dt*.6);
     if(act&&c.raise<.12){
-      const pq=c.q;c.q+=dt/c.T;
-      const pose=cranePose(c);c.tr=pose.tr;c.h=pose.h;c.hang=pose.hang;
+      const pq=c.q,slow=c.slow||1;c.q+=dt/(c.T*slow); // slow: the crane seen from its own cab runs nearer to real speed, and each box counts for more so the ship still sails on time
+      const pose=cranePose(c),go=(a,b,r)=>a+clamp(b-a,-r*dt/slow,r*dt/slow);c.tr=go(c.tr,pose.tr,60);c.h=go(c.h,pose.h,130);c.hang=pose.hang; // a limit on speed, so nothing jumps when work starts or turns from unloading to loading
       if(!c.col)c.col=newBox().c;
       const crossed=th=>Math.floor(c.q-th)>Math.floor(pq-th),mode=s.mode;
       if(crossed(.12)){c.col=newBox().c;
         if(mode==='load'){const bl=stackFor(c.b,c.cx,false);if(bl){bl.tiers=Math.max(1,bl.tiers-1);carry(bl,c.cx,c.col,null);}}}
       if(crossed(.62)){count++;
-        if(mode==='unload'){s.load=Math.max(0,s.load-.014);const bl=stackFor(c.b,c.cx,true);if(bl)carry(c.cx,bl,c.col,()=>{addTier(bl);});}
-        else s.load=Math.min(1,s.load+.014);}
+        if(mode==='unload'){s.load=Math.max(0,s.load-.014*slow);const bl=stackFor(c.b,c.cx,true);if(bl)carry(c.cx,bl,c.col,()=>{addTier(bl);});}
+        else s.load=Math.min(1,s.load+.014*slow);}
     }else{c.tr+=(-14-c.tr)*Math.min(1,dt*2);c.h+=(56-c.h)*Math.min(1,dt*2);c.hang=false;}
   });
   // straddle carriers (crane work + ambient yard moves)
