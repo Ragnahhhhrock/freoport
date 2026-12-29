@@ -965,3 +965,22 @@ Estimated, because no clear photograph was found: walls and colours of the surf 
 
 - Screenshots supplied by the site owner (29 Dec 2026), viewed only, not stored: three Google Maps aerial views (imagery credited to Airbus, Maxar and Vexcel), Google Street View of the canopies and café, and visitor photos of the café and price sign
 - Canopy, café and lot outlines: OpenStreetMap
+
+## Highway street lights (3d/streetlights.js, tools/lights)
+
+- Google Maps aerial views (imagery credited to Airbus, Maxar and Vexcel) and Google Street View (2023 to 2026) of Stirling Highway, Stirling Bridge and Canning Highway, viewed 29 Dec 2026 for pole positions and shapes; not stored
+- [Canning Highway near Glyde Street.jpg](https://commons.wikimedia.org/wiki/File:Canning_Highway_near_Glyde_Street.jpg) and [Canning Highway near Hubble Street.jpg](https://commons.wikimedia.org/wiki/File:Canning_Highway_near_Hubble_Street.jpg), JarrahTree, CC BY 2.5 au: the blue poles
+- Six street lamps on Canning Highway: OpenStreetMap contributors, ODbL
+- Lamp height of 13.7 m: Main Roads Western Australia, Lighting Design Guideline for Roadway and Public Spaces
+## J Shed studios (3d/jshed.js)
+
+- Photographs viewed only, not copied (29 Dec 2026): https://www.visitfremantle.com.au/j-shed-studios , https://freotopia.org/buildings/jshed.html , https://gregjamessculpture.com/studio-gallery and https://en.wikipedia.org/wiki/J_Shed
+- Plan: OpenStreetMap, checked against Google Maps aerial imagery (credited to Airbus, Maxar and Vexcel)
+- History: Visit Fremantle and Freotopia
+
+## Port security fence (3d/fences.js)
+
+- [Fremantle Terminal Victoria Quay from behind security fence.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Terminal_Victoria_Quay_from_behind_security_fence.jpg), JarrahTree, CC BY 2.5 au: steel palisade
+- [Freightliner Argosy, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Argosy,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0: chainmesh, top rail and barbed wire behind the truck
+- [DAF CF, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:DAF_CF,_North_Fremantle,_2020_%2801%29.jpg) and [Freightliner Coronado, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Coronado,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0: posts and wire along Port Beach Road
+- Boundaries and Victoria Quay fence lines: OpenStreetMap

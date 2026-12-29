@@ -9,13 +9,13 @@ const LENS=32,TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,
 const LANDMARKS=[
   ['Fremantle Town Hall',114,878,15,52,13],['Fremantle Markets',78,1111,5,85,20],['The Cappuccino Strip',-22,985,2,62,24],['High Street Mall',50,811,2,58,24],['FOMO and Kings Square',165,915,3,90,26],['Henderson Street Mall, Fremantle Markets',60,1067,2,58,30],['Fremantle Oval',156,1259,2,150,18],
   ['Fremantle Prison',401,1336,8,170,18],['Port Beach',1545,-722,1,110,18],['Bathers Beach',-588,642,1,110,20],
-  ['Round House, Arthur Head',-443,528,7,66,14],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
+  ['J Shed studios, Bathers Beach',-466,471,3,46,13],['Round House, Arthur Head',-443,528,7,66,14],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
   ['WA Shipwrecks Museum',-452,697,6,75,16],['Fremantle Ports building',-275,408,20,95,10],['Fremantle station',290,508,5,140,14],
   ["St Patrick's Basilica",525,789,11,70,15],["St John's Church",187,860,8,55,18],['Scots Church',35,1145,9,46,18],
   ['Norfolk pines and Ferris wheel',-430,935,14,85,10],['Rainbow containers',1703,669,4,40,12],
   ['North Mole Lighthouse',-1280,-845,9,50,7],['Fishing off the North Mole',-1069,-630,2,28,13],['South Mole Lighthouse',-972,-145,9,50,7],
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
-  ['Fishing Boat Harbour',-520,985,4,210,14],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
+  ['Fishing Boat Harbour',-520,985,4,210,14],['The Deck at Little Creatures',-552,970,2,46,26],['Little Creatures',-503,964,4,62,16],["Cicerello's Landing",-546,1015,2,46,24],['Harbour railway, Esplanade crossing',-448,957,2,46,16],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
   ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['North Quay Rail Terminal',800,-430,4,150,14],['Northport ferry terminal',-850,-572,4,120,13],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12],
   ['Rous Head truck stop and Café Rous',668,-712,4,80,16],['Truck Marshalling Area, Rous Head',560,-785,2,180,22]];
@@ -33,7 +33,7 @@ const ROUTES=[
 
 // preset views: id, button, x, y, height looked at, size to fit in the view (m), camera yaw and pitch (degrees), then size and pitch for tall phone screens if they need their own. The harbour view fits the whole port; the ship, captain's, tug, pilot boat and dockside and crane views are worked out live, and the museum and anglers views keep circling.
 export const PRESETS=[['harbour','Harbour',430,120,6,0,-12.6,27],['ship','Follow ship'],['bridge',"Captain's view"],['tug','Tug orbit'],['tugdeck','Aboard the tug'],['pilot','Pilot boat orbit'],['pilotdeck','Aboard the pilot boat'],['dock','Dockside'],['crane','Crane operator'],['anglers','Anglers'],['entrance','Harbour entrance',-1044,-351,8,330,13,5,560,9],['terminal','Container terminal',600,-95,14,255,-43,17],
-  ['quay','Victoria Quay',-120,335,8,250,157,11],['museum','Maritime Museum']];
+  ['rail','Harbour railway',-449,957,2,34,-168,15],['quay','Victoria Quay',-120,335,8,250,157,11],['museum','Maritime Museum']];
 
 export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -99,6 +99,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     ()=>pick(few(ferries.filter(f=>f.vis&&f.state==='under way'&&f.x>-1700)).map(f=>chase('Ferry '+f.d.name,()=>f.vis&&f.x>-2300?{x:f.x,y:f.y,h:4,a:f.a,v:6*simSpeed}:null,f.len*1.7,9,TRAIL))),
     ()=>pick(few(pTrains().filter(q=>!q.stop)).map(q=>chase('Fremantle Line train '+(q.dir==='in'?'from':'to')+' Perth',trainAt({dir:q.dir,dep:q.m.dep,arr:q.m.arr}),62,11,TRAIL))),
     ()=>pick(few(BUSV.filter(v=>v.v>2)).map(v=>chase('Bus '+v.trip.h[0]+(v.trip.h[1]?' to '+v.trip.h[1]:''),road(v,2,()=>BUSV),29,14,TRAIL))),
+    ()=>{const L=BUSPAX.S.filter(s=>s&&s.n>1&&inTown(s.x,s.y)).sort((p,q)=>(q.bus?9:0)+q.n-(p.bus?9:0)-p.n).slice(0,5);return pick(few(L).map(s=>chase('Bus stop: '+s.name.replace('Fremantle Stn','Fremantle Station'),()=>({x:s.x-Math.cos(s.a)*4,y:s.y-Math.sin(s.a)*4,h:1.5,a:s.a,v:0}),20,17,[[60,95],[120,85],[250,285]],'Orbit')));},
     ()=>{const L=few(tugs.filter(k=>k.moving));if(!L.length)return null;const n=craftTurn.tug++%3;return n===1?around(L[0]):n===2?deck(L[0]):pick(L.map(k=>chase('Harbour tug',()=>({x:k.x,y:k.y,h:4,a:k.a,v:Math.hypot(k.vx,k.vy)*simSpeed}),62,10,TRAIL)));},
     ()=>pick(few(RTV.filter(v=>v.t!=='car'&&v.t!=='van'&&v.t!=='moto'&&v.v>4)).map(v=>chase(rtName(v),road(v,2,()=>RTV),v.dog?44:v.t==='semi'?35:30,13,TRAIL))),
     ()=>pick(few(CYC.V.filter(v=>v.v>3&&!v.out&&v.o.L-v.s>90)).map(v=>chase('Cyclist on '+v.o.n,road(v,1.2,()=>CYC.V),11,13,TRAIL))),
@@ -133,7 +134,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     if(way)for(const a of[-34,34,-55,55])L.push({...base,follow:true,o0:a*D,o1:a*D});else for(let i=0;i<24;i++){const a=i*15*D,e=Math.abs(Math.sin(a+Math.PI/4-(Math.PI/2-(s.a||0))));if(e>.5)L.push({...base,o0:a,o1:a});} // alongside: any clear angle that is not end-on
     return best(L,q)[1];}
   // an observer on the wharf beside a crane, eyes 1.7 m up. The head turns a little with the box on the hook; dragging looks around, scrolling or pinching narrows the view
-  function worker(){const L=ships.filter(s=>s.state==='work'&&!s.call&&s.d.kind==='cont'),un=L.filter(s=>s.mode==='unload'),k=key&&key.s;return un.includes(k)?k:un.sort((a,b)=>b.load-a.load)[0]||(L.includes(k)?k:L[0])||null;}
+  function worker(){const L=ships.filter(s=>s.state==='work'&&!s.call&&s.d.kind==='cont'),un=L.filter(s=>s.mode==='unload'),k=key&&key.s;return un.includes(k)?k:un.sort((a,b)=>b.load-a.load)[0]||(L.includes(k)&&k.load<.885?k:L.find(s=>s.load<.885)||L[0])||null;} // a ship still being worked before one waiting to sail
   const job=s=>s?nice(s.d.name)+(s.mode==='unload'?' unloading':' loading'):'waiting for the next container ship';
   // a pair of eyes: gaze() gives where they are, which way is ahead, and where to look by default (radians from ahead, and up)
   function eyes(o,low,gaze){let az=null,el=0,oa=0,oe=0,free=false,lens=0;
@@ -147,8 +148,8 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     return eyes({name:job(s),note:'Crane cab',crane:c,reach:16},-1.48,()=>{const h=HB-CAB[0],z=trolleyZ(c),drop=h-(c.sy===undefined?h-3:c.sy+2),e=-Math.atan2(drop,CAB[1]);
       return{x:c.cx,y:z-CAB[1],h:h-GY,head:Math.PI/2,a:0,e:s?(calm?-.85:E0+(e-E0)*.8):-.3};});}
   function dock(){const s=worker();key={s,g:s&&s.mode};const c=craneFor(s);
-    const x=c.cx+23,y=QN-14,h=1.7,A0=Math.atan2(15,-29),E0=14*D;
-    return eyes({name:job(s),note:'Dockside'},-.3,()=>{const dx=c.cx-x,dz=c.sz-y,on=!calm&&c.sz!==undefined&&c.raise<.2;
+    const y=QN-5,h=1.7,A0=Math.atan2(4,-31),E0=14*D; // at the water's edge, clear of the straddle carriers' way out
+    return eyes({name:job(s),note:'Dockside'},-.3,()=>{const x=c.cx+33,dx=c.cx-x,dz=c.sz-y,on=!calm&&c.sz!==undefined&&c.raise<.2;
       return{x,y,h,head:A0,a:on?wrap(Math.atan2(dz,dx)-A0)*.45:0,e:E0+(on?(Math.atan2(c.sy+1-GY-h,Math.hypot(dx,dz))-E0)*.32:0)};});}
   /* The captain's eyes. Under way she is conned from the wheelhouse windows; berthing, casting off and alongside, from the bridge wing on the wharf side.
      Positions are in the ship's own frame and match the bridges in vessels.js: [metres forward of midships, height above the water, metres out to the wing] */

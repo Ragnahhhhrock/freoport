@@ -1,7 +1,7 @@
 ---
 title: Building corners no longer stick out into the road
 date: 2026-12-29
-time: 18:07
+time: 18:53
 type: fix
 category: Scenery
 summary: 127 buildings with pitched roofs had a corner standing in the road in the 3D model. They have all been pulled back.
