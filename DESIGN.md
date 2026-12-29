@@ -1,6 +1,6 @@
 # Freoport design system: Control Room
 
-A port operations console: near-black ground, phosphor and cyan signals, monospaced data, square corners. Source of truth is `freoport.css` (tokens on `:root`, prefixed `--fp-`). Live reference: https://freoport.com/design/
+A port operations console: near-black ground, phosphor and cyan signals, monospaced data, square corners. Source of truth is `freoport.css` (tokens on `:root`, prefixed `--fp-`).
 
 ## Colour
 | Token | Hex | Use |
@@ -27,7 +27,7 @@ Blog category colours live in `CATS` in `tools/build-blog.js`, one unique colour
 Radius 2px everywhere, except the blog category menu, category labels and type labels, which are pills (`--fp-pill`). Border `1px solid var(--fp-line)`. Spacing scale 4, 8, 12, 16, 24, 32, 48px (`--fp-s1`…`--fp-s7`). Shadow only on floating map controls.
 
 ## Components
-Header + nav, post card (16:9 screenshot at left, stacked above the text on phones), category label, category menu pill (tinted in its colour, solid when selected), pager, previous/next post links (`.postnav`: older left, newer right, stacked on phones), figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls. See `/design/` for live examples.
+Header + nav, post card (16:9 screenshot at left, stacked above the text on phones), category label, category menu pill (tinted in its colour, solid when selected), pager, previous/next post links (`.postnav`: older left, newer right, stacked on phones), figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls.
 
 ### Wind readout
 `#wind` on the model borrows from "The Doctor" design proposal; it is the only element that does. Everything else stays Control Room.
