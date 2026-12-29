@@ -353,7 +353,7 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
     pose(s,u){on=true;held=null;shot=s;from=null;fade=0;t=u*every;const q=s.at(u);s.head=q.a||0;s.pitch=s.ride=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
     // step: the time the simulation has just moved on by. The camera has to use the same, or it slips against what it follows
     get close(){return !!(shot&&(on||held)&&shot.follow&&!shot.path&&shot.size<120);},
-    tick(step){const now=performance.now(),dt=step===undefined?Math.min(.25,(now-was)/1000):step;was=now;for(const c of cranes)c.slow=held==='crane'&&shot&&shot.crane===c?4:1;if(ready<2){if(++ready===2)H0=heights();return;}
+    tick(step){const now=performance.now(),dt=step===undefined?Math.min(.25,(now-was)/1000):step;was=now;if(ready<2){if(++ready===2)H0=heights();return;}
       if(held){if(!shot||(held==='ship'||held==='bridge')&&(target()!==key.s||stage(key.s)!==key.g))hold(held);if((held==='tug'||held==='tugdeck')&&tugNow()!==key.s)hold(held);if(held==='dock'||held==='crane'){const s=worker();if(s!==key.s)hold(held);else if(s&&s.mode!==key.g){key.g=s.mode;shot.name=job(s);show();}}apply(dt);fade=Math.max(0,fade-dt/.45);return;}
       if(!on&&free&&fly!==free.fly){free=null;level();}
       if(!on&&free){free.to.x=fly.x1;free.to.y=fly.y1;const w=along(free.F,free.to,{},dt);put(w||free.to);if(!w)free=fly=null;fade=Math.max(0,fade-dt/.45);return;}
