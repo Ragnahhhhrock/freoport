@@ -12,7 +12,7 @@ const LANDMARKS=[
   ['Round House, Arthur Head',-443,528,7,66,14],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
   ['WA Shipwrecks Museum',-452,697,6,75,16],['Fremantle Ports building',-275,408,20,95,10],['Fremantle station',290,508,5,140,14],
   ["St Patrick's Basilica",525,789,11,70,15],["St John's Church",187,860,8,55,18],['Scots Church',35,1145,9,46,18],
-  ['Norfolk pines and Ferris wheel',-318,842,14,85,10],['Rainbow containers',1703,669,4,40,12],
+  ['Norfolk pines and Ferris wheel',-430,935,14,85,10],['Rainbow containers',1703,669,4,40,12],
   ['North Mole Lighthouse',-1280,-845,9,50,7],['South Mole Lighthouse',-972,-145,9,50,7],
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
   ['Fishing Boat Harbour',-520,985,4,210,14],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
@@ -66,29 +66,29 @@ export function makeDirector({TAN,GY,heights,roadPos}){
   // under a lowered crane boom: the nearest spot to one side with open sky above
   function openSky(E){for(const c of cranes)if(E.y>QN-4&&E.y<QN+58&&Math.abs(E.x-c.cx)<11&&E.h<GY+42)return{x:c.cx+(E.x<c.cx?-11.5:11.5),y:E.y,h:E.h};return null;}
   // the way from eye A to eye B: a line pulled tight over everything in between, then rounded off. Gives points an equal distance apart
-  function route(A,B,T){const all=hulls(T),a=openSky(A)||A,b=openSky(B)||B,L=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(2,Math.min(1200,Math.ceil(L/2.5))),N=[],px=i=>a.x+(b.x-a.x)*i/n,py=i=>a.y+(b.y-a.y)*i/n;
+  function route(A,B,T){const all=hulls(T),up=(E,o)=>{const q=openSky(E)||E,m=boxTop(all,q.x,q.y,0);return o&&m>q.h?{x:q.x,y:q.y,h:m+2}:q;},a=up(A,A.on),b=up(B,B.on),L=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(2,Math.min(1200,Math.ceil(L/2.5))),N=[],px=i=>a.x+(b.x-a.x)*i/n,py=i=>a.y+(b.y-a.y)*i/n;
     for(let i=0;i<=n;i++){const e=Math.min(i,n-i)/n*L;N.push(i===0?a.h:i===n?b.h:tallest(all,px(i),py(i),Math.min(9,3+e*.12))+Math.min(12,2+e*.25));}
-    const M=260,line=()=>{const top=[];for(let i=0;i<=n;i++){while(top.length>1){const p=top[top.length-2],q=top[top.length-1];if((N[q]-N[p])*(i-p)<=(N[i]-N[p])*(q-p))top.pop();else break;}top.push(i);}
-      const P=top.map(i=>[px(i),py(i),N[i]]);if(a!==A)P.unshift([A.x,A.y,A.h]);if(b!==B)P.push([B.x,B.y,B.h]);
-      const S=[0];for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]));const len=S[S.length-1],R=[];let j=0;
+    let M=260,i0=0,i1=260;const line=()=>{const top=[];for(let i=0;i<=n;i++){while(top.length>1){const p=top[top.length-2],q=top[top.length-1];if((N[q]-N[p])*(i-p)<=(N[i]-N[p])*(q-p))top.pop();else break;}top.push(i);}
+      const P=top.map(i=>[px(i),py(i),N[i]]);const leg=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y,p.h-q.h);if(a!==A)P.unshift([A.x,A.y,A.h]);if(b!==B)P.push([B.x,B.y,B.h]);
+      const S=[0];for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]));const len=S[S.length-1],R=[];let j=0;M=Math.max(260,Math.min(1400,Math.ceil(len/1.2)));i0=Math.ceil(leg(a,A)/len*M)||0;i1=M-(Math.ceil(leg(b,B)/len*M)||0); // i0 and i1: the straight legs at either end, whose corners stay square
       for(let i=0;i<=M;i++){const s=len*i/M;while(j<P.length-2&&S[j+1]<s)j++;const u=S[j+1]>S[j]?(s-S[j])/(S[j+1]-S[j]):0;R.push([0,1,2].map(k=>mix(P[j][k],P[j+1][k],Math.min(1,u))));}return{R,len};};
-    const round=R=>{for(let pass=0;pass<2;pass++){const C=[[0,0,0]];R.forEach((p,i)=>C.push(p.map((v,k)=>C[i][k]+v)));R=R.map((p,i)=>{const w=Math.min(i,M-i,16);return p.map((v,k)=>(C[i+w+1][k]-C[i-w][k])/(2*w+1));});}return R;};
+    const round=R=>{for(let pass=0;pass<2;pass++){const C=[[0,0,0]];R.forEach((p,i)=>C.push(p.map((v,k)=>C[i][k]+v)));R=R.map((p,i)=>{const w=Math.min(i<i0?Math.min(i,i0-i):i>i1?Math.min(i-i1,M-i):Math.min(i-i0,i1-i),Math.ceil(M/16));return p.map((v,k)=>(C[i+w+1][k]-C[i-w][k])/(2*w+1));});}return R;};
     let out,len;for(let go=0;go<5;go++){const l=line();len=l.len;out=round(l.R);let bad=0; // rounding cuts corners: where that brings it too low, pull the line up there and try again
-      for(let i=1;i<M;i++){const p=out[i],k=L>1?((p[0]-a.x)*(b.x-a.x)+(p[1]-a.y)*(b.y-a.y))/L/L*n:0,q=Math.round(k);if(q<1||q>n-1)continue;const e=Math.min(q,n-q)/n*L,z=tallest(all,p[0],p[1],Math.min(5,2+e*.1))+Math.min(6,1+e*.12)-p[2];if(z>0){bad++;for(let j=Math.max(1,q-3);j<=Math.min(n-1,q+3);j++)N[j]=Math.max(N[j],p[2]+z+4+go*4);}}
+      for(let i=1;i<M;i+=M>500?2:1){const p=out[i],k=L>1?((p[0]-a.x)*(b.x-a.x)+(p[1]-a.y)*(b.y-a.y))/L/L*n:0,q=Math.round(k);if(q<1||q>n-1)continue;const e=Math.min(q,n-q)/n*L,z=tallest(all,p[0],p[1],Math.min(5,2+e*.1))+Math.min(6,1+e*.12)-p[2];if(z>0){bad++;for(let j=Math.max(1,q-3);j<=Math.min(n-1,q+3);j++)N[j]=Math.max(N[j],p[2]+z+4+go*4);}}
       for(const f of AIR)for(let i=4;i<M-4;i+=2){let u=i/M;for(let c=0;c<4;c++)u-=(sm(u)-i/M)/Math.max(.2,6*u*(1-u));const k=f.v*simSpeed*u*T,p=out[i];if(Math.hypot(p[0]-f.x-Math.cos(f.a)*k,p[1]-f.y-Math.sin(f.a)*k,p[2]-f.z-GY)<30&&L>1){bad++;const q=Math.round(((p[0]-a.x)*(b.x-a.x)+(p[1]-a.y)*(b.y-a.y))/L/L*n);if(q>0&&q<n)N[q]=Math.max(N[q],f.z+GY+45);}}
       if(!bad)break;if(go===4)out=line().R;}
     return{R:out,len,M};}
   // a view from a wheelhouse, or from inside something, is entered and left through a moment of dark: the flight itself starts and ends just outside
   const outside=(E,s)=>{const d=s&&s.door&&s.door();if(d)return{...E,...d};const v=s&&s.eye?0:solid(E.x,E.y);return v>E.h?{...E,h:v+8}:E;};
   const spot=s=>{if(!s||s.path||s.wide)return null;const q=s.at(0);return q&&isFinite(q.x)?[q.x,q.y]:null;};
-  function depart(prev,least){return{A:eyeOf(cam),prev:from?null:prev,least};}
+  function depart(prev,least){const s=from?null:prev;return{A:eyeOf(cam),prev:s,p0:spot(s),least};}
   function lay(F,to,s,v){const A0=F.A,B0=eyeOf({...to,hk:1}),A=outside(A0,F.prev),B={...outside(B0,s)},far=Math.hypot(B.x-A.x,B.y-A.y,B.h-A.h),T=Math.max(F.least,Math.min(4.6,1.5+far/520));
-    const off=[B.x-B0.x,B.y-B0.y,B.h-B0.h];if(v){B.x+=v[0]*T;B.y+=v[1]*T;}
-    const w=route(A,B,T);Object.assign(F,w,{A,B,off,T:Math.max(F.least,Math.min(4.8,1.4+w.len/560)),t:0,p0:spot(F.prev),dark:off.some(o=>o!==0)});if(A!==A0)fade=1;}
+    A.on=!!(F.prev&&F.prev.eye);B.on=!!s.eye;const off=[B.x-B0.x,B.y-B0.y,B.h-B0.h];if(v){B.x+=v[0]*T;B.y+=v[1]*T;}
+    const w=route(A,B,T);Object.assign(F,w,{A,B,off,T:Math.max(F.least,Math.min(4.8,1.4+w.len/560)),t:0,dark:off.some(o=>o!==0)});if(A!==A0)fade=1;}
   // where the camera is on its way: null once it has arrived
   function along(F,to,s,dt){if(!F.R)lay(F,to,s,s.v0);F.t+=dt;const u=F.t/F.T;if(u>=1){if(F.dark)fade=1;return null;}
     const e=sm(u),i=Math.min(F.M-1,Math.floor(e*F.M)),k=e*F.M-i,p=[0,1,2].map(j=>mix(F.R[i][j],F.R[i+1][j],k)),N=eyeOf({...to,hk:1}),q=F.p0&&spot(F.prev),bs=Math.sin(Math.PI*e);
-    const g=e*e;p[0]+=(N.x+F.off[0]-F.B.x)*g;p[1]+=(N.y+F.off[1]-F.B.y)*g;p[2]+=(N.h+F.off[2]-F.B.h)*g;if(q){p[0]+=(q[0]-F.p0[0])*(1-e);p[1]+=(q[1]-F.p0[1])*(1-e);} // the views at both ends may be moving
+    const g=sm(Math.min(1,e/.8)),g0=1-sm(Math.min(1,e/.8));p[0]+=(N.x+F.off[0]-F.B.x)*g;p[1]+=(N.y+F.off[1]-F.B.y)*g;p[2]+=(N.h+F.off[2]-F.B.h)*g;if(q){p[0]+=(q[0]-F.p0[0])*g0;p[1]+=(q[1]-F.p0[1])*g0;} // the views at both ends may be moving
     const climb=Math.max(0,p[2]-mix(F.A.h,F.B.h,e)),pitch=mix(F.A.pitch,N.pitch,e)+Math.min(.5,.1+climb/200)*bs,geo=F.A.d*Math.pow(N.d/F.A.d,e);
     if(F.dark)fade=Math.max(fade,1-(F.T-F.t)/.35);
     return camAt({x:p[0],y:p[1],h:p[2],yaw:F.A.yaw+wrap(N.yaw-F.A.yaw)*e,pitch,d:mix(geo,Math.min(geo,Math.max(40,(p[2]-GY)/Math.max(.3,Math.sin(pitch)))),Math.min(1,5*e*(1-e))),fov:mix(F.A.fov,N.fov,e)});}
@@ -152,9 +152,14 @@ export function makeDirector({TAN,GY,heights,roadPos}){
     ()=>{const b=pilotBoat(),n=craftTurn.pilot++%3;return n===1?around(b):n===2?deck(b):pick([chase('Pilot boat',()=>({x:b.x,y:b.y,h:2,a:b.a,v:b.v*simSpeed}),b.len*2.6,10,TRAIL)]);},
     ()=>pick(boats.filter(b=>!b.pilot).map(b=>chase('Small boat in the harbour',()=>({x:b.x,y:b.y,h:2,a:b.a,v:b.v*simSpeed}),b.len*2.6,10,TRAIL))),
     ()=>{const f=a=>()=>AIR.includes(a)&&a.x>-2600&&a.x<3000&&a.y>-1900&&a.y<1900?{x:a.x,y:a.y,h:a.z+2,a:a.a,v:a.v*simSpeed}:null,L=AIR.filter(a=>a.z>20),r=L.includes(rescue)&&Math.random()<.6?[rescue]:few(L,3);return pick(r.map(a=>chase(a.name,f(a),a.len*3.4,9,TRAIL,'Chase',0)));},
+    ()=>wild(),
     ()=>pick(few(trucks).map(k=>chase('Port truck',()=>trucks.includes(k)?{x:k.x,y:k.y,h:2.5,a:Math.atan2(k.dy,k.dx),v:4}:null,32,14,TRAIL))),
     ()=>pick(few(RTV.filter(v=>(v.t==='car'||v.t==='van')&&v.v>5)).map(v=>chase('Traffic in Fremantle',road(v,1.5,()=>RTV),21,15,TRAIL)))];
-  let vq=0;
+  // a whale or shark if one is about, else a pod of dolphins or a flock of gulls
+  function wild(){const w=WILD.whale,s=WILD.shark;if(w&&w.t<70)return pick([chase(w.name,()=>WILD.whale===w?{x:w.x,y:w.y,h:1,a:w.a,v:1.9*simSpeed}:null,44,10,[[60,95],[110,70]],'Wildlife',0)]);if(s&&s.t>4&&s.t<90)return pick([chase(s.name,()=>WILD.shark===s?{x:s.x,y:s.y,h:-1,a:s.a,v:2*simSpeed}:null,22,13,[[70,110],[30,60]],'Wildlife',0)]);
+    const p=WILD.PODS[Math.floor(Math.random()*2)],F=WILD.FLOCKS.filter(f=>f.sp==='gull'&&WILD.birds.some(b=>b.f===f&&b.st!=='sit'));if(F.length&&Math.random()<.5){const f=F[Math.floor(Math.random()*F.length)];return orbit('Silver gulls',{x:f.x,y:f.y,h:f.z+2},f.r*1.7,12,null,'Wildlife');}
+    return pick([chase(p.name,()=>({...WILD.podAt(p),h:0,v:p.v*simSpeed}),34,11,[[60,95],[110,70]],'Wildlife',0)]);}
+  let vq=0,shown=null;
   function vehicle(){for(let i=0;i<VEH.length;i++){const s=VEH[vq++%VEH.length]();if(s)return s;}return null;}
 
   /* ---------- preset views ---------- */
@@ -221,6 +226,7 @@ export function makeDirector({TAN,GY,heights,roadPos}){
   let hers=false;const go=k=>MAKE[k]()||land();
   function plan(){ // while a ship is on the move every second view is hers, with the rest of the port in between
     if(!first&&!hers&&ships.some(sailing)){hers=true;return go('ship');}
+    if(!first&&WILD.whale&&WILD.whale!==shown&&WILD.whale.t<60){shown=WILD.whale;const v=wild();if(v)return v;} // she will not be here long
     hers=false;let k=ORDER[turn++%ORDER.length];if(k==='ship'&&ships.some(sailing))k=ORDER[turn++%ORDER.length];if(k==='ship')hers=true;return go(k);}
   const isCut=s=>{const q=s.at(0);return!(q&&Math.hypot(q.x-cam.x,q.y-cam.y)<450&&fit(s.size)*zoomOf(s,0)<900);};
   // the views shown so far, so the visitor can step back through them and forward again

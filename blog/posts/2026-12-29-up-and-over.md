@@ -1,6 +1,7 @@
 ---
 title: The camera now flies over things, not through them
 date: 2026-12-29
+time: 17:40
 type: fix
 category: Interface
 summary: Changing views in the 3D port no longer takes the camera through ships, cranes and buildings. It climbs over whatever is in between and comes down on the far side.
