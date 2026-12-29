@@ -1,6 +1,7 @@
 ---
 title: Buses now run late instead of vanishing
 date: 2026-12-29
+time: 18:24
 type: fix
 category: Roads & Traffic
 summary: Buses held up in traffic were being removed part way along their route. They now finish their trips, and four faults that were delaying them are fixed.

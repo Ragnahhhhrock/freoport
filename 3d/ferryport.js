@@ -24,8 +24,8 @@ export function makeFerryPort({THREE,K,GY,scene,add,lamp,anim}){
   /* ---------- O'Connor Landing, the stripped deck and the boarding area ---------- */
   const at=frame(X0,wharfAt(X0).y,b,(g,L)=>{const k=new Kit(),gl=new Kit(),len=(X1-X0)/Math.cos(b),sea=-GY,l0=39.5,l1=len-.6; // landing from l0 to l1
     // old timber piles and beams, a few concrete planks left
-    for(let u=1.2;u<len;u+=4.35)for(let v=1.2;v<DEEP;v+=2.9){k.cyl(u,sea-3,v,.24,GY+2.5,pick(['#4a4037','#3f372f','#564a3e']),.21,8);}
-    for(let u=1.2;u<len;u+=4.35)k.box(u,-.78,DEEP/2,.42,.42,DEEP-.4,'#54483c');
+    for(let u=1.2;u<len;u+=4.35)for(let v=1.2;v<DEEP;v+=2.9){const c=pick(['#4a4037','#3f372f','#564a3e']);k.cyl(u,sea-3,v,.24,u>l0-.4&&v<6?GY+1.7:GY+2.5,c,.21,8);}
+    for(let u=1.2;u<len;u+=4.35){const v=u>l0-.4?6.1:.2;k.box(u,-.78,(v+DEEP-.2)/2,.42,.42,DEEP-.2-v,'#54483c');} // they stop short of the landing, which is lower
     for(let v=(1.1);v<DEEP;v+=1.05){const s=v<6.6?[.4,l0-.6]:[.4,len-.4];k.box((s[0]+s[1])/2,-.38,v,s[1]-s[0],.3,.26,pick(['#5d5145','#4c4238','#695c4e']));}
     for(const[u,v]of[[9,5],[10.6,5],[24,9],[25.6,9],[27.2,9],[33,13],[58,14],[59.6,14],[61.2,14],[62.8,14],[64.4,14]])k.box(u,-.08,v,1.35,.16,6.2,'#b9b6aa');
     // fender piles on the face
@@ -34,9 +34,9 @@ export function makeFerryPort({THREE,K,GY,scene,add,lamp,anim}){
     const y=-.95;k.box((l0+l1)/2,y-.35,3.1,l1-l0,.4,5.4,'#bdb7a8');k.box((l0+l1)/2,y+.02,.65,l1-l0,.05,.25,'#e3b92c');for(let u=l0+1;u<l1;u+=3.6)for(const v of[.9,5.4])k.cyl(u,sea-3,v,.26,GY+1.8,'#8d8a80',.26,8);
     const rx=l1-1,rl=17;k.beam([rx,.02,4.9],[rx-rl,y+.08,4.9],1.7,'#7fa2b4',.12);for(const v of[4.05,5.75])for(const h of[.55,1.05])k.beam([rx,h,v],[rx-rl,y+h,v],.07,'#cfe0e8');for(let i=0;i<=9;i++)for(const v of[4.05,5.75])k.box(rx-rl*i/9,y*i/9,v,.07,1.05,.07,'#cfe0e8');
     k.box((l0+rx-rl)/2,y+.05,5.6,rx-rl-l0,1.15,.1,'#3d86b4');k.box((l0+l1)/2,.0,5.95,l1-l0,1.5,.06,'#8fb7cb');for(let u=l0;u<l1;u+=2.4)k.box(u,-.3,5.98,.08,1.9,.08,'#dfe7ea');rail(k,[l0+.2,y,.8],[l0+.2,y,5.4]);
-    for(const u of[l0+5,l0+15,l0+25])k.cyl(u,y,1.1,.17,.5,'#d2a024',.2,10);for(let u=l0+2;u<l1;u+=4.6){k.cyl(u,sea-.4,.12,.34,1.5,'#16191b',.34,10);}
+    for(const u of[l0+5,l0+11.5,l0+26.5])k.cyl(u,y,1.1,.17,.5,'#d2a024',.2,10);for(let u=l0+2;u<l1;u+=4.6){k.cyl(u,sea-.4,.12,.34,1.5,'#16191b',.34,10);}
     // two boarding gangways, yellow edges
-    for(const u of[l0+9,l0+20]){k.beam([u,y+.1,2.4],[u,y+.75,-.55],1.25,'#c9d0d3',.1);for(const e of[-.6,.6])k.beam([u+e,y+1.05,2.4],[u+e,y+1.7,-.55],.06,'#e3b92c');}
+    for(const u of[l0+15,l0+22]){k.beam([u,y+.1,2.4],[u,.16,-1.1],1.25,'#c9d0d3',.1);for(const e of[-.6,.6])k.beam([u+e,y+1.05,2.4],[u+e,1.12,-1.1],.06,'#e3b92c');}
     const s=sign("O'CONNOR LANDING",9,.8,'#ffffff',{bg:'#1f4f7a'});s.position.set(l0+8,.75,5.9);s.rotation.y=Math.PI;g.add(s);
     // builder's compound: dirt strip, shade-cloth fence, huts, container, excavator, old timbers, water-filled barriers
     const fence=(a,c)=>{const l=Math.hypot(c[0]-a[0],c[1]-a[1]),n=Math.round(l/2.4);k.beam([a[0],1.05,a[1]],[c[0],1.05,c[1]],.05,'#3f7f86',1.75);for(let i=0;i<=n;i++)k.box(a[0]+(c[0]-a[0])*i/n,0,a[1]+(c[1]-a[1])*i/n,.06,2.05,.06,'#c7cdd0');};
@@ -50,14 +50,14 @@ export function makeFerryPort({THREE,K,GY,scene,add,lamp,anim}){
     flat(p0,p1,7.2,17.4,'#9d5f4a',.08);flat(p0,p1+66,.4,7,'#c3b394',.07);flat(p0,p0+1.2,7.4,17.2,'#d8d2c4',.1);
     for(let i=0;i<5;i++)rail(k,[p0+3,.04,8.2+i*1.7],[p0+19-(i%2)*1.4,.04,8.2+i*1.7],'#aeb7bb',1);
     for(const[u,v]of[[p0+22,9],[p0+22,10.6],[p0+22,12.2],[p0+24.2,9],[p0+24.2,10.6]]){k.box(u,.35,v,1.7,.1,1.2,'#4b545a');for(const e of[-.8,.8])k.box(u+e,.35,v,.06,1.4,1.2,'#5f8fb0');k.box(u,.45,v,1.4,.35+rnd()*.7,1,pick(['#3b6ea5','#444b52','#b5473a','#6f8f5a']));}
-    umb(k,p0+5.5,5.4,'#2f78c4');umb(k,p0+24,5.8,'#d3222a');flag(k,p0+1.6,3,'#2f78c4');flag(k,p0+30,3,'#d3222a');flag(k,p0+32,3,'#d3222a');for(let i=0;i<7;i++)cone(k,p0+2+i*3.4,6.8);
+    umb(k,p0+5.5,5.4,'#2f78c4');umb(k,p0+24,5.8,'#d3222a');flag(k,p0+1.6,3,'#2f78c4');flag(k,p0+30,3,'#d3222a');flag(k,p0+32,3,'#d3222a');for(let i=0;i<5;i++)cone(k,p0+4+i*3.4,6.8);
     const s2=sign('FERRY BOARDING',5.2,.75,'#ffffff',{bg:'#1c6f7c',side:THREE.DoubleSide});s2.position.set(p0+11,2.6,17.3);s2.rotation.y=Math.PI;g.add(s2);for(const e of[-2.4,2.4])k.box(p0+11+e,0,17.35,.1,2.9,.1,'#dfe4e6');
     // light poles
     for(const[u,v]of[[p0+1,6.6],[p0+16,6.6],[p0+34,5.6],[p0+58,5.2],[p0+82,5]]){k.cyl(u,0,v,.1,6.5,'#8b9498',.07,8).box(u,6.4,v-.6,.35,.14,1.4,'#8b9498');L(u,6.3,v-1.1,7,'warm',.9);}for(const u of[l0+4,l0+18,l0+31])L(u,.6,5.8,4.5,'white',.8);
     g.add(k.mesh(),gl.mesh(glass));});
 
   /* ---------- C Shed berths: gangway stairs and rails on the wharf ---------- */
-  for(const id of['C1','C2']){const x=FBERTH[id].x,w=wharfAt(x);frame(x,w.y,w.b,(g,L)=>{const k=new Kit();for(const u of[-3,7]){k.beam([u,.12,3.2],[u,.5,-1.2],1.3,'#c9d0d3',.1);for(const e of[-.62,.62]){k.beam([u+e,1.1,3.2],[u+e,1.5,-1.2],.06,'#e3b92c');k.box(u+e,.1,3.1,.07,1,.07,'#e3b92c');}rail(k,[u-1.6,.05,3.4],[u-1.6,.05,6.2]);rail(k,[u+1.6,.05,3.4],[u+1.6,.05,6.2]);}k.box(12.5,.08,4,2.2,.9,1.2,'#5f8fb0');for(const u of[-14,14])k.cyl(u,.05,1.2,.32,.55,'#d2a024',.42,10);g.add(k.mesh());});}
+  for(const id of['C1','C2','C3']){const x=FBERTH[id].x,w=wharfAt(x);frame(x,w.y,w.b,(g,L)=>{const k=new Kit();for(const u of[-3,7]){k.beam([u,.12,3.2],[u,.5,-1.2],1.3,'#c9d0d3',.1);for(const e of[-.62,.62]){k.beam([u+e,1.1,3.2],[u+e,1.5,-1.2],.06,'#e3b92c');k.box(u+e,.1,3.1,.07,1,.07,'#e3b92c');}rail(k,[u-1.6,.05,3.4],[u-1.6,.05,6.2]);rail(k,[u+1.6,.05,3.4],[u+1.6,.05,6.2]);}k.box(12.5,.08,4,2.2,.9,1.2,'#5f8fb0');for(const u of[-14,14])k.cyl(u,.05,1.2,.32,.55,'#d2a024',.42,10);g.add(k.mesh());});}
 
   /* ---------- road closure: orange barriers either end of the closed length of Victoria Quay Road ---------- */
   for(const[x,z,a]of[[-196,365.2,.1],[-81,379.2,.1]])frame(x,z,a+Math.PI/2,g=>{const k=new Kit();for(let i=-1;i<=1;i++){k.box(i*2.05,0,0,1.95,.45,.6,'#ef7a22').box(i*2.05,.45,0,1.95,.5,.34,'#ef7a22');}const s=sign('ROAD CLOSED',2.6,.7,'#1b1b1b',{bg:'#f2b72c',side:THREE.DoubleSide});s.position.set(0,1.5,0);k.box(-1.1,.9,0,.07,1,.07,'#8b9498').box(1.1,.9,0,.07,1,.07,'#8b9498');g.add(k.mesh(),s);});
@@ -96,9 +96,5 @@ export function makeFerryPort({THREE,K,GY,scene,add,lamp,anim}){
     k.box(-46,sea+.35,-5.5,5.5,.7,9.5,'#c9ccc8');for(const z of[-2,-9])k.cyl(-48.9,sea-4,z,.22,GY+5.4,'#6d675c',.22,8);k.beam([-46,-.1,2.6],[-46,sea+1.1,-1.4],1.2,'#aab1b3',.12);
     for(let x=x0+4;x<x1;x+=8)L(x,3,z0+1.6,5.5,'warm',1);L(x1+1,3,z0+8,5,'warm',.9);g.add(k.mesh(),gl.mesh(glass));});
 
-  /* ---------- people waiting: the queue builds in the half hour before a sailing ---------- */
-  const spots={B:[],N:[]};{const w=X0;for(let i=0;i<110;i++){const r=i%5,u=78+1.6+3.6+((i/5)|0)*.72+rnd()*.25;spots.B.push(at(u,9+r*1.7+rnd()*.5));}for(let i=0;i<70;i++){const x=-1.7+rnd()*3.2,n=1+i*.42+rnd();spots.N.push(npXY(x,n));}}
-  const gm=K.merge([K.tint(new THREE.CylinderGeometry(.2,.24,1.35,7).translate(0,.72,0),'#ffffff'),K.tint(new THREE.SphereGeometry(.15,8,6).translate(0,1.55,0),'#d8b498')].map(q=>K.strip(q))),mk=l=>{const m=K.inst(gm,vc,l.map(p=>({x:p[0],y:GY+.12,z:p[1],a:rnd()*6,sy:.88+rnd()*.2,c:pick(['#2f6fa8','#c7483c','#f0ece0','#3d4a57','#d9a43b','#5e8f6c','#ffffff','#b96f8d','#6fb0c9'])})));m.frustumCulled=false;add(m);return m;};
-  const crowd={B:mk(spots.B),N:mk(spots.N)};let next=0;
-  anim.push(t=>{if(t<next)return;next=t+1;const now=ferryNow(),ev=ferryDay(serviceDay(now)).events;for(const l of['B','N']){let q=0;ev.forEach(e=>{if(!e.dep||e.l!==l)return;const m=(e.t-now)/6e4;if(m>.5&&m<32)q+=(1-m/32)*(l==='B'?62:60)*(m<4?(m-.5)/3.5:1);});crowd[l].count=Math.min(spots[l].length,Math.round(q));}});
+  // the passengers themselves are in ferryfolk.js
 }

@@ -45,6 +45,7 @@ function tick(){
   ferries.forEach((f,i)=>{if(!f.vis){seen.delete('f'+i);return;}const t=track('f'+i,f.x,f.y),r=cl(t.v/14,0,1);put('f'+i,'ferry',f.x,f.y,3,.22+.78*r,.72+.45*r);if(!t.fresh&&t.st==='berthed'&&f.state==='under way')hit('hornFerry',f.x,f.y,9,f.len>34?1:1.12);t.st=f.state;});
   tugs.forEach((k,i)=>{const t=track('t'+i,k.x,k.y),r=cl(t.v/22,0,1),work=k.ph==='round'||k.ph==='draw'||k.ph==='tow';put('t'+i,'tug',k.x,k.y,4,k.ph==='home'?.16:Math.max(.45+.55*r,work?.9:0),work?1.12:.75+.45*r);});
   boats.forEach((b,i)=>{const t=track('b'+i,b.x,b.y),r=cl(t.v/30,0,1);put('b'+i,'launch',b.x,b.y,2,.3+.7*r,.75+.6*r);});
+  CRAFT.forEach(c=>{if(c.delay>0)return;c.sid=c.sid||'w'+Math.random();const r=cl(c.v/15,0,1);put(c.sid,'launch',c.x,c.y,1,c.v<.2?.12:.3+.6*r,(c.kind==='irb'?1.15:1.35)+.75*r);}); // small two-stroke outboard, and the higher note of a jet ski
 
   AIR.forEach((a,i)=>{const p=a.spool===undefined?1:a.spool;if(a.heli)put('h'+a.id,'heli',a.x,a.y,a.z+3,p*(a.state==='pad'?.55:a.type==='rescue'?1:.75),(a.type==='rescue'?1:.76)*(.45+.55*p));else put('h'+a.id,'prop',a.x,a.y,a.z+2,1,a.type==='low'?1.08:1);});
 
@@ -69,11 +70,13 @@ function tick(){
     const d=Math.hypot(lead.x-X.x,lead.y-X.y),toward=q.dir==='out'?lead.x<X.x:lead.x>X.x;if(!t.fresh&&((t.d>190&&d<=190&&toward)||(t.stop&&!q.stop)))hit('hornTrain',lead.x,lead.y,(lead.h||0)+3); // for the crossing, and on leaving Fremantle
     t.d=d;t.stop=q.stop;});
   put('x','bell',X.x,X.y,3,shut?1:0,1);
-  if(train&&FREIGHT){const L=[];for(let i=0;i<train.n;i++){const s=train.x-i*19.5;if(s<0||s>FREIGHT.len)continue;const q=routeXY(FREIGHT,s);L.push({x:q[0],y:q[1],i,s});}
-    const id='g'+idOf(train);let t=seen.get(id);if(!t)seen.set(id,t={x0:train.x});t.t=stamp;
-    if(L.length){const c=near(L);put(id,'wheels',c.x,c.y,1.5,YARDX.some(k=>L.some(w=>Math.abs(w.s-k)<12))?1.4:1.1,1.02);if(L[0].i===0)put(id,'loco',L[0].x,L[0].y,3,1,1.12);
-      if(YARDX.some(k=>t.x0<k-70&&train.x>=k-70&&train.x<k))hit('hornFreight',L[0].x,L[0].y,4);}
-    t.x0=train.x;}
+  // the container train: engine, wheels, a horn before each group of crossings, and bells while a crossing is shut
+  FREIGHT.XG.forEach((g,i)=>{if(g.shut)put('fx'+i,'bell',g.x,g.y,3,1,1);});
+  {const o=frNow;if(o&&o.cars.length){const id='g'+o.v.id+o.phase,lo=o.cars[0].k==='loco'?o.cars[0]:null,r=cl(o.speed/11,0,1);let t=seen.get(id);if(!t)seen.set(id,t={s:null});t.t=stamp;
+    if(lo){const run=o.moving||o.shunt;put(id,'loco',lo.x,lo.y,lo.h+3,run?.75+.25*r:.45,run?.95+.25*r:.8);}
+    if(o.moving){const c=near(o.cars);put(id,'wheels',c.x,c.y,c.h+1.5,FREIGHT.XG.some(g=>g.on&&Math.hypot(g.x-c.x,g.y-c.y)<30)?1.4:.5+.6*r,.5+.55*r);
+      const s=o.dir>0?o.hi:o.lo;if(lo&&t.s!==null&&Math.abs(s-t.s)<60&&HORN.some(k=>{const m=k-o.dir*170;return(t.s-m)*(s-m)<=0&&t.s!==s;}))hit('hornFreight',lo.x,lo.y,lo.h+4);t.s=s;}}
+   if(o)o.stackers.forEach((s,i)=>{if(!s.busy)return;put('rs'+i,'straddle',s.x,s.y,2,.8,1);const t=seen.get('q'+i)||{};if(t.box&&!s.box)hit('clunk',s.x,s.y,3,.95+R()*.2,.8);seen.set('q'+i,{box:!!s.box,t:stamp});});}
 
   // a straddle carrier that has gone has just put its box down
   seen.forEach((s,k)=>{if(s.t===stamp)return;if(k[0]==='m'&&stamp-s.t<1)hit('clunk',s.x,s.y,5,.95+R()*.2,.8);if(k[0]==='m'||stamp-s.t>6)seen.delete(k);});
@@ -87,7 +90,7 @@ function tick(){
     go(.16,(x,y)=>hit('bang',x,y,8,.85+R()*.35,.5+R()*.5));go(.7,(x,y)=>hit('clunk',x,y,8,.8+R()*.5,.3+R()*.5));go(.5,(x,y)=>hit('rods',x,y,14,.85+R()*.4,.5+R()*.5));if(N)go(.12,(x,y)=>hit('toot',x,QN-30-R()*110,3,.85+R()*.4));
     if(box){if(now>(r.st||0)&&R()<.06*lv*dt){r.st=now+5+R()*6;r.sx=b.x+(R()-.5)*120;}if(now<r.st&&r.sx!==undefined&&lv>.1)put('w'+i,'siren',r.sx,QN-12,5,1,1);}});
   cranes.forEach((c,i)=>{if(c.raise>.13&&c.raise<.95&&c.b.ship)put('u'+i,'siren',c.cx,QN-12,20,1,.94);}); // booms going up or down
-  if(env.day>.3&&R()<.09*dt){const x=ear.x+(R()-.5)*160,y=ear.y+(R()-.5)*160;if(ear.h<160&&Math.abs(y-138)<330&&x>-1300&&x<1500)hit('gull',x,y,25,.9+R()*.25);} // gulls round the harbour by day
+  if(env.day>.3&&R()<.16*dt){const G=WILD.birds.filter(b=>b.sp==='gull'&&b.st!=='sit'&&Math.hypot(b.x-ear.x,b.y-ear.y,b.z-ear.h)<420);if(G.length){const b=G[Math.floor(R()*G.length)];hit('gull',b.x,b.y,b.z,.9+R()*.25);}} // the gulls on screen do the crying
 
   // the loudest get the voices
   C.sort((a,b)=>b.g-a.g);const n={},keep=new Set();for(const q of C){if(keep.size>=VOICES)break;n[q.k]=(n[q.k]||0)+1;if(CAP[q.k]&&n[q.k]>CAP[q.k])continue;let v=voices.get(q.id);
@@ -96,7 +99,7 @@ function tick(){
   voices.forEach((v,k)=>{if(keep.has(k))return;v.g.gain.setTargetAtTime(0,now,.12);v.s.stop(now+.8);voices.delete(k);});
   FP.ticks++;
 }
-const YARDX=FREIGHT?[[384,-439],[1202,-433]].map(p=>railNear(FREIGHT,p[0],p[1])):[]; // where the freight line crosses the yard roads
+const HORN=[FREIGHT.XG[0],FREIGHT.XG[2],FREIGHT.XG[4],FREIGHT.XG[6],FREIGHT.XG[7]].map(g=>g.s); // where the freight train sounds its horn: Tydeman Road, Peter Hughes Drive, the West End, the fishing boat harbour and Marine Terrace
 
 /* ---------- the button ---------- */
 const FP=window.FPSFX={voices,log:[],ticks:0,bufs,ear,get rush(){return rush;},get on(){return on;},get ac(){return ac;},get out(){return out;}};

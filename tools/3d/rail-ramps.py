@@ -1,10 +1,10 @@
-"""Removes ground-level rails, sleepers and ballast from 3d/data/harbour.json where the railway climbs to the river bridge (the ramps are built in 3d/railway.js).
+"""Removes ground-level rails, sleepers and ballast from 3d/data/harbour.json where the railway climbs to the river bridge or down again on the freight line (the ramps are built in 3d/railway.js).
 Run after prep.py. Safe to run again. Needs shapely and node."""
 import json,os,subprocess
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..');F=R+'/3d/data/harbour.json'
-js="const fs=require('fs');const T=new Function(fs.readFileSync('geo.js','utf8')+';'+fs.readFileSync('trains.js','utf8')+';return TRAINS')();console.log(JSON.stringify(T.ramps().map(S=>S.filter(s=>s.h>.05).map(s=>[s.L,s.R]))))"
+js="const fs=require('fs');const T=new Function(fs.readFileSync('geo.js','utf8')+';'+fs.readFileSync('trains.js','utf8')+';'+fs.readFileSync('freight.js','utf8')+';return[...TRAINS.ramps(),...FREIGHT.ramps()]')();console.log(JSON.stringify(T.map(S=>S.filter(s=>s.h>.05).map(s=>[s.L,s.R]))))"
 cor=[]
 for S in json.loads(subprocess.check_output(['node','-e',js],cwd=R)):
     for a,b in zip(S,S[1:]):cor.append(Polygon([a[0],b[0],b[1],a[1]]).buffer(.05))

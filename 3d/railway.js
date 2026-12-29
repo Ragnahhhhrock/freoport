@@ -23,7 +23,7 @@ export function makeRailway({THREE,K,GY,scene,lampAt}){
       k.box(8.6,1.45,s*(W+.02),1.1,.09,.02,green);}                                                                // operator's name strip
     // underframe, bogies on 17 m centres with 2.5 m wheelbase
     for(const[x,l,c]of[[-3.6,3,'#4a4f52'],[0,3.2,'#3c4144'],[3.6,2.6,'#515658']])k.box(x,.38,0,l,.56,2.3,c);
-    for(const b of[-8.5,8.5]){k.box(b,.42,0,3.2,.34,1.9,'#3a3532');for(const s of[-1,1]){k.box(b,.5,s*.98,3.4,.26,.16,'#4b433e').cyl(b,.6,s*.9,.26,.3,'#24282a');for(const e of[-1.25,1.25])wheel(k,b+e,s*.6);}}
+    for(const b of[-8.5,8.5])k.steer(b,0,b>0?1:0,b>0?0:1,()=>{k.box(b,.42,0,3.2,.34,1.9,'#3a3532');for(const s of[-1,1]){k.box(b,.5,s*.98,3.4,.26,.16,'#4b433e').cyl(b,.6,s*.9,.26,.3,'#24282a');for(const e of[-1.25,1.25])wheel(k,b+e,s*.6);}});
     // roof: air conditioners, and the pantograph on motor cars that carry one
     for(const x of B?[-4.2,4.2]:[-6.4,5.4]){k.box(x,3.62,0,3.5,.3,1.7,B?'#6b7376':'#8f9698').box(x,3.92,0,2.6,.05,1.2,'#454c4f');}
     if(o.panto){const x=B?-9.2:-1.2;k.box(x,3.66,0,2.2,.12,1.5,'#5b6265');for(const s of[-1,1])for(const e of[-.8,.8])k.cyl(x+e,3.76,s*.6,.07,.24,'#7a4a34',.05,8);
@@ -57,17 +57,19 @@ export function makeRailway({THREE,K,GY,scene,lampAt}){
   /* ---------- fixed railway ---------- */
   const k=new Kit(),P2=(p,y)=>[p[0],y,p[1]],lamps=[];
   // ramps between the ground and the river bridge: walled embankment, with girder spans where a road passes underneath
-  TR.ramps().forEach(S=>{const y=s=>RY+s.h-.14;
+  // no railing where the passenger and freight tracks run into each other
+  const FR=FREIGHT,off=(R,p)=>{const q=TR.at(R,TR.near(R,p[0],p[1]));return Math.hypot(q[0]-p[0],q[1]-p[1]);};
+  [...TR.ramps(),...FR.ramps()].forEach(S=>{const lap=S[0].one,y=s=>RY+s.h-(lap?.16:.14),free=p=>lap?off(TR.up,p)>2.3&&off(TR.down,p)>2.3:FR.dist(p[0],p[1])>2.3;
     for(let i=0;i<S.length-1;i++){const a=S[i],b=S[i+1];if(a.h<.05&&b.h<.05)continue;const op=a.open&&b.open,bot=op?(s=>y(s)-1.15):(()=>GY-.3);
       k.skin([P2(a.L,y(a)),P2(b.L,y(b))],[P2(a.R,y(a)),P2(b.R,y(b))],'#8a7f70');
-      for(const e of['L','R']){k.skin([P2(a[e],y(a)+.1),P2(b[e],y(b)+.1)],[P2(a[e],bot(a)),P2(b[e],bot(b))],op?'#3f6f93':(i>>1)%2?'#b8ad95':'#b2a78f');if(op||a.h>2.2)k.beam(P2(a[e],y(a)+1.15),P2(b[e],y(b)+1.15),.07,'#a4acae');if(op||a.h>2.2)k.beam(P2(a[e],y(a)),P2(a[e],y(a)+1.15),.06,'#a4acae');}
+      for(const e of['L','R']){k.skin([P2(a[e],y(a)+.1),P2(b[e],y(b)+.1)],[P2(a[e],bot(a)),P2(b[e],bot(b))],op?'#3f6f93':(i>>1)%2?'#b8ad95':'#b2a78f');const fr=(op||a.h>2.2)&&free(a[e])&&free(b[e]);if(fr)k.beam(P2(a[e],y(a)+1.15),P2(b[e],y(b)+1.15),.07,'#a4acae');if(fr)k.beam(P2(a[e],y(a)),P2(a[e],y(a)+1.15),.06,'#a4acae');}
       if(op)k.skin([P2(a.L,bot(a)),P2(b.L,bot(b))],[P2(a.R,bot(a)),P2(b.R,bot(b))],'#33566f');
       if(!op&&(a.open!==b.open||(i&&S[i-1].open&&a.open)||(S[i+2]&&S[i+2].open&&b.open))){for(const c of[a,b])if(c.open)k.face([P2(c.L,GY-.3),P2(c.R,GY-.3),P2(c.R,y(c)),P2(c.L,y(c))],'#a39c8b');}
-      for(const e of['q','w']){const dx=b[e][0]-a[e][0],dz=b[e][1]-a[e][1],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l,o=(p,v,h)=>[p[0]+nx*v,h,p[1]+nz*v];
+      for(const e of lap?['q']:['q','w']){const dx=b[e][0]-a[e][0],dz=b[e][1]-a[e][1],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l,o=(p,v,h)=>[p[0]+nx*v,h,p[1]+nz*v];
         k.skin([o(a[e],-1.3,y(a)+.03),o(b[e],-1.3,y(b)+.03)],[o(a[e],1.3,y(a)+.03),o(b[e],1.3,y(b)+.03)],'#6d6054');for(const v of[-.6,.6])k.beam(o(a[e],v,y(a)+.08),o(b[e],v,y(b)+.08),.11,'#b9b1a5');}}});
   // overhead wiring: masts about every 50 m on the outside of both tracks, with contact and catenary wires
   {const R=TR.up,D=TR.down,wire='#2d3134',mast='#8d9598';let prev=null;const u0=30,skip=u=>u>TR.uS-4&&u<TR.uN+4;
-    for(let u=u0;u<R.len-4;u+=48){const q=TR.pose(R,u),nd=TR.near(D,q.x,q.y),w=TR.pose(D,nd),nx=-Math.sin(q.a),ny=Math.cos(q.a),v=(w.x-q.x)*nx+(w.y-q.y)*ny,one=v<1.5,hq=RY+q.h,put=(d,e)=>{const x=q.x+nx*d,z=q.y+ny*d;if(TR.roadGap(x,z)<1||inBld(x,z))return null;k.beam([x,q.h>.4&&!one?hq-.6:GY,z],[x,hq+7.4,z],.26,mast);return[x,z];};
+    for(let u=u0;u<R.len-4;u+=48){const q=TR.pose(R,u),nd=TR.near(D,q.x,q.y),w=TR.pose(D,nd),nx=-Math.sin(q.a),ny=Math.cos(q.a),v=(w.x-q.x)*nx+(w.y-q.y)*ny,one=v<1.5,hq=RY+q.h,put=(d,e)=>{const x=q.x+nx*d,z=q.y+ny*d;if(TR.roadGap(x,z)<1||inBld(x,z)||FR.dist(x,z)<2.4)return null;k.beam([x,q.h>.4&&!one?hq-.6:GY,z],[x,hq+7.4,z],.26,mast);return[x,z];};
       const inPlat=q.x<366;if(!skip(u)){const a=put(-2.75,1),b=one?null:put(v+2.75,1);
         const arm=(m,t)=>{if(m)k.beam([m[0],hq+6.3,m[1]],[t[0],hq+6.3,t[1]],.09,mast).beam([m[0],hq+7.2,m[1]],[t[0],hq+6.35,t[1]],.05,mast);};const tq=[q.x,q.y],tw=[w.x,w.y];arm(a||b,tq);if(!one)arm(b||a,tw);}
       const cur={u,tq:[q.x,hq+5.72,q.y],tw:[w.x,RY+w.h+5.72,w.y],one};
@@ -77,9 +79,21 @@ export function makeRailway({THREE,K,GY,scene,lampAt}){
       cur.nd=nd;prev=cur;}}
   // platforms: red brick paving, cream tactile strip and a yellow line, 1.1 m above the rail
   const PY=RY+1.08,slab=(p,edge)=>{const g=new THREE.ExtrudeGeometry(K.shapeOf([p.flat()]),{depth:PY-GY+.2,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,GY-.2,0);k.add(g,'#a5655a');edge.forEach(([a,b,s])=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l*s,nz=(b[0]-a[0])/l*s,o=(q,d)=>[q[0]+nx*d,PY+.02,q[1]+nz*d];k.skin([o(a,.05),o(b,.05)],[o(a,.35),o(b,.35)],'#d9d4c6');k.skin([o(a,.75),o(b,.75)],[o(a,.9),o(b,.9)],'#e3b423');k.skin([o(a,.9),o(b,.9)],[o(a,1.5),o(b,1.5)],'#ddd2b4');});};
-  const F0=513.62;slab([[122,F0],[361,F0],[361,519.3],[231.4,519.3],[231.4,516.5],[122,516.5]],[[[122,F0],[361,F0],1]]);
+  // the edge follows the track, which drifts 0.7 m towards the Perth end, so trains clear it by the same gap all the way
+  const FE=[122,200,240,280,320,361].map(x=>[x,RIDERS.FY(x)+1.62]);slab([...FE,[361,519.3],[230.5,519.3],[230.5,517.2],[122,517.2]],FE.slice(1).map((q,i)=>[FE[i],q,1]));
+  // doorways from the platform into the station building
+  for(const[x,z]of[[194,525.66],[134.4,526.96]])k.box(x,PY,z,3.5,3,.06,'#d9c9a6').box(x,PY,z-.05,3,2.75,.06,'#1f1c19');
   const NP=(()=>{const a=[],b=[];for(let d=-50;d<=50;d+=10){const q=TR.pose(TR.up,TR.info.nfU+d),nx=-Math.sin(q.a),ny=Math.cos(q.a),w=TR.at(TR.down,TR.near(TR.down,q.x,q.y)),v=(w[0]-q.x)*nx+(w[1]-q.y)*ny;a.push([q.x+nx*1.62,q.y+ny*1.62]);b.push([q.x+nx*(v-1.62),q.y+ny*(v-1.62)]);}return{a,b};})();
   slab([...NP.a,...NP.b.slice().reverse()],[]);for(let i=0;i<10;i++){for(const[L,s]of[[NP.a,1],[NP.b,-1]]){const a=L[i],b=L[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l*s,nz=(b[0]-a[0])/l*s,o=(q,d)=>[q[0]+nx*d,PY+.02,q[1]+nz*d];k.skin([o(a,.05),o(b,.05)],[o(a,.35),o(b,.35)],'#d9d4c6');k.skin([o(a,.75),o(b,.75)],[o(a,.9),o(b,.9)],'#e3b423');k.skin([o(a,.9),o(b,.9)],[o(a,1.5),o(b,1.5)],'#ddd2b4');}}
+  // North Fremantle: a ramp off the Fremantle end of the platform, then a pedestrian crossing over the track from Perth
+  {const Rn=RIDERS,X=Rn.NX,c=(d,o)=>Rn.nf(d,Rn.wid(d)/2+o),g=GY+.17,at=(p,y)=>[p[0],y,p[1]],e=X.end+.1,w=X.w0,p=(d,v,y)=>at(Rn.nf(d,v),y);
+    k.skin([at(c(e,-1.35),PY),at(c(X.foot,-1.35),g)],[at(c(e,1.35),PY),at(c(X.foot,1.35),g)],'#b5aa9a');
+    for(const s of[-1.35,1.35]){k.skin([at(c(e,s),PY),at(c(X.foot,s),g)],[at(c(e,s),GY-.2),at(c(X.foot,s),GY-.2)],'#9c9284').beam(at(c(e,s),PY+1),at(c(X.foot,s),g+1),.06,'#a4acae');for(let i=0;i<=4;i++){const d=e+(X.foot-e)*i/4,y=PY+(g-PY)*i/4;k.beam(at(c(d,s),y),at(c(d,s),y+1),.06,'#a4acae');}}
+    const h=1.35,path=(v0,v1,y,col,q=h)=>k.skin([p(X.d-q,v0,y),p(X.d-q,v1,y)],[p(X.d+q,v0,y),p(X.d+q,v1,y)],col),m=w/2;
+    k.skin([p(X.foot+.1,m-1.35,g-.01),p(X.d-h,m-1.35,g-.01)],[p(X.foot+.1,m+1.35,g-.01),p(X.d-h,m+1.35,g-.01)],'#b5aa9a');path(m+1.3,w-1.7,g-.01,'#b5aa9a');path(w+1.7,w+8,g-.01,'#b5aa9a');
+    {const b=new Kit();for(const[v0,v1]of[[w-1.75,w-.84],[w-.58,w+.58],[w+.84,w+1.75]])b.skin([p(X.d-h,v0,GY+.33),p(X.d-h,v1,GY+.33)],[p(X.d+h,v0,GY+.33),p(X.d+h,v1,GY+.33)],'#8d877c');const bm=b.mesh(M('#fff',{vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-14,polygonOffsetUnits:-42}));bm.castShadow=false;bm.renderOrder=11;scene.add(bm);} // rubber panels between and beside the rails
+    path(w-2.3,w-1.75,g+.02,'#e3b423');path(w+1.75,w+2.3,g+.02,'#e3b423');
+    for(const v of[w-2.1,w+2.1])for(const s of[-1,1]){const q=Rn.nf(X.d+s*1.65,v);k.cyl(q[0],GY,q[1],.05,1.15,'#e3b423');}lamps.push([...at(Rn.nf(X.d-1.7,w+2.6),PY+3),6]);{const q=Rn.nf(X.d-1.7,w+2.6);k.beam([q[0],GY,q[1]],[q[0],PY+3.1,q[1]],.1,'#6b7478');}}
   const mid=i=>[(NP.a[i][0]+NP.b[i][0])/2,(NP.a[i][1]+NP.b[i][1])/2],ang=Math.atan2(mid(9)[1]-mid(1)[1],mid(9)[0]-mid(1)[0]);
   // shelter, seats, lights and name boards
   const shelter=(x,z,a,L,w)=>{const c=Math.cos(a),s=Math.sin(a),o=(u,v,y)=>[x+c*u-s*v,y,z+s*u+c*v];k.box(x,PY+3,z,L,.16,w,'#d6dadb',-a);for(let u=-L/2+1;u<=L/2-1+.01;u+=(L-2)/3)k.beam(o(u,0,PY),o(u,0,PY+3),.16,'#5f686c');k.box(x,PY+.1,z,L*.5,2,.06,'#a9b9bf',-a);for(const u of[-L/4,L/4]){const q=o(u,.7,0);k.box(q[0],PY+.42,q[2],2,.08,.45,'#2f7a58',-a);}lamps.push([...o(0,0,PY+2.8),8]);};
@@ -91,12 +105,20 @@ export function makeRailway({THREE,K,GY,scene,lampAt}){
   board('Fremantle',300,517.6,0,3.4);board('North Fremantle',...mid(2),ang,4.6);board('North Fremantle',...mid(8),ang,4.6);
   {const m=k.mesh(M('#fff',{vertexColors:true,roughness:.82,side:THREE.DoubleSide}));scene.add(m);}
   lamps.forEach(l=>lampAt(l[0],l[1],l[2],l[3],'white',.85));
-  /* ---------- level crossing on Peter Hughes Drive: flashing lights and half booms ---------- */
-  const booms=[];{const X=TR.XC,rd=GEO.road.filter(r=>r[0]===2).map(r=>r[1]);let best=[0,1],bd=1e9;rd.forEach(f=>{for(let j=2;j<f.length;j+=2){const ax=f[j-2],ay=f[j-1],dx=f[j]-ax,dy=f[j+1]-ay,l=Math.hypot(dx,dy)||1,t=Math.max(0,Math.min(1,((X.x-ax)*dx+(X.y-ay)*dy)/(l*l))),d=Math.hypot(X.x-ax-dx*t,X.y-ay-dy*t);if(d<bd){bd=d;best=[dx/l,dy/l];}}});
-    const[ex,ey]=best;for(const s of[-1,1]){const hx=ex*s,hy=ey*s,x=X.x-hx*10.5+hy*4.3,z=X.y-hy*10.5-hx*4.3,pk=new Kit();pk.box(0,0,0,.5,1.1,.5,'#d5d9da').cyl(0,0,0,.09,3.4,'#cfd4d5').box(0,2.35,0,.12,.42,1.1,'#15191b').box(0,3.1,0,.06,.24,1.3,'#f2f2ee');const g=new THREE.Group();g.add(pk.mesh());
-      const ak=new Kit();for(let i=0;i<5;i++)ak.box(0,-.07,.5+i*.72,.09,.14,.72,i%2?'#f4f4f0':'#cf2b2b');ak.box(0,-.2,-.6,.3,.4,.6,'#7a8286');const arm=new THREE.Group();arm.position.y=1.15;arm.add(ak.mesh());g.add(arm);
-      g.position.set(x,GY+.15,z);g.rotation.y=Math.atan2(-hy,hx);                                               // +z of the post points across the approach lane
-      const v=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),g.rotation.y);if(v.x*(-hy)*-1+v.z*hx*-1<0)g.rotation.y+=0;const toRoad=(X.x-hx*10.5-x)*v.x+(X.y-hy*10.5-z)*v.z;if(toRoad<0)arm.rotation.y=Math.PI;const red=new THREE.MeshBasicMaterial({color:'#ff2a1c'}),li=[-1,1].map(e=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8).scale(.5,1,1),red);m.position.set(0,2.56,e*.34);m.visible=false;g.add(m);return m;});scene.add(g);booms.push({arm,x,z,hx,hy,q:1,li});}}
-  function crossing(closed,dt,t,dyn){for(const b of booms){b.q+=Math.max(-dt/6,Math.min(dt/6,(closed?0:1)-b.q));b.arm.rotation.x=-b.q*1.42;b.arm.rotation.order='YXZ';b.li.forEach((m,i)=>m.visible=closed&&(t*1.6%1<.5)===!!i);if(closed)for(const s of[-1,1])if((t*1.6%1<.5)===(s>0))dyn(b.x-b.hx*.15+b.hy*s*.38,GY+2.72,b.z-b.hy*.15-b.hx*s*.38,3.4,'red',1);}}
-  return{cars,shape,crossing,RY,glass};
+  /* ---------- level crossings: Peter Hughes Drive, and every other road that meets the freight line. Flashing lights and half booms ---------- */
+  const booms=[],RD=GEO.road.filter(r=>r[0]>=2);
+  function gates(X,g){const w=g?Math.min(g.w,15):7;let best=[0,1],bd=1e9;RD.forEach(r=>{const f=r[1];for(let j=2;j<f.length;j+=2){const ax=f[j-2],ay=f[j-1],dx=f[j]-ax,dy=f[j+1]-ay,l=Math.hypot(dx,dy)||1,t=Math.max(0,Math.min(1,((X.x-ax)*dx+(X.y-ay)*dy)/(l*l))),d=Math.hypot(X.x-ax-dx*t,X.y-ay-dy*t)+(l<9?3:0);if(d<bd){bd=d;best=[dx/l,dy/l];}}});
+    const[ex,ey]=best;for(const s of[-1,1]){const hx=ex*s,hy=ey*s;let D=0,V=0;
+      // the post stands on the left of the approach, clear of every road, building and track
+      for(const d of g?[8,10.5,6.5,13]:[10.5]){for(const v of g?[w/2+1,w/2+1.8,w/2+3]:[4.3]){const x=X.x-hx*d+hy*v,z=X.y-hy*d-hx*v;if(!g||TR.roadGap(x,z)>.35&&FR.dist(x,z)>3&&!inBld(x,z)&&off(TR.up,[x,z])>3){D=d;V=v;break;}}if(D)break;}
+      if(!D)continue;const x=X.x-hx*D+hy*V,z=X.y-hy*D-hx*V,pk=new Kit();pk.box(0,0,0,.5,1.1,.5,'#d5d9da').cyl(0,0,0,.09,3.4,'#cfd4d5').box(0,2.35,0,.12,.42,1.1,'#15191b').box(0,3.1,0,.06,.24,1.3,'#f2f2ee');const G=new THREE.Group();G.add(pk.mesh());
+      const n=Math.max(5,Math.round((V+(w>9?w*.3:-.3))/.72)),ak=new Kit();for(let i=0;i<n;i++)ak.box(0,-.07,.5+i*.72,.09,.14,.72,i%2?'#f4f4f0':'#cf2b2b');ak.box(0,-.2,-.6,.3,.4,.6,'#7a8286');const arm=new THREE.Group();arm.position.y=1.15;arm.add(ak.mesh());G.add(arm);
+      G.position.set(x,GY+.15,z);G.rotation.y=Math.atan2(-hy,hx);                                               // +z of the post points across the approach lane
+      const v=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),G.rotation.y),toRoad=(X.x-hx*D-x)*v.x+(X.y-hy*D-z)*v.z;if(toRoad<0)arm.rotation.y=Math.PI;const red=new THREE.MeshBasicMaterial({color:'#ff2a1c'}),li=[-1,1].map(e=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8).scale(.5,1,1),red);m.position.set(0,2.56,e*.34);m.visible=false;G.add(m);return m;});scene.add(G);booms.push({g,arm,x,z,hx,hy,q:1,li});}}
+  gates(TR.XC,null);FR.XG.forEach(g=>{if(!g.shared)gates(g,g);});
+  function crossing(shut,dt,t,dyn){for(const b of booms){const closed=shut(b.g);if(b.g&&b.g.on)b.q=0;b.q+=Math.max(-dt/6,Math.min(dt/6,(closed?0:1)-b.q));b.arm.rotation.x=-b.q*1.42;b.arm.rotation.order='YXZ';b.li.forEach((m,i)=>m.visible=closed&&(t*1.6%1<.5)===!!i);if(closed)for(const s of[-1,1])if((t*1.6%1<.5)===(s>0))dyn(b.x-b.hx*.15+b.hy*s*.38,GY+2.72,b.z-b.hy*.15-b.hx*s*.38,3.4,'red',1);}}
+  /* open doors on the platform side of a standing train: the lit inside of the car, and the two leaves slid back along the outside. x along the car, z out from its middle, y = 0 at the rail */
+  const way=new Kit(),leaf=new Kit();way.box(0,1.08,1.5,1.5,1.93,.02,'#8f9a9a').box(0,1.08,1.512,1.5,.75,.01,'#4d5a5c').box(0,2,1.512,1.2,.62,.01,'#c9dde4').box(0,2.8,1.512,1.5,.14,.01,'#fff6dc').box(.12,1.08,1.52,.05,1.93,.01,'#e3b423');
+  leaf.box(0,1.08,1.555,.75,1.95,.05,'#cdd1d1').box(0,1.75,1.585,.5,1.02,.02,'#26343d').box(0,1.08,1.585,.06,1.95,.01,'#5d6568');
+  return{cars,shape,crossing,RY,glass,door:{way:way.geo(),leaf:leaf.geo()}};
 }
