@@ -11,6 +11,8 @@ Every road vehicle has been rebuilt, starting with the ones that matter most to 
 
 ![A road train leaving North Quay, with a 20 ft container on each trailer](/blog/img/container-trucks/train.jpg)
 
+![A road train on the move, with a container on each trailer](/blog/img/container-trucks/road-train.mp4)
+
 ## The trucks
 
 They are modelled on 82 container trucks photographed on Port Beach Road, right beside the terminals.

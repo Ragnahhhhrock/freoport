@@ -17,6 +17,8 @@ See the port from the bridge of a ship as she arrives, berths, casts off and lea
 
 ![Arriving over a full deck of containers](/blog/img/captains-view/arriving.jpg)
 
+![Coming into the harbour, seen from the bridge](/blog/img/captains-view/under-way.mp4)
+
 If no ship is moving, you stand on the one expected to sail next.
 
 ## Dockside (trial)
