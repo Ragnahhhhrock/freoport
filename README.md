@@ -65,6 +65,7 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 `buses.js` holds every timetabled bus trip that passes through the model: 21 routes, their stops, times and service days (21 Dec 2026 to 21 Mar 2027). After the last date, the same weekday of the final week is used. This data is available free of charge from [www.transperth.wa.gov.au](https://www.transperth.wa.gov.au/About/Spatial-Data-Access); its licence does not allow the operator's trademarks to be used with it, so the buses carry the livery colours but no name or logo.
 
 - To refresh: download and unzip the GTFS feed, then run `python3 tools/buses/build-buses.py <folder>` (needs numpy, pandas, shapely). It moves each route line onto the model's road centre lines, offsets it to the left lane, ends it where the model's roads end, and prints a check for water, buildings and off-road running.
+- Stops: `bus-stops.js` holds the 87 stops that fit the model (post, shelter, waiting places, footway), built by `tools/buses/stop-ground.js` and `tools/buses/build-stops.py`. `bus-people.js` moves the passengers: they walk up, wait for one timetabled bus, board by the front door and get off by the middle door. `3d/busstops.js` draws the stops and open doors. Passenger numbers and which stops have shelters are estimates.
 - The simulation is in `map/index.html` (`BUS`, `BUSV`, `updateBuses`). Buses run to the timetable clock, stop at their stops, wait for time, and queue with other traffic. Positions are not live.
 - Bodies are in `3d/vessels.js` (`busOpt`, `busGas`, `busArtF`, `busArtR`), modelled from photos. The mix of types follows enthusiast depot lists (Dec 2026); which bus works which trip is estimated.
 
@@ -100,6 +101,14 @@ Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA
 - `slot()` moves each run by up to a few minutes to find a gap between passenger trains. Times are `TT` in `freight.js`.
 - Drawing: `V.loco`, `V.wagon` and `V.stacker` in `3d/vessels.js`, `drawFreight()` in `3d/r3d.js`, ramps and crossings in `3d/railway.js`. Run `tools/3d/rail-ramps.py` if the ramps change.
 
+## Railway past Fishing Boat Harbour
+
+- `3d/harbourrail.js` draws the freight line from the Round House to the south edge: ballast, sleepers, dual-gauge rails, fences, ten pedestrian crossings (`FOOT`) and the people using them. Home page only.
+- The centre line is `GEO.rail[3]`, smoothed the same way as in `freight.js`, so the train sits on the rails. Change both together.
+- `tools/3d/harbour-rail.py` puts the surveyed points into `geo.js` and removes the flat baked track there. Run it after `prep.py` and `rail-ramps.py`.
+- People hold at the yellow line while any wagon or locomotive is within 170 m.
+- From OpenStreetMap: track, gauges, crossing positions, which have a maze or gate, fences. Estimated: maze layout, signs, lamps, which rail is shared, number of people. The two Mews Road crossings are moved 2 m and 6 m along the track to clear the model's wider road.
+
 ## Rottnest ferries
 - `ferries.js` (shared by both views) holds the Rottnest Express and SeaLink timetables, the fleet, berths, harbour tracks and the day planner. Boat positions depend only on the Perth time shown, so they follow the time slider.
 - Loaded times: Rottnest Express 29 Dec 2026 to 31 Jan 2027, SeaLink to 27 Apr 2027. Later dates use the nearest pattern and the board says so. To extend, add patterns to `FT_REX` / `FT_SL` and dates to `ferryTable()`.
@@ -120,7 +129,7 @@ No two moving things may overlap, in either view.
 - `3d/director.js` runs the home page camera. Every page load opens on a slow orbit of the Inner Harbour (`OPENING`), then the view changes every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
 - Add landmarks to `LANDMARKS` and roaming routes to `ROUTES` at the top of the file.
 - `heights()` in `3d/r3d.js` reads a 4 m height grid of everything fixed once at load. The camera uses it to pick a clear angle and rise over buildings.
-- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Crane operator, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
+- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Crane operator, Harbour entrance, Container terminal, Harbour railway, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
 - Captain's view (`bridge()`) and Dockside (`dock()`) are eye-level views built with `eyes()`: dragging turns the head, scrolling or pinching narrows the view. `BRIDGE` holds the eye position for each kind of ship and must match the bridges in `3d/vessels.js`.
 - Crane operator (`cab()`) rides in the cab of the crane Dockside watches. `CAB` must match the cab in `craneParts()` in `3d/vessels.js`. While it is on screen that crane runs at a quarter of the usual speed (`c.slow`), and each box counts four times towards the ship's load, so ship movements keep their timing.
 - Tug and pilot boat views: `around()` laps the craft and turns back rather than pass through another hull (`hidden()`); `deck()` is the view from the helm. `HELM` holds the eye positions and must match the wheelhouses in `tug()` and `pilot()` in `3d/vessels.js`. `tugNow()` picks the working tug.

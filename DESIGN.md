@@ -16,7 +16,7 @@ A port operations console: near-black ground, phosphor and cyan signals, monospa
 | `--fp-cyan` | #4CC9F0 | Secondary signal (berthed, footer links) |
 | `--fp-amber` | #FFB547 | Alerts and tags only |
 
-Blog category colours live in `CATS` in `tools/build-blog.js`; they are used for borders and labels, with white text.
+Blog category colours live in `CATS` in `tools/build-blog.js`, one unique colour each: Scenery #7ED957, Sea #4DA3FF, Port Operations #FF8A4C, Roads & Traffic #B794FF, Interface #FF7EB6, Changelog #F2DC4E ("All" is #D6E2EA). They are bright so that dark text (`--fp-bg`) sits on them. The build stops if two categories share a colour.
 
 ## Type
 - Space Grotesk (400, 500, 700): headings and text. Page body 16px/1.6; model panels 12px.
@@ -24,10 +24,10 @@ Blog category colours live in `CATS` in `tools/build-blog.js`; they are used for
 - Loaded from Google Fonts with `display=swap`; system fallbacks are in the tokens.
 
 ## Shape and space
-Radius 2px everywhere. Border `1px solid var(--fp-line)`. Spacing scale 4, 8, 12, 16, 24, 32, 48px (`--fp-s1`…`--fp-s7`). Shadow only on floating map controls.
+Radius 2px everywhere, except the blog category menu, category labels and type labels, which are pills (`--fp-pill`). Border `1px solid var(--fp-line)`. Spacing scale 4, 8, 12, 16, 24, 32, 48px (`--fp-s1`…`--fp-s7`). Shadow only on floating map controls.
 
 ## Components
-Header + nav, post card (16:9 screenshot at left, stacked above the text on phones), category label, filter pill, pager, previous/next post links (`.postnav`: older left, newer right, stacked on phones), figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls. See `/design/` for live examples.
+Header + nav, post card (16:9 screenshot at left, stacked above the text on phones), category label, category menu pill (tinted in its colour, solid when selected), pager, previous/next post links (`.postnav`: older left, newer right, stacked on phones), figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls. See `/design/` for live examples.
 
 ### Wind readout
 `#wind` on the model borrows from "The Doctor" design proposal; it is the only element that does. Everything else stays Control Room.

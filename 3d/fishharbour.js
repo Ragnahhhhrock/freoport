@@ -19,7 +19,7 @@ export function makeFishHarbour({small,THREE,GY,root,put,at,light,text,flag,offs
     if(o.skip&&o.skip(x,z))continue;table(b,x,z,-a,o.t,o.y||0);if(!o.half||(i+j)%2===0)brolly(b,x,z,Array.isArray(o.c)?o.c[n%o.c.length]:o.c,o.r,o.y||0);n++;}};
   /* the harbour's pale blue lamp posts with a pair of curled arms */
   const post=(b,x,z,a=0,y=0)=>{const t=b.sub(x,y,z,a),c='#a9cbd6';t.cyl(0,0,0,.14,.9,c,.11,8).cyl(0,.9,0,.075,4.1,c,.06,8).ball(0,5.05,0,.12,c,1,6);for(const s of[-1,1]){let p=[0,4.4,0];for(let i=1;i<=(small?3:6);i++){const u=i/(small?3:6)*Math.PI,q=[s*(.62-.62*Math.cos(u)),4.4+Math.sin(u)*.85,0];t.beam(p,q,.07,c);p=q;}t.cyl(s*1.24,4.1,0,.34,.24,'#e9f0f1',.1,10);}light(t,0,4.1,0,8);};
-  const F={font:'italic 900 '};
+  const F={font:'italic 900 ',lit:1.3},LIT={lit:1.2};
 
   /* ---------- decks: the boardwalk round the harbour, Kailis' terrace and Cicerello's Landing (surveyed outlines), on timber piles ---------- */
   const WALK=[[-557.4,1005.2],[-559.7,1000.1],[-580.7,995.4],[-565.4,926.5],[-562.3,927.2],[-549.3,930.1],[-542.9,931.5],[-529.6,871.5],[-530.8,867.1],[-574.9,808.1],[-577.9,810.5],[-559.4,835.9],[-549.3,849.4],[-536.2,866.9],[-536.7,868.2],[-537,869.7],[-536.9,871.3],[-536.1,873.6],[-535.2,874.9],[-534.3,876],[-546,928],[-568.4,922.9],[-585.4,998.7]],
@@ -69,14 +69,14 @@ export function makeFishHarbour({small,THREE,GY,root,put,at,light,text,flag,offs
    {const wx=loc(q,P[0])[0]>M/2,X=u=>wx?M-u:u,B2=(u0,u1,y0,y1,z0,z1,k,m)=>q.bx(Math.min(X(u0),X(u1)),Math.max(X(u0),X(u1)),y0,y1,z0,z1,k,m);
     const g2=(u0,u1,y0,n)=>glaze(q,Math.min(X(u0),X(u1)),Math.max(X(u0),X(u1)),y0,H-.4,-.02,n,WH);g2(.3,8.2,.1,5);g2(8.4,20,1.4,5);B2(8.3,20,0,1.4,-.1,.08,BK,'board');
     q.ext([[X(20.4),H-.45],[X(20.4),H+.35],[X(9),H+.35],[X(-.1),6.35],[X(-.1),H-.45]].sort(()=>0),.02,.16,BK,'board');q.beam([X(9),H+.38,.12],[X(-.1),6.4,.12],.3,WH,.12);q.beam([X(20.4),H+.38,.12],[X(9),H+.38,.12],.3,WH,.12);
-    text(q,'CHAR',X(2.3),5,.22,2.9,.85,'#f4f4f0');text(q,'CHAR',X(2.3),4.15,.22,2.9,.85,'#f5a04a');
+    text(q,'CHAR',X(2.3),5,.22,2.9,.85,'#f4f4f0',LIT);text(q,'CHAR',X(2.3),4.15,.22,2.9,.85,'#f5a04a',LIT);
     for(let i=0;i<4;i++){const u=11.5+i*4;rd(q,X(u)-1.75,X(u)+1.75,1.2,11,H+.2,1.75,'#eef0ee',{ov:.05,end:.15,wall:'#e3e6e4',wm:'board',fascia:WH});}
     // timber benches and round planters on the forecourt
     for(const[u,z]of[[6,3.2],[10,5]]){const p=at(q,X(u),0,z);if(!nearRoad(p.x,p.z,1.6)&&!onWater(p.x,p.z))q.bx(X(u)-1.7,X(u)+1.7,.06,.5,z-.35,z+.35,'#6d3b27','board').bx(X(u)-1.6,X(u)+1.6,.02,.07,z-.4,z+.4,'#ffd08a','glass');}
     for(let u=2;u<20;u+=5)light(q,X(u),2.4,1,6);}
    // road side: roof sign, black posts, curved canopy with bulbs
    {const e=W(b,P[1],P[2],c),K=e.L;glaze(e,1,K-3,.9,H-.5,-.02,8,BK);e.bx(.6,K-2.6,0,.9,.02,.5,'#2f3438').face([[1,H+.3,-.3],[K-4,H+.3,-.3],[K-6,H+2.6,-3.4],[1,H+2.6,-3.4]],'#7d8488','corr');for(let i=0;i<9;i++)e.ball(1.6+i*1.9,.98,.26,.34,pick(['#5e7a4a','#7f9a62','#8d9a7a']),.8,6);
-    text(e,'CHAR',5.5,H+1.35,-.6,4,1.35,'#f6f6f2');text(e,'CHAR',9.8,H+1.35,-.6,4,1.35,'#f0a045');
+    text(e,'CHAR',5.5,H+1.35,-.6,4,1.35,'#f6f6f2',LIT);text(e,'CHAR',9.8,H+1.35,-.6,4,1.35,'#f0a045',LIT);
     let d=2.6;for(;d>.7;d-=.2){let ok=true;for(let i=0;i<=8;i++){const p=at(e,K*i/8,0,d);if(nearRoad(p.x,p.z,.5))ok=false;}if(ok)break;}
     if(d>.8){const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(K-1.2,0);s.absarc(K-1.2,d/2,d/2,-Math.PI/2,Math.PI/2,false);s.lineTo(0,d);s.lineTo(0,0);e.put(new THREE.ExtrudeGeometry(s,{depth:.3,bevelEnabled:false,curveSegments:10}).rotateX(Math.PI/2).translate(0,H,0),BK);for(let i=0;i<5;i++)e.bx(.4+i*(K-1.6)/4-.05,.4+i*(K-1.6)/4+.05,0,H-.2,d-.3,d-.2,BK);for(let i=0;i<4;i++)light(e,2+i*5,2.6,d*.6,6);}}
    b.prism([[-546.6,804.8],[-552.2,811.2],[-556.4,808],[-550.8,801.8]],H,H+1.1,'#9aa2a5','corr');for(const[x,z]of[[-556,801],[-553,804.5]])b.bx(x-.8,x+.8,H+.2,H+1.5,z-.7,z+.7,'#d3d8d8');
@@ -100,7 +100,7 @@ export function makeFishHarbour({small,THREE,GY,root,put,at,light,text,flag,offs
     text(q,"Cicerello's",12.35,E+1.55,.36,8.4,2,'#ff3a2c',F);for(let x=3;x<24;x+=6)light(q,x,3.4,1.2,5);}
    text(w.sub(18.95,0,-24,Math.PI/2),"Cicerello's",0,6,.2,7.4,1.6,'#ff3a2c',F);
    // corner tower with stacked neon, open grill pavilion at the south end
-   {const t=w.sub(28.6,0,-26.4);t.bx(-1.9,1.9,0,5.6,-1.9,1.9,'#33283a','board').bx(-2.05,2.05,2.5,2.8,-2.05,2.05,'#c8262c').pyr(0,5.6,0,5.2,2.6,RF,'corr');flag(t,0,8.1,0,2.6);for(const r of[Math.PI/2,Math.PI]){const f=t.sub(0,0,0,r);text(f,"Cicerello's",0,4.95,1.96,3.3,.85,'#ff4030',F);text(f,"FISH 'N' CHIPS",0,3.75,1.96,3.2,.75,'#bfe0ff');f.bx(-.8,.8,.05,2.2,1.9,1.96,GL,'glass');light(f,0,3.6,2.4,6);}}
+   {const t=w.sub(28.6,0,-26.4);t.bx(-1.9,1.9,0,5.6,-1.9,1.9,'#33283a','board').bx(-2.05,2.05,2.5,2.8,-2.05,2.05,'#c8262c').pyr(0,5.6,0,5.2,2.6,RF,'corr');flag(t,0,8.1,0,2.6);for(const r of[Math.PI/2,Math.PI]){const f=t.sub(0,0,0,r);text(f,"Cicerello's",0,4.95,1.96,3.3,.85,'#ff4030',F);text(f,"FISH 'N' CHIPS",0,3.75,1.96,3.2,.75,'#bfe0ff',LIT);f.bx(-.8,.8,.05,2.2,1.9,1.96,GL,'glass');light(f,0,3.6,2.4,6);}}
    {const x=L-.4,X1=34.3;for(const d of[10.3,17,23.6])for(const u of[x+.5,X1-.2])w.bx(u-.12,u+.12,0,3,-d-.12,-d+.12,'#5a3a2c');rd(w,x-1.6,X1,10,24,3,2.1,RF,{ov:.1,end:.3,fascia:WT});blk(w,L-1.8,L,0,2.9,10,23.8,NV,'board');w.bx(L+.2,L+.6,1.1,2.3,-20,-13,'#ffe0a0','glass');text(w.sub(L,0,-16.6,Math.PI/2),"Cicerello's Grill",0,2.65,.12,5,.55,'#ff4030',F);for(const d of[12.5,16.5,20.5])table(w,L+1.9,-d,Math.PI/2);light(w,L+1.4,2.4,-17,7);}
    // two rows of white umbrellas in front of the building, blue flags on the rail
    for(let i=0;i<9;i++){const x=1.8+i*3.35;if(i===5)continue;table(w,x,2.5,0,'#7a4632',.2);brolly(w,x,2.5,'#f5f4ef',1.45,.2);}
@@ -146,7 +146,7 @@ export function makeFishHarbour({small,THREE,GY,root,put,at,light,text,flag,offs
    {const P=[[-546.6,932.4],[-536.4,934.7],[-539,946.6],[-549.4,944.2]];b.prism(P,0,.16,'#6e3f2f','board');const w=W(b,P[0],P[1],[-543,940]),e=W(b,P[1],P[2],[-543,940]);
     for(let i=0;i<4;i++)for(let j=0;j<3;j++){const x=1.6+i*2.5,z=-2-j*3.2;table(w,x,z,Math.PI/2,'#8a5a3e',.16);brolly(w,x,z,'#f6f6f2',1.5,.16);}
     for(const[q,k]of[[w,[0,1,3]],[e,[0,2,3]]])for(const i of k){const x=(i+.5)*q.L/4;q.bx(x-1.1,x+1.1,.16,.62,-.55,-.1,'#25282b');for(let j=-2;j<=2;j++)q.ball(x+j*.45,.72,-.33,.24,pick(['#5f8a45','#4f7a3c','#6f964f']),1.1,6);}
-    const t=e.sub(e.L-.4,0,1.2);t.bx(-2.6,-1.6,0,3.3,-.6,.6,DK,'conc').bx(1,2,0,3.3,-.6,.6,DK,'conc').bx(-2.6,2,3.1,4.6,-.6,.6,DK,'conc');text(t,'LITTLE CREATURES',-.3,3.85,.66,4.2,.75,RED);t.ball(-.3,4.35,.7,.26,'#f3dfc6',1.1,8).ball(-.3,3.85,.72,.34,'#f3dfc6',1.2,8);light(t,-.3,2.8,1.4,7);}
+    const t=e.sub(e.L-.4,0,1.2);t.bx(-2.6,-1.6,0,3.3,-.6,.6,DK,'conc').bx(1,2,0,3.3,-.6,.6,DK,'conc').bx(-2.6,2,3.1,4.6,-.6,.6,DK,'conc');text(t,'LITTLE   CREATURES',-.3,3.85,.7,4.5,.95,'#ff4634',LIT);t.ball(-.3,4.5,.7,.22,'#f3dfc6',1.1,8).ball(-.3,4.05,.7,.27,'#f3dfc6',1.2,8);light(t,-.3,2.8,1.4,7);}
    // second deck, south pavilion
    {const P=[[-557,983.4],[-549.6,983.4],[-553,999.6],[-560.4,997.9]];b.prism(P,0,.16,'#7a4a38','board');terrace(b,P,-.24,2.6,2.7,{y:.16,c:'#f6f6f2',t:'#8a5a3e',m:.8,r:1.35});rail(b,P[2],P[3],.16,'#b9c1c3');}
    // The Loft: boarded two-storey block, balcony round the water side, raking glass and a broad low gable
