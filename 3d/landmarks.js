@@ -6,8 +6,9 @@ import {makePortBeach} from './portbeach.js?v=2';
 import {makeNorthMole} from './northmole.js?v=1';
 import {makeStrip,STRIP_PLOTS} from './strip.js?v=1';
 import {makeTruckStop} from './truckstop.js?v=1';
+import {makeFishHarbour,HARBOUR_REPLACED} from './fishharbour.js?v=1';
 import {makeJShed} from './jshed.js?v=1';
-export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724]];
+export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],...HARBOUR_REPLACED];
 export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
@@ -438,29 +439,7 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
    light(b,0,4,3.7,7);light(b,0,4,35,7);light(b,20,3,48,8);
    put(b,'Fremantle Arts Centre');}
 
-  /* ---------- Little Creatures: glazed portal-framed boat sheds in pale steel, ridge vents, steel silos and the umbrella terrace ---------- */
-  {const ST='#aeb7ba',WH='#d9dddc',GL='#1f2a31';
-   const hall=(q,p,D,e,r,name)=>{const c=[(q[0]+p[0])/2-Math.sign(1)*0,(q[1]+p[1])/2],b=root(0,0),w=W(b,q,p,[-560,968]),L=w.L;w.bx(0,L,0,e,-D,-.4,ST,'corr').bx(.2,L-.2,0,e,-.4,-.25,GL,'glass').ext([[.2,e],[L-.2,e],[L/2,e+r-.1]],-.35,.1,GL,'glass').sub(L/2,0,-D/2,Math.PI/2).gable(-D/2,D/2,-L/2,L/2,e,r,name?'#b9c1c3':WH,{ov:.35,end:.9,wall:ST});
-     // portal frame and braces in front of the glass
-     const fr=(a,z)=>w.beam([a[0],a[1],0],[z[0],z[1],0],.22,WH,.25);fr([.1,0],[.1,e]);fr([L-.1,0],[L-.1,e]);fr([.1,e],[L/2,e+r]);fr([L-.1,e],[L/2,e+r]);fr([0,e],[L,e]);fr([0,3.4],[L,3.4]);for(let i=1;i<5;i++){const x=L*i/5;w.bx(x-.07,x+.07,0,e+r*(1-Math.abs(i/2.5-1))-.1,-.2,-.06,'#8d989c');}for(const s of[-1,1])w.beam([L/2+s*L*.3,e,-.1],[L/2,e+r-.3,-.1],.12,'#8d989c').beam([L/2+s*L*.3,e,-.1],[L/2+s*L*.1,3.4,-.1],.12,'#8d989c');
-     for(let z=4;z<D-2;z+=6)w.cyl(L/2,e+r-.2,-z,.5,1,'#98a2a6',.5,10).cyl(L/2,e+r+.8,-z,.75,.4,'#aab3b6',.55,10);if(name)text(w,name,L*.4,e+.1,.2,6.2,1.1,'#b23a2e',{bg:'#ddd9cc'});light(w,L/2,4,1.5,9);b.L=w;put(b,'Little Creatures '+(name?'hall':'shed'));return w;};
-   const a=[-500.9,979.4],z=[-514,949.6],m=[(a[0]+z[0])/2,(a[1]+z[1])/2],w1=hall(a,m,35,7.2,5.4,'LITTLE CREATURES');hall(m,z,26,7.2,5.4);const w3=hall([-537,948.9],[-541.7,967.4],27,8,6.4);
-   {const b=root(0,0),S1=[-550.1,945.7],S2=[-546.8,931.9];for(let i=0;i<5;i++){const t=(i+.5)/5,x=S1[0]+(S2[0]-S1[0])*t-3.2,y=S1[1]+(S2[1]-S1[1])*t-.6;b.cyl(x,2,y,1.32,8.6,'#c3cacd',1.32,20,'metal').cyl(x,.8,y,.4,1.2,'#aeb6ba',1.3,16,'metal').cyl(x,10.6,y,1.32,.8,'#d3d9db',.3,20,'metal');for(const s of[-1,1])for(const u of[-1,1])b.bx(x+s*.9-.07,x+s*.9+.07,0,2.2,y+u*.9-.07,y+u*.9+.07,'#8d979b');for(const h of[4.5,7.5])b.cyl(x,h,y,1.35,.08,'#98a2a6',1.35,20);}
-    b.beam([S1[0]-3.2,12,S1[1]-2],[S2[0]-3.2,12,S2[1]+.8],1.1,'#8d979b',.12);for(const o of[-.5,.5])b.beam([S1[0]-3.2+o,12.9,S1[1]-2],[S2[0]-3.2+o,12.9,S2[1]+.8],.06,'#b9c1c4');
-    const t=W(b,a,z,[-540,970]),d=reach(t,8);if(d>3){t.bx(1,t.L-1,0,.12,.2,d,'#a88f6c','board');for(const[x0,x1]of[[1,6.4],[9.8,t.L-1]])t.bx(x0,x1,0,.95,d-.35,d,'#d5c7a0','lime');} // the gap is the way in; tables and people are in dining.js
-    put(b,'Little Creatures silos and terrace');}}
-
-  /* ---------- Cicerello's: navy weatherboard sheds with a row of white-trimmed gables and red lettering on the road, brown timber gables to the harbour ---------- */
-  {const P=[[-500,981],[-488,1009],[-498,1013],[-494,1022],[-521,1034],[-523,1028],[-528,1031],[-536,1013],[-534,1012],[-538,1002],[-541,1003],[-542,1000]],b=root(0,0),N='#24427a',WH='#eceeea',BN='#5d4436',RF='#ccd2d1',c=[-516,1008],E=4.4;b.prism(P,0,E,N,'board').prism(P,0,.4,'#1b2f58','plain',.05).prism(offset(P,-.25),E-.02,E+.12,RF,'corr').prism(P,E-.25,E,WH,'plain',.08);
-   const e=W(b,[-500,981],[-488,1009],c),L=e.L,D=36,n=3,g=L/n;for(let i=0;i<n;i++){const x=(i+.5)*g,d=i===2?9:D-3;e.sub(x,0,-d/2,Math.PI/2).gable(-d/2,d/2,-g/2,g/2,E,3.4,RF,{ov:.12,end:.35,fascia:WH});e.ext([[i*g,E],[i*g+g,E],[x,E+3.4]],-.1,.12,N,'board').beam([i*g,E,.15],[x,E+3.5,.15],.3,WH,.2).beam([i*g+g,E,.15],[x,E+3.5,.15],.3,WH,.2);e.bx(x-.45,x+.45,E+.9,E+1.8,.02,.08,'#e7ebe8');for(let k=-2;k<=2;k++)e.bx(x+k*1.3-.28,x+k*1.3+.28,1.9,2.5,.01,.07,'#cfd8dc','glass');flag(e,x,E+3.2,-.4,3.6);}
-   text(e,"Cicerello's",L*.5,E+1.55,.45,8.6,1.9,'#c8262c');
-   // corner sign tower with a pyramid cap
-   {const t=e.sub(L-.2,0,-3);t.bx(-1.8,1.8,0,5.4,-1.8,1.8,'#3a3230','board').sub(0,5.4,0).pyr(0,0,0,4.8,2,RF,'corr');flag(t,0,7,0,3);for(const r of[0,Math.PI/2])text(t.sub(0,0,0,r),'FISH & CHIPS',0,3.8,1.84,2.9,.7,'#dfe6ea');}
-   // two-storey harbour side
-   {const w=W(b,[-528,1031],[-536,1013],c),w2=W(b,[-494,1022],[-521,1034],c);for(const q of[w,w2]){const M=q.L,k=Math.max(2,Math.round(M/8)),bw=M/k;q.bx(0,M,E,7,-7,0,BN,'board');for(let i=0;i<k;i++){const x=(i+.5)*bw;q.sub(x,0,-3.5,Math.PI/2).gable(-3.5,3.5,-bw/2,bw/2,7,3,'#7b7168',{ov:.15,end:.4,wall:BN,wm:'board',fascia:'#e4dfd2'});for(const o of[-bw*.24,bw*.24])q.open(x+o,4.8,bw*.34,1.4,'rect',{s:'#e4dfd2',sw:.12,bars:[2,0],f:'#e4dfd2',sill:0}).open(x+o,.3,bw*.36,2.3,'rect',{s:'#e4dfd2',sw:.1,bars:[2,1],f:'#e4dfd2',sill:0});}
-      q.face([[0,3.9,.1],[M,3.9,.1],[M,3.1,2.4],[0,3.1,2.4]],'#eef0ec');for(let x=3;x<M;x+=8)light(q,x,3,2,6);}
-    text(w2,"Cicerello's LANDING",w2.L/2,4.1,.5,7,.9,'#c8262c',{bg:'#d9e4ec'});}
-   put(b,"Cicerello's");}
+  /* Little Creatures, Cicerello's and the rest of the Fishing Boat Harbour are in fishharbour.js */
 
   /* ---------- A Shed (Gage Roads): twin-gabled timber wharf shed, orange-brown trims, the brewery sign in the valley, painted silo ---------- */
   {const b=root(0,0),w=W(b,[-291,302],[-299,322],[-344,292]),L=w.L,D=104,E=5,h=L/2,WB='#d5d9d4',BL='#8fa0a8',OR='#a9663c',WH='#eef0ec';w.bx(.3,L-.3,0,E,-D+4,0,WB,'board').bx(.2,L-.2,0,1.5,-D+3.9,.06,BL,'board');
@@ -483,6 +462,7 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
    put(b,'Prison and Arts Centre walls');}
 makeStrip({small,THREE,K,GY,root,put,at,light,text,scene,verandah,parapet,ped});
 makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offset});
+makeFishHarbour({small,THREE,GY,root,put,at,light,text,flag,offset,W,anim});
 makeNorthMole({THREE,K,GY,scene,rocks,root,put,anim});
 makeJShed({THREE,K,GY,root,put,light,text});
 makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene});

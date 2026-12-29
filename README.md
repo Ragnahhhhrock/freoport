@@ -48,9 +48,10 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 
 - Bodies are in `3d/roadvehicles.js`, modelled from the photos listed in `tools/refs/SOURCES.md`. Paint goes on panels coloured pure white only (`K.paint` in `3d/kit.js`).
 - `truckOf`, `boxTruck` and `loadTruck` in `map/index.html` pick the tractor, trailer and load. Tractor and trailer bend at the kingpin (`LV.pieces`). A truck and trailer books the road in short pieces (`claim`), so it can follow a corner without blocking the whole junction.
-- Container trucks follow fixed routes (`RT.CR`). South: Port Beach Road, Tydeman Road, Stirling Highway and Stirling Bridge to High Street and Leach Highway. This is the route on the Main Roads WA container network tables, and the only one approved for combinations up to 27.5 m. North: Port Beach Road and Curtin Avenue, single semis only.
-- Published: 2,050 container trucks in a 12-hour working day and how full they are (port truck survey, Nov 2018, reported by FreightWaves); 89% go south via Tydeman Road (WA Parliament tabled paper 4145). Estimated: gates, short hauls to Rous Head, night and weekend shares, tractor and trailer mix (from the photos), other trucks.
-- Neither Canning Highway nor the bridge on Queen Victoria Street is on the container network tables, so container trucks are not sent along them.
+- Site rule: every moving truck follows the port freight route (`RT.CR`), and no truck drives anywhere else. Port Beach Road, Tydeman Road, Stirling Highway and Stirling Bridge, High Street, Leach Highway. This is the route on the Main Roads WA container network tables, and the only one approved for combinations up to 27.5 m. Short hauls to Rous Head stay on port roads. `rtPick` makes cars, utes and vans only; `rtOther` makes the trucks without containers (about 1,400 a day, what is left of the heavy count on Tydeman Road).
+- Left out on purpose: container trucks going north on Curtin Avenue (10 to 14% in published reports), and delivery and bin trucks on local streets.
+- `tools/roads/build-leach.py` adds the High Street roundabout, slip lanes and about 500 m of highway from OpenStreetMap. A third value on a `GEO.road` entry marks a one-way road (2: trucks prefer it). Run it after `prep.py`.
+- Published: 2,050 container trucks in a 12-hour working day and how full they are (port truck survey, Nov 2018, reported by FreightWaves). Estimated: gates, short hauls to Rous Head, night and weekend shares, tractor and trailer mix (from the photos), other trucks.
 
 ## Traffic lights and signs
 
