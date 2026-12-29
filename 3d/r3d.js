@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeKit} from './kit.js?v=4';
-import {makeStructures,setLandmarks} from './structures.js?v=15';
+import {makeStructures,setLandmarks} from './structures.js?v=16';
 import {makeRailway} from './railway.js?v=10';
 import {makeVessels,trolleyZ} from './vessels.js?v=14';
 import {makeHarbourRail} from './harbourrail.js?v=1';
