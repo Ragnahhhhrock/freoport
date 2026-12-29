@@ -1,7 +1,7 @@
 ---
 title: Beachgoers arrive at Port Beach and Bathers Beach
 date: 2026-12-29
-time: 17:39
+time: 17:51
 type: feature
 category: Scenery
 summary: People now sunbake, sit and swim at Port Beach and Bathers Beach, with towels and umbrellas, and more of them on hot days.
@@ -23,6 +23,8 @@ It is summer in Fremantle, and the beaches in the model were empty. Now they hav
 ## In the water
 
 People wade in the shallows, tread water further out and swim laps along the shore. They rise and fall with the live swell. At Port Beach, more of them stay near the red and yellow flags.
+
+![Wading and swimming off Port Beach](/blog/img/beachgoers/waterline.mp4)
 
 ![In the water at Port Beach](/blog/img/beachgoers/swim.jpg)
 

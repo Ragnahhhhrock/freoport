@@ -39,6 +39,11 @@ function md(src) {
     if (/^- /.test(line)) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + inline(line.slice(2)) + '</li>'); continue; }
     if (list) { out.push('</ul>'); list = false; }
     const im = line.match(/^!\[(.*)\]\((.+)\)$/);
+    if (im && /\.mp4$/.test(im[2])) { // animation: silent loop; needs a still beside it with the same name (.jpg), used as the poster
+      const poster = im[2].replace(/\.mp4$/, '.jpg');
+      for (const f of [im[2], poster]) if (!fs.existsSync(path.join(root, f))) throw new Error('Animation file not found: ' + f);
+      out.push('<figure><video src="' + esc(im[2]) + '" poster="' + esc(poster) + '" aria-label="' + esc(im[1]) + '" autoplay muted loop playsinline controls preload="metadata"></video><script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){const v=document.currentScript.previousElementSibling;v.autoplay=false;v.pause()}</script><figcaption>' + inline(im[1]) + '</figcaption></figure>'); continue;
+    }
     if (im) { out.push('<figure><img src="' + esc(im[2]) + '" alt="' + esc(im[1]) + '" loading="lazy"><figcaption>' + inline(im[1]) + '</figcaption></figure>'); continue; }
     if (/^## /.test(line)) out.push('<h2>' + inline(line.slice(3)) + '</h2>');
     else if (line.trim()) out.push('<p>' + inline(line) + '</p>');
@@ -61,6 +66,7 @@ function parse(file) {
   meta.catSlug = slugify(meta.category);
   meta.body = md(m[2].trim());
   const firstImg = m[2].match(/!\[[^\]]*\]\((\/blog\/img\/[^)]+)\)/);
+  if (firstImg) firstImg[1] = firstImg[1].replace(/\.mp4$/, '.jpg'); // an animation is represented by its still
   meta.ogImage = meta.image || (firstImg && firstImg[1]) || null;
   meta.words = m[2].split(/\s+/).filter(Boolean).length;
   return meta;

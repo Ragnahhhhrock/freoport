@@ -27,11 +27,11 @@ const ROUTES=[
   ['Around the moles',[-1280,-830],[-1010,-330],[-540,210],380,11,-35,20],['Port Beach to Rous Head',[1500,-740],[600,-620],[-540,-480],400,15,15,55],
   ['Down the harbour to the sea',[1250,340],[500,340],[-400,265],360,12,-10,-50]];
 
-// preset views: id, button, x, y, height looked at, size to fit in the view (m), camera yaw and pitch (degrees), then size and pitch for tall phone screens if they need their own. The harbour view fits the whole port; the ship, captain's, tug, pilot boat and dockside views are worked out live, and the museum view keeps circling.
-export const PRESETS=[['harbour','Harbour',430,120,6,0,-12.6,27],['ship','Follow ship'],['bridge',"Captain's view"],['tug','Tug orbit'],['tugdeck','Aboard the tug'],['pilot','Pilot boat orbit'],['pilotdeck','Aboard the pilot boat'],['dock','Dockside'],['entrance','Harbour entrance',-1044,-351,8,330,13,5,560,9],['terminal','Container terminal',600,-95,14,255,-43,17],
+// preset views: id, button, x, y, height looked at, size to fit in the view (m), camera yaw and pitch (degrees), then size and pitch for tall phone screens if they need their own. The harbour view fits the whole port; the ship, captain's, tug, pilot boat and dockside and crane views are worked out live, and the museum view keeps circling.
+export const PRESETS=[['harbour','Harbour',430,120,6,0,-12.6,27],['ship','Follow ship'],['bridge',"Captain's view"],['tug','Tug orbit'],['tugdeck','Aboard the tug'],['pilot','Pilot boat orbit'],['pilotdeck','Aboard the pilot boat'],['dock','Dockside'],['crane','Crane operator'],['entrance','Harbour entrance',-1044,-351,8,330,13,5,560,9],['terminal','Container terminal',600,-95,14,255,-43,17],
   ['quay','Victoria Quay',-120,335,8,250,157,11],['museum','Maritime Museum']];
 
-export function makeDirector({TAN,GY,heights,roadPos}){
+export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ}){
   const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let on=store('freoportAuto')?store('freoportAuto')==='1':!calm,held=on?null:'harbour',key=null;const every=15;
@@ -100,6 +100,7 @@ export function makeDirector({TAN,GY,heights,roadPos}){
     ()=>{const T=train;return T&&FREIGHT&&T.x>80&&T.x<FREIGHT.len*.7?pick([chase('Freight train',()=>{if(train!==T)return null;const s=T.x-30;if(s<0||s>FREIGHT.len)return null;const q=routeAt(FREIGHT,s);return{x:q.x,y:q.y,h:3,a:q.a,v:22*simSpeed};},75,12,TRAIL)]):null;},
     ()=>{const b=pilotBoat(),n=craftTurn.pilot++%3;return n===1?around(b):n===2?deck(b):pick([chase('Pilot boat',()=>({x:b.x,y:b.y,h:2,a:b.a,v:b.v*simSpeed}),b.len*2.6,10,TRAIL)]);},
     ()=>pick(boats.filter(b=>!b.pilot).map(b=>chase('Small boat in the harbour',()=>({x:b.x,y:b.y,h:2,a:b.a,v:b.v*simSpeed}),b.len*2.6,10,TRAIL))),
+    ()=>{const L=CRAFT.filter(c=>c.v>3&&c.x>-150&&c.x<2700),q=L.filter(c=>c.kind!=='pwc');return pick(few(q.length&&Math.random()<.6?q:L).map(c=>chase(c.kind==='pwc'?'Jet ski off Port Beach':c.name+' off Port Beach and Leighton',()=>CRAFT.includes(c)&&c.x>-240&&c.x<2950?{x:c.x,y:c.y,h:1.2,a:c.a,v:c.v*simSpeed}:null,15,9,TRAIL,'Chase',0)));},
     ()=>{const f=a=>()=>AIR.includes(a)&&a.x>-2600&&a.x<3000&&a.y>-1900&&a.y<1900?{x:a.x,y:a.y,h:a.z+2,a:a.a,v:a.v*simSpeed}:null,L=AIR.filter(a=>a.z>20),r=L.includes(rescue)&&Math.random()<.6?[rescue]:few(L,3);return pick(r.map(a=>chase(a.name,f(a),a.len*3.4,9,TRAIL,'Chase',0)));},
     ()=>wild(),
     ()=>pick(few(trucks).map(k=>chase('Port truck',()=>trucks.includes(k)?{x:k.x,y:k.y,h:2.5,a:Math.atan2(k.dy,k.dx),v:4}:null,32,14,TRAIL))),
@@ -129,7 +130,13 @@ export function makeDirector({TAN,GY,heights,roadPos}){
     const s=Object.assign(o,{eye:true,fixed:true,size:0,skip:0,turn(da,de){oa+=da;oe=Math.max(low-el,Math.min(1.3-el,oe+de));free=true;},zoom(f){lens=Math.max(22,Math.min(80,s.lens()*f));},lens:()=>lens||(H>W?76:64),
       look(dt){const g=gaze();if(!g)return null;if(az===null){az=g.a;el=g.e;}if(!free){const m=1-Math.exp(-dt/.9);az+=wrap(g.a-az)*m;el+=(g.e-el)*m;}
         const A=g.head+az+oa,p=Math.max(low,Math.min(1.35,el+oe)),L=o.reach||40;return{q:{x:g.x+Math.cos(A)*Math.cos(p)*L,y:g.y+Math.sin(A)*Math.cos(p)*L,h:g.h+Math.sin(p)*L},yaw:behind(A),p:-p,d:L};},at(){const k=s.look(0);return k&&k.q;}});return s;}
-  function dock(){const s=worker();key={s,g:s&&s.mode};const b=s?s.berth:berths.find(v=>v.id==='CT2'),c=cranes.filter(v=>v.b===b).sort((p,q)=>Math.abs(p.cx-b.x)-Math.abs(q.cx-b.x))[0];
+  const craneFor=s=>{const b=s?s.berth:berths.find(v=>v.id==='CT2');return cranes.filter(v=>v.b===b).sort((p,q)=>Math.abs(p.cx-b.x)-Math.abs(q.cx-b.x))[0];};
+  // the operator's cab hangs behind the trolley and travels with it, facing the water. Eyes follow the box down through the glass floor. CAB matches the cab in vessels.js: [metres below the boom, metres behind the trolley]
+  const CAB=[3.45,4.55];
+  function cab(){const s=worker();key={s,g:s&&s.mode};const c=craneFor(s),E0=-.62;
+    return eyes({name:job(s),note:'Crane cab',crane:c,reach:16},-1.48,()=>{const h=HB-CAB[0],z=trolleyZ(c),drop=h-(c.sy===undefined?h-3:c.sy+2),e=-Math.atan2(drop,CAB[1]);
+      return{x:c.cx,y:z-CAB[1],h:h-GY,head:Math.PI/2,a:0,e:s?(calm?-.85:E0+(e-E0)*.8):-.3};});}
+  function dock(){const s=worker();key={s,g:s&&s.mode};const c=craneFor(s);
     const x=c.cx+23,y=QN-14,h=1.7,A0=Math.atan2(15,-29),E0=14*D;
     return eyes({name:job(s),note:'Dockside'},-.3,()=>{const dx=c.cx-x,dz=c.sz-y,on=!calm&&c.sz!==undefined&&c.raise<.2;
       return{x,y,h,head:A0,a:on?wrap(Math.atan2(dz,dx)-A0)*.45:0,e:E0+(on?(Math.atan2(c.sy+1-GY-h,Math.hypot(dx,dz))-E0)*.32:0)};});}
@@ -167,7 +174,7 @@ export function makeDirector({TAN,GY,heights,roadPos}){
   // round and round the museum, a lap every 80 seconds
   function museum(){const l=LANDMARKS.find(v=>v[0]==='WA Maritime Museum'),q={x:l[1],y:l[2],h:l[3]},y0=cam.yaw;return{name:'WA Maritime Museum',note:'Orbit',at:()=>q,size:l[4]*1.1,skip:l[4]*.55,p0:l[5]*D,p1:l[5]*D,k0:1,k1:1,o0:y0,o1:y0,spin:calm?0:TAU/80,spun:0};}
   function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
-  function hold(id){drop();on=false;idle=null;fly=null;held=id;key=/^(ship|dock|bridge|tug|pilot)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='museum'?museum():/^(tug|pilot)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=null;shot.hold=q;
+  function hold(id){drop();on=false;idle=null;fly=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():id==='museum'?museum():/^(tug|pilot)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=null;shot.hold=q;
     if(calm){from=null;fade=1;}else{from={...cam,h:cam.hk?cam.h:null};ft=0;fade=0;}show();}
 
   /* ---------- running order ---------- */
@@ -236,8 +243,8 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,see,LANDMARKS,ROUTES,
     // for screenshots and checks: hold one view at a point u (0 to 1) of its run
     pose(s,u){on=true;held=null;shot=s;from=null;fade=0;t=u*every;const q=s.at(u);s.head=q.a||0;s.pitch=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
-    tick(){const now=performance.now(),dt=Math.min(.25,(now-was)/1000);was=now;if(ready<2){if(++ready===2)H0=heights();return;}
-      if(held){if(!shot||(held==='ship'||held==='bridge')&&(target()!==key.s||stage(key.s)!==key.g))hold(held);if((held==='tug'||held==='tugdeck')&&tugNow()!==key.s)hold(held);if(held==='dock'){const s=worker();if(s!==key.s)hold(held);else if(s&&s.mode!==key.g){key.g=s.mode;shot.name=job(s);show();}}apply(dt);fade=Math.max(0,fade-dt/.45);return;}
+    tick(){const now=performance.now(),dt=Math.min(.25,(now-was)/1000);was=now;for(const c of cranes)c.slow=held==='crane'&&shot&&shot.crane===c?4:1;if(ready<2){if(++ready===2)H0=heights();return;}
+      if(held){if(!shot||(held==='ship'||held==='bridge')&&(target()!==key.s||stage(key.s)!==key.g))hold(held);if((held==='tug'||held==='tugdeck')&&tugNow()!==key.s)hold(held);if(held==='dock'||held==='crane'){const s=worker();if(s!==key.s)hold(held);else if(s&&s.mode!==key.g){key.g=s.mode;shot.name=job(s);show();}}apply(dt);fade=Math.max(0,fade-dt/.45);return;}
       if(!on){if(cam.hk){cam.hk*=Math.exp(-dt/.35);if(cam.hk<.004)cam.hk=0;}const m=1-Math.exp(-dt/.35);if(cam.fov)cam.fov=Math.abs(cam.fov-LENS)<.05?0:mix(cam.fov,LENS,m);if(!fly&&cam.pitch<.1)cam.pitch=mix(cam.pitch,.12,m);
         if(idle!==null&&!ptrs.size&&(idle-=dt)<=0)start();return;}
       if(!shot)begin();t+=dt;if(t>=every)begin();
