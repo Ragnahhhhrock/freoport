@@ -202,8 +202,34 @@ export function makeVessels({THREE,K,GY,HB,V3}){
   {const k=new Kit();k.box(0,.5,0,4.6,.7,1.85,'#f2c230').box(.5,1.2,0,1.9,.75,1.7,'#28333c').box(.5,1.95,0,1.7,.1,1.6,'#f2c230').box(.5,2.05,0,.5,.2,1.2,'#ff9d1e').box(-1.5,1.1,0,1.7,.3,1.8,'#d9ad28');for(const x of[-1.5,1.5])for(const z of[-.85,.85])k.steer(x,z,x>0?1:0,0,()=>wheel(k,x,z,.4));V.ute=done(k);}
   // straddle carrier: stands over the box it carries
   {const k=new Kit(),c='#e3a421';for(const z of[-2.35,2.35]){k.box(0,1.3,z,8.6,.8,.75,c).box(0,11.4,z,9,.8,.7,c);for(const x of[-3.6,-1.2,1.2,3.6])k.steer(x,z,x/3.6,0,()=>wheel(k,x,z,.8,.6));for(const x of[-3.7,3.7])k.box(x,1.6,z,.6,10,.6,c);k.beam([-3.7,2.4,z],[0,11,z],.22,c).beam([3.7,2.4,z],[0,11,z],.22,c);}for(const x of[-3.7,0,3.7])k.box(x,11.5,0,.7,.7,5,c);k.box(-1.2,12.1,0,3.4,1.1,3.6,'#b98312').box(3.6,8.6,-1.3,1.9,2.1,1.7,'#f4f5f5').box(3.65,9.1,-1.3,1.94,1.2,1.74,'#26333d').box(0,7.3,0,12,.4,2.2,'#4a5157');for(const x of[-2.6,2.6])for(const z of[-.8,.8])k.box(x,7.6,z,.1,3.9,.1,'#22262a');V.straddle=k.geo();}
-  {const k=new Kit();k.box(0,.7,0,19,.8,2.9,'#30373d').box(-1.4,1.5,0,14.4,2.6,2.3,'#e0861d').box(7,1.5,0,3.6,3.1,2.9,'#f2c24a').box(7.4,3,0,3.1,1,2.96,'#26333d').box(8.8,1.5,0,1.4,1.6,2.8,'#e0861d').box(-1.4,4.1,0,9,.35,1.6,'#b86a14');for(const x of[-7,-5.2,5.2,7])for(const z of[-.75,.75])k.steer(x>0?6.1:-6.1,0,x>0?1:0,x>0?0:1,()=>wheel(k,x,z,.5,.2));V.loco=k.geo();}
-  {const k=new Kit();k.box(0,1,0,18.6,.4,2.5,'#5a5148');for(const x of[-7.4,-5.8,5.8,7.4])for(const z of[-.75,.75])k.steer(x>0?6.6:-6.6,0,x>0?1:0,x>0?0:1,()=>wheel(k,x,z,.45,.2));V.wagon=k.geo();}
+  /* Port container train. Locomotive: G class (Clyde/EMD JT26C-2SS, Co-Co, a cab at each end, 19.82 m long). The yellow and black follow captions of the Fremantle trains; where each colour goes, and small fittings, are estimated. y = 0 is the top of the rail. */
+  {const k=new Kit(),bk='#1f2325',ye='#f2b51d',gr='#5c6468',dk='#131a1f',W=1.46;
+   k.box(0,1.02,0,18.7,.42,2.84,'#2a2e30').box(0,.32,0,4.6,.85,2.5,'#24292b');
+   const pf=[[W,1.42],[W,3.42],[W-.28,3.86],[W-.75,4.06],[0,4.1]],pc=[bk,bk,gr,gr];
+   for(const s of[-1,1])for(let i=0;i<4;i++)k.skin([[-7.7,pf[i][1],s*pf[i][0]],[7.7,pf[i][1],s*pf[i][0]]],[[-7.7,pf[i+1][1],s*pf[i+1][0]],[7.7,pf[i+1][1],s*pf[i+1][0]]],pc[i]);
+   for(const s of[-1,1]){k.box(0,1.5,s*(W+.01),15.4,.5,.03,ye).box(0,2.02,s*(W+.012),15.4,.05,.03,'#f4f4f0');
+     for(const x of[-4.9,-3,-1.1,.8,2.7,4.6])k.box(x,2.5,s*(W+.012),1.55,.85,.04,'#33393c');for(const x of[-4.9,-3,-1.1,.8,2.7,4.6])for(let y=2.58;y<3.3;y+=.16)k.box(x,y,s*(W+.03),1.5,.04,.03,'#454c50');
+     k.box(-6.35,1.5,s*(W+.02),.75,1.9,.03,'#2f3538').box(6.35,1.5,s*(W+.02),.75,1.9,.03,'#2f3538');for(const x of[-6.8,-5.9,5.9,6.8])k.beam([x,1.35,s*(W+.09)],[x,3.1,s*(W+.09)],.045,'#e8e8e2');}
+   for(const e of[-1,1]){const X=x=>x*e,n=[[9.12,1.05,1.3],[9.3,1.5,1.32],[9.34,2.45,1.3],[8.62,3.5,1.2],[8.25,3.92,.9],[7.95,4.08,.45]],rz=[W,W,W,W-.02,W-.3,W-.75],ry=[1.05,1.5,2.45,3.42,3.86,4.06];
+     for(const s of[-1,1])k.skin(n.map(p=>[X(p[0]),p[1],s*p[2]]),ry.map((y,i)=>[X(7.7),y,s*rz[i]]),ye);
+     for(let i=0;i<n.length-1;i++)k.face([[X(n[i][0]),n[i][1],n[i][2]],[X(n[i][0]),n[i][1],-n[i][2]],[X(n[i+1][0]),n[i+1][1],-n[i+1][2]],[X(n[i+1][0]),n[i+1][1],n[i+1][2]]],i===0?bk:ye);
+     k.skin([[X(7.7),4.08,-.75],[X(7.7),4.08,.75]],[[X(7.95),4.08,-.45],[X(7.95),4.08,.45]],ye);
+     const f=y=>X(9.36-(y-2.45)*.686);for(const[a,b]of[[-1.12,-.06],[.06,1.12]])k.face([[f(2.6),2.6,a],[f(2.6),2.6,b],[f(3.36),3.36,b*.95],[f(3.36),3.36,a*.95]],dk);
+     for(const s of[-1,1]){k.face([[X(7.85),2.5,s*(W+.012)],[X(8.75),2.5,s*1.385],[X(8.4),3.25,s*1.345],[X(7.85),3.25,s*(W+.006)]],dk);k.box(X(9.33),1.62,s*.95,.08,.26,.5,'#23282b').box(X(9.38),1.66,s*1.06,.03,.17,.18,'#fff4d2').box(X(9.38),1.66,s*.84,.03,.17,.16,'#a3222a');k.beam([X(9.42),1.15,s*1.2],[X(9.42),2.2,s*1.2],.045,'#e8e8e2');}
+     k.box(X(8.42),3.72,0,.12,.24,.62,'#23282b').box(X(8.5),3.76,.15,.04,.16,.2,'#fff4d2').box(X(8.5),3.76,-.15,.04,.16,.2,'#fff4d2');
+     k.box(X(9.3),.28,0,.16,.75,2.5,ye);for(const z of[-.95,-.32,.32,.95])k.box(X(9.395),.3,z,.02,.7,.28,bk);k.box(X(9.62),.72,0,.6,.28,.34,'#1b1f21');}
+   for(const x of[-5.4,-3.9,-2.4])k.cyl(x,4.05,0,.62,.14,'#3a4144',.62,16).cyl(x,4.19,0,.12,.05,'#8a9296',.12,8);k.box(1.2,4.06,0,2.2,.2,.9,'#3a4144').box(.3,4.2,0,.7,.22,.45,'#15191b').box(4.6,4.06,0,1.6,.16,1.2,'#4a5255').box(-7.1,4.02,.4,.5,.24,.14,'#caa03a').box(-7.1,4.02,.62,.4,.24,.14,'#caa03a');
+   for(const b of[-6.15,6.15])k.steer(b,0,b>0?1:0,b>0?0:1,()=>{k.box(b,.5,0,4.6,.36,1.7,'#33302d');for(const s of[-1,1]){k.box(b,.52,s*.98,4.9,.3,.18,'#4b4642');for(const e of[-1.85,0,1.85]){wheel(k,b+e,s*.72,.51,.14);k.box(b+e,.4,s*1.06,.36,.36,.12,'#5d5752');}}});
+   V.loco=k.geo();}
+  /* 40 ft container wagon: 50 to a train, 12.95 m apart. Open skeleton frame on two bogies; details estimated */
+  {const k=new Kit(),c='#6a4434';k.box(0,.62,0,12.5,.36,.5,c);for(const s of[-1,1])k.box(0,.72,s*1.02,12.4,.27,.14,c);for(const x of[-6.12,-3.1,-.12,.12,3.1,6.12])k.box(x,.74,0,.2,.24,2.3,c);for(const x of[-6.02,-.1,.1,6.02])for(const s of[-1,1])k.box(x,.98,s*1.1,.16,.05,.14,'#a8afb2');
+   for(const b of[-4.55,4.55])k.steer(b,0,b>0?1:0,b>0?0:1,()=>{k.box(b,.42,0,1.9,.22,1.5,'#35302c');for(const s of[-1,1]){k.box(b,.4,s*.95,2.5,.26,.15,'#4c4540');for(const e of[-.9,.9])wheel(k,b+e,s*.72,.43,.13);}});for(const e of[-1,1])k.box(e*6.38,.62,0,.3,.24,.3,'#23282a').box(e*6.2,.5,.85,.08,.75,.08,'#d8d8d0');V.wagon=k.geo();}
+  /* Reach stacker: body with the boom's pivot at the back; the boom and the spreader are separate parts, stretched and placed in r3d.js */
+  {const k=new Kit(),c='#d9541e',d='#2a3034';k.box(-.2,.95,0,7.4,.75,2.3,c).box(-3,1.6,0,2,1.35,2.9,c).box(-3.95,.8,0,.5,1.6,3,'#3a4144').box(-.3,1.7,-1.25,1.9,.7,.6,d).box(-.3,1.7,1.25,1.9,.7,.6,d);
+   k.box(-.35,2.35,0,1.9,1.75,1.6,'#e9ecec').box(.05,2.75,0,1.35,1.05,1.64,'#1f2c36').box(-3,2.9,-.75,.7,1.1,.22,c).box(-3,2.9,.75,.7,1.1,.22,c);
+   for(const s of[-1,1]){wheel(k,2.6,s*1.62,.86,.62);wheel(k,2.6,s*.98,.86,.5);k.steer(-2.6,s*1.35,0,1,()=>wheel(k,-2.6,s*1.35,.8,.55));k.box(2.6,1.75,s*1.3,2.1,.1,1.4,'#e8b63a');}V.stacker=k.geo();}
+  {const g=new THREE.BoxGeometry(1,1,1);g.translate(.5,0,0);const k=new Kit();k.add(g,'#d9541e');V.boom=k.geo();}
+  {const k=new Kit(),c='#e8b63a';k.box(0,.2,0,.9,.35,3.4,c).box(0,.55,0,.6,.5,.6,'#3a4144');for(const s of[-1,1]){k.box(0,.12,s*3.6,.4,.28,4.8,c).box(0,.02,s*5.92,2.34,.32,.3,c);for(const e of[-1.1,1.1])k.box(e,-.1,s*5.92,.14,.2,.16,'#3a4144');}V.spread=k.geo();}
   {const k=new Kit(),h=hull(k,13,4.2,1.5,{col:'#ffffff',boot:'#2b4a68',deck:'#d8dcdc',sheer:.7,bulb:0,rake:1.2,full:.5});k.box(-.4,1.4,0,4.8,1.6,2.8,'#f4f6f6').box(-.2,2,0,4.6,.75,2.86,'#26333d').box(-.5,3,0,5.2,.14,3.1,'#ffffff').beam([-1,3.1,0],[-1,5,0],.1,'#dfe3e4');V.launch=k.geo();}
   return{ferry,ship,tug,pilot,crane,vehicles:V};
 }

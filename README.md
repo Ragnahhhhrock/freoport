@@ -91,6 +91,15 @@ Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA
 - `tools/3d/rail-ramps.py` cuts ground-level track out of `3d/data/harbour.json` under the ramps. Run it after `prep.py`.
 - Estimated: train type and length per trip, gradients, and empty trains at the start and end of the day.
 
+## Freight trains (North Quay Rail Terminal)
+
+- `freight.js` (shared by both views) holds the container train: route, heights, timetable, loads, terminal work and level crossings. Positions depend only on the Perth time shown.
+- Route, from OpenStreetMap: up the coast past the Round House and Victoria Quay, over the river on the Perth-bound passenger track, over Tydeman Road on a bridge, back across it on the level, into North Quay.
+- Published: five return services a day, three to Forrestfield and two to Kenwick ([Intermodal Group](https://intermodal.net.au/operational-structure/)); up to 100 TEU a train ([Fremantle Ports](https://fremantleports.com.au/news/new-rail-wagons-mean-more-trucks-off-road)); one locomotive, first train out 05:10 and last in about 00:50 ([Fremantle Shipping News, 2022](https://fremantleshippingnews.com.au/2022/03/15/trains-trucks-containers-the-future-of-freo/)); 50 wagons ([Watco](https://www.watco.com/a-sweet-surprise-for-western-australia-motorists/)); no freight on the passenger line on weekdays 06:15 to 09:30 and 15:15 to 18:30 (Main Roads WA).
+- Estimated: all other times, four services at weekends, speeds, gradients, wagon loads, the locomotive's paint layout, boom gates, and how the terminal works a train. Boxes between the trackside row and the stacks are not animated.
+- `slot()` moves each run by up to a few minutes to find a gap between passenger trains. Times are `TT` in `freight.js`.
+- Drawing: `V.loco`, `V.wagon` and `V.stacker` in `3d/vessels.js`, `drawFreight()` in `3d/r3d.js`, ramps and crossings in `3d/railway.js`. Run `tools/3d/rail-ramps.py` if the ramps change.
+
 ## Rottnest ferries
 - `ferries.js` (shared by both views) holds the Rottnest Express and SeaLink timetables, the fleet, berths, harbour tracks and the day planner. Boat positions depend only on the Perth time shown, so they follow the time slider.
 - Loaded times: Rottnest Express 29 Dec 2026 to 31 Jan 2027, SeaLink to 27 Apr 2027. Later dates use the nearest pattern and the board says so. To extend, add patterns to `FT_REX` / `FT_SL` and dates to `ferryTable()`.
