@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=1';
 import {makeKit} from './kit.js?v=6';
-import {makeStructures,setLandmarks} from './structures.js?v=22';
+import {makeStructures,setLandmarks} from './structures.js?v=23';
 import {makeRailway} from './railway.js?v=10';
 import {makeVessels,trolleyZ} from './vessels.js?v=18';
 import {makeHarbourRail} from './harbourrail.js?v=1';
@@ -14,7 +14,7 @@ import {makeWatercraft} from './watercraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=4';
 import {makeTwoWheel} from './twowheel.js?v=3';
 import {makeVehicleLights} from './vehiclelights.js?v=1';
-import {makeDirector} from './director.js?v=37';
+import {makeDirector} from './director.js?v=38';
 import {makeBusStops} from './busstops.js?v=5';
 import {makeWildlife} from './wildlife.js?v=3';
 import {makeOcean} from './ocean.js?v=4';
@@ -28,6 +28,7 @@ import {makeTruckPark,inTruckArea} from './truckstop.js?v=1';
 import {makeFences} from './fences.js?v=2';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
+import {makeCannon} from './cannon.js?v=1';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // moves the loading bar (tools/3d/loader.js) and lets the browser paint it
@@ -76,7 +77,7 @@ async function boot(){
   /* ---------- fixed world ---------- */
   setLandmarks(bin);const S=makeStructures(ctxS);
   await say(82,'Launching the ships');
-  const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS),dining=makeDining({...ctxS,crowd:ppl.crowd,lampAt:(...l)=>S.lamps.push(l)}),folk=makeFerryFolk({...ctxS,crowd:ppl.crowd}),hrl=makeHarbourRail({...ctxS,crowd:ppl.crowd,lampAt:(x,y,z,r)=>S.lamps.push([x,y,z,r,'white',.85])}),bch=makeBeach(ctxS),dkf=makeDeckFolk({...ctxS,crowd:ppl.crowd,hb:ves.hb,folk}),mof=makeMoleFolk({...ctxS,crowd:ppl.crowd,rocks:one('rocks').v,land:of('land')});
+  const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS),dining=makeDining({...ctxS,crowd:ppl.crowd,lampAt:(...l)=>S.lamps.push(l)}),folk=makeFerryFolk({...ctxS,crowd:ppl.crowd}),hrl=makeHarbourRail({...ctxS,crowd:ppl.crowd,lampAt:(x,y,z,r)=>S.lamps.push([x,y,z,r,'white',.85])}),bch=makeBeach(ctxS),gun=makeCannon({...ctxS,crowd:ppl.crowd,blTop:Math.max(0,...of('bluff').map(b=>b.z))}),dkf=makeDeckFolk({...ctxS,crowd:ppl.crowd,hb:ves.hb,folk}),mof=makeMoleFolk({...ctxS,crowd:ppl.crowd,rocks:one('rocks').v,land:of('land')});
 
   /* ---------- container yard: every box in the simulated stacks, straddle-carrier style (up to three high, wheel gaps between rows) ---------- */
   // the moving sea follows the live swell and wind (or the chosen weather preset); if it cannot start, the sea stays one flat colour
@@ -268,7 +269,7 @@ async function boot(){
     RIDERS.doors(trMs).forEach(d=>{const a=d.s>0?d.a:d.a+Math.PI,c=Math.cos(a),n=Math.sin(a),y=rly.RY;const out=.977+.023*ease(Math.min(1,d.q/.25)),sl=ease(Math.max(0,(d.q-.15)/.85));pWay.put(d.x,y,d.y,a,null,1,1,out);if(night)inner(0,2.31,1.516,1.2,.62);for(const e of[-1,1]){const u=e*(.375+.765*sl);pLeaf.put(d.x+c*u,y,d.y+n*u,a,null,1,1,out);} // the leaves come out from the side of the car, then slide
       });ppl.riders(trMs,camera);
     rly.crossing(g=>g?g.shut:TRAINS.crossing(trMs)||FREIGHT.XG.some(q=>q.shared&&q.shut),dt,t,dyn);air.sync(t,dt,dyn);drn.sync(t,dt,camera);wild.sync(t,camera,gm.uniforms.h.value);wcr.sync(t,dyn,ocean&&ocean.on?ocean:null);
-    folk.draw(camera);ppl.draw(dt,camera,Math.hypot(camera.position.x+20,camera.position.y,camera.position.z-960));dining.draw(PEOPLE.now(),camera);bch.draw(camera,ocean&&ocean.on?ocean.at:null);
+    gun.draw(dt,camera,director.shot,gm.uniforms.h.value);folk.draw(camera);ppl.draw(dt,camera,Math.hypot(camera.position.x+20,camera.position.y,camera.position.z-960));dining.draw(PEOPLE.now(),camera);bch.draw(camera,ocean&&ocean.on?ocean.at:null);
     PP.length=0;live.forEach((g,s)=>PP.push([s,g.root]));atAnchor.forEach(([o,s])=>PP.push([s,o]));
     boats.forEach(b=>{const a=b.a,q=ocean&&ocean.on?ocean.ride(b.x,b.y,a,b.len,b.len*.32):null,hv=b.hv=q?q.y:heave(b.x,b.y,1);if(b.pilot){pilotM.position.set(b.x,hv,b.y);pilotM.rotation.y=-a;if(ocean)afloat(pilotM,b.x,b.y,a,b.len,b.len*.32,1);if(director.aboard!==b)dyn(b.x-3.7*Math.cos(a),8.2,b.y-3.7*Math.sin(a),4,'white',.7);return;}pBoat.put(b.x,hv,b.y,a,'#ffffff',b.len/13,b.len/13,b.len/13,q?q.p:0);dyn(b.x,5,b.y,4,'white',.7);});
     dkf.draw(dt,camera,{ships:PP,ferries:ferries.map((f,i)=>[f,ferM[i].root]),tugs:tugs.map((k,i)=>[k,tugM[i]]),pilot:[boats.find(b=>b.pilot),pilotM]});mof.draw(dt,camera);
@@ -291,7 +292,7 @@ async function boot(){
 
   /* ---------- auto camera ---------- */
   // everything that moves, and the sea and sky
-  const moving=()=>[fbox,...(ocean?[ocean.mesh]:[]),...ppl.meshes,...VL.meshes,...dining.meshes,...folk.meshes,dkf.mesh,mof.mesh,...hrl.meshes,...beach.meshes,...tma.meshes,...bch.meshes,air.root,wcr.root,drn.root,wild.root,sky,glows,rainM,lines,loose,...[...tk,...two.pools,pSign,pB1,pB2,pBF,pBR,pBD,pIn,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].map(p=>p.m),...signs,...tugM,pilotM,...ferM.map(g=>g.root),...[...live.values()].map(g=>g.root)];
+  const moving=()=>[fbox,...(ocean?[ocean.mesh]:[]),...ppl.meshes,...VL.meshes,...dining.meshes,...folk.meshes,dkf.mesh,mof.mesh,...hrl.meshes,...beach.meshes,...tma.meshes,...bch.meshes,...gun.meshes,air.root,wcr.root,drn.root,wild.root,sky,glows,rainM,lines,loose,...[...tk,...two.pools,pSign,pB1,pB2,pBF,pBR,pBD,pIn,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].map(p=>p.m),...signs,...tugM,pilotM,...ferM.map(g=>g.root),...[...live.values()].map(g=>g.root)];
   terrain.settle(scene,[...moving(),...craneM.map(c=>c.root),...atAnchor.map(q=>q[0]),yard]); // the port is built flat; this lays the town over its hills
   // height of everything fixed, on a 4 m grid, read back from one drawing of the port seen from straight above (in half metres)
   function heights(){const x0=-1900,y0=-1500,c=4,nx=1200,ny=820,rt=new THREE.WebGLRenderTarget(nx,ny),o=new THREE.OrthographicCamera(-nx*c/2,nx*c/2,ny*c/2,-ny*c/2,1,900),px=new Uint8Array(nx*ny*4),h=new Float32Array(nx*ny);

@@ -66,7 +66,11 @@ function gull(){const n=Math.floor(2.4*SR),x=new Float32Array(n),N=2+Math.floor(
 function horn(notes,sec,bright){const n=Math.floor((sec+2.2)*SR),d=new Float32Array(n),on=sec*SR;
   for(const f0 of notes)for(const det of[1,1.0045])for(let k=1;k*f0<Math.min(5200,f0*24);k++){const f=f0*det*k,a=Math.pow(k,-.75)*Math.exp(-k*f0/bright),w=TAU*f/SR,ph=R()*TAU;for(let i=0;i<n;i++){const at=Math.min(1,i/(.16*SR)),e=at*at*(i<on?1:Math.exp(-(i-on)/(.09*SR)));if(e<1e-4&&i>on)break;d[i]+=a*e*Math.sin(w*i+ph);}}
   const x=d.slice();for(const[t,g]of[[.31,.22],[.62,.15],[1.05,.09],[1.6,.05]]){const o=Math.floor(t*SR);for(let i=o;i<n;i++)x[i]+=d[i-o]*g;}return level(x,.2);}
-const SHOT={clunk,clank,bang,rods,gull,
+// black powder gun with a blank charge: a sharp crack, a deep thump, a long rumble, and the echo off the town and the harbour
+function cannon(){const n=Math.floor(4.6*SR),x=new Float32Array(n),i0=Math.floor(.004*SR),b=noise(n),lo=filt(b,'lp',150,.8,false),mid=filt(b,'lp',620,.6,false),e=(i,t)=>Math.exp(-i/(t*SR));
+  for(let i=i0;i<n;i++){const j=i-i0;x[i]=b[i]*1.1*e(j,.007)+mid[i]*3.2*e(j,.075)+lo[i]*5.5*e(j,.5)+1.7*Math.sin(TAU*(44*j/SR+1.9*(1-e(j,.05))))*e(j,.17);x[i]=Math.tanh(x[i]*1.3);}
+  const d=filt(x,'lp',900,.7,false);for(const[t,g]of[[.34,.3],[.61,.2],[1.05,.15],[1.7,.08]]){const o=Math.floor(t*SR);for(let i=o;i<n;i++)x[i]+=d[i-o]*g;}for(let i=0;i<SR*.4;i++)x[n-1-i]*=i/(SR*.4);return level(x,.2);}
+const SHOT={cannon,clunk,clank,bang,rods,gull,
   // a short toot from a straddle carrier or truck
   toot:()=>horn([392,494],.28,1900),
   // the bigger the ship, the deeper the whistle
