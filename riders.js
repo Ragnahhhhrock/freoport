@@ -89,8 +89,8 @@ const RIDERS=(function(){
         const s=p.fade?Math.min(1,p.inB<1e8?(K[n][0]-t)/.7:(t-K[0][0])/.7):1;
         o.push({p,x:a[1]+dx*f,y:a[2]+dy*f,z:a[3]+(b[3]-a[3])*f,a:g,s,mv,ph:(p.d[i]+D*f)*4.1/p.kk%6.28318,in:t<p.inB&&p.inA===0||p.inA>0&&t>p.inA,wait:mv<.05,at:v.at});}}
     return lr=o;}
-  /* open doors on the platform side: q is how far open, 0 to 1 */
-  function doors(ms){const o=[];for(const v of visits(ms)){const t=v.t,q=Math.max(0,Math.min(1,(t-v.a-.8)/1.4,(v.b-1.4-t)/1.4));if(q<=0)continue;for(const e of doorsOf(v.m.f,v.at,v.dir))o.push({...e,q});}return o;}
+  /* open doors on the platform side: q is how far through opening, 0 to 1, at a steady rate; the drawing eases it. Opening ends before the first person steps off, and closing starts after the last one is in */
+  function doors(ms){const o=[];for(const v of visits(ms)){const t=v.t,q=Math.max(0,Math.min(1,(t-v.a-.6)/2.1,(v.b-1.2-t)/2.1));if(q<=0)continue;for(const e of doorsOf(v.m.f,v.at,v.dir))o.push({...e,q});}return o;}
   return{at,doors,visits,build,shut,nf,wid,NX,EX,FY,TOP,V,N};
 })();
 if(typeof module!=='undefined')module.exports=RIDERS;

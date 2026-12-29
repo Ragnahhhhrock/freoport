@@ -3,7 +3,7 @@
    Everyone waiting is waiting for one timetabled bus. The bus holds until they are on and everyone getting off is on the footpath. */
 const BUSPAX=(function(){
   const DOOR={b8:[5.66,.39],b7:[5.66,.39],gas:[5.82,.5],art:[8.6,3.5]}; // front and middle door, metres ahead of the middle of the bus
-  const SIDE=1.68,GAP=1.2; // where someone stands beside the bus; how far short of the post the front door stops
+  const SIDE=1.68,IN=1.35,GAP=1.2; // where someone stands beside the bus; how far in from there they walk, which is out of sight behind the wall inside the doorway; how far short of the post the front door stops
   const L=[],calls=new Map(),AHEAD=480;let T=0,scan=0,hour=12,rush=1;
   const S=BUSSTOPS.map((s,i)=>{if(!s)return null;const w=[],q=[];for(let k=0;k<s.w.length;k+=2)w.push([s.w[k],s.w[k+1]]);for(let k=0;k<s.q.length;k+=3)q.push({x:s.q[k],y:s.q[k+1],sit:s.q[k+2],p:null});
     const c=[];if(s.c)for(let k=0;k<s.c.length;k+=2)c.push([s.c[k],s.c[k+1]]);return{i,x:s.p[0],y:s.p[1],a:s.a,w,at:s.i,q,c,shelter:s.s||null,name:BUSDATA.stops[i][0],n:0,bus:null};});
@@ -28,7 +28,7 @@ const BUSPAX=(function(){
   function away(p){leave(p);const s=p.s,j=near(s.w,p.x,p.y),b=j,f=s.w.length-1-j,W=(b>=8||b>f)?s.w.slice(0,j+1).reverse():s.w.slice(j);p.c=p.bus=null;send(p,W,'away');}
 
   /* ---------- a bus at a stop ---------- */
-  const doorAt=(v,k)=>{const c=Math.cos(v.ang),n=Math.sin(v.ang),d=DOOR[v.ty][k];if(v.ty==='art'){const u=d+2.1;return[v.jx+c*u+n*SIDE,v.jy+n*u-c*SIDE];}return[v.px+c*d+n*SIDE,v.py+n*d-c*SIDE];};
+  const doorAt=(v,k,SD=SIDE)=>{const c=Math.cos(v.ang),n=Math.sin(v.ang),d=DOOR[v.ty][k];if(v.ty==='art'){const u=d+2.1;return[v.jx+c*u+n*SD,v.jy+n*u-c*SD];}return[v.px+c*d+n*SD,v.py+n*d-c*SD];};
   const id=v=>v.key+'|'+v.nx,callOf=v=>calls.get(id(v)),stopOf=v=>S[v.trip.r[3][v.nx]];
   // where the middle of the bus should be when it stops, for the post at distance d along its route
   const target=(v,i)=>{const h=v.L/2+.5;return Math.max(h,Math.min(v.path.L-h,BUS.posts(v.trip.r)[i]-GAP-DOOR[v.ty][0]));};
@@ -37,13 +37,14 @@ const BUSPAX=(function(){
   const last=v=>{const r=v.trip.r;return v.nx===r[1].length-1&&r[4]<=r[2][v.nx]+1;};
   // nobody waiting and nobody getting off: drive on, unless the bus is running early
   function pass(v,u){if(v.nx===0||last(v)||u<v.trip.r[2][v.nx]-30)return false;load(v);const c=callOf(v);return!v.off&&!(c&&(c.list.length||c.due.length));}
-  function serve(v,dt){ // called while the bus stands at a stop; true while people are still using the doors
+  const bike=d=>typeof CYC!=='undefined'&&CYC.V.some(c=>{const dx=d[0]-c.px,dy=d[1]-c.py,u=dx*Math.cos(c.ang)+dy*Math.sin(c.ang);return c.mv>.3&&u>-1.5&&u<4+c.mv*2&&Math.abs(dy*Math.cos(c.ang)-dx*Math.sin(c.ang))<2.2;}); // someone is riding up to the door: let them by first
+  function serve(v,dt){ // called while the bus stands at a stop; true while people are still using the doors. Nobody steps on or off until they are fully open (v.dr = 1)
     load(v);const s=stopOf(v),c=callOf(v);s.bus=v;v.open=true;v.tick=(v.tick||0)-dt;let use=false;
-    if(v.off>0){use=true;if(v.tick<=0&&v.hold>.8){v.tick=.95+Math.random()*.35;v.off--;v.load--;const d=doorAt(v,1),p=add(s,'off',d[0],d[1],v.ang-Math.PI/2);p.bus=v;const j=near(s.w,d[0],d[1]);
-        const K=s.c.length&&Math.hypot(s.c[0][0]-d[0],s.c[0][1]-d[1])<6?[s.c[0]]:[s.w[j]];p.after=K[0]===s.c[0]?[...s.c.slice(1),...s.w.slice(0,near(s.w,...s.c[s.c.length-1])+1).reverse()]:null;send(p,K,'off');}}
+    if(v.off>0){use=true;if(v.tick<=0&&v.dr>=1&&!bike(doorAt(v,1))){v.tick=.95+Math.random()*.35;v.off--;v.load--;const d=doorAt(v,1),o=doorAt(v,1,SIDE-IN),p=add(s,'off',o[0],o[1],v.ang-Math.PI/2);p.bus=v;p.g=p.up=1;const j=near(s.w,d[0],d[1]);
+        const K=s.c.length&&Math.hypot(s.c[0][0]-d[0],s.c[0][1]-d[1])<6?[s.c[0]]:[s.w[j]];p.after=K[0]===s.c[0]?[...s.c.slice(1),...s.w.slice(0,near(s.w,...s.c[s.c.length-1])+1).reverse()]:null;send(p,[d,...K],'off');}}
     for(const p of L)if(p.bus===v&&(p.st==='off'||p.st==='on'||p.st==='step'))use=true;
     if(c){const w=c.list.filter(p=>p.st==='wait');if(c.list.some(p=>p.st==='in')&&v.hold<30)use=true;
-      if(w.length){use=true;if(!v.off&&v.tick<=0&&v.hold>1){v.tick=1.15+Math.random()*.5;const d=doorAt(v,0),e=q=>Math.hypot(q.x-d[0],q.y-d[1]),p=w.sort((a,b)=>e(a)-e(b))[0],j=near(s.w,d[0],d[1]);leave(p);p.bus=v;c.list.splice(c.list.indexOf(p),1);send(p,[s.w[j],d],'on');}}}
+      if(w.length){use=true;if(!v.off&&v.tick<=0&&v.dr>=1&&!bike(doorAt(v,0))){v.tick=1.15+Math.random()*.5;const d=doorAt(v,0),e=q=>Math.hypot(q.x-d[0],q.y-d[1]),p=w.sort((a,b)=>e(a)-e(b))[0],j=near(s.w,d[0],d[1]);leave(p);p.bus=v;c.list.splice(c.list.indexOf(p),1);send(p,[s.w[j],d],'on');}}}
     return use&&v.hold<(v.nx===0&&v.trip.stn?1e9:75);}
   const done=new Map();
   // the bus has gone, or is not coming: wait for the next one from this stop, if there is one soon
@@ -65,14 +66,14 @@ const BUSPAX=(function(){
   function update(dt,ms){T+=dt;scan-=dt;if(scan<=0){scan=.5;plan(ms);}
     for(const c of calls.values())while(c.due.length&&c.due[c.due.length-1]<=ms){const late=ms-c.due.pop();enter(c,late>2e4);}
     for(let i=L.length-1;i>=0;i--){const p=L[i];
-      if(p.st==='step'){p.g-=dt/.35;p.mv=.8;if(p.g<=0)drop(i);continue;} // through the door
+      if(p.st==='step'){p.in+=dt;p.mv=IN;p.up=Math.min(1,p.in/.4);p.x+=p.ix*dt;p.y+=p.iy*dt;if(p.in>=1)drop(i);continue;} // through the door
       p.g=Math.min(1,p.g+dt/.6);
       if(p.st==='wait'){const s=p.s,v=s.bus;turn(p,p.sit?s.a+Math.PI/2:v?Math.atan2(v.py-p.y,v.px-p.x):s.a+Math.PI-.45+p.turn,dt*2.2);continue;}
       const a=p.path[p.k0],b=p.path[p.k0+1];if(!b){end(p,i);continue;}
-      const d=Math.hypot(b[0]-a[0],b[1]-a[1]);p.u+=p.v*dt;p.mv=p.v;const f=Math.min(1,p.u/d);p.x=a[0]+(b[0]-a[0])*f;p.y=a[1]+(b[1]-a[1])*f;turn(p,Math.atan2(b[1]-a[1],b[0]-a[0]),dt*7);
+      const d=Math.hypot(b[0]-a[0],b[1]-a[1]);p.u+=p.v*dt;p.mv=p.v;const f=Math.min(1,p.u/d);p.up=p.st==='off'&&!p.k0?Math.min(1,(1-f)/.35):0;p.x=a[0]+(b[0]-a[0])*f;p.y=a[1]+(b[1]-a[1])*f;turn(p,Math.atan2(b[1]-a[1],b[0]-a[0]),dt*7);
       if(p.st==='away'&&p.k0>=p.path.length-3){p.fade=(p.fade===undefined?1:p.fade)-dt/1.6;p.g=Math.max(0,Math.min(p.g,p.fade));if(p.g<=0){drop(i);continue;}}
       if(p.u>=d){p.u-=d;p.k0++;if(p.k0>=p.path.length-1)end(p,i);}}}
-  function end(p,i){if(p.st==='in')stand(p);else if(p.st==='on'){p.st='step';p.bus.load=(p.bus.load||0)+1;}else if(p.st==='off'){p.bus=null;if(p.after&&p.after.length)send(p,p.after,'away');else away(p);if(p.path.length<2)drop(i);}else drop(i);}
+  function end(p,i){if(p.st==='in')stand(p);else if(p.st==='on'){p.st='step';p.in=0;const o=doorAt(p.bus,0),q=doorAt(p.bus,0,SIDE-IN);p.ix=q[0]-o[0];p.iy=q[1]-o[1];p.a=Math.atan2(p.iy,p.ix);p.bus.load=(p.bus.load||0)+1;}else if(p.st==='off'){p.bus=null;if(p.after&&p.after.length)send(p,p.after,'away');else away(p);if(p.path.length<2)drop(i);}else drop(i);}
   function gone(v){for(const p of L)if(p.bus===v){if(p.st==='step')continue;away(p);if(p.path.length<2)p.path.push([p.x+.1,p.y]);}}
   function clear(){for(let i=L.length-1;i>=0;i--)drop(i);calls.clear();done.clear();scan=0;}
   return{L,S,DOOR,calls,target,pass,serve,go,gone,clear,update,get waiting(){let n=0;for(const p of L)if(p.st==='wait'||p.st==='in')n++;return n;}};

@@ -11,6 +11,8 @@ The roads now have signs, and the traffic takes notice of them.
 
 ![Traffic lights at Canning Highway and Stirling Highway, with the blue North Quay sign](/blog/img/road-signs/lights.jpg)
 
+![A queue at a red light, moving off as it turns green](/blog/img/road-signs/traffic-lights.mp4)
+
 ## Traffic lights
 
 There are lights at 21 junctions and crossings, placed where OpenStreetMap has them. They stand on yellow poles, as they do in Perth.

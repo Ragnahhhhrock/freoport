@@ -6,11 +6,11 @@
    To add a view, add it to PRESETS and put its id in a menu. To add a town landmark, one line in TOWN is enough. */
 const LENS=32,TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
 
-// name, x, y, height looked at, size to fit in the view (m), lowest pitch (degrees)
+// name, x, y, height looked at, size to fit in the view (m), lowest pitch (degrees), and if it matters the yaw its own view starts from (degrees)
 const LANDMARKS=[
   ['Fremantle Town Hall',114,878,15,52,13],['Fremantle Markets',78,1111,5,85,20],['The Cappuccino Strip',-22,985,2,62,24],["Gino's corner, Cappuccino Strip",-40,905,2,40,34],['High Street Mall',50,811,2,58,24],['FOMO and Kings Square',165,915,3,90,26],['Henderson Street Mall, Fremantle Markets',60,1067,2,58,30],['Fremantle Oval',156,1259,2,150,18],
   ['Fremantle Prison',401,1336,8,170,18],['Port Beach',1545,-722,1,110,18],['Bathers Beach',-588,642,1,110,20],
-  ['J Shed studios, Bathers Beach',-466,471,3,46,13],['Round House, Arthur Head',-443,528,7,66,14],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
+  ['J Shed studios, Bathers Beach',-466,471,3,46,13],['Round House, Arthur Head',-443,528,7,66,14],['Cannon at the Round House',-475,545,8.3,13,13,75],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
   ['WA Shipwrecks Museum',-452,697,6,75,16],['Fremantle Ports building',-275,408,20,95,10],['Fremantle station',290,508,5,140,14],
   ["St Patrick's Basilica",525,789,11,70,15],["St John's Church",187,860,8,55,18],['Scots Church',35,1145,9,46,18],
   ['Norfolk pines and Ferris wheel',-430,935,14,85,10],['Rainbow containers',1703,669,4,40,12],
@@ -33,7 +33,7 @@ const ROUTES=[
   ['Down the harbour to the sea',[1250,340],[500,340],[-400,265],360,12,-10,-50]];
 
 // town landmarks in the menu: id, button, and either the name of a line in LANDMARKS or a line of its own. Each is a slow lap round the place
-const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['townhall','Town Hall','Fremantle Town Hall'],['markets','Fremantle Markets','Fremantle Markets'],['prison','Fremantle Prison','Fremantle Prison'],
+const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['cannon','Round House cannon','Cannon at the Round House'],['townhall','Town Hall','Fremantle Town Hall'],['markets','Fremantle Markets','Fremantle Markets'],['prison','Fremantle Prison','Fremantle Prison'],
   ['museum','Maritime Museum','WA Maritime Museum'],['ovens','HMAS Ovens','HMAS Ovens'],['wrecks','Shipwrecks Museum','WA Shipwrecks Museum'],['station','Railway Station','Fremantle station'],
   ['strip','Cappuccino Strip','The Cappuccino Strip'],['mall','High Street Mall','High Street Mall'],['kings','Kings Square and FOMO','FOMO and Kings Square'],['oval','Fremantle Oval','Fremantle Oval'],
   ['wheel','Ferris wheel','Norfolk pines and Ferris wheel'],['esplanade','Esplanade Hotel',['Esplanade Hotel',-215,975,8,85,18]],['fishing','Fishing Boat Harbour','Fishing Boat Harbour'],['kailis',"Kailis'","Kailis', Fishing Boat Harbour"],['creatures','Little Creatures','Little Creatures'],['cicerellos',"Cicerello's","Cicerello's Landing"],['bathers','Bathers Beach House','Bathers Beach House'],['jshed','J Shed studios','J Shed studios, Bathers Beach'],['arts','Arts Centre',['Fremantle Arts Centre',1045,834,7,95,20]],
@@ -55,6 +55,8 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
 
   /* ---------- what stands in the way: a height grid of everything fixed, read once from above ---------- */
   const top=(x,y)=>{const g=H0;if(!g)return 0;const i=Math.floor((x-g.x0)/g.c),j=Math.floor((y-g.y0)/g.c);return i<0||j<0||i>=g.nx||j>=g.ny?0:g.h[j*g.nx+i];};
+  // the same with masts and spires, for flights
+  const peak=(x,y)=>{const g=H0;if(!g)return 0;const i=Math.floor((x-g.x0)/g.c),j=Math.floor((y-g.y0)/g.c);return i<0||j<0||i>=g.nx||j>=g.ny?0:Math.max(g.h[j*g.nx+i],g.peak[j*g.nx+i]);};
   const clear=(q,yaw,p,d,skip)=>{const f=Math.PI/4+yaw,cp=Math.cos(p),dx=Math.sin(f)*cp,dy=Math.cos(f)*cp,dh=Math.sin(p),h0=GY+q.h;const lim=skip<18?0:1;let hits=0;
     for(let s=skip;s<d;s+=4)if(top(q.x+dx*s,q.y+dy*s)>h0+dh*s-Math.min(3,s*.1)&&++hits>lim)return false;
     const X=q.x+dx*d,Y=q.y+dy*d,h=h0+dh*d;for(const[a,b]of[[0,0],[7,0],[-7,0],[0,7],[0,-7]])if(top(X+a,Y+b)>h-2.5)return false;return h>GY+1.5;};
@@ -68,7 +70,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   const camAt=(E)=>{const f=Math.PI/4+E.yaw,k=Math.cos(E.pitch)*E.d;return{x:E.x-Math.sin(f)*k,y:E.y-Math.cos(f)*k,z:H/(2*TAN*S0*E.d),yaw:E.yaw,pitch:E.pitch,h:E.h-Math.sin(E.pitch)*E.d,fov:E.fov};};
   const atCrane=(x,y)=>y>QN-52&&y<QN+56&&cranes.some(c=>Math.abs(x-c.cx)<18);
   // fixed things only: the cranes are in the grid as they stood at the start, so they are left out here and added below as they stand now
-  const solid=(x,y)=>{const v=top(x,y);return v>32&&atCrane(x,y)?16:v;};
+  const solid=(x,y,see=peak)=>{const v=see(x,y);return v>32&&atCrane(x,y)?16:v;};
   // everything that moves, where it is now and where it will be after T seconds: {x, y, cos, sin, half length, half width, top}
   function hulls(T){const B=[],add=(x,y,a,l,w,top,v=0)=>{const c=Math.cos(a||0),s=Math.sin(a||0),k=v*T*simSpeed;B.push({x,y,c,s,l:l/2,w:w/2,top});if(Math.abs(k)>2)B.push({x:x+c*k,y:y+s*k,c,s,l:l/2,w:w/2,top});};
     for(const s of[...ships,...anchored])add(s.x,s.y,s.a,s.len,s.wid,TOPS[s.kind||(s.d&&s.d.kind)]||46,s.v||0);
@@ -95,7 +97,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
       if(!bad)break;if(go===4)out=line().R;}
     return{R:out,len,M};}
   // a view from a wheelhouse or crane cab, or from inside something, is entered and left through a moment of dark: the flight itself starts and ends just outside
-  const outside=(E,s)=>{const d=s&&s.door&&s.door();if(d)return{...E,...d};const v=s&&s.eye?0:solid(E.x,E.y);return v>E.h?{...E,h:v+8}:E;};
+  const outside=(E,s)=>{const d=s&&s.door&&s.door();if(d)return{...E,...d};const v=s&&s.eye?0:solid(E.x,E.y,top);return v>E.h?{...E,h:v+8}:E;};
   const spot=s=>{if(!s||s.path||s.wide)return null;if(s.eye){const k=s.look(0);if(!k)return null;const f=Math.PI/4+k.yaw,c=Math.cos(k.p)*k.d;return[k.q.x+Math.sin(f)*c,k.q.y+Math.cos(f)*c];}const q=s.at(0);return q&&isFinite(q.x)?[q.x,q.y]:null;};
   function depart(prev,least){const s=from?null:prev;return{A:eyeOf(cam),prev:s,p0:spot(s),least};}
   function lay(F,to,s,v){const A0=F.A,B0=eyeOf({...to,hk:1}),A=outside(A0,F.prev),B={...outside(B0,s)},far=Math.hypot(B.x-A.x,B.y-A.y,B.h-A.h),T=Math.max(F.least,Math.min(4.6,1.5+far/520));
@@ -259,6 +261,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   // round and round one place, a lap every 80 seconds
   function circle(name){const l=Array.isArray(name)?name:LANDMARKS.find(v=>v[0]===name),q={x:l[1],y:l[2],h:l[3]},p=l[5]*D,d=fit(l[4]*1.1);
     let y0=cam.yaw,c0=9;for(let i=0;i<24;i++){const a=cam.yaw+(i%2?1:-1)*Math.ceil(i/2)*15*D,c=see(q,a,p,d,l[4]*.55)-p+Math.ceil(i/2)*.012;if(c<c0){c0=c;y0=a;}} // start from the nearest side with a clear, low view
+    if(l[6]!==undefined)y0=l[6]*D; // or from the side it asks for
     return{name:l[0],note:'Orbit',at:()=>q,size:l[4]*1.1,skip:l[4]*.55,p0:l[5]*D,p1:l[5]*D,k0:1,k1:1,o0:y0,o1:y0,spin:calm?0:TAU/80,spun:0};}
   function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
   function hold(id,kind){drop();const was=shot;on=false;idle=null;fly=free=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():LAPS[id]?circle(LAPS[id]):id==='sea'?beast(kind)||still('entrance'):/^(tug|pilot)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=shot.ride=null;shot.hold=q;
@@ -361,7 +364,7 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   if(on){begin();from=null;apply(0);} // already on the opening orbit when the loading screen lifts
 
   let was=performance.now(),ready=0;
-  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},get flight(){return from||(free&&free.F);},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,see,LANDMARKS,ROUTES,
+  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},get flight(){return from||(free&&free.F);},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,peak,see,LANDMARKS,ROUTES,
     // for screenshots and checks: hold one view at a point u (0 to 1) of its run
     pose(s,u){on=true;held=null;shot=s;from=null;fade=0;t=u*every;s.clk=t;const q=s.at(u);s.head=q.a||0;s.pitch=s.ride=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
     // step: the time the simulation has just moved on by. The camera has to use the same, or it slips against what it follows
