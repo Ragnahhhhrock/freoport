@@ -995,3 +995,10 @@ Looked at only; none of these photographs are copied into this repository or sho
 - [Freightliner Argosy, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Argosy,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0: chainmesh, top rail and barbed wire behind the truck
 - [DAF CF, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:DAF_CF,_North_Fremantle,_2020_%2801%29.jpg) and [Freightliner Coronado, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Coronado,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0: posts and wire along Port Beach Road
 - Boundaries and Victoria Quay fence lines: OpenStreetMap
+
+## Container truck movements in the yard (LOOPS in map/index.html)
+
+- Google Maps aerial views of North Quay, viewed 29 Dec 2026, not stored (imagery credited to Airbus, Maxar and Vexcel): Patrick's truck area at 32.0387 S, 115.7457 E has angled bays between two roads whose arrows point the same way, and a separate lane out
+- Patrick Terminals, BEV Terminal Trucks at Fremantle Port, Infrastructure Design Report, June 2026: https://arena.gov.au/knowledge-bank/patrick-terminals-bev-terminal-trucks-at-fremantle-port-infrastructure-design-report/
+- "Port Traffic WA, Australia; Oct26", Transport Australia, sampled at a few points: https://www.youtube.com/watch?v=ho4tNFDRPl8
+- Estimated: which aisles are paired, direction of each, where trucks stand. Not modelled: the short reverse into a loading lane used at some terminals
