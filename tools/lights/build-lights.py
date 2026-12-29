@@ -78,7 +78,7 @@ for b in json.JSONDecoder().raw_decode(_b[_b.index('const BUSSTOPS=')+15:])[0]:
     if not b:continue
     KEEP.append((b['p'][:2],1))
     if b.get('s'):KEEP.append((b['s'][:2],2.9))
-    KEEP+=[(q[:2],.6) for q in b.get('q') or []]+[(b['w'][i:i+2],.6) for i in range(0,len(b['w']),2)]
+    KEEP+=[(b['q'][i:i+2],.6) for i in range(0,len(b.get('q') or []),3)]+[(b['w'][i:i+2],.6) for i in range(0,len(b['w']),2)]
 out=[];moved=[];lost=[];lines={'S':STIRLING,'B':CURVE,'C':CANNING}
 def put(x,y,kind,l,src):
     P=MID[l];q=near(P,x,y)[1];ux,uy=near(lines[l],x,y)[2];side=-(x-q[0])*uy+(y-q[1])*ux;s=-1 if side>0 else 1;ang=math.atan2(s*ux,-s*uy)  # the arm points across the road
