@@ -30,6 +30,12 @@ export function makePeople({THREE,K,GY,scene,small}){
   V.free=p=>{go.m.setMatrixAt(p.slot,Z);slots.push(p.slot);p.slot=-1;};
   const slot=p=>{if(p.slot<0){if(!slots.length)return false;p.slot=slots.pop();go.look(p.slot,p);top=Math.max(top,p.slot+1);fresh=true;}return true;};
 
+  /* ---------- train passengers: positions come from riders.js ---------- */
+  const RC=small?90:260,tr=crowd(RC),on=[];let trOn=true;
+  function riders(ms,cam){const near=RIDERS_AT.some(q=>Math.hypot(cam.position.x-q[0],cam.position.y,cam.position.z-q[1])<1100);if(near!==trOn)trOn=tr.m.visible=near;if(!near)return;
+    let n=0,c=false;for(const o of RIDERS.at(ms)){if(small&&o.p.kk>1.0)continue;if(n>=RC)break;if(on[n]!==o.p){on[n]=o.p;tr.look(n,o.p);c=true;}tr.pose(n++,o.x,GY+o.z,o.y,o.a,o.p.kk*o.s,o.ph,o.wait?.05:Math.min(.85,o.mv*.36));}tr.m.count=n;tr.dirty(c);}
+  const RIDERS_AT=[[290,515],[2459,-605]];
+
   /* ---------- café tables, two or three chairs each, some with an umbrella ---------- */
   const seats=[],tb=[],ch=[],um=[],h=i=>((i*2654435761)>>>0)/4294967296;
   WALKS.t.forEach(([x,z,a,k],i)=>{const c=Math.cos(a),s=Math.sin(a),n=h(i)<.35?3:2;tb.push({x,y:Y,z,c:['#5b4636','#d9d4c8','#33383c'][i%3]});
@@ -61,7 +67,7 @@ export function makePeople({THREE,K,GY,scene,small}){
     finally{Math.random=R;}
     st.m.count=n;st.dirty(true);}
   let shown=true;
-  return{meshes:[go.m,st.m,ball],height:Y,
+  return{meshes:[go.m,st.m,tr.m,ball],height:Y,riders,
     draw(dt,cam,far){const vis=far<1700;if(vis!==shown){shown=vis;go.m.visible=st.m.visible=vis;}if(!vis){ball.visible=false;return;}
       const put=(p,x,z,y,a,k,mv)=>{if(!slot(p))return;p.ph=(p.ph+mv*dt*4.1/p.k)%6.28318;go.pose(p.slot,x,y,z,a,p.k*k,p.ph,Math.min(.85,mv*.36));};
       for(const g of V.L){const k=g.g*(2-g.g);for(let i=0;i<g.mem.length;i++){const q=V.member(g,i);put(g.mem[i],q[0],q[1],Y+(g.L&&g.L.i===1&&g.L.l.road?.06:0),q[2],k,g.mv);}}

@@ -4,6 +4,7 @@
 //   /blog/category/<cat>/ and .../page/N/          (category filter pages)
 //   /blog/<title-slug>/                            (posts; slug comes from the post title)
 //   redirect stubs for old slugs (tools/legacy-slugs.json), /blog/feed.xml, sitemap.xml
+//   the "Latest update" block on the model (map/index.html, then the home page via tools/3d/build.js)
 // Run: node tools/build-blog.js
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
@@ -51,6 +52,8 @@ function parse(file) {
   if (!m) throw new Error(file + ': missing front matter');
   const meta = {}; m[1].split('\n').forEach(l => { const i = l.indexOf(':'); meta[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
   for (const k of ['title', 'date', 'type', 'category', 'summary']) if (!meta[k]) throw new Error(file + ': missing ' + k);
+  // posts on the same day are ordered by time, so the newest one is the one shown on the model
+  if (meta.time ? !/^([01]\d|2[0-3]):[0-5]\d$/.test(meta.time) : meta.date > '2026-12-29') throw new Error(file + ': needs time: HH:MM (24-hour, Perth)');
   if (!CATS[meta.category]) throw new Error(file + ': unknown category "' + meta.category + '" (add it with a colour to CATS in tools/build-blog.js)');
   if (!TYPES[meta.type]) throw new Error(file + ': unknown type "' + meta.type + '"');
   meta.id = file.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, ''); // filename slug; also the image folder name
@@ -63,7 +66,7 @@ function parse(file) {
   return meta;
 }
 const posts = fs.readdirSync(postsDir).filter(f => f.endsWith('.md')).map(parse)
-  .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  .sort((a, b) => b.date.localeCompare(a.date) || (b.time || '').localeCompare(a.time || '') || b.id.localeCompare(a.id));
 const seen = {};
 for (const p of posts) { if (seen[p.slug]) throw new Error('Duplicate permalink "' + p.slug + '" (' + p.id + ' and ' + seen[p.slug] + ')'); seen[p.slug] = p.id; }
 
@@ -270,4 +273,11 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}
 </urlset>
 `);
+// ---- "Latest update" block on the model ----
+if (posts[0]) {
+  const f = path.join(root, 'map', 'index.html'), t = fs.readFileSync(f, 'utf8'), re = /<!-- news:start -->[\s\S]*?<!-- news:end -->/;
+  if (!re.test(t)) throw new Error('map/index.html: news markers missing');
+  fs.writeFileSync(f, t.replace(re, () => `<!-- news:start --><a id="news" href="/blog/${posts[0].slug}/"><small>Latest update</small><span>${esc(posts[0].title)}</span></a><!-- news:end -->`));
+  require('./3d/build.js');
+}
 console.log(`Built ${posts.length} post(s), ${listingUrls.length} listing page(s).`);
