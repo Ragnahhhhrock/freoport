@@ -36,8 +36,16 @@ Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `
 
 ## Road traffic
 
-A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, vans, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
+A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, utes, vans, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
 
+
+## Trucks and container routes
+
+- Bodies are in `3d/roadvehicles.js`, modelled from the photos listed in `tools/refs/SOURCES.md`. Paint goes on panels coloured pure white only (`K.paint` in `3d/kit.js`).
+- `truckOf`, `boxTruck` and `loadTruck` in `map/index.html` pick the tractor, trailer and load. Tractor and trailer bend at the kingpin (`LV.pieces`). A truck and trailer books the road in short pieces (`claim`), so it can follow a corner without blocking the whole junction.
+- Container trucks follow fixed routes (`RT.CR`). South: Port Beach Road, Tydeman Road, Stirling Highway and Stirling Bridge to High Street and Leach Highway. This is the route on the Main Roads WA container network tables, and the only one approved for combinations up to 27.5 m. North: Port Beach Road and Curtin Avenue, single semis only.
+- Published: 2,050 container trucks in a 12-hour working day and how full they are (port truck survey, Nov 2018, reported by FreightWaves); 89% go south via Tydeman Road (WA Parliament tabled paper 4145). Estimated: gates, short hauls to Rous Head, night and weekend shares, tractor and trailer mix (from the photos), other trucks.
+- Neither Canning Highway nor the bridge on Queen Victoria Street is on the container network tables, so container trucks are not sent along them.
 
 ## Buses
 
@@ -88,7 +96,24 @@ No two moving things may overlap, in either view.
 - `3d/director.js` runs the home page camera. It is on by default and changes view every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
 - Add landmarks to `LANDMARKS` and roaming routes to `ROUTES` at the top of the file.
 - `heights()` in `3d/r3d.js` reads a 4 m height grid of everything fixed once at load. The camera uses it to pick a clear angle and rise over buildings.
-- The row of buttons under the port is Auto plus six preset views: Harbour, Follow ship, Harbour entrance, Container terminal, Victoria Quay and Old town. Edit them in `PRESETS`. It replaced the zoom, rotate, tilt and drag-mode buttons and the menu's Camera views section on the home page; `/map/` keeps its buttons.
+- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Dockside, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
+- Captain's view (`bridge()`) and Dockside (`dock()`) are eye-level views built with `eyes()`: dragging turns the head, scrolling or pinching narrows the view. `BRIDGE` holds the eye position for each kind of ship and must match the bridges in `3d/vessels.js`.
+- A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Movements in the menu.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
 - Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. Visitors whose device asks for reduced motion start with it off.
 - `/map/` has no auto camera.
+
+## Sound effects
+
+- `sound.js` (shared by both views) listens to the simulation and plays it; it never changes any movement. `sound-synth.js` makes every sound in a worker, so there are no recordings and no licences to track.
+- Loudness, full-volume distance and fade-out distance for each sound are in `KIND` (engines and other loops) and `HIT` (clunks, horns). The ear sits part-way between the camera and what it looks at.
+- Terminals work in rushes (`rush`), scaled by how many of the berth's cranes are working.
+- Off until the visitor presses the button (N key); the choice is kept in `localStorage` as `fpSfx`.
+- After changing either file, raise its `?v=` number (in `map/index.html` for `sound.js`, in `sound.js` for `sound-synth.js`).
+
+## Aircraft
+
+- `aircraft.js` (shared by both views) flies the lifesaver helicopter and the light aircraft; `3d/aircraft.js` builds their bodies and the Rous Head pad. The map view draws its own simple shapes.
+- Each route has its own height, at least 25 m from any other, and carries one aircraft at a time, so none can meet. Keep to that when adding a route to `R`.
+- Published: heliport position (YFTL, [helis.com](https://www.helis.com/database/gps/YFTL/)), patrol season and area ([SLSWA](https://www.mybeach.com.au/?p=602)), hours 06:30 to 17:00 ([2012 notice](https://www.helihub.com/?p=46501)), Jandakot tracks ([Airservices](https://aircraftnoise.airservicesaustralia.com/2023/03/21/jandakot-airport-flight-path/)), coastal lane and the 1,500 ft limit ([CASA](https://www.casa.gov.au/node/187230), [CASA](https://www.casa.gov.au/node/187116)).
+- Estimated: exact tracks, heights below the limit, frequency (far more patrols than in reality), aircraft types and colours. The current lifesaver helicopter type and livery were not confirmed.

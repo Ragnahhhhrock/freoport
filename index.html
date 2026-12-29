@@ -129,17 +129,19 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 #hint{position:absolute;right:12px;bottom:206px;font-size:10.5px;color:#e8eef2;text-shadow:0 1px 2px #000;text-align:right;pointer-events:none}
 .tag{display:inline-block;background:#fdeccb;color:#7a4c00;border-radius:3px;padding:0 4px;font-size:10px}
 .src{color:#667;font-size:10.5px;margin-top:3px}
-#radio{position:fixed;right:466px;top:10px;z-index:5;height:34px}
-#radioPlay{display:flex;align-items:center;gap:8px;height:100%;padding:0 12px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 1px 6px rgba(0,0,0,.35));font:500 12px var(--fp-mono,monospace);white-space:nowrap;cursor:pointer;touch-action:manipulation}
-#radioPlay svg{flex:none;width:14px;height:14px}#radioPlay .pa,#radioPlay[aria-pressed=true] .pl{display:none}#radioPlay[aria-pressed=true] .pa{display:block}
-#radioPlay:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}
-#radioPlay[aria-pressed=true],#radioPlay[aria-pressed=true]:hover{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218)}
-#radioPlay:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
+#radio{position:fixed;right:466px;top:10px;z-index:5;height:34px;display:flex;gap:8px}
+#radioPlay,#sfxBtn{display:flex;align-items:center;gap:8px;height:100%;padding:0 12px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 1px 6px rgba(0,0,0,.35));font:500 12px var(--fp-mono,monospace);white-space:nowrap;cursor:pointer;touch-action:manipulation}
+#radioPlay svg,#sfxBtn svg{flex:none;width:14px;height:14px}#sfxBtn[aria-pressed=true] .of,#sfxBtn[aria-pressed=false] .wv,#radioPlay .pa,#radioPlay[aria-pressed=true] .pl{display:none}#radioPlay[aria-pressed=true] .pa{display:block}
+#radioPlay:hover,#sfxBtn:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}
+#radioPlay[aria-pressed=true],#radioPlay[aria-pressed=true]:hover,#sfxBtn[aria-pressed=true],#sfxBtn[aria-pressed=true]:hover{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218)}
+#radioPlay:focus-visible,#sfxBtn:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
 @media (min-width:1101px) and (max-width:1240px){#radio{right:412px}}
-@media (max-width:860px){#radioLabel{display:none}}
+@media (max-width:860px){#radioLabel,#sfxLabel{display:none}}
 @media (max-width:640px) and (min-width:601px){#radio{right:426px}}
-@media (max-width:600px){#radio{position:static;height:44px}#radioPlay{width:46px;padding:0;justify-content:center}#radioPlay svg{width:16px;height:16px}}
-@media (max-width:350px){#topnav{gap:6px}#topnav a{padding:0 12px}}
+@media (max-width:600px){#radio{position:static;height:44px}#radioPlay,#sfxBtn{width:46px;padding:0;justify-content:center}#radioPlay svg,#sfxBtn svg{width:16px;height:16px}}
+@media (min-width:601px) and (max-width:660px){#radio{gap:6px}#radioPlay,#sfxBtn{padding:0 8px}}
+@media (max-width:384px){#topnav,#radio{gap:5px}#topnav a{padding:0 10px}#radioPlay,#sfxBtn{width:40px}}
+@media (max-width:350px){#topnav,#radio{gap:4px}#topnav a{padding:0 6px;font-size:14px}#radioPlay,#sfxBtn{width:34px}#menuBtn{padding-left:8px;padding-right:8px}}
 #tod{position:fixed;right:156px;top:10px;z-index:5;display:flex;align-items:center;gap:8px;height:34px;padding:0 0 0 10px;background:var(--fp-panel,#121C25);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 1px 6px rgba(0,0,0,.35));color:var(--fp-ink,#D6E2EA)}
 #tod>svg{flex:none;width:16px;height:16px}
 #todSlider{-webkit-appearance:none;appearance:none;flex:1;width:150px;min-width:0;height:32px;margin:0;background:transparent;cursor:pointer;touch-action:none}
@@ -183,7 +185,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 
 <button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
 <div id="tod" role="group" aria-label="Time of day"><svg viewBox="0 0 16 16" fill="none" stroke="#FFD27A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="#FFD27A"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg><input id="todSlider" type="range" min="5" max="29" step="any" value="12" aria-label="Time of day, from day to night"><svg viewBox="0 0 16 16" fill="#B9CBEA" aria-hidden="true"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z"/></svg><button id="todNow" type="button"><span id="todT">--:--</span><small id="todS">live</small></button></div>
-<div id="topnav"><div id="radio"><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play Freo Port Radio" title="Play music (M)"><svg class="pl" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg><svg class="pa" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span id="radioLabel">freo port radio</span></button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
+<div id="topnav"><div id="radio"><button id="sfxBtn" type="button" aria-pressed="false" aria-label="Turn port sounds on" title="Port sounds off (N)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6v4H4l3.5 3V3L4 6z" fill="currentColor" stroke-linejoin="round"/><path class="wv" d="M10 5.8a3 3 0 0 1 0 4.4M12 3.6a6 6 0 0 1 0 8.8"/><path class="of" d="m10.5 6 4 4M14.5 6l-4 4"/></svg><span id="sfxLabel">port sounds</span></button><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play Freo Port Radio" title="Play music (M)"><svg class="pl" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg><svg class="pa" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span id="radioLabel">freo port radio</span></button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
 <a id="coffeeBtn" href="https://donate.stripe.com/5kQ28j521aWh7t66ewaAw0g" target="_blank" rel="noopener" aria-label="Buy me a coffee, $5, opens Stripe checkout">&#9749; Buy me a coffee <b>$5</b></a>
 <div id="wind" role="group" aria-label="Wind"><svg viewBox="0 0 84 84" fill="none" stroke="#fff" aria-hidden="true"><circle cx="42" cy="42" r="33" stroke-width="1" opacity=".75"/><g id="windNorth"><path d="M42 5v8" stroke-width="2"/></g><text id="windNL" text-anchor="middle" fill="#fff" stroke="none" font-size="12" font-weight="500">N</text><g id="windArrow"><path d="M42 66V20M32 31l10-12 10 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span id="windN">-</span><div id="windT"><span id="windU">km/h from the</span><span id="windD"></span><span id="windS"></span><span id="windG"></span></div></div>
 <div id="scrim"></div>
@@ -191,7 +193,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
   <h1>Tiny Fremantle</h1>
   <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span></p>
-  <details data-mc open><summary>How it works</summary><p style="margin-top:5px">Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Rottnest ferries keep to their published timetable. Starting berths and crane positions are set from the Fremantle Ports harbourcam (29 Dec 2026, 07:10 AWST). Road traffic is typical, not live: daily volumes and truck shares are based on Main Roads WA counts, and the hour-by-hour pattern is an estimate. The <a href="/map/" style="color:inherit">original map view</a> is still available.</p></details>
+  <details data-mc open><summary>How it works</summary><p style="margin-top:5px">Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Rottnest ferries keep to their published timetable. Starting berths and crane positions are set from the Fremantle Ports harbourcam (29 Dec 2026, 07:10 AWST). Road traffic is typical, not live: daily volumes and truck shares are based on Main Roads WA counts, and the hour-by-hour pattern is an estimate. Container trucks follow the freight route over Stirling Bridge to High Street and Leach Highway, with some using Curtin Avenue. The <a href="/map/" style="color:inherit">original map view</a> is still available.</p></details>
   <div class="stats">
   <div class="row"><span>Perth time</span><b id="clock">--:--</b></div>
   <div class="row"><span>Sky</span><b id="wxDesc">-</b></div>
@@ -249,7 +251,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 
 <a id="p30" href="https://30products30days.com/?ref=badge" target="_blank" rel="noopener"><img src="https://30products30days.com/brand/logos/launch-badge.svg" alt="" width="28" height="28"><span>Part of 30 Products 30 Days</span></a>
 <div class="card" id="sel"></div>
-<div id="hint">Drag: move &middot; right-drag or Shift-drag: orbit<br>Scroll: zoom &middot; arrows, Q/E, Page Up/Down, +/&minus;: keyboard</div>
+<div id="hint">Click: next view &middot; drag: move &middot; right-drag or Shift-drag: orbit<br>Scroll: zoom &middot; arrows, Q/E, Page Up/Down, +/&minus;: keyboard</div>
 <div id="foot">Illustrative simulation: ship movements are simulated, not live. Not for navigation. Bus positions come from the timetable, not live tracking. Not affiliated with Fremantle Ports or the Public Transport Authority. Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>. <span id="hits" hidden>&middot; <span id="hitsN">0</span> <span id="hitsL">visits</span></span></div>
 
 <script src="/geo.js"></script>
@@ -257,6 +259,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script src="/buses.js"></script>
 <script src="/3d/observed.js"></script>
 <script src="/ferries.js?v=2"></script>
+<script src="/aircraft.js?v=1"></script>
 <script src="/people-data.js?v=1"></script>
 <script src="/people.js?v=1"></script>
 <script>
@@ -272,7 +275,7 @@ if(mq.addEventListener)mq.addEventListener('change',function(e){set(e.matches?fa
 set(mq.matches?false:stored()!=='0');
 document.querySelectorAll('details[data-mc]').forEach(function(d){d.open=!mq.matches});
 var h=document.getElementById('hint');
-if(matchMedia('(pointer:coarse)').matches&&h){h.innerHTML='One finger: move &middot; pinch: zoom<br>Two fingers: twist to turn, up or down to tilt';
+if(matchMedia('(pointer:coarse)').matches&&h){h.innerHTML='Tap: next view &middot; drag: move &middot; pinch: zoom<br>Two fingers: twist to turn, up or down to tilt';
 var fade=function(){h.classList.add('gone')};setTimeout(fade,12000);document.getElementById('c').addEventListener('pointerdown',fade,{once:true});}
 document.querySelectorAll('#ctl button').forEach(function(x){x.setAttribute('aria-label',x.title)});})();
 </script>
@@ -985,18 +988,6 @@ function drawStraddle(m){
   legs.slice(2).forEach(l=>leg(l[0],l[1]));
   box(m.x-2,m.y-2,4,4,19,'#f2f4f5','#cfd5d9',false,15);
   lamp(m.x,m.y,19,14,'amber',.9);
-}
-function drawTruck(t){
-  const long=true,sg=1;
-  const place=(off,len,wid,zh,z0,top,side)=>{const c=off*sg;const cx=long?t.x+c:t.x,cy=long?t.y:t.y+c;box(long?cx-len/2:cx-wid/2,long?cy-wid/2:cy-len/2,long?len:wid,long?wid:len,zh,top,side,false,z0);};
-  if(env.shA>.02){const L=long?16:4.4,Wd=long?4.4:16;shadowRect(t.x-L/2-(long?4*sg:0)*0,t.y-Wd/2,L,Wd,5);}
-  place(-5,13,3.6,2.4,1,'#c3c8cb','#9aa1a5');                          // trailer
-  place(-9,4,4,1.2,0,'#222','#111');place(-4.5,4,4,1.2,0,'#222','#111');place(4.4,3,4,1.4,0,'#222','#111'); // wheels
-  if(t.loaded)place(-5,12,3.4,6.6,2.4,t.box,t.box);
-  place(4.4,4.6,3.8,6,1.4,t.cab,shade(t.cab,.95));                      // cab
-  place(6.3,.8,3.2,5,3.6,'#27343f','#27343f');                          // windscreen
-  lamp(long?t.x+sg*7.5:t.x,long?t.y:t.y+sg*7.5,3,15,'warm',.9);
-  lamp(long?t.x-sg*11:t.x,long?t.y:t.y-sg*11,3,6,'red',.8);
 }
 function drawUte(u){const sg=1;box(u.x-3,u.y-1.7,6,3.4,2.8,'#eceff1','#d4d9dc',false,.6);box(u.x+sg*1-1.4,u.y-1.5,2.8,3,4.4,'#cfe0ea','#3b4d5a',false,2.8);lamp(u.x+sg*3.4,u.y,2.5,12,'warm',.8);lamp(u.x,u.y,4.6,7,'amber',1);}
 function drawCar(c){box(c.x-3.5,c.y-2,7,4,3.5,c.col,c.col,false);lamp(c.x,c.y,3,9,'warm',.6);}
@@ -1974,7 +1965,7 @@ function step(dt){
   berths.forEach(b=>{if(b.sched)return;if(!b.ship){b.timer-=dt;if(b.timer<=0&&(chanBusy()||yachtDue()||!spawnShip(b,false)))b.timer=chanBusy()?1:6;}});
   // STS Leeuwin II follows the published schedule: sail out when a voyage or day sail starts, come back alongside when it ends
   berths.filter(b=>b.sched).forEach(b=>{if(!b.ship&&leeuwinAt(vNow()).here&&!chanBusy()&&ferriesClear(55,120,yachtTrack))spawnLeeuwin(b,false);});
-  updateShips(dt);updateTugs(dt);updateBoats(dt);updateFerries(dt);
+  updateShips(dt);updateTugs(dt);updateBoats(dt);updateFerries(dt);updateAir(dt);
   // cranes
   cranes.forEach(c=>{
     const s=c.b.ship,act=s&&s.state==='work'&&!s.call&&s.d.kind==='cont';
@@ -2033,17 +2024,22 @@ const LV=(function(){
   // did m drive over the spot where v is now? then m is in front of v in the same queue
   const leads=(m,v)=>{if(!m.road||!v.road||m.x===undefined||v.x===undefined)return -1;const d0=Math.hypot(m.x-v.x,m.y-v.y);if(d0>90)return -1;for(let d=d0;d<=d0*1.3+1.5;d+=1){if(m.s-d<m.C[0])return -1;const q=at(m,m.s-d),r=at(m,m.s-d+1);if(Math.hypot(q[0]-v.x,q[1]-v.y)<1.1&&(r[0]-q[0])*v.hx+(r[1]-q[1])*v.hy>.85)return d;}return -1;};
   // how w's driver relates to v at spot o: 1 in front in the same queue, 2 behind in it, 0 neither (which includes a road that loops back over itself)
-  const queue=(o,v,w,c)=>{const near=x=>Math.abs(x-(o.k*2-v.s))<(v.L+w.v.L)/2+6,a=c||[leads(w.v,v),leads(v,w.v)],p=w.k*2-w.v.s;return a[0]>=0&&near(a[0]+p)?1:a[1]>=0&&near(p-a[1])?2:0;};
+  const queue=(o,v,w,c)=>{const near=x=>Math.abs(x-(o.k*2+(o.off||0)-v.s))<o.hl+w.hl+4,a=c||[leads(w.v,v),leads(v,w.v)],p=w.k*2+(w.off||0)-w.v.s;return a[0]>=0&&near(a[0]+p)?1:a[1]>=0&&near(p-a[1])?2:0;};
   const taken=(o,v,booked)=>scan(o,v,w=>w.t===0||(w.t===1&&!booked&&!queue(o,v,w))); // t: 0 vehicle and stopping room, 1 crossing, 2 waiting to cross
   // point at distance s along the path; straight on past either end
   function at(v,s){const C=v.C,n=C.length;let lo=0,hi=n-1;if(s<=0)hi=1;else if(s>=C[n-1])lo=n-2;else while(hi-lo>1){const m=(lo+hi)>>1;if(C[m]<=s)lo=m;else hi=m;}hi=lo+1;const t=(s-C[lo])/((C[hi]-C[lo])||1);v.ai=lo;return[lerp(v.X[lo],v.X[hi],t),lerp(v.Y[lo],v.Y[hi],t)];}
-  function pose(v,s){const h=v.L*.28,p=at(v,s+h),q=at(v,s-h);let dx=p[0]-q[0],dy=p[1]-q[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const o={x:(p[0]+q[0])/2,y:(p[1]+q[1])/2,c:dx,s:dy,z:0};if(v.road)onDeck(o);return o;}
-  const claim=(v,k)=>{const o=pose(v,k*2),q=pose(v,k*2+1.5);o.v=v;o.k=k;o.hl=v.L/2+1;o.hw=v.W/2+.15+Math.min(1.2,Math.abs(o.c*q.s-o.s*q.c)*v.L*.45);o.lim=v.limAt?v.limAt(k*2):v.vmax;return o;};
+  function pose(v,s,h=v.L*.28){const p=at(v,s+h),q=at(v,s-h);let dx=p[0]-q[0],dy=p[1]-q[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const o={x:(p[0]+q[0])/2,y:(p[1]+q[1])/2,c:dx,s:dy,z:0};if(v.road)onDeck(o);return o;}
+  /* A truck and trailer bends at the coupling, so it books 11 m pieces of its path from the front bumper back, and keeps each piece until its last axle has cleared it. */
+  const SN=5.5,claim=(v,k)=>{const J=v.A&&v.road,f=J?v.L/2-SN:0,h=J?SN:v.L/2,o=pose(v,k*2+f,h*.56),q=pose(v,k*2+f+1.5,h*.56);o.v=v;o.k=k;o.off=f;o.hl=h+1;o.hw=v.W/2+.15+Math.min(1.2,Math.abs(o.c*q.s-o.s*q.c)*(J?18:v.L)*.45);o.lim=v.limAt?v.limAt(k*2+f*.7):v.vmax;return o;};
+  /* Where the tractor and each trailer stand: [part, x, y, heading, rear, front], measured from the kingpin, or from the middle of the container on a dog trailer. */
+  function pieces(v,s){const A=v.A,d=v.rev?-1:1,P=u=>at(v,s+d*u),K=P(A.kp),dir=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]),r=[['cab',K[0],K[1],dir(K,P(A.kp+4.2)),-1.7,A.f]],T=dir(P(A.kp-9),K);r.push(['trl',K[0],K[1],T,-A.r,.95]);
+    if(A.dog){const a=P(A.kp-17.95),b=P(A.kp-14.1),t=dir(a,b);r.push(['dog',a[0]+Math.cos(t)*1.85,a[1]+Math.sin(t)*1.85,t,-3.7,3.3]);}return r;}
+  const bodies=(v,s,o)=>{if(!v.A||!v.road)return[{x:o.x,y:o.y,c:o.c,s:o.s,z:o.z,end:o.end,hl:v.L/2,hw:v.W/2}];v.np=pieces(v,s);return v.np.map(p=>{const c=Math.cos(p[3]),n=Math.sin(p[3]),m=(p[4]+p[5])/2,b={x:p[1]+c*m,y:p[2]+n*m,c,s:n,z:0,hl:(p[5]-p[4])/2,hw:v.W/2};onDeck(b);return b;});};
   const hot=(v,k)=>{const a=k*2-v.L/2-4,b=k*2+v.L/2+1;for(const h of v.H)if(h[0]<b&&h[1]>a)return true;return false;};
   const unask=v=>{if(v.ask){v.ask.forEach(del);v.ask=null;}};
   function free(v){unask(v);v.cl.forEach(del);v.cl.length=0;v.zn.forEach(del);v.zn.length=0;v.zK=-1;}
   const book=(v,o)=>{o.t=0;add(o);v.cl.push(o);v.K=o.k;};
-  function start(v,s){v.s=s;v.v=v.v||0;v.wait=v.wait||0;v.cl=[];v.zn=[];v.zK=-1;const k=Math.floor(s/2),a=claim(v,k),b=claim(v,k+1);if(taken(a,v)||taken(b,v))return false;book(v,a);book(v,b);return true;}
+  function start(v,s){v.s=s;v.v=v.v||0;v.wait=v.wait||0;v.cl=[];v.zn=[];v.zK=-1;v.rel=v.A&&v.road?v.L-2:0;const k=Math.floor(s/2),L=[];for(let j=k-Math.ceil(v.rel/2);j<=k+1;j++){const o=claim(v,j);if(taken(o,v))return false;L.push(o);}L.forEach(o=>book(v,o));return true;}
   /* Book a crossing. Vehicles queuing in the same lane share it, as on one green light; anyone else has to wait until it is clear. No one enters without room to leave on the far side. */
   function cross(v,k){const run=[];for(let j=k;j*2<=v.end+2&&hot(v,j);j++){if(run.length>=(v.cap||70))break;run.push(claim(v,j));}
     const M=new Set(),R=new Map();let no=null;
@@ -2053,33 +2049,48 @@ const LV=(function(){
     unask(v);run.forEach(o=>{o.t=1;add(o);v.zn.push(o);});v.zK=run[run.length-1].k;return true;}
   function extend(v){const k=v.K+1;if(k*2>v.end+2)return false;const h=hot(v,k);if(h&&k>v.zK&&!cross(v,k))return false;
     const o=claim(v,k),w=taken(o,v,h||v.zn.length>0);if(w){v.by=w.v;v.why="B"+w.t;return false;}book(v,o);return true;}
-  const touching=(o,v)=>{o.hl=v.L/2;o.hw=v.W/2;const i=Math.floor(o.x/C),j=Math.floor(o.y/C);let p=null;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(const w of l){const m=w.v;if(w.t!==0||m===v||m===p||m.hx===undefined||Math.abs(w.z-o.z)>4.5&&!w.end&&!o.end)continue;p=m;if(meet(o,{x:m.x,y:m.y,c:m.hx,s:m.hy,hl:m.L/2,hw:m.W/2}))return true;}}return false;};
+  const touching=(B,v)=>{for(const o of B){const i=Math.floor(o.x/C),j=Math.floor(o.y/C);let p=null;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(const w of l){const m=w.v;if(w.t!==0||m===v||m===p||!m.bd)continue;p=m;for(const q of m.bd)if((Math.abs(q.z-o.z)<=4.5||q.end||o.end)&&meet(o,q))return true;}}}return false;};
   function go(v,dt,top){ // advance one step; returns true at the end of the path
     const B=v.B||12,need=v.v*v.v/(2*B)+v.v*dt+4;if(!(v.retry>simT)||v.retry>simT+1)while(v.K*2<v.s+need)if(!extend(v)){v.retry=v.K*2<v.end?simT+(v.v>1?.08:.25+.1*Math.random()):0;break;} // no need to ask again every frame
     const room=Math.max(0,Math.min(v.K*2,v.end)-v.s-(v.K*2<v.end?.3:0));let want=Math.min(top,Math.sqrt(2*B*room)*.95+(v.K*2>=v.end?1:0));
-    for(const o of v.cl){const d=o.k*2-v.s,l=o.lim;if(l<want){const m=Math.sqrt(l*l+2*B*.6*Math.max(0,d));if(m<want)want=m;}}
-    v.v+=clamp(want-v.v,-2.5*B*dt,(v.A||9)*dt);if(v.v<0)v.v=0;let d=Math.min(v.v*dt,room);v.s+=d;let o=pose(v,v.s);
-    if(d>0&&v.x!==undefined&&touching(o,v)){v.s-=d;d=0;v.v=0;o=pose(v,v.s);} // last word: the bodies themselves may not touch
+    for(const o of v.cl){const d=o.k*2-v.s,l=o.lim;if(d<-8)continue;if(l<want){const m=Math.sqrt(l*l+2*B*.6*Math.max(0,d));if(m<want)want=m;}}
+    v.v+=clamp(want-v.v,-2.5*B*dt,(v.acc||9)*dt);if(v.v<0)v.v=0;let d=Math.min(v.v*dt,room);v.s+=d;let o=pose(v,v.s),bd=bodies(v,v.s,o);
+    if(d>0&&v.x!==undefined&&touching(bd,v)){v.s-=d;d=0;v.v=0;o=pose(v,v.s);bd=bodies(v,v.s,o);} // last word: the bodies themselves may not touch
     if(d<.02*dt+1e-4&&v.s<v.end-.3)v.wait+=dt;else if(v.v>2){v.wait=0;unask(v);}
-    while(v.cl.length&&v.cl[0].k*2+1<v.s)del(v.cl.shift());while(v.zn.length&&v.zn[0].k*2+1<v.s)del(v.zn.shift());
+    v.bd=bd;if(v.A)v.pc=v.road?v.np:pieces(v,v.s);const S=v.s-(v.rel||0);while(v.cl.length&&v.cl[0].k*2+1<S)del(v.cl.shift());while(v.zn.length&&v.zn[0].k*2+1<S)del(v.zn.shift());
     v.x=o.x;v.y=o.y;v.a=Math.atan2(o.s,o.c)+(v.rev?Math.PI:0);v.dx=Math.cos(v.a);v.dy=Math.sin(v.a);v.hx=o.c;v.hy=o.s;return v.s>=v.end-.05;}
   // level crossing: while the booms are down the crossing itself is booked; anything already across the line has its way out booked and drives clear
   const xo={v:{v:0,s:0,wait:0,cl:[],zn:[],C:[0],boom:true},x:TRAINS.XC.x,y:TRAINS.XC.y,c:1,s:0,z:0,k:0,t:0,hl:11,hw:9};let shut=false;const boom=on=>{if(on!==shut){shut=on;on?add(xo):del(xo);}};
   const atBooms=v=>{let x=v,n=0;while(x&&n++<25){if(x.boom)return true;x=x.by;}return false;}; // waiting for a train, or queued behind someone who is
-  return{at,pose,start,go,free,boom,taken,claim,atBooms,hold:add,drop:del}; // hold and drop: people on a crossing (people.js)
+  return{at,pose,start,go,free,boom,taken,claim,atBooms,pieces,hold:add,drop:del}; // hold and drop: people on a crossing (people.js)
 })();
 // a path through corner points, with each corner rounded off
 function lvPath(v,pts,trim){v.X=[];v.Y=[];v.C=[];const put=(x,y)=>{const n=v.X.length,d=n?Math.hypot(x-v.X[n-1],y-v.Y[n-1]):0;if(n&&d<.05)return;v.X.push(x);v.Y.push(y);v.C.push(n?v.C[n-1]+d:0);};
   put(...pts[0]);v.cor=[];for(let i=1;i<pts.length-1;i++){const a=pts[i-1],p=pts[i],b=pts[i+1],la=Math.hypot(p[0]-a[0],p[1]-a[1]),lb=Math.hypot(b[0]-p[0],b[1]-p[1]);if(la<.1||lb<.1)continue;const ta=Math.min(trim,la*.48),tb=Math.min(trim,lb*.48),A=[p[0]+(a[0]-p[0])*ta/la,p[1]+(a[1]-p[1])*ta/la],B=[p[0]+(b[0]-p[0])*tb/lb,p[1]+(b[1]-p[1])*tb/lb];
     put(...A);const c0=v.C[v.C.length-1];for(let k=1;k<=8;k++){const t=k/8,u=1-t;put(u*u*A[0]+2*u*t*p[0]+t*t*B[0],u*u*A[1]+2*u*t*p[1]+t*t*B[1]);}v.cor.push([c0,v.C[v.C.length-1]]);}
   put(...pts[pts.length-1]);v.len=v.C[v.C.length-1];v.end=v.len;v.H=[];return v;}
+/* Trucks as photographed on Port Beach Road, Rous Head (2 Dec 2020, 82 container combinations). Tractor: euro cab-over, the same with a bullbar, flat American cab-over, or bonneted.
+   A.f = kingpin to front bumper, A.r = kingpin to tail, A.kp = kingpin ahead of the middle of the whole vehicle. */
+const oneOf=(a,w)=>{let t=0;w.forEach(x=>t+=x);let r=Math.random()*t;for(let i=0;i<a.length;i++){r-=w[i];if(r<0)return a[i];}return a[0];};
+const TR_CAB=['#f1f3f3','#e4e7e8','#c2231f','#1f8f8a','#2766a8','#24282c'],TR_CABW=[62,15,14,3,4,2],TR_FR=['#a8261f','#23406e','#2b3034','#6c7378','#2f6a45','#c9a227'],TR_FRW=[36,20,24,10,5,5];
+const TRACT={euro:5.4,euroBar:5.7,cabover:5.7,bonnet:6.6},TRAIL={skel:11.45,flat:11.45,side:12,curtain:12.45,tipSemi:10.15};
+function truckOf(cab,trl,dog){const f=TRACT[cab],r=dog?19.75:TRAIL[trl];return{t:'semi',W:2.6,L:f+r+1.2,A:{f,r:TRAIL[trl],dog:!!dog,kp:(r-f)/2},m:cab,trl,dog:!!dog,cab:oneOf(TR_CAB,TR_CABW),fr:oneOf(TR_FR,TR_FRW),fr2:oneOf(TR_FR,TR_FRW),load:[]};}
+function boxTruck(kind,trl){const rt=kind==='train';
+  // semis: 11 of 62 bonneted; road trains: 9 of 20 bonneted. Side loaders are about a third of the single semis photographed.
+  const cab=rt?oneOf(['euro','euroBar','cabover','bonnet'],[35,5,15,45]):oneOf(['euro','euroBar','cabover','bonnet'],[42,34,6,18]);
+  return truckOf(cab,trl||(rt?oneOf(['skel','flat'],[80,20]):oneOf(['skel','flat','side'],[53,12,35])),rt);}
+/* What is on board, from the port's truck survey of November 2018. Each load is [trailer, middle of the box from its origin, length, colour]. */
+function loadTruck(v){const B=(p,x,l)=>[p,x,l,newBox().c],r=Math.random();v.load=[];
+  if(v.dog){if(r<.22)return v;if(r<.25)v.load=[B('trl',-8.2,6.06)];else if(r<.67)v.load=Math.random()<.5?[B('trl',-5.15,12.19)]:[B('trl',-8.2,6.06),B('dog',0,6.06)];else v.load=Math.random()<.65?[B('trl',-5.15,12.19),B('dog',0,6.06)]:[B('trl',-2.08,6.06),B('trl',-8.22,6.06),B('dog',0,6.06)];}
+  else if(r>=.21){if(r<.41)v.load=[B('trl',v.trl==='side'?-5.15:-7.6,6.06)];else v.load=v.trl==='side'||Math.random()<.8?[B('trl',-5.15,12.19)]:[B('trl',-2.08,6.06),B('trl',-8.22,6.06)];}
+  return v;}
 /* container yard: one vehicle at a time in each aisle between the stacks */
 const aisles=new Set(),aisleOf=bl=>bl.x+42,moverQ=[];
 function carry(from,to,col,cb){moverQ.push({from,to,col,cb});if(moverQ.length>12){const q=moverQ.shift();q.cb&&q.cb();}}
 function startCarry(q){
   if(movers.length>13)return false;const A=typeof q.from==='number'?null:q.from,B=typeof q.to==='number'?null:q.to,ax=A?aisleOf(A):q.from,bx=B?aisleOf(B):q.to;
   if((A&&aisles.has(ax))||(B&&aisles.has(bx)))return false;
-  const lane=bx>ax?QN-34:QN-43,ya=A?A.y+A.h/2:QN-8,yb=B?B.y+B.h/2:QN-8,m={L:12.4,W:5.5,B:36,A:26,vmax:44,col:q.col,cb:q.cb,q,wait:0,locks:[A&&ax,B&&bx].filter(k=>k)};
+  const lane=bx>ax?QN-34:QN-43,ya=A?A.y+A.h/2:QN-8,yb=B?B.y+B.h/2:QN-8,m={L:12.4,W:5.5,B:36,acc:26,vmax:44,col:q.col,cb:q.cb,q,wait:0,locks:[A&&ax,B&&bx].filter(k=>k)};
   let p;if(Math.abs(ax-bx)<1){if(Math.abs(ya-yb)<1){q.cb&&q.cb();return true;}const d=Math.sign(yb-ya);p=[[ax,ya-d*16],[ax,yb+d*16]];}
   else p=[[ax,ya+(A?-16:16)],[ax,lane],[bx,lane],[bx,yb+(B?-16:16)]];
   lvPath(m,p,9);m.end=m.len-16;if(m.cor.length)m.H=[[0,m.cor[0][1]],[m.cor[m.cor.length-1][0],m.len]];else m.H=[[0,m.len]];m.cap=200;
@@ -2098,7 +2109,7 @@ function spawnTruck(){
   const act=berths.filter(x=>x.side==='N'&&x.ship&&x.ship.state==='work'&&x.ship.d.kind==='cont');if(!act.length)return;
   const bb=act[Math.floor(Math.random()*act.length)];
   const bl=blocks.filter(q=>q.b===bb&&!q.noTruck&&!trucks.some(k=>k.ax===aisleOf(q)));if(!bl.length)return;const b=bl[Math.floor(Math.random()*bl.length)],ax=aisleOf(b),y=b.y+b.h/2;
-  const t={L:19,W:2.6,B:20,A:9,wait:0,state:'in',loaded:Math.random()<.5,box:newBox().c,bl:b,ax,sp:rnd(28,38),cab:['#e9edf0','#d9a21b','#3f6e9a','#c8402f'][Math.floor(Math.random()*4)],cap:400,limAt:s=>t.cor.some(c=>s>c[0]-3&&s<c[1]+3)?8:s>t.len-90&&t.state==='in'?14:40};
+  const t={...boxTruck('semi','skel'),B:20,acc:9,wait:0,state:'in',loaded:Math.random()<.5,box:newBox().c,bl:b,ax,sp:rnd(28,38),cap:400,limAt:s=>t.cor.some(c=>s>c[0]-3&&s<c[1]+3)?8:s>t.len-90&&t.state==='in'?14:40};
   lvPath(t,[[GX-20,TL_IN],[ax,TL_IN],[ax,y+20]],15);t.end=t.len-20;t.H=[[t.cor[0][0]-4,t.len]];
   if(LV.start(t,20)){LV.go(t,0,0);trucks.push(t);}
 }
@@ -2119,7 +2130,7 @@ function updateQuayCars(dt){
   const E=berths.find(q=>q.id==='E'),S=E.ship,ly=QS+5.5;carTimer-=dt;
   if(S&&S.d.kind==='veh'&&S.state==='work'&&!S.call&&carTimer<=0&&cars.length<10){
     carTimer=rnd(.9,1.5);const ramp=S.x+S.len/2-12,fill=S.mode==='unload',free=lotSlots.filter(s=>!s.busy&&(fill?!s.car:s.car));
-    if(free.length&&!cars.some(c=>c.fill!==fill)){const sl=free[Math.floor(Math.random()*free.length)],y=sl.y+2,c={L:5.6,W:2.2,B:16,A:8,vmax:18,wait:0,sl,fill,col:fill?PAL[Math.floor(Math.random()*PAL.length)]:sl.car};
+    if(free.length&&!cars.some(c=>c.fill!==fill)){const sl=free[Math.floor(Math.random()*free.length)],y=sl.y+2,c={L:5.6,W:2.2,B:16,acc:8,vmax:18,wait:0,sl,fill,col:fill?PAL[Math.floor(Math.random()*PAL.length)]:sl.car};
       if(fill){lvPath(c,[[ramp,QS-14],[ramp,ly],[sl.x+14,ly],[sl.x+14,y],[sl.x-6,y]],5);c.end=c.len-10;}
       else{lvPath(c,[[sl.x+14,y],[sl.x-6,y],[sl.x-6,ly],[ramp,ly],[ramp,QS-14]],5);c.end=c.len-15;}
       c.H=c.cor.map(k=>k.slice());c.limAt=s=>c.cor.some(k=>s>k[0]&&s<k[1])?7:18;
@@ -2145,6 +2156,8 @@ const RT=(function(){
     const dx=WALY.N[0]-WALY.S[0],dy=WALY.N[1]-WALY.S[1],l=Math.hypot(dx,dy),ex=dx/l,ey=dy/l;
     const sp=[WALY.S[0]-ex*WALY.aS,WALY.S[1]-ey*WALY.aS],np=[WALY.N[0]+ex*WALY.aN,WALY.N[1]+ey*WALY.aN];
     const S=node(sp[0],sp[1]),N=node(np[0],np[1]);link(S,N,4);link(S,near(sp,S),3);link(N,near(np,N),3);})();
+  // Port Beach Road stops 5 m short of the Rous Head roundabout in the road data: join it, so traffic can reach Rous Head and the terminals beyond
+  {const at=(x,y)=>{let b=0,bd=1e9;nodes.forEach((q,i)=>{const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;b=i;}});return b;},a=at(106,-529);[at(110,-526),at(101,-530)].forEach(b=>{const len=Math.hypot(nodes[a][0]-nodes[b][0],nodes[a][1]-nodes[b][1]);if(a!==b&&len<8&&!adj[a].some(e=>e.to===b)){adj[a].push({to:b,c:4,len,w:'join',fw:1});adj[b].push({to:a,c:4,len,w:'join',fw:0});}});}
   // keep only the big connected networks so cars never end up on a stub
   const comp=new Int32Array(nodes.length).fill(-1),cl=[];
   for(let i=0;i<nodes.length;i++){if(comp[i]>=0)continue;let len=0;const st=[i];comp[i]=cl.length;while(st.length){const n=st.pop();adj[n].forEach(e=>{len+=e.len;if(comp[e.to]<0){comp[e.to]=cl.length;st.push(e.to);}});}cl.push(len/2);}
@@ -2170,7 +2183,7 @@ const RT_SITES=[
   ['2456',115.742638,-32.040355,8027,5197,34.9,9.3], ['0418',115.764327,-32.039412,4486,4680,6.8,4.1], ['53859',115.757115,-32.037201,38559,32024,15.2,5.5],
   ['5326',115.757656,-32.042346,14116,13838,10.1,6.3], ['1005',115.758345,-32.042115,12610,0,12.4,0], ['53613',115.758904,-32.062697,6629,5547,4.6,3.6],
   ['1193',115.754362,-32.052020,11214,12470,9.5,3.7]];
-const RT_SPD=[0,9,12,15,19,23];
+const RT_SPD=[0,9,12,15,19,23],RT_CWE=.35; // RT_CWE: weekend container trips against a weekday, from the weekend drop in heavy traffic on Tydeman Road
 /* Spread the counts along the roads they were taken on. Streets with no count nearby fall back to an estimate for their class. */
 const RT_DEF=[0,0,700,4500,11000,25000],RT_DEFH=[0,0,.04,.07,.09,.12];
 (function(){
@@ -2196,6 +2209,18 @@ const RT_DEF=[0,0,700,4500,11000,25000],RT_DEFH=[0,0,.04,.07,.09,.12];
     e.q=[q[0]-q[2],q[1]-q[3],q[2],q[3]];}); // light weekday, light weekend, heavy weekday, heavy weekend
   const cumul=f=>{let s=0;return Float64Array.from(RT.E,e=>s+=f(e));};
   RT.E=E.filter(e=>!e.no&&RT.ok(e.a)&&RT.ok(e.to)&&Math.hypot(RT.nodes[e.a][0]-RT.CX,RT.nodes[e.a][1]-RT.CY)<RT.R);RT.E.forEach(e=>{e.on=true;});
+  /* Container trucks keep to their real routes. South: Port Beach Road, Tydeman Road, Stirling Highway and Stirling Bridge to High Street and Leach Highway, the only way out approved for road trains up to 27.5 m.
+     North: Port Beach Road and Curtin Avenue, single semis only. The port's truck survey counted about 2,050 container trucks in a 12-hour working day (November 2018); 89% go south over Tydeman Road.
+     The rest is short hauls between the terminals and the container parks at Rous Head. Gates and the number of short hauls are estimates. Container trucks stay off the Walyalup Bridge. */
+  const out=new Map();RT.E.forEach(e=>{let l=out.get(e.a);if(!l)out.set(e.a,l=[]);l.push(e);});
+  const stop=(x,y,o)=>{let b=null,bd=60;RT.E.forEach(e=>{const p=RT.nodes[o?e.a:e.to],d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=o?e.a:e.to;}});return b;};
+  const way=(A,B)=>{const a=stop(A[0],A[1],true),b=stop(B[0],B[1],false);if(a===null||b===null)return null;const D=new Map(),F=new Map(),Q=[];const push=(e,d,f)=>{if(e.w===undefined||d>=(D.get(e)??1e9))return;D.set(e,d);F.set(e,f);let i=Q.length;Q.push([d,e]);while(i&&Q[i-1][0]<d){Q[i]=Q[i-1];i--;}Q[i]=[d,e];};
+    const cost=e=>e.len/RT_SPD[e.c]*(e.c<3?1.6:1);(out.get(a)||[]).forEach(e=>push(e,cost(e),null));
+    while(Q.length){const[d,e]=Q.pop();if(d>D.get(e))continue;if(e.to===b){const r=[];for(let q=e;q;q=F.get(q))r.unshift(q);return r;}(out.get(e.to)||[]).forEach(o=>{if(o.to!==e.a)push(o,d+cost(o),e);});}return null;};
+  const GT=[[474,-498,.45],[195,-417,.25],[-60,-222,.2],[476,-889,.1]],PARK=[[-646,-225],[-989,-550]],S_OUT=[1464,1816],S_IN=[1466,1768],N=[2513,-672],DAY=2050,south=DAY*.89/2,north=DAY*.11/2,local=375; // one way, in 12 hours
+  RT.CR=[];const add=(a,b,n,name,train)=>{const p=way(a,b);if(!p){console.warn('no container route',name);return;}let T=0;p.forEach(e=>{e.cq=(e.cq||0)+n;T+=e.len/(RT_SPD[e.c]*.85);});RT.CR.push({p,n,name,train,T,len:p.reduce((s,e)=>s+e.len,0)});};
+  GT.forEach(g=>{add(g,S_OUT,south*g[2],'to High Street and Leach Highway',.29);add(S_IN,g,south*g[2],'to North Quay',.29);add(g,N,north*g[2],'to Curtin Avenue',0);add(N,g,north*g[2],'to North Quay',0);PARK.forEach(q=>{add(g,q,local/2*g[2],'to Rous Head',.15);add(q,g,local/2*g[2],'to North Quay',.15);});});
+  RT.E.forEach(e=>{if(e.cq){e.q[2]-=Math.min(e.q[2]*.92,2.4*e.cq);e.q[3]-=Math.min(e.q[3]*.92,2.4*e.cq*RT_CWE);}}); // they are already inside the heavy counts
   /* Balance every junction so that the traffic turning into each road adds up to its count: turning shares start from "mostly straight on" and are
      scaled until arrivals and departures agree. Whatever cannot balance joins or leaves along the way (e.src, e.sink), as it does at side streets and car parks. */
   const inc=RT.nodes.map(()=>[]);RT.E.forEach(e=>{inc[e.to].push(e);e.turn=[];e.src=[0,0,0,0];e.sink=[0,0,0,0];});
@@ -2217,14 +2242,17 @@ const BRG=[{g:WALY,u0:-WALY.aS,u1:WALY.L+WALY.aN,top:(u,L)=>{const g=WALY,p=g.pi
 BRG.forEach(b=>{const dx=b.g.N[0]-b.g.S[0],dy=b.g.N[1]-b.g.S[1];const l=Math.hypot(dx,dy);b.L=b.g.L||l;if(b.u1===null)b.u1=b.L;b.ex=dx/l;b.ey=dy/l;b.cx=(b.g.S[0]+b.g.N[0])/2;b.cy=(b.g.S[1]+b.g.N[1])/2;b.hw=b.g.W/2;});
 function rtDeckAt(x,y){for(const b of BRG){const px=x-b.g.S[0],py=y-b.g.S[1],u=px*b.ex+py*b.ey,v=-px*b.ey+py*b.ex;if(u>=b.u0&&u<=b.u1&&Math.abs(v)<=b.hw)return{z:b.top(u,b.L),b};}return null;}
 const RTV=[];let rtTimer=0;
-const RT_COL=['#e8eaec','#d9dcdf','#a9aeb3','#3b4046','#1f2327','#b5473a','#3f7fb0','#c9a227','#4f9a64','#6b7078','#d8dde0','#8a5aa6'];
+const RT_COL=['#f2f4f4','#f2f4f4','#eceff0','#eceff0','#c3c8cc','#aeb4b9','#8b9197','#5b6167','#33383d','#1d2023','#1d2023','#a3241f','#7d1f24','#27518a','#5e86ad','#d8dcde','#46584a','#b9ad95'];
 function rtPick(e,heavy,we){const r=Math.random();
-  if(heavy){const h=e.q[2+we]/(e.q[we]+e.q[2+we]||1),semi=e.c>=4||h>.15?clamp((h-.03)/.38,.08,.8):0; // the more trucks a road carries, the more of them are container semis (split estimated)
-    if(r<semi)return{t:'semi',L:19,W:2.6,spd:.88,hv:1,box:newBox().c,cab:['#e9edf0','#d9a21b','#3f6e9a','#c8402f'][Math.floor(Math.random()*4)]};
+  if(heavy){const h=e.q[2+we]/(e.q[we]+e.q[2+we]||1),semi=e.c>=4||h>.15?clamp((h-.03)/.38,.08,.8)*.6:0; // the more trucks a road carries, the more of them are semis (split estimated)
+    if(r<semi)return{...truckOf(oneOf(['euro','euroBar'],[55,45]),oneOf(['curtain','tipSemi'],[68,32])),spd:.88,hv:1,col:oneOf(['#2b4f94','#6b7279','#e9ecec','#23282c','#a8261f','#2f6a45'],[26,22,24,10,10,8])};
     if(e.c>=3&&r<semi+(1-semi)*.25)return null; // buses are part of the heavy count, but they come from the timetable (updateBuses)
-    return{t:'truck',L:11,W:2.7,spd:.9,hv:1,col:['#e9edf0','#d9a21b','#3f6e9a','#c8402f','#6f7a82'][Math.floor(Math.random()*5)]};}
-  if(r<.11)return{t:'van',L:7,W:2.3,spd:1,hv:0,col:'#eceff1'};
-  return{t:'car',L:6.4,W:2.2,spd:1.04,hv:0,col:RT_COL[Math.floor(Math.random()*RT_COL.length)]};}
+    const m=oneOf(['rCurtain','rTipper','rBin','rCrane'],[46,26,14,14]);
+    return{t:'truck',m,L:11,W:2.7,spd:.9,hv:1,col:m==='rTipper'?oneOf(['#d5d9dc','#8f979d','#a8261f','#c9a227'],[50,25,12,13]):m==='rBin'?oneOf(['#3aa0d0','#2f6a45','#c9762a','#5b6167'],[35,30,20,15]):oneOf(['#eef0f0','#2b4f94','#4a5663','#a8261f'],[50,24,16,10])};}
+  const c=RT_COL[Math.floor(Math.random()*RT_COL.length)];
+  if(r<.1)return{t:'van',m:'van',L:7,W:2.3,spd:1,hv:0,col:Math.random()<.85?'#f0f2f2':c};
+  if(r<.28){const T=r<.15;return{t:'car',m:T?'uteT':'uteR',L:7.2,W:2.3,spd:1.02,hv:0,col:Math.random()<.45?'#f0f2f2':c};}
+  return{t:'car',m:oneOf(['suv','sedan','hatch'],[45,25,30]),L:6.4,W:2.2,spd:1.04,hv:0,col:c};}
 /* Where a lane runs: beside the middle of the road, except on a bridge, where lanes are fitted inside the deck and ease back over the last 30 m. */
 function lanePt(e,u,li){const p=RT.nodes[e.a],o=e.lanes[li%e.lanes.length],q=[p[0]+e.dx*u+e.dy*o,p[1]+e.dy*u-e.dx*o],b=e.br;if(!b)return q;
   const dx=q[0]-b.g.S[0],dy=q[1]-b.g.S[1],w=dx*b.ex+dy*b.ey,s=-dx*b.ey+dy*b.ex,f=1-Math.max(0,b.u0-w,w-b.u1)/30;if(f<=0)return q;
@@ -2253,7 +2281,7 @@ function rtPut(v,x,y,lim){const n=v.X.length,d=n?Math.hypot(x-v.X[n-1],y-v.Y[n-1
 function rtRoute(v,need){ // lay the path further ahead, one road at a time, rounding the corner between each pair
   while(!v.done&&v.C[v.C.length-1]<need){
     const e=v.le,P=u=>lanePt(e,u,v.ln),run=(a,b)=>{if(e.br)for(let u=a+8;u<b-4;u+=8)rtPut(v,...P(u),sp);},sp=RT_SPD[e.c],base=v.C[v.C.length-1]-v.u,mark=(a,b)=>e.hot.forEach(h=>{const x=Math.max(a,h[0]),y=Math.min(b,h[1]);if(y>x)v.H.push([base+x,base+y]);});
-    let f=rtTurn(e,v.hv);if(f&&Math.random()<f.sink[v.hv*2+rtWeekend()])f=null;
+    let f;if(v.plan)f=v.plan[++v.pi]||null;else{f=rtTurn(e,v.hv);if(f&&Math.random()<f.sink[v.hv*2+rtWeekend()])f=null;}
     if(!f){mark(v.u,e.len);run(v.u,e.len);rtPut(v,...P(e.len),sp);v.done=true;break;}
     const cr=e.dx*f.dy-e.dy*f.dx,cs=e.dx*f.dx+e.dy*f.dy,th=Math.abs(Math.atan2(cr,cs)),merge=f.lanes.length<e.lanes.length,t=th<.2?(e.lanes.length===f.lanes.length?3:14):Math.max(e.lane,f.lane)+7,te=Math.min(t,(e.len-v.u)*.95),tf=Math.min(t,f.len*.45);
     const A=P(e.len-te),B=lanePt(f,tf,v.ln);let X=[(A[0]+B[0])/2,(A[1]+B[1])/2];
@@ -2269,10 +2297,20 @@ function rtSpawn(fill){ // fill: anywhere on the roads (first load, time change)
   const we=rtWeekend(),S=fill?RT.cum:RT.src,L=S[we],H=S[2+we],n=RT.E.length;if(!n)return;
   const heavy=Math.random()*(L[n-1]+H[n-1])<H[n-1]?1:0,A=heavy?H:L,r=Math.random()*A[n-1];let lo=0,hi=n-1;while(lo<hi){const m=(lo+hi)>>1;if(A[m]<r)lo=m+1;else hi=m;}
   const e=RT.E[lo],s=rnd(0,e.len*.9),ty=rtPick(e,heavy,we);if(!ty)return;
-  const v=Object.assign({road:true,ln:Math.random()<.5?1:0,k:rnd(.88,1.12),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],es:[[0,e]],le:e,u:0,A:6,B:11},ty);
+  const v=Object.assign({road:true,ln:Math.random()<.5?1:0,k:rnd(.88,1.12),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],es:[[0,e]],le:e,u:0,acc:6,B:11},ty);
   if(e.hot.some(h=>h[0]<s+v.L/2+4&&h[1]>s-v.L/2-4))return; // not on a junction
   v.limAt=q=>{LV.at(v,q);return Math.max(v.V[v.ai],0)*v.spd*v.k;};
   rtPut(v,...lanePt(e,0,v.ln),RT_SPD[e.c]);rtRoute(v,s+160);v.v=RT_SPD[e.c]*.5;
+  if(!LV.start(v,s))return;LV.go(v,0,0);rtPlace(v);RTV.push(v);}
+/* what a truck is, for the camera caption */
+const rtName=v=>v.t==='truck'?({rCurtain:'Delivery truck',rTipper:'Tipper truck',rBin:'Bin truck',rCrane:'Crane truck'})[v.m]:!v.cr?(v.trl==='tipSemi'?'Tipper semi-trailer':'Curtain-side semi-trailer'):(v.dog?'Road train ':v.trl==='side'?'Side loader ':'Container truck ')+v.cr.name;
+function rtSpawnBox(fill){ // a container truck on one of the port routes; fill: anywhere along it
+  const R=RT.CR;let t=0;R.forEach(r=>t+=r.n*(fill?r.T:1));let x=Math.random()*t,c=R[0];for(const r of R){x-=r.n*(fill?r.T:1);if(x<0){c=r;break;}}if(!c)return;
+  let i=0,d=0;if(fill){let u=Math.random()*c.len;while(i<c.p.length-1&&u>c.p[i].len){u-=c.p[i].len;i++;}d=u;}
+  const j=Math.max(0,i-1),e=c.p[j],v=Object.assign({road:true,ln:Math.random()<.65?0:1,k:rnd(.9,1.08),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],es:[[0,e]],le:e,u:0,acc:5,B:11,plan:c.p,pi:j,cr:c,spd:.86,hv:1},loadTruck(boxTruck(Math.random()<c.train?'train':'semi')));
+  v.limAt=q=>{LV.at(v,q);return Math.max(v.V[v.ai],0)*v.spd*v.k;};
+  rtPut(v,...lanePt(e,0,v.ln),RT_SPD[e.c]);const s=(i?e.len:0)+d+(i?0:v.L/2);rtRoute(v,s+160);
+  if(v.H.some(h=>h[0]<s+v.L/2+4&&h[1]>s-v.L/2-4)&&fill)return;v.v=fill?RT_SPD[e.c]*.5:3;
   if(!LV.start(v,s))return;LV.go(v,0,0);rtPlace(v);RTV.push(v);}
 const rtSeen=v=>{if(cam.z<1)return false;const q=P(v.px,v.py,0);return q[0]>-40&&q[0]<W+40&&q[1]>-40&&q[1]<H+40;}; // close enough to notice
 const rtStuck=v=>{const s=new Set();let x=v;while(x&&x.v<.3&&!s.has(x)){s.add(x);x=x.by;}return x===v&&s.size>1;}; // a ring of vehicles each waiting for the next
@@ -2283,25 +2321,38 @@ const RT_DAY=[[[0,.12],[4.5,.1],[6,.45],[7.5,1],[9,.9],[11,.6],[13,.66],[15,.8],
   [[0,.2],[5,.08],[7,.25],[9,.6],[11,.95],[12.5,1],[15,.95],[17,.85],[19,.6],[21,.4],[24,.2]]];
 const RT_SUM=RT_DAY.map(p=>p.reduce((s,q,i)=>i?s+(q[1]+p[i-1][1])/2*(q[0]-p[i-1][0]):0,0)*3600);
 function rtWeekend(){const d=new Date(simDate().getTime()+288e5).getUTCDay();return d===0||d===6?1:0;}
-function rtWant(){const d=simDate(),h=(d.getUTCHours()+8)%24+d.getUTCMinutes()/60,we=rtWeekend(),pts=RT_DAY[we],n=RT.E.length;let k=pts[0][1];
+function rtK(){const d=simDate(),h=(d.getUTCHours()+8)%24+d.getUTCMinutes()/60,we=rtWeekend(),pts=RT_DAY[we];let k=pts[0][1];
   for(let i=0;i<pts.length-1;i++)if(h<=pts[i+1][0]){k=lerp(pts[i][1],pts[i+1][1],(h-pts[i][0])/(pts[i+1][0]-pts[i][0]));break;}
-  return n?Math.min(RT_MAX,Math.round((RT.cum[we][n-1]+RT.cum[2+we][n-1])*k/RT_SUM[we])):0;}
+  return k;}
+function rtWant(){const we=rtWeekend(),n=RT.E.length,k=rtK();return n?Math.min(RT_MAX,Math.round((RT.cum[we][n-1]+RT.cum[2+we][n-1])*k/RT_SUM[we])):0;}
+/* container trucks on the road: trips x time on the way. Steady from 6 am to 6 pm, a fifth of that overnight (the night share is an estimate). */
+function rtWantBox(){const d=simDate(),h=(d.getUTCHours()+8)%24+d.getUTCMinutes()/60,k=.2+.8*clamp(Math.min(h-5,19-h),0,1);return Math.round(RT.CR.reduce((s,r)=>s+r.n*r.T,0)*(rtWeekend()?RT_CWE:1)*k/43200);}
 const RT_MAX=900;let rtRush=0; // seconds left of catching up after the time of day is changed
 function updateRoadTraffic(dt){
   if(!RT.spawn.length)return;dt=Math.min(dt,.25);
   const want=Math.max(0,rtWant()-BUSV.length),rush=rtRush>0;rtRush-=dt;rtTimer-=dt;
-  if(RTV.length<want&&(rush||rtTimer<=0)){rtTimer=.04;for(let i=0;i<(rush?14:3);i++)rtSpawn(rush||RTV.length<want*.8);}
+  let nB=0;for(const v of RTV)if(v.plan)nB++;const wB=rtWantBox(),nL=RTV.length-nB;if(nB<wB&&(rush||rtTimer<=0))for(let i=0;i<(rush?3:1);i++)rtSpawnBox(rush||nB<wB*.6);
+  if(nL<want&&(rush||rtTimer<=0)){rtTimer=.04;for(let i=0;i<(rush?14:3);i++)rtSpawn(rush||nL<want*.8);}
   LV.boom(TRAINS.crossing(trMs));
   for(const v of RTV){
     if(!v.done&&v.C[v.C.length-1]<v.s+140)rtRoute(v,v.s+170);
     if(LV.go(v,dt,40))v.dead=true;rtPlace(v);rtTrim(v);
-    const seen=(v.wait>7||RTV.length>want*1.08)&&rtSeen(v);
+    const over=v.plan?nB>wB*1.3+1:nL>want*1.08,seen=(v.wait>7||over)&&rtSeen(v);
     if(v.wait>(seen?60:25)||(v.wait>7&&!seen&&rtStuck(v)))if(LV.atBooms(v))v.wait=5;else{v.dead=true;LV.gaveUp=(LV.gaveUp||0)+1;if(seen)LV.seenUp=(LV.seenUp||0)+1;} // boxed in: turn off the road, out of sight if possible
-    if(RTV.length>want*1.08&&(rush||!seen)&&Math.random()<dt*(rush?2:1))v.dead=true;
+    if(over&&(rush||!seen)&&Math.random()<dt*(rush?2:1))v.dead=true;
   }
   for(let i=RTV.length-1;i>=0;i--)if(RTV[i].dead){LV.free(RTV[i]);RTV.splice(i,1);}
 }
-function drawRoadVeh(v){
+/* map view: a tractor and its trailers, each at its own angle */
+function drawArt(v){const lit=env.lights>.04;(v.pc||[]).slice().sort((a,b)=>depth(a[1],a[2])-depth(b[1],b[2])).forEach(p=>{const[k,x,y,a,x0,x1]=p,dk=v.road?rtDeckAt(x,y):null,z=dk?dk.z:0,W=v.W,by=y-W/2;
+  withFrame(x,y,a,()=>{if(env.shA>.02&&!dk)shadowRect(x+x0,by,x1-x0,W,4);const wh=q=>q.forEach(o=>box(x+o-.5,by-.1,1,W+.2,z+1,'#1d1f21','#111',false,z));
+    if(k==='cab'){const B=v.m==='bonnet',r=B?2.4:v.m==='cabover'?2.7:3.1;wh([-.68,.68,B?5.2:3.95]);box(x-1.6,y-.5,r+1.6,1,z+1.05,'#4b5257','#30363b',false,z+.7);tank0(x,y,z);if(B)box(x+4.3,y-.85,2,1.7,z+2,v.cab,shade(v.cab,.94),false,z+.7);box(x+r,by,(B?4.3:5.3)-r,W,z+3.25,v.cab,shade(v.cab,.94),false,z+.7);box(x+r,by+.2,(B?3.6:4.7)-r,W-.4,z+3.95,v.cab,shade(v.cab,.94),false,z+3.25);box(x+(B?4.25:5.28),by+.15,.1,W-.3,z+3,'#27343f','#27343f',false,z+2.05);if(lit){lamp(x+x1,y-.9,z+1,13,'warm',.8);lamp(x+x1,y+.9,z+1,13,'warm',.8);}}
+    else{const c=k==='dog'?v.fr2:v.fr;wh(k==='dog'?[2.5,1.25,-.75,-1.95,-3.05]:v.trl==='tipSemi'?[-6.5,-7.75,-9]:v.trl==='curtain'?[-8.2,-9.45,-10.7]:[-7.75,-9,-10.25]);box(x+x0,by+.1,x1-x0,W-.2,z+1.42,c,shade(c,.8),false,z+1.05);
+      if(v.trl==='curtain')box(x+x0+.1,by,x1-x0+.2,W,z+4.2,'#e4e7e8',v.col,false,z+1.3);else if(v.trl==='tipSemi')box(x+x0+.1,by,x1-x0,W,z+3.15,'#59616a',v.col,false,z+1.4);
+      (v.loaded?[['trl',-5.15,12.19,v.box]]:v.load).forEach(l=>{if(l[0]===k)box(x+l[1]-l[2]/2,by+.05,l[2],W-.1,z+4.02,shade(l[3],1.12),l[3],false,z+1.43);});
+      if(lit&&(k==='dog'||!v.dog)){lamp(x+x0,y-.9,z+1,6,'red',.7);lamp(x+x0,y+.9,z+1,6,'red',.7);}}});});}
+const tank0=(x,y,z)=>{for(const s of[-1,1])box(x+1.5,y+s*1.02-.28,1.2,.56,z+1.1,'#c9ced2','#aab1b6',false,z+.5);};
+function drawRoadVeh(v){if(v.t==='semi')return drawArt(v);
   const x=v.px,y=v.py,dk=rtDeckAt(x,y),z=dk?dk.z:0,L=v.L,W=v.W,lit=env.lights>.04;
   withFrame(x,y,v.ang,()=>{
     const bx=x-L/2,by=y-W/2;
@@ -2310,9 +2361,6 @@ function drawRoadVeh(v){
     if(v.t==='car'){wh(-L*.27,1.8);wh(L*.27,1.8);box(bx,by,L,W,z+2.2,v.col,v.col,false,z+.5);box(x-L*.22,by+.35,L*.46,W-.7,z+3.5,'#2c3946','#2c3946',false,z+2.2);}
     else if(v.t==='van'){wh(-L*.27,1.8);wh(L*.27,1.8);box(bx,by,L,W,z+3.6,v.col,v.col,false,z+.5);box(x+L*.18,by+.3,L*.3,W-.6,z+3.2,'#2c3946','#2c3946',false,z+2);}
     else if(v.t==='truck'){wh(-L*.3,2);wh(L*.32,2);box(bx,by,L*.3,W,z+4,v.col,v.col,false,z+.6);box(bx+L*.3+.4,by,L*.7-.4,W,z+5.6,'#d9dde0','#aab1b6',false,z+1);}
-    else{ // container semi
-      wh(-L*.38,2);wh(-L*.3,2);wh(-L*.12,2);wh(L*.4,2);box(bx,by+.1,L-5,W-.2,z+1.3,'#9aa1a5','#8a9195',false,z+.6);box(bx+.4,by,L-6,W,z+5.6,v.box,v.box,false,z+1.3);
-      box(bx+L-4.6,by,4.6,W,z+4.4,v.cab,v.cab,false,z+.6);box(bx+L-.9,by+.3,.8,W-.6,z+4,'#27343f','#27343f',false,z+2.4);}
     if(lit){const f=x+L/2,s=W*.32;lamp(f,y-s,z+1.6,13,'warm',.8);lamp(f,y+s,z+1.6,13,'warm',.8);lamp(x-L/2,y-s,z+1.6,6,'red',.7);lamp(x-L/2,y+s,z+1.6,6,'red',.7);}
   });}
 const rtVis=v=>v.px>VIS[0]&&v.px<VIS[2]&&v.py>VIS[1]&&v.py<VIS[3]&&!rtHidden(v.px,v.py,rtDeckAt(v.px,v.py)?.z||0);
@@ -2358,7 +2406,7 @@ function busPlace(v){const o=v.path,s=v.s;if(v.ty==='art'){const f=BUS.at(o,s+6.
 function busSpawn(t,key,day0,sec,jump){const u=sec-t.t0,ty=BUS.type(t),o=BUS.path(t.r[0]),T=BUS.TY[ty],half=T.L/2+.5;
   const v={t:'bus',bus:true,key,trip:t,day0,ty,L:T.L,W:3,path:o,s:clamp(BUS.sched(t.r,u),half,o.L-.5),v:0,ang:0,nx:0,hold:0,wait:0,ghost:0,dead:false};
   while(v.nx<t.r[1].length-1&&t.r[2][v.nx]<u-15)v.nx++;if(t.r[2][v.nx]<u-15)v.nx++;busPlace(v);
-  Object.assign(v,{road:true,X:o.X,Y:o.Y,C:o.s,H:o.H,end:o.L-T.L/2,B:5,A:1.6,hv:1,limAt:q=>o.v[clamp(Math.round(q/4),0,o.v.length-1)]});
+  Object.assign(v,{road:true,X:o.X,Y:o.Y,C:o.s,H:o.H,end:o.L-T.L/2,B:5,acc:1.6,hv:1,limAt:q=>o.v[clamp(Math.round(q/4),0,o.v.length-1)]});
   if(jump)for(let i=0;i<9;i++){const k=Math.floor(v.s/2),z=LV.taken(LV.claim(v,k),v)||LV.taken(LV.claim(v,k+1),v);if(!z)break;if(z.v.bus||!RTV.includes(z.v)){v.s=Math.max(half,v.s-6);continue;}LV.free(z.v);RTV.splice(RTV.indexOf(z.v),1);}
   if(ty==='art')v.W=4; // room for the bend
   if(!LV.start(v,v.s))return;LV.go(v,0,0);busPlace(v); // never on top of anything: it waits for the space
@@ -2438,7 +2486,7 @@ function draw(t){
   boats.forEach(b=>add(2,depth(b.x,b.y),rock(b,3.4,()=>withFrame(b.x,b.y,b.a,()=>drawBoat(b)))));
   tugs.forEach(tg=>add(2,tugDepth(tg),rock(tg,3.4,()=>drawTugR(tg))));
   cranes.forEach(c=>add(2,Math.max(depth(c.cx,QN+8),c.b.ship?depth(c.b.ship.x,c.b.ship.y)+1:-1e9),()=>drawCrane(c)));
-  trucks.forEach(tr=>add(1,depth(tr.x,tr.y),()=>withFrame(tr.x,tr.y,tr.a,()=>drawTruck(tr))));
+  trucks.forEach(tr=>add(1,depth(tr.x,tr.y),()=>drawArt(tr)));
   utes.forEach(u=>add(1,depth(u.x,u.y),()=>withFrame(u.x,u.y,u.a,()=>drawUte(u))));
   addRoadTraffic(add);addBuses(add);
   movers.forEach(m=>add(1,depth(m.x,m.y),()=>withFrame(m.x,m.y,m.a,()=>drawStraddle(m))));
@@ -2450,15 +2498,16 @@ function draw(t){
   [[RAILB,drawRailBridge],[WALY,drawTrafficBridge],[STIR,drawStirlingBridge]].forEach(([g,fn])=>{const cx=(g.S[0]+g.N[0])/2,cy=(g.S[1]+g.N[1])/2;if(inV({x0:cx-160,x1:cx+160,y0:cy-160,y1:cy+160},VIS))add(3,depth(cx,cy),fn);});
   if(typeof LMK3D!=='undefined')LMK3D.dyn(add,t);
   if(cam.z>1.1)drawPeople(add);
-  add(3,depth(-530,254),drawSub);ferries.forEach(f=>{if(f.vis)add(f.y<-440&&f.x<-700?1:2,depth(f.x,f.y),()=>drawFerry(f));});add(3,depth(-93,340),drawLanding);add(1,depth(...npXY(-22,-20)),drawNorthport);
+  add(1,depth(HELIPAD.x,HELIPAD.y),drawPad);add(3,depth(-530,254),drawSub);ferries.forEach(f=>{if(f.vis)add(f.y<-440&&f.x<-700?1:2,depth(f.x,f.y),()=>drawFerry(f));});add(3,depth(-93,340),drawLanding);add(1,depth(...npXY(-22,-20)),drawNorthport);
   addPTrains(add);
   (sgn>0?[1,2,3]:[3,2,1]).forEach(L=>{if(L!==2)blit(C[L]);items.filter(i=>i.l===L).sort((a,b)=>a.k-b.k).forEach(i=>i.f());});
+  drawAir(t);
   // cloud shadows
   if(env.dirS>.03||env.cloud>.2){
     const al=.2*env.cloud*(.35+.65*env.dirS)*env.day;
     if(al>.01)cloudBlobs.forEach(c=>{const q=P(c.x,c.y,0),r=c.r*cam.z*1.22;ctx.save();ctx.translate(q[0],q[1]);ctx.scale(1,VW.sp);const g=ctx.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba(0,0,0,'+al.toFixed(3)+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(-r,-r,2*r,2*r);ctx.restore();});
   }
-  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);
+  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);AIR.forEach(labelAir);
   if(cam.z>.45)pTrains().forEach(q=>labelTrain(q));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',700,-980,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
@@ -2488,7 +2537,7 @@ function drawPeople(add){const V=VIS,dot=(x,y,c,sk)=>{if(x<V[0]||x>V[2]||y<V[1]|
   PEOPLE.L.forEach(g=>g.mem.forEach((m,i)=>{const q=PEOPLE.member(g,i);dot(q[0],q[1],m.sh,m.sk);}));PEOPLE.M.pl.forEach(p=>{if(!p.off)dot(p.x,p.y,p.sh,p.sk);});
   if(PEOPLE.S.crowd>0){const c=WALKS.c,n=Math.min(c.length/2,PEOPLE.S.crowd);for(let i=0;i<n;i+=2)dot(c[i*2]/10,c[i*2+1]/10,['#d6202a','#ffffff','#2f3b52','#7a8794'][i/2%4],'#e6b58f');}}
 window.R3D_LABELS=function(){
-  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);
+  ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);AIR.forEach(labelAir);
   if(cam.z>.45)pTrains().forEach(q=>labelTrain(q));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',700,-980,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
@@ -2644,7 +2693,7 @@ cv.addEventListener('pointermove',e=>{
 function endPtr(e){
   const wasClick=drag&&drag.moved<5&&!pinch;
   ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
-  if(wasClick&&e.type==='pointerup'){let hit=null;const w=unP(e.clientX,e.clientY,12);ships.concat(ferries.filter(f=>f.vis)).forEach(s=>{const ca=Math.cos(s.a||0),sa=Math.sin(s.a||0),dx=w[0]-s.x,dy=w[1]-s.y,lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca;if(Math.abs(lx)<=s.len/2&&Math.abs(ly)<=s.wid/2+4)hit=s;});if(!hit){let bd=Math.max(9,14/cam.z);BUSV.forEach(v=>{const dk=rtDeckAt(v.px,v.py),g=unP(e.clientX,e.clientY,(dk?dk.z:0)+1.8),d=Math.hypot(g[0]-v.px,g[1]-v.py);if(d<bd){bd=d;hit=v;}});}selectShip(hit);}
+  if(false){let hit=null;const w=unP(e.clientX,e.clientY,12);ships.concat(ferries.filter(f=>f.vis)).forEach(s=>{const ca=Math.cos(s.a||0),sa=Math.sin(s.a||0),dx=w[0]-s.x,dy=w[1]-s.y,lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca;if(Math.abs(lx)<=s.len/2&&Math.abs(ly)<=s.wid/2+4)hit=s;});if(!hit){let bd=Math.max(9,14/cam.z);BUSV.forEach(v=>{const dk=rtDeckAt(v.px,v.py),g=unP(e.clientX,e.clientY,(dk?dk.z:0)+1.8),d=Math.hypot(g[0]-v.px,g[1]-v.py);if(d<bd){bd=d;hit=v;}});}selectShip(hit);}
   drag=null;
 }
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
@@ -2655,7 +2704,8 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=17"></script>
+<script type="module" src="/3d/r3d.js?v=22"></script>
+<script src="/sound.js?v=2"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');

@@ -5,6 +5,8 @@ export function makeKit(THREE,merge,GY,scene){
   const tex=(w,h,fn,rx=1,ry=1)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t;};
   const M=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.8,...o});
   const vc=M('#ffffff',{vertexColors:true,roughness:.62});
+  // road vehicles: the colour of each vehicle goes on its white panels only, so glass, wheels, lights and chrome keep their own
+  const paint=M('#ffffff',{vertexColors:true,roughness:.5});paint.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <color_vertex>','vColor.xyz=color.xyz;\n#ifdef USE_INSTANCING_COLOR\nvColor.xyz*=mix(vec3(1.),instanceColor.xyz,step(.985,min(color.r,min(color.g,color.b))));\n#endif');};
   const lampMat=(c,i)=>{const m=M(c,{emissive:c,emissiveIntensity:0});glow.push([m,i]);return m;};
   const glass=M('#2b3b48',{roughness:.12,metalness:.35,emissive:'#ffd08a',emissiveIntensity:0});glow.push([glass,1.3]);
   const tint=(g,c)=>{const k=new THREE.Color(c),n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++)k.toArray(a,i*3);g.setAttribute('color',new THREE.BufferAttribute(a,3));return g;};
@@ -56,5 +58,5 @@ export function makeKit(THREE,merge,GY,scene){
   /* flat lettering */
   const sign=(txt,w,h,color,o={})=>{const f=Math.max(64,Math.min(1024,Math.round(w/h*128))),t=tex(f,128,(g)=>{if(o.bg){g.fillStyle=o.bg;g.fillRect(0,0,f,128);}g.fillStyle=color;let s=100;g.font=(o.font||'700 ')+s+'px Arial,Helvetica,sans-serif';const m=g.measureText(txt).width;s=Math.min(s,s*f*.94/m);g.font=(o.font||'700 ')+s+'px Arial,Helvetica,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,f/2,68);});
     return new THREE.Mesh(new THREE.PlaneGeometry(w,h),M('#fff',{map:t,transparent:!o.bg,alphaTest:o.bg?0:.35,roughness:.7,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,side:o.side||THREE.FrontSide}));};
-  return{M,tex,Kit,inst,flat,glow,vc,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,cargo,sign,tint,strip,merge};
+  return{M,tex,Kit,inst,flat,glow,vc,paint,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,cargo,sign,tint,strip,merge};
 }

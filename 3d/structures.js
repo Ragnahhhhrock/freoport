@@ -1,4 +1,4 @@
-import {makeLandmarks,REPLACED} from './landmarks.js?v=2';
+import {makeLandmarks,REPLACED} from './landmarks.js?v=3';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and trees. */
 import {notchLand,makeFerryPort} from './ferryport.js?v=1';
 export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
@@ -195,13 +195,13 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
    for(let i=0;i<12;i++){const a=i/12*6.283;lamp(w.x+Math.cos(w.a)*Math.cos(a)*w.R,GY+w.zc+Math.sin(a)*w.R,w.y+Math.sin(w.a)*Math.cos(a)*w.R,3.4,['warm','red','white','green'][i%4],.9);}
    anim.push(t=>{const s=t*.05;rot.rotation.z=s;cs.forEach((m,i)=>{const a=s+i/N*6.283;m.position.set(Math.cos(a)*w.R,w.zc+Math.sin(a)*w.R,0);});});}
 
-  makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim});
+  makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks:one('rocks').v});
 
   /* coastal scrub on the ledges of Arthur Head, clear of the tunnel portal */
   {const L=[],B=of('bluff').sort((a,b)=>a.z-b.z);B.forEach((o,i)=>{if(!i)return;const f=o.r[0],n=f.length/2,y=GY+B[i-1].z;for(let j=0;j<n;j++){const k=(j+1)%n,x0=f[2*j],z0=f[2*j+1],dx=f[2*k]-x0,dz=f[2*k+1]-z0,l=Math.hypot(dx,dz);for(let u=0;u<l;u+=2.2){const x=x0+dx*u/l,z=z0+dz*u/l,a=(x+443)*.866+(z-528)*.5,c=-(x+443)*.5+(z-528)*.866;if(rnd()<.3||(a>18&&Math.abs(c)<10.5))continue;const r=.8+rnd()*.9;L.push({x,y:y+B[i].z*0+.5+(rnd()<.4?(B[i].z-B[i-1].z)*.8:0),z,sx:r,sy:r*.75,sz:r,a:rnd()*6,c:pick(['#5f7446','#6f8050','#80875a','#4f683f'])});}}});
    if(L.length)add(inst(new THREE.IcosahedronGeometry(1,1),M('#fff',{roughness:1,flatShading:true}),L));}
 
-  /* ---------- planting, rocks, small craft, tanks, light poles, anglers ---------- */
+  /* ---------- planting, rocks, small craft, tanks, light poles ---------- */
   {const leaf=(()=>{const gs=[];for(const[x,y,z,r]of[[0,0,0,1],[.55,-.15,.3,.66],[-.5,-.1,.35,.7],[.05,-.2,-.6,.68],[-.1,.5,.05,.7]]){const g=new THREE.IcosahedronGeometry(r,small?0:1),p=g.attributes.position;for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getY(i),c=p.getZ(i),s=.88+.22*Math.abs(Math.sin(a*8+b*5+c*9));p.setXYZ(i,a*s,b*s,c*s);}g.translate(x,y,z);gs.push(K.strip(g));}const g=K.merge(gs);g.computeVertexNormals();return g;})();
    const T=one('trees').v.filter(t=>!(t[0]>120&&t[0]<200&&t[1]>877&&t[1]<920)).concat(one('pines').v.filter(p=>p[4]&&!(p[0]>120&&p[0]<200&&p[1]>877&&p[1]<920)).map(p=>[p[0],p[1],p[3],p[2]*.6])),lm=M('#fff',{roughness:1,flatShading:true}),bark=M('#6a5442',{roughness:1});
    add(inst(leaf,lm,T.map(([x,z,r,h])=>({x,y:gy(x,z)+h*.8+r*.3,z,sx:r*.86,sy:r*.74,sz:r*.86,a:rnd()*6,c:pick(['#6b8a4c','#587a42','#7c9558','#4a6b3a','#83935c'])}))),inst(new THREE.CylinderGeometry(.16,.32,1,7),bark,T.map(([x,z,r,h])=>({x,y:gy(x,z)+h*.42,z,sy:h*.95})),false));
@@ -213,7 +213,6 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
    add(inst(fb.geo(),vc,one('fish').v.map(([x,z,a,l])=>({x,y:0,z,a:-a,sx:l/10.5,sy:l/10.5,sz:l/10.5,c:pick(['#ffffff','#ffffff','#dfe9f2','#f3e6d8','#cfe0ea'])}))));
    const k=new Kit();for(const[x,z,r,h]of one('tanks').v){if(z>300&&z<320&&x<0)continue;k.cyl(x,GY,z,r,h,'#e6eaec',r,30).cyl(x,GY+h,z,r,1.1,'#cdd3d6',r*.2,30);for(let i=0;i<18;i++){const a=2.2+i*.13;k.box(x+Math.cos(a)*(r+.4),GY+i*h/18,z+Math.sin(a)*(r+.4),.8,.12,.8,'#aeb6ba',-a);}}
    const P=one('poles').v,hd=new Kit(),g=[];for(const[x,z,h]of P){const hi=h>30,Q=hi?32:h>21?14:12;k.cyl(x,GY,z,hi?.45:.16,Q,'#a5adb1',hi?.2:.09,8);if(hi){hd.box(x,GY+Q,z,3.6,.5,1.6,'#fff');k.box(x,GY+Q+.5,z,4,.15,2,'#8b9498');}else{k.beam([x,GY+Q,z],[x,GY+Q+.3,z+(z>0?1.8:-1.8)],.12,'#a5adb1');hd.box(x,GY+Q+.1,z+(z>0?1.8:-1.8),.9,.18,.45,'#fff');}lamp(x,GY+Q,z,hi?16:7,hi?'white':'warm',.9);const s=hi?110:44;g.push({x,y:GY+.45,z,sx:s,sz:s});}
-   ANGLERS.forEach(a=>{const x=NMA[0]+NMU[0]*a.d+NMN[0]*(a.off-3),z=NMA[1]+NMU[1]*a.d+NMN[1]*(a.off-3),y=GY+.1,s=a.sit?.55:1;k.box(x,y,z,.34,.85*s,.3,'#3b4d63').box(x,y+.85*s,z,.46,.62,.3,a.sh).ball(x,y+1.62*s+(a.sit?.2:0),z,.13,'#d9a982').cyl(x,y+1.7*s+(a.sit?.2:0),z,.2,.07,a.hat,.2,10).beam([x,y+1.1*s,z],[x+NMN[0]*3,y+2.7*s,z+NMN[1]*3],.035,'#2a2420');if(a.bucket)k.cyl(x+.8,y,z+.4,.17,.32,'#3b82c4',.2,10);});
    add(k.mesh(),hd.mesh(lampMat('#ffe2b0',5)));
    const pool=new THREE.MeshBasicMaterial({color:'#ffc27a',transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,map:tex(128,128,(g,w)=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'#fff');q.addColorStop(.35,'#777');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(0,0,w,w);})});
    const m=inst(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),pool,g,false);m.receiveShadow=false;m.renderOrder=12;add(m);makePool=pool;}
