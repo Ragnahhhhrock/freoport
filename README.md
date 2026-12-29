@@ -56,3 +56,9 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `3d/data/` is baked by `tools/3d/bake.py` and `tools/3d/prep.py` from the live model's geometry.
 
 Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA Traffic Digest, CC BY 4.0. The Commissioner of Main Roads is the creator and owner of that data. It is a static snapshot (29 Dec 2026) of average daily counts, not a live feed; the hourly pattern is an estimate.
+
+## Rottnest ferries
+- `ferries.js` (shared by both views) holds the Rottnest Express and SeaLink timetables, the fleet, berths, harbour tracks and the day planner. Boat positions depend only on the Perth time shown, so they follow the time slider.
+- Loaded times: Rottnest Express 29 Dec 2026 to 31 Jan 2027, SeaLink to 27 Apr 2027. Later dates use the nearest pattern and the board says so. To extend, add patterns to `FT_REX` / `FT_SL` and dates to `ferryTable()`.
+- Published: times and terminals. Assumed: which boat runs which sailing, positioning runs, berths, tracks and speeds.
+- `3d/ferryport.js` builds O'Connor Landing, the stripped B Shed wharf deck, the boarding area, temporary offices and the Northport terminal. `ferry()` in `3d/vessels.js` builds the boats. When the B Shed works finish (about Aug 2028), remove `notchLand`, the compound and the `LAYERS.road` detour in `map/index.html`.

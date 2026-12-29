@@ -77,6 +77,46 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     [[L-1,.4,27],[L-4,.3,21],[L-8,.2,15.5]].forEach(([x,,t])=>tri([[X(x),H+3.6,0],[X(mast[0][0]+1),H+3.4,.4],[X(mast[0][0]+.6),H+t,0]]));tri([[X(mast[1][0]+1),H+4,0],[X(mast[0][0]-1),H+4,0],[X(mast[1][0]+.4),H+25,0]]);
     const l=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(rp,3)),new THREE.LineBasicMaterial({color:'#4b463d',transparent:true,opacity:.75}));g.add(k.mesh(),w.mesh(winMat),l);const n=sign('LEEUWIN II',5,.7,'#e9e3d3');n.position.set(x0-.1,H*.66,0);n.rotation.y=-Math.PI/2;g.add(n);
     return{g,lamps:[[X(20),H+33,0,4,'white',.9],[X(8),H+3,0,5,'warm',.8],[X(19),H+3,0,4,'warm',.7]],update(q){const f=q.sails||0;sails.forEach(e=>e(f));}};}
+  /* Rottnest ferries: catamarans (Star Flyte Express, Voyager, Quokka 1-3) and the two long monohulls (Eagle Express, Sea Eagle). Lengths are the operators' figures; the shapes and colours follow their photos. Lettering only, no logos. */
+  function ferry(f){const d=f.d,L=d.len,W=d.wid,g=new THREE.Group(),k=new Kit(),w=new Kit(),sl=d.op!=='Rottnest Express',cat=d.cat,H=cat?(L>30?2.5:2.1):2.2,q=L/36,low=d.perth,red=d.name==='VOYAGER'?'#d8401f':'#cf242b',blue='#2b93d1',sky='#7cc8ee',wh='#f4f6f6';
+    // side profile (x, height) run across the boat
+    const prof=(K,pts,wd,c,z=0)=>{const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0]*L,p[1]):s.moveTo(p[0]*L,p[1]));K.add(new THREE.ExtrudeGeometry(s,{depth:wd,bevelEnabled:false}).translate(0,0,z-wd/2),c);};
+    // panels laid on both sides
+    const side=(K,pts,zz,c,th=.05)=>{for(const e of[-1,1])prof(K,pts,th,c,e*zz);};
+    const red2=(sub,x0)=>sub.g.forEach(G=>{const p=G.attributes.position,c=G.attributes.color,a=new THREE.Color(red);for(let i=0;i<p.count;i++)if(p.getX(i)>x0+p.getY(i)*.9&&c.getX(i)>.4&&c.getZ(i)>.4)c.setXYZ(i,a.r,a.g,a.b);});
+    const opt={col:sl?blue:wh,boot:sl?'#17324d':'#a91f22',deck:'#b9bfc2',bulb:0,rake:1.5,sheer:cat?.5:1.25,full:.55,line:sl?blue:wh};
+    if(cat){const hw=W*.29;for(const e of[-1,1]){const s=new Kit();hull(s,L,hw,H,opt);if(!sl)red2(s,L*.02);s.g.forEach(G=>{G.translate(0,0,e*(W-hw)/2);k.g.push(G);});}
+      k.box(-L*.02,H*.56,0,L*.9,H*.44,W-hw*1.2,sl?'#e8edef':wh);prof(k,[[.30,H*.56],[.43,H*.8],[.43,H+.12],[.30,H+.12]],W-hw*1.1,sl?wh:red);}
+    else{const s=new Kit();hull(s,L,W,H,opt);red2(s,-L*.02);k.g.push(...s.g);side(k,[[-.5,.35],[.1,.35],[.02,.95],[-.5,.95]],W/2-.02,red,.06);}
+    const h1=cat?2.35:2.25,h2=low?2:2.3,T=H+h1,U=T+h2,hw1=W/2-.12,uw=cat?W*.74:W-.7,mw=W-.24;
+    if(cat){ // main saloon with a long sloping front down to the open foredeck
+      prof(k,[[-.38,H],[.33,H],[.33,H+.5],[.15,T],[-.38,T]],mw,wh);prof(w,[[-.345,H+.95],[.262,H+.95],[.20,H+1.75],[-.345,H+1.75]],mw+.1,'#fff');for(let x=-.33;x<.2;x+=1.9/L)side(k,[[x,H+.9],[x+.12/L,H+.9],[x+.12/L,H+1.8],[x,H+1.8]],hw1+.05,sl?blue:x>.02?red:wh,.06);
+      prof(k,[[-.25,T],[.145,T],[.045,U],[-.25,U]],uw,wh);prof(w,[[-.235,T+h2*.3],[.123,T+h2*.3],[.07,T+h2*.8],[-.235,T+h2*.8]],uw+.1,'#fff');for(let x=-.2;x<.05;x+=2.3/L)side(k,[[x,T+h2*.28],[x+.14/L,T+h2*.28],[x+.14/L,T+h2*.82],[x,T+h2*.82]],uw/2+.03,wh,.06);
+      k.box(-.13*L,U,0,L*.4,.16,uw+.5,wh);k.box(-.315*L,U-.1,0,L*.13,.12,uw,wh);for(const e of[-1,1]){k.box(-.375*L,T,e*(uw/2-.15),.09,h2-.1,.09,'#dfe4e6');k.box(-.31*L,T+.95,e*(W/2-.35),L*.13,.06,.06,'#e9eeee');k.box(-.31*L,T+.5,e*(W/2-.35),L*.13,.05,.05,'#e9eeee');}k.box(-.312*L,T,0,L*.135,.1,mw,'#c3cacd');
+      if(sl){side(k,[[-.38,H-.05],[.33,H-.05],[.33,H+.5],[.27,H+.82],[-.38,H+.82]],hw1+.03,blue);side(k,[[-.38,H+1.85],[.05,H+1.85],[-.02,T],[-.38,T]],hw1+.03,blue);side(k,[[-.27,H],[-.2,H],[-.1,H+.84],[-.17,H+.84]],hw1+.06,'#a9c4d3');side(k,[[-.38,H],[-.3,H],[-.2,H+.84],[-.28,H+.84]],hw1+.06,sky);side(k,[[-.02,T+.05],[.04,T+.05],[-.03,U-.05],[-.09,U-.05]],uw/2+.06,blue);prof(k,[[.151,T+.02],[.33,H+.52],[.33,H+.58],[.151,T+.08]],mw*.5,wh);}
+      else{side(k,[[.03,H-.05],[.33,H-.05],[.33,H+.5],[.15,T],[.10,T],[.10,H+.9],[.03,H+.9]],hw1+.03,red);prof(k,[[.151,T+.03],[.332,H+.53],[.334,H],[.336,H+.56],[.152,T+.1]],mw-.02,red);side(k,[[.05,T],[.143,T],[.12,T+h2*.27],[.05,T+h2*.27]],uw/2+.05,red);}
+      for(const e of[-1,1]){k.box(-.44*L,H,e*(W/2-.35),L*.11,.08,.08,'#e9eeee');k.box(-.44*L,H+1,e*(W/2-.35),L*.11,.07,.07,'#e9eeee');k.box(-.44*L,H+.55,e*(W/2-.35),L*.11,.05,.05,'#e9eeee');}
+      for(let i=0;i<=6;i++)for(const e of[-1,1])k.box((.33+i*.02)*L,H,e*(W/2-.3-i*.05),.07,1.05,.07,'#edf0f0');for(const y of[.55,1.05])for(const e of[-1,1])k.beam([.33*L,H+y,e*(W/2-.3)],[.45*L,H+y,e*(W/2-.6)],.06,'#edf0f0');for(const y of[.55,1.05])k.box(.45*L,H+y,0,.06,.06,W-1.2,'#edf0f0');}
+    else{ // long, low cabin; open top deck under a white canopy; raised wheelhouse; long red foredeck
+      prof(k,[[-.4,H],[.17,H],[.13,T],[-.4,T]],W-.3,wh);prof(w,[[-.37,H+.95],[.148,H+.95],[.136,H+1.7],[-.37,H+1.7]],W-.2,'#fff');for(let x=-.35;x<.12;x+=2.2/L)side(k,[[x,H+.92],[x+.16/L,H+.92],[x+.16/L,H+1.74],[x,H+1.74]],W/2-.1,wh,.06);
+      k.box(-.14*L,T,0,L*.53,.1,W-.3,'#c3cacd');for(const e of[-1,1]){k.box(-.18*L,T,e*(W/2-.25),L*.42,.75,.08,wh);for(let x=-.38;x<.02;x+=.066)k.box(x*L,T,e*(W/2-.28),.08,2,.08,'#dfe4e6');}
+      k.box(-.18*L,T+2,0,L*.42,.16,W-.2,wh);for(let x=-.34;x<.0;x+=.045)k.box(x*L,T+2.16,0,.5,.06,W-.7,'#dfe5e6');
+      prof(k,[[.02,T],[.115,T],[.085,T+2.15],[.02,T+2.15]],W-1.6,wh);prof(w,[[.03,T+1],[.108,T+1],[.093,T+1.85],[.03,T+1.85]],W-1.5,'#fff');k.box(.05*L,T+2.15,0,L*.085,.12,W-1.3,wh);
+      prof(k,[[.17,H],[.17,H+.5],[.40,H+.75],[.40,H]],W*.5,red);rails(k,L,W,H,{w:u=>W/2*hb(u,1,.55),y:u=>H+(u>.78?1.25*((u-.78)/.22)**2:0)},L*.17,L*.46,2.2);side(k,[[-.4,H-.02],[-.36,H-.02],[-.36,H+.8],[-.4,H+.8]],W/2-.13,red);
+      for(let i=0;i<4;i++)k.box((-.485+i*.02)*L,H,0,.06,1,W-.9,i?'#c3cacd':'#edf0f0');}
+    // red spots breaking up the white, densest forward
+    if(!sl){const z0=(cat?hw1+.05:W/2-.04)+.09;for(let i=0;i<26;i++)for(let j=0;j<5;j++){const x=.035-i*.0135-j*.006+(cat?0:.05),y=H*.55+j*.42+(1-Math.cos(i*.21))*.22,r=.23*(1-i/34)*(y>H+.84?0:1)*Math.min(1,q+.12);if(r<.05||x<-.3)continue;for(const e of[-1,1])k.add(new THREE.CylinderGeometry(r,r,.03,10).rotateX(Math.PI/2).translate(x*L,y,e*z0),red);}}
+    // mast and radar, rafts, deck gear, passengers
+    const mx=cat?-.02*L:.045*L,my=cat?U+.1:T+2.2;if(low)k.box(mx,my,0,1.6,.18,.2,'#e8eced').box(mx,my+.15,0,.2,.12,1.4,'#fff');else k.beam([mx-.3,my,0],[mx-.8,my+2.9,0],.16,'#eef1f1').beam([mx-.55,my+1.5,-1],[mx-.55,my+1.5,1],.09,'#eef1f1').box(mx-.2,my+1.1,0,.2,.15,1.5,'#fff').box(mx-.8,my+2.2,.7,.05,.5,.8,'#d8222a');
+    for(const e of[-1,1])for(let i=0;i<2;i++)k.add(new THREE.CapsuleGeometry(.32,.8,4,10).rotateZ(Math.PI/2).translate((cat?-.18:-.3)*L+i*1.9,(cat?U:T+2)+.5,e*(cat?uw*.36:W*.34)),'#f3f5f5');if(cat)k.add(new THREE.CapsuleGeometry(.42,2.4,4,10).rotateZ(Math.PI/2).translate(-.07*L,U+.6,0),'#e8a21c');
+    const pc=['#2f6fa8','#c7483c','#e9e4d8','#3d4a57','#d9a43b','#5e8f6c','#f0efe9','#b96f8d'],man=(x,y,z)=>{k.box(x,y,z,.3,.95,.42,pick(pc)).ball(x,y+1.12,z,.15,'#c99a78',1,6);};for(let i=0;i<Math.round(L*.6);i++)man((cat?-.37+rnd()*.1:-.37+rnd()*.36)*L,T+.1,(rnd()-.5)*(W-1.4));for(let i=0;i<Math.round(L*.25);i++)man((cat?.35+rnd()*.07:.2+rnd()*.14)*L,H+(cat?.12:.05),(rnd()-.5)*W*(cat?.6:.3)+(cat?0:W*.28*(rnd()<.5?-1:1)*.9));
+    for(let i=0;i<5;i++)k.box((-.47+rnd()*.05)*L,H,(rnd()-.5)*(W-2),.9,.7+rnd()*.5,.8,pick(['#3b6ea5','#444b52','#b5473a','#d9dcde']));
+    g.add(k.mesh(),w.mesh(winMat));
+    const put=(txt,wd,ht,c,x,y,z,flat)=>{for(const e of[-1,1]){const m=sign(txt,wd,ht,c);m.position.set(x*L,y,e*z);if(e<0)m.rotation.y=Math.PI;g.add(m);}};
+    if(sl){put('SEALINK',L*.13,1.05,'#ffffff',-.055,T+h2*.55,uw/2+.12);put(d.name,L*.12,.62,'#ffffff',.16,H+.36,hw1+.09);const m=sign('SEALINK',W*.5,1.1,'#223d7c');const a=Math.atan2(T-H-.5,.18*L);m.rotation.set(-Math.PI/2,0,0);const p=new THREE.Group();p.add(m);m.rotation.z=-Math.PI/2;p.rotation.z=-a;p.position.set(.24*L,(T+H+.5)/2+.12,0);g.add(p);}
+    else{put('ROTTNEST EXPRESS',L*(cat?.21:.24),.72,'#c9252b',cat?-.15:-.2,cat?T+h2*.12+.1:T+.38,cat?uw/2+.1:W/2-.19);put(d.name,Math.min(L*.17,d.name.length*.5),.55,'#ffffff',cat?.205:.2,cat?H+.3:H*.72,cat?hw1+.09:W/2*.93);}
+    if(sl)put('Rottnest Island',L*.12,.55,'#ffffff',-.02,H+.38,hw1+.1);
+    const lamps=[[mx-.6,my+(low?.4:2.9),0,3,'white',.8],[.1*L,H+1.5,W/2,2.6,'green',.8],[.1*L,H+1.5,-W/2,2.6,'red',.8],[-.3*L,T+1.7,0,5,'warm',.8],[-.1*L,H+1.4,W/2,3.4,'warm',.5],[-.1*L,H+1.4,-W/2,3.4,'warm',.5]];return{root:g,lamps};}
   function ship(s){const kind=s.kind||s.d.kind,L=s.len,W=s.wid,f={cont:container,veh:carCarrier,cruise,gen:general,bulk:(a,b,c)=>general(a,b,c,true),sail}[kind]||general,r=f(s,L,W),root=new THREE.Group();root.add(r.g);
     r.lamps.push([L/2-6,8,W*.12,3,'green',1],[L/2-6,8,-W*.12,3,'red',1]);r.update(s);
     return{root,lamps:r.lamps,update:r.update,free(){root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.isInstancedMesh)o.dispose();});}};}
@@ -143,5 +183,5 @@ export function makeVessels({THREE,K,GY,HB,V3}){
   // Transperth railcar: white with green ends
   {const k=new Kit();k.box(0,.8,0,24,2.9,2.95,'#eef0ef').box(0,1.95,0,23,1.05,3,'#25323c').box(0,.85,0,24.05,.5,2.98,'#2c7a4a').box(0,3.7,0,22,.3,2.3,'#c4cbce');for(const x of[-6,0,6])k.box(x,1,0,1.5,2.3,3.02,'#dfe4e3');for(const s of[-1,1])k.box(s*12.05,1,0,.25,2.6,2.8,'#2c7a4a').box(s*12.12,2.1,0,.2,1.1,2.4,'#1f2a33');k.beam([-3,4,0],[-1.5,5.6,0],.12,'#444');for(const x of[-9.5,-7.5,7.5,9.5])for(const z of[-.75,.75])wheel(k,x,z,.45,.2);V.railcar=k.geo();}
   {const k=new Kit(),h=hull(k,13,4.2,1.5,{col:'#ffffff',boot:'#2b4a68',deck:'#d8dcdc',sheer:.7,bulb:0,rake:1.2,full:.5});k.box(-.4,1.4,0,4.8,1.6,2.8,'#f4f6f6').box(-.2,2,0,4.6,.75,2.86,'#26333d').box(-.5,3,0,5.2,.14,3.1,'#ffffff').beam([-1,3.1,0],[-1,5,0],.1,'#dfe3e4');V.launch=k.geo();}
-  return{ship,tug,crane,vehicles:V};
+  return{ferry,ship,tug,crane,vehicles:V};
 }
