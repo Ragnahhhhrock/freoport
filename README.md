@@ -34,6 +34,8 @@ Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `
 
 `3d/portbeach.js` draws Port Beach and Leighton Beach: Coast, Alchemy Saunas, the public toilets, the surf club's Port Beach annexe, the Fremantle Surf Life Saving Club, the Orange Box, the Leighton change rooms and oval, dunes, the rock wall and beach paths. Plans are from OSM; heights are estimates. References are listed in `tools/refs/SOURCES.md`.
 
+`3d/beachcars.js` fills the Port Beach car parks. `beachDemand()` turns the day's forecast top temperature (Open-Meteo), current sky, rain and wind, the hour on the time slider, season, weekends, holidays and school holidays into a share of bays taken. The curve, bay layout and bay count are estimates. Rows of bays are the `ROWS` list; a bay is dropped if it would touch a road, building, sign, the coffee van or another bay. Leighton's parked cars are fixed and stay in `3d/portbeach.js`.
+
 ## Road traffic
 
 A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, utes, vans, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
