@@ -304,7 +304,7 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   function show(){for(const id in btn){const o=held===id;btn[id].classList.toggle('on',o);btn[id].setAttribute('aria-pressed',o);}
     for(const m of menus)m.b.classList.toggle('on',m.ids.includes(held));
     pp.innerHTML=on?PAUSE:PLAY;pp.title=on?'Pause auto camera':'Start auto camera';pp.setAttribute('aria-label',pp.title);bar.classList.toggle('on',!!(on||held));
-    const s=(on||held)&&shot&&shot.name;cap.textContent=s?shot.note+': '+shot.name:held&&held!=='sea'?PRESETS.find(v=>v[0]===held)[1]:idle!==null?'Auto camera resumes in a minute':'Auto camera paused';}
+    const s=(on||held)&&shot&&shot.name;cap.textContent=s?shot.note+': '+shot.name:held&&held!=='sea'?PRESETS.find(v=>v[0]===held)[1]:idle!==null?'Auto camera resumes in a minute':'Auto camera paused';cap.title=cap.textContent;}
   show();
   if(on){begin();from=null;apply(0);} // already on the opening orbit when the loading screen lifts
 
