@@ -1,7 +1,7 @@
 ---
 title: Lunch is served at Cicerello's, Little Creatures and on the strip
 date: 2026-12-29
-time: 18:29
+time: 18:35
 type: feature
 category: Scenery
 summary: Diners now fill the tables on the Cappuccino Strip and beside the harbour at Cicerello's. Little Creatures has its deck, a front terrace and people coming and going all day.

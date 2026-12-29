@@ -960,3 +960,8 @@ Estimated, because no clear photograph was found: walls and colours of the surf 
 
 - Builder's project photographs, viewed only, not copied: https://dongaramarine.com.au/projects/parker/ and https://dongaramarine.com.au/projects/kwilena/
 - Length 19.2 m, beam 6.1 m: https://rina.org.uk/publications/ship-and-boat-international/pilot-boat-pair-set-for-fremantle
+
+## Ampol Rous Head truck stop, Café Rous and Truck Marshalling Area (3d/truckstop.js)
+
+- Screenshots supplied by the site owner (29 Dec 2026), viewed only, not stored: three Google Maps aerial views (imagery credited to Airbus, Maxar and Vexcel), Google Street View of the canopies and café, and visitor photos of the café and price sign
+- Canopy, café and lot outlines: OpenStreetMap
