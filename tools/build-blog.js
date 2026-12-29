@@ -285,11 +285,11 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-// ---- "Latest update" block on the model ----
+// ---- "Latest update" block on the model: the newest post's card thumbnail and title ----
 if (posts[0]) {
   const f = path.join(root, 'map', 'index.html'), t = fs.readFileSync(f, 'utf8'), re = /<!-- news:start -->[\s\S]*?<!-- news:end -->/;
   if (!re.test(t)) throw new Error('map/index.html: news markers missing');
-  fs.writeFileSync(f, t.replace(re, () => `<!-- news:start --><a id="news" href="/blog/${posts[0].slug}/"><small>Latest update</small><span>${esc(posts[0].title)}</span></a><!-- news:end -->`));
+  fs.writeFileSync(f, t.replace(re, () => `<!-- news:start --><a id="news"${posts[0].thumb ? ' class="th"' : ''} href="/blog/${posts[0].slug}/">${posts[0].thumb ? `<img src="${posts[0].thumb}" alt="" width="720" height="405" loading="lazy">` : ''}<small>Latest update</small><span>${esc(posts[0].title)}</span></a><!-- news:end -->`));
   require('./3d/build.js');
 }
 console.log(`Built ${posts.length} post(s), ${listingUrls.length} listing page(s).`);

@@ -1,6 +1,6 @@
 import {GANG} from './deckfolk.js?v=1';
-import {makeLandmarks,REPLACED} from './landmarks.js?v=12';
-/* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and trees. */
+import {makeLandmarks,REPLACED} from './landmarks.js?v=13';
+/* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and rocks. Trees are in trees.js. */
 import {makeYards} from './yards.js?v=1';
 import {lift} from './terrain.js?v=1';
 import {makeStreetLights} from './streetlights.js?v=1';
@@ -33,7 +33,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3,terrain}){
       for(let x=x0+7;x<x1;x+=21){if(!inW(x,z+s*3)||inW(x,z-s*3))continue;k.box(x,-.1,z+s*.9,2.2,2.1,1.1,'#1f2226');k.cyl(x+9,GY+.1,z-s*1.3,.32,.55,'#d2a024',.42,10).cyl(x+9,GY+.6,z-s*1.3,.5,.18,'#d2a024',.5,10);}};
     edge(64,1352,QN,1);edge(78,1163,QS,-1);
     for(const z of[QN-3.4,QN-27.4]){k.box(710,GY+.06,z,1270,.14,.9,'#77746c');k.box(710,GY+.16,z,1270,.1,.14,'#b9b2a6');}
-    for(const z of[QN-33,QN-37,QN-41])for(let x=95;x<1335;x+=10)k.box(x,GY+.07,z,5,.04,.2,'#e8dfa8');
+    for(const z of[QN-30.5,QN-36.5,QN-42.5])for(let x=95;x<1335;x+=10)k.box(x,GY+.07,z,5,.04,.2,'#e8dfa8');
     // one-way arrows for the yard trucks (LOOPS in map/index.html)
     for(const[x,z,d]of yardArrows()){k.box(x,GY+.22,z-d*.6,.3,.04,4.2,'#e9e6da');for(const s of[-1,1])k.box(x+s*.5,GY+.22,z+d*1.75,.3,.04,1.7,'#e9e6da',-s*d*.64);}
     k.box(44,GY+.1,QN-258,56,.08,36,'#55585a'); // where the yard trucks turn round
@@ -207,17 +207,11 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3,terrain}){
   makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks:one('rocks').v});
 
   /* coastal scrub on the ledges of Arthur Head, clear of the tunnel portal */
-  {const L=[],B=of('bluff').sort((a,b)=>a.z-b.z);B.forEach((o,i)=>{if(!i)return;const f=o.r[0],n=f.length/2,y=GY+B[i-1].z;for(let j=0;j<n;j++){const k=(j+1)%n,x0=f[2*j],z0=f[2*j+1],dx=f[2*k]-x0,dz=f[2*k+1]-z0,l=Math.hypot(dx,dz);for(let u=0;u<l;u+=2.2){const x=x0+dx*u/l,z=z0+dz*u/l,a=(x+443)*.866+(z-528)*.5,c=-(x+443)*.5+(z-528)*.866;if(rnd()<.3||(a>18&&Math.abs(c)<10.5))continue;const r=.8+rnd()*.9;L.push({x,y:y+B[i].z*0+.5+(rnd()<.4?(B[i].z-B[i-1].z)*.8:0),z,sx:r,sy:r*.75,sz:r,a:rnd()*6,c:pick(['#5f7446','#6f8050','#80875a','#4f683f'])});}}});
-   if(L.length)add(inst(new THREE.IcosahedronGeometry(1,1),M('#fff',{roughness:1,flatShading:true}),L));}
+  {const B=of('bluff').sort((a,b)=>a.z-b.z);B.forEach((o,i)=>{if(!i)return;const f=o.r[0],n=f.length/2,y=GY+B[i-1].z;for(let j=0;j<n;j++){const k=(j+1)%n,x0=f[2*j],z0=f[2*j+1],dx=f[2*k]-x0,dz=f[2*k+1]-z0,l=Math.hypot(dx,dz);for(let u=0;u<l;u+=2.2){const x=x0+dx*u/l,z=z0+dz*u/l,a=(x+443)*.866+(z-528)*.5,c=-(x+443)*.5+(z-528)*.866;if(rnd()<.3||(a>18&&Math.abs(c)<10.5))continue;const r=.8+rnd()*.9;K.plant('shrub',x,z,r*1.1,r*1.3,y-.1+(rnd()<.4?(B[i].z-B[i-1].z)*.8:0));}}});
+  }
 
-  /* ---------- planting, rocks, small craft, tanks, light poles ---------- */
-  {const leaf=(()=>{const gs=[];for(const[x,y,z,r]of[[0,0,0,1],[.55,-.15,.3,.66],[-.5,-.1,.35,.7],[.05,-.2,-.6,.68],[-.1,.5,.05,.7]]){const g=new THREE.IcosahedronGeometry(r,small?0:1),p=g.attributes.position;for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getY(i),c=p.getZ(i),s=.88+.22*Math.abs(Math.sin(a*8+b*5+c*9));p.setXYZ(i,a*s,b*s,c*s);}g.translate(x,y,z);gs.push(K.strip(g));}const g=K.merge(gs);g.computeVertexNormals();return g;})();
-   const T=one('trees').v.filter(t=>!(t[0]>120&&t[0]<200&&t[1]>877&&t[1]<920)).concat(one('pines').v.filter(p=>p[4]&&!(p[0]>120&&p[0]<200&&p[1]>877&&p[1]<920)).map(p=>[p[0],p[1],p[3],p[2]*.6])),lm=M('#fff',{roughness:1,flatShading:true}),bark=M('#6a5442',{roughness:1});
-   add(inst(leaf,lm,T.map(([x,z,r,h])=>({x,y:gy(x,z)+h*.8+r*.3,z,sx:r*.86,sy:r*.74,sz:r*.86,a:rnd()*6,c:pick(['#6b8a4c','#587a42','#7c9558','#4a6b3a','#83935c'])}))),inst(new THREE.CylinderGeometry(.16,.32,1,7),bark,T.map(([x,z,r,h])=>({x,y:gy(x,z)+h*.42,z,sy:h*.95})),false));
-   // Norfolk Island pines: whorls of drooping branches
-   const pine=(()=>{const k=new Kit();for(let i=0;i<11;i++){const y=.16+i*.078,r=.25*(1-i/12);for(let j=0;j<7;j++){const a=j/7*6.283+i*.45;k.beam([0,y,0],[Math.cos(a)*r,y-.012+.02*(i>7),Math.sin(a)*r],.03*(1-i/16),i%2?'#3a6237':'#446f3e',.02);}k.add(new THREE.ConeGeometry(r*.55,.075,7).translate(0,y+.02,0),'#335a32');}k.cyl(0,0,0,.018,.98,'#6b5842',.004,7);return k.geo();})();
-   const pn=one('pines').v.filter(p=>!p[4]);if(pn.length)add(inst(pine,M('#fff',{vertexColors:true,roughness:1}),pn.map(([x,z,h])=>({x,y:GY,z,sx:h*1.05,sy:h,sz:h*1.05,a:rnd()*6}))));
-   const onJetty=(x,z)=>{const a=x-NP.o[0],b=z-NP.o[1];return Math.abs(a*NP.e[0]+b*NP.e[1])<3.4&&Math.abs(a*NP.n[0]+b*NP.n[1])<4.2;}; // no rocks standing on the foot of the ferry jetty
+  /* ---------- rocks, small craft, tanks, light poles ---------- */
+  {const onJetty=(x,z)=>{const a=x-NP.o[0],b=z-NP.o[1];return Math.abs(a*NP.e[0]+b*NP.e[1])<3.4&&Math.abs(a*NP.n[0]+b*NP.n[1])<4.2;}; // no rocks standing on the foot of the ferry jetty
    const rg=new THREE.DodecahedronGeometry(1,0);add(inst(rg,M('#fff',{roughness:1,flatShading:true}),one('rocks').v.filter((q,i)=>!small||i%2).map(([x,z,y,s])=>({x,y:onJetty(x,z)?-6:y,z,sx:s,sy:s*.72,sz:s*.9,a:rnd()*6,rx:rnd(),c:pick(['#b3ab98','#a39b88','#bfb7a3','#968f7e','#a8a294'])}))));
    const fb=new Kit();fb.box(-.5,.1,0,8,1.3,3.1,'#ffffff').box(-1.4,1.4,0,3.4,1.7,2.2,'#f6f7f7').box(-1.4,2.2,0,3.45,.6,2.25,'#2c3a46').box(-1.4,3.1,0,3.8,.15,2.6,'#e4e8ea').cyl(-2,3.2,0,.07,3.4,'#d0d5d8').face([[3.5,1.4,-1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#dfe3e4').face([[3.5,.1,-1.5],[5.4,1.7,0],[3.5,1.4,-1.5]],'#ffffff').face([[3.5,.1,1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#ffffff');
    add(inst(fb.geo(),vc,one('fish').v.map(([x,z,a,l])=>({x,y:0,z,a:-a,sx:l/10.5,sy:l/10.5,sz:l/10.5,c:pick(['#ffffff','#ffffff','#dfe9f2','#f3e6d8','#cfe0ea'])}))));
@@ -229,7 +223,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3,terrain}){
   makeFerryPort({THREE,K,GY,scene,add,lamp,anim});
   makeStreetLights({THREE,K,GY,add,lamp,pool:makePool,small});
   makeYards({THREE,K,GY,add,lamp,small}); // North Quay's lights, stacks and paving
-  return{seaMat,wetMats,lamps,pool:makePool,update(t,env){anim.forEach(f=>f(t));}};
+  return{seaMat,wetMats,lamps,gy,pool:makePool,update(t,env){anim.forEach(f=>f(t));}};
 }
 let makePool=null,landmarks=null;
 export const setLandmarks=b=>{landmarks=b;};
