@@ -78,6 +78,7 @@ bl=[Polygon(list(zip(r[::2],r[1::2]))).buffer(0) for r in G['bld'] if len(r)>5]
 plots=[b for b in bl if any(b.contains(Point(q)) for q in rp)]
 plots+=[Point(156,1259).buffer(82)]
 prison=MultiPoint([(385,1230),(445,1225),(505,1290),(540,1330),(430,1475),(385,1495),(325,1290)]).convex_hull;plots+=[prison]
+SUMMIT=Point(817,1403).buffer(37);plots+=[SUMMIT]   # Monument Hill: the memorial with its drive and the torpedo
 bin=open(os.path.join(root,'3d/data/landmarks.bin'),'rb').read();c=np.frombuffer(bin,np.float32,len(bin)//20*3).reshape(-1,3,3).mean(1)[:,:2];c=np.unique(np.round(c/4)*4,axis=0)   # the older landmark models
 u=MultiPoint(c).buffer(5);plots+=[g.convex_hull for g in(u.geoms if hasattr(u,'geoms') else [u]) if g.area<9000]
 near=unary_union([p.buffer(9,join_style=2) for p in plots])
@@ -87,7 +88,7 @@ want=np.zeros_like(N);wt=np.zeros_like(N)
 for g in groups:
     q=contains_xy(g,gx,gy);v=T[q]
     if v.max()-v.min()<.25:continue
-    h=float(np.percentile(v,30));dd=distance_transform_edt(~contains_xy(g.buffer(STEP*1.42),nx,ny))*STEP;w=np.clip(1-dd/75,0,1);w=w*w*(3-2*w)
+    h=float(np.percentile(v,85 if g.contains(Point(817,1403)) else 30));dd=distance_transform_edt(~contains_xy(g.buffer(STEP*1.42),nx,ny))*STEP;w=np.clip(1-dd/75,0,1);w=w*w*(3-2*w)
     want+=np.where(dd==0,1e6,w)*h;wt+=np.where(dd==0,1e6,w);print('level plot at %d,%d: %.1f m (ground there runs %.1f to %.1f)'%(g.centroid.x,g.centroid.y,h,v.min(),v.max()))
 f1=np.clip(wt,0,1);N=np.where(wt>0,N*(1-f1)+want/np.maximum(wt,1e-9)*f1,N)
 N=np.minimum(N,np.where((nx>EX)|(ny>EY),99,.5*np.maximum(0,d[::STEP//F,::STEP//F][:NY,:NX]-22)));wn=contains_xy(land.buffer(.5),nx,ny);N=np.where((nx<=EX)&(ny<=EY)&~wn,0,N)
@@ -107,7 +108,7 @@ for w,r,*_ in G['road']:
     l=LineString(list(zip(r[::2],r[1::2])))
     for k in range(int(l.length//20)):a,b=l.interpolate(k*20),l.interpolate(k*20+20);gr.append((abs(at(a.x,a.y)-at(b.x,b.y))/20*100,round(a.x),round(a.y),w))
 gr.sort(reverse=True);print('road grades: median of sloping roads %.1f%%, 95th percentile %.1f%%; steepest'%tuple(np.percentile([g[0] for g in gr if g[0]>.5],[50,95])),[(round(g[0]),*g[1:]) for g in gr[:14]])
-for n,x,y in[('Monument Hill',693,1640),('Cantonment Hill',1466,648),('Fremantle Prison',401,1336),('Fremantle Oval',156,1259),('Town Hall',114,878),('Markets',78,1111),('South Terrace strip',-22,985),('Arts Centre',800,930),('Stirling Bridge south',2069,860),('Stirling Bridge north',2105,430),('St Patricks',525,789)]:
+for n,x,y in[('Monument Hill',812,1403),('Swanbourne St ridge',693,1640),('Cantonment Hill',1466,648),('Fremantle Prison',401,1336),('Fremantle Oval',156,1259),('Town Hall',114,878),('Markets',78,1111),('South Terrace strip',-22,985),('Arts Centre',800,930),('Stirling Bridge south',2069,860),('Stirling Bridge north',2105,430),('St Patricks',525,789)]:
     i=round((x-X0)/STEP);j=round((y-Y0)/STEP);print('%-22s survey %.1f m, ground in the model %.1f m above the water'%(n,Hn[j,i],2.2+q[j,i]/10))
 if len(sys.argv)>1:
     import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt

@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const p=await b.newPage({viewport:{width:400,height:300}});p.setDefaultTimeout(300000);p.on('pageerror',e=>console.error('PAGEERR',e.message));
-await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.goto('http://localhost:'+srv.address().port+'/');await p.waitForFunction(()=>window.R3D&&!document.getElementById('load3d'));
+await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.goto('http://localhost:'+srv.address().port+'/?detail=high');await p.waitForFunction(()=>window.R3D&&!document.getElementById('load3d'));
 const r=await p.evaluate(async()=>{DIRECTOR.stop(false);const THREE=await import('three');const{scene,renderer:R}=R3D;await new Promise(r=>setTimeout(r,1500));
   const N=320,c=.25,GY=2.2,rt=new THREE.WebGLRenderTarget(N,N),px=new Uint8Array(N*N*4),S=BUS.B.stops,serve=S.map(()=>new Map());
   // every route past each stop: path, distance along it, and its line for 30 m either side of the real stop [x, y, heading]

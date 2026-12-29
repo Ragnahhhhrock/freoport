@@ -49,8 +49,10 @@ const WILD=(function(){
   RAYS.forEach((p,i)=>animals.push({k:'ray',path:p,s:R()*p.len,v:.8+i*.12,sc:1+i*.12,x:0,y:0,z:-1.1,a:0,p:0,r:0}));
   (SEATS.sealion||[]).forEach((q,i)=>animals.push({k:'sealion',x:q[0],y:q[1],z:q[2],a:2.5+i*.7,p:0,r:0,sc:i?.8:1.05,land:true,ph:i*9}));
   const near=(x,y,l,m)=>!!hullAt(null,{x,y,a:0,len:l,wid:l},m);
+  // a tug at speed could be on top of a dolphin before it is down again
+  const coming=d=>tugs.some(o=>Math.hypot(o.x-d.x,o.y-d.y)<30+2*Math.hypot(o.vx,o.vy));
   function dolphin(d,dt){const q=d.pod.p.at(d.pod.s+d.o),L=1.55;d.x=q[0]-Math.sin(q[2])*d.w;d.y=q[1]+Math.cos(q[2])*d.w;d.a=q[2];d.u+=dt;
-    if(!d.up){d.z=-2.4;d.p=0;if(d.u>=d.T){d.u=0;d.T=rr(4.5,8.5);if(!near(d.x+Math.cos(d.a)*4,d.y+Math.sin(d.a)*4,12,36)){d.up=true;d.leap=R()<.09;}}return;}
+    if(!d.up){d.z=-2.4;d.p=0;if(d.u>=d.T){d.u=0;d.T=rr(4.5,8.5);if(!near(d.x+Math.cos(d.a)*4,d.y+Math.sin(d.a)*4,12,36)&&!coming(d)){d.up=true;d.leap=R()<.09;}}return;}
     const k=d.u/L;if(k>=1){d.up=false;d.u=0;d.z=-2.4;if(d.leap)splash(d.x,d.y,1.5);return;}const h=d.leap?4.3:1.75;d.z=-1.25+(d.leap?-.4:0)+h*Math.sin(Math.PI*k);d.p=Math.atan2(h*Math.PI/L*Math.cos(Math.PI*k),d.pod.v*1.5);}
   /* ---------- whales and sharks travel along the coast: always up it (north) or down it (south), never in circles ---------- */
   // open smooth line through a few points, each listed from south to north

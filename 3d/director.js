@@ -3,7 +3,7 @@
    Any touch, scroll or control hands the camera straight back to the visitor. Model x,y are metres; heights are metres above the quay.
    To add a landmark, add a line to LANDMARKS. To add a roaming route, add a line to ROUTES.
    The row of buttons under the port is MENUS: each opens a list of the PRESETS under it, and choosing one holds that view until the visitor moves the camera or picks another.
-   To add a view, add it to PRESETS and put its id in a menu. To add a town landmark, one line in TOWN is enough. */
+   To add a view, add it to PRESETS and put its id in a menu. To add a town landmark, one line in TOWN is enough (NORTH for North Fremantle). */
 const LENS=32,TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
 
 // name, x, y, height looked at, size to fit in the view (m), lowest pitch (degrees), and if it matters the yaw its own view starts from (degrees)
@@ -18,7 +18,9 @@ const LANDMARKS=[
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
   ['Fishing Boat Harbour',-565,880,4,210,14],["Kailis', Fishing Boat Harbour",-608,803,4,62,10],["Cicerello's, Fishing Boat Harbour",-549,834,4,66,12],['Lunch on the deck at Little Creatures',-543,940,2,42,24],["Cicerello's Landing",-558,846,2,44,22],['Little Creatures',-545,960,5,110,14],['Bathers Beach House',-560,733,4,70,12],['Harbour railway, Esplanade crossing',-448,957,2,46,16],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
   ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['North Quay Rail Terminal',800,-430,4,150,14],['Northport ferry terminal',-850,-572,4,120,13],
+  ['Fremantle War Memorial, Monument Hill',811,1403,8,40,12,80],['Submariners torpedo, Monument Hill',837.6,1374.2,1.4,8,10,60],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12],
+  ['Queen Victoria Street, North Fremantle',2040,-72,3,72,20,5],['Swan Hotel, North Fremantle',1868,143,5,38,13,40],['Railway Hotel, North Fremantle',1780,-99,3,46,14,-60],['Mojos, North Fremantle',2047,-79,3,24,12,-15],['Flipside and Mrs Brown, North Fremantle',2060,-94,4,32,13,-32],['North Fremantle Town Hall',2101,-104,5,36,13,-165],
   ['Rous Head truck stop and Café Rous',668,-712,4,80,16],['Truck Marshalling Area, Rous Head',560,-785,2,180,22]];
 
 // the first view on every page load, a slow steady orbit of the Inner Harbour: x, y, height looked at, size to fit in the view (m), the same for tall phone screens, pitch, starting yaw and degrees turned in one view
@@ -35,20 +37,23 @@ const ROUTES=[
 // town landmarks in the menu: id, button, and either the name of a line in LANDMARKS or a line of its own. Each is a slow lap round the place
 const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['cannon','Round House cannon','Cannon at the Round House'],['townhall','Town Hall','Fremantle Town Hall'],['markets','Fremantle Markets','Fremantle Markets'],['prison','Fremantle Prison','Fremantle Prison'],
   ['museum','Maritime Museum','WA Maritime Museum'],['ovens','HMAS Ovens','HMAS Ovens'],['wrecks','Shipwrecks Museum','WA Shipwrecks Museum'],['station','Railway Station','Fremantle station'],
-  ['strip','Cappuccino Strip','The Cappuccino Strip'],['mall','High Street Mall','High Street Mall'],['kings','Kings Square and FOMO','FOMO and Kings Square'],['oval','Fremantle Oval','Fremantle Oval'],
+  ['strip','Cappuccino Strip','The Cappuccino Strip'],['mall','High Street Mall','High Street Mall'],['kings','Kings Square and FOMO','FOMO and Kings Square'],['oval','Fremantle Oval','Fremantle Oval'],['monument','Monument Hill War Memorial','Fremantle War Memorial, Monument Hill'],['torpedo','Submariners\' torpedo','Submariners torpedo, Monument Hill'],
   ['wheel','Ferris wheel','Norfolk pines and Ferris wheel'],['esplanade','Esplanade Hotel',['Esplanade Hotel',-215,975,8,85,18]],['fishing','Fishing Boat Harbour','Fishing Boat Harbour'],['kailis',"Kailis'","Kailis', Fishing Boat Harbour"],['creatures','Little Creatures','Little Creatures'],['cicerellos',"Cicerello's","Cicerello's Landing"],['bathers','Bathers Beach House','Bathers Beach House'],['jshed','J Shed studios','J Shed studios, Bathers Beach'],['arts','Arts Centre',['Fremantle Arts Centre',1045,834,7,95,20]],
   ['basilica',"St Patrick's Basilica","St Patrick's Basilica"],['stjohns',"St John's Church","St John's Church"],['scots','Scots Church','Scots Church'],['portsbuilding','Fremantle Ports building','Fremantle Ports building'],['oconnor',"C.Y. O'Connor statue","C.Y. O'Connor statue"]];
+
+// the same for North Fremantle
+const NORTH=[['northstrip','Queen Victoria Street','Queen Victoria Street, North Fremantle'],['swanhotel','Swan Hotel','Swan Hotel, North Fremantle'],['railwayhotel','Railway Hotel','Railway Hotel, North Fremantle'],['mojos','Mojos','Mojos, North Fremantle'],['flipside','Flipside and Mrs Brown','Flipside and Mrs Brown, North Fremantle'],['northhall','North Fremantle Town Hall','North Fremantle Town Hall']];
 
 // preset views: id, button, x, y, height looked at, size to fit in the view (m), camera yaw and pitch (degrees), then size and pitch for tall phone screens if they need their own. The harbour view fits the whole port; views with only an id and a button are worked out live in hold().
 export const PRESETS=[['harbour','Whole harbour',430,120,6,0,-12.6,27],['entrance','Harbour entrance',-1044,-351,8,330,13,5,560,9],['quay','Victoria Quay',-120,335,8,250,157,11],['rail','Harbour railway',-449,957,2,34,-168,15],['anglers','Anglers on the North Mole'],
   ['ship','Follow ship'],['bridge',"Captain's view"],['tug','Tug orbit'],['tugdeck','Aboard the tug'],['pilot','Pilot boat orbit'],['pilotdeck','Aboard the pilot boat'],
-  ['terminal','Container terminal',600,-95,14,255,-43,17],['dock','Dockside'],['crane','Crane operator'],...TOWN.map(v=>[v[0],v[1]])];
+  ['terminal','Container terminal',600,-95,14,255,-43,17],['dock','Dockside'],['crane','Crane operator'],...[...TOWN,...NORTH].map(v=>[v[0],v[1]])];
 // the views that keep circling one place
-const LAPS={anglers:'Fishing off the North Mole'};for(const v of TOWN)LAPS[v[0]]=v[2];
+const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORTH])LAPS[v[0]]=v[2];
 // the menus: button, heading, ids in PRESETS order (previous and next step through them in this order too)
-const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])]];
+const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North Fremantle','North Fremantle hotels and shops',NORTH.map(v=>v[0])]];
 
-import {lift} from './terrain.js?v=1';
+import {lift} from './terrain.js?v=4';
 export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let on=!calm,held=on?null:'harbour',key=null;const every=15;
@@ -224,10 +229,10 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     return eyes({name:nice(s.d.name)+(key.g==='way'?s.state==='arrive'?' arriving':' departing':key.g==='near'?s.state==='arrive'?' berthing':' casting off':' alongside, next to sail'),note:'On the bridge'},-1.1,()=>{if(!ships.includes(s))return null;const a=s.a||0,c=Math.cos(a),n=Math.sin(a);
       return{x:s.x+X*c-Z*n,y:s.y+X*n+Z*c,h:p[1]+(near?0:1.1)-GY+(s.hv||0),head:a,a:near?w*.42:0,e:near?-.24:-.07};});}
   /* ---------- the tugs and the pilot boat: a slow lap round each, and the view from the helm ---------- */
-  const pilotBoat=()=>boats.find(b=>b.pilot),TUGRANK={round:0,tow:1,draw:1,escort:2,go:3,wait:4,back:5,home:9};
+  const pilotBoat=()=>boats.find(b=>b.pilot),TUGRANK={round:0,draw:0,cast:0,tow:1,escort:2,go:3,wait:4,back:5,home:9};
   // the tug to watch: stay with the one on screen until she is back on her berth, then take the busiest
   function tugNow(){const k=key&&tugs.includes(key.s)?key.s:null;if(k&&k.ph!=='home')return k;const b=[...tugs].sort((p,q)=>TUGRANK[p.ph]-TUGRANK[q.ph])[0];return k&&b.ph==='home'?k:b;}
-  function craftName(v){if(v.pilot)return'Pilot boat'+(v.v<2?' holding clear':'');const s=v.b.ship,n=s?nice(s.d.name):'';return'Harbour tug'+({home:' at Victoria Quay',go:n?' heading out to '+n:'',wait:n?' waiting for '+n:'',tow:' bringing in '+n,round:' berthing '+n,draw:' drawing '+n+' off',escort:' seeing '+n+' out',back:' heading home'}[v.ph]||'');}
+  function craftName(v){if(v.pilot)return'Pilot boat'+(v.v<2?' holding clear':'');if(v.ln&&v.ln.on&&v.ln.st!=='fast'&&v.b.ship)return'Harbour tug making fast to '+nice(v.b.ship.d.name);const s=v.b.ship,n=s?nice(s.d.name):'';return'Harbour tug'+({home:' at Victoria Quay',go:n?' heading out to '+n:'',wait:n?' waiting for '+n:'',tow:' bringing in '+n,round:' berthing '+n,draw:' drawing '+n+' off',cast:' letting go '+n,escort:' seeing '+n+' out',back:' heading home'}[v.ph]||'');}
   // is another hull in the way when looking at craft v from this side? [list, height]
   function hidden(v,yaw,p,R,h){const f=Math.PI/4+yaw,dx=Math.sin(f),dy=Math.cos(f),t=Math.tan(p);
     for(const[L,top]of[[ships,46],[anchored,46],[ferries,12],[tugs,13],[boats,8]])for(const w of L){if(w===v||w.vis===false)continue;const X=w.x-v.x,Y=w.y-v.y,r=w.len/2+R+10;if(X*X+Y*Y>r*r)continue;const c=Math.cos(w.a||0),n=Math.sin(w.a||0);

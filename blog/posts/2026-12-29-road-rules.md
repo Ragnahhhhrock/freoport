@@ -1,7 +1,7 @@
 ---
 title: Every vehicle now obeys the road rules
 date: 2026-12-29
-time: 23:00
+time: 23:30
 type: feature
 category: Roads & Traffic
 summary: No speeding, stop at red, go at green, give way at signs, and stop for people at pedestrian crossings. It applies to everything that drives or rides in the model.
