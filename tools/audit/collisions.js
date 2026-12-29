@@ -41,7 +41,8 @@ const r=await p.evaluate(({secs,hour,speed})=>{
   RTV.forEach(v=>{if(v.px===undefined)return;if(v.pc)return art(v.dog?'train27':'semi',v,1);const q=rp(v);if(q)V.push(mk(v.t,q.x,q.y,v.ang,...(D[v.m]||D[v.t]),v,q.z));});
   if(typeof CYC!=='undefined')CYC.V.forEach(v=>{if(v.g<.5)return;if(onWater(v.px,v.py))land.cyclist=(land.cyclist||0)+1;V.push(mk('cyclist',v.px,v.py,v.ang,...D.cyclist,v,v.z||0));});
   trucks.forEach(k=>art('ytruck',k));
-  movers.forEach(m=>V.push(mk('straddle',m.x,m.y,m.a,9,5.4,m)));
+  // a straddle carrier is two rows of wheels with an open middle. Only the truck it is serving may stand in the middle, and never touch the wheels
+  movers.forEach(m=>{const c=Math.cos(m.a),s=Math.sin(m.a);for(const e of[-2.35,2.35])V.push(mk('straddle',m.x-s*e,m.y+c*e,m.a,9,.75,m));const q=mk('straddle',m.x,m.y,m.a,9,4,m);q.over=[m.over,m.oldT];V.push(q);});
   utes.forEach(u=>V.push(mk('ute',u.x,u.y,u.a||0,5.2,2.1,u)));cars.forEach(k=>V.push(mk('qcar',k.x,k.y,k.a||0,5.04,2.02,k)));
   lotSlots.forEach(s=>{if(s.car)V.push(mk('parked',s.x+4,s.y+2,0,5.04,2.02,s));});
   frNow.cars.forEach(c=>V.push(mk('freight',c.x,c.y,c.a,c.k==='loco'?19.6:12.6,2.9,FREIGHT,c.h)));frNow.stackers.forEach(s=>V.push(mk('stacker',s.x,s.y,s.a,8.2,3.9,s)));
@@ -51,7 +52,7 @@ const r=await p.evaluate(({secs,hour,speed})=>{
   if(typeof BUSPAX!=='undefined')BUSPAX.L.forEach(p=>{if(onWater(p.x,p.y))land.people=(land.people||0)+1;if(p.st==='step'||p.st==='off'&&!p.k0)return;V.push(mk('passenger',p.x,p.y,p.a,.3,.5,PEOPLE));});
   if(typeof RIDERS!=='undefined')RIDERS.at(trMs).forEach(o=>{if(o.in)return;if(onWater(o.x,o.y))land.riders=(land.riders||0)+1;V.push(mk('rider',o.x,o.y,o.a,.3,.5,RIDERS));}); // train passengers, except while stepping through a door
   const scan=(L,cell)=>{const g=new Map();L.forEach((o,i)=>{const R=(o.L+o.W)/2,x0=Math.floor((o.x-R)/cell),x1=Math.floor((o.x+R)/cell),y0=Math.floor((o.y-R)/cell),y1=Math.floor((o.y+R)/cell);for(let a=x0;a<=x1;a++)for(let b=y0;b<=y1;b++){const k=a*100000+b;let l=g.get(k);if(!l)g.set(k,l=[]);l.push(i);}});const seen=new Set();
-   g.forEach(l=>{for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const A=L[l[i]],B=L[l[j]];if(A.o===B.o||A.o.over===B.o||B.o.over===A.o||Math.abs(A.z-B.z)>3.5)continue;const kk=Math.min(l[i],l[j])*20000+Math.max(l[i],l[j]);if(seen.has(kk))continue;seen.add(kk);const m=hit(A,B);if(m>.05){const n=[A.t,B.t].sort().join('|'),R=res[n]||(res[n]={frames:0,max:0});R.frames++;if(m>R.max){R.max=+m.toFixed(2);R.at=[Math.round(A.x),Math.round(A.y),+t.toFixed(1),A.o.mode||A.o.state||'',B.o.mode||B.o.state||''];}
+   g.forEach(l=>{for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const A=L[l[i]],B=L[l[j]];if(A.o===B.o||A.over&&A.over.includes(B.o)||B.over&&B.over.includes(A.o)||Math.abs(A.z-B.z)>3.5)continue;const kk=Math.min(l[i],l[j])*20000+Math.max(l[i],l[j]);if(seen.has(kk))continue;seen.add(kk);const m=hit(A,B);if(m>.05){const n=[A.t,B.t].sort().join('|'),R=res[n]||(res[n]={frames:0,max:0});R.frames++;if(m>R.max){R.max=+m.toFixed(2);R.at=[Math.round(A.x),Math.round(A.y),+t.toFixed(1),A.o.mode||A.o.state||'',B.o.mode||B.o.state||''];}
      let s=ev[n]||(ev[n]=new WeakMap());let q=s.get(A.o);if(!q)s.set(A.o,q=new WeakMap());if(!q.has(B.o)){q.set(B.o,1);R.pairs=(R.pairs||0)+1;}}}});};
   scan(W,120);scan(V,24);
  }
