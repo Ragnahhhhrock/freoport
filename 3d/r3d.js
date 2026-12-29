@@ -14,16 +14,15 @@ import {makeWildlife} from './wildlife.js?v=1';
 import {makePeople} from './people.js?v=1';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
-const say=t=>{const e=document.getElementById('load3d');if(e)e.firstElementChild.textContent=t;};
+const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // moves the loading bar (tools/3d/loader.js) and lets the browser paint it
 
 // browsers without WebGL 2 get the original map view instead
 const has3D=()=>{try{return!!document.createElement('canvas').getContext('webgl2');}catch(e){return false;}};
 async function boot(){
   if(!has3D()){location.replace('/map/');return new Promise(()=>{});}
-  const [jr,br]=await Promise.all([fetch(new URL('data/harbour.json?v=8',import.meta.url)),fetch(new URL('data/landmarks.bin?v=4',import.meta.url))]);
-  if(!jr.ok||!br.ok)throw new Error('The harbour data did not load');
-  const rec=await jr.json(),bin=await br.arrayBuffer(),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
-  say('Building the port');await new Promise(r=>setTimeout(r,20));
+  const [jb,bin]=await Promise.all(['data/harbour.json?v=8','data/landmarks.bin?v=4'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
+  await say(70,'Building the port');
 
   /* ---------- renderer ---------- */
   const small=Math.min(innerWidth,innerHeight)<600||matchMedia('(pointer:coarse)').matches;
@@ -60,10 +59,11 @@ async function boot(){
 
   /* ---------- fixed world ---------- */
   setLandmarks(bin);const S=makeStructures(ctxS);
-  say('Launching the ships');await new Promise(r=>setTimeout(r,20));
+  await say(82,'Launching the ships');
   const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS);
 
   /* ---------- container yard: every box in the simulated stacks, straddle-carrier style (up to three high, wheel gaps between rows) ---------- */
+  await say(87,'Stacking the containers');
   const seaMat=S.seaMat,O=new THREE.Object3D(),Z0=new THREE.Matrix4().makeScale(0,0,0),col=new THREE.Color();
   const CAP=Math.max(1,blocks.reduce((a,b)=>a+8*(b.sl.length+1)*3,0)),yard=K.boxes(CAP),yoff=[];{let q=0;blocks.forEach(b=>{yoff.push(q);q+=8*(b.sl.length+1)*3;});}
   const high=b=>Math.max(1,Math.min(3,Math.round(b.tiers*.62)));
@@ -93,6 +93,7 @@ async function boot(){
   const live=new Map(),tugM=tugs.map((t,i)=>{const g=ves.tug(i);scene.add(g);return g;}),pilotM=ves.pilot();scene.add(pilotM);
   const lines=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(tugs.length*6),3)),new THREE.LineBasicMaterial({color:'#d8cfa8'}));lines.frustumCulled=false;scene.add(lines);
   const air=makeAircraft(ctxS),wild=makeWildlife(ctxS);
+  await say(90,'Raising the cranes');
   const craneM=cranes.map(c=>{const g=ves.crane(c);scene.add(g.root);return g;});
   const ferM=ferries.map(f=>{const g=ves.ferry(f);g.root.visible=false;scene.add(g.root);return g;});
   anchored.forEach((s,i)=>{const g=ves.ship(s);g.root.position.set(s.x,0,s.y);g.root.rotation.y=-s.a;scene.add(g.root);});
@@ -238,6 +239,6 @@ async function boot(){
   // landmark labels and menu entries
   LMK3D.labels.push(...one('labels').v);{const list=document.getElementById('lmlist'),last=list&&list.lastChild;if(last)one('labels').v.forEach(l=>{const d=document.createElement('div');d.className='mv';const b=document.createElement('b');b.textContent=l[0].toLowerCase().replace(/(^|[\s(+&-])([a-z])/g,(m,a,c)=>a+c.toUpperCase());d.appendChild(b);d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(l[1],l[2],2.6);};list.insertBefore(d,last);});}
   syncYard();updView();
-  const l=document.getElementById('load3d');if(l)l.remove();
+  await say(94,'Opening the harbour');if(!frameNo)R3D.frame(performance.now()/1000,0);LOAD.done(); // the bar stays up until the first picture is drawn
 }
-boot().catch(e=>{console.error(e);const l=document.getElementById('load3d');if(l)l.innerHTML='<span>The 3D view could not start in this browser. <a href="/map/">Open the map view</a> instead.</span>';});
+boot().catch(e=>{console.error(e);LOAD.fail();});
