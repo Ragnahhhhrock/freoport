@@ -10,7 +10,7 @@ Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) fr
 
 Wind speed, direction and gusts come from the Open-Meteo forecast API (refreshed every 5 minutes). Swell, wind-sea, water temperature and tide come from the Open-Meteo marine API for Gage Roads (refreshed every 15 minutes). These are model values, not a tide gauge or buoy, and the page falls back to sample values if the feeds can't be reached.
 
-- Swell height, period and direction drive the long wave crests, surf on the open coast, and how much vessels rock (strongest outside the moles, weak inside the harbour). Ship heave is exaggerated so it is visible at this scale.
+- Swell height, period and direction drive the long wave crests, surf on the open coast, and how much vessels rock (strongest outside the moles, weak inside the harbour). See Moving sea below.
 - Wind drives chop, whitecaps and gust patches on the water.
 - Tide shows in the Sea state panel (with a 24 hour curve) and in the wet band on the quay walls.
 - Water colour comes from a depth map built once from the shoreline: turquoise shallows, deep ocean blue, murky green in the harbour.
@@ -140,9 +140,9 @@ No two moving things may overlap, in either view.
 - Published: heliport position (YFTL, [helis.com](https://www.helis.com/database/gps/YFTL/)), patrol season and area ([SLSWA](https://www.mybeach.com.au/?p=602)), hours 06:30 to 17:00 ([2012 notice](https://www.helihub.com/?p=46501)), Jandakot tracks ([Airservices](https://aircraftnoise.airservicesaustralia.com/2023/03/21/jandakot-airport-flight-path/)), coastal lane and the 1,500 ft limit ([CASA](https://www.casa.gov.au/node/187230), [CASA](https://www.casa.gov.au/node/187116)).
 - Estimated: exact tracks, heights below the limit, frequency (far more patrols than in reality), aircraft types and colours. The current lifesaver helicopter type and livery were not confirmed.
 
-## Sea preview (`/sea-preview/`)
+## Moving sea (home page)
 
-- A trial of a moving sea, not linked or indexed. The home page keeps its flat sea. `tools/3d/build.js` generates the page, which sets `FREO_SEA` so `3d/r3d.js` loads `3d/ocean.js` (waves) and `3d/sea-panel.js` (live reading and buttons).
-- Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads, checked every 10 minutes. It is a forecast model, not the Cottesloe or Rottnest wave buoy.
-- Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves.
+- `3d/ocean.js` draws the waves on the home page. `/map/` keeps one flat colour. If the ocean cannot start, the home page falls back to the flat sea too.
+- Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads (`SEA_URL` in `map/index.html`), checked every 15 minutes (a failed first try is repeated after 15 seconds). It is a forecast model, not the Cottesloe or Rottnest wave buoy. A weather preset in the panel uses that preset's sea instead.
+- Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves, and swimmers follow the surface.
 - Estimated: seabed depth, sheltering, surf, foam and the beach slope.

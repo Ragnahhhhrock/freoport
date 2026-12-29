@@ -44,7 +44,7 @@ Header + nav, post card (16:9 screenshot at left, stacked above the text on phon
 - Colour is never the only signal.
 - Focus outline is 2px phosphor; never remove it.
 - Wordmark is lowercase `freoport_` with a phosphor underscore (CSS `::after` on `header .brand`).
-- The sea on the map stays one flat colour: no waves, animation or distortion.
+- The sea on the 3D home page moves with the live swell. The sea on `/map/` stays one flat colour: no waves, animation or distortion.
 
 ## Metadata and brand assets
 - `favicon.svg` (rounded), `tools/icon-full.svg` (full bleed source), `apple-touch-icon.png` 180, `icon-192.png`, `icon-512.png`.
