@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/freoport.css?v=2">
+<link rel="stylesheet" href="/freoport.css?v=5">
 </head>
 <body>
 <header>
@@ -86,15 +86,17 @@
     <span class="chip">UNDERWAY</span><span class="chip cyan">BERTHED</span><span class="chip anchor">AT ANCHOR</span><span class="chip alert">ALERT</span>
     <p style="margin:14px 0 4px;font:500 12px var(--fp-mono);color:var(--fp-muted)">BUTTONS</p>
     <a class="btn" href="/" style="margin-top:0">View live port</a> <a class="btn ghost" href="/blog/" style="margin-top:0">Read the blog</a>
+    <p style="margin:18px 0 8px;font:500 12px var(--fp-mono);color:var(--fp-muted)">CATEGORY MENU</p>
+    <ul class="pills" style="margin:0"><li><span class="pill" style="--c:#D6E2EA" aria-current="page">All</span></li><li><span class="pill" style="--c:#7ED957">Scenery</span></li><li><span class="pill" style="--c:#4DA3FF">Sea</span></li><li><span class="pill" style="--c:#FF8A4C">Port Operations</span></li><li><span class="pill" style="--c:#B794FF">Roads &amp; Traffic</span></li><li><span class="pill" style="--c:#FF7EB6">Interface</span></li><li><span class="pill" style="--c:#F2DC4E">Changelog</span></li></ul>
     <p style="margin:18px 0 4px;font:500 12px var(--fp-mono);color:var(--fp-muted)">CATEGORY AND TYPE LABELS</p>
-    <span class="cat" style="--c:#0b6aa8">Sea</span><span class="cat" style="--c:#a84a05">Port Operations</span><span class="cat" style="--c:#00796b">Interface</span>
+    <span class="cat" style="--c:#4DA3FF">Sea</span><span class="cat" style="--c:#FF8A4C">Port Operations</span><span class="cat" style="--c:#FF7EB6">Interface</span>
     <p style="margin:18px 0 4px;font:500 12px var(--fp-mono);color:var(--fp-muted)">POST CARD</p>
-    <div class="post" style="--c:#00796b;margin:0"><p class="meta"><span class="cat" style="--c:#00796b">Interface</span><span class="tag" style="display:inline-block;font:500 11.5px var(--fp-mono);text-transform:uppercase;padding:1px 8px;border:1px solid var(--fp-muted);color:var(--fp-muted);border-radius:2px">Feature</span> 4 December 2026</p><h2><a href="/blog/">Post title</a></h2><p>A one or two sentence summary of the change.</p></div>
+    <div class="post" style="--c:#FF7EB6;margin:0"><p class="meta"><span class="cat" style="--c:#FF7EB6">Interface</span><span class="tag" style="display:inline-block;font:500 11.5px var(--fp-mono);text-transform:uppercase;padding:1px 8px;border:1px solid var(--fp-muted);color:var(--fp-muted);border-radius:999px">Feature</span> 4 December 2026</p><h2><a href="/blog/">Post title</a></h2><p>A one or two sentence summary of the change.</p></div>
   </div>
 
   <h2>Rules</h2>
   <ul>
-    <li>Square corners (2px). No pills, no gradients, no drop shadows on page content.</li>
+    <li>Square corners (2px), except blog category and type labels, which are pills. No gradients, no drop shadows on page content.</li>
     <li>Body text and data are at least 4.5:1 against their background; phosphor on console is about 14:1.</li>
     <li>Focus is a 2px phosphor outline. Never remove it.</li>
     <li>Colour is never the only signal: chips carry text, and anchor uses a dashed border.</li>
