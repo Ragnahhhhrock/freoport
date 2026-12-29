@@ -45,6 +45,9 @@ On phones (600px wide or less, or a touch screen 480px tall or less) the model s
 ### View menus
 `#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle), always on show, phones included. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS` and `TOWN` in `3d/director.js`; do not add loose view buttons to the row. The only exception is the whale or shark sighting button.
 
+### Loading screen
+`#ldName` above the loading bar types out "freo port" one letter at a time, led by the phosphor underscore, which then blinks until the port is ready. Letters and timings are in `typed` in `tools/3d/build.js`. Only opacity is animated, so it stays smooth while the page is busy. With reduced motion the name is simply there.
+
 ### Visit counter
 `#visits` on the home page (`3d/visits.js`): standard panel, phosphor JetBrains Mono digits on `--fp-bg` tiles, below the wind readout. It slides in and the digits roll once, after the port has loaded; no roll with reduced motion. Label it "visits", not "visitors": the count is per browser session. It never takes clicks. On the home page the Latest update panel moves below it (beside it on phones). In the tidy phone view it shows for about 8 seconds on page load, then clears; Controls brings it back.
 
