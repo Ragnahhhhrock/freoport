@@ -42,6 +42,9 @@ Header + nav, post card (16:9 screenshot at left, stacked above the text on phon
 ### Phone view
 On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the Controls button (`#tidyBtn`, bottom right), the coffee and 30 Products icons, and a short footer show. Controls reveals the time slider, sound, Blog, About, wind, latest update and camera views. Every menu section starts closed. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
 
+### Visit counter
+`#visits` on the home page (`3d/visits.js`): standard panel, phosphor JetBrains Mono digits on `--fp-bg` tiles, below the wind readout. It slides in and the digits roll once, after the port has loaded; no roll with reduced motion. Label it "visits", not "visitors": the count is per browser session. It never takes clicks. On the home page the Latest update panel moves below it (beside it on phones). In the tidy phone view it shows for about 8 seconds on page load, then clears; Controls brings it back.
+
 ## Rules
 - Phosphor is the only primary action colour. Amber is for alerts.
 - Colour is never the only signal.
