@@ -84,10 +84,6 @@ async function boot(){
   const lines=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(tugs.length*6),3)),new THREE.LineBasicMaterial({color:'#d8cfa8'}));lines.frustumCulled=false;scene.add(lines);
   const craneM=cranes.map(c=>{const g=ves.crane(c);scene.add(g.root);return g;});
   anchored.forEach((s,i)=>{const g=ves.ship(s);g.root.position.set(s.x,0,s.y);g.root.rotation.y=-s.a;scene.add(g.root);});
-  // wake: one soft wedge per moving vessel, lying flat on the water
-  const wakeMat=new THREE.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.2,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6});
-  const wakeGeo=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([0,0,-.5,-1,0,-1,-1,0,1, 0,0,-.5,-1,0,1,0,0,.5],3));wakeGeo.computeVertexNormals();
-  const wakes=new THREE.InstancedMesh(wakeGeo,wakeMat,40);wakes.frustumCulled=false;wakes.material.side=THREE.DoubleSide;scene.add(wakes);
   /* ---------- glows (lamps after dark) and rain ---------- */
   const GC={warm:'#ffc27a',white:'#eaf2ff',red:'#ff3a26',green:'#35ff8a',amber:'#ffab2e'},dynMax=1400,stat=[...S.lamps];
   const gp=new Float32Array((stat.length+dynMax)*3),gc=new Float32Array((stat.length+dynMax)*3),gs=new Float32Array(stat.length+dynMax);
@@ -148,14 +144,13 @@ async function boot(){
   // the 2D model leaves a wide gap between hull and quay; in 3D the ship closes up to the fenders as she comes alongside
   const alongside=s=>{const b=s.berth;if(!b||b.sched)return 0;const want=b.side==='N'?QN+s.wid/2+1.6:QS-s.wid/2-1.6;return(want-b.y)*near(s.y,b.y,70)*(Math.abs(s.x-b.x)<40?1:0);};
   function sync(t,dt){
-    ln=0;gn=0;[pCar,pVan,pBus,pRig,pTrk,pStr,pUte,pLoc,pWag,pTrn,pBoat].forEach(p=>p.begin());let wn=0;
-    const wake=(x,z,a,L,w,len)=>{if(wn>=40)return;O.position.set(x-Math.cos(a)*L*.48,.06,z-Math.sin(a)*L*.48);O.rotation.set(0,-a,0);O.scale.set(len,1,w);O.updateMatrix();wakes.setMatrixAt(wn++,O.matrix);};
+    ln=0;gn=0;[pCar,pVan,pBus,pRig,pTrk,pStr,pUte,pLoc,pWag,pTrn,pBoat].forEach(p=>p.begin());
     const heave=(x,y,k)=>seaHeave(x,y,t,k,true);
     ships.forEach(s=>{let g=live.get(s);if(!g){g=ves.ship(s);live.set(s,g);scene.add(g.root);}
-      const z=s.y+alongside(s);s.z3=z;const a=s.a||0;g.root.position.set(s.x,heave(s.x,s.y,.8),z);g.root.rotation.y=-a;g.update(s,t);if(s.moving)wake(s.x,z,a,s.len,s.wid*.75,s.len*.5+60);
+      const z=s.y+alongside(s);s.z3=z;const a=s.a||0;g.root.position.set(s.x,heave(s.x,s.y,.8),z);g.root.rotation.y=-a;g.update(s,t);
       if(env.lights>.04){const c=Math.cos(a),n=Math.sin(a);g.lamps.forEach(l=>dyn(s.x+l[0]*c-l[2]*n,l[1],z+l[0]*n+l[2]*c,l[3],l[4],l[5]));}});
     live.forEach((g,s)=>{if(!ships.includes(s)){scene.remove(g.root);g.free();live.delete(s);}});
-    const lp=lines.geometry.attributes.position;tugs.forEach((k,i)=>{const g=tugM[i],sh=k.b.ship,dz=sh&&(sh.state==='arrive'||sh.state==='depart')?alongside(sh)*near(k.y,sh.y,60):0;g.position.set(k.x,heave(k.x,k.y,1.1),k.y+dz);g.rotation.y=-k.a;if(k.moving)wake(k.x,k.y+dz,k.a,26,8,30);
+    const lp=lines.geometry.attributes.position;tugs.forEach((k,i)=>{const g=tugM[i],sh=k.b.ship,dz=sh&&(sh.state==='arrive'||sh.state==='depart')?alongside(sh)*near(k.y,sh.y,60):0;g.position.set(k.x,heave(k.x,k.y,1.1),k.y+dz);g.rotation.y=-k.a;
       if(k.line)lp.array.set([k.x+Math.cos(k.a)*-6,4.2,k.y+dz+Math.sin(k.a)*-6,k.line[0],10,k.line[1]],i*6);else lp.array.fill(0,i*6,i*6+6);dyn(k.x,13,k.y+dz,5,'white',.8);});lp.needsUpdate=true;
     cranes.forEach((c,i)=>craneM[i].update(c,putBox));
     trucks.forEach(k=>{const a=Math.atan2(k.dy,k.dx),y=GY+.1;pTrk.put(k.x,y,k.y,a,k.cab);if(k.loaded)putBox(k.x-Math.cos(a)*3.1,y+2.72,k.y-Math.sin(a)*3.1,a,k.box);if(env.lights>.05)dyn(k.x+Math.cos(a)*7,y+1.2,k.y+Math.sin(a)*7,4,'white',.7);});
@@ -168,8 +163,8 @@ async function boot(){
       if(night&&Math.abs(v.x-cx)<far&&Math.abs(v.y-cy)<far){const h=(q.L||5)*.36;dyn(v.x+c*h,y+.7,v.y+n*h,3.2,'white',.75);dyn(v.x-c*h,y+.8,v.y-n*h,1.7,'red',.6);}});
     if(train&&FREIGHT)for(let i=0;i<train.n;i++){const s=train.x-i*19.5;if(s<0||s>FREIGHT.len)continue;const q=routeAt(FREIGHT,s),y=GY+.75;if(i===0){pLoc.put(q.x,y,q.y,q.a);dyn(q.x+Math.cos(q.a)*10,y+3,q.y+Math.sin(q.a)*10,7,'white',1);}else{pWag.put(q.x,y,q.y,q.a);const w=train.cars[i];if(w){const c=Math.cos(q.a),n=Math.sin(q.a);putBox(q.x+c*4.4,y+2.45,q.y+n*4.4,q.a,w[0],8);putBox(q.x-c*4.4,y+2.45,q.y-n*4.4,q.a,w[1],8);}}}
     if(PASS){const ph=simT%80,ps=PASS.ps,fr=Math.min(PASS.len,ps+260);let s=null;if(ph<14)s=lerp(fr,ps,ease(ph/14));else if(ph<46)s=ps;else if(ph<60)s=lerp(ps,fr,ease((ph-46)/14));if(s!==null)for(let i=0;i<3;i++){const q=routeAt(PASS,Math.min(PASS.len,s+i*24.6));pTrn.put(q.x,GY+.75,q.y,q.a);}}
-    boats.forEach(b=>{const a=b.dx>0?0:Math.PI;pBoat.put(b.x,heave(b.x,b.y,1),b.y,a,b.pilot?'#f2b632':'#ffffff',b.len/13,b.len/13,b.len/13);wake(b.x,b.y,a,b.len,5,34);dyn(b.x,5,b.y,4,'white',.7);});
-    [pCar,pVan,pBus,pRig,pTrk,pStr,pUte,pLoc,pWag,pTrn,pBoat].forEach(p=>p.end());wakes.count=wn;wakes.instanceMatrix.needsUpdate=true;
+    boats.forEach(b=>{const a=b.dx>0?0:Math.PI;pBoat.put(b.x,heave(b.x,b.y,1),b.y,a,b.pilot?'#f2b632':'#ffffff',b.len/13,b.len/13,b.len/13);dyn(b.x,5,b.y,4,'white',.7);});
+    [pCar,pVan,pBus,pRig,pTrk,pStr,pUte,pLoc,pWag,pTrn,pBoat].forEach(p=>p.end());
     loose.count=ln;loose.instanceMatrix.needsUpdate=true;loose.instanceColor.needsUpdate=true;loose.geometry.attributes.aRow.needsUpdate=true;
     if(env.lights>.04)gg.attributes.position.needsUpdate=gg.attributes.gcol.needsUpdate=gg.attributes.sz.needsUpdate=true;gg.setDrawRange(0,stat.length+gn);
     S.update(t,env);if((frameNo&15)===0)syncYard();

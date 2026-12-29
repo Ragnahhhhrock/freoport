@@ -748,7 +748,6 @@ function drawShip(s){
   if((s.kind||s.d.kind)==='sail'){drawSail(s);return;}
   const L=s.len,Wd=s.wid,d=s.dir||1,kind=s.kind||s.d.kind;
   const Pt=(lx,ly)=>[s.x+lx*d,s.y+ly];
-  if(s.moving){ctx.globalAlpha=.22;poly([[s.x-d*L/2,s.y-Wd*.3],[s.x-d*(L/2+60),s.y-Wd*.9],[s.x-d*(L/2+60),s.y+Wd*.9],[s.x-d*L/2,s.y+Wd*.3]],0,'#ffffff');ctx.globalAlpha=1;}
   const hull=[[-L/2,-Wd/2],[L/2-16,-Wd/2],[L/2,0],[L/2-16,Wd/2],[-L/2,Wd/2]].map(p=>Pt(p[0],p[1]));
   if(env.shA>.02)poly(hull.map(p=>[p[0]+env.shV[0]*10,p[1]+env.shV[1]*10]),0,'rgba(0,0,0,'+(env.shA*.8).toFixed(2)+')');
   // hull: red boot-topping at bottom, coloured topsides
@@ -825,7 +824,6 @@ function shipStatus(s){
 }
 function drawTug(t){
   const d=1,L=18,Wd=8;
-  if(t.moving){ctx.globalAlpha=.25;poly([[t.x-d*L/2,t.y-2],[t.x-d*(L/2+22),t.y-6],[t.x-d*(L/2+22),t.y+6],[t.x-d*L/2,t.y+2]],0,'#ffffff');ctx.globalAlpha=1;}
   const hl=[[-L/2,-Wd/2],[L/2-4,-Wd/2],[L/2,0],[L/2-4,Wd/2],[-L/2,Wd/2]].map(p=>[t.x+p[0]*d,t.y+p[1]]);
   if(env.shA>.02)poly(hl.map(p=>[p[0]+env.shV[0]*5,p[1]+env.shV[1]*5]),0,'rgba(0,0,0,'+(env.shA*.8).toFixed(2)+')');
   for(let z=0;z<=3;z+=1.5)poly(hl,z,shade(z<1?'#1d2a33':'#b53a2b',env.kS));
@@ -837,7 +835,6 @@ function drawTug(t){
 function drawTugR(t){if(t.line)line3(t.x+Math.cos(t.a)*7,t.y+Math.sin(t.a)*7,2.5,t.line[0],t.line[1],3,1.2,'#d8cfa8');withFrame(t.x,t.y,t.a,()=>drawTug(t));}
 function drawBoat(b){
   const d=b.dx;
-  ctx.globalAlpha=.25;poly([[b.x-d*b.len/2,b.y-1],[b.x-d*(b.len/2+30),b.y-6],[b.x-d*(b.len/2+30),b.y+6],[b.x-d*b.len/2,b.y+1]],0,'#ffffff');ctx.globalAlpha=1;
   box(b.x-b.len/2,b.y-b.wid/2,b.len,b.wid,3,b.hull,b.hull,false);
   box(b.x-d*1-3,b.y-2,6,4,7,'#f2f4f5','#dde1e3',false,3);if(b.pilot)box(b.x-d*1-3,b.y-2,6,4,7.6,'#c8402f','#c8402f',false,7);
   lamp(b.x,b.y,8,12,'amber',.9);
@@ -1761,7 +1758,7 @@ function update(dt){
       else{
         s.v=clamp(rem*.2,5,s.d.vmax||46);s.s=Math.min(end,s.s+s.v*dt);const q=routeAt(b.route,s.s);s.x=q.x;s.y=q.y;
         if(!swing||inb){s.a=angLerp(s.a,swing&&rem<30?0:q.a,Math.min(1,dt*3));s.moving=true;s.near=rem<300;}
-        else{s.a=b.a;s.moving=false;s.near=true;}} // sideways onto the berth, no wake
+        else{s.a=b.a;s.moving=false;s.near=true;}} // sideways onto the berth
       if(b.route.len-s.s<.6){s.x=b.x;s.y=b.y;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=false;s.near=false;}
     }
     else if(s.state==='work'){
@@ -2181,7 +2178,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=2"></script>
+<script type="module" src="/3d/r3d.js?v=3"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay'),mu=document.getElementById('radioMute'),
