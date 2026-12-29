@@ -34,8 +34,16 @@ Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `
 
 ## Road traffic
 
-A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, vans, buses, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
+A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, vans, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
 
+
+## Buses
+
+`buses.js` holds every timetabled bus trip that passes through the model: 21 routes, their stops, times and service days (21 Dec 2026 to 21 Mar 2027). After the last date, the same weekday of the final week is used. This data is available free of charge from [www.transperth.wa.gov.au](https://www.transperth.wa.gov.au/About/Spatial-Data-Access); its licence does not allow the operator's trademarks to be used with it, so the buses carry the livery colours but no name or logo.
+
+- To refresh: download and unzip the GTFS feed, then run `python3 tools/buses/build-buses.py <folder>` (needs numpy, pandas, shapely). It moves each route line onto the model's road centre lines, offsets it to the left lane, ends it where the model's roads end, and prints a check for water, buildings and off-road running.
+- The simulation is in `map/index.html` (`BUS`, `BUSV`, `updateBuses`). Buses run to the timetable clock, stop at their stops, wait for time, and queue with other traffic. Positions are not live.
+- Bodies are in `3d/vessels.js` (`busOpt`, `busGas`, `busArtF`, `busArtR`), modelled from photos. The mix of types follows enthusiast depot lists (Dec 2026); which bus works which trip is estimated.
 
 ## Rainbow (Containbow)
 

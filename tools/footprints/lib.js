@@ -20,7 +20,7 @@ function buildObstacles(GEO,margin){
   const roadG=new Grid(100),railG=new Grid(100);
   const addRoad=(c,f)=>{const hw=RW[c]/2+.9+margin;const bb=bbox(f);roadG.add({paths:offsetOpen(f,hw),bb:[bb[0]-hw,bb[1]-hw,bb[2]+hw,bb[3]+hw]},[bb[0]-hw,bb[1]-hw,bb[2]+hw,bb[3]+hw]);};
   GEO.road.forEach(r=>addRoad(r[0],r[1]));
-  addRoad(4,[1729.6,340,1734,318,1745,303,1762,282,1780,262,1799,248]); // Walyalup north approach (added at runtime)
+  addRoad(4,[1715.9,328.4,1799,248]);addRoad(4,[1539.5,520.7,1520,564]);addRoad(3,[1539.5,520.7,1527,534,1508,545,1478,550]); // Walyalup approaches (added at runtime)
   GEO.rail.forEach(r=>{const hw=8.4/2+margin,f=r[1],bb=bbox(f);const B=[bb[0]-hw,bb[1]-hw,bb[2]+hw,bb[3]+hw];railG.add({paths:offsetOpen(f,hw),bb:B},B);});
   const land=[toPath(GEO.land)],water=GEO.water.map(w=>toPath(w[1]));
   const extra=[];GEO.mole.forEach(m=>{const f=m[2];if(f.length>8&&f[0]===f[f.length-2]&&f[1]===f[f.length-1])extra.push(toPath(f));});
