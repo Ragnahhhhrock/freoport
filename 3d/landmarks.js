@@ -2,11 +2,11 @@
    everything else is scaled off the photos. Each model sits in its own frame, in metres, on its real plot. */
 import {makeBuilder} from './builder.js?v=1';
 /* plain footprints that these models stand in for, by plan centre */
-import {makePortBeach} from './portbeach.js?v=2';
+import {makePortBeach} from './portbeach.js?v=3';
 import {makeNorthMole} from './northmole.js?v=1';
 import {makeStrip,STRIP_PLOTS} from './strip.js?v=1';
-import {makeTruckStop} from './truckstop.js?v=1';
-import {makeFishHarbour,HARBOUR_REPLACED} from './fishharbour.js?v=1';
+import {makeTruckStop} from './truckstop.js?v=2';
+import {makeFishHarbour,HARBOUR_REPLACED} from './fishharbour.js?v=2';
 import {makeJShed} from './jshed.js?v=1';
 export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],...HARBOUR_REPLACED];
 export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){
@@ -462,7 +462,7 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
    put(b,'Prison and Arts Centre walls');}
 makeStrip({small,THREE,K,GY,root,put,at,light,text,scene,verandah,parapet,ped});
 makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offset});
-makeFishHarbour({small,THREE,GY,root,put,at,light,text,flag,offset,W,anim});
+makeFishHarbour({small,THREE,K,GY,root,put,at,light,text,flag,offset,W,anim});
 makeNorthMole({THREE,K,GY,scene,rocks,root,put,anim});
 makeJShed({THREE,K,GY,root,put,light,text});
 makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene});

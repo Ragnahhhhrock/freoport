@@ -1002,3 +1002,14 @@ Looked at only; none of these photographs are copied into this repository or sho
 - Fronts, awnings, verandahs and table styles: Google Street View, March 2025, viewed only, not stored
 - Capri closing 13 Dec 2026, reopening early 2027 under new owners: PerthNow, 9 Dec 2026
 - 37 South Terrace: no tenant found, so it carries no name
+
+## Trees and foliage (3d/trees.js, tools/trees)
+
+- Mapped trees, tree rows, parks and scrub: OpenStreetMap API, read 29 Dec 2026 (ODbL)
+- Other crowns: measured from Esri World Imagery, level 18; the pictures are not stored
+- Heights: canopy height maps by Meta and the World Resources Institute, versions 1 and 2 (AWS open data, dataforgood-fb-data/forests)
+- Street tree species list: City of Fremantle, https://www.fremantle.wa.gov.au/?p=12482
+- Esplanade Reserve pines (about 100, first planted 1908): inHerit place 20630; Norfolk Street pines: inHerit place 21385
+- Proclamation Tree, Moreton Bay fig: inHerit, corner of Adelaide and Parry Streets
+- Register of Significant Trees, City of Fremantle Local Planning Policy 2.23, March 2025
+- Look of each kind and kinds by street: Google Street View, 2018 to 2026, viewed only, not stored

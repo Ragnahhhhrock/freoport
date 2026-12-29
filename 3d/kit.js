@@ -69,5 +69,7 @@ export function makeKit(THREE,merge,GY,scene){
     // o.lit: an illuminated sign, which glows after dark
     const sm=M('#fff',{...(o.lit?{emissive:'#fff',emissiveMap:t,emissiveIntensity:0}:{}),map:t,transparent:!o.bg,alphaTest:o.bg?0:.35,roughness:.7,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,side:o.side||THREE.FrontSide});if(o.lit)glow.push([sm,o.lit]);
     return new THREE.Mesh(new THREE.PlaneGeometry(w,h),sm);};
-  return{M,tex,Kit,inst,flat,glow,vc,paint,vcS,steerable,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,boxOf,cargo,sign,tint,strip,merge};
+  // planting asked for by other files, drawn by trees.js: kind, x, z, crown radius, height, ground height (left out: the ground there)
+  const planted=[],plant=(...a)=>{planted.push(a);};
+  return{planted,plant,M,tex,Kit,inst,flat,glow,vc,paint,vcS,steerable,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,boxOf,cargo,sign,tint,strip,merge};
 }
