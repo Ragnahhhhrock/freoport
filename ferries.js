@@ -133,7 +133,7 @@ const serviceDay=t=>Math.floor((t/36e5+3)/24);
 /* ---------- the ferry clock: the time on the page, running on from wherever the slider was left ---------- */
 let fKey='',fBase=0,fSim=0;
 function ferryNow(){const k=timeMode==='live'?'live'+simSpeed:'set'+manualHour;if(k!==fKey){fKey=k;fBase=simDate().getTime();fSim=simT;}
-  return k==='live1'?Date.now():fBase+(simT-fSim)*1e3;}
+  return k==='live1'?liveNow():fBase+(simT-fSim)*1e3;}
 const ferries=FLEET.map(d=>({d,len:d.len,wid:d.wid,x:0,y:0,a:0,vis:false,state:'away',ferry:true}));
 function ferryAt(b,t){ // -> pose, or null when she is at Rottnest, in Perth or beyond the map
   for(const m of b.mv)if(t>=m.s0&&t<m.s1){const q=onPath(m.r,(t-m.s0)/1e3);return{x:q.x,y:q.y,a:q.a,v:q.v,m};}

@@ -37,7 +37,7 @@ const TRAINS=(function(){
   const hU=u=>{let s=0;for(let k=-7;k<=7;k++)s+=lin(u+k*4);return s/15;};
   up.h=up.p.map((q,i)=>hU(i*STEP));down.h=down.p.map(q=>q[0]<1100||q[0]>2700?0:hU(near(up,q[0],q[1])));
   for(let k=0;k<3;k++)down.h=down.h.map((h,i,a)=>i&&i<a.length-1?(a[i-1]+h*2+a[i+1])/4:h);
-  const pose=(R,s)=>{const q=at(R,s),a=at(R,s-8.5),b=at(R,s+8.5),i=Math.max(0,Math.min(R.h.length-1,Math.round(s/STEP))),ha=R.h[Math.max(0,i-4)],hb=R.h[Math.min(R.h.length-1,i+4)];return{x:q[0],y:q[1],a:Math.atan2(b[1]-a[1],b[0]-a[0]),h:R.h[i],p:Math.atan2(hb-ha,16)};};
+  const pose=(R,s)=>{const q=at(R,s),a=at(R,s-8.5),b=at(R,s+8.5),H=u=>{const k=Math.max(0,Math.min(R.h.length-1.001,u/STEP)),i=Math.floor(k);return R.h[i]+(R.h[i+1]-R.h[i])*(k-i);},ha=H(s-8),hb=H(s+8);return{x:q[0],y:q[1],a:Math.atan2(b[1]-a[1],b[0]-a[0]),h:H(s),p:Math.atan2(hb-ha,16)};};
   // approach embankments and the openings where a road passes underneath
   const RW=[0,5,7,11,15,18],roads=GEO.road.filter(r=>{const f=r[1];for(let i=0;i<f.length;i+=2)if(f[i]>1050&&f[i]<2700)return true;return false;});
   const roadGap=(x,y)=>{let m=1e9;for(const r of roads){const f=r[1];for(let j=2;j<f.length;j+=2){const ax=f[j-2],ay=f[j-1],dx=f[j]-ax,dy=f[j+1]-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(x-ax-dx*t,y-ay-dy*t)-RW[r[0]]/2;if(d<m)m=d;}}return m;};
