@@ -46,3 +46,11 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `/map/` is the original canvas map view. Browsers without WebGL 2 are sent there from the home page. `/3d/` redirects to `/`.
 - `3d/r3d.js` (renderer), `structures.js` (land, buildings, landmarks, bridges), `vessels.js` (ships, tugs, cranes, vehicles) and `kit.js` (materials and helpers) are edited by hand. three.js is vendored in `3d/vendor/`.
 - `3d/data/` is baked by `tools/3d/bake.py` and `tools/3d/prep.py` from the live model's geometry.
+
+## Trains (Transperth Fremantle Line)
+
+- `trains.js` holds the timetable, track paths, rail heights and train positions for both views. Times are from the Transperth Fremantle Line timetable effective 1 November 2026. Positions are worked out from the clock, not from a live feed.
+- When Transperth issues a new timetable, update `TT` in `trains.js`. Public holidays are listed in `HOL` to the end of 2027 and need extending after that.
+- `3d/railway.js` holds the A-series and B-series cars, platforms, ramps, wiring and the level crossing.
+- `tools/3d/rail-ramps.py` cuts ground-level track out of `3d/data/harbour.json` under the ramps. Run it after `prep.py`.
+- Estimated: train type and length per trip, gradients, and empty trains at the start and end of the day.
