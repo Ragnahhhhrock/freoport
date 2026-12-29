@@ -129,7 +129,7 @@ ${extraHead}<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/freoport.css?v=3">
+<link rel="stylesheet" href="/freoport.css?v=4">
 <script defer src="https://sea.marcusholmes.me/s.js" data-t="w9s9ebas"></script>
 </head>
 <body>
@@ -213,7 +213,10 @@ const listingUrls = [...listing(posts, null)];
 for (const c of catList) listingUrls.push(...listing(posts.filter(p => p.category === c), c));
 
 // ---- Posts ----
-for (const p of posts) {
+// Previous (older) and next (newer) post links; posts are sorted newest first. The first and last posts have one link only.
+const postLink = (p, rel) => p ? `    <a class="${rel}" rel="${rel}" href="/blog/${p.slug}/"><small>${rel === 'prev' ? '&larr; Previous post' : 'Next post &rarr;'}</small><span>${esc(p.title)}</span></a>\n` : '';
+for (const [i, p] of posts.entries()) {
+  const older = posts[i + 1], newer = posts[i - 1];
   const url = `${SITE}/blog/${p.slug}/`;
   const image = p.ogImage ? SITE + p.ogImage : undefined;
   const iso = d => d;
@@ -246,6 +249,8 @@ for (const p of posts) {
   <p class="meta">${catPill(p)}<span class="tag">${TYPES[p.type]}</span>${fmt(p.date)}</p>
 ${p.body}
   <a class="cta" href="/">See it in the model</a>
+  <nav class="postnav" aria-label="More posts">
+${postLink(older, 'prev')}${postLink(newer, 'next')}  </nav>
 </main>`,
   }));
 }

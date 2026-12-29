@@ -3,7 +3,7 @@
    Trucks are true size. Cars and rigid trucks are drawn 12% over, like the buses, so they read from above. */
 export function makeRoadVehicles({THREE,Kit}){
   const V={},E=1.12,W='#ffffff',CH='#c9ced2',DK='#23282c',TY='#15181a',GL='#1f2a33',RD='#b3211c',AM='#ff9d1e',LT='#f6f3e2';
-  const scaled=(k,s=E)=>{const g=k.geo();if(s!==1)g.scale(s,s,s);return g;};
+  const scaled=(k,s=E)=>k.geo(s);
   const cylZ=(k,x,y,z,r,w,c,n=12)=>k.add(new THREE.CylinderGeometry(r,r,w,n).rotateX(Math.PI/2).translate(x,y,z),c);
   const cylX=(k,x,y,z,r,w,c,n=10)=>k.add(new THREE.CylinderGeometry(r,r,w,n).rotateZ(Math.PI/2).translate(x,y,z),c);
   // solid with a side profile [[x,y]..] and width w; wt narrows it towards the top
@@ -13,7 +13,7 @@ export function makeRoadVehicles({THREE,Kit}){
 
   /* ---------- heavy vehicle parts ---------- */
   const wheel=(k,x,z,r=.5,w=.3,hub='#aeb4b9')=>{const s=Math.sign(z);cylZ(k,x,r,z,r,w,TY,14);cylZ(k,x,r,z+s*(w/2),r*.55,.05,hub,10);cylZ(k,x,r,z+s*(w/2+.03),r*.2,.06,'#6d747a',8);};
-  const steer=(k,x)=>{for(const z of[-1.06,1.06])wheel(k,x,z,.5,.3);k.box(x,.4,0,.14,.16,1.9,DK);};
+  const steer=(k,x)=>{for(const z of[-1.06,1.06])k.steer(x,z,1,0,()=>wheel(k,x,z,.5,.3));k.box(x,.4,0,.14,.16,1.9,DK);};
   const duals=(k,x)=>{for(const z of[-.93,.93])wheel(k,x,z,.5,.6,'#8d9499');k.box(x,.42,0,.16,.18,1.5,DK);};
   const plate=(k,x,y)=>k.box(x,y,0,.03,.13,.42,'#dfe8f2');
   const tank=(k,x,z,l)=>{cylX(k,x,.78,z,.31,l,CH,14);for(const d of[-l*.3,l*.3])cylX(k,x+d,.78,z,.325,.06,'#7b8389',14);};
@@ -70,7 +70,7 @@ export function makeRoadVehicles({THREE,Kit}){
       else k.beam([x,2.1,.8],[x+d*.5,2.7,-.7],.3,W).beam([x+d*.5,2.7,-.7],[x+d*2.9,1.95,.55],.24,W).beam([x,1.75,.4],[x+d*.4,2.45,-.4],.13,CH).beam([x+d*2.9,1.95,.55],[x+d*3.4,1.6,-.5],.18,W);}
     k.box(-3.6,.55,1.02,1.2,.5,.4,DK);V[load?'side':'sideUp']=k.geo();}
   /* Five-axle dog trailer: the second trailer of a 27.5 m road train, carrying one 20 ft container */
-  {const k=new Kit();rails(k,-3.25,3.2,[2.92,-2.92]);for(const x of[2.5,1.25])duals(k,x);for(const z of[-.93,.93])k.box(1.88,1.03,z,2.4,.05,.64,W);cylZ(k,1.88,1.06,0,.45,1,DK,12);tri(k,[-.75,-1.95,-3.05]);tail(k,-3.62);k.beam([3.1,.72,-.45],[4.75,.72,0],.12,W).beam([3.1,.72,.45],[4.75,.72,0],.12,W);V.dog=k.geo();}
+  {const k=new Kit();rails(k,-3.25,3.2,[2.92,-2.92]);k.steer(1.88,0,1,0,()=>{for(const x of[2.5,1.25])duals(k,x);for(const z of[-.93,.93])k.box(1.88,1.03,z,2.4,.05,.64,W);k.beam([3.1,.72,-.45],[4.75,.72,0],.12,W).beam([3.1,.72,.45],[4.75,.72,0],.12,W);});cylZ(k,1.88,1.06,0,.45,1,DK,12);tri(k,[-.75,-1.95,-3.05]);tail(k,-3.62);V.dog=k.geo();}
   /* Curtain-sided semi: tinted curtains, white bulkhead and roof edge */
   {const k=new Kit();k.box(-5.6,1.15,0,13.5,.16,2.5,'#6d747a').box(-5.6,1.5,0,13.3,2.6,2.48,W).box(1.12,1.31,0,.1,2.95,2.5,'#f1f3f3').box(-12.32,1.31,0,.1,2.95,2.5,'#dfe3e5').box(-5.6,4.1,0,13.5,.18,2.5,'#eceff0').box(-5.6,1.31,0,13.4,.2,2.49,'#3a4147');
     for(let x=-12;x<1;x+=.72)for(const z of[-1.25,1.25])k.box(x,1.24,z,.05,.62,.03,'#c5cacd');k.box(-12.39,1.35,0,.03,2.85,.05,DK);legs(k,-2.4);tri(k,[-8.2,-9.45,-10.7]);tail(k,-12.36);V.curtain=k.geo();}
@@ -82,14 +82,14 @@ export function makeRoadVehicles({THREE,Kit}){
     prism(k,[[2.2,.72],[3.82,.72],[3.92,1.05],[3.9,1.62],[3.62,2.5],[3.4,2.62],[2.2,2.62]],2.12,C,2.02);k.face([[3.93,1.66,-.98],[3.93,1.66,.98],[3.66,2.44,.94],[3.66,2.44,-.94]],GL);
     for(const s of[-1,1])k.box(3.2,1.62,s*1.02,.78,.66,.05,GL).box(3.94,.8,s*.8,.05,.2,.34,LT).box(3.9,1.75,s*1.2,.1,.5,.16,DK);
     k.box(3.93,1.08,0,.04,.34,1.4,'#2c3237').box(3.82,.36,0,.26,.36,2.14,'#e6e9ea');plate(k,3.97,.45);
-    for(const z of[-.93,.93])wheel(k,3,z,.44,.26);for(const x of six?[-1.7,-2.75]:[-2.1])for(const z of[-.82,.82])wheel(k,x,z,.44,.5,'#8d9499');for(const z of[-.85,.85])k.box(-3.72,.7,z,.05,.14,.3,RD);cylX(k,1.2,.62,.85,.25,.8,CH);return k;};
+    for(const z of[-.93,.93])k.steer(3,z,1,0,()=>wheel(k,3,z,.44,.26));for(const x of six?[-1.7,-2.75]:[-2.1])for(const z of[-.82,.82])wheel(k,x,z,.44,.5,'#8d9499');for(const z of[-.85,.85])k.box(-3.72,.7,z,.05,.14,.3,RD);cylX(k,1.2,.62,.85,.25,.8,CH);return k;};
   {const k=rig(new Kit(),false);k.box(-.95,.92,0,5.9,.12,2.24,'#5a6167').box(-.95,1.22,0,5.8,1.88,2.22,W).box(-.95,3.08,0,5.92,.14,2.24,'#eef1f1').box(1.98,1.04,0,.08,2.1,2.24,'#f3f5f5').box(-3.9,1.04,0,.08,2.1,2.24,'#dfe3e5').box(-.95,1.04,0,5.84,.18,2.23,'#3a4147');for(let x=-3.6;x<2;x+=.6)for(const z of[-1.12,1.12])k.box(x,.98,z,.05,.45,.03,'#c5cacd');V.rCurtain=scaled(k);}
   {const k=rig(new Kit(),true);prism(k,[[-3.75,1],[1.75,1],[1.75,2.3],[-3.9,2.05]],2.2,W);k.box(1.9,2.7,0,.95,.08,2.1,W).box(1.72,2.2,0,.08,.55,2.1,W);k.box(-1.2,2.02,0,5,.08,1.9,'#8a7a66');for(let x=-3.2;x<1.6;x+=.95)for(const z of[-1.1,1.1])k.box(x,1,z,.1,1.05,.1,W);V.rTipper=scaled(k);}
   {const k=rig(new Kit(),true);k.box(-1,.95,0,5.8,.14,1,'#3a4147').box(-1,1.12,0,5.6,1.75,2.2,W).box(-1,2.8,0,5.7,.14,2.26,W).box(-1,2.86,0,5.4,.03,2,'#4b4238');for(let x=-3.5;x<1.8;x+=.55)for(const z of[-1.12,1.12])k.box(x,1.15,z,.12,1.65,.1,W);k.beam([1.95,1.05,0],[1.95,2.3,0],.18,DK);V.rBin=scaled(k);}
   {const k=rig(new Kit(),true);k.box(-1.35,.95,0,5.1,.16,2.26,'#9b8a70').box(-1.35,.9,0,5.2,.1,2.3,'#7b8389').box(1.2,1.1,0,.08,1,2.2,'#7b8389').box(1.65,.8,0,.45,1.1,.9,'#c22a22').beam([1.65,1.9,0],[1.65,2.85,0],.32,'#c22a22').beam([1.65,2.85,.1],[-1.6,2.6,.1],.26,'#c22a22').box(-1.4,1.11,0,2.6,.75,1.7,W).box(-3.2,1.11,.2,.8,.5,1.2,'#b08d58');V.rCrane=scaled(k);}
 
   /* ---------- cars, utes and vans ---------- */
-  const cw=(k,x,z,r=.33)=>{const s=Math.sign(z);cylZ(k,x,r,z,r,.22,TY,10);cylZ(k,x,r,z+s*.1,r*.62,.05,'#b9bfc4',8);};
+  const cw=(k,x,z,r=.33)=>{const s=Math.sign(z);k.steer(x,z,x>0?1:0,0,()=>{cylZ(k,x,r,z,r,.22,TY,10);cylZ(k,x,r,z+s*.1,r*.62,.05,'#b9bfc4',8);});}; // front wheels steer
   // tapered glasshouse with a painted roof
   const house=(k,b,t,y0,y1,wb,wt)=>{const p=(x,y,z)=>[x,y,z],h=wb/2,g=wt/2;for(const s of[-1,1])k.face([p(b[0],y0,s*h),p(b[1],y0,s*h),p(t[1],y1,s*g),p(t[0],y1,s*g)],GL);
     k.face([p(b[1],y0,-h),p(b[1],y0,h),p(t[1],y1,g),p(t[1],y1,-g)],GL).face([p(b[0],y0,-h),p(b[0],y0,h),p(t[0],y1,g),p(t[0],y1,-g)],GL).box((t[0]+t[1])/2,y1-.01,0,t[1]-t[0]+.05,.05,wt+.03,W);
