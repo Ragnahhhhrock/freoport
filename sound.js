@@ -3,7 +3,8 @@
    - The ear sits part-way between the camera and what it looks at, so a sound is heard when the view is close to the thing making it.
    - KIND sets how loud each looping sound is, the distance at which it is at full level (ref) and where it has faded to nothing (max), in metres.
    - Each tick lists every engine in range and the loudest few get a voice. One-off sounds (clunks, horns) fire when the simulation changes state.
-   Off until the visitor presses the button, because browsers block sound before that; the choice is remembered. */
+   Off until the visitor presses the button, because browsers block sound before that; the choice is remembered.
+   - Phones: a tall narrow screen shows the port from much further off, so the ear goes by the width there, and the level is raised for small speakers. On iPhone the page asks for a 'playback' audio session, or the silent switch would mute it. */
 (function(){
 'use strict';
 const btn=document.getElementById('sfxBtn'),AC=window.AudioContext||window.webkitAudioContext;if(!btn)return;if(!AC){btn.hidden=true;return;}
@@ -12,17 +13,17 @@ const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 const KIND={shipIdle:[.55,60,520],shipRun:[.95,70,750],tug:[.7,40,420],ferry:[.7,45,480],launch:[.5,25,260],diesel:[.62,24,280],bus:[.6,24,280],straddle:[.5,26,280],petrol:[.2,12,110],tyre:[.42,16,200],loco:[.85,45,520],emu:[.5,32,380],wheels:[.8,36,430],crane:[.32,40,330],beep:[.05,22,200],bell:[.3,30,300],yard:[.75,190,1500],siren:[.07,45,520],prop:[.6,110,1700],heli:[.85,120,1900],drone:[.3,14,260]};
 const CAP={yard:3,siren:1,tyre:4,petrol:2,diesel:4,bus:3,straddle:3,crane:3,shipIdle:3,beep:1,tug:3,ferry:2};
-const HIT={bang:[1.7,75,1100],rods:[.45,40,420],gull:[.3,60,500],toot:[.6,45,560],clunk:[1.6,60,800],clank:[.55,42,420],hornBig:[1.5,170,2200],hornMid:[1.4,150,1900],hornFerry:[1.1,110,1300],hornTrain:[1.1,90,1000],hornFreight:[1.2,100,1200]};
+const HIT={bang:[1.7,75,1100],rods:[.45,40,420],cannon:[2.4,190,2600],gull:[.3,60,500],toot:[.6,45,560],clunk:[1.6,60,800],clank:[.55,42,420],hornBig:[1.5,170,2200],hornMid:[1.4,150,1900],hornFerry:[1.1,110,1300],hornTrain:[1.1,90,1000],hornFreight:[1.2,100,1200]};
 
 /* ---------- playing them ---------- */
-let ac=null,out=null,on=false,timer=0,last=0;const bufs={},voices=new Map(),seen=new Map(),ids=new WeakMap(),lastHit={};let idn=0;
+let ac=null,out=null,on=false,timer=0,last=0;const bufs={},voices=new Map(),seen=new Map(),ids=new WeakMap(),lastHit={};let idn=0,shots=null;
 const toBuf=x=>{const b=ac.createBuffer(1,x.length,SR);b.getChannelData(0).set(x);return b;};
 const MANY={clunk:7,clank:5,bang:4,rods:4,gull:4,toot:2};
 const pick=k=>bufs[k]&&bufs[k][Math.floor(R()*bufs[k].length)]; // undefined until the worker has made it
-function makeAll(){let w;try{w=new Worker('/sound-synth.js?v=3');}catch(e){return;}const Q=['yard','clunk','clank','shipIdle','diesel','straddle','crane','tyre','bus','bang'];for(const k of[...Object.keys(KIND),...Object.keys(HIT)])if(!Q.includes(k))Q.push(k);for(const k in MANY)for(let i=1;i<MANY[k];i++)Q.push(k);
+function makeAll(){let w;try{w=new Worker('/sound-synth.js?v=4');}catch(e){return;}const Q=['yard','clunk','clank','shipIdle','diesel','straddle','crane','tyre','bus','bang'];for(const k of[...Object.keys(KIND),...Object.keys(HIT)])if(!Q.includes(k))Q.push(k);for(const k in MANY)for(let i=1;i<MANY[k];i++)Q.push(k);
   let left=Q.length;w.onmessage=e=>{(bufs[e.data[0]]=bufs[e.data[0]]||[]).push(toBuf(e.data[1]));if(!--left){w.terminate();FP.ready=true;}};Q.forEach(k=>w.postMessage([k]));}
 const ear={x:0,y:0,h:0},rush={};
-function placeEar(){const zoom=cam.z*VW.S*Math.tan(16*Math.PI/180)*2,dist=innerHeight/zoom,k=dist*(three?.5:.25),cp=Math.cos(cam.pitch);ear.x=cam.x+VW.s*cp*k;ear.y=cam.y+VW.c*cp*k;ear.h=(three&&cam.hk?6+(cam.h-6)*cam.hk:6)+VW.sp*k;}
+function placeEar(){const zoom=cam.z*VW.S*Math.tan(16*Math.PI/180)*2,dist=Math.min(innerHeight,innerWidth*.625)/zoom,k=dist*(three?.5:.25),cp=Math.cos(cam.pitch);ear.x=cam.x+VW.s*cp*k;ear.y=cam.y+VW.c*cp*k;ear.h=(three&&cam.hk?6+(cam.h-6)*cam.hk:6)+VW.sp*k;}
 function hear(x,y,h,ref,max){const dx=x-ear.x,dy=y-ear.y,d=Math.hypot(dx,dy,h-ear.h);if(d>=max)return null;const f=1-(d/max)**2;return{g:Math.min(1,ref/d)*f*f,pan:cl((dx*VW.c-dy*VW.s)/Math.max(d,30),-1,1)*.8,lp:500+13000*Math.exp(-d/260)};}
 function chain(buf,loop){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),p=ac.createStereoPanner?ac.createStereoPanner():null;s.buffer=buf;s.loop=loop;f.type='lowpass';f.Q.value=.5;s.connect(f);f.connect(g);if(p){g.connect(p);p.connect(out);}else g.connect(out);s.onended=()=>{(p||g).disconnect();};return{s,f,g,p};}
 function hit(k,x,y,h,rate=1,gain=1){const now=ac.currentTime,horn=k[0]==='h',c=HIT[k],q=hear(x,y,h,c[1],c[2]),buf=pick(k);if(!q||!buf||q.g<.004||now-(lastHit[k]||-9)<(horn?1.5:.07))return;lastHit[k]=now;const v=chain(buf,false);v.s.playbackRate.value=rate;v.f.frequency.value=q.lp;v.g.gain.value=q.g*c[0]*gain;if(v.p)v.p.pan.value=q.pan;v.s.start();FP.log.push(k);if(FP.log.length>200)FP.log.shift();}
@@ -94,6 +95,9 @@ function tick(){
   cranes.forEach((c,i)=>{if(c.raise>.13&&c.raise<.95&&c.b.ship)put('u'+i,'siren',c.cx,QN-12,20,1,.94);}); // booms going up or down
   if(env.day>.3&&R()<.16*dt){const G=WILD.birds.filter(b=>b.sp==='gull'&&b.st!=='sit'&&Math.hypot(b.x-ear.x,b.y-ear.y,b.z-ear.h)<420);if(G.length){const b=G[Math.floor(R()*G.length)];hit('gull',b.x,b.y,b.z,.9+R()*.25);}} // the gulls on screen do the crying
 
+  // the Round House gun (3d/cannon.js): the boom arrives later the further away it is heard
+  if(window.CANNON&&CANNON.shots!==shots){if(shots!==null){const{x,y,h}=CANNON;setTimeout(()=>{if(on&&ac.state==='running')hit('cannon',x,y,h,.96+R()*.08);},Math.min(4000,Math.hypot(x-ear.x,y-ear.y)/343*1000));}shots=CANNON.shots;}
+
   // the loudest get the voices
   C.sort((a,b)=>b.g-a.g);const n={},keep=new Set();for(const q of C){if(keep.size>=VOICES)break;n[q.k]=(n[q.k]||0)+1;if(CAP[q.k]&&n[q.k]>CAP[q.k])continue;let v=voices.get(q.id);
     if(!v){const buf=pick(q.k);if(!buf)continue;v=chain(buf,true);v.g.gain.value=0;v.f.frequency.value=q.lp;v.s.playbackRate.value=q.rate;if(v.p)v.p.pan.value=q.pan;v.s.start(0,q.k==='bell'||q.k==='beep'||q.k==='siren'?0:R()*v.s.buffer.duration);voices.set(q.id,v);}
@@ -106,12 +110,17 @@ const HORN=[FREIGHT.XG[0],FREIGHT.XG[2],FREIGHT.XG[4],FREIGHT.XG[6],FREIGHT.XG[7
 /* ---------- the button ---------- */
 const FP=window.FPSFX={voices,log:[],ticks:0,bufs,ear,get rush(){return rush;},get on(){return on;},get ac(){return ac;},get out(){return out;}};
 function ui(){btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label','Turn port sounds '+(on?'off':'on'));btn.title='Port sounds '+(on?'on':'off')+' (N)';}
-function start(){if(!ac){ac=new AC();out=ac.createGain();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;out.connect(c);c.connect(ac.destination);makeAll();}
-  out.gain.cancelScheduledValues(ac.currentTime);out.gain.setTargetAtTime(.9,ac.currentTime,.25);if(ac.state!=='running')ac.resume().catch(()=>{});last=ac.currentTime;seen.clear();FP.ticks=0;clearInterval(timer);timer=setInterval(tick,90);}
-function set(v,save){on=v;if(v)start();else{clearInterval(timer);if(ac){out.gain.setTargetAtTime(0,ac.currentTime,.06);voices.forEach(q=>q.s.stop(ac.currentTime+.4));voices.clear();setTimeout(()=>{if(!on)ac.suspend();},450);}}ui();if(save)try{localStorage.setItem('fpSfx',v?'1':'0');}catch(e){}}
-btn.addEventListener('click',()=>set(!on,true));
+const LEVEL=coarse?1.5:.9;
+function session(t){try{if(navigator.audioSession)navigator.audioSession.type=t;}catch(e){}}
+const stuck=()=>on&&ac&&ac.state!=='running'; // the browser refused, or a call or the lock screen interrupted it
+function wake(){if(ac.state!=='running')ac.resume().then(()=>{last=ac.currentTime;}).catch(()=>{});}
+function start(){session('playback');if(!ac){ac=new AC();out=ac.createGain();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;out.connect(c);c.connect(ac.destination);makeAll();}
+  out.gain.cancelScheduledValues(ac.currentTime);out.gain.setTargetAtTime(LEVEL,ac.currentTime,.25);wake();last=ac.currentTime;seen.clear();FP.ticks=0;clearInterval(timer);timer=setInterval(tick,90);}
+function set(v,save){on=v;if(v)start();else{clearInterval(timer);if(ac){out.gain.setTargetAtTime(0,ac.currentTime,.06);voices.forEach(q=>q.s.stop(ac.currentTime+.4));voices.clear();setTimeout(()=>{if(!on){ac.suspend();session('auto');}},450);}}ui();if(save)try{localStorage.setItem('fpSfx',v?'1':'0');}catch(e){}}
+btn.addEventListener('click',()=>{if(stuck())wake();else set(!on,true);});
+for(const k of['pointerup','touchend','click','keyup'])addEventListener(k,e=>{if(stuck()&&!document.hidden&&!btn.contains(e.target))wake();},true); // a drag does not count as permission on a phone, so keep trying until a tap does
 addEventListener('keydown',e=>{if((e.key!=='n'&&e.key!=='N')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;set(!on,true);});
-document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;if(document.hidden)ac.suspend();else ac.resume().then(()=>{last=ac.currentTime;}).catch(()=>{});});
+document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;if(document.hidden)ac.suspend();else wake();});
 // someone who left the sounds on gets them back at their first tap, click or key, which is as early as a browser allows
 let was=false;try{was=localStorage.getItem('fpSfx')==='1';}catch(e){}
 if(was){const ev=['pointerup','keyup'],go=e=>{ev.forEach(k=>removeEventListener(k,go,true));if(on||btn.contains(e.target)||(e.key||'').toLowerCase()==='n')return;set(true);};ev.forEach(k=>addEventListener(k,go,true));}

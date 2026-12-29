@@ -67,8 +67,8 @@ export function makeWildlife({THREE,K,GY,scene,small,lift}){
     // birds further than about a kilometre and a half are under a pixel
     for(const k in flock){flock[k].na=flock[k].nr=0;}
     for(const b of WILD.birds){if(b.z<-2.35||WILD.gone(b))continue;const q=flock[b.sp];const D=Math.hypot(b.x-cam.position.x,b.y-cam.position.z,b.z-cam.position.y);if(D>1900)continue;const e=E[b.sp]*Math.max(1,Math.min(b.st==='sit'?1.5:2.3,D/90)); // far-off birds are drawn larger, or they would be lost
-      if(b.st==='sit'){O.position.set(b.x,GY+b.z-(b.seat[3]?SPEC[b.sp].b*(b.sp==='pel'?1.1:1.9)*e:0),b.y);O.rotation.set(0,-b.a,0);O.scale.setScalar(e);O.updateMatrix();q.r.setMatrixAt(q.nr++,O.matrix);}
-      else{const s=Math.sin(b.ph),amp=b.beat*(b.sp==='pel'?.42:.62);O.position.set(b.x,GY+b.z-s*.05*b.beat*e,b.y);O.rotation.set(b.bank,-b.a,b.pitch);O.scale.setScalar(e);O.updateMatrix();q.a.setMatrixAt(q.na,O.matrix);const dive=b.st==='dive';q.f.setXY(q.na++,dive?.9:.1+s*amp,dive?.5:-.14+.45*Math.sin(b.ph-.9)*amp);}}
+      if(b.st==='sit'){O.position.set(b.x,GY+LIFT(b.x,b.y)+b.z-(b.seat[3]?SPEC[b.sp].b*(b.sp==='pel'?1.1:1.9)*e:0),b.y);O.rotation.set(0,-b.a,0);O.scale.setScalar(e);O.updateMatrix();q.r.setMatrixAt(q.nr++,O.matrix);}
+      else{const s=Math.sin(b.ph),amp=b.beat*(b.sp==='pel'?.42:.62);O.position.set(b.x,GY+LIFT(b.x,b.y)+b.z-s*.05*b.beat*e,b.y);O.rotation.set(b.bank,-b.a,b.pitch);O.scale.setScalar(e);O.updateMatrix();q.a.setMatrixAt(q.na,O.matrix);const dive=b.st==='dive';q.f.setXY(q.na++,dive?.9:.1+s*amp,dive?.5:-.14+.45*Math.sin(b.ph-.9)*amp);}}
     for(const k in flock){const q=flock[k];q.a.count=q.na;q.r.count=q.nr;q.a.instanceMatrix.needsUpdate=q.r.instanceMatrix.needsUpdate=q.f.needsUpdate=true;}
     for(const a of WILD.animals){let g=live.get(a);if(!g)live.set(a,g=body(a));const e=SC[a.k]*a.sc,deep={whale:8*a.sc,ray:3}[a.k]||3.4;
       if(g.m){g.m.visible=a.land||a.z>-(a.k==='whale'?8:1.6)*a.sc;g.m.position.set(a.x,(a.land?GY:lift?lift(a.x,a.y):0)+a.z,a.y);g.m.rotation.set(a.r,-a.a+(a.land?.12*Math.sin(t*.23+a.ph):0),a.p+(a.land?.03*Math.sin(t*.9+a.ph):0));g.m.scale.setScalar(e);}

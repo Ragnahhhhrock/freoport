@@ -49,9 +49,11 @@ function makeCyclists(){
     v.limAt=()=>v.top;const s=fill||Math.random()<.5?rnd(1.5,o.L-20):1.5;if(o.H.some(h=>h[0]<s+6&&h[1]>s-4))return;
     v.v=v.top*.6;const p=LV.at(v,s);v.px=p[0];v.py=p[1];if(!fill&&rtSeen(v)&&s>2)return; // nobody appears half way along a road in view
     if(!LV.start(v,s))return;LV.go(v,0,0);rtPlace(v);if(fill)v.g=1;V.push(v);}
+  // slow down and stop for anyone getting on or off a bus who is on the road ahead
+  const kerb=v=>{let t=99;if(typeof BUSPAX==='undefined')return t;const c=Math.cos(v.ang),n=Math.sin(v.ang);for(const p of BUSPAX.L){if(p.st==='wait'||p.st==='in'||p.st==='step')continue;const dx=p.x-v.px,dy=p.y-v.py,u=dx*c+dy*n;if(u<-.3||u>16||Math.abs(dy*c-dx*n)>1.3)continue;t=Math.min(t,Math.sqrt(2*2.5*Math.max(0,u-2.4)));}return t;};
   function update(dt){dt=Math.min(dt,.25);const n=want(),rush=rtRush>0;timer-=dt;if(V.length<n&&(rush||timer<=0)){timer=.25;for(let i=0;i<(rush||V.length<n*.7?4:1);i++)spawn(rush||V.length<n*.7);}
     for(const v of V){if(v.out){v.g-=dt*1.6;if(v.g<=0)v.dead=true;}else v.g=Math.min(1,v.g+dt*1.6);
-      const s=v.s,e=LV.go(v,dt,v.out?0:v.top);rtPlace(v);const d=v.s-s;v.mv=dt>0?d/dt:0;v.ph=(v.ph+d*(v.m==='race'?.95:1.25))%6.28318;
+      const s=v.s,e=LV.go(v,dt,v.out?0:Math.min(v.top,kerb(v)));rtPlace(v);const d=v.s-s;v.mv=dt>0?d/dt:0;v.ph=(v.ph+d*(v.m==='race'?.95:1.25))%6.28318;
       if(e||v.s>v.end-.6)v.out=true;const seen=rtSeen(v);
       if(v.wait>(seen?90:45)&&!LV.atBooms(v)||v.wait>6&&rtStuck(v)||V.length>n*1.15+1&&(rush||!seen)&&Math.random()<dt)v.out=true;}
     for(let i=V.length-1;i>=0;i--)if(V[i].dead){LV.free(V[i]);V.splice(i,1);}}
