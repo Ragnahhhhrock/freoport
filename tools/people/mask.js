@@ -5,7 +5,7 @@ const open=async(pg='/',vp={width:1300,height:800},opt={})=>{const srv=http.crea
 r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(f.endsWith('people-data.js')?/* the café tables come out of this, so leave them out of it */fs.readFileSync(f,'utf8').replace(/"t":\[\[.*?\]\]/,'"t":[]'):fs.readFileSync(f));}).listen(0);
 const port=srv.address().port;const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const p=await b.newPage({viewport:vp,...opt});p.setDefaultTimeout(200000);p.on('pageerror',e=>console.error('PAGEERR',e.message,(e.stack||'').slice(0,300)));p.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED/.test(m.text()))console.error('ERR',m.text());});
-await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.goto('http://localhost:'+port+pg);
+await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.goto('http://localhost:'+port+pg+(pg==='/'?'?detail=high':''));
 if(pg==='/')await p.waitForFunction(()=>window.R3D&&!document.getElementById('load3d'),null,{timeout:200000});
 return{p,close:async()=>{await b.close();srv.close();}};};
 (async()=>{const o=await open('/',{width:400,height:300});const{p}=o;

@@ -1009,3 +1009,32 @@ Looked at only; none of these photographs are copied into this repository or sho
 - Patrick Terminals, BEV Terminal Trucks at Fremantle Port, Infrastructure Design Report, June 2026: https://arena.gov.au/knowledge-bank/patrick-terminals-bev-terminal-trucks-at-fremantle-port-infrastructure-design-report/
 - "Port Traffic WA, Australia; Oct26", Transport Australia, sampled at a few points: https://www.youtube.com/watch?v=ho4tNFDRPl8
 - Estimated: which aisles are paired, direction of each, where trucks stand. Not modelled: the short reverse into a loading lane used at some terminals
+
+## Port lights and container yards (29 Dec 2026)
+- Positions, shadows and box colours: Esri World Imagery, Vantor WV02, 6 December 2025, 0.5 m. Sampled, not stored or shown.
+- Mast shapes and heights: Google Street View, Rudderham Drive (May 2026), Port Beach Road (May 2026) and the port road beside Rudderham Drive (Oct 2020). Looked at, not stored or shown.
+- Lease and yard outlines: OpenStreetMap contributors, ODbL.
+
+## Monument Hill Memorial Reserve (3d/monument.js)
+
+Photographs viewed on Wikimedia Commons, 29 Dec 2026, not stored:
+- [Monument hill fremantle.jpg](https://commons.wikimedia.org/wiki/File:Monument_hill_fremantle.jpg) and [Monument hill Gnangarra (15 of 71).jpg](https://commons.wikimedia.org/wiki/File:Monument_hill_Gnangarra_%2815_of_71%29.jpg), Gnangarra, CC BY 2.5 au: the torpedo, its straps, plinth and parapet, and the crown of the pillar
+- [Fremantle War Memorial (front).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_War_Memorial_%28front%29.jpg), PascalSubtil, CC BY 2.0
+- Fremantle War Memorial site.jpg; Fremantle War Memorial and Monument Hill.jpg; Fremantle War Memorial obelisk, March 2021 01 to 04 and April 2021 01 to 03; seen from the south, March 2021 01 and 02; View of Fremantle from the Fremantle War Memorial, March 2021 02; Monument Hill - panoramio (1).jpg; Periscope memorial 2025-06-11.jpg
+
+Other sources:
+- Sizes, stone, reliefs, wreaths, gates and planting: Register of Heritage Places, Monument Hill & War Memorials, place 3956, https://inherit.dplh.wa.gov.au/Admin/api/file/7bc5180f-4e0b-4e9a-3718-d09d83e9eddc
+- Plan, paths and palms: OpenStreetMap API, read 29 Dec 2026 (ODbL). Podium, torpedo, periscope paving and groves checked against Esri World Imagery
+- Torpedo size: US Mark 14 as published on Wikipedia, 6.25 m by 533 mm. The type is assumed
+- Estimated: heights of the piers, rail, plinths and periscope; tree sizes; pines and groves placed by eye. Plates carry no real wording except the one on the west face. Which square memorial beside the drive is which was not confirmed
+
+## Trees and foliage (3d/trees.js, tools/trees)
+
+- Mapped trees, tree rows, parks and scrub: OpenStreetMap API, read 29 Dec 2026 (ODbL)
+- Other crowns: measured from Esri World Imagery, level 18; the pictures are not stored
+- Heights: canopy height maps by Meta and the World Resources Institute, versions 1 and 2 (AWS open data, dataforgood-fb-data/forests)
+- Street tree species list: City of Fremantle, https://www.fremantle.wa.gov.au/?p=12482
+- Esplanade Reserve pines (about 100, first planted 1908): inHerit place 20630; Norfolk Street pines: inHerit place 21385
+- Proclamation Tree, Moreton Bay fig: inHerit, corner of Adelaide and Parry Streets
+- Register of Significant Trees, City of Fremantle Local Planning Policy 2.23, March 2025
+- Look of each kind and kinds by street: Google Street View, 2018 to 2026, viewed only, not stored

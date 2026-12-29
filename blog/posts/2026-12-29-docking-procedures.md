@@ -1,7 +1,7 @@
 ---
 title: Ships now dock the way Fremantle's pilots do it
 date: 2026-12-29
-time: 21:45
+time: 22:57
 type: feature
 category: Port Operations
 summary: A pilot climbs aboard in Gage Roads, tugs make fast before the moles, and the crews pass the lines by hand. Tug positions follow published Fremantle procedures.
@@ -29,7 +29,9 @@ Tugs waited inside the harbour and one led each ship in by the bow. The pilot bo
 
 ## Passing the lines
 
-Four crew stand in a row at each line, and two deckhands work the tug's foredeck. A light heaving line goes across first, then a heavier messenger is hauled in hand over hand, then the yellow towline comes up and goes on to the bitts. The red markers show the rope moving. The same teams handle the blue mooring lines at the wharf.
+The new [towlines](/blog/tugs-now-pass-and-drop-their-towlines-the-way-real-crews-do/) now have a full team behind them. Four crew stand in a row inside each lead and haul the blue messenger in, hand to hand, until the towline comes aboard. Small red markers show the rope moving through their hands. They pay it back out the same way when the tug lets go.
+
+Tugs now also make fast at the centre of the stern, with their own chock and bitts there. The same teams handle the mooring lines, which are new too: head, stern and spring lines run to the wharf one after another when a ship berths, and come back aboard before she sails.
 
 ![Crew haul the tug's line aboard, hand to hand](/blog/img/docking-procedures/passing-the-line.mp4)
 

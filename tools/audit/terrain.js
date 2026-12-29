@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 (async()=>{const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}
   r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
  const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:640,height:360}});p.on('pageerror',e=>console.log('PAGEERR',e.message));
- await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;});await p.goto('http://localhost:'+srv.address().port+'/');await p.waitForFunction(()=>window.R3D&&window.DIRECTOR,null,{timeout:180000,polling:500});await p.waitForTimeout(2000);
+ await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;});await p.goto('http://localhost:'+srv.address().port+'/?detail=high');await p.waitForFunction(()=>window.R3D&&window.DIRECTOR,null,{timeout:180000,polling:500});await p.waitForTimeout(2000);
  console.log(JSON.stringify(await p.evaluate(secs=>{const GY=2.2,scene=R3D.scene;timeMode='manual';manualHour=16.5;
   // the ground as drawn: every upward-facing triangle of the ground sheets, in 15 m bins
   const sheets=scene.children.filter(m=>m.isMesh&&!m.isInstancedMesh&&m.receiveShadow&&m.geometry.attributes.uv&&m.matrixAutoUpdate&&m.renderOrder<=7&&(m.renderOrder>0||Array.isArray(m.material))),bins=new Map();let tris=0;
@@ -20,5 +20,6 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
   const ends=BRG.filter(b=>b.g===STIR).flatMap(b=>[-1,b.L+1].map(u=>{const x=b.g.S[0]+b.ex*u,z=b.g.S[1]+b.ey*u;return +(GY+b.top(Math.max(0,Math.min(b.L,u)),b.L)-ground(x,z)).toFixed(2);}));
   // fixed copies: trees, poles, signs, stops
   scene.children.forEach(m=>{if(!m.isInstancedMesh||m.name!=='busstops')return;const a=m.instanceMatrix.array;for(let i=0;i<m.count;i++)test('bus stop',a[i*16+12],a[i*16+13],a[i*16+14],-.3,.4);});
+  R3D.trees.list.flat().forEach((t,i)=>{if(i%6===0&&t.h>3)test('tree',t.x,t.y,t.z,-.45,.45);});
   LIGHTS.forEach(l=>{if(l[2]==='bridge')return;test('street light',l[0],GY+LIFT(l[0],l[1])+.1,l[1],-.3,.4);});
   return{bad,seen,worst,vehiclesUphill:up,stirlingEnds:ends,groundTriangles:tris,sheets:sheets.length};},+(process.argv[2]||240))));await b.close();srv.close();})().catch(e=>{console.error(e);process.exit(1);});

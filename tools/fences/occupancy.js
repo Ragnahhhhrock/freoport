@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'../..');
 (async()=>{const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage();await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;});p.on('pageerror',e=>console.error(e.message));
-await p.goto('http://localhost:'+srv.address().port+'/');await p.waitForTimeout(2500);const t0=Date.now();const S=new Set();
+await p.goto('http://localhost:'+srv.address().port+'/?detail=high');await p.waitForTimeout(2500);const t0=Date.now();const S=new Set();
 await p.evaluate(()=>{const S=window.OCC=new Set();for(let x=16;x<=72;x++)for(let y=TL-18;y<=TL+18;y++)S.add(x+","+Math.round(y));}); // the yard trucks' turning area
 for(const h of [8,16.5]){const n=await p.evaluate(h=>{const S=window.OCC=window.OCC||new Set();timeMode='manual';manualHour=h;simSpeed=4;
  const add=(x,y,a,l,w)=>{if(x<-800||x>1950||y<-1000||y>620)return;for(let u=-l/2;u<=l/2;u+=1)for(let v=-w/2;v<=w/2+.01;v+=.6)S.add(Math.round(x+Math.cos(a)*u-Math.sin(a)*v)+','+Math.round(y+Math.sin(a)*u+Math.cos(a)*v));};
@@ -14,4 +14,4 @@ for(const h of [8,16.5]){const n=await p.evaluate(h=>{const S=window.OCC=window.
   if(i%12==0&&typeof BUSPAX!=='undefined')BUSPAX.L.forEach(q=>add(q.x,q.y,0,1,1));
   if(i%60==0)PEOPLE.L.forEach(g=>g.mem.forEach((m,k)=>{const q=PEOPLE.member(g,k);add(q[0],q[1],0,1,1);}));}
  return[i*.05,S.size];},h);console.log(h,n);}
-fs.writeFileSync(process.argv[2]||'occ.json',JSON.stringify(await p.evaluate(()=>({occ:[...OCC],blocks:blocks.map(b=>[b.x,b.y,b.w,b.h]),rail:FREIGHT.R.p?FREIGHT.R.p.map(q=>[q[0],q[1]]):[],parked:xSlots.concat(lotSlots).filter(q=>q.x>-800&&q.x<1950&&q.y<620).map(q=>[q.x+4,q.y+2]),poles:poles.map(p=>[p.x,p.y]),road:LAYERS.road.map(o=>[o.c,o.nw||RWID[o.c],o.f])}))));await b.close();srv.close();})();
+fs.writeFileSync(process.argv[2]||'occ.json',JSON.stringify(await p.evaluate(()=>({occ:[...OCC],blocks:blocks.map(b=>[b.x,b.y,b.w,b.h]),way:[...Array(1361*280).keys()].map(i=>[i%1361,(i/1361|0)-360]).filter(q=>truckWay(q[0],q[1])),rail:FREIGHT.R.p?FREIGHT.R.p.map(q=>[q[0],q[1]]):[],parked:xSlots.concat(lotSlots).filter(q=>q.x>-800&&q.x<1950&&q.y<620).map(q=>[q.x+4,q.y+2]),poles:poles.map(p=>[p.x,p.y]),road:LAYERS.road.map(o=>[o.c,o.nw||RWID[o.c],o.f])}))));await b.close();srv.close();})();

@@ -3,7 +3,8 @@
    - The ear sits part-way between the camera and what it looks at, so a sound is heard when the view is close to the thing making it.
    - KIND sets how loud each looping sound is, the distance at which it is at full level (ref) and where it has faded to nothing (max), in metres.
    - Each tick lists every engine in range and the loudest few get a voice. One-off sounds (clunks, horns) fire when the simulation changes state.
-   Off until the visitor presses the button, because browsers block sound before that; the choice is remembered. */
+   Off until the visitor presses the button, because browsers block sound before that; the choice is remembered.
+   - Phones: a tall narrow screen shows the port from much further off, so the ear goes by the width there, and the level is raised for small speakers. On iPhone the page asks for a 'playback' audio session, or the silent switch would mute it. */
 (function(){
 'use strict';
 const btn=document.getElementById('sfxBtn'),AC=window.AudioContext||window.webkitAudioContext;if(!btn)return;if(!AC){btn.hidden=true;return;}
@@ -22,7 +23,7 @@ const pick=k=>bufs[k]&&bufs[k][Math.floor(R()*bufs[k].length)]; // undefined unt
 function makeAll(){let w;try{w=new Worker('/sound-synth.js?v=4');}catch(e){return;}const Q=['yard','clunk','clank','shipIdle','diesel','straddle','crane','tyre','bus','bang'];for(const k of[...Object.keys(KIND),...Object.keys(HIT)])if(!Q.includes(k))Q.push(k);for(const k in MANY)for(let i=1;i<MANY[k];i++)Q.push(k);
   let left=Q.length;w.onmessage=e=>{(bufs[e.data[0]]=bufs[e.data[0]]||[]).push(toBuf(e.data[1]));if(!--left){w.terminate();FP.ready=true;}};Q.forEach(k=>w.postMessage([k]));}
 const ear={x:0,y:0,h:0},rush={};
-function placeEar(){const zoom=cam.z*VW.S*Math.tan(16*Math.PI/180)*2,dist=innerHeight/zoom,k=dist*(three?.5:.25),cp=Math.cos(cam.pitch);ear.x=cam.x+VW.s*cp*k;ear.y=cam.y+VW.c*cp*k;ear.h=(three&&cam.hk?6+(cam.h-6)*cam.hk:6)+VW.sp*k;}
+function placeEar(){const zoom=cam.z*VW.S*Math.tan(16*Math.PI/180)*2,dist=Math.min(innerHeight,innerWidth*.625)/zoom,k=dist*(three?.5:.25),cp=Math.cos(cam.pitch);ear.x=cam.x+VW.s*cp*k;ear.y=cam.y+VW.c*cp*k;ear.h=(three&&cam.hk?6+(cam.h-6)*cam.hk:6)+VW.sp*k;}
 function hear(x,y,h,ref,max){const dx=x-ear.x,dy=y-ear.y,d=Math.hypot(dx,dy,h-ear.h);if(d>=max)return null;const f=1-(d/max)**2;return{g:Math.min(1,ref/d)*f*f,pan:cl((dx*VW.c-dy*VW.s)/Math.max(d,30),-1,1)*.8,lp:500+13000*Math.exp(-d/260)};}
 function chain(buf,loop){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),p=ac.createStereoPanner?ac.createStereoPanner():null;s.buffer=buf;s.loop=loop;f.type='lowpass';f.Q.value=.5;s.connect(f);f.connect(g);if(p){g.connect(p);p.connect(out);}else g.connect(out);s.onended=()=>{(p||g).disconnect();};return{s,f,g,p};}
 function hit(k,x,y,h,rate=1,gain=1){const now=ac.currentTime,horn=k[0]==='h',c=HIT[k],q=hear(x,y,h,c[1],c[2]),buf=pick(k);if(!q||!buf||q.g<.004||now-(lastHit[k]||-9)<(horn?1.5:.07))return;lastHit[k]=now;const v=chain(buf,false);v.s.playbackRate.value=rate;v.f.frequency.value=q.lp;v.g.gain.value=q.g*c[0]*gain;if(v.p)v.p.pan.value=q.pan;v.s.start();FP.log.push(k);if(FP.log.length>200)FP.log.shift();}
@@ -109,12 +110,17 @@ const HORN=[FREIGHT.XG[0],FREIGHT.XG[2],FREIGHT.XG[4],FREIGHT.XG[6],FREIGHT.XG[7
 /* ---------- the button ---------- */
 const FP=window.FPSFX={voices,log:[],ticks:0,bufs,ear,get rush(){return rush;},get on(){return on;},get ac(){return ac;},get out(){return out;}};
 function ui(){btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label','Turn port sounds '+(on?'off':'on'));btn.title='Port sounds '+(on?'on':'off')+' (N)';}
-function start(){if(!ac){ac=new AC();out=ac.createGain();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;out.connect(c);c.connect(ac.destination);makeAll();}
-  out.gain.cancelScheduledValues(ac.currentTime);out.gain.setTargetAtTime(.9,ac.currentTime,.25);if(ac.state!=='running')ac.resume().catch(()=>{});last=ac.currentTime;seen.clear();FP.ticks=0;clearInterval(timer);timer=setInterval(tick,90);}
-function set(v,save){on=v;if(v)start();else{clearInterval(timer);if(ac){out.gain.setTargetAtTime(0,ac.currentTime,.06);voices.forEach(q=>q.s.stop(ac.currentTime+.4));voices.clear();setTimeout(()=>{if(!on)ac.suspend();},450);}}ui();if(save)try{localStorage.setItem('fpSfx',v?'1':'0');}catch(e){}}
-btn.addEventListener('click',()=>set(!on,true));
+const LEVEL=coarse?1.5:.9;
+function session(t){try{if(navigator.audioSession)navigator.audioSession.type=t;}catch(e){}}
+const stuck=()=>on&&ac&&ac.state!=='running'; // the browser refused, or a call or the lock screen interrupted it
+function wake(){if(ac.state!=='running')ac.resume().then(()=>{last=ac.currentTime;}).catch(()=>{});}
+function start(){session('playback');if(!ac){ac=new AC();out=ac.createGain();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;out.connect(c);c.connect(ac.destination);makeAll();}
+  out.gain.cancelScheduledValues(ac.currentTime);out.gain.setTargetAtTime(LEVEL,ac.currentTime,.25);wake();last=ac.currentTime;seen.clear();FP.ticks=0;clearInterval(timer);timer=setInterval(tick,90);}
+function set(v,save){on=v;if(v)start();else{clearInterval(timer);if(ac){out.gain.setTargetAtTime(0,ac.currentTime,.06);voices.forEach(q=>q.s.stop(ac.currentTime+.4));voices.clear();setTimeout(()=>{if(!on){ac.suspend();session('auto');}},450);}}ui();if(save)try{localStorage.setItem('fpSfx',v?'1':'0');}catch(e){}}
+btn.addEventListener('click',()=>{if(stuck())wake();else set(!on,true);});
+for(const k of['pointerup','touchend','click','keyup'])addEventListener(k,e=>{if(stuck()&&!document.hidden&&!btn.contains(e.target))wake();},true); // a drag does not count as permission on a phone, so keep trying until a tap does
 addEventListener('keydown',e=>{if((e.key!=='n'&&e.key!=='N')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;set(!on,true);});
-document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;if(document.hidden)ac.suspend();else ac.resume().then(()=>{last=ac.currentTime;}).catch(()=>{});});
+document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;if(document.hidden)ac.suspend();else wake();});
 // someone who left the sounds on gets them back at their first tap, click or key, which is as early as a browser allows
 let was=false;try{was=localStorage.getItem('fpSfx')==='1';}catch(e){}
 if(was){const ev=['pointerup','keyup'],go=e=>{ev.forEach(k=>removeEventListener(k,go,true));if(on||btn.contains(e.target)||(e.key||'').toLowerCase()==='n')return;set(true);};ev.forEach(k=>addEventListener(k,go,true));}

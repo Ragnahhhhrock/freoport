@@ -37,10 +37,10 @@ Header + nav, post card (16:9 screenshot at left, stacked above the text on phon
 - Always say when the figure is a sample or a preset. "The Doctor is in" shows only for a live, dry, 20 to 39 km/h wind from the south to west between 11:00 and 20:00.
 
 ### Latest update
-`#news` on the model: a small panel under the wind readout with a phosphor mono label and the newest post's title, linked to the post. Hidden on screens under 480px tall, where there is no room.
+`#news` on the model: a small panel under the wind readout with the newest post's card thumbnail, a phosphor mono label and the post's title, linked to the post. The picture runs across the top of the panel on screens at least 761px tall and 601px wide, and sits beside the title on smaller ones; beside the visit counter it is left out under 375px wide. `tools/build-blog.js` writes the block. Hidden on screens under 480px tall, where there is no room.
 
 ### Phone view
-On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and 30 Products icons, and a short footer show. Controls reveals the time slider, sound, Blog, About, wind, latest update and the camera player. Every menu section starts closed. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
+On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the sound and radio buttons, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and 30 Products icons, and a short footer show. Controls reveals the time slider, Blog, wind, latest update and the camera player. Every menu section starts closed. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
 
 ### View menus
 `#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle), always on show, phones included. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS` and `TOWN` in `3d/director.js`; do not add loose view buttons to the row.
@@ -49,6 +49,8 @@ On phones (600px wide or less, or a touch screen 480px tall or less) the model s
 
 ### Loading screen
 `#ldName` above the loading bar types out "freo port" one letter at a time, led by the phosphor underscore, which then blinks until the port is ready. Letters and timings are in `typed` in `tools/3d/build.js`. Only opacity is animated, so it stays smooth while the page is busy. With reduced motion the name is simply there.
+
+On a first visit `#ldAsk` shows under the name before the bar: the detail slider (three stops, level name in phosphor, one line saying what it includes) and a "Load the port" button. The choice is kept in the browser, so later visits go straight to the bar. The same slider (`.dtR`, `.dt`) is under Detail in the menu.
 
 ### Visit counter
 `#visits` on the home page (`3d/visits.js`): standard panel, phosphor JetBrains Mono digits on `--fp-bg` tiles, below the wind readout. It slides in and the digits roll once, after the port has loaded; no roll with reduced motion. Label it "visits", not "visitors": the count is per browser session. It never takes clicks. On the home page the Latest update panel moves below it (beside it on phones). In the tidy phone view it shows for about 8 seconds on page load, then clears; Controls brings it back.

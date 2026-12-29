@@ -3,7 +3,7 @@
    Ferries fill and empty with the boarding in ferryfolk.js. A cruise ship's passengers walk out of the Passenger Terminal and along its gangway; she does not sail until the gangway is clear (s.folk, read in map/index.html).
    Numbers of crew and passengers, and what they do, are estimates. */
 import {makeWalkers} from './walkers.js?v=1';
-import {stations,TUGLINE,pilotAt} from './linework.js?v=1';
+import {stations,pilotAt} from './linework.js?v=1';
 export const GANG={x:676,up:6,shed:360.6,edge:351.6}; // cruise gangway: model x, height above the wharf, and the fixed part from the terminal to just short of the wharf edge
 export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
   const {walker,step,at,phase}=makeWalkers(),CAP=small?260:760,C=crowd(CAP),was=new Array(CAP).fill(null),P=new THREE.Vector3(),PI=Math.PI,q=[0,0,0],R=Math.random,share=small?.5:1;
@@ -13,7 +13,7 @@ export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
 
   const hands=s=>s.state==='arrive'||s.call||s.state==='depart'&&s.x>-1300||s.state==='work'&&s.moor<1;
   // is the line at this lead moving through their hands?
-  function hauling(s,id){const L=s.tugs||[],g=s.berth.side==='N'?1:-1;if((id==='moor'||id===(g>0?'fwd1':'fwd-1'))&&s.state==='work'&&s.moor>0&&s.moor<1)return true;return L.some(t=>t.lk&&t.lk.p<1&&(!t.lk.up||t.lk.p>.22)&&(t.role==='stern'?id==='aft':id===(t.lk.v>0?'fwd1':'fwd-1')));}
+  function hauling(s,id){const L=s.tugs||[],g=s.berth.side==='N'?1:-1;if((id==='moor'||id===(g>0?'fwd1':'fwd-1'))&&s.state==='work'&&s.moor>0&&s.moor<1)return true;return L.some(t=>t.ln&&(t.ln.st==='heave'||t.ln.st==='haul'||t.ln.st==='lower')&&id===(t.side===0?'aft':t.side>0?'fwd1':'fwd-1'));}
   /* ---------- crew: [doorway, then the places they go] for each type of ship ---------- */
   function shipCrew(s){const kind=s.kind||s.d.kind,L=s.len,W=s.wid,L0=-L/2,A=[],w=wharf(s),mine=!s.d||!s.berth,add=(k,p,o)=>A.push(walker(k,p,o));
     const F=kind==='gen'||kind==='bulk'||kind==='veh'?.8:.74,H={cont:11.5,veh:13.5,cruise:10.5,bulk:9}[kind]||9.5,sh={cont:2.8,veh:2.4,cruise:3.2}[kind]||2.2;
@@ -73,10 +73,9 @@ export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
     const x=(cat?-.398:-.413)*L,y=cat?H:H-.1,z=W/2-1;for(const g of[-1,1])A.push(walker('crew',[[x,y,g*.5],[x,y,g*z]],{lo:0,face:g*PI/2,when:1,rest:[8,30]}));
     return A;}
 
-  /* ---------- tugs and the pilot boat ---------- */
+  /* ---------- tugs and the pilot boat (the tug's deckhand works the towline: towlines.js) ---------- */
   function tugCrew(){const y=x=>3.48+((x+14.5)/29>.78?1.8*(((x+14.5)/29-.78)/.22)**2:0),r=a=>a.map(([x,z])=>[x,y(x),z]);
-    return[walker('port',r([[-6.8,.4],[-7.9,.8],[-7.9,4.25],[7,4.3],[7.7,1.5]]),{lo:1}),walker('port',r([[-6.8,-.4],[-7.9,-.8],[-7.9,-4.25],[7,-4.3],[7.7,-1.5]]),{lo:1}),
-      ...TUGLINE.men.map(([x,,z],i)=>{const w=walker('port',r([[-6.8,.4],[-7.9,.8],[-7.9,4.25],[6.6,4.25],...(i?[]:[[9.6,3.5]]),[x,z]]),{lo:i?4:5,face:-PI/2,rest:[60,90],when:t=>!(t.ph==='home'||t.ph==='back'||t.ph==='push'||t.fast&&t.ph==='tow'||t.ph==='escort'&&t.x>-700)});w.haul=t=>t.lk&&t.lk.p<1&&(!t.lk.up||t.lk.p>.22);w.nth=i;return w;})];}
+    return[walker('port',r([[-6.8,-.4],[-7.9,-.8],[-7.9,-4.25],[7,-4.3],[7.7,-1.5]]),{lo:1})];}
   const pilotCrew=()=>[walker('port',[[-7.15,1.6,.6],[-7.9,1.6,.6],[-7.9,1.6,-1.5]],{lo:1,rest:[10,40]})];
 
   /* ---------- the cruise gangway: a fixed bridge off the terminal's promenade, and a part that slides out to the ship ---------- */
@@ -111,6 +110,6 @@ export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
       const seenG=Math.hypot(c.x-X,c.y,c.z-356)<900;if(seenG)for(const w of flow)put(w,null,0);
       V.ships.forEach(([s,root])=>group(s,shipCrew,root,s.a||0,dt,c,s.len+(s.d&&s.d.kind==='cruise'?900:650),w=>(!w.when||w.when(s))&&(!(s.d&&s.d.kind==='cruise')||w.when===moor||full(s,w))));
       V.ferries.forEach(([f,root])=>{if(!root.visible)return;const k=folk.share(f);group(f,ferryPeople,root,f.a,dt,c,620,w=>w.when?f.state==='berthed'?k>0:f.v<4.7:w.rank<k);});
-      V.tugs.forEach(([t,root])=>group(t,tugCrew,root,t.a,dt,c,420,w=>w.when?w.when(t):t.ph!=='home'));group(V.pilot[0],pilotCrew,V.pilot[1],V.pilot[0].a,dt,c,380,()=>true);pilotMan(V,c);
+      V.tugs.forEach(([t,root])=>group(t,tugCrew,root,t.a,dt,c,420,()=>t.ph!=='home'));group(V.pilot[0],pilotCrew,V.pilot[1],V.pilot[0].a,dt,c,380,()=>true);pilotMan(V,c);
       for(let i=n;i<CAP&&was[i];i++)was[i]=null;C.m.count=n;C.dirty(dirty);}};
 }
