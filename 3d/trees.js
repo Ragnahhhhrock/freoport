@@ -4,7 +4,7 @@ import {lift} from './terrain.js?v=1';
    Every kind is drawn as leaf cards on a trunk, from one painted sheet (atlas). Close trees get the full shape, distant ones a lighter one; set() sorts them as the camera moves.
    Trees stand on the hills by themselves (lift). Other files add their own planting with K.plant(kind, x, z, radius, height, y). Kinds: norfolk, fig, plane, peppermint, gum, teatree, palm, shrub. */
 export const KINDS=['norfolk','fig','plane','peppermint','gum','teatree','palm','shrub'];
-export function makeTrees({small,THREE,K,GY,gy,scene}){
+export function makeTrees({small,thin,THREE,K,GY,gy,scene}){
   let sd=7;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;},TAU=Math.PI*2,V3=THREE.Vector3;
   /* ---------- the sheet: 4 x 3 cells ---------- */
   const S=small?128:256,CW=4,CH=3;
@@ -89,7 +89,8 @@ export function makeTrees({small,THREE,K,GY,gy,scene}){
   const TINT={norfolk:['#ffffff','#eef2e4','#dfe8da'],fig:['#ffffff','#f1f3dc'],plane:['#ffffff','#eef6d2','#f7efcf'],peppermint:['#ffffff','#eef3e0','#e0e8d2'],gum:['#ffffff','#eaf0e6','#f3eedd'],teatree:['#ffffff','#e6eadb','#f2eed8'],palm:['#ffffff','#f3f0da'],shrub:['#ffffff','#e3ecd2','#f1ead0','#dfe6dd']};
   const list=KINDS.map(()=>[]),D=new THREE.Object3D(),col=new THREE.Color();
   const put=(k,x,z,r,h,y=gy(x,z))=>{const a=((x*12.9898+z*78.233)%1+1)%1;y+=lift(x,z);D.position.set(x,y,z);D.rotation.set(0,a*TAU,0);D.scale.set(r,h,r);D.updateMatrix();col.set(TINT[KINDS[k]][Math.floor(a*997)%TINT[KINDS[k]].length]).multiplyScalar(.9+.2*((a*31)%1));list[k].push({x,z,r,h,y,m:D.matrix.clone(),c:[col.r,col.g,col.b]});};
-  const V=TREES.v;for(let i=0;i<V.length;i+=5)if(!small||V[i+4]!==7||i%2)put(V[i+4],V[i]/10,V[i+1]/10,V[i+2]/10,V[i+3]/10);
+  const V=TREES.v;// thin (medium detail): the avenues of pines, figs, planes and palms stay whole; every second one of the rest is left out
+  for(let i=0;i<V.length;i+=5)if(thin?V[i+4]<3||V[i+4]===6||i%2:!small||V[i+4]!==7||i%2)put(V[i+4],V[i]/10,V[i+1]/10,V[i+2]/10,V[i+3]/10);
   (K.planted||[]).forEach(([k,x,z,r,h,y])=>put(KINDS.indexOf(k),x,z,r,h,y));
   const meshes=[],sets=KINDS.map((k,i)=>{const L=list[i],mk=(far,n)=>{const m=new THREE.InstancedMesh(MAKE[k](far).geo(),mat,Math.max(1,n));m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1,n)*3),3);m.customDepthMaterial=depth;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.count=0;m.userData.fixed=true;m.name='trees-'+k+(far?'-far':'');scene.add(m);meshes.push(m);return m;};return{L,near:mk(false,Math.min(L.length,small?260:900)),far:mk(true,L.length)};});
   // nearer than `reach` a tree gets its full shape. Sorted again whenever the camera has moved a few metres

@@ -11,7 +11,7 @@ const L={open:async(pg,opt={})=>{
  const p=await b.newPage({viewport:opt.vp||{width:1300,height:760}});p.on('pageerror',e=>console.log('PAGEERR',e.message));
  await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());
  if(opt.noraf)await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
- await p.goto('http://localhost:'+port+pg);return{p,close:async()=>{await b.close();srv.close();}};}};
+ await p.goto('http://localhost:'+port+pg+(pg==='/'?'?detail=high':''));return{p,close:async()=>{await b.close();srv.close();}};}};
 (async()=>{const[pg,secs,hour,speed]=[process.argv[2]||'/',+(process.argv[3]||600),process.argv[4],+(process.argv[5]||1)];const{p,close}=await L.open(pg,{noraf:true});await p.waitForTimeout(1500);
 const r=await p.evaluate(({secs,hour,speed})=>{
  if(hour){timeMode='manual';manualHour=+hour;}simSpeed=speed;

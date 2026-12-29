@@ -31,6 +31,13 @@ export function makeTerrain({THREE,GY}){
   function bend(m){let G=m.geometry;const p=G.attributes.position.array,ix=G.index&&G.index.array,n=ix?ix.length:p.length/3;
     let any=false;for(let i=0;i<p.length;i+=3)if(p[i+1]>=LOW&&lift(p[i],p[i+2])){any=true;break;}
     if(!any){G.computeBoundingBox();const b=G.boundingBox;if(b.max.y<LOW||(b.max.x-b.min.x)<C&&(b.max.z-b.min.z)<C)return;} // a big triangle can cross a hill with its corners on the flat
+    // most meshes are made of small pieces, or lie on level ground, and need no cutting: raise a copy of those where it stands, which is much quicker
+    {const lim=(v,N)=>Math.min(N-1,Math.max(0,v));let whole=true;for(let t=0;t+2<n&&whole;t+=3){const a=(ix?ix[t]:t)*3,b=(ix?ix[t+1]:t+1)*3,c=(ix?ix[t+2]:t+2)*3;if(p[a+1]<LOW&&p[b+1]<LOW&&p[c+1]<LOW)continue;
+        const x0=Math.min(p[a],p[b],p[c]),x1=Math.max(p[a],p[b],p[c]),z0=Math.min(p[a+2],p[b+2],p[c+2]),z1=Math.max(p[a+2],p[b+2],p[c+2]);if(x1-x0<4&&z1-z0<4)continue;
+        const i0=lim(Math.floor((x0-g.x0)/C),NX),i1=Math.max(i0+1,lim(Math.ceil((x1-g.x0)/C),NX)),j0=lim(Math.floor((z0-g.y0)/C),NY),j1=Math.max(j0+1,lim(Math.ceil((z1-g.y0)/C),NY));whole=i1>NX-1||j1>NY-1||even(i0,j0,i1,j1)!==null;}
+      if(whole&&!G.attributes.position.isInterleavedBufferAttribute){const N=G.clone(),q=N.attributes.position.array,r=N.attributes.normal&&N.attributes.normal.array;
+        for(let i=0;i<q.length;i+=3){const x=q[i],y=q[i+1],z=q[i+2];if(y<LOW)continue;q[i+1]=y+lift(x,z);if(r&&r[i+1]>.5){const[a,b]=slope(x,z),k=r[i+1],nx=r[i]-a*k,nz=r[i+2]-b*k,l=Math.hypot(nx,k,nz);r[i]=nx/l;r[i+1]=k/l;r[i+2]=nz/l;}}
+        N.boundingBox=N.boundingSphere=null;m.geometry=N;return;}}
     const names=Object.keys(G.attributes),A=names.map(k=>G.attributes[k]),S=A.map(a=>a.itemSize),iP=names.indexOf('position'),iN=names.indexOf('normal'),order=[iP,...names.map((_,i)=>i).filter(i=>i!==iP)],out=names.map(()=>[]);
     const off=[];{let o=0;for(const k of order){off[k]=o;o+=S[k];}}
     const vert=i=>{const v=[];for(const k of order)for(let c=0;c<S[k];c++)v.push(A[k].getComponent(i,c));return v;};
