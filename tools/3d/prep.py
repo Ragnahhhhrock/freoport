@@ -14,7 +14,7 @@ moles=unary_union([P(o['f']) if o['cl'] or o['n']=='North Mole' else LineString(
 land=land0.difference(water).buffer(-2.5,join_style=2).buffer(2.5,join_style=2).union(moles).intersection(clip).buffer(0)
 piers=unary_union([P(o['f']) if o['cl'] else LineString(pt(o['f'])).buffer(1.6) for o in L['pier']]).difference(land).intersection(clip)
 RW=[0,5,7,11,15,18]
-roads=unary_union([LineString(pt(o['f'])).buffer(RW[o['c']]/2,cap_style=1,resolution=3) for o in L['road']]).intersection(land)
+roads=unary_union([LineString(pt(o['f'])).buffer((o.get('nw') or RW[o['c']])/2,cap_style=1,resolution=3) for o in L['road']]).buffer(1.6).buffer(-1.6).intersection(land) # the last step closes the gap between two lanes side by side
 kerb=roads.buffer(2.2,resolution=2).difference(roads).intersection(land)
 rail=unary_union([LineString(pt(o['f'])) for o in L['rail']]).intersection(land)
 def off(g,o):

@@ -7,7 +7,8 @@ const TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,mix=(a,b
 
 // name, x, y, height looked at, size to fit in the view (m), lowest pitch (degrees)
 const LANDMARKS=[
-  ['Fremantle Town Hall',114,878,15,52,13],['Fremantle Markets',78,1111,5,85,20],['Fremantle Prison',401,1336,8,170,18],
+  ['Fremantle Town Hall',114,878,15,52,13],['Fremantle Markets',78,1111,5,85,20],['The Cappuccino Strip',-22,985,2,62,24],['High Street Mall',50,811,2,58,24],['FOMO and Kings Square',165,915,3,90,26],['Henderson Street Mall, Fremantle Markets',60,1067,2,58,30],['Fremantle Oval',156,1259,2,150,18],
+  ['Fremantle Prison',401,1336,8,170,18],
   ['Round House, Arthur Head',-443,528,7,66,14],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
   ['WA Shipwrecks Museum',-452,697,6,75,16],['Fremantle Ports building',-275,408,20,95,10],['Fremantle station',290,508,5,140,14],
   ["St Patrick's Basilica",525,789,11,70,15],["St John's Church",187,860,8,55,18],['Scots Church',35,1145,9,46,18],
@@ -69,7 +70,8 @@ export function makeDirector({TAN,GY,heights,roadPos}){
     const[name,a,m,b,d,p,o0,o1]=next(rq,ROUTES),c=[2*m[0]-(a[0]+b[0])/2,2*m[1]-(a[1]+b[1])/2];
     const at=u=>{const v=1-u,x=v*v*a[0]+2*v*u*c[0]+u*u*b[0],y=v*v*a[1]+2*v*u*c[1]+u*u*b[1],dx=v*(c[0]-a[0])+u*(b[0]-c[0]),dy=v*(c[1]-a[1])+u*(b[1]-c[1]);return{x,y,h:8,a:Math.atan2(dy,dx)};};
     return{name,note:'Roaming',path:true,follow:true,at,size:d*2*TAN/1.22*Math.min(1,Math.max(.6,W/H)),skip:60,p0:(p+4)*D,p1:p*D,k0:1.2,k1:.9,o0:o0*D,o1:o1*D,zoom:zoom()};}
-  function land(){const l=next(lq,LANDMARKS);return orbit(l[0],{x:l[1],y:l[2],h:l[3]},l[4],l[5]);}
+  let mt=0;function land(){const g=PEOPLE.matchAt(PEOPLE.now()).live;if(g&&mt++%2===0)return orbit((PEOPLE.preview?'Match day preview: ':'Match day: ')+'South Fremantle v '+g.f.away,{x:156,y:1259,h:2},g.u>0&&g.u<g.end?105:140,17); // every second landmark while a match is on
+    const l=next(lq,LANDMARKS);return orbit(l[0],{x:l[1],y:l[2],h:l[3]},l[4],l[5]);}
 
   /* ---------- ships: a different angle for each stage of a call ---------- */
   const under=s=>s.state==='arrive'||s.state==='depart'||s.call,inPort=s=>s.x>-1700&&s.x<1700,sailing=s=>under(s)&&s.x>(s.state==='depart'?-900:-1600)&&s.x<1700;

@@ -207,6 +207,13 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
   <details open data-mc><summary>Trains (Fremantle Line)</summary><div id="trBoard"></div>
     <div class="btns" style="margin-top:5px"><button id="trGo">Find a train</button><button id="trFre">Fremantle</button><button id="trNF">North Fremantle</button></div>
     <div class="src" id="trNow"></div><div class="src">Scheduled times from the Transperth timetable of 1 Nov 2026, not live running. Train lengths are estimated.</div></details>
+  <details open data-mc><summary>People and match days</summary>
+    <div class="row"><span>On foot in town</span><b id="pplN">0</b></div>
+    <div class="row"><span>Fremantle Markets</span><b id="pplM">-</b></div>
+    <div class="btns" id="pplGo" style="margin-top:5px"><button data-v="-22,985,14,2.3,24">Cappuccino Strip</button><button data-v="50,811,17,-2.88,30">High Street Mall</button><button data-v="185,932,14,.89,30">FOMO</button><button data-v="60,1067,16,.9,30">Markets mall</button><button data-v="156,1259,4.4,.6,24">Fremantle Oval</button></div>
+    <div id="mtch" style="margin-top:6px"></div>
+    <div class="btns" style="margin-top:5px"><button id="mtchBtn">Preview a match day</button></div>
+    <div class="src">Crowd sizes and busy times are estimates, not counts. Fixtures: WA Football, read 29 Dec 2026. The play is made up, so no scores are shown.</div></details>
   <details open data-mc><summary>Time of day</summary>
     <input type="range" id="tSlider" min="5" max="29" step="any" value="12" aria-label="Time of day">
     <div class="btns"><button id="tLive" class="on">Live (Perth)</button><button id="tDawn">Dawn</button><button id="tNoon">Noon</button><button id="tDusk">Dusk</button><button id="tNight">Night</button></div>
@@ -250,6 +257,8 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script src="/buses.js"></script>
 <script src="/3d/observed.js"></script>
 <script src="/ferries.js?v=2"></script>
+<script src="/people-data.js?v=1"></script>
+<script src="/people.js?v=1"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('main'),sc=document.getElementById('scrim'),x=document.getElementById('menuClose'),k='freoportMenu',mq=matchMedia('(max-width:600px)'),open;
 function stored(){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -642,6 +651,9 @@ const WALY_ROADS=[[4,[1715.9,328.4,1799,248]],[4,[1539.5,520.7,1520,564]],[3,[15
 WALY_ROADS.forEach(r=>LAYERS.road.push(mkF(r[1],{c:r[0]})));
 /* B Shed works (Oct 2025 to about Aug 2028): Victoria Quay Road is closed beside the ferry landing, so traffic takes the lane past the E Shed car park, as on the Victoria Quay access map. */
 {const o=LAYERS.road.find(r=>r.c===2&&r.f[0]===-205&&r.f[1]===364&&r.f[2]===-73),f=o.f.slice(6);if(o)Object.assign(o,mkF([-205,364,-186,367,-179,372,-175,382,-72,395,-51,395,...f.slice(0)],{c:2}));}
+/* Market Street and the Cappuccino Strip end of South Terrace: the map data has two lines side by side, which drew a road 19 m wide with no room for a footpath. Each side is one narrow lane (o.nw, metres). tools/people/narrow-strip.py has the same list for the 3D ground. */
+const NARROW=[433,873,15,788,1248,1249,1654,946,872,1653].map(i=>GEO.road[i][1]);
+LAYERS.road.forEach(o=>{if(NARROW.some(f=>f.length===o.f.length&&f.every((v,i)=>v===o.f[i])))o.nw=5.5;});
 const LAND=mkF(GEO.land),COAST=GEO.coast;
 const LMK=GEO.lmk,LK=(n,d)=>LMK[n]||d;
 /* ---- buildings (extruded OSM footprints) ---- */
@@ -670,7 +682,7 @@ const rectInBld=(x,y,w,h,pad)=>{pad=pad||0;x-=pad;y-=pad;w+=2*pad;h+=2*pad;for(l
   for(const q of b.p)if(q[0]>=x&&q[0]<=x+w&&q[1]>=y&&q[1]<=y+h)return true;}return false;};
 const segInBld=(x0,y0,x1,y1,pad)=>{const L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(L/2));for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,y=y0+(y1-y0)*k/n;for(const o of[[0,0],[pad,0],[-pad,0],[0,pad],[0,-pad]])if(inBld(x+o[0],y+o[1]))return true;}return false;};
 const RWID=[0,5,7,11,15,18];
-const nearRoad=(x,y,m)=>{const chk=(L,hw)=>{for(let i=0;i<L.length;i++){const o=L[i],w=hw(o)+m;if(x<o.x0-w||x>o.x1+w||y<o.y0-w||y>o.y1+w)continue;const f=o.f;for(let k=0;k<f.length-2;k+=2){const ax=f[k],ay=f[k+1],dx=f[k+2]-ax,dy=f[k+3]-ay,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l2));if(Math.hypot(x-ax-t*dx,y-ay-t*dy)<w)return true;}}return false;};return chk(LAYERS.road,o=>RWID[o.c]/2)||chk(LAYERS.rail,()=>4.5);};
+const nearRoad=(x,y,m)=>{const chk=(L,hw)=>{for(let i=0;i<L.length;i++){const o=L[i],w=hw(o)+m;if(x<o.x0-w||x>o.x1+w||y<o.y0-w||y>o.y1+w)continue;const f=o.f;for(let k=0;k<f.length-2;k+=2){const ax=f[k],ay=f[k+1],dx=f[k+2]-ax,dy=f[k+3]-ay,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l2));if(Math.hypot(x-ax-t*dx,y-ay-t*dy)<w)return true;}}return false;};return chk(LAYERS.road,o=>(o.nw||RWID[o.c])/2)||chk(LAYERS.rail,()=>4.5);};
 const rectNearRoad=(x,y,w,h,m)=>{for(let yy=y;yy<=y+h+.01;yy+=Math.max(3,h/5))for(let xx=x;xx<=x+w+.01;xx+=Math.max(3,w/8))if(nearRoad(xx,yy,m))return true;return false;};
 for(let i=blocks.length-1;i>=0;i--){const q=blocks[i];if(rectInBld(q.x,q.y,q.w,q.h,4)||rectNearRoad(q.x,q.y,q.w,q.h,1.5))blocks.splice(i,1);else {q.noTruck=segInBld(q.x+42,TL,q.x+42,q.y+q.h/2,4);q.noYard=segInBld(q.x+42,QN-40,q.x+42,q.y+q.h/2,3);}}
 const tanks=[];
@@ -1546,12 +1558,12 @@ function drawGroundStatic(t){
   // roads and rail (drawn after water so bridges survive)
   const rw=[0,5,7,11,15,18];
   ctx.lineJoin='round';
-  for(let c=1;c<=5;c++){ctx.lineCap='butt';strokeL(LAYERS.road,'#8d897d',rw[c]+1.8,o=>o.c===c);}
+  for(let c=1;c<=5;c++){ctx.lineCap='butt';strokeL(LAYERS.road,'#8d897d',rw[c]+1.8,o=>o.c===c&&!o.nw);}strokeL(LAYERS.road,'#8d897d',8.6,o=>o.nw);
   ctx.lineCap='butt';strokeL(RAILG,'#8d897d',8.4);
-  for(let c=1;c<=5;c++){ctx.lineCap='butt';strokeL(LAYERS.road,'#2d3034',rw[c],o=>o.c===c);}
+  for(let c=1;c<=5;c++){ctx.lineCap='butt';strokeL(LAYERS.road,'#2d3034',rw[c],o=>o.c===c&&!o.nw);}strokeL(LAYERS.road,'#2d3034',7,o=>o.nw);
   strokeL(RAILG,'#585148',6.5);
   if(cam.z>.55){ctx.lineCap='butt';strokeL(RAILG,'#b9b4a8',3.4,null,0);ctx.lineWidth=Math.max(.5,1.4*cam.z);strokeL(RAILG,'#585148',2.2);}
-  if(cam.z>1){const kc=shade('#d8d38a',env.kG);ctx.setLineDash([8*cam.z,10*cam.z]);strokeL(LAYERS.road,kc,.5,o=>o.c>=3,1);ctx.setLineDash([]);}
+  if(cam.z>1){const kc=shade('#d8d38a',env.kG);ctx.setLineDash([8*cam.z,10*cam.z]);strokeL(LAYERS.road,kc,.5,o=>o.c>=3&&!o.nw,1);ctx.setLineDash([]);}
   // paved setback round every building: a clear gap between structures and roads, rail and land-use edges
   // moles, groynes, piers
   LAYERS.mole.forEach(o=>{if(!inV(o,VIS))return;
@@ -1955,7 +1967,7 @@ function updateBoats(dt){
     if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},1)){b.v=0;return;}
     b.s=(b.s+b.v*dt)%b.loop.len;b.x=q.x;b.y=q.y;b.a=q.a;});
 }
-function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);} // small steps, so nothing jumps past anything at 8x
+function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);} // small steps, so nothing jumps past anything at 8x
 let fLast=0;
 function step(dt){
   simT+=dt;trainStep();{const f=ferryNow();if(Math.abs(f-fLast-dt*1e3)>4e3)settle();fLast=f;}
@@ -2054,7 +2066,7 @@ const LV=(function(){
   // level crossing: while the booms are down the crossing itself is booked; anything already across the line has its way out booked and drives clear
   const xo={v:{v:0,s:0,wait:0,cl:[],zn:[],C:[0],boom:true},x:TRAINS.XC.x,y:TRAINS.XC.y,c:1,s:0,z:0,k:0,t:0,hl:11,hw:9};let shut=false;const boom=on=>{if(on!==shut){shut=on;on?add(xo):del(xo);}};
   const atBooms=v=>{let x=v,n=0;while(x&&n++<25){if(x.boom)return true;x=x.by;}return false;}; // waiting for a train, or queued behind someone who is
-  return{at,pose,start,go,free,boom,taken,claim,atBooms};
+  return{at,pose,start,go,free,boom,taken,claim,atBooms,hold:add,drop:del}; // hold and drop: people on a crossing (people.js)
 })();
 // a path through corner points, with each corner rounded off
 function lvPath(v,pts,trim){v.X=[];v.Y=[];v.C=[];const put=(x,y)=>{const n=v.X.length,d=n?Math.hypot(x-v.X[n-1],y-v.Y[n-1]):0;if(n&&d<.05)return;v.X.push(x);v.Y.push(y);v.C.push(n?v.C[n-1]+d:0);};
@@ -2221,7 +2233,7 @@ function lanePt(e,u,li){const p=RT.nodes[e.a],o=e.lanes[li%e.lanes.length],q=[p[
 (function(){
   const nb=RT.nodes.map(()=>new Set());RT.E.forEach(e=>{nb[e.a].add(e.to);nb[e.to].add(e.a);});RT.fork=nb.map(s=>s.size>2);
   const id=new Int32Array(RT.nodes.length*0+RT.E.length).map((_,i)=>i),find=i=>{while(id[i]!==i)i=id[i]=id[id[i]];return i;};
-  const out=RT.nodes.map(()=>[]);RT.E.forEach((e,i)=>{e.n=i;e.lane=clamp(RWID[e.c]*.25,1.6,4.2);e.lanes=e.one&&e.c>=4?[e.lane+.4,e.lane-3.4]:[e.lane];
+  const out=RT.nodes.map(()=>[]);RT.E.forEach((e,i)=>{e.n=i;e.lane=e.w!==undefined&&LAYERS.road[e.w].nw?0:clamp(RWID[e.c]*.25,1.6,4.2);e.lanes=e.one&&e.c>=4?[e.lane+.4,e.lane-3.4]:[e.lane];
     for(const b of BRG)if(Math.abs(e.dx*b.ex+e.dy*b.ey)>.75)for(let u=0;u<=e.len&&!e.br;u+=Math.max(2,e.len/40)){const p=lanePt(e,u,0),dx=p[0]-b.g.S[0],dy=p[1]-b.g.S[1],w=dx*b.ex+dy*b.ey,s=Math.abs(-dx*b.ey+dy*b.ex);if(w>=b.u0&&w<=b.u1&&(s<=b.hw||(s<=b.hw+11&&onWater(p[0],p[1]))))e.br=b;}
     out[e.a].push(e);});
   RT.E.forEach(e=>out[e.to].forEach(f=>{if(f.to===e.a||!RT.fork[e.to])id[find(f.n)]=find(e.n);}));
@@ -2437,6 +2449,7 @@ function draw(t){
   add(3,depth(-972,-145),()=>drawLight(-972,-145,'#2f8f55','#257244','green',true));
   [[RAILB,drawRailBridge],[WALY,drawTrafficBridge],[STIR,drawStirlingBridge]].forEach(([g,fn])=>{const cx=(g.S[0]+g.N[0])/2,cy=(g.S[1]+g.N[1])/2;if(inV({x0:cx-160,x1:cx+160,y0:cy-160,y1:cy+160},VIS))add(3,depth(cx,cy),fn);});
   if(typeof LMK3D!=='undefined')LMK3D.dyn(add,t);
+  if(cam.z>1.1)drawPeople(add);
   add(3,depth(-530,254),drawSub);ferries.forEach(f=>{if(f.vis)add(f.y<-440&&f.x<-700?1:2,depth(f.x,f.y),()=>drawFerry(f));});add(3,depth(-93,340),drawLanding);add(1,depth(...npXY(-22,-20)),drawNorthport);
   addPTrains(add);
   (sgn>0?[1,2,3]:[3,2,1]).forEach(L=>{if(L!==2)blit(C[L]);items.filter(i=>i.l===L).sort((a,b)=>a.k-b.k).forEach(i=>i.f());});
@@ -2449,7 +2462,7 @@ function draw(t){
   if(cam.z>.45)pTrains().forEach(q=>labelTrain(q));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',700,-980,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
-  if(cam.z>.7)[['NORTH MOLE LIGHTHOUSE (RED)',-1280,-845,44],['SOUTH MOLE LIGHTHOUSE (GREEN)',-972,-145,44],['SOUTH MOLE',-800,40,4],['WA MARITIME MUSEUM',-465,253,30],['HMAS OVENS',-530,254,16],['A SHED · GAGE ROADS BREWERY',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],24],["O'CONNOR LANDING · ROTTNEST FERRIES",-92,342,9],['NORTHPORT FERRY TERMINAL',-884,-551,12],['B SHED',-210,338,22],['C SHED',9,373,22],['D SHED',165,374,22],['E SHED MARKETS',-126,421,22],['ROUND HOUSE',-443,528,26],['FREMANTLE PORTS',-275,408,66],['PASSENGER TERMINAL',670,376,22],['FREMANTLE STATION',172,529,16],['TOWN HALL',115,874,40],['FREMANTLE MARKETS',78,1111,20]].concat(typeof LMK3D!=='undefined'?LMK3D.labels:[]).forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
+  if(cam.z>.7)[['NORTH MOLE LIGHTHOUSE (RED)',-1280,-845,44],['SOUTH MOLE LIGHTHOUSE (GREEN)',-972,-145,44],['SOUTH MOLE',-800,40,4],['WA MARITIME MUSEUM',-465,253,30],['HMAS OVENS',-530,254,16],['A SHED · GAGE ROADS BREWERY',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],24],["O'CONNOR LANDING · ROTTNEST FERRIES",-92,342,9],['NORTHPORT FERRY TERMINAL',-884,-551,12],['B SHED',-210,338,22],['C SHED',9,373,22],['D SHED',165,374,22],['E SHED MARKETS',-126,421,22],['ROUND HOUSE',-443,528,26],['FREMANTLE PORTS',-275,408,66],['PASSENGER TERMINAL',670,376,22],['FREMANTLE STATION',172,529,16],['TOWN HALL',115,874,40],['FREMANTLE MARKETS',78,1111,20],['CAPPUCCINO STRIP',-22,985,12],['HIGH STREET MALL',50,811,10],PEOPLE.preview?['FREMANTLE OVAL (PREVIEW: '+PEOPLE.when(PEOPLE.preview).toUpperCase()+')',156,1259,16]:['FREMANTLE OVAL',156,1259,16]].concat(typeof LMK3D!=='undefined'?LMK3D.labels:[]).forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
   // rain ripples on water
   if(env.rain>.05){ctx.strokeStyle='rgba(220,235,250,.5)';ctx.lineWidth=1;ripples.forEach(r=>{const q=P(r.x,r.y,0),rr=(2+r.a*9)*cam.z;ctx.globalAlpha=(1-r.a)*.7;ctx.beginPath();ctx.ellipse(q[0],q[1],rr*1.22,rr*1.22*VW.sp/.7071*.7071,0,0,7);ctx.stroke();});ctx.globalAlpha=1;}
   // grading: dusk warmth, overcast, night
@@ -2470,12 +2483,16 @@ function draw(t){
   if(env.fog>.05){ctx.fillStyle='rgba('+sk.map(Math.round).join(',')+','+(.38*env.fog).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
   if(env.flash>.01){ctx.fillStyle='rgba(235,240,255,'+(env.flash*.55).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
 }
+/* map view: each person is a small figure, players in their colours, and the oval has its boundary */
+function drawPeople(add){const V=VIS,dot=(x,y,c,sk)=>{if(x<V[0]||x>V[2]||y<V[1]||y>V[3]||rtHidden(x,y,0))return;add(lay(x,y),depth(x,y),()=>{const p=P(x,y,0),k=cam.z;ctx.fillStyle=shade(c,env.kS);ctx.fillRect(p[0]-.34*k,p[1]-1.9*k,.68*k,1.9*k);ctx.fillStyle=shade(sk,env.kT);ctx.beginPath();ctx.arc(p[0],p[1]-2.2*k,.32*k,0,7);ctx.fill();});};
+  PEOPLE.L.forEach(g=>g.mem.forEach((m,i)=>{const q=PEOPLE.member(g,i);dot(q[0],q[1],m.sh,m.sk);}));PEOPLE.M.pl.forEach(p=>{if(!p.off)dot(p.x,p.y,p.sh,p.sk);});
+  if(PEOPLE.S.crowd>0){const c=WALKS.c,n=Math.min(c.length/2,PEOPLE.S.crowd);for(let i=0;i<n;i+=2)dot(c[i*2]/10,c[i*2+1]/10,['#d6202a','#ffffff','#2f3b52','#7a8794'][i/2%4],'#e6b58f');}}
 window.R3D_LABELS=function(){
   ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);
   if(cam.z>.45)pTrains().forEach(q=>labelTrain(q));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',700,-980,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
-  if(cam.z>.7)[['NORTH MOLE LIGHTHOUSE (RED)',-1280,-845,44],['SOUTH MOLE LIGHTHOUSE (GREEN)',-972,-145,44],['SOUTH MOLE',-800,40,4],['WA MARITIME MUSEUM',-465,253,30],['HMAS OVENS',-530,254,16],['A SHED · GAGE ROADS BREWERY',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],24],["O'CONNOR LANDING · ROTTNEST FERRIES",-92,342,9],['NORTHPORT FERRY TERMINAL',-884,-551,12],['B SHED',-210,338,22],['C SHED',9,373,22],['D SHED',165,374,22],['E SHED MARKETS',-126,421,22],['ROUND HOUSE',-443,528,26],['FREMANTLE PORTS',-275,408,66],['PASSENGER TERMINAL',670,376,22],['FREMANTLE STATION',172,529,16],['TOWN HALL',115,874,40],['FREMANTLE MARKETS',78,1111,20]].concat(typeof LMK3D!=='undefined'?LMK3D.labels:[]).forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
+  if(cam.z>.7)[['NORTH MOLE LIGHTHOUSE (RED)',-1280,-845,44],['SOUTH MOLE LIGHTHOUSE (GREEN)',-972,-145,44],['SOUTH MOLE',-800,40,4],['WA MARITIME MUSEUM',-465,253,30],['HMAS OVENS',-530,254,16],['A SHED · GAGE ROADS BREWERY',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],24],["O'CONNOR LANDING · ROTTNEST FERRIES",-92,342,9],['NORTHPORT FERRY TERMINAL',-884,-551,12],['B SHED',-210,338,22],['C SHED',9,373,22],['D SHED',165,374,22],['E SHED MARKETS',-126,421,22],['ROUND HOUSE',-443,528,26],['FREMANTLE PORTS',-275,408,66],['PASSENGER TERMINAL',670,376,22],['FREMANTLE STATION',172,529,16],['TOWN HALL',115,874,40],['FREMANTLE MARKETS',78,1111,20],['CAPPUCCINO STRIP',-22,985,12],['HIGH STREET MALL',50,811,10],PEOPLE.preview?['FREMANTLE OVAL (PREVIEW: '+PEOPLE.when(PEOPLE.preview).toUpperCase()+')',156,1259,16]:['FREMANTLE OVAL',156,1259,16]].concat(typeof LMK3D!=='undefined'?LMK3D.labels:[]).forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
 };
 let fly=null;
 function flyTo(x,y,z,yaw,pitch){fly={x0:cam.x,y0:cam.y,z0:cam.z,x1:x,y1:y,z1:yaw===undefined?z*1.9:z,w0:cam.yaw,w1:yaw===undefined?cam.yaw:yaw,p0:cam.pitch,p1:pitch===undefined?Math.min(cam.pitch,26*rad):pitch,t:0};}
@@ -2581,13 +2598,20 @@ function showTime(){const live=timeMode==='live',now=new Date(),h=live?dayHour(p
   put('todT',tx);put('todS',live?'Perth now':'now '+hhmm(now));$('tLive').classList.toggle('on',live);
   const lb=live?'Showing the current time in Perth, '+tx:'Showing '+tx+'. Return to the current time in Perth, '+hhmm(now);if($('todNow').title!==lb){$('todNow').title=lb;$('todNow').setAttribute('aria-label',lb);}}
 function setTime(h){timeMode='manual';manualHour=clamp(dayHour(h),5,29);rtRush=3;showTime();}
-function goLive(){if(timeMode!=='live')rtRush=3;timeMode='live';showTime();}
+function goLive(){if(PEOPLE.preview){PEOPLE.preview=null;renderMatch();}if(timeMode!=='live')rtRush=3;timeMode='live';showTime();}
 $('tSlider').oninput=$('todSlider').oninput=e=>setTime(+e.target.value);
 $('tLive').onclick=$('todNow').onclick=goLive;
 /* slider track shows today's real sky: blue by day, orange at sunrise and sunset, navy at night */
 {const d0=Math.floor((Date.now()/36e5+3)/24)*24-8,st=[];for(let i=0;i<=96;i++){const el=sunPos(new Date((d0+5+i/4)*36e5)).el;let c=mixRGB([22,34,66],[88,164,226],smooth(-6,8,el));c=mixRGB(c,[240,150,84],smooth(-7,0,el)*(1-smooth(2,10,el)));st.push('rgb('+c.map(Math.round).join(',')+') '+(i/.96).toFixed(1)+'%');}
  $('todSlider').style.setProperty('--tod','linear-gradient(90deg,'+st.join(',')+')');}
-showTime();setInterval(showTime,1000);
+/* match days at Fremantle Oval: what is on, what is next, and a preview of the next one at any time of year */
+function renderMatch(){const p=PEOPLE,q=p.matchAt(p.now()),m=q.live,vs=f=>'South Fremantle v '+f.away+' ('+f.comp+')',row=(a,b)=>'<div class="row"><span>'+a+'</span><b style="text-align:right">'+b+'</b></div>';
+  let h='';if(m)h+=row(p.preview?'Preview':'On now',vs(m.f)+'<br>'+(typeof m.ph==='number'?'Quarter '+m.ph:m.ph)+(p.preview?', '+p.when(m.f):''));else if(p.preview)h+=row('Preview',vs(p.preview)+'<br>'+p.when(p.preview));if(q.next&&!p.preview)h+=row('Next at the oval',vs(q.next)+'<br>'+p.when(q.next));if(!q.next&&!m&&!p.preview)h+=row('Fremantle Oval','No more fixtures loaded');
+  if(h!==renderMatch.h){renderMatch.h=h;$('mtch').innerHTML=h;}$('mtchBtn').textContent=p.preview?'End the preview':'Preview a match day';$('mtchBtn').classList.toggle('on',!!p.preview);
+  $('pplN').textContent=p.heads;$('pplM').textContent=p.S.open?'Open':'Closed';}
+$('mtchBtn').onclick=()=>{const p=PEOPLE;if(p.preview){goLive();return;}const f=p.FIX.find(f=>f.comp==='WAFL'&&f.t>Date.now()+288e5)||p.FIX[p.FIX.length-1];p.preview=f;setTime((f.t/36e5%24)+8/60);renderMatch();window.freoportCloseMenu&&freoportCloseMenu();window.R3D?flyTo(156,1259,4.4*(H>W?.6:1),.6,24*rad):flyTo(156,1259,2);};
+$('pplGo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;window.freoportCloseMenu&&freoportCloseMenu();const v=b.dataset.v.split(',').map(Number),k=H>W?.7:1;window.R3D?flyTo(v[0],v[1],v[2]*k,v[3],v[4]*rad):flyTo(v[0],v[1],Math.min(3.6,v[2]*.45)*k);});
+showTime();setInterval(showTime,1000);setInterval(renderMatch,1000);
 $('tDawn').onclick=()=>setTime(5.5);$('tNoon').onclick=()=>setTime(12);$('tDusk').onclick=()=>setTime(18.75);$('tNight').onclick=()=>setTime(22);
 /* view controls */
 let dragMode='pan';
@@ -2631,7 +2655,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=16"></script>
+<script type="module" src="/3d/r3d.js?v=17"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');
