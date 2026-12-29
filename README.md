@@ -46,3 +46,5 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `/map/` is the original canvas map view. Browsers without WebGL 2 are sent there from the home page. `/3d/` redirects to `/`.
 - `3d/r3d.js` (renderer), `structures.js` (land, buildings, landmarks, bridges), `vessels.js` (ships, tugs, cranes, vehicles) and `kit.js` (materials and helpers) are edited by hand. three.js is vendored in `3d/vendor/`.
 - `3d/data/` is baked by `tools/3d/bake.py` and `tools/3d/prep.py` from the live model's geometry.
+
+Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA Traffic Digest, CC BY 4.0. The Commissioner of Main Roads is the creator and owner of that data. It is a static snapshot (29 Dec 2026) of average daily counts, not a live feed; the hourly pattern is an estimate.
