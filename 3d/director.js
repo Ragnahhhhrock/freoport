@@ -8,7 +8,7 @@ const LENS=32,TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,
 // name, x, y, height looked at, size to fit in the view (m), lowest pitch (degrees)
 const LANDMARKS=[
   ['Fremantle Town Hall',114,878,15,52,13],['Fremantle Markets',78,1111,5,85,20],['The Cappuccino Strip',-22,985,2,62,24],['High Street Mall',50,811,2,58,24],['FOMO and Kings Square',165,915,3,90,26],['Henderson Street Mall, Fremantle Markets',60,1067,2,58,30],['Fremantle Oval',156,1259,2,150,18],
-  ['Fremantle Prison',401,1336,8,170,18],
+  ['Fremantle Prison',401,1336,8,170,18],['Port Beach',1552,-706,2,95,16],['Bathers Beach',-578,650,2,95,18],
   ['Round House, Arthur Head',-443,528,7,66,14],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
   ['WA Shipwrecks Museum',-452,697,6,75,16],['Fremantle Ports building',-275,408,20,95,10],['Fremantle station',290,508,5,140,14],
   ["St Patrick's Basilica",525,789,11,70,15],["St John's Church",187,860,8,55,18],['Scots Church',35,1145,9,46,18],
