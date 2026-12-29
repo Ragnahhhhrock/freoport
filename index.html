@@ -78,6 +78,7 @@ input[type=range]{width:100%;margin:4px 0 0}
 #sel h2{font-size:13px;margin:0 0 4px}
 #p30{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px 4px 6px;background:#16234F;color:#F2F5FA;border:3px solid #F2F5FA;border-radius:999px;box-shadow:4px 4px 0 0 #050A1F;font:700 13px/1.2 'DM Sans',Arial,sans-serif;text-decoration:none;white-space:nowrap}
 #p30 img{display:block}
+@media (min-width:1101px) and (max-width:1720px){#p30{left:104px;transform:none;box-sizing:border-box;min-height:34px;height:38px;top:8px;padding:0 14px 0 4px}}
 @media (max-width:1100px){#p30{left:calc(10px + env(safe-area-inset-left));top:auto;transform:none;bottom:calc(96px + env(safe-area-inset-bottom));font-size:12px;min-height:40px}}
 #coffeeBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);font:600 13px var(--fp-mono,monospace);text-decoration:none;white-space:nowrap;box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));-webkit-tap-highlight-color:transparent}
 #coffeeBtn:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}
@@ -128,6 +129,20 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 #hint{position:absolute;right:12px;bottom:206px;font-size:10.5px;color:#e8eef2;text-shadow:0 1px 2px #000;text-align:right;pointer-events:none}
 .tag{display:inline-block;background:#fdeccb;color:#7a4c00;border-radius:3px;padding:0 4px;font-size:10px}
 .src{color:#667;font-size:10.5px;margin-top:3px}
+#radio{position:fixed;right:466px;top:10px;z-index:5;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 6px;background:var(--fp-panel,#121C25);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 1px 6px rgba(0,0,0,.35))}
+#radio button{flex:none;width:26px;height:24px;padding:0;border:0;border-radius:2px;background:transparent;color:var(--fp-phosphor,#5CF2B0);font:500 13px/1 var(--fp-mono,monospace);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:none}
+#radio button:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}
+#radio button:focus-visible,#radioVol:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
+#radioPlay[aria-pressed=true]{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218)}
+#radioPlay[aria-pressed=true]:hover{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218)}
+#radioLabel{font:500 11px var(--fp-mono,monospace);color:var(--fp-muted,#9DB0BF);white-space:nowrap}
+#radioVol{width:64px;margin:0;height:20px}
+@media (min-width:1101px) and (max-width:1240px){#radio{right:412px}}
+@media (max-width:860px){#radioLabel{display:none}}
+@media (max-width:767px){#radio{padding:0 3px}#radio #radioMute,#radio #radioVol{display:none}}
+@media (max-width:640px) and (min-width:601px){#radio{right:426px}}
+@media (max-width:600px){#radio{position:static;height:44px;padding:0;gap:0}#radio button{width:44px;height:42px;font-size:16px}}
+@media (max-width:350px){#topnav{gap:6px}#topnav a{padding:0 12px}}
 #tod{position:fixed;right:156px;top:10px;z-index:5;display:flex;align-items:center;gap:8px;height:34px;padding:0 0 0 10px;background:var(--fp-panel,#121C25);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 1px 6px rgba(0,0,0,.35));color:var(--fp-ink,#D6E2EA)}
 #tod>svg{flex:none;width:16px;height:16px}
 #todSlider{-webkit-appearance:none;appearance:none;flex:1;width:150px;min-width:0;height:32px;margin:0;background:transparent;cursor:pointer;touch-action:none}
@@ -144,7 +159,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 @media (max-width:600px){#tod{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(62px + env(safe-area-inset-top));height:48px;padding-left:12px;gap:10px}#todSlider{height:46px}#todSlider::-webkit-slider-thumb{width:22px;height:32px;margin-top:-12px}#todSlider::-moz-range-thumb{width:18px;height:28px}#todNow{width:92px;font-size:16px}#todNow small{font-size:11px}}
 #ov{position:fixed;inset:0;pointer-events:none}
 body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
-#autoCam{position:fixed;right:12px;top:52px;z-index:3;width:286px;height:40px;display:flex;align-items:stretch;background:var(--fp-panel,#121C25);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);color:var(--fp-ink,#D6E2EA);overflow:hidden}#autoCam.on{border-color:var(--fp-phosphor,#5CF2B0)}#autoCam button{flex:none;width:42px;border:0;background:transparent;color:var(--fp-phosphor,#5CF2B0);cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}#autoCam button[hidden]{display:none}#autoCam button:hover{background:var(--fp-panel-hi,#1B2A36)}#autoCam button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:-2px}#autoCam .tx{flex:1;min-width:0;align-self:center;line-height:1.25}#autoCam small,#autoCam b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#autoCam small{font:500 10.5px var(--fp-mono,monospace);color:var(--fp-muted,#9DB0BF)}#autoCam b{font-size:12.5px;font-weight:600;color:var(--fp-ink-strong,#fff)}#autoCam i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--fp-phosphor,#5CF2B0);transform:scaleX(0);transform-origin:left}@media (max-width:600px){#autoCam{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(118px + env(safe-area-inset-top));width:auto;height:46px}#autoCam button{width:48px}#autoCam b{font-size:14px}#autoCam small{font-size:11px}}
+#camBar{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}#camCap{max-width:100%;padding:3px 8px;background:var(--fp-panel,#121C25);color:var(--fp-ink,#D6E2EA);border-radius:var(--fp-radius,2px);font:500 12px var(--fp-mono,monospace);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#camCap[hidden]{display:none}#camRow{display:flex;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:3px;pointer-events:auto;overscroll-behavior-x:contain}#camRow::-webkit-scrollbar{display:none}#camRow button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);font:500 13px var(--fp-font,system-ui,sans-serif);white-space:nowrap;cursor:pointer;touch-action:manipulation}#camRow button:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}#camRow button.on{background:var(--fp-phosphor,#5CF2B0);border-color:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);font-weight:700}#camRow button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:1px}#hint{bottom:34px}@media (min-width:601px){body.menu-open #camBar{left:266px}}@media (max-width:1100px){#p30{bottom:calc(158px + env(safe-area-inset-bottom))}}@media (max-width:600px){#p30{bottom:calc(170px + env(safe-area-inset-bottom))}#camBar{left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom))}#camCap{max-width:calc(100% - 20px)}#camRow{padding:3px 10px;gap:6px}#camRow button{height:44px;padding:0 15px;font-size:14px}body #hint{bottom:calc(224px + env(safe-area-inset-bottom))}#sel{bottom:calc(170px + env(safe-area-inset-bottom));z-index:41}}
 #load3d{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#0B1218;color:#D6E2EA;font:500 15px "Space Grotesk",system-ui,sans-serif;padding:24px;text-align:center}
 #load3d a{color:#5CF2B0}
 </style>
@@ -158,11 +173,11 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 </head>
 <body>
 <canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d" role="status"><span>Loading the 3D port</span></div>
-<div id="autoCam" role="group" aria-label="Auto camera"><button class="go" type="button"></button><span class="tx"></span><button class="nx" type="button" aria-label="Next view" title="Next view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 2l8 6-8 6zM11.5 2H14v12h-2.5z"/></svg></button><i></i></div>
+<div id="camBar" role="group" aria-label="Camera views"><div id="camCap" hidden></div><div id="camRow"></div></div>
 
 <button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
 <div id="tod" role="group" aria-label="Time of day"><svg viewBox="0 0 16 16" fill="none" stroke="#FFD27A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="#FFD27A"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg><input id="todSlider" type="range" min="5" max="29" step="any" value="12" aria-label="Time of day, from day to night"><svg viewBox="0 0 16 16" fill="#B9CBEA" aria-hidden="true"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z"/></svg><button id="todNow" type="button"><span id="todT">--:--</span><small id="todS">live</small></button></div>
-<div id="topnav"><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
+<div id="topnav"><div id="radio" role="group" aria-label="Freo Port Radio"><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play lo-fi music" title="Play / pause (M)">&#9654;</button><span id="radioLabel">freo port radio</span><input id="radioVol" type="range" min="0" max="100" step="1" value="60" aria-label="Music volume"><button id="radioMute" type="button" aria-pressed="false" aria-label="Mute" title="Mute">&#128266;</button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
 <a id="coffeeBtn" href="https://donate.stripe.com/5kQ28j521aWh7t66ewaAw0g" target="_blank" rel="noopener" aria-label="Buy me a coffee, $5, opens Stripe checkout">&#9749; Buy me a coffee <b>$5</b></a>
 <div id="scrim"></div>
 <div class="card" id="main">
@@ -209,7 +224,6 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
   <details><summary>Speed</summary>
     <div class="btns" id="spdBtns"><button data-s="1" class="on">1x</button><button data-s="3">3x</button><button data-s="8">8x</button></div>
   </details>
-  <details open><summary>Camera views</summary><div class="btns" id="viewBtns"></div><div style="margin-top:8px">Auto camera changes view every</div><div class="btns" id="everyBtns"></div></details>
   <details open><summary>Landmarks (tap to fly)</summary><div id="lmlist" style="margin-top:4px"></div></details>
   <details><summary>Buses</summary><div id="busBoard" style="margin-top:4px"></div><div class="src">Tap a departure to find the bus. Routes and times: Public Transport Authority of WA. This data is available free of charge from <a href="https://www.transperth.wa.gov.au/About/Spatial-Data-Access" target="_blank" rel="noopener" style="color:inherit">www.transperth.wa.gov.au</a>.</div></details>
   <details><summary>Movements (sample, 3 Dec)</summary><div id="mvlist" style="margin-top:4px"></div></details>
@@ -221,13 +235,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 
 <a id="p30" href="https://30products30days.com/?ref=badge" target="_blank" rel="noopener"><img src="https://30products30days.com/brand/logos/launch-badge.svg" alt="" width="28" height="28"><span>Part of 30 Products 30 Days</span></a>
 <div class="card" id="sel"></div>
-<div id="hint">Drag: <span id="hintMode">pan</span> &middot; right-drag or Shift-drag: orbit<br>Scroll: zoom &middot; two fingers: pinch/twist</div>
-<div id="ctl">
-  <button id="zi" title="Zoom in">+</button><button id="zo" title="Zoom out">&minus;</button>
-  <button id="rl" title="Rotate left">&#8630;</button><button id="rr" title="Rotate right">&#8631;</button>
-  <button id="tu" title="Tilt up (flatter)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 12h4.5v8h7v-8H20z"/></svg></button><button id="td" title="Tilt down (top view)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="M12 3 4 12h4.5v8h7v-8H20z"/></svg></button>
-  <button id="md" title="Switch drag between pan and orbit">&#10021;</button><button id="zr" title="Reset view">&#8962;</button>
-</div>
+<div id="hint">Drag: move &middot; right-drag or Shift-drag: orbit<br>Scroll: zoom &middot; arrows, Q/E, Page Up/Down, +/&minus;: keyboard</div>
 <div id="foot">Illustrative simulation: ship movements are simulated, not live. Not for navigation. Bus positions come from the timetable, not live tracking. Not affiliated with Fremantle Ports or the Public Transport Authority. Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>. <span id="hits" hidden>&middot; <span id="hitsN">0</span> <span id="hitsL">visits</span></span></div>
 
 <script src="/geo.js"></script>
@@ -248,7 +256,7 @@ if(mq.addEventListener)mq.addEventListener('change',function(e){set(e.matches?fa
 set(mq.matches?false:stored()!=='0');
 document.querySelectorAll('details[data-mc]').forEach(function(d){d.open=!mq.matches});
 var h=document.getElementById('hint');
-if(matchMedia('(pointer:coarse)').matches&&h){h.innerHTML='One finger: <span id="hintMode">pan</span> (&#10021; button switches)<br>Pinch: zoom &middot; twist: rotate';
+if(matchMedia('(pointer:coarse)').matches&&h){h.innerHTML='One finger: move &middot; pinch: zoom<br>Two fingers: twist to turn, up or down to tilt';
 var fade=function(){h.classList.add('gone')};setTimeout(fade,12000);document.getElementById('c').addEventListener('pointerdown',fade,{once:true});}
 document.querySelectorAll('#ctl button').forEach(function(x){x.setAttribute('aria-label',x.title)});})();
 </script>
@@ -2554,11 +2562,6 @@ let dragMode='pan';
 function zoomAt(f,mx=W/2,my=H/2){updView();const w=unP(mx,my);cam.z=clamp(cam.z*f,.14,26);updView();const w2=unP(mx,my);cam.x+=w[0]-w2[0];cam.y+=w[1]-w2[1];}
 function rotate(d){cam.yaw+=d;updView();}
 function tilt(d){cam.pitch=clamp(cam.pitch+d,2.5*rad,88*rad);updView();}
-$('zi').onclick=()=>zoomAt(1.25);$('zo').onclick=()=>zoomAt(.8);
-$('rl').onclick=()=>rotate(-15*rad);$('rr').onclick=()=>rotate(15*rad);
-$('tu').onclick=()=>tilt(-6*rad);$('td').onclick=()=>tilt(6*rad);
-$('zr').onclick=fit;
-$('md').onclick=()=>{dragMode=dragMode==='pan'?'orbit':'pan';$('md').classList.toggle('on',dragMode==='orbit');$('hintMode').textContent=dragMode;};
 cv.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.altKey){rotate(e.deltaY*.002);}else zoomAt(Math.exp(-e.deltaY*.0012),e.clientX,e.clientY);},{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{
@@ -2572,12 +2575,12 @@ addEventListener('keydown',e=>{
 });
 const ptrs=new Map();let drag=null,pinch=null;
 cv.addEventListener('pointerdown',e=>{fly=null;cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),ang:Math.atan2(b.y-a.y,b.x-a.x)};drag=null;}
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),ang:Math.atan2(b.y-a.y,b.x-a.x),my:(a.y+b.y)/2};drag=null;}
   else drag={x:e.clientX,y:e.clientY,moved:0,orbit:dragMode==='orbit'||e.button===2||e.shiftKey||e.ctrlKey};});
 cv.addEventListener('pointermove',e=>{
   if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),ang=Math.atan2(b.y-a.y,b.x-a.x);
-    let da=ang-pinch.ang;da=Math.atan2(Math.sin(da),Math.cos(da));zoomAt(d/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);rotate(da);pinch={d,ang};return;}
+    let da=ang-pinch.ang;da=Math.atan2(Math.sin(da),Math.cos(da));zoomAt(d/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);rotate(da);const my=(a.y+b.y)/2;tilt((pinch.my-my)*.003);pinch={d,ang,my};return;}
   if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;
   if(drag.orbit){rotate(dx*.006);tilt(-dy*.004);}
   else{updView();const a=unP(e.clientX-dx,e.clientY-dy),b=unP(e.clientX,e.clientY);cam.x+=a[0]-b[0];cam.y+=a[1]-b[1];}
@@ -2592,13 +2595,42 @@ cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endP
 const LM=[['North Mole Lighthouse (red, 1906)',-1280,-845,1.7],['South Mole Lighthouse (green, 1903)',-972,-145,1.9],['Port Beach',1600,-680,1.8],['Leighton Beach',2330,-850,1.6],['WA Maritime Museum + HMAS Ovens',-500,252,1.8],['A Shed, Gage Roads Brewery',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],2],['B to E Sheds, Victoria Quay',-40,380,1.4],['E Shed Markets',-126,421,2],['Round House, Arthur Head',-443,528,2.4],['Fremantle Ports building',-275,408,2],['Passenger terminal, Victoria Quay',670,376,1.3],['North Quay container terminal',650,-190,.8],["O'Connor Landing, Rottnest ferries",-90,335,2.6],['Northport ferry terminal',-870,-560,2.4],['Rous Head',-560,-500,.8],['Challenger Harbour',-900,860,1.2],['Fremantle station and trains',250,512,1.6],['North Fremantle station',2459,-605,1.6],['Fremantle Town Hall',115,874,1.6],['Fremantle Markets',78,1111,1.5],['Whole port',420,40,0]];
 {const go=(x,y,z)=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(x,y,z);};let k=0;$('trGo').onclick=()=>{const q=pTrains();if(!q.length){go(290,505,2.2);return;}const c=q[k++%q.length].cars[0];go(c.x,c.y,2.4);};$('trFre').onclick=()=>go(290,505,2.2);$('trNF').onclick=()=>go(2459,-605,2.2);}
 LM.forEach(l=>{const d=document.createElement('div');d.className='mv';d.innerHTML='<b>'+l[0]+'</b>';d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();if(l[3]===0){fit();return;}flyTo(l[1],l[2],l[3]);};$('lmlist').appendChild(d);});
-const VIEWS3D=[['Whole port',430,120,0,-.22,27],['North Quay',640,-60,3.6,.35,12],['Rottnest ferries',-62,328,6.2,2.75,14],['Northport',-845,-575,7,2.1,16],['On the wharf',470,-86,11,.95,5],['Crane height',560,-40,5.2,-.75,20],['From the water',620,40,3.6,-.15,4],['Victoria Quay',-120,330,2.6,2.75,13],['Harbour mouth',-700,0,1.7,-1.75,12],['Bridges',1660,430,2.6,.75,13],['Bus station',180,566,6.5,.12,15],['Fremantle town',90,860,2.6,.25,28],['Fremantle station',300,508,7,-.5,9],['North Fremantle station',2459,-605,6,.2,12]];
-VIEWS3D.forEach(v=>{const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();if(!v[3]){const c={...cam};fit();const z=cam.z;Object.assign(cam,c);flyTo(v[1],v[2],z,v[4],v[5]*rad);}else flyTo(v[1],v[2],v[3]*(H>W?.7:1),v[4],v[5]*rad);};$('viewBtns').appendChild(b);});
 updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInterval(fetchSea,900000);
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=12"></script>
+<script type="module" src="/3d/r3d.js?v=13"></script>
+<script>
+(function(){
+  var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay'),mu=document.getElementById('radioMute'),
+      vol=document.getElementById('radioVol'),st={textContent:''};
+  if(!a||!pl)return;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var v=get('fp-radio-vol'); if(v!==null&&!isNaN(+v)) vol.value=Math.min(100,Math.max(0,+v));
+  function setVol(){a.volume=vol.value/100; put('fp-radio-vol',vol.value); syncMute()}
+  function syncMute(){var m=a.muted||a.volume===0; mu.innerHTML=m?'&#128263;':'&#128266;'; mu.setAttribute('aria-pressed',m); mu.setAttribute('aria-label',m?'Unmute':'Mute'); mu.title=m?'Unmute':'Mute'}
+  function ui(){var on=!a.paused; pl.innerHTML=on?'&#10074;&#10074;':'&#9654;'; pl.setAttribute('aria-pressed',on); pl.setAttribute('aria-label',on?'Pause lo-fi music':'Play lo-fi music'); st.textContent='Lo-fi beats \u00b7 '+(on?'playing':'paused')}
+  function toggle(){ if(a.paused){var p=a.play(); if(p&&p.catch)p.catch(function(){st.textContent='Lo-fi beats \u00b7 could not play'})} else a.pause() }
+  pl.addEventListener('click',toggle);
+  mu.addEventListener('click',function(){a.muted=!a.muted; syncMute()});
+  vol.addEventListener('input',function(){a.muted=false;setVol()});
+  a.addEventListener('play',ui); a.addEventListener('pause',ui);
+  a.addEventListener('waiting',function(){st.textContent='Lo-fi beats \u00b7 loading'});
+  a.addEventListener('playing',ui);
+  a.addEventListener('error',function(){st.textContent='Lo-fi beats \u00b7 unavailable'});
+    document.addEventListener('keydown',function(e){
+    if(e.key!=='m'&&e.key!=='M')return; if(e.ctrlKey||e.metaKey||e.altKey)return;
+    var t=e.target; if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+    toggle();
+  });
+  if('mediaSession' in navigator){
+    try{navigator.mediaSession.metadata=new MediaMetadata({title:'Harbour Lights',artist:'Freoport',album:'Lo-fi beats'});
+    navigator.mediaSession.setActionHandler('play',function(){a.play()});navigator.mediaSession.setActionHandler('pause',function(){a.pause()})}catch(e){}
+  }
+  setVol(); ui();
+})();
+</script>
 <script>
 /* Visitor counter: one hit per browser session, reads the total otherwise. Fails silently. */
 (function(){

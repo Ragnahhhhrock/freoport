@@ -7,7 +7,7 @@ import {makeKit} from './kit.js';
 import {makeStructures,setLandmarks} from './structures.js?v=8';
 import {makeVessels} from './vessels.js?v=7';
 import {makeRailway} from './railway.js?v=6';
-import {makeDirector} from './director.js?v=1';
+import {makeDirector} from './director.js?v=2';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=t=>{const e=document.getElementById('load3d');if(e)e.firstElementChild.textContent=t;};
@@ -215,8 +215,8 @@ async function boot(){
   let frameNo=0,slow=0,tacc=0;
   window.R3D={size,camera,scene,renderer:R,
     frame(t,dt){frameNo++;director.tick();updView();sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);shadows();R.render(scene,camera);overlay(t);
-      // keep it smooth on slower devices: drop resolution, then shadow detail
-      if(frameNo>40&&!document.hidden){tacc+=dt;slow+=dt>.036?1:-.5;slow=Math.max(0,slow);if(slow>70){slow=0;if(ratio>.8){ratio=Math.max(.75,ratio*.8);size();}else if(sun.shadow.mapSize.x>1024){sun.shadow.mapSize.setScalar(sun.shadow.mapSize.x/2);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;}}}}};
+      // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail
+      if(frameNo>40&&!document.hidden){tacc+=dt;slow+=dt>.036?1:-.5;slow=Math.max(0,slow);if(slow>70){slow=0;if(ratio>.8){ratio=Math.max(.75,ratio*.8);size();R.render(scene,camera);}else if(sun.shadow.mapSize.x>1024){sun.shadow.mapSize.setScalar(sun.shadow.mapSize.x/2);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;}}}}};
   // landmark labels and menu entries
   LMK3D.labels.push(...one('labels').v);{const list=document.getElementById('lmlist'),last=list&&list.lastChild;if(last)one('labels').v.forEach(l=>{const d=document.createElement('div');d.className='mv';const b=document.createElement('b');b.textContent=l[0].toLowerCase().replace(/(^|[\s(+&-])([a-z])/g,(m,a,c)=>a+c.toUpperCase());d.appendChild(b);d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(l[1],l[2],2.6);};list.insertBefore(d,last);});}
   syncYard();updView();
