@@ -878,7 +878,7 @@ function drawTug(t){
   box(t.x+d*(L/2-2)-1.5,t.y-3,3,6,2,'#222','#222',false);
   lamp(t.x-d*4,t.y,9,16,'warm',.8);lamp(t.x-d*7,t.y,12,7,'red',1);
 }
-function drawTugR(t){if(t.line)line3(t.x+Math.cos(t.a)*7,t.y+Math.sin(t.a)*7,2.5,t.line[0],t.line[1],3,1.2,'#d8cfa8');withFrame(t.x,t.y,t.a,()=>drawTug(t));}
+function drawTugR(t){if(t.line)line3(...tugWinch(t),2.5,t.line[0],t.line[1],3,1.2,'#d8cfa8');withFrame(t.x,t.y,t.a,()=>drawTug(t));}
 function drawBoat(b){
   const d=1;
   box(b.x-b.len/2,b.y-b.wid/2,b.len,b.wid,3,b.hull,b.hull,false);
@@ -1873,7 +1873,7 @@ function updateShips(dt){
   for(let i=ships.length-1;i>=0;i--)if(ships[i].dead){if(selected===ships[i])selectShip(null);ships.splice(i,1);}
 }
 /* ---- tugs ----
-   home > wait (one ahead on the channel line, one to the side) > lead and follow the ship > move round to the harbour side > push > home.
+   home > wait (one ahead on the channel line, one to the side) > lead and follow the ship > move round to the harbour side > push > home. The one astern keeps her bow to the ship, so she steams ahead and never tows backwards.
    Departing: home > lie off the harbour side with a line up > draw her off > escort > home.
    Beside a ship a tug is steered in the ship's own frame, so it turns and moves with the hull and keeps its distance. Everywhere else hullAt() stops it before it can touch anything. */
 function tugPath(t,ph,pts){t.ph=ph;t.path=pts;t.set=false;t.line=null;t.rel=null;}
@@ -1894,11 +1894,13 @@ function tugSail(t,dt){ // free sailing along t.path; returns true at the end
   const ux=d>.01?dx/d:0,uy=d>.01?dy/d:0;
   if(want>.5&&!w.sp){const L=v*v/28+8;for(let k=6;k<=Math.min(L,d+6);k+=8)if(hullAt(t,{x:t.x+ux*k,y:t.y+uy*k,a:Math.atan2(uy,ux),len:32,wid:15},0)){want=0;break;}} // something in the way: hold off until it has gone
   const ax=ux*want-t.vx,ay=uy*want-t.vy,m=Math.hypot(ax,ay),A=(w.sp?10:22)*dt,k=m>A?A/m:1;t.vx+=ax*k;t.vy+=ay*k;
-  const nv=Math.hypot(t.vx,t.vy),a=turnTo(t.a,w.a!==undefined?w.a:nv>2?Math.atan2(t.vy,t.vx):t.a,1.5*dt),x=t.x+t.vx*dt,y=t.y+t.vy*dt;
+  const nv=Math.hypot(t.vx,t.vy),a=turnTo(t.a,w.a!==undefined&&(w.sp||d<10)?w.a:nv>2?Math.atan2(t.vy,t.vx):t.a,1.5*dt),x=t.x+t.vx*dt,y=t.y+t.vy*dt;
   if(hullAt(t,{x,y,a,len:t.len,wid:t.wid},1)||!onWater(x,y)){t.vx=t.vy=0;if(!hullAt(t,{x:t.x,y:t.y,a,len:t.len,wid:t.wid},1))t.a=a;}
   else{t.x=x;t.y=y;t.a=a;}
   if(w.thru?d<Math.max(4,v*v/60):d<.35&&nv<1.5&&(w.a===undefined||angOff(t.a,w.a)<.02)){t.path.shift();if(!w.thru)t.vx=t.vy=0;}
   return !t.path.length;}
+// a tug works her line from whichever end faces the ship: the bow winch when she follows astern of her, the aft winch when she leads or pulls away
+function tugWinch(t){const c=Math.cos(t.a),n=Math.sin(t.a),k=(t.line[0]-t.x)*c+(t.line[1]-t.y)*n>0?10:-10.5;return[t.x+c*k,t.y+n*k];}
 function updateTugs(dt){
   tugs.forEach(t=>{
     const s=t.b.ship,N=t.b.side==='N',g=t.bow?1:-1,hl=s?s.len/2:0,x0=t.x,y0=t.y;
@@ -1909,7 +1911,7 @@ function updateTugs(dt){
       else if(t.ph==='wait'&&!s.clear&&simT-s.okAt>75)tugHome(t); // missed the gap between ferries: go back and wait for the next
       else if(t.ph==='back'){if(tugSail(t,dt)){t.ph='home';t.vx=t.vy=0;}}
       else if(t.ph==='wait'){const u=(t.x-s.x)*Math.cos(s.a)+(t.y-s.y)*Math.sin(s.a);if(s.clear&&(t.bow?u<hl+80:u<-hl-30||t.b.sw-s.s<60)){tugRel(t,s);t.ph='tow';}}
-      else if(t.ph==='tow'){const wide=!t.bow&&t.rel.u>-hl-28;if(relGo(t,s,g*(hl+34),wide?t.rel.v:0,t.bow?0:Math.PI,dt,30)&&!wide)t.up=true; // never cut across the stern
+      else if(t.ph==='tow'){const wide=!t.bow&&t.rel.u>-hl-28;if(relGo(t,s,g*(hl+34),wide?t.rel.v:0,0,dt,30)&&!wide)t.up=true; // never cut across the stern
         t.line=t.up?[s.x+Math.cos(s.a)*g*hl,s.y+Math.sin(s.a)*g*hl]:null;if(s.near&&(t.up||!t.bow&&Math.abs(t.rel.v)<2)){t.ph='round';t.up=false;t.line=null;t.leg=0;}}
       else if(t.ph==='round'){const lc=vs*(s.wid/2+21),al=g*hl*.55; // clear of the bow or stern, along the side, turn, then nose in
         if(t.leg===0){relGo(t,s,g*(hl+34),lc,0,dt);if(Math.abs(t.rel.v-lc)<2)t.leg=1;}
@@ -2596,7 +2598,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=11"></script>
+<script type="module" src="/3d/r3d.js?v=12"></script>
 <script>
 /* Visitor counter: one hit per browser session, reads the total otherwise. Fails silently. */
 (function(){

@@ -170,7 +170,7 @@ async function boot(){
     ferries.forEach((f,i)=>{const g=ferM[i];g.root.visible=f.vis;if(!f.vis)return;g.root.position.set(f.x,f.state==='berthed'?0:heave(f.x,f.y,.5),f.y);g.root.rotation.y=-f.a;
       if(env.lights>.04){const c=Math.cos(f.a),n=Math.sin(f.a);g.lamps.forEach(l=>dyn(f.x+l[0]*c-l[2]*n,l[1],f.y+l[0]*n+l[2]*c,l[3],l[4],l[5]));}});
     const lp=lines.geometry.attributes.position;tugs.forEach((k,i)=>{const g=tugM[i];g.position.set(k.x,heave(k.x,k.y,1.1),k.y);g.rotation.y=-k.a;
-      if(k.line)lp.array.set([k.x+Math.cos(k.a)*-6,4.2,k.y+Math.sin(k.a)*-6,k.line[0],10,k.line[1]],i*6);else lp.array.fill(0,i*6,i*6+6);dyn(k.x,13,k.y,5,'white',.8);});lp.needsUpdate=true;
+      if(k.line){const w=tugWinch(k);lp.array.set([w[0],5.2,w[1],k.line[0],10,k.line[1]],i*6);}else lp.array.fill(0,i*6,i*6+6);dyn(k.x,13,k.y,5,'white',.8);});lp.needsUpdate=true;
     cranes.forEach((c,i)=>craneM[i].update(c,putBox));
     trucks.forEach(k=>{const a=Math.atan2(k.dy,k.dx),y=GY+.1;pTrk.put(k.x,y,k.y,a,k.cab);if(k.loaded)putBox(k.x-Math.cos(a)*3.1,y+2.72,k.y-Math.sin(a)*3.1,a,k.box);if(env.lights>.05)dyn(k.x+Math.cos(a)*7,y+1.2,k.y+Math.sin(a)*7,4,'white',.7);});
     movers.forEach(m=>{const a=m.a;pStr.put(m.x,GY+.1,m.y,a);if(m.col)putBox(m.x,GY+4.6,m.y,a,m.col);dyn(m.x,GY+13,m.y,4,'amber',.9);});
