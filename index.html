@@ -216,7 +216,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script>/* set before anything is drawn, so the controls never flash up */(function(){var q=window.PHONE=matchMedia('(max-width:600px),(max-height:480px) and (pointer:coarse)'),c=document.body.classList,f=function(){c.toggle('phone',q.matches)};c.add('tidy');f();if(q.addEventListener)q.addEventListener('change',f)})();</script>
 <canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldName" role="img" aria-label="Freo Port"><i class="st" style="--d:0s;--n:.45s"></i><i style="--d:0.45s;--n:0.13s">f</i><i style="--d:0.58s;--n:0.11s">r</i><i style="--d:0.69s;--n:0.14s">e</i><i style="--d:0.83s;--n:0.17s">o</i><i style="--d:1s;--n:0.14s"> </i><i style="--d:1.14s;--n:0.12s">p</i><i style="--d:1.26s;--n:0.15s">o</i><i style="--d:1.41s;--n:0.11s">r</i><i style="--d:1.52s">t</i></div><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>
 <script>window.LOAD=(function(){
-  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/bus-stops.js":[34],"/bus-people.js":[4],"/signs.js":[4],"/lights.js":[1],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[10],"/people-data.js":[80],"/cafes.js":[3],"/people.js":[9],"/riders.js":[5],"/cyclists.js":[6],"/beach.js":[4],"/transport.js":[5],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[2],"/3d/dining-data.js":[4],"/3d/dining.js":[7],"/3d/director.js":[17],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[4],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/harbourrail.js":[7],"/3d/jshed.js":[5],"/3d/kit.js":[4],"/3d/landmarks.js":[32],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/portbeach.js":[12],"/3d/r3d.js":[17],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/strip.js":[12],"/3d/structures.js":[16],"/3d/truckstop.js":[11],"/3d/twowheel.js":[4],"/3d/vessels.js":[19],"/3d/visits.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[521,1777227],"/3d/data/landmarks.bin":[80,580320]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/bus-stops.js":[34],"/bus-people.js":[4],"/signs.js":[4],"/lights.js":[1],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[10],"/people-data.js":[81],"/cafes.js":[3],"/people.js":[9],"/riders.js":[5],"/cyclists.js":[6],"/beach.js":[4],"/transport.js":[5],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[2],"/3d/dining-data.js":[4],"/3d/dining.js":[7],"/3d/director.js":[17],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[4],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/harbourrail.js":[7],"/3d/jshed.js":[5],"/3d/kit.js":[4],"/3d/landmarks.js":[32],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/portbeach.js":[12],"/3d/r3d.js":[17],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/strip.js":[12],"/3d/structures.js":[16],"/3d/truckstop.js":[11],"/3d/twowheel.js":[4],"/3d/vessels.js":[19],"/3d/visits.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[521,1777227],"/3d/data/landmarks.bin":[80,580320]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
   for(var k in F)sum+=F[k][0];
   function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
   function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
@@ -245,7 +245,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <div id="topnav"><div id="radio"><button id="sfxBtn" type="button" aria-pressed="false" aria-label="Turn port sounds on" title="Port sounds off (N)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6v4H4l3.5 3V3L4 6z" fill="currentColor" stroke-linejoin="round"/><path class="wv" d="M10 5.8a3 3 0 0 1 0 4.4M12 3.6a6 6 0 0 1 0 8.8"/><path class="of" d="m10.5 6 4 4M14.5 6l-4 4"/></svg><span id="sfxLabel">port sounds</span></button><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play Freo Port Radio" title="Play music (M)"><svg class="pl" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg><svg class="pa" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span id="radioLabel">freo port radio</span></button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
 <a id="coffeeBtn" href="https://donate.stripe.com/5kQ28j521aWh7t66ewaAw0g" target="_blank" rel="noopener" aria-label="Buy me a coffee, $5, opens Stripe checkout">&#9749; <span>Buy me a coffee</span> <b>$5</b></a>
 <div id="wind" role="group" aria-label="Wind"><svg viewBox="0 0 84 84" fill="none" stroke="#fff" aria-hidden="true"><circle cx="42" cy="42" r="33" stroke-width="1" opacity=".75"/><g id="windNorth"><path d="M42 5v8" stroke-width="2"/></g><text id="windNL" text-anchor="middle" fill="#fff" stroke="none" font-size="12" font-weight="500">N</text><g id="windArrow"><path d="M42 66V20M32 31l10-12 10 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span id="windN">-</span><div id="windT"><span id="windU">km/h from the</span><span id="windD"></span><span id="windS"></span><span id="windG"></span></div></div>
-<!-- news:start --><a id="news" href="/blog/the-cappuccino-strip-shop-by-shop/"><small>Latest update</small><span>The Cappuccino Strip, shop by shop</span></a><!-- news:end -->
+<!-- news:start --><a id="news" href="/blog/yard-trucks-stop-vanishing-and-straddle-carriers-keep-working/"><small>Latest update</small><span>Yard trucks stop vanishing and straddle carriers keep working</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
@@ -807,7 +807,7 @@ const fishBoats=[];
 const cranes=[];
 berths.filter(b=>b.side==='N').forEach(b=>{({CT1:[-30],CT2:[-66,0,58],CT3:[-80,64],CT4:[-66,0,62]})[b.id].forEach(o=>cranes.push({b,cx:b.x+o,liv:b.id==='CT1'||b.id==='CT2'?'wht':b.id==='CT3'&&o<0?'str':'org',home:b.x+o,q:Math.random()*2,T:rnd(7.5,9.5),tr:-14,h:56,hang:false,raise:1,box:null,pad:null,at0:true}));});
 const movers=[],trucks=[],cars=[],ships=[],boats=[],utes=[];
-let truckTimer=2,carTimer=1,count=0,selected=null;
+let carTimer=1,count=0,selected=null;
 const anchored=[{x:-1750,y:-260,a:.5,len:200,wid:34,hull:'#40302a',kind:'bulk',fun:'#e8e8e8'},{x:-1950,y:250,a:.9,len:220,wid:36,hull:'#2c3b4b',kind:'bulk',fun:'#e8e8e8'},{x:-1500,y:620,a:.3,len:180,wid:30,hull:'#6a2c2c',kind:'bulk',fun:'#d9a21b'},{x:-2150,y:-900,a:.7,len:210,wid:34,hull:'#26405a',kind:'cont',fun:'#e8e8e8'}]; // all clear of the ship channel
 anchored.forEach(a=>{a.dir=1;a.load=1;a.cargo=[];a.d={name:'',kind:a.kind};const n=Math.floor((a.len-60)/9);for(let i=0;i<n*4;i++)a.cargo.push({t:1+Math.floor(Math.random()*4),c:Math.floor(Math.random()*PAL.length),cl:shipCols()});});
 /* Tug pool: two per berth, moored in one row on the free stretch of Victoria Quay, far enough apart to turn without touching. */
@@ -1639,7 +1639,7 @@ function drawGroundStatic(t){
   ctx.strokeStyle='rgba(0,0,0,.42)';ctx.lineWidth=Math.max(1,1.6*cam.z);ctx.beginPath();LAYERS.water.forEach(o=>{if(o.n!=='Fremantle Inner Harbour'&&o.n!=='Rous Head Harbour')return;const f=o.f,n=f.length/2;for(let i=0;i<n;i++){const j=(i+1)%n;if(Math.max(f[2*i],f[2*j])<-970)continue;if(Math.max(f[2*i],f[2*j])<-600&&Math.hypot(f[2*i]-f[2*j],f[2*i+1]-f[2*j+1])>200)continue;const a=P(f[2*i],f[2*i+1]),b=P(f[2*j],f[2*j+1]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}});ctx.stroke();
   // container yards: stack lanes and truck road
   berths.filter(b=>b.side==='N').forEach(b=>{rectG(b.x0-8,QN-196,6*46+14,162,'#5d5c55');for(let r=0;r<5;r++)line3(b.x0-8,QN-188+r*34,0,b.x0+6*46+6,QN-188+r*34,0,.5,shade('#e9e3c8',env.kG*.7));});
-  rectG(GX-10,TL-8.2,1330,16.4,'#8d897d');rectG(GX-10,TL-7,1330,14,'#2d3034');
+  rectG(GX-10,TL-8.2,1330,16.4,'#8d897d');rectG(GX-10,TL-7,1330,14,'#2d3034');rectG(17,TL-18.2,48,36.4,'#8d897d');rectG(18,TL-17,46,34,'#2d3034'); // with the trucks' turning area at the seaward end
   {const a=P(GX,TL),b=P(GX+1310,TL);ctx.setLineDash([8*cam.z,10*cam.z]);ctx.strokeStyle=shade('#d8d38a',env.kG);ctx.lineWidth=Math.max(.6,cam.z);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);}
   rectG(60,QN-10,1293,10,'#74726a');
   if(cam.z>.5)for(let x=80;x<=1340;x+=30)box(x,QN-3,1.6,1.6,1.8,'#2a2d30','#1c1e20',false);
@@ -2063,11 +2063,8 @@ function step(dt){
   cranes.forEach(c=>updCrane(c,dt));
   updateMovers(dt);
   // trucks
-  truckTimer-=dt;
-  const working=berths.filter(b=>b.side==='N'&&b.ship&&b.ship.state==='work'&&b.ship.d.kind==='cont').length;
-  if(truckTimer<=0&&working&&trucks.length<Math.min(6+working*4,OBS.trucks)){spawnTruck();truckTimer=rnd(2.2,4.5)/working;}
+  if(!trucks.length)startTrucks();
   trucks.forEach(t=>updTruck(t,dt));
-  for(let i=trucks.length-1;i>=0;i--)if(trucks[i].dead)trucks.splice(i,1);
   updateRoadTraffic(dt);updateBuses(dt);CYC.update(dt);PT.step(dt);
   updateQuayCars(dt);
   // cloud shadows drift with wind
@@ -2213,17 +2210,19 @@ function strTo(m,bl,then){const ax=aisleOf(bl),y=bl.y+bl.h/2,pad=m.at==='pad',c=
   if(ax!==m.ax){aisles.add(ax);m.old=m.ax;m.oldS=pad?0:QN-42-m.y;m.ax=ax;}m.fromPad=pad;m.at='go';return true;}
 function strStage(m){const c=m.c,xi=c.cx-34;if(!strGo(m,[[m.ax,m.y],...strHop(m.ax,xi,false),[xi,PADY],[padX(c),PADY]],()=>{m.at='stage';}))return false;c.stage=m;m.old=m.ax;m.oldS=QN-42-m.y;m.ax=null;m.at='go';return true;}
 // the stack to use: near the crane, with its aisle free, and the one that is owed a box (or has one too many)
-function strBlock(m,put,not){const x=m.c.cx;let r=null,q=1e9;for(const bl of blocks){const ax=aisleOf(bl);if(bl.noYard||bl===not||Math.abs(ax-x)>130||aisles.has(ax)&&ax!==m.ax||!(put?canPut(bl):canTake(bl)))continue;const d=Math.abs(ax-x)/46+(put?bl.k:-bl.k)*.5+Math.random()*1.5;if(d<q){q=d;r=bl;}}return r;}
+function strBlock(m,put,not){const x=m.c.cx;let r=null,q=1e9;for(const bl of blocks){const ax=aisleOf(bl);if(bl.noYard||bl===not||Math.abs(ax-x)>130||aisles.has(ax)&&ax!==m.ax||trucks.some(k=>k.ax===ax&&k.state==='in'&&!k.locked&&k.turn-k.s<170)||!(put?canPut(bl):canTake(bl)))continue;const d=Math.abs(ax-x)/46+(put?bl.k:-bl.k)*.5+Math.random()*1.5;if(d<q){q=d;r=bl;}}return r;}
 const strPut=(m,bl)=>{m.job=null;strOp(m,1.4,()=>{});const b=m.box;m.box=null;yardPut(bl,b,m);},strTake=(m,bl)=>{const b=yardTake(bl,m);strOp(m,1.4,()=>{m.box=b;m.lift=1;});};
 function strThink(m){const c=m.c,s=c.b.ship,act=working(c),still=Math.abs(m.x-padX(c))<.5,low=!c.at0&&(c.mode==='unload'?c.q%1>.49995&&c.q%1<.7:c.q%1<.2);
   // loading: fetch a box while the ship has room for it and this crane has finished unloading
   const want=act&&s.mode==='load'&&c.mode==='load'&&!(c.pad&&c.padIn)&&s.load+.014*onHand(c.b)<.9,take=c.pad&&(c.padIn||!act),mate=movers.some(k=>k.c===c&&k!==m&&k.at==='aisle'&&k.box&&k.job==='ship'); // mate: the other carrier has a box for the ship and needs this place; padIn: the box on the wharf came off the ship
   if(m.at==='stage'){
     if(!still){if(!act||Math.abs(c.cx-c.bay)<.01)if(strGo(m,[[m.x,PADY],[padX(c),PADY]],()=>{m.at='stage';}))m.at='go';return;}
-    if(c.padV||low||(m.box?c.pad:!take&&(c.pad||!want&&!mate)))return;
+    // with nothing coming for it here it does not stand about: it drives on under the crane to the yard, and its partner takes the place
+    const spare=!m.box&&!c.pad&&!want&&!(act&&s.mode==='unload')&&(m.bored=(m.bored||0)+.2)>8;
+    if(c.padV||low||(m.box?c.pad:!take&&(c.pad||!want&&!mate&&!spare)))return;
     if(strGo(m,[[m.x,PADY],[c.cx,PADY]],()=>{m.at='pad';
       if(m.box&&act)strOp(m,.9,()=>{c.pad=m.box;c.padIn=false;m.box=null;m.job=null;});else if(m.box)m.job=null;
-      else if(c.pad){m.box=c.pad;c.pad=null;m.lift=0;strOp(m,.9,()=>{});}})){c.padV=m;c.stage=null;m.at='go';}
+      else if(c.pad){m.box=c.pad;c.pad=null;m.lift=0;strOp(m,.9,()=>{});}})){c.padV=m;c.stage=null;m.at='go';m.bored=0;}
     return;}
   if(m.at==='pad'){
     if(m.box){const bl=strBlock(m,true);if(bl)strTo(m,bl,()=>strPut(m,bl));}
@@ -2254,27 +2253,25 @@ function updateMovers(dt){
     if(!u.X){const y0=QN-18.5,y1=QN-23.5;lvPath(u,[[600,y0],[1290,y0],[1303,y0+4],[1311,(y0+y1)/2],[1303,y1-4],[1290,y1],[112,y1],[99,y1-4],[91,(y0+y1)/2],[99,y0+4],[112,y0],[600,y0]],5);u.L=6;u.W=2.4;u.vmax=26;u.B=14;u.wait=0;u.limAt=s=>{const p=LV.at(u,s);return p[0]>1285||p[0]<117?7:26;};if(!LV.start(u,20+i*620)){u.X=null;return;}}
     if(LV.go(u,dt,26)){const v=u.v;LV.free(u);LV.start(u,.01);u.v=v;}});
 }
-/* trucks drive in along one lane, turn down an aisle, back out so they face the gate again, and leave by the other lane */
-const TL_IN=TL-3.5,TL_OUT=TL+3.5;
-function spawnTruck(){
-  const act=berths.filter(x=>x.side==='N'&&x.ship&&x.ship.state==='work'&&x.ship.d.kind==='cont');if(!act.length)return;
-  const bb=act[Math.floor(Math.random()*act.length)];
-  const bl=blocks.filter(q=>q.b===bb&&!q.noTruck&&!trucks.some(k=>k.ax===aisleOf(q)));if(!bl.length)return;const b=bl[Math.floor(Math.random()*bl.length)],ax=aisleOf(b),y=b.y+b.h/2;
-  const t={...boxTruck('semi','skel'),B:20,acc:9,wait:0,state:'in',loaded:Math.random()<.5,bx:newBox(),bl:b,ax,sp:rnd(28,38),cap:400,limAt:s=>t.cor.some(c=>s>c[0]-3&&s<c[1]+3)?8:s>t.len-90&&t.state==='in'?14:40};
-  t.box=t.bx.c;lvPath(t,[[GX-20,TL_IN],[ax,TL_IN],[ax,y+20]],15);t.end=t.len-20;t.H=[[t.cor[0][0]-4,t.len]];
-  if(LV.start(t,20)){LV.go(t,0,0);trucks.push(t);}
-}
+/* Yard trucks are a fixed set, never made or removed. Each runs a circuit: along the inner lane, down an aisle to give or take a box, back out, along the outer lane, round the turning area at the seaward end and in again. */
+const TL_IN=TL-3.5,TL_OUT=TL+3.5,TLOOP=[[62,TL_OUT],[50,TL+13],[26,TL+13],[26,TL-13],[50,TL-13],[62,TL_IN]];
+function truckRun(t,from){ // pick a stack no other truck is heading for, near a working ship if there is one
+  const act=b=>b.ship&&b.ship.state==='work'&&b.ship.d.kind==='cont',all=blocks.filter(q=>!q.noTruck&&!trucks.some(k=>k!==t&&k.ax===aisleOf(q))),L=all.filter(q=>act(q.b)&&(t.loaded?canPut(q):canTake(q))),l=L.length?L:all,b=l[Math.floor(Math.random()*l.length)];
+  t.bl=b;t.ax=aisleOf(b);t.locked=false;t.rev=false;t.state='in';lvPath(t,[...from,[t.ax,TL_IN],[t.ax,b.y+b.h/2+20]],15);t.end=t.len-20;t.turn=t.cor[t.cor.length-1][0];t.H=[[t.turn-4,t.len]];}
+function startTrucks(){
+  for(let i=0;i<OBS.trucks;i++){const t={...boxTruck('semi','skel'),B:20,acc:9,wait:0,v:0,loaded:i%2===0,bx:newBox(),sp:rnd(24,30),cap:400};t.box=t.bx.c;
+    t.limAt=s=>t.cor.some(c=>s>c[0]-3&&s<c[1]+3)?8:s>t.len-90&&t.state==='in'?14:40;
+    for(let k=0;k<20;k++){truckRun(t,[[GX,TL_IN]]);if(t.turn<60)continue;if(LV.start(t,rnd(20,t.turn-30))){LV.go(t,0,0);trucks.push(t);break;}}}}
 function updTruck(t,dt){
-  if(t.state==='stop'){t.hold-=dt;if(t.hold>0)return;if(t.pend){t.box=t.pend.c;t.bx=t.pend;t.pend=null;t.loaded=true;}const y=t.bl.y+t.bl.h/2,v={...t};LV.free(t);t.rev=true;t.state='back';lvPath(t,[[t.ax,y+20],[t.ax,TL_OUT],[t.ax+46,TL_OUT]],15);t.end=t.len-20;t.H=[[0,t.len]];t.v=0;LV.start(t,20);}
+  if(t.state==='stop'){t.hold-=dt;if(t.hold>0)return;if(t.pend){t.box=t.pend.c;t.bx=t.pend;t.pend=null;t.loaded=true;}const y=t.bl.y+t.bl.h/2;LV.free(t);t.rev=true;t.state='back';lvPath(t,[[t.ax,y+20],[t.ax,TL_OUT],[t.ax+46,TL_OUT]],15);t.end=t.len-20;t.H=[[0,t.len]];t.v=0;LV.start(t,20);}
   if(t.state==='in'&&!t.locked){ // take the aisle before turning into it, or wait on the lane
-    if(!aisles.has(t.ax)){if(t.s>t.cor[0][0]-90){aisles.add(t.ax);t.locked=true;t.end=t.len-20;}}else if(t.s<=t.cor[0][0]-20)t.end=Math.max(t.s+.2,Math.floor(t.cor[0][0]/2-10)*2);
+    if(!aisles.has(t.ax)){if(t.s>t.turn-90){aisles.add(t.ax);t.locked=true;t.end=t.len-20;}}else if(t.s<=t.turn-20)t.end=Math.max(t.s+.2,Math.floor(t.turn/2-10)*2);
     if(!t.locked&&t.end<t.len-20&&t.s>=t.end-1){t.v=0;return;}}
   if(!LV.go(t,dt,t.state==='back'?9:t.sp))return;
   if(t.state==='in'){if(!t.locked)return;t.state='stop';t.hold=rnd(2.5,4.5);
     if(t.loaded){if(canPut(t.bl)){t.loaded=false;yardPut(t.bl,t.bx,t);}}else if(canTake(t.bl))t.pend=yardTake(t.bl,t);
     count++;}
-  else if(t.state==='back'){LV.free(t);aisles.delete(t.ax);t.rev=false;t.state='out';lvPath(t,[[t.ax+46,TL_OUT],[GX-20,TL_OUT]],1);t.end=t.len-20;t.v=0;LV.start(t,20);}
-  else{LV.free(t);t.dead=true;}
+  else{LV.free(t);aisles.delete(t.ax);const x=t.ax+46;truckRun(t,[[x,TL_OUT],...TLOOP]);t.v=0;LV.start(t,20);}
 }
 /* cars on and off the vehicle carrier: in by the aisle east of a bay, out by the aisle west of it, one direction at a time */
 function updateQuayCars(dt){
@@ -2949,7 +2946,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=58" onerror="LOAD.fail()"></script>
+<script type="module" src="/3d/r3d.js?v=59" onerror="LOAD.fail()"></script>
 <script src="/sound.js?v=4"></script>
 <script>
 (function(){
