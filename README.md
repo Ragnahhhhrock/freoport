@@ -80,3 +80,11 @@ No two moving things may overlap, in either view.
 - **Land:** `LV` in `map/index.html`. Every vehicle books the ground ahead of it before it moves, and books a crossing as one piece. Buses are shifted into the traffic lanes (`busLane`) and use the same system; the level crossing is booked while a train passes. Divided roads run one way on each side, with two lanes on the main ones. A vehicle boxed in for too long is taken off the road.
 - **Time jumps:** when the clock is changed, `settle()` finishes any ship movement under way.
 - **Check:** `node tools/audit/collisions.js / 1800 16.5` lists any overlap. Run it after changing anything that moves.
+
+## Auto camera
+
+- `3d/director.js` runs the home page camera. It is on by default and changes view every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
+- Add landmarks to `LANDMARKS` and roaming routes to `ROUTES` at the top of the file.
+- `heights()` in `3d/r3d.js` reads a 4 m height grid of everything fixed once at load. The camera uses it to pick a clear angle and rise over buildings.
+- Dragging, scrolling or using a camera button pauses it for a minute. Choosing a view or landmark from the menu turns it off until Play is pressed. Visitors whose device asks for reduced motion start with it off.
+- `/map/` has no auto camera.

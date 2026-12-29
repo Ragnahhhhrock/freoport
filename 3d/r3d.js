@@ -7,6 +7,7 @@ import {makeKit} from './kit.js';
 import {makeStructures,setLandmarks} from './structures.js?v=7';
 import {makeVessels} from './vessels.js?v=7';
 import {makeRailway} from './railway.js?v=6';
+import {makeDirector} from './director.js?v=1';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=t=>{const e=document.getElementById('load3d');if(e)e.firstElementChild.textContent=t;};
@@ -103,7 +104,7 @@ async function boot(){
   /* ---------- camera: driven by the page's own cam {x,y,z,yaw,pitch} ---------- */
   const tgt=new V3(),ray=new THREE.Ray(),tmp=new V3(),plane=new THREE.Plane(new V3(0,1,0),0);let dist=1000;
   window.updView=()=>{const f=Math.PI/4+cam.yaw;VW.c=Math.cos(f);VW.s=Math.sin(f);VW.sp=Math.sin(cam.pitch);VW.zf=1.16*Math.cos(cam.pitch);
-    dist=H/(2*TAN*VW.S*cam.z);const cp=Math.cos(cam.pitch),lift=GY+Math.min(16,dist*.09)*(1-VW.sp);tgt.set(cam.x,lift,cam.y);
+    dist=H/(2*TAN*VW.S*cam.z);const cp=Math.cos(cam.pitch),auto=GY+Math.min(16,dist*.09)*(1-VW.sp),lift=cam.hk?auto+(cam.h-auto)*cam.hk:auto;tgt.set(cam.x,lift,cam.y);
     camera.position.set(cam.x+VW.s*cp*dist,Math.max(3.2,lift+VW.sp*dist),cam.y+VW.c*cp*dist);camera.near=Math.max(.6,dist*.035);camera.far=Math.max(12000,dist*5);camera.aspect=W/H;camera.lookAt(tgt);camera.updateProjectionMatrix();camera.updateMatrixWorld();};
   let labelMax=0; // while labels are drawn: hide places far beyond the view when looking along the ground
   window.P=(x,y,z=0)=>{tmp.set(x,z+GY,y);if(labelMax&&tmp.distanceTo(camera.position)>labelMax)return[-9999,-9999];tmp.project(camera);return tmp.z>1?[-9999,-9999]:[(tmp.x+1)/2*W,(1-tmp.y)/2*H];};
@@ -197,11 +198,23 @@ async function boot(){
   /* ---------- labels on the 2D overlay: a label is skipped where it would cover one already drawn ---------- */
   const placed=[],fT=ctx.fillText.bind(ctx),sT=ctx.strokeText.bind(ctx),room=(s,x,y)=>{if(x<-200||x>W+200||y<0||y>H)return false;const w=ctx.measureText(s).width/2+4;for(const p of placed)if(p.s===s&&Math.abs(p.x-x)<2)return true;for(const p of placed)if(Math.abs(p.x-x)<p.w+w&&Math.abs(p.y-y)<13)return false;placed.push({s,x,y,w});return true;};
   ctx.fillText=(s,x,y)=>{if(room(s,x,y))fT(s,x,y);};ctx.strokeText=(s,x,y)=>{if(room(s,x,y))sT(s,x,y);};
-  function overlay(t){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);placed.length=0;labelMax=cam.pitch<.2?Math.max(420,dist*2.6):Math.max(2500,dist*3);if(window.R3D_LABELS)window.R3D_LABELS();labelMax=0;if(env.flash>.01){ctx.fillStyle='rgba(235,240,255,'+(env.flash*.4).toFixed(3)+')';ctx.fillRect(0,0,W,H);}}
+  function overlay(t){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);placed.length=0;labelMax=cam.pitch<.2?Math.max(420,dist*2.6):Math.max(2500,dist*3);if(window.R3D_LABELS)window.R3D_LABELS();labelMax=0;if(env.flash>.01){ctx.fillStyle='rgba(235,240,255,'+(env.flash*.4).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
+    if(director.fade>.01){ctx.fillStyle='rgba(11,18,24,'+Math.min(1,director.fade).toFixed(3)+')';ctx.fillRect(0,0,W,H);}}
+
+  /* ---------- auto camera ---------- */
+  // height of everything fixed, on a 4 m grid, read back from one drawing of the port seen from straight above (in half metres)
+  function heights(){const x0=-1900,y0=-1500,c=4,nx=1200,ny=820,rt=new THREE.WebGLRenderTarget(nx,ny),o=new THREE.OrthographicCamera(-nx*c/2,nx*c/2,ny*c/2,-ny*c/2,1,900),px=new Uint8Array(nx*ny*4),h=new Float32Array(nx*ny);
+    o.position.set(x0+nx*c/2,500,y0+ny*c/2);o.up.set(0,0,-1);o.lookAt(o.position.x,0,o.position.z);o.updateMatrixWorld();
+    const hide=[sky,glows,rainM,lines,loose,...[pCar,pVan,pB1,pB2,pBF,pBR,pRig,pTrk,pStr,pUte,pLoc,pWag,pBoat,...rails].map(p=>p.m),...signs,...tugM,...ferM.map(g=>g.root),...[...live.values()].map(g=>g.root)].map(m=>[m,m.visible]);hide.forEach(q=>q[0].visible=false);
+    const m=new THREE.ShaderMaterial({side:THREE.DoubleSide,vertexShader:'varying float h;void main(){vec4 p=vec4(position,1.);\n#ifdef USE_INSTANCING\np=instanceMatrix*p;\n#endif\np=modelMatrix*p;h=p.y;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'varying float h;void main(){gl_FragColor=vec4(clamp(h/127.5,0.,1.),0.,0.,1.);}'});
+    const f=scene.fog,cc=R.getClearColor(new THREE.Color()),ca=R.getClearAlpha();scene.overrideMaterial=m;scene.fog=null;R.setClearColor(0,1);R.setRenderTarget(rt);R.clear();R.render(scene,o);R.readRenderTargetPixels(rt,0,0,nx,ny,px);
+    R.setRenderTarget(null);R.setClearColor(cc,ca);scene.overrideMaterial=null;scene.fog=f;hide.forEach(q=>q[0].visible=q[1]);rt.dispose();m.dispose();shadowDirty=true;
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)h[j*nx+i]=px[((ny-1-j)*nx+i)*4]/2;return{x0,y0,c,nx,ny,h};}
+  const director=window.DIRECTOR=makeDirector({TAN,GY,heights,roadPos});
 
   let frameNo=0,slow=0,tacc=0;
   window.R3D={size,camera,scene,renderer:R,
-    frame(t,dt){frameNo++;updView();sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);shadows();R.render(scene,camera);overlay(t);
+    frame(t,dt){frameNo++;director.tick();updView();sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);shadows();R.render(scene,camera);overlay(t);
       // keep it smooth on slower devices: drop resolution, then shadow detail
       if(frameNo>40&&!document.hidden){tacc+=dt;slow+=dt>.036?1:-.5;slow=Math.max(0,slow);if(slow>70){slow=0;if(ratio>.8){ratio=Math.max(.75,ratio*.8);size();}else if(sun.shadow.mapSize.x>1024){sun.shadow.mapSize.setScalar(sun.shadow.mapSize.x/2);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;}}}}};
   // landmark labels and menu entries

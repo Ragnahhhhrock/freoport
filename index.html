@@ -144,6 +144,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 @media (max-width:600px){#tod{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(62px + env(safe-area-inset-top));height:48px;padding-left:12px;gap:10px}#todSlider{height:46px}#todSlider::-webkit-slider-thumb{width:22px;height:32px;margin-top:-12px}#todSlider::-moz-range-thumb{width:18px;height:28px}#todNow{width:92px;font-size:16px}#todNow small{font-size:11px}}
 #ov{position:fixed;inset:0;pointer-events:none}
 body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
+#autoCam{position:fixed;right:12px;top:52px;z-index:3;width:286px;height:40px;display:flex;align-items:stretch;background:var(--fp-panel,#121C25);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);color:var(--fp-ink,#D6E2EA);overflow:hidden}#autoCam.on{border-color:var(--fp-phosphor,#5CF2B0)}#autoCam button{flex:none;width:42px;border:0;background:transparent;color:var(--fp-phosphor,#5CF2B0);cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}#autoCam button[hidden]{display:none}#autoCam button:hover{background:var(--fp-panel-hi,#1B2A36)}#autoCam button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:-2px}#autoCam .tx{flex:1;min-width:0;align-self:center;line-height:1.25}#autoCam small,#autoCam b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#autoCam small{font:500 10.5px var(--fp-mono,monospace);color:var(--fp-muted,#9DB0BF)}#autoCam b{font-size:12.5px;font-weight:600;color:var(--fp-ink-strong,#fff)}#autoCam i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--fp-phosphor,#5CF2B0);transform:scaleX(0);transform-origin:left}@media (max-width:600px){#autoCam{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(118px + env(safe-area-inset-top));width:auto;height:46px}#autoCam button{width:48px}#autoCam b{font-size:14px}#autoCam small{font-size:11px}}
 #load3d{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#0B1218;color:#D6E2EA;font:500 15px "Space Grotesk",system-ui,sans-serif;padding:24px;text-align:center}
 #load3d a{color:#5CF2B0}
 </style>
@@ -157,6 +158,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 </head>
 <body>
 <canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d" role="status"><span>Loading the 3D port</span></div>
+<div id="autoCam" role="group" aria-label="Auto camera"><button class="go" type="button"></button><span class="tx"></span><button class="nx" type="button" aria-label="Next view" title="Next view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 2l8 6-8 6zM11.5 2H14v12h-2.5z"/></svg></button><i></i></div>
 
 <button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
 <div id="tod" role="group" aria-label="Time of day"><svg viewBox="0 0 16 16" fill="none" stroke="#FFD27A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="#FFD27A"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg><input id="todSlider" type="range" min="5" max="29" step="any" value="12" aria-label="Time of day, from day to night"><svg viewBox="0 0 16 16" fill="#B9CBEA" aria-hidden="true"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z"/></svg><button id="todNow" type="button"><span id="todT">--:--</span><small id="todS">live</small></button></div>
@@ -207,7 +209,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
   <details><summary>Speed</summary>
     <div class="btns" id="spdBtns"><button data-s="1" class="on">1x</button><button data-s="3">3x</button><button data-s="8">8x</button></div>
   </details>
-  <details open><summary>Camera views</summary><div class="btns" id="viewBtns"></div></details>
+  <details open><summary>Camera views</summary><div class="btns" id="viewBtns"></div><div style="margin-top:8px">Auto camera changes view every</div><div class="btns" id="everyBtns"></div></details>
   <details open><summary>Landmarks (tap to fly)</summary><div id="lmlist" style="margin-top:4px"></div></details>
   <details><summary>Buses</summary><div id="busBoard" style="margin-top:4px"></div><div class="src">Tap a departure to find the bus. Routes and times: Public Transport Authority of WA. This data is available free of charge from <a href="https://www.transperth.wa.gov.au/About/Spatial-Data-Access" target="_blank" rel="noopener" style="color:inherit">www.transperth.wa.gov.au</a>.</div></details>
   <details><summary>Movements (sample, 3 Dec)</summary><div id="mvlist" style="margin-top:4px"></div></details>
@@ -2594,7 +2596,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=9"></script>
+<script type="module" src="/3d/r3d.js?v=10"></script>
 <script>
 /* Visitor counter: one hit per browser session, reads the total otherwise. Fails silently. */
 (function(){
