@@ -13,7 +13,7 @@ import {makeWatercraft} from './watercraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=2';
 import {makeTwoWheel} from './twowheel.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=1';
-import {makeDirector} from './director.js?v=37';
+import {makeDirector} from './director.js?v=38';
 import {makeBusStops} from './busstops.js?v=4';
 import {makeWildlife} from './wildlife.js?v=2';
 import {makeOcean} from './ocean.js?v=4';
@@ -104,7 +104,8 @@ async function boot(){
   // a box on its way between a vehicle and its place in the stack: up, across, down
   const slide=()=>{for(let i=slides.length-1;i>=0;i--){const o=slides[i],k=Math.max(0,(simT-o.t0)/1.4),e=k*k*(3-2*k);if(k>=1){o.end();slides.splice(i,1);continue;}let d=wrap(o.b.a-o.a.a);if(d>Math.PI/2)d-=Math.PI;if(d<-Math.PI/2)d+=Math.PI;putBox(o.a.x+(o.b.x-o.a.x)*e,o.a.y+(o.b.y-o.a.y)*e+Math.sin(Math.PI*k)*4.5,o.a.z+(o.b.z-o.a.z)*e,o.a.a+d*e,o.g);}};
   scene.add(yard);
-  {const L=[];for(const[x,y,n,h]of one('depot').v)for(let i=0;i<n;i++)for(let r=0;r<7;r++){const k=Math.max(1,h-(rnd()<.35?1:0)-(r===0||r===6?rnd()<.4:0));for(let q=0;q<k;q++)L.push({x:x+6.5+i*12.7,y:GY+.12+q*2.6+1.3,z:y+1.3+r*2.56});}if(L.length)scene.add(K.cargo(L));}
+  {const L=[];for(const[x,y,n,h]of one('depot').v)for(let i=0;i<n;i++)for(let r=0;r<7;r++){if([.5,6.5,12.5].some(u=>[0,2.6].some(w=>truckWay(x+i*12.7+u,y+r*2.56+w,2))))continue; // never on the yard trucks' way
+      const k=Math.max(1,h-(rnd()<.35?1:0)-(r===0||r===6?rnd()<.4:0));for(let q=0;q<k;q++)L.push({x:x+6.5+i*12.7,y:GY+.12+q*2.6+1.3,z:y+1.3+r*2.56});}if(L.length)scene.add(K.cargo(L));}
 
   /* ---------- moving things: pooled instances ---------- */
   const pool=(geo,mat,n)=>{let st=null;if(geo.attributes.piv){geo=geo.clone();geo.setAttribute('aSteer',st=new THREE.InstancedBufferAttribute(new Float32Array(n*2),2));st.setUsage(THREE.DynamicDrawUsage);}const m=new THREE.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.count=0;for(let i=0;i<n;i++){m.setColorAt(i,col.set('#fff'));m.setMatrixAt(i,Z0);}scene.add(m); // empty slots have no size, so a vehicle can never show at the map origin

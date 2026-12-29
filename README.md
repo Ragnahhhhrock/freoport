@@ -53,6 +53,8 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `tools/roads/build-leach.py` adds the High Street roundabout, slip lanes and about 500 m of highway from OpenStreetMap. A third value on a `GEO.road` entry marks a one-way road (2: trucks prefer it). Run it after `prep.py`.
 - Published: 2,050 container trucks in a 12-hour working day and how full they are (port truck survey, Nov 2018, reported by FreightWaves). Estimated: gates, short hauls to Rous Head, night and weekend shares, tractor and trailer mix (from the photos), other trucks.
 
+- Yard trucks (`spawnTruck`, `updTruck`) never reverse. `LOOPS` pairs the aisles between the stacks: down one, across behind the wharf on `XL`, up the next. `truckWay()` is the ground they sweep; poles and spare stacks are left out of it. `yardArrows()` places the painted arrows. The pairing is an estimate; the drive-through layout follows aerial views of Patrick's truck area.
+
 ## Traffic lights and signs
 
 - `signs.js` holds traffic lights, stop, give way and roundabout signs and speed limits from OpenStreetMap. Rebuild with `python3 tools/signs/build-signs.py`.
