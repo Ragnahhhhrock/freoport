@@ -4,12 +4,12 @@
 import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeKit} from './kit.js?v=2';
-import {makeStructures,setLandmarks} from './structures.js?v=9';
+import {makeStructures,setLandmarks} from './structures.js?v=10';
 import {makeVessels} from './vessels.js?v=9';
 import {makeRailway} from './railway.js?v=6';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=1';
-import {makeDirector} from './director.js?v=8';
+import {makeDirector} from './director.js?v=9';
 import {makePeople} from './people.js?v=1';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
@@ -75,7 +75,7 @@ async function boot(){
   function syncYard(){let ch=false;blocks.forEach((b,i)=>{const k=high(b)+'|'+(b.g[Math.min(b.tiers,high(b))-1][0][0].c);if(k!==ykey[i]){ykey[i]=k;yardBlock(i);ch=true;}});
     if(ch){yard.instanceMatrix.needsUpdate=true;yard.instanceColor.needsUpdate=true;yard.geometry.attributes.aRow.needsUpdate=true;shadowDirty=true;}}
   scene.add(yard);let shadowDirty=true;
-  {const L=[];for(const[x,y,n,h]of one('depot').v)for(let i=0;i<n;i++)for(let r=0;r<7;r++){const k=Math.max(1,h-(rnd()<.35?1:0)-(r===0||r===6?rnd()<.4:0));for(let q=0;q<k;q++)L.push({x:x+6.5+i*12.7,y:GY+.12+q*2.6+1.3,z:y+1.3+r*2.56});}if(L.length)scene.add(K.cargo(L));}
+  {const L=[];for(const[x,y,n,h]of one('depot').v)if(!yardWay(x,y,x+n*12.7,y+18))for(let i=0;i<n;i++)for(let r=0;r<7;r++){const k=Math.max(1,h-(rnd()<.35?1:0)-(r===0||r===6?rnd()<.4:0));for(let q=0;q<k;q++)L.push({x:x+6.5+i*12.7,y:GY+.12+q*2.6+1.3,z:y+1.3+r*2.56});}if(L.length)scene.add(K.cargo(L));}
 
   /* ---------- moving things: pooled instances ---------- */
   const pool=(geo,mat,n)=>{const m=new THREE.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.count=0;for(let i=0;i<n;i++){m.setColorAt(i,col.set('#fff'));m.setMatrixAt(i,Z0);}scene.add(m); // empty slots have no size, so a vehicle can never show at the map origin

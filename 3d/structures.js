@@ -29,6 +29,9 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
       for(let x=x0+7;x<x1;x+=21){if(!inW(x,z+s*3)||inW(x,z-s*3))continue;k.box(x,-.1,z+s*.9,2.2,2.1,1.1,'#1f2226');k.cyl(x+9,GY+.1,z-s*1.3,.32,.55,'#d2a024',.42,10).cyl(x+9,GY+.6,z-s*1.3,.5,.18,'#d2a024',.5,10);}};
     edge(64,1352,QN,1);edge(78,1163,QS,-1);
     for(const z of[QN-3.4,QN-27.4]){k.box(710,GY+.06,z,1270,.14,.9,'#77746c');k.box(710,GY+.16,z,1270,.1,.14,'#b9b2a6');}
+    // painted parking bays: one for every straddle carrier and yard truck
+    for(let x=TBAYS[0]-4;x<=TBAYS[TBAYS.length-1]+4;x+=8)k.box(x,GY+.2,TBY,.2,.04,21,'#eceae0');k.box((TBAYS[0]+TBAYS[TBAYS.length-1])/2,GY+.2,TBY+10.5,48.2,.04,.2,'#eceae0');
+    for(const x of SBAYS){for(const s of[-3.2,3.2])k.box(x+s,GY+.2,SBY,.2,.04,13.6,'#e8dfa8');k.box(x,GY+.2,SBY-6.8,6.6,.04,.2,'#e8dfa8');}
     for(const z of[QN-33,QN-37,QN-41])for(let x=95;x<1335;x+=10)k.box(x,GY+.07,z,5,.04,.2,'#e8dfa8');
     k.box(710,GY+.07,QN-1.9,1270,.05,.22,'#e6c23a');add(k.mesh());}
 
@@ -212,7 +215,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
    const fb=new Kit();fb.box(-.5,.1,0,8,1.3,3.1,'#ffffff').box(-1.4,1.4,0,3.4,1.7,2.2,'#f6f7f7').box(-1.4,2.2,0,3.45,.6,2.25,'#2c3a46').box(-1.4,3.1,0,3.8,.15,2.6,'#e4e8ea').cyl(-2,3.2,0,.07,3.4,'#d0d5d8').face([[3.5,1.4,-1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#dfe3e4').face([[3.5,.1,-1.5],[5.4,1.7,0],[3.5,1.4,-1.5]],'#ffffff').face([[3.5,.1,1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#ffffff');
    add(inst(fb.geo(),vc,one('fish').v.map(([x,z,a,l])=>({x,y:0,z,a:-a,sx:l/10.5,sy:l/10.5,sz:l/10.5,c:pick(['#ffffff','#ffffff','#dfe9f2','#f3e6d8','#cfe0ea'])}))));
    const k=new Kit();for(const[x,z,r,h]of one('tanks').v){if(z>300&&z<320&&x<0)continue;k.cyl(x,GY,z,r,h,'#e6eaec',r,30).cyl(x,GY+h,z,r,1.1,'#cdd3d6',r*.2,30);for(let i=0;i<18;i++){const a=2.2+i*.13;k.box(x+Math.cos(a)*(r+.4),GY+i*h/18,z+Math.sin(a)*(r+.4),.8,.12,.8,'#aeb6ba',-a);}}
-   const P=one('poles').v,hd=new Kit(),g=[];for(const[x,z,h]of P){const hi=h>30,Q=hi?32:h>21?14:12;k.cyl(x,GY,z,hi?.45:.16,Q,'#a5adb1',hi?.2:.09,8);if(hi){hd.box(x,GY+Q,z,3.6,.5,1.6,'#fff');k.box(x,GY+Q+.5,z,4,.15,2,'#8b9498');}else{k.beam([x,GY+Q,z],[x,GY+Q+.3,z+(z>0?1.8:-1.8)],.12,'#a5adb1');hd.box(x,GY+Q+.1,z+(z>0?1.8:-1.8),.9,.18,.45,'#fff');}lamp(x,GY+Q,z,hi?16:7,hi?'white':'warm',.9);const s=hi?110:44;g.push({x,y:GY+.45,z,sx:s,sz:s});}
+   const P=one('poles').v,hd=new Kit(),g=[];for(const[x,z,h]of P){if(z<QN-10&&yardWay(x-.5,z-.5,x+.5,z+.5))continue;const hi=h>30,Q=hi?32:h>21?14:12;k.cyl(x,GY,z,hi?.45:.16,Q,'#a5adb1',hi?.2:.09,8);if(hi){hd.box(x,GY+Q,z,3.6,.5,1.6,'#fff');k.box(x,GY+Q+.5,z,4,.15,2,'#8b9498');}else{k.beam([x,GY+Q,z],[x,GY+Q+.3,z+(z>0?1.8:-1.8)],.12,'#a5adb1');hd.box(x,GY+Q+.1,z+(z>0?1.8:-1.8),.9,.18,.45,'#fff');}lamp(x,GY+Q,z,hi?16:7,hi?'white':'warm',.9);const s=hi?110:44;g.push({x,y:GY+.45,z,sx:s,sz:s});}
    add(k.mesh(),hd.mesh(lampMat('#ffe2b0',5)));
    const pool=new THREE.MeshBasicMaterial({color:'#ffc27a',transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,map:tex(128,128,(g,w)=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'#fff');q.addColorStop(.35,'#777');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(0,0,w,w);})});
    const m=inst(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),pool,g,false);m.receiveShadow=false;m.renderOrder=12;add(m);makePool=pool;}

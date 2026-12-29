@@ -25,7 +25,7 @@ const r=await p.evaluate(({secs,hour,speed})=>{
  const three=!!document.getElementById('ov');
  const along=s=>{if(!three||typeof berthY!=='undefined')return 0;const b=s.berth;if(!b||b.sched)return 0;const want=b.side==='N'?QN+s.wid/2+1.6:QS-s.wid/2-1.6;return(want-b.y)*(1-Math.min(1,Math.abs(s.y-b.y)/70))*(Math.abs(s.x-b.x)<40?1:0);};
  const res={},ev={},land={};let steps=0;const active=new Set();let maxShips=0,arr=0,moves={};const jumps={};const lastP=new Map();
- const dt=.05;
+ const dt=.05,pv=new Map(),fleet={},edge=(x,y)=>Math.hypot(x-1465,y-1790)<90||Math.hypot(x-2513,y+672)<90;
  for(let t=0;t<secs;t+=dt*speed){update(dt);steps++;if(steps%2)continue;
   const W=[];V=[];
   ships.forEach(s=>{W.push(mk(s.d.kind==='sail'?'leeuwin':'ship',s.x,s.y+along(s),s.a||0,s.len,s.wid,s));moves[s.state]=(moves[s.state]||0)+1;});
@@ -33,6 +33,9 @@ const r=await p.evaluate(({secs,hour,speed})=>{
   tugs.forEach(k=>W.push(mk('tug',k.x,k.y,k.a,29,11.4,k)));if(typeof ferries!=='undefined')ferries.forEach(f=>{if(f.vis)W.push(mk('ferry',f.x,f.y,f.a,f.len,f.wid,f));});boats.forEach(b=>W.push(mk('boat',b.x,b.y,b.a!==undefined?b.a:(b.dx>0?0:Math.PI),b.len,b.len/13*4.2,b)));
   fishBoats.forEach(b=>W.push(mk('moored',b.x,b.y,b.a,b.len,4,b)));
   W.forEach(q=>{if(q.t==='tug'||q.t==='boat'||q.t==='ferry'||q.t==='ship'||q.t==='leeuwin'){if(!onWater(q.x,q.y)){land[q.t]=(land[q.t]||0)+1;(land.at=land.at||{})[q.t]=[Math.round(q.x),Math.round(q.y)];}const l=lastP.get(q.o);if(l){const d=Math.hypot(q.x-l[0],q.y-l[1])/(dt*2*speed),da=Math.abs(Math.atan2(Math.sin(Math.atan2(q.s,q.c)-l[2]),Math.cos(Math.atan2(q.s,q.c)-l[2])))/(dt*2*speed);const J=jumps[q.t]||(jumps[q.t]=[0,0]);J[0]=Math.max(J[0],d);J[1]=Math.max(J[1],da);}lastP.set(q.o,[q.x,q.y,Math.atan2(q.s,q.c)]);}});
+  // port vehicles are permanent: the same ones all the time, moving without a jump, and container trucks come and go only at the edge of the model
+  {const now=[...movers,...trucks,...RTV.filter(v=>v.plan)],K=new Set(now),r=dt*2*speed;now.forEach(o=>{const l=pv.get(o),k=o.plan?'boxtruck':o.A?'yardtruck':'straddle',x=o.px??o.x,y=o.py??o.y;if(l){const d=Math.hypot(x-l[0],y-l[1]);const f=fleet[k]||(fleet[k]={top:0,wait:0});f.top=Math.max(f.top,+(d/r).toFixed(1));f.wait=Math.max(f.wait,Math.round(o.leg===false||o.state==='park'?0:o.wait));}else if(t>1&&!edge(x,y)){(fleet.at=fleet.at||[]).push([k,'+',Math.round(x),Math.round(y),Math.round(t)]);}pv.set(o,[x,y,k]);});
+   pv.forEach((l,o)=>{if(!K.has(o)){pv.delete(o);if(!edge(l[0],l[1]))(fleet.at=fleet.at||[]).push([l[2],'-',Math.round(l[0]),Math.round(l[1]),Math.round(t),Math.round(o.wait)]);}});}
   RTV.forEach(v=>{if(v.px===undefined)return;if(v.pc)return art(v.dog?'train27':'semi',v,1);const q=rp(v);if(q)V.push(mk(v.t,q.x,q.y,v.ang,...(D[v.m]||D[v.t]),v,q.z));});
   trucks.forEach(k=>art('ytruck',k));
   movers.forEach(m=>V.push(mk('straddle',m.x,m.y,m.a,9,5.4,m)));
@@ -47,5 +50,5 @@ const r=await p.evaluate(({secs,hour,speed})=>{
      let s=ev[n]||(ev[n]=new WeakMap());let q=s.get(A.o);if(!q)s.set(A.o,q=new WeakMap());if(!q.has(B.o)){q.set(B.o,1);R.pairs=(R.pairs||0)+1;}}}});};
   scan(W,120);scan(V,24);
  }
- return{people:typeof PEOPLE!=='undefined'?PEOPLE.heads:0,strip:RTV.filter(v=>v.px>-60&&v.px<20&&v.py>860&&v.py<1170).length,res,land,jumps,moves,rtv:RTV.length,want:rtWant(),steps,removed:LV.gaveUp,boxes:RTV.filter(v=>v.plan).length,wantBoxes:rtWantBox(),trains:RTV.filter(v=>v.dog).length,stops:RTV.filter(v=>v.wait>5).length,tph:tugs.map(t=>t.ph).join(),q:moverQ.length,trucks:trucks.length,count,buses:typeof BUSV!=='undefined'?BUSV.length:0,busLate:typeof BUSV!=='undefined'?BUSV.filter(v=>v.wait>10).length:0,lag:typeof ferries!=='undefined'?ferries.map(f=>Math.round((f.lag||0)/1e3)):0,done:window.__n};},{secs,hour,speed});
+ return{fleet,people:typeof PEOPLE!=='undefined'?PEOPLE.heads:0,strip:RTV.filter(v=>v.px>-60&&v.px<20&&v.py>860&&v.py<1170).length,res,land,jumps,moves,rtv:RTV.length,want:rtWant(),steps,removed:LV.gaveUp,boxes:RTV.filter(v=>v.plan).length,wantBoxes:rtWantBox(),trains:RTV.filter(v=>v.dog).length,stops:RTV.filter(v=>v.wait>5).length,tph:tugs.map(t=>t.ph).join(),q:moverQ.length,trucks:trucks.length,count,buses:typeof BUSV!=='undefined'?BUSV.length:0,busLate:typeof BUSV!=='undefined'?BUSV.filter(v=>v.wait>10).length:0,lag:typeof ferries!=='undefined'?ferries.map(f=>Math.round((f.lag||0)/1e3)):0,done:window.__n};},{secs,hour,speed});
 console.log(JSON.stringify(r,null,1).replace(/\n\s{3,}/g,' '));await close();})();
