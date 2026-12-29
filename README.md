@@ -32,6 +32,8 @@ Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `
 `landmarks.js` replaces the plain OSM extrusions for named landmarks (Town Hall, Markets, Civic Centre and Library, FOMO, Cicerello's, Little Creatures, Mojos, pubs, churches) with hand-built models, adds Norfolk pines to Esplanade Reserve and an animated Ferris wheel. Footprints are from OSM; heights, roofs and colours are estimates. Cicerello's, Little Creatures and Mojos are unnamed in the OSM data and matched by position (Mojos is approximate).
 
 
+`3d/portbeach.js` draws Port Beach and Leighton Beach: Coast, Alchemy Saunas, the public toilets, the surf club's Port Beach annexe, the Fremantle Surf Life Saving Club, the Orange Box, the Leighton change rooms and oval, dunes, the rock wall and beach paths. Plans are from OSM; heights are estimates. References are listed in `tools/refs/SOURCES.md`.
+
 ## Road traffic
 
 A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, vans, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
