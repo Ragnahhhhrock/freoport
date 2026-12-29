@@ -4,7 +4,8 @@ import {makeBuilder} from './builder.js?v=1';
 /* plain footprints that these models stand in for, by plan centre */
 import {makePortBeach} from './portbeach.js?v=2';
 import {makeNorthMole} from './northmole.js?v=1';
-export const REPLACED=[[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653]];
+import {makeTruckStop} from './truckstop.js?v=1';
+export const REPLACED=[[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724]];
 export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
@@ -480,4 +481,5 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
    put(b,'Prison and Arts Centre walls');}
 makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offset});
 makeNorthMole({THREE,K,GY,scene,rocks,root,put,anim});
+makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene});
 }
