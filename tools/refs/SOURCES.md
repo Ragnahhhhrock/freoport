@@ -1002,3 +1002,8 @@ Looked at only; none of these photographs are copied into this repository or sho
 - Fronts, awnings, verandahs and table styles: Google Street View, March 2025, viewed only, not stored
 - Capri closing 13 Dec 2026, reopening early 2027 under new owners: PerthNow, 9 Dec 2026
 - 37 South Terrace: no tenant found, so it carries no name
+
+## Port lights and container yards (29 Dec 2026)
+- Positions, shadows and box colours: Esri World Imagery, Vantor WV02, 6 December 2025, 0.5 m. Sampled, not stored or shown.
+- Mast shapes and heights: Google Street View, Rudderham Drive (May 2026), Port Beach Road (May 2026) and the port road beside Rudderham Drive (Oct 2020). Looked at, not stored or shown.
+- Lease and yard outlines: OpenStreetMap contributors, ODbL.

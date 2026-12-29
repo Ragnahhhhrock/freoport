@@ -1,6 +1,7 @@
 import {GANG} from './deckfolk.js?v=1';
 import {makeLandmarks,REPLACED} from './landmarks.js?v=11';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and trees. */
+import {makeYards} from './yards.js?v=1';
 import {makeStreetLights} from './streetlights.js?v=1';
 import {notchLand,makeFerryPort} from './ferryport.js?v=2';
 export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
@@ -8,7 +9,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
   const add=(...o)=>o.forEach(m=>scene.add(m)),lamp=(x,y,z,r,t='warm',a=1)=>lamps.push([x,y,z,r,t,a]),lp=(a,b,t)=>a+(b-a)*t;
   const BL=of('bluff'),blTop=BL.length?Math.max(...BL.map(b=>b.z)):0,gy=(x,z)=>BL.some(b=>b.z===blTop&&inPoly(x,z,b.r[0]))?GY+blTop:GY;
   const noise=(a,b,n=5000,sc=60)=>tex(512,512,(g,w,h)=>{g.fillStyle=a;g.fillRect(0,0,w,h);for(let i=0;i<n;i++){g.fillStyle=b;g.globalAlpha=rnd()*.2;const s=1+rnd()*5;g.fillRect(rnd()*w,rnd()*h,s,s);}},1/sc,1/sc);
-  const wet=(m,r)=>{wetMats.push([m,r]);return m;};
+  const wet=(m,r)=>{wetMats.push([m,r]);return K.portLit(m);};
   /* water: one flat colour, no waves or animation */
   const seaMat=new THREE.MeshPhysicalMaterial({color:'#28667a',roughness:.46,metalness:0,specularIntensity:.4,envMapIntensity:.9});
   {const m=new THREE.Mesh(new THREE.CircleGeometry(16000,64).rotateX(-Math.PI/2),seaMat);m.receiveShadow=true;add(m);}
@@ -216,12 +217,13 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
    const fb=new Kit();fb.box(-.5,.1,0,8,1.3,3.1,'#ffffff').box(-1.4,1.4,0,3.4,1.7,2.2,'#f6f7f7').box(-1.4,2.2,0,3.45,.6,2.25,'#2c3a46').box(-1.4,3.1,0,3.8,.15,2.6,'#e4e8ea').cyl(-2,3.2,0,.07,3.4,'#d0d5d8').face([[3.5,1.4,-1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#dfe3e4').face([[3.5,.1,-1.5],[5.4,1.7,0],[3.5,1.4,-1.5]],'#ffffff').face([[3.5,.1,1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#ffffff');
    add(inst(fb.geo(),vc,one('fish').v.map(([x,z,a,l])=>({x,y:0,z,a:-a,sx:l/10.5,sy:l/10.5,sz:l/10.5,c:pick(['#ffffff','#ffffff','#dfe9f2','#f3e6d8','#cfe0ea'])}))));
    const k=new Kit();for(const[x,z,r,h]of one('tanks').v){if(z>300&&z<320&&x<0)continue;k.cyl(x,GY,z,r,h,'#e6eaec',r,30).cyl(x,GY+h,z,r,1.1,'#cdd3d6',r*.2,30);for(let i=0;i<18;i++){const a=2.2+i*.13;k.box(x+Math.cos(a)*(r+.4),GY+i*h/18,z+Math.sin(a)*(r+.4),.8,.12,.8,'#aeb6ba',-a);}}
-   const P=one('poles').v.filter(q=>!(q[0]>60&&q[0]<1352&&q[1]>QN-30&&q[1]<QN)),hd=new Kit(),g=[];for(const[x,z,h]of P){const hi=h>30,Q=hi?32:h>21?14:12;k.cyl(x,GY,z,hi?.45:.16,Q,'#a5adb1',hi?.2:.09,8);if(hi){hd.box(x,GY+Q,z,3.6,.5,1.6,'#fff');k.box(x,GY+Q+.5,z,4,.15,2,'#8b9498');}else{k.beam([x,GY+Q,z],[x,GY+Q+.3,z+(z>0?1.8:-1.8)],.12,'#a5adb1');hd.box(x,GY+Q+.1,z+(z>0?1.8:-1.8),.9,.18,.45,'#fff');}lamp(x,GY+Q,z,hi?16:7,hi?'white':'warm',.9);const s=hi?110:44;g.push({x,y:GY+.45,z,sx:s,sz:s});}
+   const P=one('poles').v.filter(q=>q[1]>0),hd=new Kit(),g=[];for(const[x,z,h]of P){const hi=h>30,Q=hi?32:h>21?14:12;k.cyl(x,GY,z,hi?.45:.16,Q,'#a5adb1',hi?.2:.09,8);if(hi){hd.box(x,GY+Q,z,3.6,.5,1.6,'#fff');k.box(x,GY+Q+.5,z,4,.15,2,'#8b9498');}else{k.beam([x,GY+Q,z],[x,GY+Q+.3,z+(z>0?1.8:-1.8)],.12,'#a5adb1');hd.box(x,GY+Q+.1,z+(z>0?1.8:-1.8),.9,.18,.45,'#fff');}lamp(x,GY+Q,z,hi?16:7,hi?'white':'warm',.9);const s=hi?110:44;g.push({x,y:GY+.45,z,sx:s,sz:s});}
    add(k.mesh(),hd.mesh(lampMat('#ffe2b0',5)));
    const pool=new THREE.MeshBasicMaterial({color:'#ffc27a',polygonOffset:true,polygonOffsetFactor:-13,polygonOffsetUnits:-40,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,map:tex(128,128,(g,w)=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'#fff');q.addColorStop(.35,'#777');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(0,0,w,w);})});
    const m=inst(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),pool,g,false);m.receiveShadow=false;m.renderOrder=12;add(m);makePool=pool;}
   makeFerryPort({THREE,K,GY,scene,add,lamp,anim});
   makeStreetLights({THREE,K,GY,add,lamp,pool:makePool,small});
+  makeYards({THREE,K,GY,add,lamp,small}); // North Quay's lights, stacks and paving
   return{seaMat,wetMats,lamps,pool:makePool,update(t,env){anim.forEach(f=>f(t));}};
 }
 let makePool=null,landmarks=null;
