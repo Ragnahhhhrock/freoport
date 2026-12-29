@@ -1,0 +1,649 @@
+# Reference photographs for the 3D landmarks
+
+The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from these photographs on Wikimedia Commons. None of the photographs are copied into this repository or shown on the site. Sizes come from OpenStreetMap footprints and published figures, not from the photos.
+
+## Round House (36)
+
+- [2018-01-30 101019 Fremantle anagoria.jpg](https://commons.wikimedia.org/wiki/File:2018-01-30_101019_Fremantle_anagoria.jpg), Anagoria, CC BY 3.0
+- [2018-01-30 101230 Round House Fremantle anagoria.jpg](https://commons.wikimedia.org/wiki/File:2018-01-30_101230_Round_House_Fremantle_anagoria.jpg), Anagoria, CC BY 3.0
+- [2018-01-30 101518 Round House Fremantle anagoria.jpg](https://commons.wikimedia.org/wiki/File:2018-01-30_101518_Round_House_Fremantle_anagoria.jpg), Anagoria, CC BY 3.0
+- [2018-01-30 101655 Round House Fremantle anagoria.jpg](https://commons.wikimedia.org/wiki/File:2018-01-30_101655_Round_House_Fremantle_anagoria.jpg), Anagoria, CC BY 3.0
+- [2018-01-30 102542 Round House Fremantle anagoria.jpg](https://commons.wikimedia.org/wiki/File:2018-01-30_102542_Round_House_Fremantle_anagoria.jpg), Anagoria, CC BY 3.0
+- [Arthur head n Roundhouse gnangarra-1.jpg](https://commons.wikimedia.org/wiki/File:Arthur_head_n_Roundhouse_gnangarra-1.jpg), User:Gnangarra, CC BY 2.5 au
+- [Arthur head res gnangarra.JPG](https://commons.wikimedia.org/wiki/File:Arthur_head_res_gnangarra.JPG), User:Gnangarra, CC BY 2.5 au
+- [AUS Perth, Fremantle, Round House 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Round_House_001.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Round House 002.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Round_House_002.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Round House 003.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Round_House_003.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Round House 005.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Round_House_005.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Round House 006.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Round_House_006.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Round House 007.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Round_House_007.jpg), -wuppertaler, CC BY 4.0
+- [Bathers beach and Port Authority building.jpg](https://commons.wikimedia.org/wiki/File:Bathers_beach_and_Port_Authority_building.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle Round House.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Round_House.jpg), Pascal Subtil, CC BY 2.0
+- [Fremantle tagged gnangarra.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_tagged_gnangarra.jpg), Gnangarra, CC BY 2.5 au
+- [Fremantle WA 6160, Australia - panoramio (15).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_WA_6160,_Australia_-_panoramio_(15).jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Fremantle-RoudHouse 2.jpg](https://commons.wikimedia.org/wiki/File:Fremantle-RoudHouse_2.jpg), David Hearle, CC BY 2.0
+- [Fremantle-RoundHouse.jpg](https://commons.wikimedia.org/wiki/File:Fremantle-RoundHouse.jpg), Original uploader was Tolo at en.wikipedia, CC BY-SA 3.0
+- [Freo gnangarra-109.jpg](https://commons.wikimedia.org/wiki/File:Freo_gnangarra-109.jpg), User:Gnangarra, CC BY 2.5 au
+- [Freopedia survey 2014-05-31 Round House.JPG](https://commons.wikimedia.org/wiki/File:Freopedia_survey_2014-05-31_Round_House.JPG), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 2.5 au
+- [Old Kerosene Store, Fremantle, January 2021 01.jpg](https://commons.wikimedia.org/wiki/File:Old_Kerosene_Store,_Fremantle,_January_2021_01.jpg), Calistemon, CC BY-SA 4.0
+- [Old Kerosene Store, Fremantle, January 2021 02.jpg](https://commons.wikimedia.org/wiki/File:Old_Kerosene_Store,_Fremantle,_January_2021_02.jpg), Calistemon, CC BY-SA 4.0
+- [Round House and Whalers Tunnel 28.JPG](https://commons.wikimedia.org/wiki/File:Round_House_and_Whalers_Tunnel_28.JPG), User:JarrahTree, CC BY 2.5 au
+- [Round House Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Round_House_Fremantle.jpg), unknown, Public domain
+- [Round House, Fremantle1.jpg](https://commons.wikimedia.org/wiki/File:Round_House,_Fremantle1.jpg), user:Moondyne, Public domain
+- [Round House, Fremantle2.jpg](https://commons.wikimedia.org/wiki/File:Round_House,_Fremantle2.jpg), user:Moondyne, Public domain
+- [Roundhouse - panoramio (1).jpg](https://commons.wikimedia.org/wiki/File:Roundhouse_-_panoramio_(1).jpg), Stephen Edmonds, CC BY-SA 3.0
+- [Roundhouse gnangarra-1.jpg](https://commons.wikimedia.org/wiki/File:Roundhouse_gnangarra-1.jpg), Gnangarra, CC BY 2.5 au
+- [Straight shot - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Straight_shot_-_panoramio.jpg), Stephen Edmonds, CC BY-SA 3.0
+- [The Roundhouse and the whaler's tunnel - panoramio.jpg](https://commons.wikimedia.org/wiki/File:The_Roundhouse_and_the_whaler%27s_tunnel_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [The Roundhouse, the first prison in WA - panoramio.jpg](https://commons.wikimedia.org/wiki/File:The_Roundhouse,_the_first_prison_in_WA_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [WTF Jim Owens Round House 1.jpg](https://commons.wikimedia.org/wiki/File:WTF_Jim_Owens_Round_House_1.jpg), Jim Owens (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Pilots Cottage signage.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Pilots_Cottage_signage.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Round House display with manequin.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Round_House_display_with_manequin.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Round House display.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Round_House_display.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+
+## Fremantle Town Hall (32)
+
+- [00 1636 Fremantle Town Hall - Western Australia.jpg](https://commons.wikimedia.org/wiki/File:00_1636_Fremantle_Town_Hall_-_Western_Australia.jpg), W. Bulach, CC BY-SA 4.0
+- [00 1638 Fremantle Town Hall.jpg](https://commons.wikimedia.org/wiki/File:00_1638_Fremantle_Town_Hall.jpg), W. Bulach, CC BY-SA 4.0
+- [2018-01-30 104232 Fremantle anagoria.jpg](https://commons.wikimedia.org/wiki/File:2018-01-30_104232_Fremantle_anagoria.jpg), Anagoria, CC BY 3.0
+- [2018-10-09 Fremantle civic centre demolition, beams visible.jpg](https://commons.wikimedia.org/wiki/File:2018-10-09_Fremantle_civic_centre_demolition,_beams_visible.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 4.0
+- [2018-10-09 Fremantle civic centre demolition.jpg](https://commons.wikimedia.org/wiki/File:2018-10-09_Fremantle_civic_centre_demolition.jpg), Sam Wilson, CC BY-SA 4.0
+- [AUS Perth, Fremantle, Town Hall 002.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Town_Hall_002.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Town Hall 007.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Town_Hall_007.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Town Hall 009.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Town_Hall_009.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Town Hall 010.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Town_Hall_010.jpg), -wuppertaler, CC BY 4.0
+- [Curtin statue during renovation of town hall.jpg](https://commons.wikimedia.org/wiki/File:Curtin_statue_during_renovation_of_town_hall.jpg), JarrahTree, CC BY 2.5 au
+- [Demolition of Fremantle civic centre, rubble.jpeg](https://commons.wikimedia.org/wiki/File:Demolition_of_Fremantle_civic_centre,_rubble.jpeg), Sam Wilson  (taken with LG G3), CC BY-SA 2.0
+- [Fremantle library entrance area.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_library_entrance_area.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle tagged gnangarra.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_tagged_gnangarra.jpg), Gnangarra, CC BY 2.5 au
+- [Fremantle Town Centre from north.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Town_Centre_from_north.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle Town Hall - Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Town_Hall_-_Fremantle.jpg), Haydn Blackey, CC BY-SA 2.0
+- [Fremantle Town Hall - window detail.JPG](https://commons.wikimedia.org/wiki/File:Fremantle_Town_Hall_-_window_detail.JPG), Gruyere, CC BY-SA 3.0
+- [Fremantle Town Hall from north side, 2024-09-26.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Town_Hall_from_north_side,_2024-09-26.jpg), Starfizzure, CC BY-SA 4.0
+- [Fremantle Town Hall High Street.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Town_Hall_High_Street.jpg), Unknown authorUnknown author, Public domain
+- [Fremantle town hall refurbishment January 2017 close.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_town_hall_refurbishment_January_2017_close.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle Town hall window.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Town_hall_window.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle Town Hall, Western Australia, 2022, 01.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Town_Hall,_Western_Australia,_2022,_01.jpg), Kgbo, CC BY-SA 4.0
+- [Fremantle Town Hall, Western Australia, 2022, 02.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Town_Hall,_Western_Australia,_2022,_02.jpg), Chris Olszewski, CC BY-SA 4.0
+- [Fremantle Town Hall, Western Australia, 2022, 07.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Town_Hall,_Western_Australia,_2022,_07.jpg), Kgbo, CC BY-SA 4.0
+- [Fremantle Town Hall, Western Australia.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Town_Hall,_Western_Australia.jpg), Nachoman-au, CC BY-SA 3.0
+- [Fremantle Town Hall.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Town_Hall.jpg), Rob, CC BY 2.0
+- [FremantleTownHall1 gobeirne.jpg](https://commons.wikimedia.org/wiki/File:FremantleTownHall1_gobeirne.jpg), Photograph by Greg O'Beirne, CC BY-SA 3.0
+- [Freopedia survey 2014-05-31 Fremantle and City of Fremantle.JPG](https://commons.wikimedia.org/wiki/File:Freopedia_survey_2014-05-31_Fremantle_and_City_of_Fremantle.JPG), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 2.5 au
+- [Gibson and Bruce, SLWA b6554792 2.png](https://commons.wikimedia.org/wiki/File:Gibson_and_Bruce,_SLWA_b6554792_2.png), Unknown authorUnknown author, Public domain
+- [Iron foundry stamp at Fremantle Town Hall.jpg](https://commons.wikimedia.org/wiki/File:Iron_foundry_stamp_at_Fremantle_Town_Hall.jpg), JarrahTree, CC BY 2.5 au
+- [OIC fremantle town hall.jpg](https://commons.wikimedia.org/wiki/File:OIC_fremantle_town_hall.jpg), User:Orderinchaos, CC BY-SA 3.0
+- [Swan on the town hall in Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Swan_on_the_town_hall_in_Fremantle.jpg), JarrahTree, CC BY 2.5 au
+- [Townhall Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Townhall_Fremantle.jpg), MaxEmanuel, CC0
+
+## WA Maritime Museum (41)
+
+- [AE2 Tower Port.jpg](https://commons.wikimedia.org/wiki/File:AE2_Tower_Port.jpg), Saberwyn, CC BY-SA 3.0
+- [AE2 Tower Starboard.jpg](https://commons.wikimedia.org/wiki/File:AE2_Tower_Starboard.jpg), Saberwyn, CC BY-SA 3.0
+- [Aerial view of Fremantle.JPG](https://commons.wikimedia.org/wiki/File:Aerial_view_of_Fremantle.JPG), Chewy m at English Wikipedia, CC BY 2.5
+- [Ancel Lugger, Fremantle, Western Australia.jpg](https://commons.wikimedia.org/wiki/File:Ancel_Lugger,_Fremantle,_Western_Australia.jpg), Nachoman-au, CC BY-SA 3.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_001.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 002.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_002.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 004.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_004.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 005.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_005.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 007.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_007.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 008.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_008.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 009.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_009.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 011.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_011.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 012.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_012.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 013.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_013.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 014.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_014.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 015.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_015.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 017.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_017.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 018.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_018.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 019.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_019.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 020.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_020.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 023.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_023.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 025.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_025.jpg), -wuppertaler, CC BY 4.0
+- [Australia II pan.JPG](https://commons.wikimedia.org/wiki/File:Australia_II_pan.JPG), CTBOLT, CC BY-SA 3.0
+- [Australia II winged keel.JPG](https://commons.wikimedia.org/wiki/File:Australia_II_winged_keel.JPG), CTBOLT, CC BY-SA 3.0
+- [Australia II.JPG](https://commons.wikimedia.org/wiki/File:Australia_II.JPG), CTBOLT, CC BY-SA 3.0
+- [Australia-II-keel (1).jpg](https://commons.wikimedia.org/wiki/File:Australia-II-keel_(1).jpg), kenhodge13, CC BY 2.0
+- [Australia-II-keel.jpg](https://commons.wikimedia.org/wiki/File:Australia-II-keel.jpg), kenhodge13, CC BY 2.0
+- [Bathers Beach and Western Australian Maritime Museum, September 2020.jpg](https://commons.wikimedia.org/wiki/File:Bathers_Beach_and_Western_Australian_Maritime_Museum,_September_2020.jpg), Calistemon, CC BY-SA 4.0
+- [Fremantle (2051672367).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_(2051672367).jpg), Phil Whitehouse from London, United Kingdom, CC BY 2.0
+- [Fremantle (2052458578).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_(2052458578).jpg), Phil Whitehouse from London, United Kingdom, CC BY 2.0
+- [Fremantle (2052458668).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_(2052458668).jpg), Phil Whitehouse from London, United Kingdom, CC BY 2.0
+- [Fremantle harbour from north mole January 2010.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_harbour_from_north_mole_January_2010.jpg), User:JarrahTree, CC BY 2.5 au
+- [Fremantle Maritime Museum and A Shed (cropped).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Maritime_Museum_and_A_Shed_(cropped).jpg), Sam Wilson, CC BY-SA 4.0
+- [Fremantle Maritime Museum and A Shed.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Maritime_Museum_and_A_Shed.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 4.0
+- [Fremantle Maritime Museum from FPA building.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Maritime_Museum_from_FPA_building.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 2.0
+- [Fremantle Maritime Museum main building from south mole.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Maritime_Museum_main_building_from_south_mole.jpg), JarrahTree, CC BY 2.5 au
+- [FremantleMaritimeMuseum2 gobeirne.jpg](https://commons.wikimedia.org/wiki/File:FremantleMaritimeMuseum2_gobeirne.jpg), Photograph by Greg O'Beirne, CC BY 2.5
+- [FremantleMaritimeMuseum3crop gobeirne.jpg](https://commons.wikimedia.org/wiki/File:FremantleMaritimeMuseum3crop_gobeirne.jpg), Photograph by Greg O'Beirne, CC BY 2.5
+- [FremantleMaritimeMuseum4crop gobeirne.jpg](https://commons.wikimedia.org/wiki/File:FremantleMaritimeMuseum4crop_gobeirne.jpg), Photograph by Greg O'Beirne, CC BY 2.5
+- [FremantleMaritimeMuseum5 gobeirne.jpg](https://commons.wikimedia.org/wiki/File:FremantleMaritimeMuseum5_gobeirne.jpg), Photograph by Greg O'Beirne, CC BY 2.5
+- [FremantleMaritimeMuseum6 gobeirne.jpg](https://commons.wikimedia.org/wiki/File:FremantleMaritimeMuseum6_gobeirne.jpg), Photograph by Greg O'Beirne, CC BY 2.5
+
+## Fremantle Ports building (39)
+
+- [2019-08-11 Fremantle Ports building, CY O'Connor photo v1.jpg](https://commons.wikimedia.org/wiki/File:2019-08-11_Fremantle_Ports_building,_CY_O%27Connor_photo_v1.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 4.0
+- [2019-08-11 Howard Taylor mosaic.jpg](https://commons.wikimedia.org/wiki/File:2019-08-11_Howard_Taylor_mosaic.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 4.0
+- [AUS Perth, Fremantle, Harbour 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Harbour_001.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Harbour 002.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Harbour_002.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Harbour 022.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Harbour_022.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Harbour 023.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Harbour_023.jpg), -wuppertaler, CC BY 4.0
+- [Bathers beach and Port Authority building.jpg](https://commons.wikimedia.org/wiki/File:Bathers_beach_and_Port_Authority_building.jpg), JarrahTree, CC BY 2.5 au
+- [C. Y. O'Connor Memorial and Fremantle Port Authority Building, July 2024 02.jpg](https://commons.wikimedia.org/wiki/File:C._Y._O%27Connor_Memorial_and_Fremantle_Port_Authority_Building,_July_2024_02.jpg), Calistemon, CC BY-SA 4.0
+- [C.Y. O'Conner statue - panoramio.jpg](https://commons.wikimedia.org/wiki/File:C.Y._O%27Conner_statue_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Crowded image Fremantle March 2017.jpg](https://commons.wikimedia.org/wiki/File:Crowded_image_Fremantle_March_2017.jpg), JarrahTree, CC BY 2.5 au
+- [CY OConnor Statue Fremantle.jpg](https://commons.wikimedia.org/wiki/File:CY_OConnor_Statue_Fremantle.jpg), Nachoman-au, CC BY-SA 3.0
+- [Entrance to the Port Authority Building.jpg](https://commons.wikimedia.org/wiki/File:Entrance_to_the_Port_Authority_Building.jpg), Sam Wilson, CC BY-SA 2.0
+- [Esplanade trees and Port Authority building from fishing boat harbour.jpg](https://commons.wikimedia.org/wiki/File:Esplanade_trees_and_Port_Authority_building_from_fishing_boat_harbour.jpg), JarrahTree, CC BY 2.5 au
+- [Ferry queue in front of 'B' Shed (32570197854).jpg](https://commons.wikimedia.org/wiki/File:Ferry_queue_in_front_of_%27B%27_Shed_(32570197854).jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 2.0
+- [FPA back door.jpg](https://commons.wikimedia.org/wiki/File:FPA_back_door.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle Authority building with TAFE building on Fleet Street.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Authority_building_with_TAFE_building_on_Fleet_Street.jpg), JarrahTree, CC BY-SA 4.0
+- [Fremantle Harbour.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Harbour.jpg), Amanda Slater, CC BY-SA 2.0
+- [Fremantle Port Authority - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Port_Authority_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Fremantle Port Authority building - panoramio - Ché Lydia Xyang.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Port_Authority_building_-_panoramio_-_Ch%C3%A9_Lydia_Xyang.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Fremantle Port Authority building - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Port_Authority_building_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Fremantle Port Authority.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Port_Authority.jpg), Nachoman-au, CC BY-SA 3.0
+- [Fremantle railway station looking south.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_looking_south.jpg), JarrahTree, CC BY 2.5 au
+- [Italian Navy NHIndustries NH90 3-03 Fremantle, 2017 (04).jpg](https://commons.wikimedia.org/wiki/File:Italian_Navy_NHIndustries_NH90_3-03_Fremantle,_2017_(04).jpg), Bahnfrend, CC BY-SA 4.0
+- [Italian Navy NHIndustries NH90 3-03 Fremantle, 2017 (06).jpg](https://commons.wikimedia.org/wiki/File:Italian_Navy_NHIndustries_NH90_3-03_Fremantle,_2017_(06).jpg), Bahnfrend, CC BY-SA 4.0
+- [Maersk Virginia, Fremantle, 2015 (04).JPG](https://commons.wikimedia.org/wiki/File:Maersk_Virginia,_Fremantle,_2015_(04).JPG), Bahnfrend, CC BY-SA 4.0
+- [MS Astor, Fremantle, 2014 (02).JPG](https://commons.wikimedia.org/wiki/File:MS_Astor,_Fremantle,_2014_(02).JPG), Bahnfrend, CC BY-SA 4.0
+- [Old Kerosene Store, Fremantle, January 2021 02.jpg](https://commons.wikimedia.org/wiki/File:Old_Kerosene_Store,_Fremantle,_January_2021_02.jpg), Calistemon, CC BY-SA 4.0
+- [Port Authority building E Shed and crane.jpg](https://commons.wikimedia.org/wiki/File:Port_Authority_building_E_Shed_and_crane.jpg), JarrahTree, CC BY 2.5 au
+- [Rainbow over Fremantle, 2017 (01).jpg](https://commons.wikimedia.org/wiki/File:Rainbow_over_Fremantle,_2017_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Train passing the Fremantle Port Authority building.jpg](https://commons.wikimedia.org/wiki/File:Train_passing_the_Fremantle_Port_Authority_building.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Victoria Quay gnangarra-16.jpg](https://commons.wikimedia.org/wiki/File:Victoria_Quay_gnangarra-16.jpg), User:Gnangarra, CC BY 2.5 au
+- [WTF Cathy Hall Bins at Port Authority.jpg](https://commons.wikimedia.org/wiki/File:WTF_Cathy_Hall_Bins_at_Port_Authority.jpg), Cathy Hall (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Cathy Hall FPA building detail.jpg](https://commons.wikimedia.org/wiki/File:WTF_Cathy_Hall_FPA_building_detail.jpg), Cathy Hall (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Cathy Hall FPA building.jpg](https://commons.wikimedia.org/wiki/File:WTF_Cathy_Hall_FPA_building.jpg), Cathy Hall (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Cathy Hall Port Authority building.jpg](https://commons.wikimedia.org/wiki/File:WTF_Cathy_Hall_Port_Authority_building.jpg), Cathy Hall (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Cathy Hall Port Authority buildings and carpark.jpg](https://commons.wikimedia.org/wiki/File:WTF_Cathy_Hall_Port_Authority_buildings_and_carpark.jpg), Cathy Hall (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck B Shed cafe.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_B_Shed_cafe.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Port Authority building with carpark.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Port_Authority_building_with_carpark.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Port Authority building.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Port_Authority_building.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+
+## Passenger Terminal (32)
+
+- ['Orcades' departing Fremantle, Western Australia, 1968 - Flickr - PhillipC.jpg](https://commons.wikimedia.org/wiki/File:%27Orcades%27_departing_Fremantle,_Western_Australia,_1968_-_Flickr_-_PhillipC.jpg), Phillip Capper from Wellington, New Zealand, CC BY 2.0
+- [AIDAaura, Fremantle, 2018 (01).jpg](https://commons.wikimedia.org/wiki/File:AIDAaura,_Fremantle,_2018_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [AIDAaura, Fremantle, 2018 (02).jpg](https://commons.wikimedia.org/wiki/File:AIDAaura,_Fremantle,_2018_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [AIDAaura, Fremantle, 2018 (03).jpg](https://commons.wikimedia.org/wiki/File:AIDAaura,_Fremantle,_2018_(03).jpg), Bahnfrend, CC BY-SA 4.0
+- [Amsterdam, Fremantle, 2018 (01).jpg](https://commons.wikimedia.org/wiki/File:Amsterdam,_Fremantle,_2018_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Amsterdam, Fremantle, 2018 (02).jpg](https://commons.wikimedia.org/wiki/File:Amsterdam,_Fremantle,_2018_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [Amsterdam, Fremantle, 2018 (03).jpg](https://commons.wikimedia.org/wiki/File:Amsterdam,_Fremantle,_2018_(03).jpg), Bahnfrend, CC BY-SA 4.0
+- [Amsterdam, Fremantle, 2018 (04).jpg](https://commons.wikimedia.org/wiki/File:Amsterdam,_Fremantle,_2018_(04).jpg), Bahnfrend, CC BY-SA 4.0
+- [Amsterdam, Fremantle, 2018 (06).jpg](https://commons.wikimedia.org/wiki/File:Amsterdam,_Fremantle,_2018_(06).jpg), Bahnfrend, CC BY-SA 4.0
+- [Amsterdam, Fremantle, 2018 (07).jpg](https://commons.wikimedia.org/wiki/File:Amsterdam,_Fremantle,_2018_(07).jpg), Bahnfrend, CC BY-SA 4.0
+- [Athena, Fremantle, 2010 (5522457830).jpg](https://commons.wikimedia.org/wiki/File:Athena,_Fremantle,_2010_(5522457830).jpg), Graeme Churchard from Bristol (51.473110 -2.625987), UK, CC BY 2.0
+- [AU-fremantle-band.jpg](https://commons.wikimedia.org/wiki/File:AU-fremantle-band.jpg), Balou46, CC BY-SA 4.0
+- [Fremantle Passenger Terminal (33031204030).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Passenger_Terminal_(33031204030).jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 2.0
+- [Fremantle Passenger Terminal (33049070640).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Passenger_Terminal_(33049070640).jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 2.0
+- [Fremantle Passenger Terminal (33413945225).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Passenger_Terminal_(33413945225).jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 2.0
+- [Fremantle Passenger Terminal in the morning 01.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Passenger_Terminal_in_the_morning_01.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle Passenger Terminal in the morning 03.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Passenger_Terminal_in_the_morning_03.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle Passenger Terminal in the morning 04.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Passenger_Terminal_in_the_morning_04.jpg), Sam Wilson, CC BY-SA 4.0
+- [Fremantle Passenger Terminal, 2016 (01).JPG](https://commons.wikimedia.org/wiki/File:Fremantle_Passenger_Terminal,_2016_(01).JPG), Bahnfrend, CC BY-SA 4.0
+- [Fremantle Passenger Terminal, 2016 (02).JPG](https://commons.wikimedia.org/wiki/File:Fremantle_Passenger_Terminal,_2016_(02).JPG), Bahnfrend, CC BY-SA 4.0
+- [Fremantle Passenger Terminal, 2019 (02).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Passenger_Terminal,_2019_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [Fremantle Passenger Terminal.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Passenger_Terminal.jpg), Nachoman-au, CC BY-SA 3.0
+- [Fremantle Terminal Victoria Quay from behind security fence.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Terminal_Victoria_Quay_from_behind_security_fence.jpg), JarrahTree, CC BY 2.5 au
+- [Freo Harbour 609.JPG](https://commons.wikimedia.org/wiki/File:Freo_Harbour_609.JPG), User:JarrahTree, CC BY 2.5 au
+- [Ovation of the Seas, Fremantle, 2016 (01).jpg](https://commons.wikimedia.org/wiki/File:Ovation_of_the_Seas,_Fremantle,_2016_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Ovation of the Seas, Fremantle, 2016 (02).jpg](https://commons.wikimedia.org/wiki/File:Ovation_of_the_Seas,_Fremantle,_2016_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [Ovation of the Seas, Fremantle, 2016 (03).jpg](https://commons.wikimedia.org/wiki/File:Ovation_of_the_Seas,_Fremantle,_2016_(03).jpg), Bahnfrend, CC BY-SA 4.0
+- [Queen Mary 2, Fremantle, 2017 (01).jpg](https://commons.wikimedia.org/wiki/File:Queen_Mary_2,_Fremantle,_2017_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Queen Mary 2, Fremantle, 2017 (03).jpg](https://commons.wikimedia.org/wiki/File:Queen_Mary_2,_Fremantle,_2017_(03).jpg), Bahnfrend, CC BY-SA 4.0
+- [Queen Mary 2, Fremantle, 2017 (04).jpg](https://commons.wikimedia.org/wiki/File:Queen_Mary_2,_Fremantle,_2017_(04).jpg), Bahnfrend, CC BY-SA 4.0
+- [Queen Mary 2, Fremantle, 2017 (05).jpg](https://commons.wikimedia.org/wiki/File:Queen_Mary_2,_Fremantle,_2017_(05).jpg), Bahnfrend, CC BY-SA 4.0
+- [Victoria Quay 63.JPG](https://commons.wikimedia.org/wiki/File:Victoria_Quay_63.JPG), User:JarrahTree, CC BY 2.5 au
+
+## Fremantle Markets (34)
+
+- [00 1626 Fremantle Markets.jpg](https://commons.wikimedia.org/wiki/File:00_1626_Fremantle_Markets.jpg), W. Bulach, CC BY-SA 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_001.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 002.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_002.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 003.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_003.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 005.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_005.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 006.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_006.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 007.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_007.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 009.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_009.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 010.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_010.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 011.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_011.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 013.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_013.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 014.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_014.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 015.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_015.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Fremantle Markets 016.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_016.jpg), -wuppertaler, CC BY 4.0
+- [Banana Fremantle markets gn.jpg](https://commons.wikimedia.org/wiki/File:Banana_Fremantle_markets_gn.jpg), Gnangcomapp, CC BY-SA 4.0
+- [Buskers Fremantle Markets.jpg](https://commons.wikimedia.org/wiki/File:Buskers_Fremantle_Markets.jpg), Cicely Binford from Perth, Australia, CC BY-SA 2.0
+- [Fremantle Market entrance from South Tce.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Market_entrance_from_South_Tce.jpg), Orderinchaos, CC BY-SA 4.0
+- [Fremantle Markets (24011647411).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Markets_(24011647411).jpg), David Stanley from Nanaimo, Canada, CC BY 2.0
+- [Fremantle Markets - Fremantle, Western Australia.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Markets_-_Fremantle,_Western_Australia.jpg), EurovisionNim, CC BY-SA 4.0
+- [Fremantle Markets and Warder's Cottages, Fremantle, July 2023.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Markets_and_Warder%27s_Cottages,_Fremantle,_July_2023.jpg), Calistemon, CC BY-SA 4.0
+- [Fremantle Markets northwest corner iphone shot 2013.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Markets_northwest_corner_iphone_shot_2013.jpg), User:JarrahTree, CC BY 2.5 au
+- [Fremantle Markets shopfront.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Markets_shopfront.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Fremantle Markets, July 2023 01.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Markets,_July_2023_01.jpg), Calistemon, CC BY-SA 4.0
+- [Fremantle Markets, July 2023 02.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Markets,_July_2023_02.jpg), Calistemon, CC BY-SA 4.0
+- [Fremantle Markets, July 2023 03.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Markets,_July_2023_03.jpg), Calistemon, CC BY-SA 4.0
+- [Fremantle Markets, July 2023 04.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Markets,_July_2023_04.jpg), Calistemon, CC BY-SA 4.0
+- [Fremantle Markets, Western Australia.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Markets,_Western_Australia.jpg), SeanMack, CC BY-SA 3.0
+- [Fremantle-Markets.jpg](https://commons.wikimedia.org/wiki/File:Fremantle-Markets.jpg), MaxEmanuel, CC0
+- [FremantleMarkets1 gobeirne.jpg](https://commons.wikimedia.org/wiki/File:FremantleMarkets1_gobeirne.jpg), Photograph by Greg O'Beirne, CC BY 2.5
+- [FremantleMarkets1904.jpg](https://commons.wikimedia.org/wiki/File:FremantleMarkets1904.jpg), Unknown authorUnknown author, Public domain
+- [FremantleMarkets1crop gobeirne.jpg](https://commons.wikimedia.org/wiki/File:FremantleMarkets1crop_gobeirne.jpg), Photograph by Greg O'Beirne, CC BY-SA 3.0
+- [FremantleMarkets3 gobeirne.jpg](https://commons.wikimedia.org/wiki/File:FremantleMarkets3_gobeirne.jpg), Photograph by Greg O'Beirne, CC BY-SA 3.0
+- [FremantleMarketsFoundationStone gobeirne.jpg](https://commons.wikimedia.org/wiki/File:FremantleMarketsFoundationStone_gobeirne.jpg), gobeirne, CC BY 3.0
+- [FremantleMarketsNight1 gobeirne.jpg](https://commons.wikimedia.org/wiki/File:FremantleMarketsNight1_gobeirne.jpg), Photograph by Greg O'Beirne, CC BY 2.5
+
+## Railway Station (29)
+
+- [2015 Volgren Optimus bodied Volvo B7RLE, Transperth (Transdev) (TP2290).jpg](https://commons.wikimedia.org/wiki/File:2015_Volgren_Optimus_bodied_Volvo_B7RLE,_Transperth_(Transdev)_(TP2290).jpg), EurovisionNim, CC BY-SA 4.0
+- [2019-04-11 2134 Fremantle railway station at night.jpg](https://commons.wikimedia.org/wiki/File:2019-04-11_2134_Fremantle_railway_station_at_night.jpg), Sam Wilson  (taken with LG G6), CC BY-SA 4.0
+- [Closed main door at Fremantle Railway Station.jpg](https://commons.wikimedia.org/wiki/File:Closed_main_door_at_Fremantle_Railway_Station.jpg), Sam Wilson  (taken with LG G3), CC BY-SA 2.0
+- [CSR004 + train Victoria Quay, 2017.jpg](https://commons.wikimedia.org/wiki/File:CSR004_%2B_train_Victoria_Quay,_2017.jpg), Bahnfrend, CC BY-SA 4.0
+- [Fremantle gate line.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_gate_line.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Fremantle Railway Station (6332571198).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Railway_Station_(6332571198).jpg), Hugh Llewelyn, CC BY-SA 2.0
+- [Fremantle railway station - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Fremantle railway station entrance hall.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_entrance_hall.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle railway station from the other side of the tracks.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_from_the_other_side_of_the_tracks.jpg), Sam Wilson  (taken with LG G6), CC BY-SA 2.0
+- [Fremantle Railway Station from the top of the FPA building.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Railway_Station_from_the_top_of_the_FPA_building.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 2.0
+- [Fremantle Railway Station from the west 02.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Railway_Station_from_the_west_02.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle railway station front 01.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_front_01.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 4.0
+- [Fremantle railway station front 03.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_front_03.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 4.0
+- [Fremantle railway station front from south end.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_front_from_south_end.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle railway station history panel three.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_history_panel_three.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle railway station lettering.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_lettering.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle railway station looking south.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_looking_south.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle railway station train approaching.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_train_approaching.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle railway station western end platform .jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_station_western_end_platform_.jpg), User:JarrahTree, CC BY 2.5 au
+- [Fremantle Railway station, June 2017.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Railway_station,_June_2017.jpg), Calistemon, CC BY-SA 4.0
+- [Fremantle Railway Station.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Railway_Station.jpg), user:Moondyne, Public domain
+- [Fremantle station back entrance.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_station_back_entrance.jpg), User:Orderinchaos, CC BY-SA 3.0
+- [Fremantle station platform night.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_station_platform_night.jpg), Orderinchaos, CC BY-SA 4.0
+- [Fremantle stn main exit.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_stn_main_exit.jpg), Orderinchaos, CC BY 4.0
+- [Fremantle tagged gnangarra.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_tagged_gnangarra.jpg), Gnangarra, CC BY 2.5 au
+- [Fremantle Train Station.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Train_Station.jpg), JoshMuirWikipedia, CC BY-SA 4.0
+- [Historic western End of platform Fremantle railway station.jpg](https://commons.wikimedia.org/wiki/File:Historic_western_End_of_platform_Fremantle_railway_station.jpg), User:JarrahTree, CC BY 2.5 au
+- [HL203 + FL220 + train Fremantle, 2019 (01).jpg](https://commons.wikimedia.org/wiki/File:HL203_%2B_FL220_%2B_train_Fremantle,_2019_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [OIC transperth 2005 fremantle railway station train.jpg](https://commons.wikimedia.org/wiki/File:OIC_transperth_2005_fremantle_railway_station_train.jpg), User:Orderinchaos, CC BY-SA 3.0
+
+## Fremantle Prison (44)
+
+- [Broken glass atop wall at Fremantle Prison 01.JPG](https://commons.wikimedia.org/wiki/File:Broken_glass_atop_wall_at_Fremantle_Prison_01.JPG), Mitch Ames, CC BY-SA 4.0
+- [Broken glass atop wall at Fremantle Prison 02.JPG](https://commons.wikimedia.org/wiki/File:Broken_glass_atop_wall_at_Fremantle_Prison_02.JPG), Mitch Ames, CC BY-SA 4.0
+- [Catholic chapel, Fremantle Prison.jpg](https://commons.wikimedia.org/wiki/File:Catholic_chapel,_Fremantle_Prison.jpg), Mitch Ames, CC BY-SA 4.0
+- [CellFremantlePrison.JPG](https://commons.wikimedia.org/wiki/File:CellFremantlePrison.JPG), Frmir, CC BY 3.0
+- [Church wing - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Church_wing_-_panoramio.jpg), Stephen Edmonds, CC BY-SA 3.0
+- [E37 Fremantle Prison tour 001.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_001.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 004.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_004.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 005.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_005.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 006.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_006.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 007.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_007.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 008.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_008.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 009.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_009.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 010.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_010.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 011.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_011.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 012.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_012.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 013.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_013.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 014.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_014.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 015.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_015.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 017.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_017.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 018.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_018.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 019.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_019.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 020.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_020.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 021.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_021.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 022.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_022.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 023.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_023.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 024.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_024.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 025.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_025.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 026.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_026.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 029.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_029.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 030.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_030.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 031.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_031.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 032.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_032.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 033.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_033.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 034.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_034.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 035.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_035.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 036.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_036.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 037.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_037.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 038.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_038.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 039.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_039.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 040.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_040.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 041.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_041.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 042.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_042.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 045.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_045.JPG), Evad37, CC0
+- [E37 Fremantle Prison tour 046.JPG](https://commons.wikimedia.org/wiki/File:E37_Fremantle_Prison_tour_046.JPG), Evad37, CC0
+
+## Walyalup Bridge (33)
+
+- [2026-11-01-Walyalup-Bridge-01.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-01.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-02.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-02.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-03.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-03.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-04.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-04.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-05.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-05.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-06.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-06.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-07.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-07.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-08.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-08.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-09.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-09.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-10.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-10.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-11.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-11.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-12.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-12.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-13.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-13.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-14.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-14.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-15.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-15.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-16.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-16.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-17.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-17.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-18.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-18.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-19.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-19.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-20.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-20.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-21.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-21.jpg), Elrondil, CC BY 4.0
+- [2026-11-01-Walyalup-Bridge-22.jpg](https://commons.wikimedia.org/wiki/File:2026-11-01-Walyalup-Bridge-22.jpg), Elrondil, CC BY 4.0
+- [Geogeeks 2026-11-29.jpg](https://commons.wikimedia.org/wiki/File:Geogeeks_2026-11-29.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [New Fremantle bridge nearly connected.jpg](https://commons.wikimedia.org/wiki/File:New_Fremantle_bridge_nearly_connected.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Old and new Fremantle bridges.jpg](https://commons.wikimedia.org/wiki/File:Old_and_new_Fremantle_bridges.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [The new park under Walyalup Bridge (65085).jpg](https://commons.wikimedia.org/wiki/File:The_new_park_under_Walyalup_Bridge_(65085).jpg), BudgieInWA, CC BY-SA 3.0
+- [The new park under Walyalup Bridge (66661).jpg](https://commons.wikimedia.org/wiki/File:The_new_park_under_Walyalup_Bridge_(66661).jpg), BudgieInWA, CC BY-SA 3.0
+- [The new park under Walyalup Bridge.jpg](https://commons.wikimedia.org/wiki/File:The_new_park_under_Walyalup_Bridge.jpg), BudgieInWA, CC BY-SA 3.0
+- [Traffic Bridge crane.jpg](https://commons.wikimedia.org/wiki/File:Traffic_Bridge_crane.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Walyalup Bridge Gnangarra 011126-1.jpg](https://commons.wikimedia.org/wiki/File:Walyalup_Bridge_Gnangarra_011126-1.jpg), Gnangarra, CC BY 2.5 au
+- [Walyalup bridge southern terraces.jpg](https://commons.wikimedia.org/wiki/File:Walyalup_bridge_southern_terraces.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Walyalup Bridge steps.jpg](https://commons.wikimedia.org/wiki/File:Walyalup_Bridge_steps.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Walyaup Bridge old.jpg](https://commons.wikimedia.org/wiki/File:Walyaup_Bridge_old.jpg), Gnangcomapp, CC BY-SA 3.0
+
+## Railway Bridge (30)
+
+- [African Pipit, Fremantle, 2023 (01).jpg](https://commons.wikimedia.org/wiki/File:African_Pipit,_Fremantle,_2023_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [African Pipit, Fremantle, 2023 (02).jpg](https://commons.wikimedia.org/wiki/File:African_Pipit,_Fremantle,_2023_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [Between the bridges - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Between_the_bridges_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Boat between Fremantle bridges.jpg](https://commons.wikimedia.org/wiki/File:Boat_between_Fremantle_bridges.jpg), JarrahTree, CC BY 2.5 au
+- [Car carrier Tysla in Fremantle Harbour, November 2024 03.jpg](https://commons.wikimedia.org/wiki/File:Car_carrier_Tysla_in_Fremantle_Harbour,_November_2024_03.jpg), Calistemon, CC BY-SA 4.0
+- [Car carrier Tysla in Fremantle Harbour, November 2024 04.jpg](https://commons.wikimedia.org/wiki/File:Car_carrier_Tysla_in_Fremantle_Harbour,_November_2024_04.jpg), Calistemon, CC BY-SA 4.0
+- [Emu about to cross North Fremantle railway bridge from Beach Street.jpg](https://commons.wikimedia.org/wiki/File:Emu_about_to_cross_North_Fremantle_railway_bridge_from_Beach_Street.jpg), JarrahTree, CC BY 2.5 au
+- [Four unit train on the bridge.jpg](https://commons.wikimedia.org/wiki/File:Four_unit_train_on_the_bridge.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle rail bridge from northwest May 2010.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_rail_bridge_from_northwest_May_2010.jpg), User:JarrahTree, CC BY 2.5 au
+- [Fremantle rail bridge from southwest 2010.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_rail_bridge_from_southwest_2010.jpg), User:JarrahTree, CC BY 2.5 au
+- [Fremantle rail bridge with crossing train.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_rail_bridge_with_crossing_train.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle railway bridge trains crossing.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_bridge_trains_crossing.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle railway bridge with train crossing.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_railway_bridge_with_train_crossing.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle Traffic Bridge and Fremantle railway bridge seen from Cantonment Hill, July 2021 01.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Traffic_Bridge_and_Fremantle_railway_bridge_seen_from_Cantonment_Hill,_July_2021_01.jpg), Calistemon, CC BY-SA 4.0
+- [Fremantle Traffic Bridge and Fremantle railway bridge seen from Cantonment Hill, July 2021 02.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Traffic_Bridge_and_Fremantle_railway_bridge_seen_from_Cantonment_Hill,_July_2021_02.jpg), Calistemon, CC BY-SA 4.0
+- [Fremantle Traffic Bridge and Fremantle railway bridge seen from Cantonment Hill, July 2023 01.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Traffic_Bridge_and_Fremantle_railway_bridge_seen_from_Cantonment_Hill,_July_2023_01.jpg), Calistemon, CC BY-SA 4.0
+- [Happy Diamond, Fremantle, 2023 (01).jpg](https://commons.wikimedia.org/wiki/File:Happy_Diamond,_Fremantle,_2023_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Looking at northern end.jpg](https://commons.wikimedia.org/wiki/File:Looking_at_northern_end.jpg), JarrahTree, CC BY 2.5 au
+- [North end of the Fremantle railway bridge (33303719491).jpg](https://commons.wikimedia.org/wiki/File:North_end_of_the_Fremantle_railway_bridge_(33303719491).jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 2.0
+- [Northernmost pylon of the Fremantle railway bridge (33303722631).jpg](https://commons.wikimedia.org/wiki/File:Northernmost_pylon_of_the_Fremantle_railway_bridge_(33303722631).jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 2.0
+- [Railway bridge and the hill.jpg](https://commons.wikimedia.org/wiki/File:Railway_bridge_and_the_hill.jpg), JarrahTree, CC BY 2.5 au
+- [Railway line in North Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Railway_line_in_North_Fremantle.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 2.0
+- [Southern end of rail bridge and beneath.jpg](https://commons.wikimedia.org/wiki/File:Southern_end_of_rail_bridge_and_beneath.jpg), JarrahTree, CC BY 2.5 au
+- [Sungkiang, Fremantle, 2023 (01).jpg](https://commons.wikimedia.org/wiki/File:Sungkiang,_Fremantle,_2023_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Train at north end of bridge.jpg](https://commons.wikimedia.org/wiki/File:Train_at_north_end_of_bridge.jpg), JarrahTree, CC BY 2.5 au
+- [Transperth A-series train passing the Fremantle railway bridge, July 2023 02.jpg](https://commons.wikimedia.org/wiki/File:Transperth_A-series_train_passing_the_Fremantle_railway_bridge,_July_2023_02.jpg), Calistemon, CC BY-SA 4.0
+- [Transperth A-series train passing the Fremantle railway bridge, July 2023 03.jpg](https://commons.wikimedia.org/wiki/File:Transperth_A-series_train_passing_the_Fremantle_railway_bridge,_July_2023_03.jpg), Calistemon, CC BY-SA 4.0
+- [Transperth A-series train passing the Fremantle railway bridge, July 2023 05.jpg](https://commons.wikimedia.org/wiki/File:Transperth_A-series_train_passing_the_Fremantle_railway_bridge,_July_2023_05.jpg), Calistemon, CC BY-SA 4.0
+- [Transperth A-series train passing the Fremantle railway bridge, July 2023 06.jpg](https://commons.wikimedia.org/wiki/File:Transperth_A-series_train_passing_the_Fremantle_railway_bridge,_July_2023_06.jpg), Calistemon, CC BY-SA 4.0
+- [Victoria Quay and North Fremantle Railway Bridge northside approach.jpg](https://commons.wikimedia.org/wiki/File:Victoria_Quay_and_North_Fremantle_Railway_Bridge_northside_approach.jpg), JarrahTree, CC BY 2.5 au
+
+## Stirling Bridge (21)
+
+- [Beneath stirling bridge.jpg](https://commons.wikimedia.org/wiki/File:Beneath_stirling_bridge.jpg), JarrahTree, CC BY 2.5 au
+- [Bicycle path on swan under stirling bridge.jpg](https://commons.wikimedia.org/wiki/File:Bicycle_path_on_swan_under_stirling_bridge.jpg), JarrahTree, CC BY 2.5 au
+- [Boats between Stirling Bridge and Fremantle Traffic Bridge.jpg](https://commons.wikimedia.org/wiki/File:Boats_between_Stirling_Bridge_and_Fremantle_Traffic_Bridge.jpg), JarrahTree, CC BY 2.5 au
+- [Boats moving upriver under stirling bridge.jpg](https://commons.wikimedia.org/wiki/File:Boats_moving_upriver_under_stirling_bridge.jpg), JarrahTree, CC BY 2.5 au
+- [Central pylon and moored boats behind.jpg](https://commons.wikimedia.org/wiki/File:Central_pylon_and_moored_boats_behind.jpg), JarrahTree, CC BY 2.5 au
+- [East side of stirling bridge from the south.jpg](https://commons.wikimedia.org/wiki/File:East_side_of_stirling_bridge_from_the_south.jpg), JarrahTree, CC BY 2.5 au
+- [North bank west of stirling bridge.jpg](https://commons.wikimedia.org/wiki/File:North_bank_west_of_stirling_bridge.jpg), JarrahTree, CC BY 2.5 au
+- [OIC e fremantle apartments at river.jpg](https://commons.wikimedia.org/wiki/File:OIC_e_fremantle_apartments_at_river.jpg), User:Orderinchaos, CC BY-SA 3.0
+- [South bank stirling bridge base.jpg](https://commons.wikimedia.org/wiki/File:South_bank_stirling_bridge_base.jpg), JarrahTree, CC BY 2.5 au
+- [Stirling Bridge and east Fremantle riverside.jpg](https://commons.wikimedia.org/wiki/File:Stirling_Bridge_and_east_Fremantle_riverside.jpg), JarrahTree, CC BY 2.5 au
+- [Stirling Bridge central pylon area.jpg](https://commons.wikimedia.org/wiki/File:Stirling_Bridge_central_pylon_area.jpg), JarrahTree, CC BY 2.5 au
+- [Stirling Bridge Fremantle from East Street jetty.jpg](https://commons.wikimedia.org/wiki/File:Stirling_Bridge_Fremantle_from_East_Street_jetty.jpg), JarrahTree, CC BY 2.5 au
+- [Stirling Bridge Fremantle Sept 2005.jpg](https://commons.wikimedia.org/wiki/File:Stirling_Bridge_Fremantle_Sept_2005.jpg), SeanMack, CC BY-SA 2.5
+- [Stirling Bridge northern end from west.jpg](https://commons.wikimedia.org/wiki/File:Stirling_Bridge_northern_end_from_west.jpg), JarrahTree, CC BY 2.5 au
+- [Stirling bridge south bank under and east of bridge.jpg](https://commons.wikimedia.org/wiki/File:Stirling_bridge_south_bank_under_and_east_of_bridge.jpg), JarrahTree, CC BY 2.5 au
+- [Stirling bridge west side from south bank.jpg](https://commons.wikimedia.org/wiki/File:Stirling_bridge_west_side_from_south_bank.jpg), JarrahTree, CC BY 2.5 au
+- [Stirling Bridge, Fremantle, December 2021 01.jpg](https://commons.wikimedia.org/wiki/File:Stirling_Bridge,_Fremantle,_December_2021_01.jpg), Calistemon, CC BY-SA 4.0
+- [Stirling Bridge, Fremantle, December 2021 02.jpg](https://commons.wikimedia.org/wiki/File:Stirling_Bridge,_Fremantle,_December_2021_02.jpg), Calistemon, CC BY-SA 4.0
+- [Sunday boats and Stirling Bridge.jpg](https://commons.wikimedia.org/wiki/File:Sunday_boats_and_Stirling_Bridge.jpg), JarrahTree, CC BY 2.5 au
+- [W H Kitson Park, East Fremantle 13.jpg](https://commons.wikimedia.org/wiki/File:W_H_Kitson_Park,_East_Fremantle_13.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [W H Kitson Park, East Fremantle 15.jpg](https://commons.wikimedia.org/wiki/File:W_H_Kitson_Park,_East_Fremantle_15.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+
+## North Mole Lighthouse (23)
+
+- [Fremantle North Mole Lighthouse.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_North_Mole_Lighthouse.jpg), Nachoman-au, CC BY-SA 3.0
+- [North and South Mole Lighthouse, Fremantle, January 2021 01.jpg](https://commons.wikimedia.org/wiki/File:North_and_South_Mole_Lighthouse,_Fremantle,_January_2021_01.jpg), Calistemon, CC BY-SA 4.0
+- [North and South Mole Lighthouse, Fremantle, January 2021 02.jpg](https://commons.wikimedia.org/wiki/File:North_and_South_Mole_Lighthouse,_Fremantle,_January_2021_02.jpg), Calistemon, CC BY-SA 4.0
+- [North Mole Drive - panoramio.jpg](https://commons.wikimedia.org/wiki/File:North_Mole_Drive_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [North Mole light - panoramio (1).jpg](https://commons.wikimedia.org/wiki/File:North_Mole_light_-_panoramio_(1).jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [North Mole light - panoramio (2).jpg](https://commons.wikimedia.org/wiki/File:North_Mole_light_-_panoramio_(2).jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [North Mole light - panoramio.jpg](https://commons.wikimedia.org/wiki/File:North_Mole_light_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [North Mole Lighthouse seen from South Mole, September 2020 01.jpg](https://commons.wikimedia.org/wiki/File:North_Mole_Lighthouse_seen_from_South_Mole,_September_2020_01.jpg), Calistemon, CC BY-SA 4.0
+- [North Mole Lighthouse seen from South Mole, September 2020 02.jpg](https://commons.wikimedia.org/wiki/File:North_Mole_Lighthouse_seen_from_South_Mole,_September_2020_02.jpg), Calistemon, CC BY-SA 4.0
+- [North Mole Lighthouse, 2015.JPG](https://commons.wikimedia.org/wiki/File:North_Mole_Lighthouse,_2015.JPG), Bahnfrend, CC BY-SA 4.0
+- [North Mole Lighthouse.jpg](https://commons.wikimedia.org/wiki/File:North_Mole_Lighthouse.jpg), Sam Wilson  (taken with LG G3), CC BY-SA 2.0
+- [OOCL Kaohsiung, Fremantle, 2017 (01).jpg](https://commons.wikimedia.org/wiki/File:OOCL_Kaohsiung,_Fremantle,_2017_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Parmelia from South Mole, Fremantle and North Mole lighthouse.JPG](https://commons.wikimedia.org/wiki/File:Parmelia_from_South_Mole,_Fremantle_and_North_Mole_lighthouse.JPG), User:JarrahTree, CC BY 2.5 au
+- [Pilot boat, Lady Forrest, outside Fremantle heads, (Cropped for Lady Forrest).png](https://commons.wikimedia.org/wiki/File:Pilot_boat,_Lady_Forrest,_outside_Fremantle_heads,_(Cropped_for_Lady_Forrest).png), Izzy Orloff, Public domain
+- [Pilot boat, Lady Forrest, outside Fremantle heads.jpg](https://commons.wikimedia.org/wiki/File:Pilot_boat,_Lady_Forrest,_outside_Fremantle_heads.jpg), Izzy Orloff, Public domain
+- [Sea Lantana, Fremantle, 2018 (01).jpg](https://commons.wikimedia.org/wiki/File:Sea_Lantana,_Fremantle,_2018_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Seagull sunset gnangarra.jpg](https://commons.wikimedia.org/wiki/File:Seagull_sunset_gnangarra.jpg), User:Gnangarra, CC BY 2.5 au
+- [Silver Gull, Fremantle, 2017 (01).jpg](https://commons.wikimedia.org/wiki/File:Silver_Gull,_Fremantle,_2017_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Trans Leader, Fremantle, 2019 (08).jpg](https://commons.wikimedia.org/wiki/File:Trans_Leader,_Fremantle,_2019_(08).jpg), Bahnfrend, CC BY-SA 4.0
+- [Undine, Fremantle, 2016 (12).JPG](https://commons.wikimedia.org/wiki/File:Undine,_Fremantle,_2016_(12).JPG), Bahnfrend, CC BY-SA 4.0
+- [Wadjemup 100121 gnangarra-105.JPG](https://commons.wikimedia.org/wiki/File:Wadjemup_100121_gnangarra-105.JPG), Gnangarra, CC BY 2.5 au
+- [Wadjemup 100121 gnangarra-106.JPG](https://commons.wikimedia.org/wiki/File:Wadjemup_100121_gnangarra-106.JPG), Gnangarra, CC BY 2.5 au
+- [Wadjemup 100121 gnangarra-113.JPG](https://commons.wikimedia.org/wiki/File:Wadjemup_100121_gnangarra-113.JPG), Gnangarra, CC BY 2.5 au
+
+## South Mole Lighthouse (23)
+
+- [Ad Matsu, Fremantle, 2017 (05).jpg](https://commons.wikimedia.org/wiki/File:Ad_Matsu,_Fremantle,_2017_(05).jpg), Bahnfrend, CC BY-SA 4.0
+- [APL Mexico City, Fremantle, 2020 (05).jpg](https://commons.wikimedia.org/wiki/File:APL_Mexico_City,_Fremantle,_2020_(05).jpg), Bahnfrend, CC BY-SA 4.0
+- [Blue Ridge Highway, Fremantle, 2020 (07).jpg](https://commons.wikimedia.org/wiki/File:Blue_Ridge_Highway,_Fremantle,_2020_(07).jpg), Bahnfrend, CC BY-SA 4.0
+- [Cali, Fremantle, 2021 (03).jpg](https://commons.wikimedia.org/wiki/File:Cali,_Fremantle,_2021_(03).jpg), Bahnfrend, CC BY-SA 4.0
+- [Conti Stockholm, Fremantle, 2021 (05).jpg](https://commons.wikimedia.org/wiki/File:Conti_Stockholm,_Fremantle,_2021_(05).jpg), Bahnfrend, CC BY-SA 4.0
+- [Coral Geographer, Fremantle, 2023 (04).jpg](https://commons.wikimedia.org/wiki/File:Coral_Geographer,_Fremantle,_2023_(04).jpg), Bahnfrend, CC BY-SA 4.0
+- [COSCO Antwerp, Fremantle, 2020 (06).jpg](https://commons.wikimedia.org/wiki/File:COSCO_Antwerp,_Fremantle,_2020_(06).jpg), Bahnfrend, CC BY-SA 4.0
+- [CSAV Toconao, Fremantle, 2020 (05).jpg](https://commons.wikimedia.org/wiki/File:CSAV_Toconao,_Fremantle,_2020_(05).jpg), Bahnfrend, CC BY-SA 4.0
+- [Eagle Express, Fremantle, 2019 (01).jpg](https://commons.wikimedia.org/wiki/File:Eagle_Express,_Fremantle,_2019_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Fremantle Harbour south mole.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Harbour_south_mole.jpg), JarrahTree, CC BY 2.5 au
+- [Fremantle South Mole lighthouse at Sunset looking towards Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_South_Mole_lighthouse_at_Sunset_looking_towards_Fremantle.jpg), JamesBromberger, CC0
+- [Fremantle South Mole lighthouse at Sunset looking up.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_South_Mole_lighthouse_at_Sunset_looking_up.jpg), JamesBromberger, CC0
+- [Fremantle South Mole lighthouse at Sunset.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_South_Mole_lighthouse_at_Sunset.jpg), JamesBromberger, CC0
+- [Fremantle South Mole.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_South_Mole.jpg), Nachoman-au, CC BY-SA 3.0
+- [Höegh Trotter, Fremantle, 2021 (07).jpg](https://commons.wikimedia.org/wiki/File:H%C3%B6egh_Trotter,_Fremantle,_2021_(07).jpg), Bahnfrend, CC BY-SA 4.0
+- [Leeuwin II, Fremantle, 2016 (02).jpg](https://commons.wikimedia.org/wiki/File:Leeuwin_II,_Fremantle,_2016_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [Lighthouse -i---i- (36587091253).jpg](https://commons.wikimedia.org/wiki/File:Lighthouse_-i---i-_(36587091253).jpg), VirtualWolf from Sydney, Australia, CC BY-SA 2.0
+- [Louisa Schulte, Fremantle, 2020 (08).jpg](https://commons.wikimedia.org/wiki/File:Louisa_Schulte,_Fremantle,_2020_(08).jpg), Bahnfrend, CC BY-SA 4.0
+- [MSC Susanna, Fremantle, 2020 (05).jpg](https://commons.wikimedia.org/wiki/File:MSC_Susanna,_Fremantle,_2020_(05).jpg), Bahnfrend, CC BY-SA 4.0
+- [Navigation markers gnangarra.jpg](https://commons.wikimedia.org/wiki/File:Navigation_markers_gnangarra.jpg), Gnangarra, CC BY 3.0 au
+- [North and South Mole Lighthouse, Fremantle, January 2021 02.jpg](https://commons.wikimedia.org/wiki/File:North_and_South_Mole_Lighthouse,_Fremantle,_January_2021_02.jpg), Calistemon, CC BY-SA 4.0
+- [OOCL Dubai, Fremantle, 2020 (06).jpg](https://commons.wikimedia.org/wiki/File:OOCL_Dubai,_Fremantle,_2020_(06).jpg), Bahnfrend, CC BY-SA 4.0
+- [OOCL Kuala Lumpur, Fremantle, 2018 (07).jpg](https://commons.wikimedia.org/wiki/File:OOCL_Kuala_Lumpur,_Fremantle,_2018_(07).jpg), Bahnfrend, CC BY-SA 4.0
+
+## St Patrick's Basilica (24)
+
+- [Basilica wall.jpg](https://commons.wikimedia.org/wiki/File:Basilica_wall.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Fremantle basilica side.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_basilica_side.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle WA 6160, Australia - panoramio (34).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_WA_6160,_Australia_-_panoramio_(34).jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Fremantle WA 6160, Australia - panoramio (35).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_WA_6160,_Australia_-_panoramio_(35).jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Fremantle WA 6160, Australia - panoramio (36).jpg](https://commons.wikimedia.org/wiki/File:Fremantle_WA_6160,_Australia_-_panoramio_(36).jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Madonna Tindari Fremantle Basilica.jpg](https://commons.wikimedia.org/wiki/File:Madonna_Tindari_Fremantle_Basilica.jpg), Henry39, CC BY-SA 4.0
+- [Princess May Park path to the basilica.jpg](https://commons.wikimedia.org/wiki/File:Princess_May_Park_path_to_the_basilica.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Rear of St Patrick's Basilica, Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Rear_of_St_Patrick%27s_Basilica,_Fremantle.jpg), Sam Wilson, CC BY-SA 4.0
+- [Rear of St Patrick's.jpg](https://commons.wikimedia.org/wiki/File:Rear_of_St_Patrick%27s.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [St Pat's Hall, Fremantle.jpg](https://commons.wikimedia.org/wiki/File:St_Pat%27s_Hall,_Fremantle.jpg), Sam Wilson, CC BY-SA 4.0
+- [St Patrick's Basilica, Fremantle, altar and tapestry.jpg](https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Basilica,_Fremantle,_altar_and_tapestry.jpg), Mitch Ames, CC BY-SA 4.0
+- [St Patrick's Basilica, Fremantle, July 2026 01.jpg](https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Basilica,_Fremantle,_July_2026_01.jpg), Calistemon, CC BY-SA 4.0
+- [St Patrick's Basilica, Fremantle, July 2026 02.jpg](https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Basilica,_Fremantle,_July_2026_02.jpg), Calistemon, CC BY-SA 4.0
+- [St Patrick's Basilica, Fremantle, July 2026 03.jpg](https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Basilica,_Fremantle,_July_2026_03.jpg), Calistemon, CC BY-SA 4.0
+- [St Patrick's Basilica, Fremantle, July 2026 04.jpg](https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Basilica,_Fremantle,_July_2026_04.jpg), Calistemon, CC BY-SA 4.0
+- [St Patrick's Basilica, Fremantle, July 2026 06.jpg](https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Basilica,_Fremantle,_July_2026_06.jpg), Calistemon, CC BY-SA 4.0
+- [St Patrick's Basilica, Fremantle, statues outside.jpg](https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Basilica,_Fremantle,_statues_outside.jpg), Mitch Ames, CC BY-SA 4.0
+- [St Patrick's Basilica, Fremantle.jpg](https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Basilica,_Fremantle.jpg), user:Moondyne, Public domain
+- [St Patrick's, Fremantle2.jpg](https://commons.wikimedia.org/wiki/File:St_Patrick%27s,_Fremantle2.jpg), user:Moondyne, Public domain
+- [St Patrick's, Fremantle3.jpg](https://commons.wikimedia.org/wiki/File:St_Patrick%27s,_Fremantle3.jpg), user:Moondyne, Public domain
+- [St. Patrick's Basilica and St Patrick's Presbytery, Fremantle, July 2026.jpg](https://commons.wikimedia.org/wiki/File:St._Patrick%27s_Basilica_and_St_Patrick%27s_Presbytery,_Fremantle,_July_2026.jpg), Calistemon, CC BY-SA 4.0
+- [St. Patrick's Presbytery, Fremantle, July 2026 01.jpg](https://commons.wikimedia.org/wiki/File:St._Patrick%27s_Presbytery,_Fremantle,_July_2026_01.jpg), Calistemon, CC BY-SA 4.0
+- [St. Patrick's Presbytery, Fremantle, July 2026 02.jpg](https://commons.wikimedia.org/wiki/File:St._Patrick%27s_Presbytery,_Fremantle,_July_2026_02.jpg), Calistemon, CC BY-SA 4.0
+- [St. Patrick's Presbytery, Fremantle, July 2026 03.jpg](https://commons.wikimedia.org/wiki/File:St._Patrick%27s_Presbytery,_Fremantle,_July_2026_03.jpg), Calistemon, CC BY-SA 4.0
+
+## St John's Church (22)
+
+- [AUS Perth, Fremantle, Newman Court 003.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Newman_Court_003.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, St Johns Anglican Church 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_St_Johns_Anglican_Church_001.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, St Johns Anglican Church 002.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_St_Johns_Anglican_Church_002.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, St Johns Anglican Church 004.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_St_Johns_Anglican_Church_004.jpg), -wuppertaler, CC BY 4.0
+- [Fremantle History Society 2023 AGM 01.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_History_Society_2023_AGM_01.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Fremantle History Society 2023 AGM 03.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_History_Society_2023_AGM_03.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Fremantle History Society 2023 AGM, Marian Agombar, Priests Warden.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_History_Society_2023_AGM,_Marian_Agombar,_Priests_Warden.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [St John's Anglican Church, Fremantle, 2024 (01).jpg](https://commons.wikimedia.org/wiki/File:St_John%27s_Anglican_Church,_Fremantle,_2024_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [St John's Anglican Church, Fremantle, 2024 (02).jpg](https://commons.wikimedia.org/wiki/File:St_John%27s_Anglican_Church,_Fremantle,_2024_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [St John's Anglican Church, Fremantle, 2024 (03).jpg](https://commons.wikimedia.org/wiki/File:St_John%27s_Anglican_Church,_Fremantle,_2024_(03).jpg), Bahnfrend, CC BY-SA 4.0
+- [St John's Anglican Church, Fremantle, 2025 (02).jpg](https://commons.wikimedia.org/wiki/File:St_John%27s_Anglican_Church,_Fremantle,_2025_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [St John's Anglican Church, Fremantle, 2026 (01).jpg](https://commons.wikimedia.org/wiki/File:St_John%27s_Anglican_Church,_Fremantle,_2026_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [St John's Anglican Church, Fremantle, 2026 (02).jpg](https://commons.wikimedia.org/wiki/File:St_John%27s_Anglican_Church,_Fremantle,_2026_(02).jpg), Bahnfrend, CC BY-SA 4.0
+- [St John's Anglican Church, Fremantle, 2026 (04).jpg](https://commons.wikimedia.org/wiki/File:St_John%27s_Anglican_Church,_Fremantle,_2026_(04).jpg), Bahnfrend, CC BY-SA 4.0
+- [St John's Anglican Church-Fremantle.jpg](https://commons.wikimedia.org/wiki/File:St_John%27s_Anglican_Church-Fremantle.jpg), Nachoman-au, CC BY-SA 3.0
+- [St John's Church and the Fremantle Town Hall, 1906.png](https://commons.wikimedia.org/wiki/File:St_John%27s_Church_and_the_Fremantle_Town_Hall,_1906.png), E.G. Rome, Public domain
+- [St John's downpipe.jpg](https://commons.wikimedia.org/wiki/File:St_John%27s_downpipe.jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 4.0
+- [St John's, Fremantle2.jpg](https://commons.wikimedia.org/wiki/File:St_John%27s,_Fremantle2.jpg), user:Moondyne, Public domain
+- [St John's, Fremantle3.jpg](https://commons.wikimedia.org/wiki/File:St_John%27s,_Fremantle3.jpg), user:Moondyne, Public domain
+- [St Johns Fremantle.jpg](https://commons.wikimedia.org/wiki/File:St_Johns_Fremantle.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [St Johns, Fremantle.jpg](https://commons.wikimedia.org/wiki/File:St_Johns,_Fremantle.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [WTF Marlene Oostryck St Johns and palm trees.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_St_Johns_and_palm_trees.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+
+## Scots Church (10)
+
+- [AUS Perth, Fremantle, Scots Presbyterian Church 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Scots_Presbyterian_Church_001.jpg), -wuppertaler, CC BY 4.0
+- [Scot's Church - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Scot%27s_Church_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Scots Church Fremantle 2.jpg](https://commons.wikimedia.org/wiki/File:Scots_Church_Fremantle_2.jpg), Hughesdarren, CC BY-SA 4.0
+- [Scots Church Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Scots_Church_Fremantle.jpg), Hughesdarren, CC BY-SA 4.0
+- [Scots church, corner and side.jpg](https://commons.wikimedia.org/wiki/File:Scots_church,_corner_and_side.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Scots church, Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Scots_church,_Fremantle.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Scots Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Scots_Fremantle.jpg), xiquinhosilva, CC BY 2.0
+- [Scots gnangarra-1.jpg](https://commons.wikimedia.org/wiki/File:Scots_gnangarra-1.jpg), User:Gnangarra, CC BY 2.5 au
+- [Scots Presbyterian Church, Fremantle, July 2023.jpg](https://commons.wikimedia.org/wiki/File:Scots_Presbyterian_Church,_Fremantle,_July_2023.jpg), Calistemon, CC BY-SA 4.0
+- [Scots Presbyterian Church, Fremantle, May 2026.jpg](https://commons.wikimedia.org/wiki/File:Scots_Presbyterian_Church,_Fremantle,_May_2026.jpg), Calistemon, CC BY-SA 4.0
+
+## Wesley Church (7)
+
+- [AUS Perth, Fremantle, Wesley Uniting Church 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Wesley_Uniting_Church_001.jpg), -wuppertaler, CC BY 4.0
+- [Repointing at Wesley Church.jpg](https://commons.wikimedia.org/wiki/File:Repointing_at_Wesley_Church.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Wesley Church door.jpg](https://commons.wikimedia.org/wiki/File:Wesley_Church_door.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Wesley Church Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Wesley_Church_Fremantle.jpg), user:Moondyne, Public domain
+- [Wesley Church Fremantle1.jpg](https://commons.wikimedia.org/wiki/File:Wesley_Church_Fremantle1.jpg), Rennboot, CC BY-SA 4.0
+- [Wesley Church Fremantle3.jpg](https://commons.wikimedia.org/wiki/File:Wesley_Church_Fremantle3.jpg), Rennboot, CC BY-SA 4.0
+- [Wesley Church, Fremantle2.jpg](https://commons.wikimedia.org/wiki/File:Wesley_Church,_Fremantle2.jpg), user:Moondyne, Public domain
+
+## Shipwrecks Museum (19)
+
+- [1 Croke Lane Fremantle.jpg](https://commons.wikimedia.org/wiki/File:1_Croke_Lane_Fremantle.jpg), mel, CC BY-SA 2.0
+- [2018-10-14 Brick arches in the Fremantle Maritime Museum.jpg](https://commons.wikimedia.org/wiki/File:2018-10-14_Brick_arches_in_the_Fremantle_Maritime_Museum.jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 4.0
+- [2018-10-14 Information video display in the Shipwreck Galleries.jpg](https://commons.wikimedia.org/wiki/File:2018-10-14_Information_video_display_in_the_Shipwreck_Galleries.jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 4.0
+- [2018-10-14 Video in the Maritime Museum.jpg](https://commons.wikimedia.org/wiki/File:2018-10-14_Video_in_the_Maritime_Museum.jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 4.0
+- [Freo gnangarra-119.jpg](https://commons.wikimedia.org/wiki/File:Freo_gnangarra-119.jpg), User:Gnangarra, CC BY 2.5 au
+- [Freo gnangarra-120.jpg](https://commons.wikimedia.org/wiki/File:Freo_gnangarra-120.jpg), User:Gnangarra, CC BY 2.5 au
+- [Freopedia survey 2014-05-31 Commissariate Buildings.JPG](https://commons.wikimedia.org/wiki/File:Freopedia_survey_2014-05-31_Commissariate_Buildings.JPG), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 2.5 au
+- [Maritime Museum (of WA) Shipwreck Galleries - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Maritime_Museum_(of_WA)_Shipwreck_Galleries_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Maritime Museum Shipwreck Galleries, Fremantle, Western Australia.jpg](https://commons.wikimedia.org/wiki/File:Maritime_Museum_Shipwreck_Galleries,_Fremantle,_Western_Australia.jpg), Nachoman-au, CC BY-SA 3.0
+- [Maritime Museum, Fremantle, Western Australia.jpg](https://commons.wikimedia.org/wiki/File:Maritime_Museum,_Fremantle,_Western_Australia.jpg), Nachoman-au, CC BY-SA 3.0
+- [WA Shipwrecks Museum, Fremantle, WA, 2022, 01.jpg](https://commons.wikimedia.org/wiki/File:WA_Shipwrecks_Museum,_Fremantle,_WA,_2022,_01.jpg), Kgbo, CC BY-SA 4.0
+- [WA Shipwrecks Museum, Fremantle, WA, 2022, 02.jpg](https://commons.wikimedia.org/wiki/File:WA_Shipwrecks_Museum,_Fremantle,_WA,_2022,_02.jpg), Kgbo, CC BY-SA 4.0
+- [WA Shipwrecks Museum, Fremantle, WA, 2022, 03.jpg](https://commons.wikimedia.org/wiki/File:WA_Shipwrecks_Museum,_Fremantle,_WA,_2022,_03.jpg), Kgbo, CC BY-SA 4.0
+- [WA Shipwrecks Museum, Fremantle, WA, 2022, 04.jpg](https://commons.wikimedia.org/wiki/File:WA_Shipwrecks_Museum,_Fremantle,_WA,_2022,_04.jpg), Kgbo, CC BY-SA 4.0
+- [WA Shipwrecks Museum, Fremantle, WA, 2022, 05.jpg](https://commons.wikimedia.org/wiki/File:WA_Shipwrecks_Museum,_Fremantle,_WA,_2022,_05.jpg), Kgbo, CC BY-SA 4.0
+- [WA Shipwrecks Museum, Fremantle, WA, 2022, 06.jpg](https://commons.wikimedia.org/wiki/File:WA_Shipwrecks_Museum,_Fremantle,_WA,_2022,_06.jpg), Kgbo, CC BY-SA 4.0
+- [WTF Josh Bluntschli Maritime Museum.jpg](https://commons.wikimedia.org/wiki/File:WTF_Josh_Bluntschli_Maritime_Museum.jpg), Josh Bluntschli (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Maritime Museum forecourt.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Maritime_Museum_forecourt.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Maritime Museum grave signage.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Maritime_Museum_grave_signage.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+
+## Customs House (2)
+
+- [2012-11-08 1707 Fremantle Customs House from Philimore Street.JPG](https://commons.wikimedia.org/wiki/File:2012-11-08_1707_Fremantle_Customs_House_from_Philimore_Street.JPG), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 3.0
+- [Falk&Co gnangarra-9.jpg](https://commons.wikimedia.org/wiki/File:Falk%26Co_gnangarra-9.jpg), User:Gnangarra, CC BY 2.5 au
+
+## Walyalup Civic Centre (14)
+
+- [AUS Perth, Fremantle, High Street Mall 010.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_High_Street_Mall_010.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, High Street Mall 011.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_High_Street_Mall_011.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, High Street Mall 012.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_High_Street_Mall_012.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Newman Court 002.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Newman_Court_002.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Newman Court 003.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Newman_Court_003.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Newman Court 005.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Newman_Court_005.jpg), -wuppertaler, CC BY 4.0
+- [Clare Davies artworks.jpg](https://commons.wikimedia.org/wiki/File:Clare_Davies_artworks.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Doors in Walyalup Civic Centre.jpg](https://commons.wikimedia.org/wiki/File:Doors_in_Walyalup_Civic_Centre.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle Library.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Library.jpg), Loomhigh223555, CC0
+- [GovHack lecturn etc at Fremantle civic centre.jpg](https://commons.wikimedia.org/wiki/File:GovHack_lecturn_etc_at_Fremantle_civic_centre.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Voice Yes campaign table at Walyalup Koort.jpg](https://commons.wikimedia.org/wiki/File:Voice_Yes_campaign_table_at_Walyalup_Koort.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Walyalup Civic Centre, Fremantle WA, 2022 01.jpg](https://commons.wikimedia.org/wiki/File:Walyalup_Civic_Centre,_Fremantle_WA,_2022_01.jpg), Kgbo, CC BY-SA 4.0
+- [Walyalup Civic Centre, Fremantle WA, 2022 02.jpg](https://commons.wikimedia.org/wiki/File:Walyalup_Civic_Centre,_Fremantle_WA,_2022_02.jpg), Kgbo, CC BY-SA 4.0
+- [Walyalup Civic Centre.jpg](https://commons.wikimedia.org/wiki/File:Walyalup_Civic_Centre.jpg), Loomhigh223555, CC0
+
+## E Shed (10)
+
+- [E Shed crane.jpg](https://commons.wikimedia.org/wiki/File:E_Shed_crane.jpg), Sam Wilson  (taken with LG G3), CC BY-SA 4.0
+- [E Shed, Oct 2025 (1).jpg](https://commons.wikimedia.org/wiki/File:E_Shed,_Oct_2025_(1).jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [E Shed, Oct 2025 (2).jpg](https://commons.wikimedia.org/wiki/File:E_Shed,_Oct_2025_(2).jpg), Sam Wilson, CC BY-SA 4.0
+- [E Shed, Oct 2025 (3).jpg](https://commons.wikimedia.org/wiki/File:E_Shed,_Oct_2025_(3).jpg), Sam Wilson, CC BY-SA 4.0
+- [Freocast, E Shed.jpg](https://commons.wikimedia.org/wiki/File:Freocast,_E_Shed.jpg), Sam Wilson, CC BY-SA 4.0
+- [Port Authority building E Shed and crane.jpg](https://commons.wikimedia.org/wiki/File:Port_Authority_building_E_Shed_and_crane.jpg), JarrahTree, CC BY 2.5 au
+- [Victoria Quay gnangarra-15.jpg](https://commons.wikimedia.org/wiki/File:Victoria_Quay_gnangarra-15.jpg), User:Gnangarra, CC BY 2.5 au
+- [WTF Marlene Oostryck E Shed Markets al fresco seating.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_E_Shed_Markets_al_fresco_seating.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTFr Nov 2011 gnangarra-28.jpg](https://commons.wikimedia.org/wiki/File:WTFr_Nov_2011_gnangarra-28.jpg), User:Gnangarra, CC BY 2.5 au
+- [WTFr Nov 2011 gnangarra-30.jpg](https://commons.wikimedia.org/wiki/File:WTFr_Nov_2011_gnangarra-30.jpg), User:Gnangarra, CC BY 2.5 au
+
+## A Shed (15)
+
+- ['A' Shed (32570155804).jpg](https://commons.wikimedia.org/wiki/File:%27A%27_Shed_(32570155804).jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 2.0
+- ['A' Shed and the FPA building (32598760163).jpg](https://commons.wikimedia.org/wiki/File:%27A%27_Shed_and_the_FPA_building_(32598760163).jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 2.0
+- ['A' Shed renovations for Gage Roads brewery.jpg](https://commons.wikimedia.org/wiki/File:%27A%27_Shed_renovations_for_Gage_Roads_brewery.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- ['A' Shed, Fremantle Harbour.jpg](https://commons.wikimedia.org/wiki/File:%27A%27_Shed,_Fremantle_Harbour.jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 2.0
+- [A Shed, Fremantle, January 2021 01.jpg](https://commons.wikimedia.org/wiki/File:A_Shed,_Fremantle,_January_2021_01.jpg), Calistemon, CC BY-SA 4.0
+- [A Shed, Fremantle, January 2021 02.jpg](https://commons.wikimedia.org/wiki/File:A_Shed,_Fremantle,_January_2021_02.jpg), Calistemon, CC BY-SA 4.0
+- [A Shed, Fremantle, January 2021 03.jpg](https://commons.wikimedia.org/wiki/File:A_Shed,_Fremantle,_January_2021_03.jpg), Calistemon, CC BY-SA 4.0
+- [A shed, gage road gn.jpg](https://commons.wikimedia.org/wiki/File:A_shed,_gage_road_gn.jpg), Gnangcomapp, CC BY-SA 4.0
+- [AUS Perth, Fremantle, Victoria Quay 019.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Victoria_Quay_019.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Victoria Quay 026.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Victoria_Quay_026.jpg), -wuppertaler, CC BY 4.0
+- [Fremantle harbour A Shed.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_harbour_A_Shed.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 4.0
+- [Victoria Quay gnangarra-14.jpg](https://commons.wikimedia.org/wiki/File:Victoria_Quay_gnangarra-14.jpg), User:Gnangarra, CC BY 2.5 au
+- [Western Australian Maritime Museum carpark.jpg](https://commons.wikimedia.org/wiki/File:Western_Australian_Maritime_Museum_carpark.jpg), Steelkamp, CC BY-SA 4.0
+- [WTF Cathy Hall 'A' Shed (cropped).jpg](https://commons.wikimedia.org/wiki/File:WTF_Cathy_Hall_%27A%27_Shed_(cropped).jpg), Cathy Hall (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Cathy Hall 'A' Shed.jpg](https://commons.wikimedia.org/wiki/File:WTF_Cathy_Hall_%27A%27_Shed.jpg), Cathy Hall (Wiki Takes Fremantle participant), CC BY 3.0
+
+## B Shed (14)
+
+- [B Shed, Fremantle, November 2024 01.jpg](https://commons.wikimedia.org/wiki/File:B_Shed,_Fremantle,_November_2024_01.jpg), Calistemon, CC BY-SA 4.0
+- [B Shed, Fremantle, November 2024 02.jpg](https://commons.wikimedia.org/wiki/File:B_Shed,_Fremantle,_November_2024_02.jpg), Calistemon, CC BY-SA 4.0
+- [B Shed, Fremantle, November 2024 04.jpg](https://commons.wikimedia.org/wiki/File:B_Shed,_Fremantle,_November_2024_04.jpg), Calistemon, CC BY-SA 4.0
+- [B Shed.jpg](https://commons.wikimedia.org/wiki/File:B_Shed.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Fremantle Harbour B Shed.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Harbour_B_Shed.jpg), Sam Wilson  (taken with Panasonic Lumix DMC-FT1), CC BY-SA 4.0
+- [New wharf at B Shed.jpg](https://commons.wikimedia.org/wiki/File:New_wharf_at_B_Shed.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [Queue for the Rottnest ferry (33029947780).jpg](https://commons.wikimedia.org/wiki/File:Queue_for_the_Rottnest_ferry_(33029947780).jpg), Sam Wilson  (taken with Nikon D3100), CC BY-SA 2.0
+- [Sliding door lock and handle in B Shed, Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Sliding_door_lock_and_handle_in_B_Shed,_Fremantle.jpg), Sam Wilson  (taken with LG G3), CC BY-SA 2.0
+- [WTF Cathy Hall 'B' Shed and Rottnest ferry passengers.jpg](https://commons.wikimedia.org/wiki/File:WTF_Cathy_Hall_%27B%27_Shed_and_Rottnest_ferry_passengers.jpg), Cathy Hall (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Cathy Hall 'B' Shed cars and loading bay.jpg](https://commons.wikimedia.org/wiki/File:WTF_Cathy_Hall_%27B%27_Shed_cars_and_loading_bay.jpg), Cathy Hall (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Cathy Hall Rottnest ferry customer service counter.jpg](https://commons.wikimedia.org/wiki/File:WTF_Cathy_Hall_Rottnest_ferry_customer_service_counter.jpg), Cathy Hall (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Cathy Hall View out B Shed door.jpg](https://commons.wikimedia.org/wiki/File:WTF_Cathy_Hall_View_out_B_Shed_door.jpg), Cathy Hall (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck B Shed cafe.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_B_Shed_cafe.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck B Shef cafe awning and chairs.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_B_Shef_cafe_awning_and_chairs.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+
+## HMAS Ovens (20)
+
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 006.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_006.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 021.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_021.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 023.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_023.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 028.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_028.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Western Australian Maritime Museum 029.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Western_Australian_Maritime_Museum_029.jpg), -wuppertaler, CC BY 4.0
+- [HMAS Ovens under wraps 01.jpg](https://commons.wikimedia.org/wiki/File:HMAS_Ovens_under_wraps_01.jpg), Sam Wilson  (taken with Samsung Galaxy S21 FE 5G), CC BY-SA 4.0
+- [HMAS Ovens, Fremantle, November 2022 01.jpg](https://commons.wikimedia.org/wiki/File:HMAS_Ovens,_Fremantle,_November_2022_01.jpg), Calistemon, CC BY-SA 4.0
+- [HMAS Ovens, Fremantle, November 2022 02.jpg](https://commons.wikimedia.org/wiki/File:HMAS_Ovens,_Fremantle,_November_2022_02.jpg), Calistemon, CC BY-SA 4.0
+- [HMAS Ovens, West Australian Maritime Museum, January 2021 01.jpg](https://commons.wikimedia.org/wiki/File:HMAS_Ovens,_West_Australian_Maritime_Museum,_January_2021_01.jpg), Calistemon, CC BY-SA 4.0
+- [HMAS Ovens, West Australian Maritime Museum, January 2021 03.jpg](https://commons.wikimedia.org/wiki/File:HMAS_Ovens,_West_Australian_Maritime_Museum,_January_2021_03.jpg), Calistemon, CC BY-SA 4.0
+- [HMAS Ovens, West Australian Maritime Museum, January 2021 05.jpg](https://commons.wikimedia.org/wiki/File:HMAS_Ovens,_West_Australian_Maritime_Museum,_January_2021_05.jpg), Calistemon, CC BY-SA 4.0
+- [HMAS Ovens, West Australian Maritime Museum.jpg](https://commons.wikimedia.org/wiki/File:HMAS_Ovens,_West_Australian_Maritime_Museum.jpg), Grahame Bowland, CC BY-SA 2.0
+- [Oberon Class Submarine (23439089704).jpg](https://commons.wikimedia.org/wiki/File:Oberon_Class_Submarine_(23439089704).jpg), David Stanley from Nanaimo, Canada, CC BY 2.0
+- [OberonclassSubmarineHelm.JPG](https://commons.wikimedia.org/wiki/File:OberonclassSubmarineHelm.JPG), No machine-readable author provided. Ghostieguide~commonswik, Public domain
+- [Ovens Museum - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Ovens_Museum_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Submarine Ovens - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Submarine_Ovens_-_panoramio.jpg), Ché Lydia Xyang, CC BY-SA 3.0
+- [Western Australian Maritime Museum, HMAS Ovens and submarine slipway, September 2020 01.jpg](https://commons.wikimedia.org/wiki/File:Western_Australian_Maritime_Museum,_HMAS_Ovens_and_submarine_slipway,_September_2020_01.jpg), Calistemon, CC BY-SA 4.0
+- [Western Australian Maritime Museum, HMAS Ovens and submarine slipway, September 2020 02.jpg](https://commons.wikimedia.org/wiki/File:Western_Australian_Maritime_Museum,_HMAS_Ovens_and_submarine_slipway,_September_2020_02.jpg), Calistemon, CC BY-SA 4.0
+- [Western Australian Maritime Museum, HMAS Ovens and submarine slipway, September 2020 04.jpg](https://commons.wikimedia.org/wiki/File:Western_Australian_Maritime_Museum,_HMAS_Ovens_and_submarine_slipway,_September_2020_04.jpg), Calistemon, CC BY-SA 4.0
+- [Western Australian Maritime Museum, HMAS Ovens and submarine slipway, September 2020 06.jpg](https://commons.wikimedia.org/wiki/File:Western_Australian_Maritime_Museum,_HMAS_Ovens_and_submarine_slipway,_September_2020_06.jpg), Calistemon, CC BY-SA 4.0

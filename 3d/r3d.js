@@ -14,7 +14,7 @@ const say=t=>{const e=document.getElementById('load3d');if(e)e.firstElementChild
 const has3D=()=>{try{return!!document.createElement('canvas').getContext('webgl2');}catch(e){return false;}};
 async function boot(){
   if(!has3D()){location.replace('/map/');return new Promise(()=>{});}
-  const [jr,br]=await Promise.all([fetch(new URL('data/harbour.json?v=2',import.meta.url)),fetch(new URL('data/landmarks.bin?v=2',import.meta.url))]);
+  const [jr,br]=await Promise.all([fetch(new URL('data/harbour.json?v=3',import.meta.url)),fetch(new URL('data/landmarks.bin?v=3',import.meta.url))]);
   if(!jr.ok||!br.ok)throw new Error('The harbour data did not load');
   const rec=await jr.json(),bin=await br.arrayBuffer(),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   say('Building the port');await new Promise(r=>setTimeout(r,20));
