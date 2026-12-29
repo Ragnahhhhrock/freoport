@@ -15,7 +15,7 @@ const LANDMARKS=[
   ['Norfolk pines and Ferris wheel',-430,935,14,85,10],['Rainbow containers',1703,669,4,40,12],
   ['North Mole Lighthouse',-1280,-845,9,50,7],['Fishing off the North Mole',-1069,-630,2,28,13],['South Mole Lighthouse',-972,-145,9,50,7],
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
-  ['Fishing Boat Harbour',-520,985,4,210,14],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
+  ['Fishing Boat Harbour',-565,880,4,210,14],["Kailis', Fishing Boat Harbour",-608,803,4,62,10],["Cicerello's, Fishing Boat Harbour",-549,834,4,66,12],['Little Creatures',-545,960,5,110,14],['Bathers Beach House',-560,733,4,70,12],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
   ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['North Quay Rail Terminal',800,-430,4,150,14],['Northport ferry terminal',-850,-572,4,120,13],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12],
   ['Rous Head truck stop and Café Rous',668,-712,4,80,16],['Truck Marshalling Area, Rous Head',560,-785,2,180,22]];
