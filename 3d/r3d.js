@@ -3,23 +3,23 @@
    Units are metres. Model x = three x (upriver +), model y = three z (south +), height = three y. Ground is GY above the water. */
 import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
-import {makeTerrain,lift} from './terrain.js?v=1';
+import {makeTerrain,lift} from './terrain.js?v=2';
 import {makeKit} from './kit.js?v=9';
-import {makeStructures,setLandmarks} from './structures.js?v=27';
+import {makeStructures,setLandmarks} from './structures.js?v=28';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeRailway} from './railway.js?v=10';
 import {makeVessels,trolleyZ} from './vessels.js?v=19';
 import {makeHarbourRail} from './harbourrail.js?v=1';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
-import {makeRoadSigns} from './roadsigns.js?v=4';
-import {makeTwoWheel} from './twowheel.js?v=3';
+import {makeRoadSigns} from './roadsigns.js?v=5';
+import {makeTwoWheel} from './twowheel.js?v=4';
 import {makeVehicleLights} from './vehiclelights.js?v=1';
 import {makeDirector} from './director.js?v=43';
-import {makeBusStops} from './busstops.js?v=6';
+import {makeBusStops} from './busstops.js?v=8';
 import {makeWildlife} from './wildlife.js?v=4';
-import {makePeople} from './people.js?v=14';
-import {makeDining} from './dining.js?v=6';
+import {makePeople} from './people.js?v=15';
+import {makeDining} from './dining.js?v=7';
 import {makeFerryFolk} from './ferryfolk.js?v=2';
 import {makeDeckFolk} from './deckfolk.js?v=1';
 import {makeMoleFolk} from './molefolk.js?v=1';
@@ -39,7 +39,7 @@ async function boot(){
   if(!has3D()){location.replace('/map/');return new Promise(()=>{});}
   /* level of detail, picked on the loading screen (tools/3d/loader.js). high: everything. medium: the lighter counts phones get, and half the wild trees. low: no trees, shadows or moving sea, and a third of the parked cars.
      Files only some levels need are imported here, so the others never download them. */
-  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=2'),import('./ocean.js?v=4')];
+  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=3'),import('./ocean.js?v=4')];
   const [jb,bin]=await Promise.all(['data/harbour.json?v=18','data/landmarks.bin?v=5'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   const [{makeTrees}={},{makeOcean}={}]=await Promise.all(extra);

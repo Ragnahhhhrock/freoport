@@ -1,7 +1,7 @@
 ---
 title: Choose how much detail to load
 date: 2026-12-29
-time: 21:58
+time: 21:53
 type: feature
 category: Interface
 summary: A slider on the loading screen sets low, medium or high detail before the port is built. Low loads fastest, high shows everything.
