@@ -2,7 +2,7 @@
    everything else is scaled off the photos. Each model sits in its own frame, in metres, on its real plot. */
 import {makeBuilder} from './builder.js?v=1';
 /* plain footprints that these models stand in for, by plan centre */
-import {makePortBeach} from './portbeach.js?v=1';
+import {makePortBeach} from './portbeach.js?v=2';
 import {makeNorthMole} from './northmole.js?v=1';
 export const REPLACED=[[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653]];
 export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){

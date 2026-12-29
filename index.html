@@ -174,8 +174,10 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 #ov{position:fixed;inset:0;pointer-events:none}
 body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 #camBar{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}#camPlay{display:flex;align-items:stretch;max-width:100%;height:38px;pointer-events:auto;background:var(--fp-panel,#121C25);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px)}#camPlay button{flex:none;width:42px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:var(--fp-phosphor,#5CF2B0);cursor:pointer;touch-action:manipulation}#camPlay button:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}#camPlay button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:-2px}#camCap{align-self:center;min-width:0;padding:0 14px 0 6px;color:var(--fp-ink,#D6E2EA);font:500 12.5px var(--fp-mono,monospace);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#camRow{display:flex;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:3px;pointer-events:auto;overscroll-behavior-x:contain}#camRow::-webkit-scrollbar{display:none}#camRow button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);font:500 13px var(--fp-font,system-ui,sans-serif);white-space:nowrap;cursor:pointer;touch-action:manipulation}#camRow button:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}#camRow button.on{background:var(--fp-phosphor,#5CF2B0);border-color:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);font-weight:700}#camRow button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:1px}#hint{bottom:34px}@media (min-width:601px){#camRow{flex-wrap:wrap;justify-content:center}body.menu-open #camBar{left:266px}}@media (max-width:1100px){#p30{bottom:calc(178px + env(safe-area-inset-bottom))}}@media (max-width:600px){#p30{bottom:calc(196px + env(safe-area-inset-bottom))}#camBar{left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom))}#camPlay{max-width:calc(100% - 20px);height:44px}#camPlay button{width:48px}#camRow{padding:3px 10px;gap:6px}#camRow button{height:44px;padding:0 15px;font-size:14px}body #hint{bottom:calc(252px + env(safe-area-inset-bottom))}#sel{bottom:calc(196px + env(safe-area-inset-bottom));z-index:41}}
-#load3d{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#0B1218;color:#D6E2EA;font:500 15px "Space Grotesk",system-ui,sans-serif;padding:24px;text-align:center}
+#load3d{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#0B1218;color:#D6E2EA;font:500 15px "Space Grotesk",system-ui,sans-serif;padding:24px;text-align:center;transition:opacity .35s}
+#load3d.done{opacity:0;pointer-events:none}
 #load3d a{color:#5CF2B0}
+#ldBox{width:min(340px,100%);text-align:left}#ldTop{display:flex;justify-content:space-between;gap:16px;margin-bottom:10px}#ldPc{color:#5CF2B0;font:500 14px/1.4 "JetBrains Mono",ui-monospace,monospace}#ldBar{height:8px;padding:1px;background:#121C25;border:1px solid #24323E;border-radius:2px;overflow:hidden}#ldFill{height:100%;background:#5CF2B0;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s ease-out;will-change:transform}#ldNote{margin:10px 0 0;min-height:3em;color:#9DB0BF;font-size:13px;line-height:1.5}@media (prefers-reduced-motion:reduce){#load3d,#ldFill{transition:none}}
 </style>
 <script type="importmap">{"imports":{"three":"/3d/vendor/three.module.min.js"}}</script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -187,7 +189,27 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script defer src="https://sea.marcusholmes.me/s.js" data-t="w9s9ebas"></script>
 </head>
 <body>
-<canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d" role="status"><span>Loading the 3D port</span></div>
+<canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>
+<script>window.LOAD=(function(){
+  var F={"/geo.js":[142],"/trains.js":[5],"/buses.js":[42],"/signs.js":[4],"/ferries.js":[7],"/aircraft.js":[4],"/wildlife.js":[9],"/people-data.js":[81],"/people.js":[9],"/riders.js":[5],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/director.js":[14],"/3d/ferryport.js":[7],"/3d/kit.js":[4],"/3d/landmarks.js":[34],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[5],"/3d/portbeach.js":[12],"/3d/r3d.js":[14],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/structures.js":[16],"/3d/vessels.js":[17],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[511,1747788],"/3d/data/landmarks.bin":[83,608160]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  for(var k in F)sum+=F[k][0];
+  function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
+  function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
+  function seen(l){l.forEach(function(e){try{var u=new URL(e.name);if(u.origin===location.origin&&u.pathname.slice(0,9)!=='/3d/data/')file(u.pathname,1);}catch(x){}});}
+  try{po=new PerformanceObserver(function(l){seen(l.getEntries())});po.observe({type:'resource',buffered:true});}catch(e){}
+  var note=setTimeout(function(){if(!dead)$('ldNote').textContent='Still going. The first visit takes longest, and slower connections and older phones need a little more time.';},6000);
+  function stop(){dead=true;clearTimeout(note);if(po)po.disconnect();}
+  return{
+    step:function(p,msg){to(p);if(msg&&!dead)$('ldMsg').textContent=msg;},
+    // reads a data file in pieces, so the bar moves while it arrives
+    read:async function(url){var r=await fetch(url);if(!r.ok)throw new Error('The harbour data did not load');var u=new URL(url).pathname,f=F[u];
+      if(!r.body||!r.body.getReader||!f){var b=await r.arrayBuffer();file(u,1);return b;}
+      var rd=r.body.getReader(),a=[],n=0,q;while(!(q=await rd.read()).done){a.push(q.value);n+=q.value.length;file(u,Math.min(1,n/f[1]));}
+      var o=new Uint8Array(n),i=0;a.forEach(function(c){o.set(c,i);i+=c.length});file(u,1);return o.buffer;},
+    done:function(){to(100);stop();var l=$('load3d');if(l){l.classList.add('done');setTimeout(function(){l.remove()},400);}},
+    fail:function(){stop();var l=$('load3d');if(l)l.innerHTML='<span role="alert">The 3D view could not start in this browser. <a href="/map/">Open the map view</a> instead.</span>';}
+  };
+})();</script>
 <div id="camBar" role="group" aria-label="Camera views"><div id="camPlay" role="group" aria-label="Camera player"><button class="pv" type="button" aria-label="Previous view" title="Previous view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M14 2 6 8l8 6zM2 2h2.5v12H2z"/></svg></button><button class="go" type="button"></button><button class="nx" type="button" aria-label="Next view" title="Next view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 2l8 6-8 6zM11.5 2H14v12h-2.5z"/></svg></button><span id="camCap"></span></div><div id="camRow"></div></div>
 
 <button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
@@ -416,26 +438,26 @@ function wmo(code,cloudPct,precip,wind,dir,temp){
 async function fetchWeather(){
   try{
     const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),6000);
-    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-32.05&longitude=115.74&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kmh&timezone=Australia%2FPerth',{signal:ctl.signal});
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-32.05&longitude=115.74&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=temperature_2m_max&forecast_days=1&wind_speed_unit=kmh&timezone=Australia%2FPerth',{signal:ctl.signal});
     clearTimeout(to);const j=await r.json(),c=j.current;
-    liveWx=wmo(c.weather_code,c.cloud_cover,c.precipitation,c.wind_speed_10m,c.wind_direction_10m,c.temperature_2m);liveWx.gust=c.wind_gusts_10m==null?c.wind_speed_10m*1.35:c.wind_gusts_10m;
+    liveWx=wmo(c.weather_code,c.cloud_cover,c.precipitation,c.wind_speed_10m,c.wind_direction_10m,c.temperature_2m);liveWx.max=j.daily&&j.daily.temperature_2m_max?j.daily.temperature_2m_max[0]:null;liveWx.gust=c.wind_gusts_10m==null?c.wind_speed_10m*1.35:c.wind_gusts_10m;
     liveWx.stamp=new Date().toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'numeric',minute:'2-digit'})+' Perth';wxStatus='live';
-  }catch(e){wxStatus='sample';}
+  }catch(e){if(!liveWx){wxStatus='sample';setTimeout(fetchWeather,15000);}}
   updateWxSrc();
 }
-const SEA_URL='https://marine-api.open-meteo.com/v1/marine?latitude=-32.05&longitude=115.70&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_period,swell_wave_direction,wind_wave_height,wind_wave_direction,sea_surface_temperature&hourly=sea_level_height_msl&past_days=1&forecast_days=3&timeformat=unixtime&timezone=Australia%2FPerth';
+const SEA_URL='https://marine-api.open-meteo.com/v1/marine?latitude=-32.05&longitude=115.70&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_period,swell_wave_peak_period,swell_wave_direction,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction,wind_wave_height,wind_wave_period,wind_wave_direction,sea_surface_temperature&hourly=sea_level_height_msl&past_days=1&forecast_days=3&timeformat=unixtime&timezone=Australia%2FPerth';
 async function fetchSea(){
   try{
     const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),8000);
     const r=await fetch(SEA_URL,{signal:ctl.signal});clearTimeout(to);const j=await r.json(),c=j.current,h=j.hourly;
     if(!c||!h||!h.time||!h.sea_level_height_msl)throw new Error('no marine data');
     const nz=(v,d)=>(v==null||isNaN(v))?d:v;
-    liveSea={swH:nz(c.swell_wave_height,nz(c.wave_height,1)),swT:nz(c.swell_wave_period,nz(c.wave_period,9)),swDir:nz(c.swell_wave_direction,nz(c.wave_direction,230)),
-      wwH:nz(c.wind_wave_height,.1),wwDir:nz(c.wind_wave_direction,200),sst:nz(c.sea_surface_temperature,20),
+    liveSea={swH:nz(c.swell_wave_height,nz(c.wave_height,1)),swT:nz(c.swell_wave_peak_period,nz(c.swell_wave_period,nz(c.wave_period,9))),swDir:nz(c.swell_wave_direction,nz(c.wave_direction,230)),
+      wwH:nz(c.wind_wave_height,.1),wwDir:nz(c.wind_wave_direction,200),wwT:nz(c.wind_wave_period,0),sw2H:nz(c.secondary_swell_wave_height,0),sw2T:nz(c.secondary_swell_wave_period,0),sw2Dir:nz(c.secondary_swell_wave_direction,230),sst:nz(c.sea_surface_temperature,20),
       tideT:h.time.map(x=>x*1000),tideH:h.sea_level_height_msl.map(v=>v==null?0:v),
       stamp:new Date().toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'numeric',minute:'2-digit'})+' Perth'};
     seaStatus='live';tideChartKey='';
-  }catch(e){seaStatus='sample';}
+  }catch(e){if(!liveSea){seaStatus='sample';setTimeout(fetchSea,15000);}}
   updateWxSrc();
 }
 /* tide height (m, vs mean sea level) from the hourly marine-model series, cosine-eased between hours; synthetic diurnal fallback */
@@ -2793,7 +2815,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=28"></script>
+<script type="module" src="/3d/r3d.js?v=31" onerror="LOAD.fail()"></script>
 <script src="/sound.js?v=3"></script>
 <script>
 (function(){
