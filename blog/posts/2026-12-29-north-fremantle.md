@@ -1,7 +1,7 @@
 ---
 title: The Swan, the Railway Hotel, Mojos and the North Fremantle strip
 date: 2026-12-29
-time: 21:55
+time: 22:00
 type: feature
 category: Scenery
 summary: North Fremantle's two old hotels and the shops along Queen Victoria Street are now modelled one by one, from the Swan's brick and cream bands to the red and blue front of Mojos.

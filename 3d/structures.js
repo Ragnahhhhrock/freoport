@@ -1,11 +1,11 @@
 import {GANG} from './deckfolk.js?v=1';
-import {makeLandmarks,REPLACED} from './landmarks.js?v=15';
+import {makeLandmarks,REPLACED} from './landmarks.js?v=16';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and rocks. Trees are in trees.js. */
 import {makeYards} from './yards.js?v=1';
-import {lift} from './terrain.js?v=3';
+import {lift} from './terrain.js?v=4';
 import {makeStreetLights} from './streetlights.js?v=1';
 import {notchLand,makeFerryPort} from './ferryport.js?v=2';
-export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3,terrain}){
+export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain}){
   const {M,tex,Kit,inst,flat,glow,vc,rnd,pick,lampMat,glass,shapeOf,sign}=K,lamps=[],wetMats=[],anim=[];
   const add=(...o)=>o.forEach(m=>scene.add(m)),lamp=(x,y,z,r,t='warm',a=1)=>lamps.push([x,y,z,r,t,a]),lp=(a,b,t)=>a+(b-a)*t;
   const BL=of('bluff'),blTop=BL.length?Math.max(...BL.map(b=>b.z)):0,gy=(x,z)=>BL.some(b=>b.z===blTop&&inPoly(x,z,b.r[0]))?GY+blTop:GY;
@@ -20,10 +20,10 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3,terrain}){
   flat(of('sand'),GY+.07,M('#dccb9f',{roughness:1}),2);
   flat(of('park'),GY+.09,M('#fff',{map:noise('#74904f','#5d7a3c',7000,40),roughness:1}),3);
   flat(of('lot'),GY+.11,wet(M('#6a6d70'),.95),4);
-  flat(of('kerb'),GY+.16,wet(M('#b9b4a6'),.95),5);
+  if(!low)flat(of('kerb'),GY+.16,wet(M('#b9b4a6'),.95),5);
   flat(of('ballast'),GY+.18,M('#8d8273',{roughness:1}),6);
   flat(of('road'),GY+.2,wet(M('#4a4d51'),.92),7);
-  flat(of('sleep'),GY+.24,M('#6d6054',{roughness:1}),8);
+  if(!low)flat(of('sleep'),GY+.24,M('#6d6054',{roughness:1}),8);
   flat(of('rails'),GY+.3,M('#a59e94',{roughness:.35,metalness:.7}),9);
   {const L=one('dash').v,g=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),mt=M('#e9e6d8',{polygonOffset:true,polygonOffsetFactor:-12,polygonOffsetUnits:-36});const m=inst(g,mt,L.map(q=>({x:(q[0]+q[2])/2,y:GY+.24,z:(q[1]+q[3])/2,a:-Math.atan2(q[3]-q[1],q[2]-q[0]),sx:Math.hypot(q[2]-q[0],q[3]-q[1]),sz:.16})),false);m.renderOrder=10;add(m);}
 
@@ -212,7 +212,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3,terrain}){
 
   /* ---------- rocks, small craft, tanks, light poles ---------- */
   {const onJetty=(x,z)=>{const a=x-NP.o[0],b=z-NP.o[1];return Math.abs(a*NP.e[0]+b*NP.e[1])<3.4&&Math.abs(a*NP.n[0]+b*NP.n[1])<4.2;}; // no rocks standing on the foot of the ferry jetty
-   const rg=new THREE.DodecahedronGeometry(1,0);add(inst(rg,M('#fff',{roughness:1,flatShading:true}),one('rocks').v.filter((q,i)=>!small||i%2).map(([x,z,y,s])=>({x,y:onJetty(x,z)?-6:y,z,sx:s,sy:s*.72,sz:s*.9,a:rnd()*6,rx:rnd(),c:pick(['#b3ab98','#a39b88','#bfb7a3','#968f7e','#a8a294'])}))));
+   const rg=new THREE.DodecahedronGeometry(1,0);add(inst(rg,M('#fff',{roughness:1,flatShading:true}),one('rocks').v.filter((q,i)=>low?i%3===0:!small||i%2).map(([x,z,y,s])=>({x,y:onJetty(x,z)?-6:y,z,sx:s,sy:s*.72,sz:s*.9,a:rnd()*6,rx:rnd(),c:pick(['#b3ab98','#a39b88','#bfb7a3','#968f7e','#a8a294'])}))));
    const fb=new Kit();fb.box(-.5,.1,0,8,1.3,3.1,'#ffffff').box(-1.4,1.4,0,3.4,1.7,2.2,'#f6f7f7').box(-1.4,2.2,0,3.45,.6,2.25,'#2c3a46').box(-1.4,3.1,0,3.8,.15,2.6,'#e4e8ea').cyl(-2,3.2,0,.07,3.4,'#d0d5d8').face([[3.5,1.4,-1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#dfe3e4').face([[3.5,.1,-1.5],[5.4,1.7,0],[3.5,1.4,-1.5]],'#ffffff').face([[3.5,.1,1.5],[5.4,1.7,0],[3.5,1.4,1.5]],'#ffffff');
    add(inst(fb.geo(),vc,one('fish').v.map(([x,z,a,l])=>({x,y:0,z,a:-a,sx:l/10.5,sy:l/10.5,sz:l/10.5,c:pick(['#ffffff','#ffffff','#dfe9f2','#f3e6d8','#cfe0ea'])}))));
    const k=new Kit();for(const[x,z,r,h]of one('tanks').v){if(z>300&&z<320&&x<0)continue;k.cyl(x,GY,z,r,h,'#e6eaec',r,30).cyl(x,GY+h,z,r,1.1,'#cdd3d6',r*.2,30);for(let i=0;i<18;i++){const a=2.2+i*.13;k.box(x+Math.cos(a)*(r+.4),GY+i*h/18,z+Math.sin(a)*(r+.4),.8,.12,.8,'#aeb6ba',-a);}}

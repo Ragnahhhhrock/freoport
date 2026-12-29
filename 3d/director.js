@@ -53,7 +53,7 @@ const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORT
 // the menus: button, heading, ids in PRESETS order (previous and next step through them in this order too)
 const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North Fremantle','North Fremantle hotels and shops',NORTH.map(v=>v[0])]];
 
-import {lift} from './terrain.js?v=3';
+import {lift} from './terrain.js?v=4';
 export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let on=!calm,held=on?null:'harbour',key=null;const every=15;

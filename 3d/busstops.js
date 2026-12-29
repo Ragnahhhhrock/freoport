@@ -1,6 +1,6 @@
 /* Bus stops: a post with a flag and a timetable panel at every stop, a shelter with a bench where bus-stops.js has room for one. The doors of the buses themselves are in vessels.js and r3d.js.
    Plain designs in the colours of the buses, with no operator name or logo. */
-import {lift} from './terrain.js?v=3';
+import {lift} from './terrain.js?v=4';
 export function makeBusStops({THREE,K,scene,GY}){
   const {Kit,inst,tex,vc,M}=K,Y=GY+.12,S=BUSPAX.S.filter(Boolean),GR='#17864b',GV='#8f979c',on=m=>{m.name='busstops';scene.add(m);return m;};
   const posts=S.map(s=>({x:s.x,y:Y,z:s.y,a:-s.a})),sh=S.filter(s=>s.shelter).map(s=>({x:s.shelter[0],y:Y,z:s.shelter[1],a:-s.shelter[2]}));
