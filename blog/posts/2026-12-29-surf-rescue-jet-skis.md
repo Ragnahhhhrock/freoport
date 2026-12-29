@@ -1,7 +1,7 @@
 ---
 title: Surf rescue craft and jet skis run the coast off Port Beach
 date: 2026-12-29
-time: 17:41
+time: 17:49
 type: feature
 category: Sea
 summary: The surf club's inflatable rescue boat and rescue jet ski now work the water off Port Beach and Leighton, and people ride their own jet skis up and down the coast.
@@ -11,6 +11,8 @@ image: /blog/img/surf-rescue-jet-skis/rescue-jet-ski.jpg
 The water off Port Beach and Leighton was empty. Now there are small craft heading up and down the coast.
 
 ![The surf club's rescue jet ski, with the port's cranes behind](/blog/img/surf-rescue-jet-skis/rescue-jet-ski.jpg)
+
+![The rescue jet ski heading up the coast, with three riders further out](/blog/img/surf-rescue-jet-skis/patrol.mp4)
 
 ## Surf rescue
 

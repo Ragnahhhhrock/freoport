@@ -39,6 +39,7 @@ R=clip('road');R=clip('kerb')
 open('3d/data/harbour.json','w').write('[\n'+',\n'.join(json.dumps(o,separators=(',',':')) for o in R)+'\n]')
 for r in R:
     if r['k']=='labels':r['v']+=[['FREMANTLE PRISON',401,1336,24],['CUSTOMS HOUSE',-112,575,16],['SHIPWRECKS MUSEUM',-452,697,18],['WHALERS TUNNEL',-415,544,8],['POST OFFICE',60,660,20],['ARTS CENTRE',1045,834,20],['ESPLANADE HOTEL',-215,975,20],
-     ['COAST PORT BEACH',1634,-678,12],['ALCHEMY SAUNAS',1598,-666,8],['PORT BEACH TOILETS',1553,-655,9],['SURF CLUB ANNEXE',1525,-653,8],['FREMANTLE SURF LIFE SAVING CLUB',2296,-830,14],['ORANGE BOX',2343,-842,10]]
+     ['COAST PORT BEACH',1634,-678,12],['ALCHEMY SAUNAS',1598,-666,8],['PORT BEACH TOILETS',1553,-655,9],['SURF CLUB ANNEXE',1525,-653,8],['FREMANTLE SURF LIFE SAVING CLUB',2296,-830,14],['ORANGE BOX',2343,-842,10],
+     ['ROUS HEAD TRUCK STOP',656,-723,10],['CAFÉ ROUS',680,-692,8],['TRUCK MARSHALLING AREA',556,-790,8]]
 open('3d/data/harbour.json','w').write('[\n'+',\n'.join(json.dumps(o,separators=(',',':')) for o in R)+'\n]')
 print('triangles',v//3,'->',len(keep)//3,[L['t']+':'+str(L['n']) for L in K])

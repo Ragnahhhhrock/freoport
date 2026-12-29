@@ -70,11 +70,13 @@ function tick(){
     const d=Math.hypot(lead.x-X.x,lead.y-X.y),toward=q.dir==='out'?lead.x<X.x:lead.x>X.x;if(!t.fresh&&((t.d>190&&d<=190&&toward)||(t.stop&&!q.stop)))hit('hornTrain',lead.x,lead.y,(lead.h||0)+3); // for the crossing, and on leaving Fremantle
     t.d=d;t.stop=q.stop;});
   put('x','bell',X.x,X.y,3,shut?1:0,1);
-  if(train&&FREIGHT){const L=[];for(let i=0;i<train.n;i++){const s=train.x-i*19.5;if(s<0||s>FREIGHT.len)continue;const q=routeXY(FREIGHT,s);L.push({x:q[0],y:q[1],i,s});}
-    const id='g'+idOf(train);let t=seen.get(id);if(!t)seen.set(id,t={x0:train.x});t.t=stamp;
-    if(L.length){const c=near(L);put(id,'wheels',c.x,c.y,1.5,YARDX.some(k=>L.some(w=>Math.abs(w.s-k)<12))?1.4:1.1,1.02);if(L[0].i===0)put(id,'loco',L[0].x,L[0].y,3,1,1.12);
-      if(YARDX.some(k=>t.x0<k-70&&train.x>=k-70&&train.x<k))hit('hornFreight',L[0].x,L[0].y,4);}
-    t.x0=train.x;}
+  // the container train: engine, wheels, a horn before each group of crossings, and bells while a crossing is shut
+  FREIGHT.XG.forEach((g,i)=>{if(g.shut)put('fx'+i,'bell',g.x,g.y,3,1,1);});
+  {const o=frNow;if(o&&o.cars.length){const id='g'+o.v.id+o.phase,lo=o.cars[0].k==='loco'?o.cars[0]:null,r=cl(o.speed/11,0,1);let t=seen.get(id);if(!t)seen.set(id,t={s:null});t.t=stamp;
+    if(lo){const run=o.moving||o.shunt;put(id,'loco',lo.x,lo.y,lo.h+3,run?.75+.25*r:.45,run?.95+.25*r:.8);}
+    if(o.moving){const c=near(o.cars);put(id,'wheels',c.x,c.y,c.h+1.5,FREIGHT.XG.some(g=>g.on&&Math.hypot(g.x-c.x,g.y-c.y)<30)?1.4:.5+.6*r,.5+.55*r);
+      const s=o.dir>0?o.hi:o.lo;if(lo&&t.s!==null&&Math.abs(s-t.s)<60&&HORN.some(k=>{const m=k-o.dir*170;return(t.s-m)*(s-m)<=0&&t.s!==s;}))hit('hornFreight',lo.x,lo.y,lo.h+4);t.s=s;}}
+   if(o)o.stackers.forEach((s,i)=>{if(!s.busy)return;put('rs'+i,'straddle',s.x,s.y,2,.8,1);const t=seen.get('q'+i)||{};if(t.box&&!s.box)hit('clunk',s.x,s.y,3,.95+R()*.2,.8);seen.set('q'+i,{box:!!s.box,t:stamp});});}
 
   // a straddle carrier that has gone has just put its box down
   seen.forEach((s,k)=>{if(s.t===stamp)return;if(k[0]==='m'&&stamp-s.t<1)hit('clunk',s.x,s.y,5,.95+R()*.2,.8);if(k[0]==='m'||stamp-s.t>6)seen.delete(k);});
@@ -97,7 +99,7 @@ function tick(){
   voices.forEach((v,k)=>{if(keep.has(k))return;v.g.gain.setTargetAtTime(0,now,.12);v.s.stop(now+.8);voices.delete(k);});
   FP.ticks++;
 }
-const YARDX=FREIGHT?[[384,-439],[1202,-433]].map(p=>railNear(FREIGHT,p[0],p[1])):[]; // where the freight line crosses the yard roads
+const HORN=[FREIGHT.XG[0],FREIGHT.XG[2],FREIGHT.XG[4],FREIGHT.XG[6],FREIGHT.XG[7]].map(g=>g.s); // where the freight train sounds its horn: Tydeman Road, Peter Hughes Drive, the West End, the fishing boat harbour and Marine Terrace
 
 /* ---------- the button ---------- */
 const FP=window.FPSFX={voices,log:[],ticks:0,bufs,ear,get rush(){return rush;},get on(){return on;},get ac(){return ac;},get out(){return out;}};
