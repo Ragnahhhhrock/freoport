@@ -130,14 +130,14 @@ ${extraHead}<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/freoport.css?v=5">
+<link rel="stylesheet" href="/freoport.css?v=6">
 <script defer src="https://sea.marcusholmes.me/s.js" data-t="w9s9ebas"></script>
 </head>
 <body>
 <header>
   <div class="in">
     <a class="brand" href="/">Freoport</a>
-    <nav aria-label="Main"><a href="/">Model</a><a href="/about.html">About</a><a href="/blog/"${current ? ' aria-current="page"' : ''}>Blog</a></nav>
+    <nav aria-label="Main"><a href="/">Model</a><a href="/blog/"${current ? ' aria-current="page"' : ''}>Blog</a></nav>
   </div>
 </header>
 ${body}
@@ -279,7 +279,7 @@ ${posts.map(p => `<item><title>${esc(p.title)}</title><link>${SITE}/blog/${p.slu
 // ---- Sitemap ----
 const today = new Date().toISOString().slice(0, 10);
 const newest = posts[0] ? posts[0].date : today;
-const urls = [[`${SITE}/`, today], [`${SITE}/map/`, today], [`${SITE}/about.html`, today], ...listingUrls.map(u => [u, newest]), ...posts.map(p => [`${SITE}/blog/${p.slug}/`, p.updated || p.date])];
+const urls = [[`${SITE}/`, today], [`${SITE}/map/`, today], ...listingUrls.map(u => [u, newest]), ...posts.map(p => [`${SITE}/blog/${p.slug}/`, p.updated || p.date])];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}

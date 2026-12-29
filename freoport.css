@@ -1,4 +1,4 @@
-/* Freoport design system: Control Room. Tokens first, then site pages (about, blog), then the model UI.
+/* Freoport design system: Control Room. Tokens first, then site pages (blog), then the model UI.
    Documented in DESIGN.md. */
 :root{
   /* colour */
@@ -82,8 +82,8 @@ summary::after{color:var(--fp-muted)}
 .mv:hover{background:var(--fp-panel-hi)}
 .mv span,.src{color:var(--fp-muted)}
 .row b,.mv b{font-family:var(--fp-mono)}
-#menuBtn,#aboutBtn,#blogBtn,#p30Btn,#ctl button,.btns button,#menuClose{background:var(--fp-panel);color:var(--fp-phosphor);border:1px solid var(--fp-phosphor);border-radius:var(--fp-radius);font-family:var(--fp-font);box-shadow:var(--fp-shadow)}
-#menuBtn:hover,#aboutBtn:hover,#blogBtn:hover,#p30Btn:hover,#ctl button:hover,.btns button:hover{background:var(--fp-panel-hi);color:var(--fp-ink-strong)}
+#menuBtn,#blogBtn,#p30Btn,#ctl button,.btns button,#menuClose{background:var(--fp-panel);color:var(--fp-phosphor);border:1px solid var(--fp-phosphor);border-radius:var(--fp-radius);font-family:var(--fp-font);box-shadow:var(--fp-shadow)}
+#menuBtn:hover,#blogBtn:hover,#p30Btn:hover,#ctl button:hover,.btns button:hover{background:var(--fp-panel-hi);color:var(--fp-ink-strong)}
 #menuBtn[aria-expanded=true],.btns button.on,#ctl button.on{background:var(--fp-phosphor);color:var(--fp-bg)}
 input[type=range]{accent-color:var(--fp-phosphor)}
 
