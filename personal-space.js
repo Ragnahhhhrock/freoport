@@ -19,12 +19,13 @@ const SPACE=(function(){
   // buildings, filed by 20 m square so that a wall can be looked up in no time
   function wall(x,y){const k=Math.floor(x/20)*65536+Math.floor(y/20);let L=blocks.get(k);if(!L){const a=Math.floor(x/20)*20,b=Math.floor(y/20)*20;blocks.set(k,L=typeof BLD==='undefined'?[]:BLD.filter(o=>o.x1>=a&&o.x0<=a+20&&o.y1>=b&&o.y0<=b+20));}
     for(const b of L){if(x<b.x0||x>b.x1||y<b.y0||y>b.y1)continue;const p=b.p;let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>y)!==(p[j][1]>y)&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])c=!c;if(c)return true;}return false;}
+  const bikes=(x,y,r)=>typeof PEOPLE!=='undefined'&&PEOPLE.byLane(x,y,r); // cycling lanes count as road
   function under(x,y){const k=Math.floor(x*4+2e4)*65536+Math.floor(y*4+2e4);let b=ground.get(k);if(b!==undefined)return b;
-    const r=Math.floor(x*2+1e4)*65536+Math.floor(y*2+1e4);b=rough.get(r);if(b===undefined){b=0;if(typeof onWater!=='undefined'&&onWater(x,y))b|=2;if(typeof nearRoad!=='undefined'&&nearRoad(x,y,.75))b|=4;rough.set(r,b);}
+    const r=Math.floor(x*2+1e4)*65536+Math.floor(y*2+1e4);b=rough.get(r);if(b===undefined){b=0;if(typeof onWater!=='undefined'&&onWater(x,y))b|=2;if(typeof nearRoad!=='undefined'&&(nearRoad(x,y,.75)||bikes(x,y,1.3)))b|=4;rough.set(r,b);}
     const X=Math.floor(x*4)/4,Y=Math.floor(y*4)/4,w=wall(X,Y)+wall(X+.25,Y)+wall(X,Y+.25)+wall(X+.25,Y+.25);if(w>2)b|=1;else if(w)b|=16;
     if(!tables){tables=true;posts((typeof WALKS==='undefined'?[]:WALKS.t).map(t=>[t[0],t[1],.62]));}const T=things.get(Math.floor(x/3)*65536+Math.floor(y/3));if(T&&T.some(t=>Math.hypot(t[0]-x,t[1]-y)<t[2]))b|=8;
     if(ground.size>4e5){ground.clear();rough.clear();}ground.set(k,b);return b;}
-  const kerbs=new Map(),kerb=(x,y)=>{const i=Math.floor(x*8),j=Math.floor(y*8),k=(i+4e4)*131072+j+4e4;let v=kerbs.get(k);if(v===undefined){if(kerbs.size>4e5)kerbs.clear();kerbs.set(k,v=nearRoad((i+.5)/8,(j+.5)/8,.38));}return v;}; // to 12 cm: looking it up afresh is slow
+  const kerbs=new Map(),kerb=(x,y)=>{const i=Math.floor(x*8),j=Math.floor(y*8),k=(i+4e4)*131072+j+4e4;let v=kerbs.get(k);if(v===undefined){if(kerbs.size>4e5)kerbs.clear();kerbs.set(k,v=nearRoad((i+.5)/8,(j+.5)/8,.38)||bikes((i+.5)/8,(j+.5)/8,.9));}return v;}; // to 12 cm: looking it up afresh is slow
   // the same for one exact point: walls, kerbs and the edges of the decks round Fishing Boat Harbour (3d/dining.js), do not follow quarter-metre squares
   const exact=(x,y)=>{const b=under(x,y);let e=b&10|(b&4&&kerb(x,y)?4:0)|(b&17&&wall(x,y)?1:0);if(ways&&ways.near(x,y)){e=e&~2|(onWater(x,y)&&!ways.deck(x,y)?2:0);if(ways.wall(x,y))e|=1;}return e;},may=(x,y,own,q)=>!(exact(x,y)&~own)&&!(q.no&&q.no(x,y));
 
