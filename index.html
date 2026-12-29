@@ -216,7 +216,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script>/* set before anything is drawn, so the controls never flash up */(function(){var q=window.PHONE=matchMedia('(max-width:600px),(max-height:480px) and (pointer:coarse)'),c=document.body.classList,f=function(){c.toggle('phone',q.matches)};c.add('tidy');f();if(q.addEventListener)q.addEventListener('change',f)})();</script>
 <canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldName" role="img" aria-label="Freo Port"><i class="st" style="--d:0s;--n:.45s"></i><i style="--d:0.45s;--n:0.13s">f</i><i style="--d:0.58s;--n:0.11s">r</i><i style="--d:0.69s;--n:0.14s">e</i><i style="--d:0.83s;--n:0.17s">o</i><i style="--d:1s;--n:0.14s"> </i><i style="--d:1.14s;--n:0.12s">p</i><i style="--d:1.26s;--n:0.15s">o</i><i style="--d:1.41s;--n:0.11s">r</i><i style="--d:1.52s">t</i></div><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>
 <script>window.LOAD=(function(){
-  var F={"/geo.js":[142],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/bus-stops.js":[34],"/bus-people.js":[4],"/signs.js":[4],"/lights.js":[1],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[9],"/people-data.js":[81],"/people.js":[9],"/riders.js":[5],"/cyclists.js":[6],"/beach.js":[4],"/transport.js":[5],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[2],"/3d/dining-data.js":[7],"/3d/dining.js":[8],"/3d/director.js":[16],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[4],"/3d/ferryport.js":[6],"/3d/harbourrail.js":[7],"/3d/jshed.js":[5],"/3d/kit.js":[4],"/3d/landmarks.js":[34],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[5],"/3d/portbeach.js":[12],"/3d/r3d.js":[17],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/structures.js":[16],"/3d/truckstop.js":[11],"/3d/twowheel.js":[4],"/3d/vessels.js":[19],"/3d/visits.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[509,1742289],"/3d/data/landmarks.bin":[80,580320]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/bus-stops.js":[34],"/bus-people.js":[4],"/signs.js":[4],"/lights.js":[1],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[9],"/people-data.js":[81],"/people.js":[9],"/riders.js":[5],"/cyclists.js":[6],"/beach.js":[4],"/transport.js":[5],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[2],"/3d/dining-data.js":[7],"/3d/dining.js":[8],"/3d/director.js":[16],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[4],"/3d/ferryport.js":[6],"/3d/harbourrail.js":[7],"/3d/jshed.js":[5],"/3d/kit.js":[4],"/3d/landmarks.js":[34],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[5],"/3d/portbeach.js":[12],"/3d/r3d.js":[17],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/structures.js":[16],"/3d/truckstop.js":[11],"/3d/twowheel.js":[4],"/3d/vessels.js":[19],"/3d/visits.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[521,1776781],"/3d/data/landmarks.bin":[80,580320]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
   for(var k in F)sum+=F[k][0];
   function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
   function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
@@ -245,13 +245,13 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <div id="topnav"><div id="radio"><button id="sfxBtn" type="button" aria-pressed="false" aria-label="Turn port sounds on" title="Port sounds off (N)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6v4H4l3.5 3V3L4 6z" fill="currentColor" stroke-linejoin="round"/><path class="wv" d="M10 5.8a3 3 0 0 1 0 4.4M12 3.6a6 6 0 0 1 0 8.8"/><path class="of" d="m10.5 6 4 4M14.5 6l-4 4"/></svg><span id="sfxLabel">port sounds</span></button><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play Freo Port Radio" title="Play music (M)"><svg class="pl" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg><svg class="pa" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span id="radioLabel">freo port radio</span></button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
 <a id="coffeeBtn" href="https://donate.stripe.com/5kQ28j521aWh7t66ewaAw0g" target="_blank" rel="noopener" aria-label="Buy me a coffee, $5, opens Stripe checkout">&#9749; <span>Buy me a coffee</span> <b>$5</b></a>
 <div id="wind" role="group" aria-label="Wind"><svg viewBox="0 0 84 84" fill="none" stroke="#fff" aria-hidden="true"><circle cx="42" cy="42" r="33" stroke-width="1" opacity=".75"/><g id="windNorth"><path d="M42 5v8" stroke-width="2"/></g><text id="windNL" text-anchor="middle" fill="#fff" stroke="none" font-size="12" font-weight="500">N</text><g id="windArrow"><path d="M42 66V20M32 31l10-12 10 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span id="windN">-</span><div id="windT"><span id="windU">km/h from the</span><span id="windD"></span><span id="windS"></span><span id="windG"></span></div></div>
-<!-- news:start --><a id="news" href="/blog/freo-port-now-types-itself-out-as-the-page-loads/"><small>Latest update</small><span>Freo Port now types itself out as the page loads</span></a><!-- news:end -->
+<!-- news:start --><a id="news" href="/blog/trucks-now-keep-to-the-port-freight-route/"><small>Latest update</small><span>Trucks now keep to the port freight route</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
   <h1>Tiny Fremantle</h1>
   <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span></p>
-  <details data-mc open><summary>How it works</summary><p style="margin-top:5px">Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Rottnest ferries keep to their published timetable. Starting berths and crane positions are set from the Fremantle Ports harbourcam (29 Dec 2026, 07:10 AWST). Road traffic is typical, not live: daily volumes and truck shares are based on Main Roads WA counts, and the hour-by-hour pattern is an estimate. Container trucks follow the freight route over Stirling Bridge to High Street and Leach Highway, with some using Curtin Avenue. The <a href="/map/" style="color:inherit">original map view</a> is still available.</p></details>
+  <details data-mc open><summary>How it works</summary><p style="margin-top:5px">Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Rottnest ferries keep to their published timetable. Starting berths and crane positions are set from the Fremantle Ports harbourcam (29 Dec 2026, 07:10 AWST). Road traffic is typical, not live: daily volumes and truck shares are based on Main Roads WA counts, and the hour-by-hour pattern is an estimate. All trucks keep to the port freight route: Tydeman Road, Stirling Bridge, High Street and Leach Highway. The <a href="/map/" style="color:inherit">original map view</a> is still available.</p></details>
   <div class="stats">
   <div class="row"><span>Perth time</span><b id="clock">--:--</b></div>
   <div class="row"><span>Sky</span><b id="wxDesc">-</b></div>
@@ -339,7 +339,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script src="/bus-stops.js"></script>
 <script src="/bus-people.js"></script>
 <script src="/signs.js"></script>
-<script src="/lights.js"></script>
+<script src="/lights.js?v=2"></script>
 <script src="/3d/observed.js"></script>
 <script src="/ferries.js?v=2"></script>
 <script src="/aircraft.js?v=1"></script>
@@ -734,7 +734,7 @@ const inPoly=(x,y,f)=>{let c=false;const n=f.length/2;for(let i=0,j=n-1;i<n;j=i+
 const LAYERS={
   ind:GEO.ind.map(f=>mkF(f)),park:GEO.park.map(f=>mkF(f)),wood:GEO.wood.map(f=>mkF(f)),sand:GEO.sand.map(f=>mkF(f)),
   lot:GEO.park_lot.map(f=>mkF(f)),pitch:GEO.pitch.map(f=>mkF(f)),plat:GEO.plat.map(f=>mkF(f)),
-  road:GEO.road.slice().sort((a,b)=>a[0]-b[0]).map(r=>mkF(r[1],{c:r[0]})),
+  road:GEO.road.slice().sort((a,b)=>a[0]-b[0]).map(r=>mkF(r[1],{c:r[0],one:r[2]})),
   rail:GEO.rail.map(r=>mkF(r[1],{c:r[0]})),
   mole:GEO.mole.map(m=>mkF(m[2],{n:m[0],t:m[1],closed:polyArea(m[2])!==0&&m[2].length>8&&m[2][0]===m[2][m[2].length-2]&&m[2][1]===m[2][m[2].length-1]})),
   pier:GEO.pier.map(p=>mkF(p[1],{n:p[0],closed:p[2]})),
@@ -2346,7 +2346,7 @@ const RT_DEF=[0,0,700,4500,11000,25000],RT_DEFH=[0,0,.04,.07,.09,.12];
     const p=RT.nodes[o.a],rx=m[0]-p[0],ry=m[1]-p[1],u=rx*o.dx+ry*o.dy,d=Math.abs(rx*o.dy-ry*o.dx);if(u<-4||u>o.len+4||d<4||d>=bd)return;bd=d;e.twin=o;});});
   // each half of a divided road runs one way, in the direction it is drawn in OpenStreetMap
   const ways=new Map();E.forEach(e=>{if(e.w===undefined)return;const k=ways.get(e.w)||[0,0];k[0]+=e.len;if(e.twin)k[1]+=e.len;ways.set(e.w,k);});
-  E.forEach(e=>{const k=ways.get(e.w);e.one=!!k&&k[1]>k[0]*.4;e.no=e.one&&!e.fw;});
+  E.forEach(e=>{const k=ways.get(e.w);e.one=e.w!==undefined&&!!LAYERS.road[e.w]?.one||!!k&&k[1]>k[0]*.4;e.no=e.one&&!e.fw;});
   const acc=E.map(()=>({w:0,v:[0,0,0,0],d:1e9}));
   RT_SITES.forEach(s=>{const ex=(s[1]-LON)*111320*Math.cos(LAT*rad),ey=(LAT-s[2])*110900,x=ex*FRC-ey*FRS,y=ex*FRS+ey*FRC;let b=null,bd=16;
     E.forEach(e=>{const p=RT.nodes[e.a],rx=x-p[0],ry=y-p[1],u=clamp(rx*e.dx+ry*e.dy,0,e.len),d=Math.hypot(rx-u*e.dx,ry-u*e.dy);if(d<bd){bd=d;b=e;}});
@@ -2359,17 +2359,18 @@ const RT_DEF=[0,0,700,4500,11000,25000],RT_DEFH=[0,0,.04,.07,.09,.12];
     e.q=[q[0]-q[2],q[1]-q[3],q[2],q[3]];}); // light weekday, light weekend, heavy weekday, heavy weekend
   const cumul=f=>{let s=0;return Float64Array.from(RT.E,e=>s+=f(e));};
   RT.E=E.filter(e=>!e.no&&RT.ok(e.a)&&RT.ok(e.to)&&Math.hypot(RT.nodes[e.a][0]-RT.CX,RT.nodes[e.a][1]-RT.CY)<RT.R);RT.E.forEach(e=>{e.on=true;});
-  /* Container trucks keep to their real routes. South: Port Beach Road, Tydeman Road, Stirling Highway and Stirling Bridge to High Street and Leach Highway, the only way out approved for road trains up to 27.5 m.
-     North: Port Beach Road and Curtin Avenue, single semis only. The port's truck survey counted about 2,050 container trucks in a 12-hour working day (November 2018); 89% go south over Tydeman Road.
-     The rest is short hauls between the terminals and the container parks at Rous Head. Gates and the number of short hauls are estimates. Container trucks stay off the Walyalup Bridge. */
+  /* Every truck in the model keeps to one route: Port Beach Road, Tydeman Road, Stirling Highway over Stirling Bridge, High Street and Leach Highway. It is the only way out on the Main Roads container network
+     for road trains up to 27.5 m. (Some real single semis also go north on Curtin Avenue; the model leaves them out.) The port's truck survey counted about 2,050 container trucks in a 12-hour working day (November 2018).
+     Other trucks (curtain-siders, tippers, delivery trucks) are what is left of the heavy count on Tydeman Road, about 1,400 a day. The rest is short hauls between the terminals and the container parks at Rous Head.
+     Gates and the number of short hauls are estimates. */
   const out=new Map();RT.E.forEach(e=>{let l=out.get(e.a);if(!l)out.set(e.a,l=[]);l.push(e);});
   const stop=(x,y,o)=>{let b=null,bd=60;RT.E.forEach(e=>{const p=RT.nodes[o?e.a:e.to],d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=o?e.a:e.to;}});return b;};
   const way=(A,B)=>{const a=stop(A[0],A[1],true),b=stop(B[0],B[1],false);if(a===null||b===null)return null;const D=new Map(),F=new Map(),Q=[];const push=(e,d,f)=>{if(e.w===undefined||d>=(D.get(e)??1e9))return;D.set(e,d);F.set(e,f);let i=Q.length;Q.push([d,e]);while(i&&Q[i-1][0]<d){Q[i]=Q[i-1];i--;}Q[i]=[d,e];};
-    const cost=e=>e.len/RT_SPD[e.c]*(e.c<3?1.6:1);(out.get(a)||[]).forEach(e=>push(e,cost(e),null));
+    const cost=e=>e.len/RT_SPD[e.c]*(e.c<3?1.6:LAYERS.road[e.w]?.one===2?.5:1);(out.get(a)||[]).forEach(e=>push(e,cost(e),null));
     while(Q.length){const[d,e]=Q.pop();if(d>D.get(e))continue;if(e.to===b){const r=[];for(let q=e;q;q=F.get(q))r.unshift(q);return r;}(out.get(e.to)||[]).forEach(o=>{if(o.to!==e.a)push(o,d+cost(o),e);});}return null;};
-  const GT=[[474,-498,.45],[195,-417,.25],[-60,-222,.2],[476,-889,.1]],PARK=[[-646,-225],[-989,-550]],S_OUT=[1464,1816],S_IN=[1466,1768],N=[2513,-672],DAY=2050,south=DAY*.89/2,north=DAY*.11/2,local=375; // one way, in 12 hours
-  RT.CR=[];const add=(a,b,n,name,train)=>{const p=way(a,b);if(!p){console.warn('no container route',name);return;}let T=0;p.forEach(e=>{e.cq=(e.cq||0)+n;T+=e.len/(RT_SPD[e.c]*.85);});RT.CR.push({p,n,name,train,T,len:p.reduce((s,e)=>s+e.len,0)});};
-  GT.forEach(g=>{add(g,S_OUT,south*g[2],'to High Street and Leach Highway',.29);add(S_IN,g,south*g[2],'to North Quay',.29);add(g,N,north*g[2],'to Curtin Avenue',0);add(N,g,north*g[2],'to North Quay',0);PARK.forEach(q=>{add(g,q,local/2*g[2],'to Rous Head',.15);add(q,g,local/2*g[2],'to North Quay',.15);});});
+  const GT=[[474,-498,.45],[195,-417,.25],[-60,-222,.2],[476,-889,.1]],PARK=[[-646,-225],[-989,-550]],S_OUT=[1784,2285],S_IN=[1784,2285],DAY=2050,OTHER=1180,local=375; // one way, in 12 hours
+  RT.CR=[];const add=(a,b,n,name,train,gen)=>{const p=way(a,b);if(!p){console.warn('no container route',name);return;}let T=0;p.forEach(e=>{e.cq=(e.cq||0)+n;T+=e.len/(RT_SPD[e.c]*.85);});RT.CR.push({p,n,name,train,gen,T,len:p.reduce((s,e)=>s+e.len,0)});};
+  GT.forEach(g=>{for(const[n,t,o]of[[DAY/2,.29],[OTHER/2,0,1]]){add(g,S_OUT,n*g[2],'to High Street and Leach Highway',t,o);add(S_IN,g,n*g[2],'to North Quay',t,o);}PARK.forEach(q=>{add(g,q,local/2*g[2],'to Rous Head',.15);add(q,g,local/2*g[2],'to North Quay',.15);});});
   RT.E.forEach(e=>{if(e.cq){e.q[2]-=Math.min(e.q[2]*.92,2.4*e.cq);e.q[3]-=Math.min(e.q[3]*.92,2.4*e.cq*RT_CWE);}}); // they are already inside the heavy counts
   /* Balance every junction so that the traffic turning into each road adds up to its count: turning shares start from "mostly straight on" and are
      scaled until arrivals and departures agree. Whatever cannot balance joins or leaves along the way (e.src, e.sink), as it does at side streets and car parks. */
@@ -2394,12 +2395,11 @@ function rtDeckAt(x,y){for(const b of BRG){const px=x-b.g.S[0],py=y-b.g.S[1],u=p
 const RTV=[];let rtTimer=0;
 const RT_COL=['#f2f4f4','#f2f4f4','#eceff0','#eceff0','#c3c8cc','#aeb4b9','#8b9197','#5b6167','#33383d','#1d2023','#1d2023','#a3241f','#7d1f24','#27518a','#5e86ad','#d8dcde','#46584a','#b9ad95'];
 const RT_MOTO=.04; // motorcycles and scooters as a share of light traffic: an estimate
-function rtPick(e,heavy,we){const r=Math.random();
-  if(heavy){const h=e.q[2+we]/(e.q[we]+e.q[2+we]||1),semi=e.c>=4||h>.15?clamp((h-.03)/.38,.08,.8)*.6:0; // the more trucks a road carries, the more of them are semis (split estimated)
-    if(r<semi)return{...truckOf(oneOf(['euro','euroBar'],[55,45]),oneOf(['curtain','tipSemi'],[68,32])),spd:.88,hv:1,col:oneOf(['#2b4f94','#6b7279','#e9ecec','#23282c','#a8261f','#2f6a45'],[26,22,24,10,10,8])};
-    if(e.c>=3&&r<semi+(1-semi)*.25)return null; // buses are part of the heavy count, but they come from the timetable (updateBuses)
-    const m=oneOf(['rCurtain','rTipper','rBin','rCrane'],[46,26,14,14]);
-    return{t:'truck',m,L:11,W:2.7,spd:.9,hv:1,col:m==='rTipper'?oneOf(['#d5d9dc','#8f979d','#a8261f','#c9a227'],[50,25,12,13]):m==='rBin'?oneOf(['#3aa0d0','#2f6a45','#c9762a','#5b6167'],[35,30,20,15]):oneOf(['#eef0f0','#2b4f94','#4a5663','#a8261f'],[50,24,16,10])};}
+function rtOther(){ // a truck without containers, for the port route (mix estimated)
+  if(Math.random()<.5)return{...truckOf(oneOf(['euro','euroBar'],[55,45]),oneOf(['curtain','tipSemi'],[68,32])),spd:.88,col:oneOf(['#2b4f94','#6b7279','#e9ecec','#23282c','#a8261f','#2f6a45'],[26,22,24,10,10,8])};
+  const m=oneOf(['rCurtain','rTipper','rCrane'],[54,30,16]);
+  return{t:'truck',m,L:11,W:2.7,spd:.9,col:m==='rTipper'?oneOf(['#d5d9dc','#8f979d','#a8261f','#c9a227'],[50,25,12,13]):oneOf(['#eef0f0','#2b4f94','#4a5663','#a8261f'],[50,24,16,10])};}
+function rtPick(){const r=Math.random(); // cars, utes, vans and motorcycles only: trucks come from rtSpawnBox and stay on the port route
   const c=RT_COL[Math.floor(Math.random()*RT_COL.length)];
   if(Math.random()<RT_MOTO)return{t:'moto',m:oneOf(['mSport','mCruise','mScoot'],[45,30,25]),L:2.5,W:1,spd:1.06,hv:0,col:oneOf(['#c4161c','#17191c','#1d4fa0','#f2f3f3','#e8641b','#3f8f4e','#f2c21b','#7a838a'],[18,24,14,14,9,7,5,9]),jk:oneOf(['#17191c','#2b3036','#5b4030','#a3241f','#d9f03a'],[50,22,12,8,8])};
   if(r<.1)return{t:'van',m:'van',L:7,W:2.3,spd:1,hv:0,col:Math.random()<.85?'#f0f2f2':c};
@@ -2506,20 +2506,20 @@ function rtRoute(v,need){ // lay the path further ahead, one road at a time, rou
 function rtTrim(v){ // forget road already driven
   if(v.X.length<90||v.s<(v.trimAt||0))return;v.trimAt=v.s+40;  LV.at(v,v.s-100);const n=v.ai-2;if(n<40)return;v.X.splice(0,n);v.Y.splice(0,n);v.C.splice(0,n);v.V.splice(0,n);const s=v.s-v.L*2;while(v.H.length&&v.H[0][1]<s)v.H.shift();while(v.es.length>1&&v.es[1][0]<s)v.es.shift();while(v.sg.length&&v.sg[0][0]<v.s-140)v.sg.shift();}
 function rtSpawn(fill){ // fill: anywhere on the roads (first load, time change); otherwise where traffic joins
-  const we=rtWeekend(),S=fill?RT.cum:RT.src,L=S[we],H=S[2+we],n=RT.E.length;if(!n)return;
-  const heavy=Math.random()*(L[n-1]+H[n-1])<H[n-1]?1:0,A=heavy?H:L,r=Math.random()*A[n-1];let lo=0,hi=n-1;while(lo<hi){const m=(lo+hi)>>1;if(A[m]<r)lo=m+1;else hi=m;}
-  const e=RT.E[lo],s=rnd(0,e.len*.9),ty=rtPick(e,heavy,we);if(!ty)return;
+  const we=rtWeekend(),A=(fill?RT.cum:RT.src)[we],n=RT.E.length;if(!n)return;
+  const r=Math.random()*A[n-1];let lo=0,hi=n-1;while(lo<hi){const m=(lo+hi)>>1;if(A[m]<r)lo=m+1;else hi=m;}
+  const e=RT.E[lo],s=rnd(0,e.len*.9),ty=rtPick();
   const v=Object.assign({road:true,ln:Math.random()<.5?1:0,k:rnd(.88,1.12),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,acc:6,B:11},ty);
   if(e.hot.some(h=>h[0]<s+v.L/2+4&&h[1]>s-v.L/2-4))return; // not on a junction
   v.limAt=q=>{LV.at(v,q);return Math.max(v.V[v.ai],0)*v.spd*v.k;};
   rtPut(v,...lanePt(e,0,v.ln),RT_SPD[e.c]);rtRoute(v,s+160);v.v=RT_SPD[e.c]*.5;
   if(!LV.start(v,s))return;LV.go(v,0,0);rtPlace(v);RTV.push(v);}
 /* what a truck is, for the camera caption */
-const rtName=v=>v.t==='truck'?({rCurtain:'Delivery truck',rTipper:'Tipper truck',rBin:'Bin truck',rCrane:'Crane truck'})[v.m]:!v.cr?(v.trl==='tipSemi'?'Tipper semi-trailer':'Curtain-side semi-trailer'):(v.dog?'Road train ':v.trl==='side'?'Side loader ':'Container truck ')+v.cr.name;
-function rtSpawnBox(fill){ // a container truck on one of the port routes; fill: anywhere along it
+const rtName=v=>v.t==='truck'?({rCurtain:'Delivery truck',rTipper:'Tipper truck',rBin:'Bin truck',rCrane:'Crane truck'})[v.m]:v.cr.gen?(v.trl==='tipSemi'?'Tipper semi-trailer':'Curtain-side semi-trailer'):(v.dog?'Road train ':v.trl==='side'?'Side loader ':'Container truck ')+v.cr.name;
+function rtSpawnBox(fill){ // a truck on the port route; fill: anywhere along it
   const R=RT.CR;let t=0;R.forEach(r=>t+=r.n*(fill?r.T:1));let x=Math.random()*t,c=R[0];for(const r of R){x-=r.n*(fill?r.T:1);if(x<0){c=r;break;}}if(!c)return;
   let i=0,d=0;if(fill){let u=Math.random()*c.len;while(i<c.p.length-1&&u>c.p[i].len){u-=c.p[i].len;i++;}d=u;}
-  const j=Math.max(0,i-1),e=c.p[j],v=Object.assign({road:true,ln:Math.random()<.65?0:1,k:rnd(.9,1.08),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,acc:5,B:11,plan:c.p,pi:j,cr:c,spd:.86,hv:1},loadTruck(boxTruck(Math.random()<c.train?'train':'semi')));
+  const j=Math.max(0,i-1),e=c.p[j],v=Object.assign({road:true,ln:Math.random()<.65?0:1,k:rnd(.9,1.08),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,acc:5,B:11,plan:c.p,pi:j,cr:c,spd:.86,hv:1},c.gen?rtOther():loadTruck(boxTruck(Math.random()<c.train?'train':'semi')));
   v.limAt=q=>{LV.at(v,q);return Math.max(v.V[v.ai],0)*v.spd*v.k;};
   rtPut(v,...lanePt(e,0,v.ln),RT_SPD[e.c]);const s=(i?e.len:0)+d+(i?0:v.L/2);rtRoute(v,s+160);
   if(v.H.some(h=>h[0]<s+v.L/2+4&&h[1]>s-v.L/2-4)&&fill)return;v.v=fill?RT_SPD[e.c]*.5:3;
@@ -2536,13 +2536,13 @@ function rtWeekend(){const d=new Date(simDate().getTime()+288e5).getUTCDay();ret
 function rtK(){const d=simDate(),h=(d.getUTCHours()+8)%24+d.getUTCMinutes()/60,we=rtWeekend(),pts=RT_DAY[we];let k=pts[0][1];
   for(let i=0;i<pts.length-1;i++)if(h<=pts[i+1][0]){k=lerp(pts[i][1],pts[i+1][1],(h-pts[i][0])/(pts[i+1][0]-pts[i][0]));break;}
   return k;}
-function rtWant(){const we=rtWeekend(),n=RT.E.length,k=rtK();return n?Math.min(RT_MAX,Math.round((RT.cum[we][n-1]+RT.cum[2+we][n-1])*k/RT_SUM[we])):0;}
-/* container trucks on the road: trips x time on the way. Steady from 6 am to 6 pm, a fifth of that overnight (the night share is an estimate). */
+function rtWant(){const we=rtWeekend(),n=RT.E.length,k=rtK();return n?Math.min(RT_MAX,Math.round(RT.cum[we][n-1]*k/RT_SUM[we])):0;}
+/* trucks on the road: trips x time on the way. Steady from 6 am to 6 pm, a fifth of that overnight (the night share is an estimate). */
 function rtWantBox(){const d=simDate(),h=(d.getUTCHours()+8)%24+d.getUTCMinutes()/60,k=.2+.8*clamp(Math.min(h-5,19-h),0,1);return Math.round(RT.CR.reduce((s,r)=>s+r.n*r.T,0)*(rtWeekend()?RT_CWE:1)*k/43200);}
 const RT_MAX=900;let rtRush=0; // seconds left of catching up after the time of day is changed
 function updateRoadTraffic(dt){
   if(!RT.spawn.length)return;dt=Math.min(dt,.25);
-  const want=Math.max(0,rtWant()-BUSV.length),rush=rtRush>0;rtRush-=dt;rtTimer-=dt;
+  const want=rtWant(),rush=rtRush>0;rtRush-=dt;rtTimer-=dt;
   let nB=0;for(const v of RTV)if(v.plan)nB++;const wB=rtWantBox(),nL=RTV.length-nB;if(nB<wB&&(rush||rtTimer<=0))for(let i=0;i<(rush?3:1);i++)rtSpawnBox(rush||nB<wB*.6);
   if(nL<want&&(rush||rtTimer<=0)){rtTimer=.04;for(let i=0;i<(rush?14:3);i++)rtSpawn(rush||nL<want*.8);}
   LV.boom(TRAINS.crossing(trMs)||FREIGHT.XG.some(g=>g.shared&&g.shut));LV.booms();
@@ -2551,9 +2551,9 @@ function updateRoadTraffic(dt){
   for(const v of RTV){
     if(!v.done&&v.C[v.C.length-1]<v.s+140)rtRoute(v,v.s+170);
     if(LV.go(v,dt,40))v.dead=true;rtPlace(v);rtTrim(v);
-    if(v.v>3)v.still=0;else if(v.v<.5&&(v.still=(v.still||0)+dt)>80&&!rtSeen(v))v.dead=true; // missed the lights for too long: takes a side street, out of sight
+    if(v.v>3)v.still=0;else if(v.v<.5&&(v.still=(v.still||0)+dt)>(v.plan?240:80)&&!rtSeen(v))v.dead=true; // missed the lights for too long: takes a side street, out of sight
     const over=v.plan?nB>wB*1.3+1:nL>want*1.08,seen=(v.wait>7||over)&&rtSeen(v);
-    if(v.wait>(seen?60:25)||(v.wait>7&&!seen&&rtStuck(v)))if(LV.atBooms(v))v.wait=5;else{v.dead=true;LV.gaveUp=(LV.gaveUp||0)+1;if(seen)LV.seenUp=(LV.seenUp||0)+1;} // boxed in: turn off the road, out of sight if possible
+    if(v.wait>(v.plan?150:seen?60:25)||(v.wait>(v.plan?40:7)&&!seen&&rtStuck(v)))if(LV.atBooms(v))v.wait=5;else{v.dead=true;LV.gaveUp=(LV.gaveUp||0)+1;if(seen)LV.seenUp=(LV.seenUp||0)+1;} // boxed in: turn off the road, out of sight if possible
     if(over&&(rush||!seen)&&Math.random()<dt*(rush?2:1))v.dead=true;
   }
   for(let i=RTV.length-1;i>=0;i--)if(RTV[i].dead){LV.free(RTV[i]);RTV.splice(i,1);}
@@ -2947,7 +2947,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=54" onerror="LOAD.fail()"></script>
+<script type="module" src="/3d/r3d.js?v=55" onerror="LOAD.fail()"></script>
 <script src="/sound.js?v=4"></script>
 <script>
 (function(){

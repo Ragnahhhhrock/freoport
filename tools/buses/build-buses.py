@@ -12,7 +12,7 @@ src=open(ROOT+'/geo.js').read();G=json.loads(src[src.index('{'):src.rindex('}')+
 pt=lambda f:[(f[i],f[i+1]) for i in range(0,len(f),2)]
 # must match WALY / WALY_ROADS / RWID / BRG in map/index.html
 RW=[0,5,7,11,15,18];WS,WN=np.array([1539.5,520.7]),np.array([1715.9,328.4])
-ROADS=[(c,pt(f)) for c,f in G['road']]+[(4,[(1715.9,328.4),(1799,248)]),(4,[(1539.5,520.7),(1520,564)]),(3,[(1539.5,520.7),(1527,534),(1508,545),(1478,550)]),(4,[tuple(WS),tuple(WN)])]
+ROADS=[(c,pt(f)) for c,f,*_ in G['road']]+[(4,[(1715.9,328.4),(1799,248)]),(4,[(1539.5,520.7),(1520,564)]),(3,[(1539.5,520.7),(1527,534),(1508,545),(1478,550)]),(4,[tuple(WS),tuple(WN)])]
 # lat/lon to model metres: fitted by least squares of the feed's route lines to the model's OSM roads (median error about 2 m)
 TH=math.radians(50.0436);K=.996788
 def tr(la,lo):
