@@ -4,14 +4,14 @@
 import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeKit} from './kit.js?v=4';
-import {makeStructures,setLandmarks} from './structures.js?v=14';
+import {makeStructures,setLandmarks} from './structures.js?v=15';
 import {makeRailway} from './railway.js?v=10';
 import {makeVessels,trolleyZ} from './vessels.js?v=14';
 import {makeHarbourRail} from './harbourrail.js?v=1';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=1';
-import {makeDirector} from './director.js?v=19';
+import {makeDirector} from './director.js?v=20';
 import {makeBusStops} from './busstops.js?v=1';
 import {makeWildlife} from './wildlife.js?v=2';
 import {makeOcean} from './ocean.js?v=3';
@@ -278,6 +278,7 @@ async function boot(){
       // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail
       if(frameNo>40&&!document.hidden){tacc+=dt;slow+=dt>.036?1:-.5;slow=Math.max(0,slow);if(slow>70){slow=0;if(ratio>.8){ratio=Math.max(.75,ratio*.8);size();R.render(scene,camera);}else if(sun.shadow.mapSize.x>1024){sun.shadow.mapSize.setScalar(sun.shadow.mapSize.x/2);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;}}}}};
   // landmark labels and menu entries
+  one('labels').v.push(['J SHED STUDIOS',-466,471,9]);
   LMK3D.labels.push(...one('labels').v);{const list=document.getElementById('lmlist'),last=list&&list.lastChild;if(last)one('labels').v.forEach(l=>{const d=document.createElement('div');d.className='mv';const b=document.createElement('b');b.textContent=l[0].toLowerCase().replace(/(^|[\s(+&-])([a-z])/g,(m,a,c)=>a+c.toUpperCase());d.appendChild(b);d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(l[1],l[2],2.6);};list.insertBefore(d,last);});}
   syncYard();updView();
   await say(94,'Opening the harbour');if(!frameNo)R3D.frame(performance.now()/1000,0);LOAD.done(); // the bar stays up until the first picture is drawn
