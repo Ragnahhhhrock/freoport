@@ -208,6 +208,9 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
     <div id="mtch" style="margin-top:6px"></div>
     <div class="btns" style="margin-top:5px"><button id="mtchBtn">Preview a match day</button></div>
     <div class="src">Crowd sizes and busy times are estimates, not counts. Fixtures: WA Football, read 29 Dec 2026. The play is made up, so no scores are shown.</div></details>
+  <details open data-mc><summary>Birds and marine life</summary>
+    <div class="btns" id="wildGo"><button data-k="birds">Seabirds</button><button data-k="dolphin">Dolphins</button><button data-k="whale">Whale</button><button data-k="shark">Shark</button><button data-k="sealion">Sea lions</button></div>
+    <div class="src">Local species, invented movements. Not live sightings. Humpbacks really pass from about June to November; here one turns up now and then all year.</div></details>
   <details open data-mc><summary>Time of day</summary>
     <input type="range" id="tSlider" min="5" max="29" step="any" value="12" aria-label="Time of day">
     <div class="btns"><button id="tLive" class="on">Live (Perth)</button><button id="tDawn">Dawn</button><button id="tNoon">Noon</button><button id="tDusk">Dusk</button><button id="tNight">Night</button></div>
@@ -258,6 +261,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 <script src="/observed.js"></script>
 <script src="/ferries.js?v=2"></script>
 <script src="/aircraft.js?v=1"></script>
+<script src="/wildlife.js?v=1"></script>
 <script src="/people-data.js?v=1"></script>
 <script src="/people.js?v=1"></script>
 <script>
@@ -1956,7 +1960,7 @@ function updateBoats(dt){
     if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},1)){b.v=0;return;}
     b.s=(b.s+b.v*dt)%b.loop.len;b.x=q.x;b.y=q.y;b.a=q.a;});
 }
-function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);} // small steps, so nothing jumps past anything at 8x
+function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);WILD.update(dt);} // small steps, so nothing jumps past anything at 8x
 let fLast=0;
 function step(dt){
   simT+=dt;trainStep();{const f=ferryNow();if(Math.abs(f-fLast-dt*1e3)>4e3)settle();fLast=f;}
@@ -2474,7 +2478,7 @@ function draw(t){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   VIS=visB();updateStatic(t);
   const C=STATIC_CACHE,blit=c=>{ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(c,0,0);ctx.setTransform(DPR,0,0,DPR,0,0);};
-  blit(C.G);drawWaves(t);drawLotCars();
+  blit(C.G);drawWaves(t);drawWild(t);drawLotCars();
   C.lamps.forEach(l=>LAMPS.push(l));
   const items=[],sgn=VW.c>=0?1:-1,add=(layer,key,f)=>items.push({l:layer,k:key,f});
   blocks.forEach(b=>add(1,depth(b.x+b.w/2,b.y+b.h/2),()=>drawBlock(b)));
@@ -2499,13 +2503,13 @@ function draw(t){
   add(1,depth(HELIPAD.x,HELIPAD.y),drawPad);add(3,depth(-530,254),drawSub);ferries.forEach(f=>{if(f.vis)add(f.y<-440&&f.x<-700?1:2,depth(f.x,f.y),()=>drawFerry(f));});add(3,depth(-93,340),drawLanding);add(1,depth(...npXY(-22,-20)),drawNorthport);
   addPTrains(add);
   (sgn>0?[1,2,3]:[3,2,1]).forEach(L=>{if(L!==2)blit(C[L]);items.filter(i=>i.l===L).sort((a,b)=>a.k-b.k).forEach(i=>i.f());});
-  drawAir(t);
+  drawBirds(t);drawAir(t);
   // cloud shadows
   if(env.dirS>.03||env.cloud>.2){
     const al=.2*env.cloud*(.35+.65*env.dirS)*env.day;
     if(al>.01)cloudBlobs.forEach(c=>{const q=P(c.x,c.y,0),r=c.r*cam.z*1.22;ctx.save();ctx.translate(q[0],q[1]);ctx.scale(1,VW.sp);const g=ctx.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba(0,0,0,'+al.toFixed(3)+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(-r,-r,2*r,2*r);ctx.restore();});
   }
-  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);AIR.forEach(labelAir);
+  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);AIR.forEach(labelAir);labelWild();
   if(cam.z>.45)pTrains().forEach(q=>labelTrain(q));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',700,-980,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
@@ -2650,6 +2654,7 @@ function renderMatch(){const p=PEOPLE,q=p.matchAt(p.now()),m=q.live,vs=f=>'South
   if(h!==renderMatch.h){renderMatch.h=h;$('mtch').innerHTML=h;}$('mtchBtn').textContent=p.preview?'End the preview':'Preview a match day';$('mtchBtn').classList.toggle('on',!!p.preview);
   $('pplN').textContent=p.heads;$('pplM').textContent=p.S.open?'Open':'Closed';}
 $('mtchBtn').onclick=()=>{const p=PEOPLE;if(p.preview){goLive();return;}const f=p.FIX.find(f=>f.comp==='WAFL'&&f.t>Date.now()+288e5)||p.FIX[p.FIX.length-1];p.preview=f;setTime((f.t/36e5%24)+8/60);renderMatch();window.freoportCloseMenu&&freoportCloseMenu();window.R3D?flyTo(156,1259,4.4*(H>W?.6:1),.6,24*rad):flyTo(156,1259,2);};
+$('wildGo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;window.freoportCloseMenu&&freoportCloseMenu();WILD.go(b.dataset.k);});
 $('pplGo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;window.freoportCloseMenu&&freoportCloseMenu();const v=b.dataset.v.split(',').map(Number),k=H>W?.7:1;window.R3D?flyTo(v[0],v[1],v[2]*k,v[3],v[4]*rad):flyTo(v[0],v[1],Math.min(3.6,v[2]*.45)*k);});
 showTime();setInterval(showTime,1000);setInterval(renderMatch,1000);
 $('tDawn').onclick=()=>setTime(5.5);$('tNoon').onclick=()=>setTime(12);$('tDusk').onclick=()=>setTime(18.75);$('tNight').onclick=()=>setTime(22);
@@ -2700,7 +2705,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script src="/landmarks.js"></script>
-<script src="/sound.js?v=2"></script>
+<script src="/sound.js?v=3"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');

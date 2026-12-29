@@ -103,6 +103,15 @@ No two moving things may overlap, in either view.
 - Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. Visitors whose device asks for reduced motion start with it off.
 - `/map/` has no auto camera.
 
+## Birds and marine life
+
+- `wildlife.js` (shared by both views) moves the animals and draws them on the map; `3d/wildlife.js` builds the 3D bodies. Flocks are the `FLOCKS` list, dolphin tracks `PODS`, whale places `SPOTS`, shark tracks `HUNT`.
+- Known: species; dolphins in the Inner Harbour all year (Fremantle Ports); humpbacks June to November (WA whale watch operators); the Rous Head fairy tern sanctuary (Fremantle Ports). Assumed: numbers, places, timing and tracks. Whales and sharks appear far more often than in life.
+- Birds circle over fixed places clear of ship, ferry and boat tracks. Swimmers stay under while a hull is near. Bodies are enlarged, and distant birds more so.
+- Resting places are read off the finished 3D scene: run `node tools/wildlife/seats.js` after moving a beach, mole, shed or terminal.
+- Check: `node tools/audit/wildlife.js 1800` (and with `21` for night). `bad` must be empty.
+- There are no wakes, and the sea stays flat: underwater animals are a dark shape on the surface.
+
 ## Sound effects
 
 - `sound.js` (shared by both views) listens to the simulation and plays it; it never changes any movement. `sound-synth.js` makes every sound in a worker, so there are no recordings and no licences to track.

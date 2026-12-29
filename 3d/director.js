@@ -99,9 +99,14 @@ export function makeDirector({TAN,GY,heights,roadPos}){
     ()=>{const T=train;return T&&FREIGHT&&T.x>80&&T.x<FREIGHT.len*.7?pick([chase('Freight train',()=>{if(train!==T)return null;const s=T.x-30;if(s<0||s>FREIGHT.len)return null;const q=routeAt(FREIGHT,s);return{x:q.x,y:q.y,h:3,a:q.a,v:22*simSpeed};},75,12,TRAIL)]):null;},
     ()=>pick(few(boats).map(b=>chase(b.pilot?'Pilot boat':'Small boat in the harbour',()=>({x:b.x,y:b.y,h:2,a:b.a,v:b.v*simSpeed}),b.len*2.6,10,TRAIL))),
     ()=>{const f=a=>()=>AIR.includes(a)&&a.x>-2600&&a.x<3000&&a.y>-1900&&a.y<1900?{x:a.x,y:a.y,h:a.z+2,a:a.a,v:a.v*simSpeed}:null,L=AIR.filter(a=>a.z>20),r=L.includes(rescue)&&Math.random()<.6?[rescue]:few(L,3);return pick(r.map(a=>chase(a.name,f(a),a.len*3.4,9,TRAIL,'Chase',0)));},
+    ()=>wild(),
     ()=>pick(few(trucks).map(k=>chase('Port truck',()=>trucks.includes(k)?{x:k.x,y:k.y,h:2.5,a:Math.atan2(k.dy,k.dx),v:4}:null,32,14,TRAIL))),
     ()=>pick(few(RTV.filter(v=>(v.t==='car'||v.t==='van')&&v.v>5)).map(v=>chase('Traffic in Fremantle',road(v,1.5,()=>RTV),21,15,TRAIL)))];
-  let vq=0;
+  // a whale or shark if one is about, else a pod of dolphins or a flock of gulls
+  function wild(){const w=WILD.whale,s=WILD.shark;if(w&&w.t<70)return pick([chase(w.name,()=>WILD.whale===w?{x:w.x,y:w.y,h:1,a:w.a,v:1.9*simSpeed}:null,44,10,[[60,95],[110,70]],'Wildlife',0)]);if(s&&s.t>4&&s.t<90)return pick([chase(s.name,()=>WILD.shark===s?{x:s.x,y:s.y,h:-1,a:s.a,v:2*simSpeed}:null,22,13,[[70,110],[30,60]],'Wildlife',0)]);
+    const p=WILD.PODS[Math.floor(Math.random()*2)],F=WILD.FLOCKS.filter(f=>f.sp==='gull'&&WILD.birds.some(b=>b.f===f&&b.st!=='sit'));if(F.length&&Math.random()<.5){const f=F[Math.floor(Math.random()*F.length)];return orbit('Silver gulls',{x:f.x,y:f.y,h:f.z+2},f.r*1.7,12,null,'Wildlife');}
+    return pick([chase(p.name,()=>({...WILD.podAt(p),h:0,v:p.v*simSpeed}),34,11,[[60,95],[110,70]],'Wildlife',0)]);}
+  let vq=0,shown=null;
   function vehicle(){for(let i=0;i<VEH.length;i++){const s=VEH[vq++%VEH.length]();if(s)return s;}return null;}
 
   /* ---------- preset views ---------- */
@@ -144,6 +149,7 @@ export function makeDirector({TAN,GY,heights,roadPos}){
   let hers=false;const go=k=>MAKE[k]()||land();
   function plan(){ // while a ship is on the move every second view is hers, with the rest of the port in between
     if(!first&&!hers&&ships.some(sailing)){hers=true;return go('ship');}
+    if(!first&&WILD.whale&&WILD.whale!==shown&&WILD.whale.t<60){shown=WILD.whale;const v=wild();if(v)return v;} // she will not be here long
     hers=false;let k=ORDER[turn++%ORDER.length];if(k==='ship'&&ships.some(sailing))k=ORDER[turn++%ORDER.length];if(k==='ship')hers=true;return go(k);}
   const isCut=s=>{const q=s.at(0);return!(q&&Math.hypot(q.x-cam.x,q.y-cam.y)<450&&fit(s.size)*zoomOf(s,0)<900);};
   // the views shown so far, so the visitor can step back through them and forward again
