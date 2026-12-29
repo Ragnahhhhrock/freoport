@@ -1,8 +1,14 @@
-/* What tools/film.js can film. Each scene: slug (the post's image folder), file (name without extension), hour (Perth, 5 to 29), day (starting date, if it matters), wx (weather preset), pre (seconds the port runs before filming), secs (length), settle (frames to run before filming, 75 lets a DIRECTOR view finish flying in),
+/* What tools/film.js can film. Each scene: slug (the post's image folder), file (name without extension), hour (Perth, 5 to 29), day (starting date, if it matters), wx (weather preset), pre (seconds the port runs before filming), secs (length), detail (low, medium or high, normally high), settle (frames to run before filming, 75 lets a DIRECTOR view finish flying in),
    setup (runs in the page: pick a view with DIRECTOR.hold(), or show(follow(...))), each (optional, runs before every frame with the share of the film done), still (share of the film to take the still from).
    In the page: until(test) runs the port on until something turns up. follow(at, metres to fill the picture, [yaw from, to], [pitch from, to], secs, skip, behind) holds a camera on a moving thing; with behind, yaw is measured from straight behind it. */
 const SAT='2026-12-26T12:00:00+08:00';
 module.exports={
+  northstrip:{slug:'north-fremantle',file:'along-queen-victoria-street',hour:9.2,pre:20,secs:10,still:.45,crf:26,setup:()=>{let i=0;const N=300;show(follow(()=>{const u=Math.min(1,i++/N),k=u*u*(3-2*u);return{x:2014+40*k,y:-54-36*k,h:3,a:0};},25,[-12,-4],[13,13],10));}},
+  swanhotel:{slug:'north-fremantle',file:'swan-hotel-lap',hour:9.2,pre:20,secs:9,still:.5,setup:()=>{show(follow(()=>({x:1868,y:143,h:4.4,a:0}),25,[48,-38],[13,13],9));}},
+  // the same slow turn at each level of detail; the blog film is the three joined end to end
+  detaillow:{detail:'low',slug:'detail-slider',file:'low',day:SAT,hour:16.2,pre:20,secs:3,setup:()=>{show(follow(()=>({x:-150,y:800,h:6,a:0}),330,[-30,-18],[17,17],3));}},
+  detailmedium:{detail:'medium',slug:'detail-slider',file:'medium',day:SAT,hour:16.2,pre:20,secs:3,setup:()=>{show(follow(()=>({x:-150,y:800,h:6,a:0}),330,[-18,-6],[17,17],3));}},
+  detailhigh:{detail:'high',slug:'detail-slider',file:'high',day:SAT,hour:16.2,pre:20,secs:3,setup:()=>{show(follow(()=>({x:-150,y:800,h:6,a:0}),330,[-6,6],[17,17],3));}},
   portlights:{slug:'port-lights',file:'lights-coming-on',hour:18.9,pre:20,secs:9,still:.9,crf:25,setup:()=>{show(follow(()=>({x:860,y:-330,h:8,a:0}),360,[-36,-6],[19,16],9));},each:u=>{setTime(18.9+Math.min(1,u*1.15)*1.7);}},
   crane:{settle:75,slug:'crane-operator-view',file:'lift',hour:11,pre:20,secs:9,setup:()=>{DIRECTOR.hold('crane');}},
   whale:{slug:'wildlife',file:'whale-breach',hour:10,pre:20,secs:6,still:.5,setup:()=>{const w=WILD.callWhale(0);until(()=>WILD.whale.t>48);show(follow(()=>({x:w.x,y:w.y,h:1.5,a:w.a}),21,[65,80],[8,7],6,0,true));}},
@@ -21,4 +27,9 @@ module.exports={
   captain:{settle:75,slug:'captains-view',file:'under-way',hour:10,pre:5,secs:10,setup:()=>{const s=until(()=>ships.find(s=>s.state==='arrive'&&!s.near&&s.x>-1100&&s.x<-300));DIRECTOR.hold('bridge');FILM.skip(1);return s.d.name;}},
   daynight:{settle:75,slug:'day-to-night-slider',file:'day-to-night',hour:16.5,pre:20,secs:10,still:.72,setup:()=>{DIRECTOR.hold('harbour');},each:u=>{manualHour=16.5+4.5*u;}},
   train:{slug:'fremantle-line-trains',file:'crossing-the-river',hour:10,pre:5,secs:9,setup:()=>{const q=until(()=>pTrains().find(q=>!q.stop&&q.cars.length>1&&q.dir==='in'&&q.cars[0].x>1600&&q.cars[0].x<1720)),dep=q.m.dep,arr=q.m.arr;let l=q.cars[1];show(follow(()=>{const n=pTrains().find(v=>v.dir==='in'&&v.m.dep===dep&&v.m.arr===arr);if(n)l=n.cars[1];return{x:l.x,y:l.y,h:l.h+2.5,a:l.a}},48,[-76,-88],[10,9],9));}},
+  memorial:{slug:'monument-hill',file:'round-the-memorial',hour:15.5,pre:5,secs:9,setup:()=>{show(follow(()=>({x:811.2,y:1402.7,h:7.5+LIFT(811,1403)}),25,[62,122],[9,7],9));}},
+  torpedo:{slug:'monument-hill',file:'round-the-torpedo',hour:16,pre:5,secs:9,setup:()=>{show(follow(()=>({x:837.6,y:1374.2,h:1.25+LIFT(838,1374)}),5.6,[52,112],[9,6],9));}},
+  trucklift:{slug:'boxes-obey-gravity',file:'truck-lift',hour:10,pre:60,secs:10,still:.42,setup:()=>{const m=until(()=>movers.find(m=>!m.c&&m.over&&!m.box&&m.over.loaded&&m.ops&&m.h>5));const x=m.x,y=m.y;show(follow(()=>({x,y,h:4,a:0}),17,[52,62],[17,15],10));return[x,y];}},
+  stacklift:{slug:'boxes-obey-gravity',file:'stacking',hour:10,pre:60,secs:10,still:.35,setup:()=>{const m=until(()=>movers.find(m=>m.box&&m.then&&m.yard&&m.end-m.s<14&&m.end-m.s>5&&m.Y[m.Y.length-1]>QN-75&&!movers.some(k=>k!==m&&Math.hypot(k.x-m.x,k.y-m.y)<55)));const x=m.X[m.X.length-1],y=m.Y[m.Y.length-1];show(follow(()=>({x,y,h:4.5,a:0}),19,[28,40],[24,21],10));return[x,y];}},
+  wharflift:{slug:'boxes-obey-gravity',file:'under-the-crane',hour:10,pre:40,secs:9,still:.4,setup:()=>{const c=until(()=>cranes.find(c=>c.mode==='unload'&&c.box&&c.q%1>.56&&c.q%1<.6));const x=c.cx;show(follow(()=>({x:x+2,y:PADY,h:8,a:0}),30,[128,140],[20,17],9));return[x];}},
 };

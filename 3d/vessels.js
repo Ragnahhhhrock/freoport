@@ -127,14 +127,25 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     else{put('ROTTNEST EXPRESS',L*(cat?.21:.24),.72,'#c9252b',cat?-.15:-.2,cat?T+h2*.12+.1:T+.38,cat?uw/2+.1:W/2-.19);put(d.name,Math.min(L*.17,d.name.length*.5),.55,'#ffffff',cat?.205:.2,cat?H+.3:H*.72,cat?hw1+.09:W/2*.93);}
     if(sl)put('Rottnest Island',L*.12,.55,'#ffffff',-.02,H+.38,hw1+.1);
     const lamps=[[mx-.6,my+(low?.4:2.9),0,3,'white',.8],[.1*L,H+1.5,W/2,2.6,'green',.8],[.1*L,H+1.5,-W/2,2.6,'red',.8],[-.3*L,T+1.7,0,5,'warm',.8],[-.1*L,H+1.4,W/2,3.4,'warm',.5],[-.1*L,H+1.4,-W/2,3.4,'warm',.5]];return{root:g,lamps};}
-  function ship(s){const kind=s.kind||s.d.kind,L=s.len,W=s.wid,f={cont:container,veh:carCarrier,cruise,gen:general,bulk:(a,b,c)=>general(a,b,c,true),sail}[kind]||general,r=f(s,L,W),root=new THREE.Group();root.add(r.g);
+  /* Where the tugs' lines go aboard, 55% of the way from midships to the bow and to the stern on both sides (the places tugs work at, updateTugs() in map/index.html). Read by towlines.js.
+     Cargo ships: a closed chock at the deck edge and a pair of bitts just inboard. Car carriers and cruise ships have no open side deck there, so theirs are inside an opening in the hull. */
+  const HULL={cont:[11.5,2.8,.74],veh:[13.5,2.4,.8],cruise:[10.5,3.2,.74],bulk:[9,2.2,.8],gen:[9.5,2.2,.8]};
+  function tugPoints(kind,L,W){const[H,sh,F]=HULL[kind]||HULL.gen,shut=kind==='veh'||kind==='cruise',o=[];
+    for(const g of[-1,1]){const x=g*L/2*.55,u=x/L+.5,y0=H+(u>.78?sh*((u-.78)/.22)**2:0),hw=W/2*hb(u,1,F);for(const e of[-1,1])o.push({g,e,x,hw,y:shut?y0-2.1:y0-.1,shut,H,F,L,W,bx:x-1.9,bz:hw-(shut?.8:.45)});}return o;}
+  function tugFittings(k,pts){for(const p of pts){const{x,y,e,hw}=p,z=e*(hw-.16),st='#3a434a',yl='#e0b32c';
+      if(p.shut){k.box(x-.9,y-.05,e*(hw-.02),4.6,2,.12,'#10161b').box(x-.9,y-.2,e*(hw+.01),5,.16,.16,yl).box(x-.9,y+1.95,e*(hw+.01),5,.16,.16,yl);for(const s of[-3.4,1.6])k.box(x+s,y-.2,e*(hw+.01),.16,2.3,.16,yl);}
+      k.add(new THREE.TorusGeometry(.36,.13,8,18).scale(1.25,.95,1).translate(x,y+.5,p.shut?e*(hw+.06):z),st);if(!p.shut)k.box(x,y,z,1.3,.14,.4,st);
+      const bz=e*(p.shut?hw+.02:p.bz);if(!p.shut){k.box(p.bx,y,bz,1.25,.12,.5,st);for(const s of[-.36,.36])k.cyl(p.bx+s,y+.1,bz,.17,.72,st,.17,12).cyl(p.bx+s,y+.8,bz,.23,.08,yl,.23,12);}}}
+  function ship(s){const kind=s.kind||s.d.kind,L=s.len,W=s.wid,f={cont:container,veh:carCarrier,cruise,gen:general,bulk:(a,b,c)=>general(a,b,c,true),sail}[kind]||general,r=f(s,L,W),root=new THREE.Group();root.add(r.g);let tug=null;if(kind!=='sail'){const k=new Kit();tug=tugPoints(kind,L,W);tugFittings(k,tug);root.add(k.mesh());}
     r.lamps.push([L/2-6,8,W*.12,3,'green',1],[L/2-6,8,-W*.12,3,'red',1]);r.update(s);
-    return{root,lamps:r.lamps,update:r.update,free(){root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.isInstancedMesh)o.dispose();});}};}
+    return{root,tug,lamps:r.lamps,update:r.update,free(){root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.isInstancedMesh)o.dispose();});}};}
   /* harbour tugs: 32 m azimuth-stern-drive type, black hull with heavy fendering, cream house, red funnel tops */
   let tugGeo=null;function tug(){if(!tugGeo){const k=new Kit(),w=new Kit(),L=29,H=3.6;hull(k,L,11.4,H,{col:'#22282e',boot:'#7a241d',deck:'#8d4433',sheer:1.8,bulb:0,full:.55,rake:.4,line:'#d9b33a'});k.box(-.5,H,0,12,2.5,7.4,'#efe9d8').box(1.4,H+2.5,0,6.6,2.4,6,'#efe9d8').box(1.6,H+4.9,0,5,2.6,5.2,'#f4f1e6');w.box(1.6,H+5.8,0,5.1,1.25,5.3,'#fff');for(const z of[-2.65,-.9,.9,2.65])for(const x of[-.9,4.1])k.box(x,H+5.7,z,.14,1.5,.14,'#f4f1e6');k.box(1.6,H+7.5,0,5.8,.25,6,'#b5382a');
       // seen only from inside, in the on-board view: console, helm chair, headlining and side posts
       k.box(3.5,H+4.95,0,.9,.6,4.7,'#2b333a').box(3.4,H+5.55,0,.6,.05,4.5,'#454f58').box(3.6,H+5.56,-1.4,.12,.3,.7,'#11181d').box(3.6,H+5.56,1.4,.12,.3,.7,'#11181d').box(1.6,H+7.4,0,4.8,.06,5,'#e8e6dc');for(const s of[-2.6,2.6])k.box(1.6,H+5.7,s,.12,1.5,.1,'#f4f1e6');
-      for(const s of[-2.5,2.5])k.box(-4.8,H+2.5,s,1.9,3.8,1.5,'#b5382a').box(-4.8,H+6.3,s,2,.8,1.6,'#20262b');k.beam([.6,H+7.7,0],[.6,H+14,0],.3,'#eef0f0').beam([.6,H+11.6,-1.3],[.6,H+11.6,1.3],.16,'#eef0f0').box(1,H+9.8,0,.3,.35,2,'#fff');for(const x of[10,-10.5]){k.add(new THREE.CylinderGeometry(.9,.9,2.2,14).rotateX(Math.PI/2).translate(x,H+1.6,0),'#4b565d').box(x,H,0,2.4,.6,3,'#3b454b');}
+      for(const s of[-2.5,2.5])k.box(-4.8,H+2.5,s,1.9,3.8,1.5,'#b5382a').box(-4.8,H+6.3,s,2,.8,1.6,'#20262b');k.beam([.6,H+7.7,0],[.6,H+14,0],.3,'#eef0f0').beam([.6,H+11.6,-1.3],[.6,H+11.6,1.3],.16,'#eef0f0').box(1,H+9.8,0,.3,.35,2,'#fff');{const x=-10.5;k.add(new THREE.CylinderGeometry(.9,.9,2.2,14).rotateX(Math.PI/2).translate(x,H+1.6,0),'#4b565d').box(x,H,0,2.4,.6,3,'#3b454b');}
+      // foredeck: the bed and cheeks of the towing winch (its drum turns, see towlines.js), and the staple the line runs out through
+      k.box(9.2,H,0,2.6,.5,3.2,'#3b454b');for(const s of[-1.3,1.3])k.box(9.2,H+.4,s,1.5,1.5,.2,'#4b565d');k.box(9,H+.4,1.75,1.1,.9,.7,'#d9b33a');for(const s of[-.62,.62])k.cyl(12.2,H+.5,s,.17,1.75,'#d9b33a',.17,12);k.add(new THREE.CylinderGeometry(.17,.17,1.58,12).rotateX(Math.PI/2).translate(12.2,H+2.2,0),'#d9b33a').add(new THREE.CylinderGeometry(.13,.13,1.24,12).rotateX(Math.PI/2).translate(12.2,H+1.25,0),'#59646b');
       for(let i=0;i<9;i++)for(const s of[-1,1])k.add(new THREE.TorusGeometry(.62,.3,6,12).translate(-12+i*2.5,2.3,s*(5.75*hb((i*2.5+2.5)/29,.7,.55)+.1)),'#121517');for(let i=-3;i<=3;i++)k.add(new THREE.CylinderGeometry(.5,.5,2.6,8).translate(13.6-Math.abs(i)*.7,3.4,i*1),'#121517');for(let x=-13;x<-7;x+=1.5)for(const s of[-1,1])k.box(x,H,s*4.6,.07,.9,.07,'#e9e3d0');tugGeo=[k.geo(),w.geo()];}
     const g=new THREE.Group();[vc,winMat].forEach((m,i)=>{const q=new THREE.Mesh(tugGeo[i],m);q.castShadow=q.receiveShadow=true;g.add(q);});return g;}
 
@@ -214,7 +225,9 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     {const k=new Kit();side(k,-7.05,-.45,V.busDoors.artR);tail(k,-7.05);axle(k,-4);pod(k,-3,3.2);pod(k,-6.1,1.4,.24);for(let i=0;i<9;i++)k.box(-.45+i*.11,.42,0,.07,2.5,i%2?W-.02:W-.16,i%2?'#4b5258':'#30363b');V.busArtR=done(k);}}
   {const k=new Kit();k.box(0,.5,0,4.6,.7,1.85,'#f2c230').box(.5,1.2,0,1.9,.75,1.7,'#28333c').box(.5,1.95,0,1.7,.1,1.6,'#f2c230').box(.5,2.05,0,.5,.2,1.2,'#ff9d1e').box(-1.5,1.1,0,1.7,.3,1.8,'#d9ad28');for(const x of[-1.5,1.5])for(const z of[-.85,.85])k.steer(x,z,x>0?1:0,0,()=>wheel(k,x,z,.4));V.ute=done(k);}
   // straddle carrier: stands over the box it carries
-  {const k=new Kit(),c='#e3a421';for(const z of[-2.35,2.35]){k.box(0,1.3,z,8.6,.8,.75,c).box(0,11.4,z,9,.8,.7,c);for(const x of[-3.6,-1.2,1.2,3.6])k.steer(x,z,x/3.6,0,()=>wheel(k,x,z,.8,.6));for(const x of[-3.7,3.7])k.box(x,1.6,z,.6,10,.6,c);k.beam([-3.7,2.4,z],[0,11,z],.22,c).beam([3.7,2.4,z],[0,11,z],.22,c);}for(const x of[-3.7,0,3.7])k.box(x,11.5,0,.7,.7,5,c);k.box(-1.2,12.1,0,3.4,1.1,3.6,'#b98312').box(3.6,8.6,-1.3,1.9,2.1,1.7,'#f4f5f5').box(3.65,9.1,-1.3,1.94,1.2,1.74,'#26333d').box(0,7.3,0,12,.4,2.2,'#4a5157');for(const x of[-2.6,2.6])for(const z of[-.8,.8])k.box(x,7.6,z,.1,3.9,.1,'#22262a');V.straddle=k.geo();}
+  {const k=new Kit(),c='#e3a421';for(const z of[-2.35,2.35]){k.box(0,1.3,z,8.6,.8,.75,c).box(0,11.4,z,9,.8,.7,c);for(const x of[-3.6,-1.2,1.2,3.6])k.steer(x,z,x/3.6,0,()=>wheel(k,x,z,.8,.6));for(const x of[-3.7,3.7])k.box(x,1.6,z,.6,10,.6,c);k.beam([-3.7,2.4,z],[0,11,z],.22,c).beam([3.7,2.4,z],[0,11,z],.22,c);}for(const x of[-3.7,0,3.7])k.box(x,11.5,0,.7,.7,5,c);k.box(-1.2,12.1,0,3.4,1.1,3.6,'#b98312').box(3.6,9.2,-1.25,1.9,2.1,1.7,'#f4f5f5').box(3.65,9.7,-1.25,1.94,1.2,1.74,'#26333d');V.straddle=k.geo();
+   // its spreader and hoist ropes, drawn apart so that they rise and fall with the box: r3d.js puts them at m.h
+   V.strSpread=new Kit().box(0,.02,0,11.9,.34,.9,'#4a5157').box(-5.9,0,0,.35,.36,2.4,'#e3a421').box(5.9,0,0,.35,.36,2.4,'#e3a421').box(0,.3,0,5.6,.14,1.9,'#363d43').geo();V.strRope=new Kit().box(0,0,0,.1,1,.1,'#22262a').geo();}
   /* Port container train. Locomotive: G class (Clyde/EMD JT26C-2SS, Co-Co, a cab at each end, 19.82 m long). The yellow and black follow captions of the Fremantle trains; where each colour goes, and small fittings, are estimated. y = 0 is the top of the rail. */
   {const k=new Kit(),bk='#1f2325',ye='#f2b51d',gr='#5c6468',dk='#131a1f',W=1.46;
    k.box(0,1.02,0,18.7,.42,2.84,'#2a2e30').box(0,.32,0,4.6,.85,2.5,'#24292b');
@@ -244,5 +257,5 @@ export function makeVessels({THREE,K,GY,HB,V3}){
   {const g=new THREE.BoxGeometry(1,1,1);g.translate(.5,0,0);const k=new Kit();k.add(g,'#d9541e');V.boom=k.geo();}
   {const k=new Kit(),c='#e8b63a';k.box(0,.2,0,.9,.35,3.4,c).box(0,.55,0,.6,.5,.6,'#3a4144');for(const s of[-1,1]){k.box(0,.12,s*3.6,.4,.28,4.8,c).box(0,.02,s*5.92,2.34,.32,.3,c);for(const e of[-1.1,1.1])k.box(e,-.1,s*5.92,.14,.2,.16,'#3a4144');}V.spread=k.geo();}
   {const k=new Kit(),h=hull(k,13,4.2,1.5,{col:'#ffffff',boot:'#2b4a68',deck:'#d8dcdc',sheer:.7,bulb:0,rake:1.2,full:.5});k.box(-.4,1.4,0,4.8,1.6,2.8,'#f4f6f6').box(-.2,2,0,4.6,.75,2.86,'#26333d').box(-.5,3,0,5.2,.14,3.1,'#ffffff').beam([-1,3.1,0],[-1,5,0],.1,'#dfe3e4');V.launch=k.geo();}
-  return{ferry,ship,tug,pilot,crane,vehicles:V,hb};
+  return{ferry,ship,tug,HULL,pilot,crane,vehicles:V,hb};
 }

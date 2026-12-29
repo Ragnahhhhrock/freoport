@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'../..');
 (async()=>{const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage();p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
-await p.goto('http://localhost:'+srv.address().port+'/');await p.waitForTimeout(2500);
+await p.goto('http://localhost:'+srv.address().port+'/?detail=high');await p.waitForTimeout(2500);
 console.log(JSON.stringify(await p.evaluate(async([secs,hour])=>{const Y=await import('/3d/yards-data.js'),T=[]; // T: x, y, cos, sin, length, width, what
  PORTLIGHTS.forEach(l=>{const r={tee:1.05,crate:2,crown:2,post:.6,low:.6}[l[3]];T.push([l[0],l[1],1,0,r*2,r*2,l[3]+' light']);});Y.STACKS.forEach(s=>T.push([s[0],s[1],Math.cos(s[2]),Math.sin(s[2]),s[3]?12.19:6.06,2.44,'stack']));Y.SHEDS.forEach(s=>{const a=s[4]*Math.PI/180;T.push([s[0],s[1],Math.cos(a),Math.sin(a),s[2],s[3],s[6]]);});
  const still={},moving={},at=(o,q)=>{o[q]=(o[q]||0)+1;};
