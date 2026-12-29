@@ -7,6 +7,7 @@ import {makeKit} from './kit.js?v=4';
 import {makeStructures,setLandmarks} from './structures.js?v=12';
 import {makeRailway} from './railway.js?v=10';
 import {makeVessels,trolleyZ} from './vessels.js?v=14';
+import {makeHarbourRail} from './harbourrail.js?v=1';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=1';
@@ -27,7 +28,7 @@ const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // m
 const has3D=()=>{try{return!!document.createElement('canvas').getContext('webgl2');}catch(e){return false;}};
 async function boot(){
   if(!has3D()){location.replace('/map/');return new Promise(()=>{});}
-  const [jb,bin]=await Promise.all(['data/harbour.json?v=10','data/landmarks.bin?v=4'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const [jb,bin]=await Promise.all(['data/harbour.json?v=11','data/landmarks.bin?v=4'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   await say(70,'Building the port');
 
@@ -67,7 +68,7 @@ async function boot(){
   /* ---------- fixed world ---------- */
   setLandmarks(bin);const S=makeStructures(ctxS);
   await say(82,'Launching the ships');
-  const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS),folk=makeFerryFolk({...ctxS,crowd:ppl.crowd}),bch=makeBeach(ctxS);
+  const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS),folk=makeFerryFolk({...ctxS,crowd:ppl.crowd}),hrl=makeHarbourRail({...ctxS,crowd:ppl.crowd,lampAt:(x,y,z,r)=>S.lamps.push([x,y,z,r,'white',.85])}),bch=makeBeach(ctxS);
 
   /* ---------- container yard: every box in the simulated stacks, straddle-carrier style (up to three high, wheel gaps between rows) ---------- */
   // the moving sea follows the live swell and wind (or the chosen weather preset); if it cannot start, the sea stays one flat colour
@@ -243,6 +244,7 @@ async function boot(){
     rly.crossing(g=>g?g.shut:TRAINS.crossing(trMs)||FREIGHT.XG.some(q=>q.shared&&q.shut),dt,t,dyn);air.sync(t,dt,dyn);wild.sync(t,camera,gm.uniforms.h.value);wcr.sync(t,dyn,ocean&&ocean.on?ocean:null);
     folk.draw(camera);ppl.draw(dt,camera,Math.hypot(camera.position.x+20,camera.position.y,camera.position.z-960));bch.draw(camera,ocean&&ocean.on?ocean.at:null);
     boats.forEach(b=>{const a=b.a,q=ocean&&ocean.on?ocean.ride(b.x,b.y,a,b.len,b.len*.32):null,hv=b.hv=q?q.y:heave(b.x,b.y,1);if(b.pilot){pilotM.position.set(b.x,hv,b.y);pilotM.rotation.y=-a;if(ocean)afloat(pilotM,b.x,b.y,a,b.len,b.len*.32,1);if(director.aboard!==b)dyn(b.x-3.7*Math.cos(a),8.2,b.y-3.7*Math.sin(a),4,'white',.7);return;}pBoat.put(b.x,hv,b.y,a,'#ffffff',b.len/13,b.len/13,b.len/13,q?q.p:0);dyn(b.x,5,b.y,4,'white',.7);});
+    {const L=[];for(const p of[pLoc,pWag]){const a=p.m.instanceMatrix.array;for(let i=0;i<p.n;i++)if(a[i*16+12]<-250)L.push([a[i*16+12],a[i*16+14]]);}hrl.people(dt,camera,L);} // the container train, where it runs past Fishing Boat Harbour
     [...tk,pSign,halts.door,pB1,pB2,pBF,pBR,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].forEach(p=>p.end());
     loose.count=ln;loose.instanceMatrix.needsUpdate=true;loose.instanceColor.needsUpdate=true;loose.geometry.attributes.aRow.needsUpdate=true;
     if(env.lights>.04)gg.attributes.position.needsUpdate=gg.attributes.gcol.needsUpdate=gg.attributes.sz.needsUpdate=true;gg.setDrawRange(0,stat.length+gn);
@@ -262,7 +264,7 @@ async function boot(){
   // height of everything fixed, on a 4 m grid, read back from one drawing of the port seen from straight above (in half metres)
   function heights(){const x0=-1900,y0=-1500,c=4,nx=1200,ny=820,rt=new THREE.WebGLRenderTarget(nx,ny),o=new THREE.OrthographicCamera(-nx*c/2,nx*c/2,ny*c/2,-ny*c/2,1,900),px=new Uint8Array(nx*ny*4),h=new Float32Array(nx*ny);
     o.position.set(x0+nx*c/2,500,y0+ny*c/2);o.up.set(0,0,-1);o.lookAt(o.position.x,0,o.position.z);o.updateMatrixWorld();
-    const hide=[fbox,...(ocean?[ocean.mesh]:[]),...ppl.meshes,...folk.meshes,...beach.meshes,...tma.meshes,...bch.meshes,air.root,wcr.root,wild.root,sky,glows,rainM,lines,loose,...[...tk,pSign,halts.door,pB1,pB2,pBF,pBR,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].map(p=>p.m),...signs,...tugM,pilotM,...ferM.map(g=>g.root),...[...live.values()].map(g=>g.root)].map(m=>[m,m.visible]);hide.forEach(q=>q[0].visible=false);
+    const hide=[fbox,...(ocean?[ocean.mesh]:[]),...ppl.meshes,...folk.meshes,...hrl.meshes,...beach.meshes,...tma.meshes,...bch.meshes,air.root,wcr.root,wild.root,sky,glows,rainM,lines,loose,...[...tk,pSign,halts.door,pB1,pB2,pBF,pBR,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].map(p=>p.m),...signs,...tugM,pilotM,...ferM.map(g=>g.root),...[...live.values()].map(g=>g.root)].map(m=>[m,m.visible]);hide.forEach(q=>q[0].visible=false);
     const m=new THREE.ShaderMaterial({side:THREE.DoubleSide,vertexShader:'varying float h;void main(){vec4 p=vec4(position,1.);\n#ifdef USE_INSTANCING\np=instanceMatrix*p;\n#endif\np=modelMatrix*p;h=p.y;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'varying float h;void main(){gl_FragColor=vec4(clamp(h/127.5,0.,1.),0.,0.,1.);}'});
     const f=scene.fog,cc=R.getClearColor(new THREE.Color()),ca=R.getClearAlpha();scene.overrideMaterial=m;scene.fog=null;R.setClearColor(0,1);R.setRenderTarget(rt);R.clear();R.render(scene,o);R.readRenderTargetPixels(rt,0,0,nx,ny,px);
     R.setRenderTarget(null);R.setClearColor(cc,ca);scene.overrideMaterial=null;scene.fog=f;hide.forEach(q=>q[0].visible=q[1]);rt.dispose();m.dispose();shadowDirty=true;
@@ -270,7 +272,7 @@ async function boot(){
   const director=window.DIRECTOR=makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk});
 
   let frameNo=0,slow=0,tacc=0;
-  window.R3D={size,steer:o=>(turn.get(o)||{s:0}).s,ocean,camera,scene,renderer:R,folk,
+  window.R3D={hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,ocean,camera,scene,renderer:R,folk,
     frame(t,dt){frameNo++;director.tick();updView();sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);shadows();R.render(scene,camera);overlay(t);
       // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail
       if(frameNo>40&&!document.hidden){tacc+=dt;slow+=dt>.036?1:-.5;slow=Math.max(0,slow);if(slow>70){slow=0;if(ratio>.8){ratio=Math.max(.75,ratio*.8);size();R.render(scene,camera);}else if(sun.shadow.mapSize.x>1024){sun.shadow.mapSize.setScalar(sun.shadow.mapSize.x/2);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;}}}}};
