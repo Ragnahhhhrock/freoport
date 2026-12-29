@@ -83,6 +83,7 @@ export function makeTrees({small,THREE,K,GY,gy,scene}){
     // both faces of a card take the light of the crown it belongs to
     s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec2 q=fwidth(vMapUv)*vec2('+(S*CW).toFixed(1)+','+(S*CH).toFixed(1)+');diffuseColor.a*=1.+.38*max(0.,log2(max(1.,max(q.x,q.y))));}') // keep distant crowns full
      .replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');};
+  if(K.portLit)K.portLit(mat); // lit by the port's floodlights after dark
   // leaves let light through to their own shadows
   const depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:tex,alphaTest:.34,side:THREE.DoubleSide});
   const TINT={norfolk:['#ffffff','#eef2e4','#dfe8da'],fig:['#ffffff','#f1f3dc'],plane:['#ffffff','#eef6d2','#f7efcf'],peppermint:['#ffffff','#eef3e0','#e0e8d2'],gum:['#ffffff','#eaf0e6','#f3eedd'],teatree:['#ffffff','#e6eadb','#f2eed8'],palm:['#ffffff','#f3f0da'],shrub:['#ffffff','#e3ecd2','#f1ead0','#dfe6dd']};

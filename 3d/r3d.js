@@ -4,8 +4,9 @@
 import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=1';
-import {makeKit} from './kit.js?v=7';
-import {makeStructures,setLandmarks} from './structures.js?v=24';
+import {makeKit} from './kit.js?v=9';
+import {makeStructures,setLandmarks} from './structures.js?v=25';
+import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeRailway} from './railway.js?v=10';
 import {makeVessels,trolleyZ} from './vessels.js?v=18';
 import {makeHarbourRail} from './harbourrail.js?v=1';
@@ -25,7 +26,7 @@ import {makeDeckFolk} from './deckfolk.js?v=1';
 import {makeMoleFolk} from './molefolk.js?v=1';
 import {makeBeachCars,inBeachLots} from './beachcars.js?v=1';
 import {makeTruckPark,inTruckArea} from './truckstop.js?v=2';
-import {makeFences} from './fences.js?v=2';
+import {makeFences} from './fences.js?v=3';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
 import {makeCannon} from './cannon.js?v=1';
@@ -38,7 +39,7 @@ const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // m
 const has3D=()=>{try{return!!document.createElement('canvas').getContext('webgl2');}catch(e){return false;}};
 async function boot(){
   if(!has3D()){location.replace('/map/');return new Promise(()=>{});}
-  const [jb,bin]=await Promise.all(['data/harbour.json?v=17','data/landmarks.bin?v=5'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const [jb,bin]=await Promise.all(['data/harbour.json?v=18','data/landmarks.bin?v=5'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   await say(70,'Building the port');
 
@@ -54,6 +55,7 @@ async function boot(){
   const hemi=new THREE.HemisphereLight('#fff','#777',1);scene.add(sun,sun.target,hemi);scene.fog=new THREE.Fog('#bcd',2500,9000);
 
   const K=makeKit(THREE,mergeGeometries,GY,scene),{M,tex,Kit,inst,flat,glow,vc,rnd,pick}=K;
+  K.portU.map.value=portLightMap(THREE);K.portU.box.value.set(...LIGHTBOX);
   const terrain=makeTerrain({THREE,GY}),ctxS={small,THREE,K,GY,HB,rec,of,one,scene,V3,terrain};
 
   /* ---------- sky ---------- */
@@ -107,8 +109,6 @@ async function boot(){
   // a box on its way between a vehicle and its place in the stack: up, across, down
   const slide=()=>{for(let i=slides.length-1;i>=0;i--){const o=slides[i],k=Math.max(0,(simT-o.t0)/1.4),e=k*k*(3-2*k);if(k>=1){o.end();slides.splice(i,1);continue;}let d=wrap(o.b.a-o.a.a);if(d>Math.PI/2)d-=Math.PI;if(d<-Math.PI/2)d+=Math.PI;putBox(o.a.x+(o.b.x-o.a.x)*e,o.a.y+(o.b.y-o.a.y)*e+Math.sin(Math.PI*k)*4.5,o.a.z+(o.b.z-o.a.z)*e,o.a.a+d*e,o.g);}};
   scene.add(yard);
-  {const L=[];for(const[x,y,n,h]of one('depot').v)for(let i=0;i<n;i++)for(let r=0;r<7;r++){if([.5,6.5,12.5].some(u=>[0,2.6].some(w=>truckWay(x+i*12.7+u,y+r*2.56+w,2))))continue; // never on the yard trucks' way
-      const k=Math.max(1,h-(rnd()<.35?1:0)-(r===0||r===6?rnd()<.4:0));for(let q=0;q<k;q++)L.push({x:x+6.5+i*12.7,y:GY+.12+q*2.6+1.3,z:y+1.3+r*2.56});}if(L.length)scene.add(K.cargo(L));}
 
   /* ---------- moving things: pooled instances ---------- */
   const pool=(geo,mat,n)=>{let st=null;if(geo.attributes.piv){geo=geo.clone();geo.setAttribute('aSteer',st=new THREE.InstancedBufferAttribute(new Float32Array(n*2),2));st.setUsage(THREE.DynamicDrawUsage);}const m=new THREE.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.count=0;for(let i=0;i<n;i++){m.setColorAt(i,col.set('#fff'));m.setMatrixAt(i,Z0);}scene.add(m); // empty slots have no size, so a vehicle can never show at the map origin
@@ -196,7 +196,7 @@ async function boot(){
     const f=e.fog,vis=Math.max(260,(5200*(1-.72*wet))*(1-f)+320*f);scene.fog.near=vis*.25*(1-f)+20;scene.fog.far=Math.max(vis*1.9,dist*(1.5+1.2*(1-f)));if(f<.15&&wet<.15)scene.fog.near=Math.max(scene.fog.near,dist*1.05);
     scene.fog.far=Math.min(scene.fog.far,camera.far*.86);
     seaMat.color.set('#12293a').lerp(B.set('#28667a'),day).lerp(B.set('#41607e'),e.dusk*.5).lerp(B.set('#48656e'),cl*.6*day);
-    const lt=e.lights;glow.forEach(([m,i])=>m.emissiveIntensity=i*lt);S.pool.opacity=.42*lt;gm.uniforms.k.value=Math.min(1,lt*1.15);S.wetMats.forEach(([m,r])=>m.roughness=r-(r-.38)*wet);
+    const lt=e.lights;glow.forEach(([m,i])=>m.emissiveIntensity=i*lt);S.pool.opacity=.42*lt;K.portU.k.value=1.45*lt;gm.uniforms.k.value=Math.min(1,lt*1.15);S.wetMats.forEach(([m,r])=>m.roughness=r-(r-.38)*wet);
     const key=[Math.round(e.sunEl),Math.round(cl*8),Math.round(wet*5),Math.round(e.dusk*6)].join();if(key!==envKey){envKey=key;const o=envRT;envRT=pm.fromScene(skyScene,0,1,100);scene.environment=envRT.texture;o&&o.dispose();shadowDirty=true;}
     // rain falls in a box around the camera
     rainM.visible=wet>.04;if(rainM.visible){const n=Math.floor(RN*Math.min(1,wet)),w=e.wind*.012,bx=Math.min(90,dist*.5),q=camera.position,fw=camera.getWorldDirection(tmp).multiplyScalar(bx*.55);

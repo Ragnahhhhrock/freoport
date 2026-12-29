@@ -43,7 +43,7 @@ def dots(P):
     return a
 dist=lambda a:nd.distance_transform_edt(~a).astype(np.float32)
 HB=json.load(open(ROOT+'/3d/data/harbour.json'));poly=lambda *k:[o['r'] for o in HB if o['k'] in k]
-one=lambda k:next(o['v'] for o in HB if o['k']==k)
+one=lambda k:next((o['v'] for o in HB if o['k']==k),[])
 land=ras(poly('land'))&(H>=21);dSea=nd.distance_transform_edt(land).astype(np.float32)
 wall=(H>=30)|ras(poly('bld','spec'));dWall=dist(wall)
 roads=[(f,w) for c,w,f in g['road'] if len(f)>3]
