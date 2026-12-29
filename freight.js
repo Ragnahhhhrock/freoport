@@ -18,7 +18,7 @@ const FREIGHT=(function(){
   const sA=near(1296,497),sB=near(1804,-8),sX=near(1122,478),sT=near(1820,-62),SPLIT=U.h[ub/STEP];
   R.h=R.p.map((q,i)=>{const s=i*STEP;if(s<sX||s>sT+306)return 0;if(s<=sB)return U.h[T.near(U,q[0],q[1])/STEP]||0;return s<sT+12?mix(SPLIT,7,(s-sB)/(sT+12-sB)):mix(7,0,(s-sT-12)/292);});
   for(let k=0;k<30;k++)R.h=R.h.map((h,i,a)=>i&&i<a.length-1&&(i*STEP>sB-8||i*STEP<sA)?(a[i-1]+h*2+a[i+1])/4:h);
-  const pose=(s,P=R,d=6)=>{const q=at(P,s),a=at(P,s-d),b=at(P,s+d),H=P.h,i=clamp(Math.round(s/STEP),0,P.p.length-1);return{x:q[0],y:q[1],a:Math.atan2(b[1]-a[1],b[0]-a[0]),h:H?H[i]:0,p:H?Math.atan2(H[Math.min(H.length-1,i+3)]-H[Math.max(0,i-3)],12):0,s};};
+  const pose=(s,P=R,d=6)=>{const q=at(P,s),a=at(P,s-d),b=at(P,s+d),H=P.h&&(u=>{const k=clamp(u/STEP,0,P.h.length-1.001),i=Math.floor(k);return P.h[i]+(P.h[i+1]-P.h[i])*(k-i);});return{x:q[0],y:q[1],a:Math.atan2(b[1]-a[1],b[0]-a[0]),h:H?H(s):0,p:H?Math.atan2(H(s+6)-H(s-6),12):0,s};};
   const dist=(x,y)=>{const q=at(R,near(x,y));return Math.hypot(q[0]-x,q[1]-y);};
   // its own embankments either side of the shared track, in the same form as TRAINS.ramps(), with the opening over Tydeman Road
   let _r=null;const ramps=()=>{if(_r)return _r;_r=[];const apart=s=>{const q=at(R,s),w=T.at(U,T.near(U,q[0],q[1]));return Math.hypot(w[0]-q[0],w[1]-q[1]);};

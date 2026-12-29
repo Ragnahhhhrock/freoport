@@ -37,13 +37,14 @@ const BUSPAX=(function(){
   const last=v=>{const r=v.trip.r;return v.nx===r[1].length-1&&r[4]<=r[2][v.nx]+1;};
   // nobody waiting and nobody getting off: drive on, unless the bus is running early
   function pass(v,u){if(v.nx===0||last(v)||u<v.trip.r[2][v.nx]-30)return false;load(v);const c=callOf(v);return!v.off&&!(c&&(c.list.length||c.due.length));}
+  const bike=d=>typeof CYC!=='undefined'&&CYC.V.some(c=>{const dx=d[0]-c.px,dy=d[1]-c.py,u=dx*Math.cos(c.ang)+dy*Math.sin(c.ang);return c.mv>.3&&u>-1.5&&u<4+c.mv*2&&Math.abs(dy*Math.cos(c.ang)-dx*Math.sin(c.ang))<2.2;}); // someone is riding up to the door: let them by first
   function serve(v,dt){ // called while the bus stands at a stop; true while people are still using the doors. Nobody steps on or off until they are fully open (v.dr = 1)
     load(v);const s=stopOf(v),c=callOf(v);s.bus=v;v.open=true;v.tick=(v.tick||0)-dt;let use=false;
-    if(v.off>0){use=true;if(v.tick<=0&&v.dr>=1){v.tick=.95+Math.random()*.35;v.off--;v.load--;const d=doorAt(v,1),o=doorAt(v,1,SIDE-IN),p=add(s,'off',o[0],o[1],v.ang-Math.PI/2);p.bus=v;p.g=p.up=1;const j=near(s.w,d[0],d[1]);
+    if(v.off>0){use=true;if(v.tick<=0&&v.dr>=1&&!bike(doorAt(v,1))){v.tick=.95+Math.random()*.35;v.off--;v.load--;const d=doorAt(v,1),o=doorAt(v,1,SIDE-IN),p=add(s,'off',o[0],o[1],v.ang-Math.PI/2);p.bus=v;p.g=p.up=1;const j=near(s.w,d[0],d[1]);
         const K=s.c.length&&Math.hypot(s.c[0][0]-d[0],s.c[0][1]-d[1])<6?[s.c[0]]:[s.w[j]];p.after=K[0]===s.c[0]?[...s.c.slice(1),...s.w.slice(0,near(s.w,...s.c[s.c.length-1])+1).reverse()]:null;send(p,[d,...K],'off');}}
     for(const p of L)if(p.bus===v&&(p.st==='off'||p.st==='on'||p.st==='step'))use=true;
     if(c){const w=c.list.filter(p=>p.st==='wait');if(c.list.some(p=>p.st==='in')&&v.hold<30)use=true;
-      if(w.length){use=true;if(!v.off&&v.tick<=0&&v.dr>=1){v.tick=1.15+Math.random()*.5;const d=doorAt(v,0),e=q=>Math.hypot(q.x-d[0],q.y-d[1]),p=w.sort((a,b)=>e(a)-e(b))[0],j=near(s.w,d[0],d[1]);leave(p);p.bus=v;c.list.splice(c.list.indexOf(p),1);send(p,[s.w[j],d],'on');}}}
+      if(w.length){use=true;if(!v.off&&v.tick<=0&&v.dr>=1&&!bike(doorAt(v,0))){v.tick=1.15+Math.random()*.5;const d=doorAt(v,0),e=q=>Math.hypot(q.x-d[0],q.y-d[1]),p=w.sort((a,b)=>e(a)-e(b))[0],j=near(s.w,d[0],d[1]);leave(p);p.bus=v;c.list.splice(c.list.indexOf(p),1);send(p,[s.w[j],d],'on');}}}
     return use&&v.hold<(v.nx===0&&v.trip.stn?1e9:75);}
   const done=new Map();
   // the bus has gone, or is not coming: wait for the next one from this stop, if there is one soon
