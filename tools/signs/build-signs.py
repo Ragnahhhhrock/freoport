@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds /signs.js: traffic lights, stop signs, give way signs, roundabout entries and speed limits around the port, from OpenStreetMap (ODbL).
+"""Builds /signs.js: traffic lights, stop signs, give way signs, roundabout entries, speed limits and one-way slip lanes around the port, from OpenStreetMap (ODbL).
    python3 tools/signs/build-signs.py            downloads the map in tiles (about 3 minutes) and writes signs.js
-   Each entry is [x, y, dx, dy]: a point on the road in model metres and the way the traffic it faces is heading. Speed limits add the limit. The page works out where the post can stand."""
+   Each entry is [x, y, dx, dy]: a point on the road in model metres and the way the traffic it faces is heading. For traffic lights that point is the stop line. Speed limits add the limit. The page works out where the post can stand."""
 import json,math,os,sys,time,urllib.request
 import xml.etree.ElementTree as ET
 LON,LAT,A=115.74,-32.05,math.radians(50)
@@ -40,9 +40,23 @@ def head(i,k,rev):
     return s*(q[0]-p[0])/d,s*(q[1]-p[1])/d
 R=lambda *v:[round(v[0],1),round(v[1],1),round(v[2],2),round(v[3],2),*v[4:]]
 out=dict(sig=[],stop=[],give=[],rbt=[],speed=[])
+# slip lanes and other short one-way links beside traffic lights: up to three points and headings on each, so the page can close the wrong direction
+out['one']=[];LT=[xy(a,b) for a,b,t in N.values() if t.get('highway')=='traffic_signals']
+for i,(t,nd) in ways.items():
+    if t.get('oneway') not in('yes','1','-1') or t['highway']=='service' or t.get('junction')=='roundabout':continue
+    q=[pt(n) for n in nd if n in P]
+    if t['oneway']=='-1':q.reverse()
+    sg=[(a,b,math.hypot(b[0]-a[0],b[1]-a[1])) for a,b in zip(q,q[1:])];L=sum(k[2] for k in sg);sg=sorted([k for k in sg if k[2]>1],key=lambda k:-k[2])[:3]
+    for a,b,d in sg:
+        f=R((a[0]+b[0])/2,(a[1]+b[1])/2,(b[0]-a[0])/d,(b[1]-a[1])/d)
+        if L<160 and any(math.hypot(f[0]-g[0],f[1]-g[1])<70 for g in LT):out['one'].append(f)
 for n,(lon,lat,t) in N.items():
     h=t.get('highway');u=on.get(n)
-    if h=='traffic_signals' and u:out['sig'].append([round(c,1) for c in xy(lon,lat)])
+    if h=='traffic_signals' and u: # mapped where traffic stops, with the way that traffic is heading; both ways if the map does not say
+        i,k=u[0];d=t.get('traffic_signals:direction') or ('forward' if ways[i][0].get('oneway')=='yes' else 'both')
+        for q in(['forward','backward'] if d=='both' else [d]):
+            v=head(i,k,q=='backward')
+            if v:out['sig'].append(R(*xy(lon,lat),*v))
     if h in('stop','give_way') and u:
         i,k=u[0];nd=ways[i][1];d=t.get('direction')
         if d not in('forward','backward'):  # not tagged: the sign faces traffic heading for the nearer junction
