@@ -101,7 +101,7 @@ export function makeMonument({small,THREE,K,GY,scene,root,put,light,text,mats}){
   /* the forecourt: bitumen from the drive up to the podium, with the white kerb on its south side */
   // painted ground is drawn a little in front of its true depth, so the part under the podium is left out or it would show through from far away
   const under=[[-14,-2],[-14,2],[-13.4,9.6],[-16.6,13.4],[-13.4,16.6],[-9.6,13.4],[-2,14],[2,14],[9.6,13.4],[13.4,16.6],[16.6,13.4],[13.4,9.6],[14,2],[14,-2],[13.4,-9.6],[16.6,-13.4],[13.4,-16.6],[9.6,-13.4],[2,-14],[-2,-14],[-9.6,-13.4],[-13.4,-16.6],[-16.6,-13.4],[-13.4,-9.6]].flatMap(q=>plan(b,...q));
-  K.flat([{r:[[788,1419,789,1391,790,1385,797,1375,809,1383,829,1385,831,1388,829,1422,815,1431,801,1430,784,1426],under]}],GY+.2,K.M('#6f7072',{roughness:.95}),7);
+  K.flat([{r:[[788,1419,789,1391,790,1385,797,1375,809,1383,829,1385,831,1388,829,1422,815,1431,801,1430,784,1426],under]}],GY+.19,K.M('#6f7072',{roughness:.95}),6);
   const m=root(0,0),kerb=[[790.9,1388],[790.4,1396],[790.4,1412],[791,1419],[793.8,1424],[799,1427.4]];for(let i=0;i<kerb.length-1;i++)m.beam([kerb[i][0],.28,kerb[i][1]],[kerb[i+1][0],.28,kerb[i+1][1]],.26,'#eceae2',.2);
   for(const z of[1398.9,1400.6,1403.2,1404.9])m.sub(839,0,z).cyl(0,0,0,.13,.85,PEACH,.1,10).cyl(0,.85,0,.17,.1,PEACHL,.17,10).ball(0,.95,0,.13,PEACH,.6,10);put(m,'Forecourt');
 

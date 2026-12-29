@@ -18,7 +18,7 @@ const LANDMARKS=[
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
   ['Fishing Boat Harbour',-565,880,4,210,14],["Kailis', Fishing Boat Harbour",-608,803,4,62,10],["Cicerello's, Fishing Boat Harbour",-549,834,4,66,12],['Lunch on the deck at Little Creatures',-543,940,2,42,24],["Cicerello's Landing",-558,846,2,44,22],['Little Creatures',-545,960,5,110,14],['Bathers Beach House',-560,733,4,70,12],['Harbour railway, Esplanade crossing',-448,957,2,46,16],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
   ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['North Quay Rail Terminal',800,-430,4,150,14],['Northport ferry terminal',-850,-572,4,120,13],
-  ['Fremantle War Memorial, Monument Hill',811,1403,8,46,13,-150],['Submariners torpedo, Monument Hill',837.6,1374.2,1.6,13,14],
+  ['Fremantle War Memorial, Monument Hill',811,1403,8,40,12,80],['Submariners torpedo, Monument Hill',837.6,1374.2,1.4,8,10,60],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12],
   ['Rous Head truck stop and Café Rous',668,-712,4,80,16],['Truck Marshalling Area, Rous Head',560,-785,2,180,22]];
 
