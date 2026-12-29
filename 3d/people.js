@@ -1,5 +1,6 @@
 /* Draws the people from people.js: walkers, café tables and who is at them, the crowd outside the pubs, and Fremantle Oval with its markings, posts, players and spectators.
    Everyone shares one small body. The legs and arms swing in the vertex shader, so a walking person costs no more than a parked one. */
+import {lift} from './terrain.js?v=1';
 export function makePeople({THREE,K,GY,scene,small}){
   const {vc,inst,M}=K,V=PEOPLE,Y=GY+.17,CAP=small?900:2600,STILL=small?1100:2700,O=V.O;V.cap=small?.55:1;
   /* ---------- body: facing +x, 1.72 m tall. part: 0 shirt, 1 trousers, 2 skin, 3 hair, 4 stripe. limb: +-1 leg, +-2 arm ---------- */
@@ -38,7 +39,7 @@ export function makePeople({THREE,K,GY,scene,small}){
   function crowd(n,bd=body,mt=mat){const g=bd.clone(),A={};for(const k of['cP','cS','cH','cT','an']){A[k]=new THREE.InstancedBufferAttribute(new Float32Array(n*3),3);g.setAttribute(k,A[k]);}
     const m=new THREE.InstancedMesh(g,mt,n);m.frustumCulled=false;m.castShadow=!small;m.receiveShadow=true;m.count=0;for(let i=0;i<n;i++){m.setMatrixAt(i,Z);m.setColorAt(i,col.set('#fff'));}scene.add(m);
     const put=(a,i,c)=>{col.set(c);a.setXYZ(i,col.r,col.g,col.b);};
-    return{m,A,look(i,p){m.setColorAt(i,col.set(p.sh));put(A.cP,i,p.pt);put(A.cS,i,p.sk);put(A.cH,i,p.hr);put(A.cT,i,p.tr||p.sh);},pose(i,x,y,z,a,k,ph,sw,sit=0){OB.position.set(x,y,z);OB.rotation.set(0,-a,0);OB.scale.setScalar(k);OB.updateMatrix();m.setMatrixAt(i,OB.matrix);A.an.setXYZ(i,ph,sw,sit);},
+    return{m,A,look(i,p){m.setColorAt(i,col.set(p.sh));put(A.cP,i,p.pt);put(A.cS,i,p.sk);put(A.cH,i,p.hr);put(A.cT,i,p.tr||p.sh);},pose(i,x,y,z,a,k,ph,sw,sit=0){OB.position.set(x,y+lift(x,z),z);OB.rotation.set(0,-a,0);OB.scale.setScalar(k);OB.updateMatrix();m.setMatrixAt(i,OB.matrix);A.an.setXYZ(i,ph,sw,sit);},
       dirty(c){m.instanceMatrix.needsUpdate=A.an.needsUpdate=true;if(c)m.instanceColor.needsUpdate=A.cP.needsUpdate=A.cS.needsUpdate=A.cH.needsUpdate=A.cT.needsUpdate=true;}};}
 
   /* ---------- people on the move ---------- */
@@ -95,7 +96,7 @@ export function makePeople({THREE,K,GY,scene,small}){
       for(const g of V.L){const k=g.g*(2-g.g);for(let i=0;i<g.mem.length;i++){const q=V.member(g,i);put(g.mem[i],q[0],q[1],Y+(g.L&&g.L.i===1&&g.L.l.road?.06:0),q[2],k,g.mv);}}
       for(const p of BUSPAX.L)put(p,p.x,p.y,Y+(p.st==='on'||p.st==='off'||p.st==='step'?.03:0),p.a,p.g*(2-p.g),p.mv,p.sit);
       for(const p of V.M.pl)put(p,p.x,p.y,GY+.1,p.a,p.off?0:1,p.mv||0);
-      ball.visible=!!V.M.ball;if(V.M.ball){ball.position.set(V.M.ball[0],GY+.1+V.M.ball[2],V.M.ball[1]);ball.rotation.z+=dt*9;}
+      ball.visible=!!V.M.ball;if(V.M.ball){ball.position.set(V.M.ball[0],GY+.1+V.M.ball[2]+lift(V.M.ball[0],V.M.ball[1]),V.M.ball[1]);ball.rotation.z+=dt*9;}
       go.m.count=top;go.dirty(fresh);fresh=false;uT.value=(uT.value+dt)%5040;waiters();if((was+=dt)>.5){was=0;still();cafes();}},
     refresh(){still();cafes();}};
 }

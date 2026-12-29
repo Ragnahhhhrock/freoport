@@ -37,6 +37,7 @@ const BUSY={lc:[[11,0],[11.4,.4],[12.2,.94],[13.6,.97],[15,.75],[16.5,.72],[18,.
   cic:[[9.6,0],[10.5,.25],[11.9,.94],[13.6,.97],[15,.6],[16.5,.55],[18,.92],[19.3,.85],[20.1,.3],[20.6,0]],
   strip:[[6,0],[7,.3],[8.5,.72],[10,.8],[12.3,.95],[14,.88],[15.5,.68],[17.5,.72],[19,.93],[21,.7],[22.5,.35],[24,0]]};
 
+import {lift} from './terrain.js?v=1';
 export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
   const V=PEOPLE,Y=GY+.17,{inst,vc,M}=K,h=(...a)=>{let s=2166136261;for(const v of a){s=Math.imul(s^(v|0),16777619);s^=s>>>13;}s=Math.imul(s^s>>>15,2246822519);s^=s>>>13;return(s>>>0)/4294967296;};
   /* ---------- furniture ---------- */
@@ -84,7 +85,7 @@ export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
   {let k=new K.Kit();k.cyl(0,0,0,.17,.02,'#b98a55',.17,12).cyl(0,.02,0,.15,.02,'#e0a94e',.15,12);for(const[x,z]of[[.05,.04],[-.07,.02],[.01,-.08]])k.cyl(x,.03,z,.03,.02,'#b5392a',.03,6);k.cyl(.05,0,.2,.035,.13,'#e0a63a',.042,8).cyl(.05,.13,.2,.042,.03,'#fbf6e6',.042,8);B.lc=kit(k,CAP);
    k=new K.Kit();k.box(0,0,0,.24,.05,.32,'#f4f1e8').box(0,.05,.04,.19,.05,.2,'#e6b34a').box(0,.06,-.09,.15,.05,.09,'#c98a3c').cyl(.03,0,.24,.032,.14,'#d8463a',.036,8);B.cic=kit(k,CAP);
    k=new K.Kit();k.cyl(0,0,0,.1,.015,'#f5f3ee',.1,12).cyl(0,.015,0,.04,.065,'#ffffff',.05,8).cyl(0,.076,0,.042,.006,'#7a4a2a',.042,8).cyl(-.02,0,.19,.09,.015,'#f5f3ee',.09,10).box(-.02,.015,.19,.09,.05,.07,'#a8683c');B.strip=kit(k,CAP);}
-  const O=new THREE.Object3D(),serve=(b,x,z,a)=>{if(b.n>=CAP)return;O.position.set(x,Y+.745,z);O.rotation.set(0,-a,0);O.updateMatrix();b.m.setMatrixAt(b.n++,O.matrix);};
+  const O=new THREE.Object3D(),serve=(b,x,z,a)=>{if(b.n>=CAP)return;O.position.set(x,Y+.745+lift(x,z),z);O.rotation.set(0,-a,0);O.updateMatrix();b.m.setMatrixAt(b.n++,O.matrix);};
   const show=(p,x,z,a,k,ph,sw,sit)=>{if(n>=CAP)return;if(on[n]!==p){on[n]=p;C.look(n,p);ch=true;}C.pose(n++,x,Y,z,a,p.k*k,ph,sw,sit);};
   const ease=v=>{v=Math.max(0,Math.min(1,v));return v*(2-v);};
   // someone on a route, d metres along it; lane keeps them to the left, so people coming and going pass each other

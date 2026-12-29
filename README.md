@@ -6,6 +6,14 @@ Fremantle Port, visualised. Site for [freoport.com](https://freoport.com).
 
 Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) from OpenStreetMap data, (c) OpenStreetMap contributors, licensed under the ODbL. The geometry is stored in `geo.js` and the harbour frame is rotated 50 degrees so the quays run east-west. Building heights are estimates. Building footprints are clipped so that no structure overlaps a road, the rail line, the water or the open sea, and landmark models and their verandahs are fitted inside that clipped footprint.
 
+## Hills (3D home page)
+
+- Heights are adapted from [2 metre contours (DPIRD-072)](https://catalogue.data.wa.gov.au/dataset/dpird-2-metre-contours), Department of Primary Industries and Regional Development, Western Australia, CC BY 4.0. They come from a 10 m grid surveyed 1998 to 2000.
+- `tools/terrain/build-terrain.py` smooths them onto a 15 m grid (`3d/terrain-data.js`); `3d/terrain.js` bends the ground, roads and paint over it and raises everything that stands on it. True vertical scale, no exaggeration.
+- Kept level: the port, the railway and the land on its coast side, the water's edge, and plots under hand-built landmarks and Fremantle Oval. The contours stop short of the coast, so the West End, Victoria Quay and Rous Head have no survey heights here. Arthur Head keeps its own model.
+- Estimated: the approaches to Stirling Bridge are graded to meet the modelled deck (about 7 m above the smoothed survey at the south end), and the steepest banks are eased.
+- `/map/` stays flat.
+
 ## Live sea and wind data
 
 Wind speed, direction and gusts come from the Open-Meteo forecast API (refreshed every 5 minutes). Swell, wind-sea, water temperature and tide come from the Open-Meteo marine API for Gage Roads (refreshed every 15 minutes). These are model values, not a tide gauge or buoy, and the page falls back to sample values if the feeds can't be reached.

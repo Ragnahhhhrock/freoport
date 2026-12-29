@@ -1,8 +1,9 @@
 import {makeLandmarks,REPLACED} from './landmarks.js?v=11';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and trees. */
+import {lift} from './terrain.js?v=1';
 import {makeStreetLights} from './streetlights.js?v=1';
 import {notchLand,makeFerryPort} from './ferryport.js?v=2';
-export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
+export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3,terrain}){
   const {M,tex,Kit,inst,flat,glow,vc,rnd,pick,lampMat,glass,shapeOf,sign}=K,lamps=[],wetMats=[],anim=[];
   const add=(...o)=>o.forEach(m=>scene.add(m)),lamp=(x,y,z,r,t='warm',a=1)=>lamps.push([x,y,z,r,t,a]),lp=(a,b,t)=>a+(b-a)*t;
   const BL=of('bluff'),blTop=BL.length?Math.max(...BL.map(b=>b.z)):0,gy=(x,z)=>BL.some(b=>b.z===blTop&&inPoly(x,z,b.r[0]))?GY+blTop:GY;
@@ -10,8 +11,8 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
   const wet=(m,r)=>{wetMats.push([m,r]);return m;};
   /* water: one flat colour, no waves or animation */
   const seaMat=new THREE.MeshPhysicalMaterial({color:'#28667a',roughness:.46,metalness:0,specularIntensity:.4,envMapIntensity:.9});
-  {const m=new THREE.Mesh(new THREE.CircleGeometry(16000,64).rotateX(-Math.PI/2),seaMat);m.receiveShadow=true;add(m);}
-  {const g=new THREE.ExtrudeGeometry(of('land').map(o=>shapeOf(notchLand(o.r))),{depth:GY+5,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,-5,0);const m=new THREE.Mesh(g,[wet(M('#fff',{map:noise('#a9a189','#938b73')}),1),M('#8f8879',{roughness:.95})]);m.receiveShadow=true;add(m);}
+  {const m=new THREE.Mesh(new THREE.CircleGeometry(16000,64).rotateX(-Math.PI/2),seaMat);m.receiveShadow=true;m.userData.fixed=true;add(m);}
+  {const g=new THREE.ExtrudeGeometry(of('land').map(o=>shapeOf(notchLand(o.r))),{depth:GY+5,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,-5,0);const top=wet(M('#fff',{map:noise('#a9a189','#938b73')}),1),m=new THREE.Mesh(g,[top,M('#8f8879',{roughness:.95})]);m.receiveShadow=true;add(m,terrain.skirt(top));}
   {const g=new THREE.ExtrudeGeometry(of('pier').map(o=>shapeOf(o.r)),{depth:.5,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,1.1,0);const m=new THREE.Mesh(g,M('#93836d',{roughness:1}));m.castShadow=m.receiveShadow=true;add(m);}
   flat(of('ind').map(o=>({...o,r:notchLand(o.r)})),GY+.05,wet(M('#fff',{map:noise('#96948c','#84827b',7000)}),.95),1);
   flat(of('sand'),GY+.07,M('#dccb9f',{roughness:1}),2);
@@ -42,8 +43,10 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
    const ctr=r=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<r.length;i+=2){x0=Math.min(x0,r[i]);x1=Math.max(x1,r[i]);y0=Math.min(y0,r[i+1]);y1=Math.max(y1,r[i+1]);}return[x0,x1,y0,y1];};
    for(const o of of('bld')){{const c=ctr(o.r[0]);if(REPLACED.some(q=>q[0]>c[0]&&q[0]<c[1]&&q[1]>c[2]&&q[1]<c[3]&&inPoly(q[0],q[1],o.r[0])))continue;}const pit=!!o.o;let f=pit?o.o:o.r[0].slice();const N=f.length/2;let A=0;for(let i=0;i<N;i++){const j=(i+1)%N;A+=f[2*i]*f[2*j+1]-f[2*j]*f[2*i+1];}
      if(A>0){const q=[];for(let i=N-1;i>=0;i--)q.push(f[2*i],f[2*i+1]);f=q;}
-     const wd=pit?Math.min(Math.hypot(f[2]-f[0],f[3]-f[1]),Math.hypot(f[4]-f[2],f[5]-f[3])):0,rh=pit?Math.min(wd*.3,4.5):0,h=GY+Math.max(3,o.h-rh*.6),v0=wp.length;let u=0;
-     for(let i=0;i<N;i++){const j=(i+1)%N,x0=f[2*i],z0=f[2*i+1],x1=f[2*j],z1=f[2*j+1],l=Math.hypot(x1-x0,z1-z0);quad(wp,wn,wu,[new V3(x0,GY-.4,z0),new V3(x1,GY-.4,z1),new V3(x1,h,z1),new V3(x0,h,z0)],[[u,0],[u+l,0],[u+l,h-GY],[u,h-GY]]);u+=l;}
+     const wd=pit?Math.min(Math.hypot(f[2]-f[0],f[3]-f[1]),Math.hypot(f[4]-f[2],f[5]-f[3])):0,rh=pit?Math.min(wd*.3,4.5):0,v0=wp.length;let u=0;
+     // on a slope the floor is level, a little above the middle of its plot, and the walls run down to the lowest corner
+     let lo=1e9,hi=-1e9,av=0;for(let i=0;i<N;i++){const q=lift(f[2*i],f[2*i+1]);lo=Math.min(lo,q);hi=Math.max(hi,q);av+=q/N;}const fl=GY+av+(hi-av)*.35,bs=Math.min(fl,GY+lo)-.4,h=fl+Math.max(3,o.h-rh*.6);
+     for(let i=0;i<N;i++){const j=(i+1)%N,x0=f[2*i],z0=f[2*i+1],x1=f[2*j],z1=f[2*j+1],l=Math.hypot(x1-x0,z1-z0);quad(wp,wn,wu,[new V3(x0,bs,z0),new V3(x1,bs,z1),new V3(x1,h,z1),new V3(x0,h,z0)],[[u,Math.min(0,bs+.4-fl)],[u+l,Math.min(0,bs+.4-fl)],[u+l,h-fl],[u,h-fl]]);u+=l;}
      Q.set(o.w);for(let i=v0;i<wp.length;i+=3)wc.push(Q.r,Q.g,Q.b);const r0=rp.length;
      Q.set(pit?(o.h>=11?'#aeb4b6':pick(['#a4573d','#8f4a38','#7d8488','#9aa1a3','#75716a','#b06a4a','#8b9296'])):o.t);
      if(pit){const p=[0,1,2,3].map(i=>new V3(f[2*i],h,f[2*i+1])),al=p[0].distanceTo(p[1])>p[1].distanceTo(p[2]),q=al?p:[p[1],p[2],p[3],p[0]],hip=o.h<9?.34:.02,m1=q[3].clone().lerp(q[0],.5),m2=q[1].clone().lerp(q[2],.5),L=m1.distanceTo(m2)||1,t=Math.min(.45,hip*wd/L),r1=m1.clone().lerp(m2,t),r2=m2.clone().lerp(m1,t);r1.y=r2.y=h+rh;
@@ -52,7 +55,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
        // parapet line and a plant box on bigger flat roofs
        if(o.h>9&&Math.abs(A)>900){let cx=0,cz=0;for(let i=0;i<N;i++){cx+=f[2*i]/N;cz+=f[2*i+1]/N;}if(inPoly(cx,cz,f)){const s=3,y=h+2.4,c=[[-s,-s],[s,-s],[s,s],[-s,s]].map(e=>[cx+e[0],cz+e[1]]);for(let i=0;i<4;i++){const j=(i+1)%4;quad(rp,rn,null,[new V3(c[j][0],h,c[j][1]),new V3(c[i][0],h,c[i][1]),new V3(c[i][0],y,c[i][1]),new V3(c[j][0],y,c[j][1])]);}quad(rp,rn,null,[3,2,1,0].map(i=>new V3(c[i][0],y,c[i][1])));}}}
      for(let i=r0;i<rp.length;i+=3)rc.push(Q.r,Q.g,Q.b);}
-   const mk=(p,nn,c,u,mat)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));if(u)g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;add(m);};
+   const mk=(p,nn,c,u,mat)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));if(u)g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;m.userData.fixed=true;add(m);};
    const wm=M('#fff',{vertexColors:true,map:facade(),emissiveMap:facade(true),emissive:'#ffcf8a',emissiveIntensity:0,side:THREE.DoubleSide,roughness:.85});glow.push([wm,.95]);
    mk(wp,wn,wc,wu,wm);mk(rp,rn,rc,null,M('#fff',{vertexColors:true,roughness:.8,side:THREE.DoubleSide}));}
 
@@ -173,7 +176,7 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
        if(i===3||i===4)for(const e of[-1,1]){const d=at(u,e*(W+8),0);k.box(d[0],-1,d[2],9,2.2,3.4,'#8f959a',ry);k.box(d[0],1.2,d[2],9.2,.25,3.6,'#b9bdbd',ry);}
        const e=i%2?1:-1;for(const s of[e]){const m=at(u,s*(W+.35),0);k.beam([m[0],b-1,m[2]],[m[0],t+7.8,m[2]],.34,'#a7a89f');k.beam(at(u,s*(W-1.3),b-.2),[m[0],b-.2,m[2]],.3,'#a7a89f');k.beam([m[0],t+7.1,m[2]],at(u,-s*3.2,t+7.5),.13,'#8a9396');k.beam([m[0],t+7.8,m[2]],at(u,-s*1,t+7.35),.05,'#8a9396');for(const v of[-2.4,2.4])k.beam(at(u,v,t+7.3),at(u,v,t+6),.05,'#8a9396');}}
      for(const v of[-2.4,2.4]){k.beam(at(0,v,t+6),at(L,v,t+6),.05,'#2a2d30');k.beam(at(0,v,t+7),at(L,v,t+7),.045,'#2a2d30');}for(const u of[0,L]){const q=at(u,0,0);k.box(q[0],GY-1,q[2],3,t-GY+.6,W*2,'#a7a396',ry);}});
-   add(k.mesh(M('#fff',{vertexColors:true,roughness:.8,side:THREE.DoubleSide})));}
+   {const m=k.mesh(M('#fff',{vertexColors:true,roughness:.8,side:THREE.DoubleSide}));m.userData.fixed=true;add(m);}}
 
   /* ---------- mole lighthouses: 1900s cast-iron towers, red to the north, green to the south ---------- */
   const lights=[];[[-1280,-845,'#b8322a','red'],[-972,-145,'#2f7d50','green']].forEach(([x,z,c,t])=>{const k=new Kit(),gl=new Kit(),w='#efede4';

@@ -1,5 +1,6 @@
 /* Bus stops: a post with a flag and a timetable panel at every stop, a shelter with a bench where bus-stops.js has room for one, and the open doors of buses standing at a stop.
    Plain designs in the colours of the buses, with no operator name or logo. */
+import {lift} from './terrain.js?v=1';
 export function makeBusStops({THREE,K,scene,GY,pool}){
   const {Kit,inst,tex,vc,M}=K,Y=GY+.12,S=BUSPAX.S.filter(Boolean),GR='#17864b',GV='#8f979c',on=m=>{m.name='busstops';scene.add(m);return m;};
   const posts=S.map(s=>({x:s.x,y:Y,z:s.y,a:-s.a})),sh=S.filter(s=>s.shelter).map(s=>({x:s.shelter[0],y:Y,z:s.shelter[1],a:-s.shelter[2]}));
@@ -17,5 +18,5 @@ export function makeBusStops({THREE,K,scene,GY,pool}){
   const geo=d.geo();geo.scale(1.12,1.12,1.12);const door=pool(geo,vc,80);
   const night=S.filter(s=>s.shelter);
   return{door,open(v,z){if(!v.open)return;const c=Math.cos(v.ang),n=Math.sin(v.ang),D=BUSPAX.DOOR[v.ty];if(v.ty==='art')for(const u of D)door.put(v.jx+c*(u+2.1),z,v.jy+n*(u+2.1),v.ang);else for(const u of D)door.put(v.px+c*u,z,v.py+n*u,v.ang);},
-    lights(dyn){for(const s of night)if(Math.abs(s.x-cam.x)<700&&Math.abs(s.y-cam.y)<700)dyn(s.shelter[0],Y+2.3,s.shelter[1],3.2,'white',.55);}};
+    lights(dyn){for(const s of night)if(Math.abs(s.x-cam.x)<700&&Math.abs(s.y-cam.y)<700)dyn(s.shelter[0],Y+2.3+lift(s.x,s.y),s.shelter[1],3.2,'white',.55);}};
 }
