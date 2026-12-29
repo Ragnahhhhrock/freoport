@@ -1,8 +1,14 @@
-/* What tools/film.js can film. Each scene: slug (the post's image folder), file (name without extension), hour (Perth, 5 to 29), day (starting date, if it matters), wx (weather preset), pre (seconds the port runs before filming), secs (length), settle (frames to run before filming, 75 lets a DIRECTOR view finish flying in),
+/* What tools/film.js can film. Each scene: slug (the post's image folder), file (name without extension), hour (Perth, 5 to 29), day (starting date, if it matters), wx (weather preset), pre (seconds the port runs before filming), secs (length), detail (low, medium or high, normally high), settle (frames to run before filming, 75 lets a DIRECTOR view finish flying in),
    setup (runs in the page: pick a view with DIRECTOR.hold(), or show(follow(...))), each (optional, runs before every frame with the share of the film done), still (share of the film to take the still from).
    In the page: until(test) runs the port on until something turns up. follow(at, metres to fill the picture, [yaw from, to], [pitch from, to], secs, skip, behind) holds a camera on a moving thing; with behind, yaw is measured from straight behind it. */
 const SAT='2026-12-26T12:00:00+08:00';
 module.exports={
+  northstrip:{slug:'north-fremantle',file:'along-queen-victoria-street',hour:9.2,pre:20,secs:10,still:.45,crf:26,setup:()=>{let i=0;const N=300;show(follow(()=>{const u=Math.min(1,i++/N),k=u*u*(3-2*u);return{x:2014+40*k,y:-54-36*k,h:3,a:0};},25,[-12,-4],[13,13],10));}},
+  swanhotel:{slug:'north-fremantle',file:'swan-hotel-lap',hour:9.2,pre:20,secs:9,still:.5,setup:()=>{show(follow(()=>({x:1868,y:143,h:4.4,a:0}),25,[48,-38],[13,13],9));}},
+  // the same slow turn at each level of detail; the blog film is the three joined end to end
+  detaillow:{detail:'low',slug:'detail-slider',file:'low',day:SAT,hour:16.2,pre:20,secs:3,setup:()=>{show(follow(()=>({x:-150,y:800,h:6,a:0}),330,[-30,-18],[17,17],3));}},
+  detailmedium:{detail:'medium',slug:'detail-slider',file:'medium',day:SAT,hour:16.2,pre:20,secs:3,setup:()=>{show(follow(()=>({x:-150,y:800,h:6,a:0}),330,[-18,-6],[17,17],3));}},
+  detailhigh:{detail:'high',slug:'detail-slider',file:'high',day:SAT,hour:16.2,pre:20,secs:3,setup:()=>{show(follow(()=>({x:-150,y:800,h:6,a:0}),330,[-6,6],[17,17],3));}},
   portlights:{slug:'port-lights',file:'lights-coming-on',hour:18.9,pre:20,secs:9,still:.9,crf:25,setup:()=>{show(follow(()=>({x:860,y:-330,h:8,a:0}),360,[-36,-6],[19,16],9));},each:u=>{setTime(18.9+Math.min(1,u*1.15)*1.7);}},
   crane:{settle:75,slug:'crane-operator-view',file:'lift',hour:11,pre:20,secs:9,setup:()=>{DIRECTOR.hold('crane');}},
   whale:{slug:'wildlife',file:'whale-breach',hour:10,pre:20,secs:6,still:.5,setup:()=>{const w=WILD.callWhale(0);until(()=>WILD.whale.t>48);show(follow(()=>({x:w.x,y:w.y,h:1.5,a:w.a}),21,[65,80],[8,7],6,0,true));}},

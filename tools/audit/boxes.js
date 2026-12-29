@@ -11,7 +11,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
   r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage();p.on('pageerror',e=>console.log('PAGEERR',e.message));
 await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
-const[pg,secs,hour]=[process.argv[2]||'/',+(process.argv[3]||1800),process.argv[4]];await p.goto('http://localhost:'+srv.address().port+pg);await p.waitForTimeout(1500);
+const[pg,secs,hour]=[process.argv[2]||'/',+(process.argv[3]||1800),process.argv[4]];await p.goto('http://localhost:'+srv.address().port+pg+(pg==='/'?'?detail=high':''));await p.waitForTimeout(1500);
 console.log(JSON.stringify(await p.evaluate(({secs,hour})=>{
   if(hour){timeMode='manual';manualHour=+hour;}simSpeed=1;const bad={},note=(k,t,...a)=>{const o=bad[k]||(bad[k]={n:0,first:[+t.toFixed(1),...a]});o.n++;};
   const dt=.05,was=new Map(),mv=new Map(),done={yardPut:0,yardTake:0,wharf:0,truckOn:0,truckOff:0},sum={wait:0,n:0,max:0},stood=new Map();update(dt);

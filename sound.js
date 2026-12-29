@@ -44,7 +44,7 @@ function tick(){
     t.st=s.state;t.in=in_;});
   anchored.forEach((s,i)=>{const[x,y]=alongHull(s);put('a'+i,'shipIdle',x,y,9,.8,.95);});
   ferries.forEach((f,i)=>{if(!f.vis){seen.delete('f'+i);return;}const t=track('f'+i,f.x,f.y),r=cl(t.v/14,0,1);put('f'+i,'ferry',f.x,f.y,3,.22+.78*r,.72+.45*r);if(!t.fresh&&t.st==='berthed'&&f.state==='under way')hit('hornFerry',f.x,f.y,9,f.len>34?1:1.12);t.st=f.state;});
-  tugs.forEach((k,i)=>{const t=track('t'+i,k.x,k.y),r=cl(t.v/22,0,1),work=k.ph==='round'||k.ph==='draw'||k.ph==='tow';put('t'+i,'tug',k.x,k.y,4,k.ph==='home'?.16:Math.max(.45+.55*r,work?.9:0),work?1.12:.75+.45*r);});
+  tugs.forEach((k,i)=>{const t=track('t'+i,k.x,k.y),r=cl(t.v/22,0,1),work=k.ph==='round'||k.ph==='draw'||k.ph==='cast'||k.ph==='tow';put('t'+i,'tug',k.x,k.y,4,k.ph==='home'?.16:Math.max(.45+.55*r,work?.9:0),work?1.12:.75+.45*r);});
   boats.forEach((b,i)=>{const t=track('b'+i,b.x,b.y),r=cl(t.v/30,0,1);put('b'+i,'launch',b.x,b.y,2,.3+.7*r,.75+.6*r);});
   CRAFT.forEach(c=>{if(c.delay>0)return;c.sid=c.sid||'w'+Math.random();const r=cl(c.v/15,0,1);put(c.sid,'launch',c.x,c.y,1,c.v<.2?.12:.3+.6*r,(c.kind==='irb'?1.15:1.35)+.75*r);}); // small two-stroke outboard, and the higher note of a jet ski
 

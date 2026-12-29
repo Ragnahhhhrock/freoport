@@ -37,7 +37,7 @@ const BUSY={lc:[[11,0],[11.4,.4],[12.2,.94],[13.6,.97],[15,.75],[16.5,.72],[18,.
   cic:[[9.6,0],[10.5,.25],[11.9,.94],[13.6,.97],[15,.6],[16.5,.55],[18,.92],[19.3,.85],[20.1,.3],[20.6,0]],
   strip:[[6,0],[7,.3],[8.5,.72],[10,.8],[12.3,.95],[14,.88],[15.5,.68],[17.5,.72],[19,.93],[21,.7],[22.5,.35],[24,0]]};
 
-import {lift} from './terrain.js?v=2';
+import {lift} from './terrain.js?v=4';
 export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
   const V=PEOPLE,Y=GY+.17,{inst,vc,M}=K,h=(...a)=>{let s=2166136261;for(const v of a){s=Math.imul(s^(v|0),16777619);s^=s>>>13;}s=Math.imul(s^s>>>15,2246822519);s^=s>>>13;return(s>>>0)/4294967296;};
   /* ---------- furniture ---------- */
