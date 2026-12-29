@@ -7,7 +7,7 @@ import {makeKit} from './kit.js';
 import {makeStructures,setLandmarks} from './structures.js?v=7';
 import {makeVessels} from './vessels.js?v=7';
 import {makeRailway} from './railway.js?v=6';
-import {makeDirector} from './director.js?v=1';
+import {makeDirector} from './director.js?v=2';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=t=>{const e=document.getElementById('load3d');if(e)e.firstElementChild.textContent=t;};
@@ -129,7 +129,7 @@ async function boot(){
     R.toneMappingExposure=.8+.42*(1-day);scene.environmentIntensity=.42+.22*(1-day);
     const f=e.fog,vis=Math.max(260,(5200*(1-.72*wet))*(1-f)+320*f);scene.fog.near=vis*.25*(1-f)+20;scene.fog.far=Math.max(vis*1.9,dist*(1.5+1.2*(1-f)));if(f<.15&&wet<.15)scene.fog.near=Math.max(scene.fog.near,dist*1.05);
     scene.fog.far=Math.min(scene.fog.far,camera.far*.86);
-    seaMat.color.set('#12293a').lerp(B.set('#28667a'),day).lerp(B.set('#41607e'),e.dusk*.5).lerp(B.set('#48656e'),cl*.6*day);
+    {const q=window.FP_SEA||['#12293a','#28667a','#41607e','#48656e'];seaMat.color.set(q[0]).lerp(B.set(q[1]),day).lerp(B.set(q[2]),e.dusk*.5).lerp(B.set(q[3]),cl*.6*day);} // night, day, dusk, overcast; a theme can supply its own
     const lt=e.lights;glow.forEach(([m,i])=>m.emissiveIntensity=i*lt);S.pool.opacity=.42*lt;gm.uniforms.k.value=Math.min(1,lt*1.15);S.wetMats.forEach(([m,r])=>m.roughness=r-(r-.38)*wet);
     const key=[Math.round(e.sunEl),Math.round(cl*8),Math.round(wet*5),Math.round(e.dusk*6)].join();if(key!==envKey){envKey=key;const o=envRT;envRT=pm.fromScene(skyScene,0,1,100);scene.environment=envRT.texture;o&&o.dispose();shadowDirty=true;}
     // rain falls in a box around the camera

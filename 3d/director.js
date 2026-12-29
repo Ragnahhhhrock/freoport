@@ -103,7 +103,12 @@ export function makeDirector({TAN,GY,heights,roadPos}){
     if(!first&&!hers&&ships.some(sailing)){hers=true;return go('ship');}
     hers=false;let k=ORDER[turn++%ORDER.length];if(k==='ship'&&ships.some(sailing))k=ORDER[turn++%ORDER.length];if(k==='ship')hers=true;return go(k);}
   const isCut=s=>{const q=s.at(0);return!(q&&Math.hypot(q.x-cam.x,q.y-cam.y)<450&&fit(s.size)*zoomOf(s,0)<900);};
-  function begin(){const s=up||plan(),q=s.at(0),was=shot;up=null;shot=s;t=0;s.head=q?q.a||0:0;s.pitch=null;s.hold=null;
+  // the views shown so far, so the visitor can step back through them and forward again
+  const hist=[];let hi=-1;const alive=s=>{const q=s.at(0);return q&&isFinite(q.x);},fresh=s=>{s.gone=false;s.hold=s.pitch=null;return s;};
+  function ahead(){while(hi<hist.length-1){const s=hist[++hi];if(alive(s))return fresh(s);}const s=plan();hist.push(s);if(hist.length>40)hist.shift();hi=hist.length-1;return s;}
+  function drop(){if(up){up=null;hi--;}} // the next view is lined up just before it is needed: put it back
+  function back(){drop();let k=hi-1;while(k>=0&&!alive(hist[k]))k--;if(k>=0)hi=k;if(hi<0||!alive(hist[hi]))return ahead();return fresh(hist[hi]);}
+  function begin(to){if(to)up=null;const s=to||up||ahead(),q=s.at(0),was=shot;up=null;shot=s;t=0;s.head=q?q.a||0:0;s.pitch=null;s.hold=null;
     const k=pose(s,q||{x:0,y:0,h:0},0,s.head);from=null;
     if(!was||!isCut(s)){from={...cam,h:cam.hk?cam.h:null};ft=0;fade=0;}else fade=1; // near by: fly there; further off: dip to dark and cut
     show();}
@@ -120,8 +125,8 @@ export function makeDirector({TAN,GY,heights,roadPos}){
     cam.x=to.x;cam.y=to.y;cam.z=to.z;cam.yaw=wrap(to.yaw);cam.pitch=to.pitch;cam.h=to.h;cam.hk=1;}
 
   /* ---------- handing over ---------- */
-  function start(){on=true;idle=null;shot=up=null;fly=null;pt=0;begin();show();}
-  function stop(wait){if(on){on=false;shot=up=from=null;fade=0;}idle=wait?60:null;show();} // after a touch it takes over again once left alone for a minute; after a chosen view it waits to be asked
+  function start(to){drop();on=true;idle=null;shot=null;fly=null;pt=0;begin(to);show();}
+  function stop(wait){if(on){drop();on=false;shot=from=null;fade=0;}idle=wait?60:null;show();} // after a touch it takes over again once left alone for a minute; after a chosen view it waits to be asked
   const flyRaw=window.flyTo,fitRaw=window.fit;
   window.flyTo=(...a)=>{stop(false);flyRaw(...a);};window.fit=()=>{if(!mine)stop(false);fitRaw();};
   const touch=()=>{if(on||idle!==null)stop(true);};
@@ -131,12 +136,13 @@ export function makeDirector({TAN,GY,heights,roadPos}){
   document.getElementById('mvlist').addEventListener('click',()=>stop(false),true);
 
   /* ---------- the control ---------- */
-  const bar=document.getElementById('autoCam'),bt=bar.querySelector('.go'),nx=bar.querySelector('.nx'),tx=bar.querySelector('.tx'),ln=bar.querySelector('i');
+  const bar=document.getElementById('autoCam'),bt=bar.querySelector('.go'),nx=bar.querySelector('.nx'),pv=bar.querySelector('.pv'),tx=bar.querySelector('.tx'),ln=bar.querySelector('i');
   const PAUSE='<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>',PLAY='<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>';
-  function show(){bt.innerHTML=on?PAUSE:PLAY;bt.setAttribute('aria-label',on?'Pause auto camera':'Start auto camera');bt.title=bt.getAttribute('aria-label');nx.hidden=!on;bar.classList.toggle('on',on);
+  function show(){bt.innerHTML=on?PAUSE:PLAY;bt.setAttribute('aria-label',on?'Pause auto camera':'Start auto camera');bt.title=bt.getAttribute('aria-label');bar.classList.toggle('on',on);
     const a=on&&shot?shot.note:'Auto camera',b=on&&shot?shot.name:idle!==null?'Paused, resumes in a minute':'Off';tx.innerHTML='<small></small><b></b>';tx.firstChild.textContent=a;tx.lastChild.textContent=b;if(!on)ln.style.transform='scaleX(0)';}
   bt.onclick=()=>{if(on){stop(false);store('freoportAuto','0');}else{store('freoportAuto','1');start();}};
-  nx.onclick=()=>{if(on)begin();};
+  // previous and next also work while paused: they start the camera from that view
+  nx.onclick=()=>{if(on)begin();else start();};pv.onclick=()=>{const s=back();if(on)begin(s);else start(s);};
   const eb=document.getElementById('everyBtns');if(eb)[10,15,30].forEach(n=>{const b=document.createElement('button');b.textContent=n+' s';b.className=n===every?'on':'';b.setAttribute('aria-pressed',n===every);b.onclick=()=>{every=n;store('freoportEvery',n);[...eb.children].forEach(c=>{c.className=c===b?'on':'';c.setAttribute('aria-pressed',c===b);});};eb.appendChild(b);});
   show();
 
@@ -148,7 +154,7 @@ export function makeDirector({TAN,GY,heights,roadPos}){
       if(!on){if(cam.hk){cam.hk*=Math.exp(-dt/.35);if(cam.hk<.004)cam.hk=0;}
         if(idle!==null&&!ptrs.size&&(idle-=dt)<=0)start();return;}
       if(!shot)begin();t+=dt;if(t>=every)begin();
-      const l=every-t;if(l<.35&&!up)up=plan();apply(dt);
+      const l=every-t;if(l<.35&&!up)up=ahead();apply(dt);
       fade=up&&isCut(up)?Math.max(fade,1-Math.max(0,l)/.35):Math.max(0,fade-dt/.45);
       if((pt+=dt)>.2){pt=0;ln.style.transform='scaleX('+(t/every).toFixed(3)+')';}}};
 }

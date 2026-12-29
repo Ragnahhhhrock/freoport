@@ -1,0 +1,99 @@
+/* Code Flags theme (preview: add ?theme=flags to the home page). Signal flags carry their real meanings; the time of day sets the panel colours.
+   Restyles the shared interface through the --fp-* tokens, then adds the hoist, the lists and the ship strip built in flags.js. */
+html.flags{--paper:#fff;--ink:#0A0A0A;--soft:#E9ECF1;--rule:#C9CDD3;--quiet:#4A505A;--pick:#FFC81F;--act:#0A0A0A;--act-ink:#fff;color-scheme:light}
+html.flags[data-tod=dawn]{--paper:#FFE6D8;--ink:#1E1233;--soft:#F8CFBC;--rule:#DDAE99;--quiet:#5C4256;--act:#1E1233;--act-ink:#FFE6D8}
+html.flags[data-tod=dusk]{--paper:#43274F;--ink:#FFF1E8;--soft:#5D3B69;--rule:#7E5A89;--quiet:#E3C6D6;--act:#FFF1E8;--act-ink:#2C1638;color-scheme:dark}
+html.flags[data-tod=night]{--paper:#0B1838;--ink:#fff;--soft:#1B2C58;--rule:#3A4D80;--quiet:#B8C6E8;--act:#fff;--act-ink:#0B1838;color-scheme:dark}
+html.flags{--fp-bg:var(--act-ink);--fp-panel:var(--paper);--fp-panel-hi:var(--soft);--fp-line:var(--rule);--fp-ink:var(--ink);--fp-ink-strong:var(--ink);--fp-muted:var(--quiet);--fp-phosphor:var(--ink);--fp-cyan:var(--ink);--fp-amber:var(--pick);--fp-radius:0px;--fp-shadow:none;
+  --fp-font:Archivo,'Arial Black',Arial,sans-serif;--fp-mono:Archivo,Arial,sans-serif}
+.flags body{font-family:var(--fp-font)}
+.flags #menuBtn,.flags #topnav,.flags #sel{display:none!important}
+.flags #load3d{background:#fff;color:#0A0A0A;font:800 20px Archivo,Arial,sans-serif}.flags #load3d a{color:#0A3A9C}
+.flags :focus-visible{outline:3px solid #FFC81F;outline-offset:2px}
+.flags svg.fl{display:block;flex:none}
+.flags #fx *{box-sizing:border-box}
+.flags #fx a,.flags #fx button{color:inherit;text-decoration:none;font-family:inherit;cursor:pointer}
+/* wordmark hoist */
+#fxW{position:fixed;left:24px;top:24px;z-index:6;margin:0;padding:12px 12px 9px;background:var(--paper);color:var(--ink);display:grid;grid-template-columns:repeat(8,44px);gap:6px;font:900 15px/1 var(--fp-font);font-stretch:125%;text-align:center;transition:background .8s,color .8s}
+#fxW span{display:flex;flex-direction:column;gap:7px}
+/* flag menu */
+#fxN{position:fixed;left:24px;top:132px;z-index:22;width:212px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;transition:background .8s,color .8s}
+.flags #fxN>*{display:flex;align-items:center;gap:12px;margin:0;width:100%;height:50px;padding:0 12px 0 5px;border:0;background:none;font-size:16px;font-weight:700;text-align:left;touch-action:manipulation}
+.flags #fxN>*:hover{background:var(--soft)}
+.flags #fxN>[aria-expanded=true],.flags #fxN>[aria-pressed=true]{background:var(--pick);color:#0A0A0A}
+/* a hair under solid: some browsers leave part of the map unpainted when an opaque panel covers it */
+#fxW,#fxN,#fxL,#fxS,.flags #main,.flags #tod{opacity:.998}
+/* lists and the full menu share one place */
+#fxL,.flags #main{position:fixed;left:244px;top:132px;z-index:21;width:340px;max-height:calc(100% - 160px);overflow:auto;background:var(--paper);color:var(--ink);border:0;padding:16px 18px;font:14px/1.45 var(--fp-font);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transition:background .8s,color .8s}
+.flags body.strip #fxL,.flags body.strip #main{max-height:calc(100% - 330px)}
+#fxL[hidden]{display:none}
+#fxL h2{margin:0 0 8px;font-size:22px;font-weight:900;font-stretch:125%;line-height:1.1}
+#fxL h3{margin:16px 0 4px;font-size:15px;font-weight:800}
+.flags #fxL .it{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 0;border:0;border-top:1px solid var(--rule);background:none;text-align:left;font-size:15px}
+.flags #fxL .it:hover b{text-decoration:underline}
+#fxL .it b{display:block;font-size:17px;font-weight:800}
+#fxL .it time{width:66px;font-size:20px;font-weight:900;font-stretch:115%;font-variant-numeric:tabular-nums}
+#fxL p{margin:10px 0 0;font-size:13px;color:var(--quiet)}
+.flags .card h1,.flags .card h2{font-weight:900;font-stretch:125%;color:var(--ink)}.flags #main h1{font-size:20px}
+.flags .card .tag,.flags #main .tag{background:var(--pick);color:#0A0A0A}
+.flags .btns button{background:var(--soft);color:var(--ink);border:0;font-weight:700;min-height:34px}
+.flags .btns button:hover{background:var(--rule);color:var(--ink)}
+.flags .btns button.on{background:var(--pick);color:#0A0A0A}
+.flags .fr b,.flags .row b,.flags .mv b{font-weight:800;font-family:inherit}
+/* clock, wind, auto camera, map buttons */
+.flags #tod{right:24px;top:24px;height:58px;border:0;padding-left:16px;gap:10px;transition:background .8s,color .8s}
+.flags #tod>svg{color:var(--ink);stroke:none}.flags #tod>svg:first-child{stroke:currentColor}.flags #tod>svg:first-child circle{fill:currentColor}.flags #tod>svg:nth-of-type(2){fill:currentColor}
+.flags #todNow{width:104px;font:900 25px/1 var(--fp-font);font-stretch:118%;border-left-color:var(--rule)}
+.flags #todNow small{font:600 12px/1.5 var(--fp-font);color:var(--quiet)}
+.flags #todSlider::-webkit-slider-thumb{background:var(--ink);border-color:var(--paper)}.flags #todSlider::-moz-range-thumb{background:var(--ink);border-color:var(--paper)}
+#fxA{position:fixed;right:24px;top:82px;z-index:5;height:44px;padding:0 16px;display:flex;align-items:center;gap:10px;background:#FFC81F;color:#0A0A0A;font:600 14px/1 var(--fp-font)}
+#fxA b{font-size:19px;font-weight:900;font-stretch:120%}
+.flags #autoCam{right:24px;top:134px;height:50px;width:340px;border:0}.flags #autoCam button{width:46px}.flags #autoCam .go{background:var(--act);color:var(--act-ink)}.flags #autoCam .go:hover{background:var(--pick);color:#0A0A0A}.flags #autoCam b{font-size:14px;font-weight:800}.flags #autoCam small{font-size:12px}
+.flags #autoCam.on{background:var(--paper)}.flags #autoCam i{background:var(--pick);height:4px}
+.flags #ctl{right:24px;bottom:44px;grid-template-columns:42px 42px;gap:2px}
+.flags #ctl button{height:42px;background:var(--paper);color:var(--ink);border:0;font-weight:800}
+.flags #ctl button:hover{background:var(--soft);color:var(--ink)}.flags #ctl button.on{background:var(--pick);color:#0A0A0A}
+.flags #hint{right:24px;bottom:228px}
+.flags #coffeeBtn{background:var(--paper);color:var(--ink);border:0;font-weight:700;height:42px;bottom:44px}
+.flags #coffeeBtn b{background:var(--pick);color:#0A0A0A}
+.flags #foot{left:24px}.flags #foot a{color:#fff}
+/* ship strip */
+#fxS{position:fixed;left:0;right:0;bottom:0;z-index:24;background:var(--paper);color:var(--ink);padding:20px 24px 18px;font:15px/1.35 var(--fp-font);transition:background .8s,color .8s}
+#fxS[hidden]{display:none}
+#fxS .hd{display:flex;align-items:center;justify-content:space-between;gap:24px}
+#fxS h2{margin:0;font-size:clamp(34px,4.4vw,62px);font-weight:900;font-stretch:125%;line-height:.98;letter-spacing:-.02em}
+#fxS .go{display:flex;gap:10px;flex:none}
+.flags #fxS .go button{display:flex;align-items:center;gap:14px;height:52px;padding:0 20px 0 0;border:0;font-size:16px;font-weight:800;background:var(--soft);color:var(--ink)}
+.flags #fxS .go .f{background:var(--act);color:var(--act-ink)}
+.flags #fxS .go .f[aria-pressed=true]{background:var(--pick);color:#0A0A0A}
+#fxS dl{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 44px}
+#fxS dt{font-size:13px;color:var(--quiet)}#fxS dd{margin:1px 0 0;font-size:17px;font-weight:800}
+#fxS p{margin:10px 0 0;font-size:13px;color:var(--quiet)}
+.flags body.strip #ctl{bottom:calc(var(--strip) + 14px)}.flags body.strip #coffeeBtn,.flags body.strip #hint,.flags body.strip #foot{display:none}
+/* the flag that follows the chosen ship */
+#fxP{position:fixed;left:0;top:0;z-index:2;pointer-events:none;color:var(--ink)}
+#fxP i{position:absolute;left:0;bottom:0;width:4px;height:84px;background:var(--paper)}
+#fxP b{position:absolute;left:0;bottom:84px;display:flex;align-items:center;gap:12px;padding-right:14px;background:var(--paper);font:800 15px var(--fp-font);font-stretch:112%;white-space:nowrap}
+@media (max-width:1100px){.flags #p30{bottom:96px;left:24px}.flags body.strip #p30{display:none}}
+@media (max-height:640px) and (min-width:601px){.flags #fxN>*{height:42px}}
+/* phones: hoist on top, flags as tabs along the bottom, everything else a sheet */
+@media (max-width:600px){
+#fxW{left:0;right:0;top:0;justify-content:center;grid-template-columns:repeat(8,34px);gap:6px;padding:calc(10px + env(safe-area-inset-top)) 10px 8px;font-size:12px}#fxW svg{width:34px;height:34px}#fxW span{gap:5px}
+.flags #tod{left:0;right:0;top:calc(69px + env(safe-area-inset-top));height:53px;padding-left:14px;border-top:1px solid var(--rule)}.flags #todNow{font-size:22px;width:104px}
+#fxA{right:0;top:calc(122px + env(safe-area-inset-top));height:34px;padding:0 12px;font-size:13px}#fxA b{font-size:15px}
+.flags #autoCam{left:auto;right:0;top:calc(156px + env(safe-area-inset-top));width:284px;height:48px}.flags body.list #p30,.flags body.list #coffeeBtn,.flags body.menu-open #p30,.flags body.menu-open #coffeeBtn{display:none}
+#fxN{left:0;right:0;top:auto;bottom:0;width:auto;flex-direction:row;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--rule);z-index:26}
+.flags #fxN>*{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:5px;height:66px;padding:0;font-size:12px;text-align:center}.flags #fxN>.nb{display:none}#fxN svg{width:30px;height:30px}
+#fxN .lg{display:none}#fxN .sh{display:inline}
+#fxL,.flags #main{left:0;right:0;top:auto;bottom:calc(67px + env(safe-area-inset-bottom));width:auto;max-height:56%;padding:18px 18px 20px;z-index:25;font-size:15px}
+.flags body.strip #fxL,.flags body.strip #main{max-height:56%}
+.flags #menuClose{background:var(--soft);color:var(--ink);border:0}
+.flags body.menu-open #scrim{z-index:23}
+#fxS{bottom:calc(67px + env(safe-area-inset-bottom));padding:16px 18px;z-index:24}
+#fxS .hd{flex-direction:column;align-items:stretch;gap:12px}#fxS h2{font-size:30px}.flags #fxS .go .f{flex:1}#fxS dl{gap:6px 22px;margin-top:12px}#fxS dd{font-size:15px}#fxS p{display:none}
+.flags #coffeeBtn{bottom:calc(114px + env(safe-area-inset-bottom));left:10px}.flags #p30{bottom:calc(166px + env(safe-area-inset-bottom));left:10px}
+.flags body #ctl{right:10px;bottom:calc(114px + env(safe-area-inset-bottom));gap:2px}.flags body.strip #ctl{display:none}
+.flags body #hint{display:none}.flags #foot{bottom:calc(70px + env(safe-area-inset-bottom));left:10px;font-size:9.5px;line-height:1.2}
+}
+@media (min-width:601px){#fxN .sh{display:none}}
+@media (prefers-reduced-motion:reduce){#fxW,#fxN,#fxL,#fxS,.flags #main,.flags #tod{transition:none}}
