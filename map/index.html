@@ -323,6 +323,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script src="/riders.js?v=1"></script>
 <script src="/cyclists.js?v=1"></script>
 <script src="/beach.js?v=2"></script>
+<script src="/drone.js?v=1"></script>
 <script src="/transport.js?v=2"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('main'),sc=document.getElementById('scrim'),x=document.getElementById('menuClose'),k='freoportMenu',mq=matchMedia('(max-width:600px)'),open;
@@ -2024,7 +2025,7 @@ function updateBoats(dt){
     if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},1)){b.v=0;return;}
     b.s=(b.s+b.v*dt)%b.loop.len;b.x=q.x;b.y=q.y;b.a=q.a;});
 }
-function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);WILD.update(dt);BEACH.update(dt);} // small steps, so nothing jumps past anything at 8x
+function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);WILD.update(dt);BEACH.update(dt);DRONE.update(dt);} // small steps, so nothing jumps past anything at 8x
 let fLast=0;
 function step(dt){
   simT+=dt;trainStep();{const f=ferryNow();if(Math.abs(f-fLast-dt*1e3)>4e3){settle();clearXings();}fLast=f;}
@@ -2694,7 +2695,7 @@ function draw(t){
   ships.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.4,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
   anchored.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.8,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
   boats.forEach(b=>add(2,depth(b.x,b.y),rock(b,3.4,()=>withFrame(b.x,b.y,b.a,()=>drawBoat(b)))));
-  CRAFT.forEach(c=>add(2,depth(c.x,c.y),()=>drawCraft(c)));
+  CRAFT.forEach(c=>add(2,depth(c.x,c.y),()=>drawCraft(c)));if(DRONE.o.here)add(2,depth(DRONE.o.x,DRONE.o.y),drawDrone);
   tugs.forEach(tg=>add(2,tugDepth(tg),rock(tg,3.4,()=>drawTugR(tg))));
   cranes.forEach(c=>add(2,Math.max(depth(c.cx,QN+8),c.b.ship?depth(c.b.ship.x,c.b.ship.y)+1:-1e9),()=>drawCrane(c)));
   cranes.forEach(c=>{if(c.pad)add(1,depth(c.cx,PADY),()=>box(c.cx-6.2,PADY-2.7,12.4,5.4,5.2,c.pad.c,c.pad.c,false));});
@@ -2720,7 +2721,7 @@ function draw(t){
     const al=.2*env.cloud*(.35+.65*env.dirS)*env.day;
     if(al>.01)cloudBlobs.forEach(c=>{const q=P(c.x,c.y,0),r=c.r*cam.z*1.22;ctx.save();ctx.translate(q[0],q[1]);ctx.scale(1,VW.sp);const g=ctx.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba(0,0,0,'+al.toFixed(3)+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(-r,-r,2*r,2*r);ctx.restore();});
   }
-  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);labelStops();AIR.forEach(labelAir);CRAFT.forEach(labelCraft);labelWild();
+  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);labelStops();AIR.forEach(labelAir);CRAFT.forEach(labelCraft);labelDrone();labelWild();
   if(cam.z>.45)pTrains().forEach(q=>labelTrain(q));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',1560,-790,0],['BATHERS BEACH',-625,655,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
@@ -2918,7 +2919,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script src="/landmarks.js"></script>
-<script src="/sound.js?v=4"></script>
+<script src="/sound.js?v=5"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');

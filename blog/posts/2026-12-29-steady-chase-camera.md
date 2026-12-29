@@ -1,7 +1,7 @@
 ---
 title: Smoother camera when following trains, buses and trucks
 date: 2026-12-29
-time: 19:24
+time: 19:27
 type: fix
 category: Interface
 summary: The chase camera juddered when it followed a train, bus or truck. It now glides along with them.
