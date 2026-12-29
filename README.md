@@ -135,3 +135,10 @@ No two moving things may overlap, in either view.
 - Each route has its own height, at least 25 m from any other, and carries one aircraft at a time, so none can meet. Keep to that when adding a route to `R`.
 - Published: heliport position (YFTL, [helis.com](https://www.helis.com/database/gps/YFTL/)), patrol season and area ([SLSWA](https://www.mybeach.com.au/?p=602)), hours 06:30 to 17:00 ([2012 notice](https://www.helihub.com/?p=46501)), Jandakot tracks ([Airservices](https://aircraftnoise.airservicesaustralia.com/2023/03/21/jandakot-airport-flight-path/)), coastal lane and the 1,500 ft limit ([CASA](https://www.casa.gov.au/node/187230), [CASA](https://www.casa.gov.au/node/187116)).
 - Estimated: exact tracks, heights below the limit, frequency (far more patrols than in reality), aircraft types and colours. The current lifesaver helicopter type and livery were not confirmed.
+
+## Sea preview (`/sea-preview/`)
+
+- A trial of a moving sea, not linked or indexed. The home page keeps its flat sea. `tools/3d/build.js` generates the page, which sets `FREO_SEA` so `3d/r3d.js` loads `3d/ocean.js` (waves) and `3d/sea-panel.js` (live reading and buttons).
+- Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads, checked every 10 minutes. It is a forecast model, not the Cottesloe or Rottnest wave buoy.
+- Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves.
+- Estimated: seabed depth, sheltering, surf, foam and the beach slope.
