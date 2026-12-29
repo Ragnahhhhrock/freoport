@@ -1,5 +1,6 @@
 # Freoport rules
 
+- The home page `index.html` is generated. Edit `map/index.html` or `3d/*.js`, then run `node tools/3d/build.js`.
 - Push every update to this repo (`main`), committing automatically.
 - **Blog rule:** every feature added or bug fixed gets a blog post, published in the same commit as the change.
   1. Add `blog/posts/YYYY-MM-DD-slug.md` with front matter `title`, `date`, `type` (`feature` | `fix` | `update`), `category` (one of the `CATS` in `tools/build-blog.js`: Scenery, Sea, Port Operations, Roads & Traffic, Interface, Changelog; a new category needs a colour added to `CATS`) and `summary`, then a short body (paragraphs, `## headings`, `- ` lists). Add `image:` (a `/blog/img/...` path) to front matter for the social preview.

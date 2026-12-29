@@ -10,8 +10,11 @@ import {makeVessels} from './vessels.js';
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=t=>{const e=document.getElementById('load3d');if(e)e.firstElementChild.textContent=t;};
 
+// browsers without WebGL 2 get the original map view instead
+const has3D=()=>{try{return!!document.createElement('canvas').getContext('webgl2');}catch(e){return false;}};
 async function boot(){
-  const [jr,br]=await Promise.all([fetch('data/harbour.json'),fetch('data/landmarks.bin')]);
+  if(!has3D()){location.replace('/map/');return new Promise(()=>{});}
+  const [jr,br]=await Promise.all([fetch(new URL('data/harbour.json?v=2',import.meta.url)),fetch(new URL('data/landmarks.bin?v=2',import.meta.url))]);
   if(!jr.ok||!br.ok)throw new Error('The harbour data did not load');
   const rec=await jr.json(),bin=await br.arrayBuffer(),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   say('Building the port');await new Promise(r=>setTimeout(r,20));
@@ -190,4 +193,4 @@ async function boot(){
   syncYard();updView();
   const l=document.getElementById('load3d');if(l)l.remove();
 }
-boot().catch(e=>{console.error(e);const l=document.getElementById('load3d');if(l)l.innerHTML='<span>The 3D view could not start in this browser. <a href="/">Open the standard model</a> instead.</span>';});
+boot().catch(e=>{console.error(e);const l=document.getElementById('load3d');if(l)l.innerHTML='<span>The 3D view could not start in this browser. <a href="/map/">Open the map view</a> instead.</span>';});

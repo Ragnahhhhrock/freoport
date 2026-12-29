@@ -41,7 +41,8 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 
 `landmarks.js` also holds Marcus Canning's Rainbow sculpture on Beach Reserve: nine painted containers in an arch, 19 m by 9 m (published size). Its position is from Wikidata coordinates fitted to the map grid; the layout and colour order are estimated.
 
-## 3D version (`/3d/`)
-- `3d/index.html` is generated from `index.html` by `node tools/3d/build.js`. Run it after changing `index.html`.
+## 3D home page (`/`) and map view (`/map/`)
+- The home page `index.html` is the 3D version. It is generated from `map/index.html` by `node tools/3d/build.js`; edit `map/index.html`, then run it.
+- `/map/` is the original canvas map view. Browsers without WebGL 2 are sent there from the home page. `/3d/` redirects to `/`.
 - `3d/r3d.js` (renderer), `structures.js` (land, buildings, landmarks, bridges), `vessels.js` (ships, tugs, cranes, vehicles) and `kit.js` (materials and helpers) are edited by hand. three.js is vendored in `3d/vendor/`.
 - `3d/data/` is baked by `tools/3d/bake.py` and `tools/3d/prep.py` from the live model's geometry.

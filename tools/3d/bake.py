@@ -14,7 +14,7 @@ with sync_playwright() as p:
         s("return{items,dyn,labels,L3};","return{items,dyn,labels,L3,TREES,WH,jumps,drawOne:draw};")
         r.fulfill(body=t,content_type='text/javascript')
     g.route('**/landmarks.js*',lm)
-    g.goto('http://localhost:8123/index.html',wait_until='domcontentloaded');g.wait_for_timeout(2500)
+    g.goto('http://localhost:8123/map/index.html',wait_until='domcontentloaded');g.wait_for_timeout(2500)
     out=g.evaluate(r"""()=>{
       const w=(x,y,z)=>{if(XF){const dx=x-XF.ox,dy=y-XF.oy;x=XF.ox+dx*XF.c-dy*XF.s;y=XF.oy+dx*XF.s+dy*XF.c;}return[+x.toFixed(3),+y.toFixed(3),+(z||0).toFixed(3)];};
       let cur=null;const hx=c=>{try{const a=hex(c);const m=/rgba\(.*,([\d.]+)\)/.exec(c);if(m&&+m[1]<.6)return null;return'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');}catch(e){return null;}};
