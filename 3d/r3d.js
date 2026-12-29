@@ -6,11 +6,11 @@ import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeKit} from './kit.js?v=2';
 import {makeStructures,setLandmarks} from './structures.js?v=9';
 import {makeVessels} from './vessels.js?v=9';
-import {makeRailway} from './railway.js?v=6';
+import {makeRailway} from './railway.js?v=7';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=1';
 import {makeDirector} from './director.js?v=8';
-import {makePeople} from './people.js?v=1';
+import {makePeople} from './people.js?v=2';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=t=>{const e=document.getElementById('load3d');if(e)e.firstElementChild.textContent=t;};
@@ -84,7 +84,7 @@ async function boot(){
   const TK={};for(const[k,n]of Object.entries({euro:70,euroBar:60,cabover:30,bonnet:50,skel:90,flat:40,side:40,sideUp:20,dog:40,curtain:40,tipSemi:30,rCurtain:60,rTipper:50,rBin:30,rCrane:30,sedan:600,hatch:300,suv:420,uteR:140,uteT:110,van:120}))TK[k]=pool(G[k],K.paint,n);const tk=Object.values(TK),pCar=TK.sedan;
   const pSign=pool(new THREE.PlaneGeometry(1.5,.3).rotateY(Math.PI/2),new THREE.MeshStandardMaterial({roughness:.6,map:tex(320,64,g=>{g.fillStyle='#f6c21c';g.fillRect(0,0,320,64);g.strokeStyle=g.fillStyle='#17191b';g.lineWidth=5;g.strokeRect(4,4,312,56);g.font='700 44px Arial,Helvetica,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('ROAD TRAIN',160,35,290);})}),80);
   const pB1=pool(G.busOpt,vc,70),pB2=pool(G.busGas,vc,30),pBF=pool(G.busArtF,vc,40),pBR=pool(G.busArtR,vc,40),pStr=pool(G.straddle,vc,16),pUte=pool(G.ute,vc,6),pLoc=pool(G.loco,vc,3),pWag=pool(G.wagon,vc,40),pBoat=pool(G.launch,vc,12);
-  const pRail={};for(const c in rly.cars)pRail[c]=[pool(rly.cars[c].k,railM,10),pool(rly.cars[c].g,railG,10)];const rails=Object.values(pRail).flat();
+  const pRail={};for(const c in rly.cars)pRail[c]=[pool(rly.cars[c].k,railM,10),pool(rly.cars[c].g,railG,10)];const pWay=pool(rly.door.way,railM,60),pLeaf=pool(rly.door.leaf,railM,120),rails=[...Object.values(pRail).flat(),pWay,pLeaf];
   {const C=['#e9ecee','#c9ced2','#2d3338','#8b1f22','#28497a','#dfe2e4','#7d8488','#f0f1f1'],L=one('newcars').v.filter(([x,z])=>!inWorks(x,z)).map(([x,z],i)=>({x,y:GY+.12,z,a:Math.PI/2,c:C[Math.floor(rnd()*rnd()*8)]})).concat(xSlots.filter(s=>s.car).map(s=>({x:s.x+4,y:GY+.12,z:s.y+2,a:0,c:pick(C)})));if(L.length)scene.add(inst(G.sedan,K.paint,L));}
   const loose=K.boxes(340);loose.castShadow=true;for(let i=0;i<340;i++)loose.setMatrixAt(i,Z0);scene.add(loose);let ln=0;
   const putBox=(x,y,z,a,c,L=12.19,rz=0)=>{if(ln>=340)return;O.position.set(x,y,z);O.rotation.set(0,-a,rz,'YZX');O.scale.set(L,2.59,2.44);O.updateMatrix();loose.setMatrixAt(ln,O.matrix);K.boxStyle(loose,ln,null,c||'#9a4a32');ln++;};
@@ -200,6 +200,7 @@ async function boot(){
     if(train&&FREIGHT)for(let i=0;i<train.n;i++){const s=train.x-i*19.5;if(s<0||s>FREIGHT.len)continue;const q=routeAt(FREIGHT,s),y=GY+.75;if(i===0){pLoc.put(q.x,y,q.y,q.a);dyn(q.x+Math.cos(q.a)*10,y+3,q.y+Math.sin(q.a)*10,7,'white',1);}else{pWag.put(q.x,y,q.y,q.a);const w=train.cars[i];if(w){const c=Math.cos(q.a),n=Math.sin(q.a);putBox(q.x+c*4.4,y+2.45,q.y+n*4.4,q.a,w[0],8);putBox(q.x-c*4.4,y+2.45,q.y-n*4.4,q.a,w[1],8);}}}
     pTrains().forEach(q=>{const n=q.cars.length;q.cars.forEach(c=>{const[b,flip]=rly.shape(q.f[0],c.i,c.n),a=flip?c.a+Math.PI:c.a,y=rly.RY+c.h;for(const p of pRail[b])p.put(c.x,y,c.y,a,null,1,1,1,flip?-c.p:c.p);
       const lead=q.dir==='out'?0:c.n-1,tail=q.dir==='out'?c.n-1:0,ex=c.i===0?1:-1;if(c.i===lead||c.i===tail){const h=c.i===lead,A=c.a+(ex<0?Math.PI:0),cs=Math.cos(A),sn=Math.sin(A);for(const s of[-1,1])dyn(c.x+cs*12.05-sn*s*.95,y+1.35,c.y+sn*12.05+cs*s*.95,h?3.4:1.8,h?'white':'red',h?.9:.7);}});});
+    RIDERS.doors(trMs).forEach(d=>{const a=d.s>0?d.a:d.a+Math.PI,c=Math.cos(a),n=Math.sin(a),y=rly.RY;pWay.put(d.x,y,d.y,a,null,Math.max(.05,d.q));for(const e of[-1,1]){const u=e*(.375+.765*d.q);pLeaf.put(d.x+c*u,y,d.y+n*u,a);}});ppl.riders(trMs,camera);
     rly.crossing(TRAINS.crossing(trMs),dt,t,dyn);air.sync(t,dt,dyn);
     ppl.draw(dt,camera,Math.hypot(camera.position.x+20,camera.position.y,camera.position.z-960));
     boats.forEach(b=>{const a=b.a;pBoat.put(b.x,heave(b.x,b.y,1),b.y,a,b.pilot?'#f2b632':'#ffffff',b.len/13,b.len/13,b.len/13);dyn(b.x,5,b.y,4,'white',.7);});

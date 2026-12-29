@@ -80,6 +80,7 @@ Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA
 
 - `trains.js` holds the timetable, track paths, rail heights and train positions for both views. Times are from the Transperth Fremantle Line timetable effective 1 November 2026. Positions are worked out from the clock, not from a live feed.
 - When Transperth issues a new timetable, update `TT` in `trains.js`. Public holidays are listed in `HOL` to the end of 2027 and need extending after that.
+- `riders.js` works out the passengers at Fremantle and North Fremantle from the timetable: who gets off, who waits, who boards, and when doors open. The same train always has the same people. Totals are scaled to 2013-14 station figures; the hourly pattern (`N`) is an estimate. Drawn by `riders` in `3d/people.js`.
 - `3d/railway.js` holds the A-series and B-series cars, platforms, ramps, wiring and the level crossing.
 - `tools/3d/rail-ramps.py` cuts ground-level track out of `3d/data/harbour.json` under the ramps. Run it after `prep.py`.
 - Estimated: train type and length per trip, gradients, and empty trains at the start and end of the day.
