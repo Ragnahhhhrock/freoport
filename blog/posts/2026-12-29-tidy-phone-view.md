@@ -1,7 +1,7 @@
 ---
 title: A clearer view of the port on phones
 date: 2026-12-29
-time: 17:33
+time: 17:36
 type: update
 category: Interface
 summary: On a phone the controls now start hidden, so the port fills the screen. Tap Controls to bring them back.
