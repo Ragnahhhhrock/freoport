@@ -965,3 +965,10 @@ Estimated, because no clear photograph was found: walls and colours of the surf 
 
 - Screenshots supplied by the site owner (29 Dec 2026), viewed only, not stored: three Google Maps aerial views (imagery credited to Airbus, Maxar and Vexcel), Google Street View of the canopies and café, and visitor photos of the café and price sign
 - Canopy, café and lot outlines: OpenStreetMap
+
+## Port security fence (3d/fences.js)
+
+- [Fremantle Terminal Victoria Quay from behind security fence.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Terminal_Victoria_Quay_from_behind_security_fence.jpg), JarrahTree, CC BY 2.5 au: steel palisade
+- [Freightliner Argosy, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Argosy,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0: chainmesh, top rail and barbed wire behind the truck
+- [DAF CF, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:DAF_CF,_North_Fremantle,_2020_%2801%29.jpg) and [Freightliner Coronado, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Coronado,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0: posts and wire along Port Beach Road
+- Boundaries and Victoria Quay fence lines: OpenStreetMap
