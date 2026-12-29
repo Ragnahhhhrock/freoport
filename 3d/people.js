@@ -67,7 +67,7 @@ export function makePeople({THREE,K,GY,scene,small}){
     finally{Math.random=R;}
     st.m.count=n;st.dirty(true);}
   let shown=true;
-  return{meshes:[go.m,st.m,tr.m,ball],height:Y,riders,
+  return{meshes:[go.m,st.m,tr.m,ball],height:Y,riders,crowd,
     draw(dt,cam,far){const vis=far<1700;if(vis!==shown){shown=vis;go.m.visible=st.m.visible=vis;}if(!vis){ball.visible=false;return;}
       const put=(p,x,z,y,a,k,mv)=>{if(!slot(p))return;p.ph=(p.ph+mv*dt*4.1/p.k)%6.28318;go.pose(p.slot,x,y,z,a,p.k*k,p.ph,Math.min(.85,mv*.36));};
       for(const g of V.L){const k=g.g*(2-g.g);for(let i=0;i<g.mem.length;i++){const q=V.member(g,i);put(g.mem[i],q[0],q[1],Y+(g.L&&g.L.i===1&&g.L.l.road?.06:0),q[2],k,g.mv);}}

@@ -15,7 +15,7 @@ const LANDMARKS=[
   ['Norfolk pines and Ferris wheel',-430,935,14,85,10],['Rainbow containers',1703,669,4,40,12],
   ['North Mole Lighthouse',-1280,-845,9,50,7],['South Mole Lighthouse',-972,-145,9,50,7],
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
-  ['Fishing Boat Harbour',-520,985,4,210,14],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
+  ['Fishing Boat Harbour',-520,985,4,210,14],['Harbour railway, Esplanade crossing',-448,957,2,46,16],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
   ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['Northport ferry terminal',-850,-572,4,120,13],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12]];
 
@@ -29,7 +29,7 @@ const ROUTES=[
 
 // preset views: id, button, x, y, height looked at, size to fit in the view (m), camera yaw and pitch (degrees), then size and pitch for tall phone screens if they need their own. The harbour view fits the whole port; the ship, captain's, tug, pilot boat and dockside and crane views are worked out live, and the museum view keeps circling.
 export const PRESETS=[['harbour','Harbour',430,120,6,0,-12.6,27],['ship','Follow ship'],['bridge',"Captain's view"],['tug','Tug orbit'],['tugdeck','Aboard the tug'],['pilot','Pilot boat orbit'],['pilotdeck','Aboard the pilot boat'],['dock','Dockside'],['crane','Crane operator'],['entrance','Harbour entrance',-1044,-351,8,330,13,5,560,9],['terminal','Container terminal',600,-95,14,255,-43,17],
-  ['quay','Victoria Quay',-120,335,8,250,157,11],['museum','Maritime Museum']];
+  ['rail','Harbour railway',-455,950,2,62,-125,17],['quay','Victoria Quay',-120,335,8,250,157,11],['museum','Maritime Museum']];
 
 export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ}){
   const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
