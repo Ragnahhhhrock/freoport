@@ -1,4 +1,5 @@
 /* Draws the beachgoers from beach.js, their towels and umbrellas, and the slope of sand that runs down into the water at Port Beach (to Leighton) and Bathers Beach. */
+// at: height of the moving sea at a point, on the /sea-preview/ page only
 export function makeBeach({THREE,K,GY,scene,small}){
   const{inst,M}=K,B=BEACH,V3=THREE.Vector3,Y=GY+.08,FRAC=small?.6:1;
 
@@ -43,8 +44,9 @@ export function makeBeach({THREE,K,GY,scene,small}){
     list.forEach((o,i)=>{for(const[a,c]of[['cS',o.sk],['cP',o.sw],['cU',o.top],['cH',o.hr]]){col.set(c);A[a].setXYZ(i,col.r,col.g,col.b);}});
     const m=new THREE.InstancedMesh(g,mat,n);m.frustumCulled=false;m.castShadow=!small;m.receiveShadow=true;group.add(m);return{k,list,m,A,live:k==='swim'||k==='tread'||k==='stand'};});
   const lift={back:.05,prone:.05,sit:.04,hug:.04,stand:0};
-  function place(S){S.list.forEach((o,i)=>{if(!B.on(o,FRAC)){S.m.setMatrixAt(i,Z);return;}const t=B.t+o.ph,wet=o.kind==='swim'||o.kind==='tread';
-      O.position.set(o.x,wet?o.z+.05*Math.sin(t*1.7):o.kind==='wade'?o.z:Y+lift[o.kind],o.y);O.rotation.set(o.kind==='swim'?.22*Math.sin(t*2.6):0,-o.a,0,'YXZ');O.scale.setScalar(o.k);O.updateMatrix();S.m.setMatrixAt(i,O.matrix);if(o.kind==='swim')S.A.st.setX(i,(t*2.6)%6.28318);});
+  function place(S,at){S.list.forEach((o,i)=>{if(!B.on(o,FRAC)){S.m.setMatrixAt(i,Z);return;}const t=B.t+o.ph,wet=o.kind==='swim'||o.kind==='tread';
+      const f=at&&o.out?22:0,x=o.x+(f&&o.out[0]*f),z=o.y+(f&&o.out[1]*f); // the moving sea has its own, wider beach: its water starts further out
+      O.position.set(x,wet?o.z+(at?at(x,z):.05*Math.sin(t*1.7)):o.kind==='wade'?(at?-.45:o.z):Y+lift[o.kind],z);O.rotation.set(o.kind==='swim'?.22*Math.sin(t*2.6):0,-o.a,0,'YXZ');O.scale.setScalar(o.k);O.updateMatrix();S.m.setMatrixAt(i,O.matrix);if(o.kind==='swim')S.A.st.setX(i,(t*2.6)%6.28318);});
     S.m.instanceMatrix.needsUpdate=true;if(S.k==='swim')S.A.st.needsUpdate=true;}
 
   /* ---------- towels and umbrellas: there while their owners are, including anyone off having a swim ---------- */
@@ -56,6 +58,6 @@ export function makeBeach({THREE,K,GY,scene,small}){
     U.forEach((g,i)=>{if(g.r<B.S.level*FRAC){O.position.set(g.x,Y,g.y);O.rotation.set(0,-g.tilt,-.12,'YXZ');O.scale.setScalar(1);O.updateMatrix();um.setMatrixAt(i,O.matrix);}else um.setMatrixAt(i,Z);});tw.instanceMatrix.needsUpdate=um.instanceMatrix.needsUpdate=true;};
 
   let key='';const MID=[[1600,-745],[-600,665]];
-  return{meshes:[group],draw(cam){const p=cam.position,vis=B.S.level>0&&MID.some(c=>Math.hypot(p.x-c[0],p.y,p.z-c[1])<1500);group.visible=vis;if(!vis)return;
-    const ch=key!==B.S.key;if(ch){key=B.S.key;things();}for(const S of sets)if(ch||S.live)place(S);}};
+  return{meshes:[group],draw(cam,at=null){const p=cam.position,vis=B.S.level>0&&MID.some(c=>Math.hypot(p.x-c[0],p.y,p.z-c[1])<1500);group.visible=vis;if(!vis)return;
+    const k=B.S.key+!!at,ch=key!==k;if(ch){key=k;things();}for(const S of sets)if(ch||S.live)place(S,at);}};
 }

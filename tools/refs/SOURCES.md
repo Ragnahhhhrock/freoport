@@ -955,3 +955,8 @@ Estimated, because no clear photograph was found: walls and colours of the surf 
 - [2023-04-17-Canning-Highway-1.jpg](https://commons.wikimedia.org/wiki/File:2023-04-17-Canning-Highway-1.jpg), Betterkeks, CC BY-SA 4.0
 - [Canning Hwy 160 W EF before Stirling Hwy intersection.jpg](https://commons.wikimedia.org/wiki/File:Canning_Hwy_160_W_EF_before_Stirling_Hwy_intersection.jpg), JarrahTree, CC BY 2.5 au
 - [Intersection Canning Highway.jpg](https://commons.wikimedia.org/wiki/File:Intersection_Canning_Highway.jpg), JarrahTree, CC BY 2.5 au
+
+## Pilot boat (Parker and Kwilena, 19.2 m Berkeley class)
+
+- Builder's project photographs, viewed only, not copied: https://dongaramarine.com.au/projects/parker/ and https://dongaramarine.com.au/projects/kwilena/
+- Length 19.2 m, beam 6.1 m: https://rina.org.uk/publications/ship-and-boat-international/pilot-boat-pair-set-for-fremantle

@@ -1,6 +1,7 @@
 ---
 title: Beachgoers arrive at Port Beach and Bathers Beach
 date: 2026-12-29
+time: 17:21
 type: feature
 category: Scenery
 summary: People now sunbake, sit and swim at Port Beach and Bathers Beach, with towels, umbrellas and sand that slopes into the water.

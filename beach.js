@@ -30,20 +30,20 @@ const BEACH=(function(){
     const dry=(x,y)=>O.every(o=>{const X=x+o[0],Y=y+o[1];return inS(X,Y)&&!onWater(X,Y)&&!inBld(X,Y)&&!nearRoad(X,Y,1);});
     for(const b in AREA){const A=AREA[b],S=SHORE[b],port=b==='port',far=(l,x,y,m)=>l.every(q=>Math.hypot(q[0]-x,q[1]-y)>m);
       // the patrol tent, its rescue boards and the flags already stand at Port Beach
-      const keep=port?[[1552,dune(1552)-12,5],[1556.5,dune(1552)-12,3.4],[1534,dune(1534)-16,2],[1570,dune(1570)-16,2]]:[];const spots=[];
+      const keep=port?[[1552,dune(1552)-12,5],[1556.5,dune(1552)-12,3.4],[1534,dune(1534)-16,2],[1570,dune(1570)-16,2]]:[];const gulls=typeof WILD==='undefined'?[]:WILD.SEATS[port?'port':'bathers']||[];keep.push(...gulls.map(q=>[q[0],q[1],4]));const spots=[]; // room for the gulls that rest on the sand
       for(let i=0,n=0;i<6000&&n<A.groups;i++){const s=port&&R()<.4?rn(355,500):rn(...A.s),d=-rn(2.4,A.back),size=1+Math.floor(R()*R()*4.4),out=S.out(s),turn=rn(-.45,.45),a=Math.atan2(out[1],out[0])+turn,c=Math.cos(a),q=Math.sin(a),[x,y]=S.at(s,d),half=(size-1)*.6;
         const at=u=>[x-q*u,y+c*u],P=Array.from({length:size},(_,j)=>at((j-(size-1)/2)*1.2));
         if(!P.every(p=>dry(...p)&&(!port||p[1]<dune(p[0])-4.6)&&keep.every(k=>Math.hypot(k[0]-p[0],k[1]-p[1])>k[2]))||spots.some(o=>Math.hypot(o[0]-x,o[1]-y)<o[2]+half+2.5))continue;
         spots.push([x,y,half]);n++;const g={b,x:x-c*1.15,y:y-q*1.15,r:R(),um:R()<.38?pick(UM):null,tilt:a,uy:0};G.push(g);
-        for(const p of P){const u=R(),kind=u<.3?'back':u<.52?'prone':u<.75?'sit':u<.95?'hug':'stand',away=size>1&&R()<.16;L.push({b,kind,x:p[0],y:p[1],a:a+rn(-.06,.06),r:g.r,z:0,towel:pick(TW),away,...look(kind==='sit'||kind==='hug'||kind==='stand')});}}
+        for(const p of P){const u=R(),kind=u<.3?'back':u<.52?'prone':u<.75?'sit':u<.95||g.um?'hug':'stand',away=size>1&&R()<.16;L.push({b,kind,x:p[0],y:p[1],a:a+rn(-.06,.06),r:g.r,z:0,towel:pick(TW),away,...look(kind==='sit'||kind==='hug'||kind==='stand')});}}
       // surf lifesavers in red and yellow by the patrol tent
       if(port)for(const[u,v]of[[-2.6,-3.4],[-1.2,-3.9]])L.push({b,kind:'stand',x:1552+u,y:dune(1552)-12+v,a:-1.9+u*.1,r:.12,z:0,towel:null,away:false,...look(),sw:'#c8302a',top:'#f2c62a',hr:'#c8302a'});
       const wet=[],water=(kind,n,d0,d1,gap)=>{for(let i=0,m=0;i<4000&&m<n;i++){const s=A.flags&&R()<.5?rn(A.flags[0]+2,A.flags[1]-2):rn(A.s[0]+6,A.s[1]-6),d=rn(d0,d1),[x,y]=S.at(s,d);
-        if(!far(wet,x,y,gap)||![0,1,2,3].every(k=>onWater(x+[3,-3,0,0][k],y+[0,0,3,-3][k])))continue;wet.push([x,y]);m++;const o=S.out(s);L.push({b,kind,x,y,x0:x,y0:y,z:kind==='wade'?slope(d):-1.36,a:Math.atan2(o[1],o[0])+rn(-1.6,1.6),r:R(),...look()});W.push(L[L.length-1]);}};
+        if(!far(wet,x,y,gap)||![0,1,2,3].every(k=>onWater(x+[3,-3,0,0][k],y+[0,0,3,-3][k])))continue;wet.push([x,y]);m++;const o=S.out(s);L.push({b,kind,x,y,x0:x,y0:y,z:kind==='wade'?slope(d):-1.36,a:Math.atan2(o[1],o[0])+rn(-1.6,1.6),out:o,r:R(),...look()});W.push(L[L.length-1]);}};
       water('wade',A.wade,9.5,17,2.6);water('tread',A.tread,18.5,29,2.8);
       for(const[d,s0,s1]of A.lanes){const o={b,kind:'swim',d,s0,s1,s:rn(s0,s1),dir:R()<.5?1:-1,v:rn(.75,1.15),x:0,y:0,z:0,a:0,r:R(),...look()};L.push(o);W.push(o);swim(o,0);}
     }}
-  function swim(o,dt){const S=SHORE[o.b];o.s+=o.dir*o.v*dt;if(o.s>o.s1){o.s=o.s1;o.dir=-1;}else if(o.s<o.s0){o.s=o.s0;o.dir=1;}const p=S.at(o.s,o.d),n=S.out(o.s),a=Math.atan2(n[0]*o.dir,-n[1]*o.dir);o.x=p[0];o.y=p[1];
+  function swim(o,dt){const S=SHORE[o.b];o.s+=o.dir*o.v*dt;if(o.s>o.s1){o.s=o.s1;o.dir=-1;}else if(o.s<o.s0){o.s=o.s0;o.dir=1;}const p=S.at(o.s,o.d),n=S.out(o.s),a=Math.atan2(n[0]*o.dir,-n[1]*o.dir);o.x=p[0];o.y=p[1];o.out=n;
     if(!dt)o.a=a;else{const e=Math.atan2(Math.sin(a-o.a),Math.cos(a-o.a));o.a+=e*Math.min(1,dt*1.6);}}
 
   /* ---------- how busy ---------- */
