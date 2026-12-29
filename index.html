@@ -242,7 +242,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 
 <a id="p30" href="https://30products30days.com/?ref=badge" target="_blank" rel="noopener"><img src="https://30products30days.com/brand/logos/launch-badge.svg" alt="" width="28" height="28"><span>Part of 30 Products 30 Days</span></a>
 <div class="card" id="sel"></div>
-<div id="hint">Drag: move &middot; right-drag or Shift-drag: orbit<br>Scroll: zoom &middot; arrows, Q/E, Page Up/Down, +/&minus;: keyboard</div>
+<div id="hint">Click: next view &middot; drag: move &middot; right-drag or Shift-drag: orbit<br>Scroll: zoom &middot; arrows, Q/E, Page Up/Down, +/&minus;: keyboard</div>
 <div id="foot">Illustrative simulation: ship movements are simulated, not live. Not for navigation. Bus positions come from the timetable, not live tracking. Not affiliated with Fremantle Ports or the Public Transport Authority. Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>. <span id="hits" hidden>&middot; <span id="hitsN">0</span> <span id="hitsL">visits</span></span></div>
 
 <script src="/geo.js"></script>
@@ -263,7 +263,7 @@ if(mq.addEventListener)mq.addEventListener('change',function(e){set(e.matches?fa
 set(mq.matches?false:stored()!=='0');
 document.querySelectorAll('details[data-mc]').forEach(function(d){d.open=!mq.matches});
 var h=document.getElementById('hint');
-if(matchMedia('(pointer:coarse)').matches&&h){h.innerHTML='One finger: move &middot; pinch: zoom<br>Two fingers: twist to turn, up or down to tilt';
+if(matchMedia('(pointer:coarse)').matches&&h){h.innerHTML='Tap: next view &middot; drag: move &middot; pinch: zoom<br>Two fingers: twist to turn, up or down to tilt';
 var fade=function(){h.classList.add('gone')};setTimeout(fade,12000);document.getElementById('c').addEventListener('pointerdown',fade,{once:true});}
 document.querySelectorAll('#ctl button').forEach(function(x){x.setAttribute('aria-label',x.title)});})();
 </script>
@@ -2471,7 +2471,7 @@ function draw(t){
   if(env.flash>.01){ctx.fillStyle='rgba(235,240,255,'+(env.flash*.55).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
 }
 window.R3D_LABELS=function(){
-  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);
+  ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);
   if(cam.z>.45)pTrains().forEach(q=>labelTrain(q));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',700,-980,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
@@ -2620,7 +2620,7 @@ cv.addEventListener('pointermove',e=>{
 function endPtr(e){
   const wasClick=drag&&drag.moved<5&&!pinch;
   ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
-  if(wasClick&&e.type==='pointerup'){let hit=null;const w=unP(e.clientX,e.clientY,12);ships.concat(ferries.filter(f=>f.vis)).forEach(s=>{const ca=Math.cos(s.a||0),sa=Math.sin(s.a||0),dx=w[0]-s.x,dy=w[1]-s.y,lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca;if(Math.abs(lx)<=s.len/2&&Math.abs(ly)<=s.wid/2+4)hit=s;});if(!hit){let bd=Math.max(9,14/cam.z);BUSV.forEach(v=>{const dk=rtDeckAt(v.px,v.py),g=unP(e.clientX,e.clientY,(dk?dk.z:0)+1.8),d=Math.hypot(g[0]-v.px,g[1]-v.py);if(d<bd){bd=d;hit=v;}});}selectShip(hit);}
+  if(false){let hit=null;const w=unP(e.clientX,e.clientY,12);ships.concat(ferries.filter(f=>f.vis)).forEach(s=>{const ca=Math.cos(s.a||0),sa=Math.sin(s.a||0),dx=w[0]-s.x,dy=w[1]-s.y,lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca;if(Math.abs(lx)<=s.len/2&&Math.abs(ly)<=s.wid/2+4)hit=s;});if(!hit){let bd=Math.max(9,14/cam.z);BUSV.forEach(v=>{const dk=rtDeckAt(v.px,v.py),g=unP(e.clientX,e.clientY,(dk?dk.z:0)+1.8),d=Math.hypot(g[0]-v.px,g[1]-v.py);if(d<bd){bd=d;hit=v;}});}selectShip(hit);}
   drag=null;
 }
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
@@ -2631,7 +2631,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=16"></script>
+<script type="module" src="/3d/r3d.js?v=17"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');

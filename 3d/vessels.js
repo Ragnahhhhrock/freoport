@@ -150,7 +150,7 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     const A=new V3(),B=new V3();let lastA=-1;
     return{root,update(c,putBox){const a=c.raise*1.34;if(Math.abs(a-lastA)>.001){lastA=a;boom.rotation.x=-a;for(const m of stays){A.set(m.s*2.2,p.T,QN-5);B.set(m.s*2.7,p.H+Math.sin(a)*m.r+3.1*Math.cos(a),QN-1+Math.cos(a)*m.r-3.1*Math.sin(a));m.position.copy(A);m.scale.z=A.distanceTo(B);m.lookAt(B.x+root.position.x,B.y,B.z);}}
       const row=((Math.floor(c.q)*7919)%9)-4,ship=c.b.ship,sz=ship?ship.y:QN+18,t=c.tr;let z;if(t<=-8)z=QN+t-2;else z=lp(QN-10,sz+row*2.52,Math.min(1,(t+8)/42));const top=p.H-9.5,y=t>5?lp(24,top,Math.max(0,Math.min(1,(c.h-20)/36))):lp(GY+.4,top,Math.max(0,Math.min(1,(c.h-6)/50)));
-      tr.position.set(0,p.H,z);sp.position.set(0,y,z);if(c.hang&&c.col)putBox(c.cx,y+1.32,z,0,c.col);for(const m of ropes){m.position.set(m.o[0],y+3.9,z+m.o[1]);m.scale.y=Math.max(.1,p.H-2-y-3.9);}}};}
+      c.sy=y;c.sz=z;tr.position.set(0,p.H,z);sp.position.set(0,y,z);if(c.hang&&c.col)putBox(c.cx,y+1.32,z,0,c.col);for(const m of ropes){m.position.set(m.o[0],y+3.9,z+m.o[1]);m.scale.y=Math.max(.1,p.H-2-y-3.9);}}};}
 
   /* ---------- vehicles (real sizes, slightly enlarged so they read from above) ---------- */
   const wheel=(k,x,z,r=.36,w=.28)=>k.add(new THREE.CylinderGeometry(r,r,w,12).rotateX(Math.PI/2).translate(x,r,z),'#15181a'),V={},E=1.12,done=k=>{const g=k.geo();g.scale(E,E,E);return g;};
