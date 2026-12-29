@@ -27,7 +27,7 @@ Blog category colours live in `CATS` in `tools/build-blog.js`; they are used for
 Radius 2px everywhere. Border `1px solid var(--fp-line)`. Spacing scale 4, 8, 12, 16, 24, 32, 48px (`--fp-s1`…`--fp-s7`). Shadow only on floating map controls.
 
 ## Components
-Header + nav, post card, category label, filter pill, pager, figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls. See `/design/` for live examples.
+Header + nav, post card (16:9 screenshot at left, stacked above the text on phones), category label, filter pill, pager, figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls. See `/design/` for live examples.
 
 ### Wind readout
 `#wind` on the model borrows from "The Doctor" design proposal; it is the only element that does. Everything else stays Control Room.
@@ -35,6 +35,9 @@ Header + nav, post card, category label, filter pill, pager, figure, primary and
 - The slant follows the wind: 0.32 degrees per km/h, up to 12.
 - The arrow points the way the air is moving across the model as seen, so it and the N tick turn with the camera.
 - Always say when the figure is a sample or a preset. "The Doctor is in" shows only for a live, dry, 20 to 39 km/h wind from the south to west between 11:00 and 20:00.
+
+### Latest update
+`#news` on the model: a small panel under the wind readout with a phosphor mono label and the newest post's title, linked to the post. Hidden on screens under 480px tall, where there is no room.
 
 ## Rules
 - Phosphor is the only primary action colour. Amber is for alerts.

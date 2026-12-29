@@ -105,12 +105,22 @@ No two moving things may overlap, in either view.
 - `3d/director.js` runs the home page camera. It is on by default and changes view every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
 - Add landmarks to `LANDMARKS` and roaming routes to `ROUTES` at the top of the file.
 - `heights()` in `3d/r3d.js` reads a 4 m height grid of everything fixed once at load. The camera uses it to pick a clear angle and rise over buildings.
-- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Dockside, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
+- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
 - Captain's view (`bridge()`) and Dockside (`dock()`) are eye-level views built with `eyes()`: dragging turns the head, scrolling or pinching narrows the view. `BRIDGE` holds the eye position for each kind of ship and must match the bridges in `3d/vessels.js`.
+- Tug and pilot boat views: `around()` laps the craft and turns back rather than pass through another hull (`hidden()`); `deck()` is the view from the helm. `HELM` holds the eye positions and must match the wheelhouses in `tug()` and `pilot()` in `3d/vessels.js`. `tugNow()` picks the working tug.
 - A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Movements in the menu.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
 - Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. Visitors whose device asks for reduced motion start with it off.
 - `/map/` has no auto camera.
+
+## Birds and marine life
+
+- `wildlife.js` (shared by both views) moves the animals and draws them on the map; `3d/wildlife.js` builds the 3D bodies. Flocks are the `FLOCKS` list, dolphin tracks `PODS`, whale places `SPOTS`, shark tracks `HUNT`.
+- Known: species; dolphins in the Inner Harbour all year (Fremantle Ports); humpbacks June to November (WA whale watch operators); the Rous Head fairy tern sanctuary (Fremantle Ports). Assumed: numbers, places, timing and tracks. Whales and sharks appear far more often than in life.
+- Birds circle over fixed places clear of ship, ferry and boat tracks. Swimmers stay under while a hull is near. Bodies are enlarged, and distant birds more so.
+- Resting places are read off the finished 3D scene: run `node tools/wildlife/seats.js` after moving a beach, mole, shed or terminal.
+- Check: `node tools/audit/wildlife.js 1800` (and with `21` for night). `bad` must be empty.
+- There are no wakes, and the sea stays flat: underwater animals are a dark shape on the surface.
 
 ## Sound effects
 
@@ -126,3 +136,10 @@ No two moving things may overlap, in either view.
 - Each route has its own height, at least 25 m from any other, and carries one aircraft at a time, so none can meet. Keep to that when adding a route to `R`.
 - Published: heliport position (YFTL, [helis.com](https://www.helis.com/database/gps/YFTL/)), patrol season and area ([SLSWA](https://www.mybeach.com.au/?p=602)), hours 06:30 to 17:00 ([2012 notice](https://www.helihub.com/?p=46501)), Jandakot tracks ([Airservices](https://aircraftnoise.airservicesaustralia.com/2023/03/21/jandakot-airport-flight-path/)), coastal lane and the 1,500 ft limit ([CASA](https://www.casa.gov.au/node/187230), [CASA](https://www.casa.gov.au/node/187116)).
 - Estimated: exact tracks, heights below the limit, frequency (far more patrols than in reality), aircraft types and colours. The current lifesaver helicopter type and livery were not confirmed.
+
+## Sea preview (`/sea-preview/`)
+
+- A trial of a moving sea, not linked or indexed. The home page keeps its flat sea. `tools/3d/build.js` generates the page, which sets `FREO_SEA` so `3d/r3d.js` loads `3d/ocean.js` (waves) and `3d/sea-panel.js` (live reading and buttons).
+- Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads, checked every 10 minutes. It is a forecast model, not the Cottesloe or Rottnest wave buoy.
+- Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves.
+- Estimated: seabed depth, sheltering, surf, foam and the beach slope.

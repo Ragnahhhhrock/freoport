@@ -123,9 +123,28 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     return{root,lamps:r.lamps,update:r.update,free(){root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.isInstancedMesh)o.dispose();});}};}
   /* harbour tugs: 32 m azimuth-stern-drive type, black hull with heavy fendering, cream house, red funnel tops */
   let tugGeo=null;function tug(){if(!tugGeo){const k=new Kit(),w=new Kit(),L=29,H=3.6;hull(k,L,11.4,H,{col:'#22282e',boot:'#7a241d',deck:'#8d4433',sheer:1.8,bulb:0,full:.55,rake:.4,line:'#d9b33a'});k.box(-.5,H,0,12,2.5,7.4,'#efe9d8').box(1.4,H+2.5,0,6.6,2.4,6,'#efe9d8').box(1.6,H+4.9,0,5,2.6,5.2,'#f4f1e6');w.box(1.6,H+5.8,0,5.1,1.25,5.3,'#fff');for(const z of[-2.65,-.9,.9,2.65])for(const x of[-.9,4.1])k.box(x,H+5.7,z,.14,1.5,.14,'#f4f1e6');k.box(1.6,H+7.5,0,5.8,.25,6,'#b5382a');
+      // seen only from inside, in the on-board view: console, helm chair, headlining and side posts
+      k.box(3.5,H+4.95,0,.9,.6,4.7,'#2b333a').box(3.4,H+5.55,0,.6,.05,4.5,'#454f58').box(3.6,H+5.56,-1.4,.12,.3,.7,'#11181d').box(3.6,H+5.56,1.4,.12,.3,.7,'#11181d').box(1.6,H+7.4,0,4.8,.06,5,'#e8e6dc');for(const s of[-2.6,2.6])k.box(1.6,H+5.7,s,.12,1.5,.1,'#f4f1e6');
       for(const s of[-2.5,2.5])k.box(-4.8,H+2.5,s,1.9,3.8,1.5,'#b5382a').box(-4.8,H+6.3,s,2,.8,1.6,'#20262b');k.beam([.6,H+7.7,0],[.6,H+14,0],.3,'#eef0f0').beam([.6,H+11.6,-1.3],[.6,H+11.6,1.3],.16,'#eef0f0').box(1,H+9.8,0,.3,.35,2,'#fff');for(const x of[10,-10.5]){k.add(new THREE.CylinderGeometry(.9,.9,2.2,14).rotateX(Math.PI/2).translate(x,H+1.6,0),'#4b565d').box(x,H,0,2.4,.6,3,'#3b454b');}
       for(let i=0;i<9;i++)for(const s of[-1,1])k.add(new THREE.TorusGeometry(.62,.3,6,12).translate(-12+i*2.5,2.3,s*(5.75*hb((i*2.5+2.5)/29,.7,.55)+.1)),'#121517');for(let i=-3;i<=3;i++)k.add(new THREE.CylinderGeometry(.5,.5,2.6,8).translate(13.6-Math.abs(i)*.7,3.4,i*1),'#121517');for(let x=-13;x<-7;x+=1.5)for(const s of[-1,1])k.box(x,H,s*4.6,.07,.9,.07,'#e9e3d0');tugGeo=[k.geo(),w.geo()];}
     const g=new THREE.Group();[vc,winMat].forEach((m,i)=>{const q=new THREE.Mesh(tugGeo[i],m);q.castShadow=q.receiveShadow=true;g.add(q);});return g;}
+
+  /* the port's pilot boats: 19.2 x 6.1 m Berkeley class (Parker and Kwilena, Dongara Marine, 2024). Shaped by eye from the builder's photographs: black hull, red-orange house set aft, black pilot rails on the foredeck.
+     The console, headlining and window posts are what the on-board view sees from the helm */
+  function pilot(){const L=19.2,W=6.1,H=1.7,g=new THREE.Group(),k=new Kit(),w=new Kit(),h=hull(k,L,W,H,{col:'#1d242b',boot:'#15191d',deck:'#8b9499',sheer:1.25,bulb:0,full:.5,rake:1.5,line:'#d5dadd'}),red='#e2391f',blk='#171c20',D=H-.12;
+    const prof=(K,pts,wd,c,z=0)=>{const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));K.add(new THREE.ExtrudeGeometry(s,{depth:wd,bevelEnabled:false}).translate(0,0,z-wd/2),c);};
+    prof(k,[[-6.6,D],[2.7,D],[2.5,2.45],[1.05,3.2],[-6.55,3.2]],4.4,red);prof(w,[[-6.3,3.2],[.7,3.2],[1.12,4.32],[-6.5,4.32]],4.24,'#fff');
+    for(const s of[-1,1]){prof(k,[[-6.55,3.2],[-5.3,3.2],[-6.6,4.32]],.1,red,s*2.13);for(const x of[-5.1,-3.7,-2.3,-.9])k.beam([x,3.2,s*2.11],[x+.12,4.32,s*2.11],.09,blk);for(const z of[.95,2.08])k.beam([.72,3.2,s*z],[1.14,4.32,s*z],.09,blk);
+      k.box(-.75,2.15,s*2.2,.62,.9,.05,blk).box(-5.95,2.55,s*2.2,.6,.42,.05,blk).beam([-6.4,3.27,s*2.26],[1,3.27,s*2.26],.05,blk);}
+    prof(k,[[-7,4.32],[1.45,4.32],[1.3,4.5],[-6.6,4.62]],4.5,red);prof(k,[[.1,4.5],[1.3,4.45],[1.15,4.6],[.1,4.68]],4.1,'#eef0f0');
+    for(const s of[-1,1])prof(k,[[-5,4.55],[-4.3,5.3],[-2.7,5.3],[-2.3,4.55],[-2.75,4.55],[-3,5.05],[-4.15,5.05],[-4.5,4.55]],.22,red,s*1.15);k.box(-3.5,5.12,0,1.6,.18,2.5,red);
+    k.beam([-3.5,5.3,0],[-3.7,8.1,0],.13,blk).beam([-3.6,6.6,-.75],[-3.6,6.6,.75],.07,blk).beam([-3.64,7.3,-.5],[-3.64,7.3,.5],.06,blk).box(-3,5.55,0,.16,.12,1.5,'#f4f6f6').box(-3,5.3,0,.3,.26,.3,'#f4f6f6').ball(-.5,4.86,-1,.24,'#f4f6f6').ball(-1.3,4.86,1,.2,'#f4f6f6');for(const s of[-1,1])k.beam([-3.6,6.6,s*.7],[-3.65,7.7,s*.7],.035,'#e8ecec').box(.75,4.66,s*1.5,.16,.2,.26,'#dfe4e6');
+    // pilot rails on the foredeck, rails and lifebuoys round the after deck
+    const dy=x=>h.y((x+L/2)/L)-.12;for(const s of[-1,1]){const rz=x=>s*(1.15-.5*Math.max(0,(x-3)/5)),X=[2.9,3.8,4.7,5.6,6.5,7.4];X.forEach((x,i)=>{k.beam([x,dy(x),rz(x)],[x,dy(x)+1.22,rz(x)],.06,blk);const n=X[i+1];if(n)for(const e of[1.22,.7])k.beam([x,dy(x)+e,rz(x)],[n,dy(n)+e,rz(n)],.055,blk);});
+      for(const x of[-8.7,-7.9,-7.1])k.box(x,D,s*2.25,.06,1.05,.06,'#eef0f0');for(const y of[.5,1])k.box(-7.9,D+y,s*2.25,1.65,.05,.05,'#eef0f0');k.box(-8.2,D+.1,s*2.22,.9,.75,.04,'#e8ecec').add(new THREE.TorusGeometry(.33,.09,8,18).translate(-7.45,D+.6,s*2.32),'#f0531c');}
+    for(const y of[.5,1])k.box(-8.7,D+y,0,.05,.05,4.5,'#eef0f0');k.box(5.6,dy(5.6),0,.7,.22,.7,'#5b656b').box(8,dy(8)-.05,0,.35,.35,.5,blk);
+    k.box(.42,2.9,0,.7,.36,3.9,'#23292f').box(.5,3.26,-.6,.08,.2,.5,'#0e1418').box(.5,3.26,.15,.08,.2,.5,'#0e1418').box(-2.7,4.24,0,7.2,.05,4.05,'#dfe2e0');
+    g.add(k.mesh(),w.mesh(winMat));for(const[t,a,b,x,y]of[['PILOT',2,.66,-3.4,2.72],['SECURITY',1.5,.3,-3.4,2.24]])for(const s of[-1,1]){const m=sign(t,a,b,'#ffffff');m.position.set(x,y,s*2.225);if(s<0)m.rotation.y=Math.PI;g.add(m);}return g;}
 
   /* Quay cranes. Seaward terminal (DP World): white. Then one white crane with a red-and-white boom. Upriver terminal (Patrick): red with a yellow machinery house.
      Published size for the ZPMC units: about 104 m to the tip with the boom up, 50 m outreach, 18 m backreach. */
@@ -179,5 +198,5 @@ export function makeVessels({THREE,K,GY,HB,V3}){
   {const k=new Kit();k.box(0,.7,0,19,.8,2.9,'#30373d').box(-1.4,1.5,0,14.4,2.6,2.3,'#e0861d').box(7,1.5,0,3.6,3.1,2.9,'#f2c24a').box(7.4,3,0,3.1,1,2.96,'#26333d').box(8.8,1.5,0,1.4,1.6,2.8,'#e0861d').box(-1.4,4.1,0,9,.35,1.6,'#b86a14');for(const x of[-7,-5.2,5.2,7])for(const z of[-.75,.75])wheel(k,x,z,.5,.2);V.loco=k.geo();}
   {const k=new Kit();k.box(0,1,0,18.6,.4,2.5,'#5a5148');for(const x of[-7.4,-5.8,5.8,7.4])for(const z of[-.75,.75])wheel(k,x,z,.45,.2);V.wagon=k.geo();}
   {const k=new Kit(),h=hull(k,13,4.2,1.5,{col:'#ffffff',boot:'#2b4a68',deck:'#d8dcdc',sheer:.7,bulb:0,rake:1.2,full:.5});k.box(-.4,1.4,0,4.8,1.6,2.8,'#f4f6f6').box(-.2,2,0,4.6,.75,2.86,'#26333d').box(-.5,3,0,5.2,.14,3.1,'#ffffff').beam([-1,3.1,0],[-1,5,0],.1,'#dfe3e4');V.launch=k.geo();}
-  return{ferry,ship,tug,crane,vehicles:V};
+  return{ferry,ship,tug,pilot,crane,vehicles:V};
 }

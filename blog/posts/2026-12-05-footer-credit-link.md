@@ -4,9 +4,12 @@ date: 2026-12-05
 type: update
 category: Interface
 summary: Every footer now says who made Freoport and links to malgordon.com, and the link on the model page is now clickable.
+image: /blog/img/footer-credit-link/footer.jpg
 ---
 
 Every page footer now reads "Made by Mal Gordon", linked to malgordon.com.
+
+![The footer with the Mal Gordon credit link](/blog/img/footer-credit-link/footer.jpg)
 
 ## Fix
 

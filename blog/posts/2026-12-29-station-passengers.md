@@ -1,6 +1,7 @@
 ---
 title: Passengers now get on and off the trains
 date: 2026-12-29
+time: 17:22
 type: feature
 category: Roads & Traffic
 summary: Train doors now open at Fremantle and North Fremantle. Passengers step off and walk out, and others wait on the platform and board.

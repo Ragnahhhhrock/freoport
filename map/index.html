@@ -163,6 +163,13 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 @media (max-width:600px){#wind{left:calc(16px + env(safe-area-inset-left));right:auto;top:calc(122px + env(safe-area-inset-top));gap:12px;font-size:13px}#wind svg{width:56px;height:56px}#windN{font-size:68px}#windU{font-size:15px}#windT{width:150px}}
 @media (max-height:480px){#wind svg{width:52px;height:52px}#windN{font-size:60px}}
 @media (prefers-reduced-motion:reduce){#windN{transition:none}}
+/* latest update: title of the newest blog post, under the wind readout; filled in by tools/build-blog.js */
+#news{position:fixed;right:12px;top:164px;z-index:2;display:block;width:264px;padding:8px 12px 10px;background:rgba(18,28,37,.94);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);color:var(--fp-ink-strong,#fff);font:500 14px/1.35 var(--fp-font,system-ui,sans-serif);text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+#news small{display:block;margin-bottom:2px;color:var(--fp-phosphor,#5CF2B0);font:500 11px/1.5 var(--fp-mono,monospace)}
+#news:hover{background:var(--fp-panel-hi,#1B2A36)}#news:hover span{text-decoration:underline}
+#news:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
+@media (max-width:600px){#news{left:calc(10px + env(safe-area-inset-left));right:auto;top:calc(206px + env(safe-area-inset-top));width:min(264px,calc(100% - 20px));padding:6px 10px 8px;font-size:13px}}
+@media (max-height:480px){#news{display:none}}
 </style>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -180,6 +187,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 <div id="topnav"><div id="radio"><button id="sfxBtn" type="button" aria-pressed="false" aria-label="Turn port sounds on" title="Port sounds off (N)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6v4H4l3.5 3V3L4 6z" fill="currentColor" stroke-linejoin="round"/><path class="wv" d="M10 5.8a3 3 0 0 1 0 4.4M12 3.6a6 6 0 0 1 0 8.8"/><path class="of" d="m10.5 6 4 4M14.5 6l-4 4"/></svg><span id="sfxLabel">port sounds</span></button><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play Freo Port Radio" title="Play music (M)"><svg class="pl" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg><svg class="pa" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span id="radioLabel">freo port radio</span></button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a><a id="aboutBtn" href="/about.html">About</a></div>
 <a id="coffeeBtn" href="https://donate.stripe.com/5kQ28j521aWh7t66ewaAw0g" target="_blank" rel="noopener" aria-label="Buy me a coffee, $5, opens Stripe checkout">&#9749; Buy me a coffee <b>$5</b></a>
 <div id="wind" role="group" aria-label="Wind"><svg viewBox="0 0 84 84" fill="none" stroke="#fff" aria-hidden="true"><circle cx="42" cy="42" r="33" stroke-width="1" opacity=".75"/><g id="windNorth"><path d="M42 5v8" stroke-width="2"/></g><text id="windNL" text-anchor="middle" fill="#fff" stroke="none" font-size="12" font-weight="500">N</text><g id="windArrow"><path d="M42 66V20M32 31l10-12 10 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span id="windN">-</span><div id="windT"><span id="windU">km/h from the</span><span id="windD"></span><span id="windS"></span><span id="windG"></span></div></div>
+<!-- news:start --><a id="news" href="/blog/passengers-now-get-on-and-off-the-trains/"><small>Latest update</small><span>Passengers now get on and off the trains</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
@@ -208,6 +216,9 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
     <div id="mtch" style="margin-top:6px"></div>
     <div class="btns" style="margin-top:5px"><button id="mtchBtn">Preview a match day</button></div>
     <div class="src">Crowd sizes and busy times are estimates, not counts. Fixtures: WA Football, read 29 Dec 2026. The play is made up, so no scores are shown.</div></details>
+  <details open data-mc><summary>Birds and marine life</summary>
+    <div class="btns" id="wildGo"><button data-k="birds">Seabirds</button><button data-k="dolphin">Dolphins</button><button data-k="whale">Whale</button><button data-k="shark">Shark</button><button data-k="sealion">Sea lions</button></div>
+    <div class="src">Local species, invented movements. Not live sightings. Humpbacks really pass from about June to November; here one turns up now and then all year.</div></details>
   <details open data-mc><summary>Time of day</summary>
     <input type="range" id="tSlider" min="5" max="29" step="any" value="12" aria-label="Time of day">
     <div class="btns"><button id="tLive" class="on">Live (Perth)</button><button id="tDawn">Dawn</button><button id="tNoon">Noon</button><button id="tDusk">Dusk</button><button id="tNight">Night</button></div>
@@ -259,6 +270,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 <script src="/observed.js"></script>
 <script src="/ferries.js?v=2"></script>
 <script src="/aircraft.js?v=1"></script>
+<script src="/wildlife.js?v=1"></script>
 <script src="/people-data.js?v=1"></script>
 <script src="/people.js?v=1"></script>
 <script src="/riders.js?v=1"></script>
@@ -730,7 +742,7 @@ function railNear(r,x,y){let bi=0,bd=1e18;for(let i=0;i<r.p.length;i++){const dx
   const turn=(s,d)=>{const q=routeAt(R,s),o=[];for(let i=1;i<8;i++){const k=i/8*Math.PI,w=106-d*14*Math.cos(k),e=d*14*Math.sin(k);o.push([q.x-Math.sin(q.a)*w+Math.cos(q.a)*e,q.y+Math.cos(q.a)*w+Math.sin(q.a)*e]);}return o;};
   const p=[];for(let s=A;s<=B;s+=40)p.push(side(s,92));p.push(side(B,92),...turn(B,1));for(let s=B;s>=A;s-=40)p.push(side(s,120));p.push(side(A,120),...turn(A,-1),side(A,92));
   const m=[],x0=1290,x1=1385,y0=225,y1=345,r=30;[[x1-r,y0+r,-90],[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180]].forEach(c=>{for(let i=0;i<=6;i++){const k=(c[2]+i*15)*rad;m.push([c[0]+r*Math.cos(k),c[1]+r*Math.sin(k)]);}});m.push(m[0]);
-  boats.push({len:17,wid:5.5,sp:34,hull:'#c8402f',pilot:true,loop:mkRoute(p,0),s:2400},{len:12,wid:3.9,sp:18,hull:'#e0e3e5',loop:mkRoute(m,0),s:100});
+  boats.push({len:19.2,wid:6.1,sp:34,hull:'#1d242b',pilot:true,loop:mkRoute(p,0),s:2400},{len:12,wid:3.9,sp:18,hull:'#e0e3e5',loop:mkRoute(m,0),s:100});
   boats.forEach(b=>{b.s%=b.loop.len;b.v=0;const q=loopAt(b.loop,b.s);b.x=q.x;b.y=q.y;b.a=q.a;b.dx=1;});})();
 function loopAt(r,s){const w=k=>routeXY(r,((k%r.len)+r.len)%r.len),q=w(s),a=w(s-5),b=w(s+5);return{x:q[0],y:q[1],a:Math.atan2(b[1]-a[1],b[0]-a[0])};}
 /* ---- hull collision test: two rectangles at any angle, m metres of clearance ---- */
@@ -912,7 +924,7 @@ function drawTugR(t){if(t.line)line3(...tugWinch(t),2.5,t.line[0],t.line[1],3,1.
 function drawBoat(b){
   const d=1;
   box(b.x-b.len/2,b.y-b.wid/2,b.len,b.wid,3,b.hull,b.hull,false);
-  box(b.x-d*1-3,b.y-2,6,4,7,'#f2f4f5','#dde1e3',false,3);if(b.pilot)box(b.x-d*1-3,b.y-2,6,4,7.6,'#c8402f','#c8402f',false,7);
+  box(b.x-d*1-3,b.y-2,6,4,7,'#f2f4f5','#dde1e3',false,3);if(b.pilot)box(b.x-d*2-4,b.y-2.2,8,4.4,7.6,'#e2391f','#e2391f',false,3);
   lamp(b.x,b.y,8,12,'amber',.9);
 }
 
@@ -1959,7 +1971,7 @@ function updateBoats(dt){
     if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},1)){b.v=0;return;}
     b.s=(b.s+b.v*dt)%b.loop.len;b.x=q.x;b.y=q.y;b.a=q.a;});
 }
-function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);} // small steps, so nothing jumps past anything at 8x
+function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);WILD.update(dt);} // small steps, so nothing jumps past anything at 8x
 let fLast=0;
 function step(dt){
   simT+=dt;trainStep();{const f=ferryNow();if(Math.abs(f-fLast-dt*1e3)>4e3)settle();fLast=f;}
@@ -2548,7 +2560,7 @@ function draw(t){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   VIS=visB();updateStatic(t);
   const C=STATIC_CACHE,blit=c=>{ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(c,0,0);ctx.setTransform(DPR,0,0,DPR,0,0);};
-  blit(C.G);drawWaves(t);drawLotCars();
+  blit(C.G);drawWaves(t);drawWild(t);drawLotCars();
   C.lamps.forEach(l=>LAMPS.push(l));
   const items=[],sgn=VW.c>=0?1:-1,add=(layer,key,f)=>items.push({l:layer,k:key,f});
   blocks.forEach(b=>add(1,depth(b.x+b.w/2,b.y+b.h/2),()=>drawBlock(b)));
@@ -2574,13 +2586,13 @@ function draw(t){
   addPTrains(add);
   (sgn>0?[1,2,3]:[3,2,1]).forEach(L=>{if(L!==2)blit(C[L]);items.filter(i=>i.l===L).sort((a,b)=>a.k-b.k).forEach(i=>i.f());});
   drawSigns();
-  drawAir(t);
+  drawBirds(t);drawAir(t);
   // cloud shadows
   if(env.dirS>.03||env.cloud>.2){
     const al=.2*env.cloud*(.35+.65*env.dirS)*env.day;
     if(al>.01)cloudBlobs.forEach(c=>{const q=P(c.x,c.y,0),r=c.r*cam.z*1.22;ctx.save();ctx.translate(q[0],q[1]);ctx.scale(1,VW.sp);const g=ctx.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba(0,0,0,'+al.toFixed(3)+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(-r,-r,2*r,2*r);ctx.restore();});
   }
-  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);AIR.forEach(labelAir);
+  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);AIR.forEach(labelAir);labelWild();
   if(cam.z>.45)pTrains().forEach(q=>labelTrain(q));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',700,-980,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
@@ -2726,6 +2738,7 @@ function renderMatch(){const p=PEOPLE,q=p.matchAt(p.now()),m=q.live,vs=f=>'South
   if(h!==renderMatch.h){renderMatch.h=h;$('mtch').innerHTML=h;}$('mtchBtn').textContent=p.preview?'End the preview':'Preview a match day';$('mtchBtn').classList.toggle('on',!!p.preview);
   $('pplN').textContent=p.heads;$('pplM').textContent=p.S.open?'Open':'Closed';}
 $('mtchBtn').onclick=()=>{const p=PEOPLE;if(p.preview){goLive();return;}const f=p.FIX.find(f=>f.comp==='WAFL'&&f.t>Date.now()+288e5)||p.FIX[p.FIX.length-1];p.preview=f;setTime((f.t/36e5%24)+8/60);renderMatch();window.freoportCloseMenu&&freoportCloseMenu();window.R3D?flyTo(156,1259,4.4*(H>W?.6:1),.6,24*rad):flyTo(156,1259,2);};
+$('wildGo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;window.freoportCloseMenu&&freoportCloseMenu();WILD.go(b.dataset.k);});
 $('pplGo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;window.freoportCloseMenu&&freoportCloseMenu();const v=b.dataset.v.split(',').map(Number),k=H>W?.7:1;window.R3D?flyTo(v[0],v[1],v[2]*k,v[3],v[4]*rad):flyTo(v[0],v[1],Math.min(3.6,v[2]*.45)*k);});
 showTime();setInterval(showTime,1000);setInterval(renderMatch,1000);
 $('tDawn').onclick=()=>setTime(5.5);$('tNoon').onclick=()=>setTime(12);$('tDusk').onclick=()=>setTime(18.75);$('tNight').onclick=()=>setTime(22);
@@ -2776,7 +2789,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 stats();requestAnimationFrame(frame);
 </script>
 <script src="/landmarks.js"></script>
-<script src="/sound.js?v=2"></script>
+<script src="/sound.js?v=3"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');
