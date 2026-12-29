@@ -125,7 +125,7 @@ No two moving things may overlap, in either view.
 
 ## Auto camera
 
-- `3d/director.js` runs the home page camera. It is on by default and changes view every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
+- `3d/director.js` runs the home page camera. Every page load opens on a slow orbit of the Inner Harbour (`OPENING`), then the view changes every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
 - Add landmarks to `LANDMARKS` and roaming routes to `ROUTES` at the top of the file.
 - `heights()` in `3d/r3d.js` reads a 4 m height grid of everything fixed once at load. The camera uses it to pick a clear angle and rise over buildings.
 - The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Crane operator, Harbour entrance, Container terminal, Harbour railway, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
@@ -134,7 +134,7 @@ No two moving things may overlap, in either view.
 - Tug and pilot boat views: `around()` laps the craft and turns back rather than pass through another hull (`hidden()`); `deck()` is the view from the helm. `HELM` holds the eye positions and must match the wheelhouses in `tug()` and `pilot()` in `3d/vessels.js`. `tugNow()` picks the working tug.
 - A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Movements in the menu.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
-- Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. Visitors whose device asks for reduced motion start with it off.
+- Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. A pause is not remembered between visits. Visitors whose device asks for reduced motion start with it off.
 - `/map/` has no auto camera.
 
 ## Birds and marine life
