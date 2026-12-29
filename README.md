@@ -47,6 +47,14 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - Published: 2,050 container trucks in a 12-hour working day and how full they are (port truck survey, Nov 2018, reported by FreightWaves); 89% go south via Tydeman Road (WA Parliament tabled paper 4145). Estimated: gates, short hauls to Rous Head, night and weekend shares, tractor and trailer mix (from the photos), other trucks.
 - Neither Canning Highway nor the bridge on Queen Victoria Street is on the container network tables, so container trucks are not sent along them.
 
+## Traffic lights and signs
+
+- `signs.js` holds traffic lights, stop, give way and roundabout signs and speed limits from OpenStreetMap. Rebuild with `python3 tools/signs/build-signs.py`.
+- `SIG` in `map/index.html` groups the lights into junctions, times them and finds a spot on the verge for each post (`verge`), clear of roads, rail, buildings and water. `3d/roadsigns.js` draws everything; `drawSigns` does the map view.
+- Traffic obeys them. Each stop line is a gate on the road (`e.gate`, then `v.sg` on a vehicle) that `held()` in `LV` checks before booking ground past it. Each way in gets its own green in turn, longer on bigger roads. Vehicles let go by the same green share the junction (`mate`).
+- Direction signs are the `DIRS` list. Three are worded as photographed (`real:1`). The rest are composed from published route numbers and destinations, so their exact wording is not confirmed.
+- Estimated: light timing, exact post positions, and the wording of the truck sign on Canning Highway (its existence is documented by expressway.net.au).
+
 ## Buses
 
 `buses.js` holds every timetabled bus trip that passes through the model: 21 routes, their stops, times and service days (21 Dec 2026 to 21 Mar 2027). After the last date, the same weekday of the final week is used. This data is available free of charge from [www.transperth.wa.gov.au](https://www.transperth.wa.gov.au/About/Spatial-Data-Access); its licence does not allow the operator's trademarks to be used with it, so the buses carry the livery colours but no name or logo.
@@ -96,8 +104,9 @@ No two moving things may overlap, in either view.
 - `3d/director.js` runs the home page camera. It is on by default and changes view every 15 seconds: roaming routes, ship and vehicle chases, and landmark orbits with zoom. While a ship is arriving, berthing or leaving, every second view follows her.
 - Add landmarks to `LANDMARKS` and roaming routes to `ROUTES` at the top of the file.
 - `heights()` in `3d/r3d.js` reads a 4 m height grid of everything fixed once at load. The camera uses it to pick a clear angle and rise over buildings.
-- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Dockside, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
+- The row of buttons under the port holds the preset views: Harbour, Follow ship, Captain's view, Tug orbit, Aboard the tug, Pilot boat orbit, Aboard the pilot boat, Dockside, Harbour entrance, Container terminal, Victoria Quay and Maritime Museum. Edit them in `PRESETS`. The home page has no zoom, rotate or tilt buttons; `/map/` keeps its buttons.
 - Captain's view (`bridge()`) and Dockside (`dock()`) are eye-level views built with `eyes()`: dragging turns the head, scrolling or pinching narrows the view. `BRIDGE` holds the eye position for each kind of ship and must match the bridges in `3d/vessels.js`.
+- Tug and pilot boat views: `around()` laps the craft and turns back rather than pass through another hull (`hidden()`); `deck()` is the view from the helm. `HELM` holds the eye positions and must match the wheelhouses in `tug()` and `pilot()` in `3d/vessels.js`. `tugNow()` picks the working tug.
 - A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Movements in the menu.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
 - Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. Visitors whose device asks for reduced motion start with it off.

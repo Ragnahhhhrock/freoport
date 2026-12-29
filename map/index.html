@@ -258,6 +258,7 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 <script src="/geo.js"></script>
 <script src="/trains.js"></script>
 <script src="/buses.js"></script>
+<script src="/signs.js"></script>
 <script src="/observed.js"></script>
 <script src="/ferries.js?v=2"></script>
 <script src="/aircraft.js?v=1"></script>
@@ -732,7 +733,7 @@ function railNear(r,x,y){let bi=0,bd=1e18;for(let i=0;i<r.p.length;i++){const dx
   const turn=(s,d)=>{const q=routeAt(R,s),o=[];for(let i=1;i<8;i++){const k=i/8*Math.PI,w=106-d*14*Math.cos(k),e=d*14*Math.sin(k);o.push([q.x-Math.sin(q.a)*w+Math.cos(q.a)*e,q.y+Math.cos(q.a)*w+Math.sin(q.a)*e]);}return o;};
   const p=[];for(let s=A;s<=B;s+=40)p.push(side(s,92));p.push(side(B,92),...turn(B,1));for(let s=B;s>=A;s-=40)p.push(side(s,120));p.push(side(A,120),...turn(A,-1),side(A,92));
   const m=[],x0=1290,x1=1385,y0=225,y1=345,r=30;[[x1-r,y0+r,-90],[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180]].forEach(c=>{for(let i=0;i<=6;i++){const k=(c[2]+i*15)*rad;m.push([c[0]+r*Math.cos(k),c[1]+r*Math.sin(k)]);}});m.push(m[0]);
-  boats.push({len:17,wid:5.5,sp:34,hull:'#c8402f',pilot:true,loop:mkRoute(p,0),s:2400},{len:12,wid:3.9,sp:18,hull:'#e0e3e5',loop:mkRoute(m,0),s:100});
+  boats.push({len:19.2,wid:6.1,sp:34,hull:'#1d242b',pilot:true,loop:mkRoute(p,0),s:2400},{len:12,wid:3.9,sp:18,hull:'#e0e3e5',loop:mkRoute(m,0),s:100});
   boats.forEach(b=>{b.s%=b.loop.len;b.v=0;const q=loopAt(b.loop,b.s);b.x=q.x;b.y=q.y;b.a=q.a;b.dx=1;});})();
 function loopAt(r,s){const w=k=>routeXY(r,((k%r.len)+r.len)%r.len),q=w(s),a=w(s-5),b=w(s+5);return{x:q[0],y:q[1],a:Math.atan2(b[1]-a[1],b[0]-a[0])};}
 /* ---- hull collision test: two rectangles at any angle, m metres of clearance ---- */
@@ -914,7 +915,7 @@ function drawTugR(t){if(t.line)line3(...tugWinch(t),2.5,t.line[0],t.line[1],3,1.
 function drawBoat(b){
   const d=1;
   box(b.x-b.len/2,b.y-b.wid/2,b.len,b.wid,3,b.hull,b.hull,false);
-  box(b.x-d*1-3,b.y-2,6,4,7,'#f2f4f5','#dde1e3',false,3);if(b.pilot)box(b.x-d*1-3,b.y-2,6,4,7.6,'#c8402f','#c8402f',false,7);
+  box(b.x-d*1-3,b.y-2,6,4,7,'#f2f4f5','#dde1e3',false,3);if(b.pilot)box(b.x-d*2-4,b.y-2.2,8,4.4,7.6,'#e2391f','#e2391f',false,3);
   lamp(b.x,b.y,8,12,'amber',.9);
 }
 
@@ -2024,7 +2025,7 @@ const LV=(function(){
   // every booking by someone else that overlaps o; stops at the first unless told to go on
   const scan=(o,v,f)=>{const i=Math.floor(o.x/C),j=Math.floor(o.y/C);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(let q=0;q<l.length;q++){const w=l[q];if(w.v!==v&&(Math.abs(w.z-o.z)<=4.5||w.end||o.end)&&meet(o,w)&&f(w))return w;}}return null;};
   // did m drive over the spot where v is now? then m is in front of v in the same queue
-  const leads=(m,v)=>{if(!m.road||!v.road||m.x===undefined||v.x===undefined)return -1;const d0=Math.hypot(m.x-v.x,m.y-v.y);if(d0>90)return -1;for(let d=d0;d<=d0*1.3+1.5;d+=1){if(m.s-d<m.C[0])return -1;const q=at(m,m.s-d),r=at(m,m.s-d+1);if(Math.hypot(q[0]-v.x,q[1]-v.y)<1.1&&(r[0]-q[0])*v.hx+(r[1]-q[1])*v.hy>.85)return d;}return -1;};
+  const leads=(m,v)=>{if(!m.road||!v.road||m.x===undefined||v.x===undefined)return -1;const d0=Math.hypot(m.x-v.x,m.y-v.y);if(d0>150)return -1;for(let d=d0;d<=d0*1.3+1.5;d+=1){if(m.s-d<m.C[0])return -1;const q=at(m,m.s-d),r=at(m,m.s-d+1);if(Math.hypot(q[0]-v.x,q[1]-v.y)<1.1&&(r[0]-q[0])*v.hx+(r[1]-q[1])*v.hy>.85)return d;}return -1;};
   // how w's driver relates to v at spot o: 1 in front in the same queue, 2 behind in it, 0 neither (which includes a road that loops back over itself)
   const queue=(o,v,w,c)=>{const near=x=>Math.abs(x-(o.k*2+(o.off||0)-v.s))<o.hl+w.hl+4,a=c||[leads(w.v,v),leads(v,w.v)],p=w.k*2+(w.off||0)-w.v.s;return a[0]>=0&&near(a[0]+p)?1:a[1]>=0&&near(p-a[1])?2:0;};
   const taken=(o,v,booked)=>scan(o,v,w=>w.t===0||(w.t===1&&!booked&&!queue(o,v,w))); // t: 0 vehicle and stopping room, 1 crossing, 2 waiting to cross
@@ -2043,21 +2044,30 @@ const LV=(function(){
   const book=(v,o)=>{o.t=0;add(o);v.cl.push(o);v.K=o.k;};
   function start(v,s){v.s=s;v.v=v.v||0;v.wait=v.wait||0;v.cl=[];v.zn=[];v.zK=-1;v.rel=v.A&&v.road?v.L-2:0;const k=Math.floor(s/2),L=[];for(let j=k-Math.ceil(v.rel/2);j<=k+1;j++){const o=claim(v,j);if(taken(o,v))return false;L.push(o);}L.forEach(o=>book(v,o));return true;}
   /* Book a crossing. Vehicles queuing in the same lane share it, as on one green light; anyone else has to wait until it is clear. No one enters without room to leave on the far side. */
-  function cross(v,k){const run=[];for(let j=k;j*2<=v.end+2&&hot(v,j);j++){if(run.length>=(v.cap||70))break;run.push(claim(v,j));}
+  // the light a vehicle is going through, or is first at; vehicles let go by the same green share the junction, and the ground each one books keeps them apart
+  const bend=(v,g)=>{if(g.b===undefined){const p=at(v,g[0]-1),q=at(v,g[0]+1),e=g[0]+g[1].r*2,m=at(v,e-1),n=at(v,e+1),a=q[0]-p[0],b=q[1]-p[1],c=n[0]-m[0],d=n[1]-m[1];g.b=Math.atan2(a*d-b*c,a*c+b*d);}return g.b;}; // how far it turns there, right is positive: lanes may go together if their paths do not cross
+  const green=v=>{let r=null;if(v.sg)for(const g of v.sg)if(g[1].two&&g[0]<v.s+v.L/2+16&&g[0]>v.s-130)r=g;return r;},mate=(a,m,v0)=>{const b=a&&!v0.A&&!m.A&&green(m);if(!b||a[1]!==b[1]||a[2]!==b[2])return false;const d=(v0.ln||0)-(m.ln||0);return d===0||(d<0?bend(v0,a)<=bend(m,b)+.25:bend(m,b)<=bend(v0,a)+.25);};
+  function cross(v,k){const run=[],gr=green(v);for(let j=k;j*2<=v.end+2&&hot(v,j);j++){if(run.length>=(v.cap||70))break;run.push(claim(v,j));}
+    // a red light further on: wait here, clear of the crossing, unless there is room to pull up at its line beyond the junction being crossed now
+    if(run.length&&v.sg&&v.sg.length){const F=k*2+v.L/2+1;let i=0;while(i<run.length&&!held(v,F-2+i*2,F+i*2))i++;if(i<run.length){const at=F+i*2,g=v.sg.find(q=>q[1].two&&q[0]>F-14&&q[0]<at-2);if(i&&g&&at-g[0]>g[1].r*1.9+v.L+2)run.length=i;else{unask(v);v.by=RED;v.why='L';return false;}}}
     const M=new Set(),R=new Map();let no=null;
-    for(let i=0;i<run.length&&!no;i++){const o=run[i];scan(o,v,w=>{if(w.t===2){if(v.wait<.5&&!v.zn.length&&!v.cl.some(b=>w.v.ask.some(z=>meet(z,b))))no=w;}else{let c=R.get(w.v);if(!c)R.set(w.v,c=[leads(w.v,v),leads(v,w.v)]);const r=queue(o,v,w,c);if(r===1)M.add(w.v);if(!r)no=w;}return !!no;});}
+    for(let i=0;i<run.length&&!no;i++){const o=run[i];scan(o,v,w=>{if(w.t===2){if(v.wait<.5&&!v.zn.length&&!v.cl.some(b=>w.v.ask.some(z=>meet(z,b))))no=w;}else{let c=R.get(w.v);if(!c)R.set(w.v,c=[leads(w.v,v),leads(v,w.v)]);const r=queue(o,v,w,c);if(r===1)M.add(w.v);if(!r&&!mate(gr,w.v,v))no=w;}return !!no;});}
     if(!no&&M.size){let D=0;M.forEach(m=>{D+=m.L+3;if(m.v<1&&m.wait>.5)no=m.cl[0];});const e=run[run.length-1].k;for(let j=1;j*2<=D&&!no;j++){if((e+j)*2>v.end)break;if(hot(v,e+j)){no=run[0];no.v=v;break;}no=scan(claim(v,e+j),v,w=>w.t===0&&!M.has(w.v)&&w.v.v<2.5);}}
     if(no){v.by=no.v;v.why="X"+no.t;if(v.wait>4&&v.wait%16<12){if(!v.ask){v.ask=run;run.forEach(q=>{q.t=2;add(q);});}}else unask(v);return false;}
     unask(v);run.forEach(o=>{o.t=1;add(o);v.zn.push(o);});v.zK=run[run.length-1].k;return true;}
-  function extend(v){const k=v.K+1;if(k*2>v.end+2)return false;const h=hot(v,k);if(h&&k>v.zK&&!cross(v,k))return false;
+  /* Traffic lights and stop signs. v.sg lists the stop lines on the way: [distance along the path, light, which of its approaches] or [distance, 'stop'].
+     Room that is already booked past a line stays booked, so nobody brakes for a light that changes too late. */
+  const RED={boom:true};
+  const held=(v,a,b)=>{if(v.sg)for(const g of v.sg)if(g[0]>=a&&g[0]<b){if(g[1]==='stop'){if(v.okS===g[0])continue;if(v.v<.6&&g[0]-v.s-v.L/2<7){v.okS=g[0];continue;}return true;}if(SIG.state(g[1],g[2])!==2)return true;}return false;};
+  function extend(v){const k=v.K+1;if(k*2>v.end+2)return false;if(held(v,v.K*2+v.L/2+1,k*2+v.L/2+1)){unask(v);v.by=RED;v.why='L';return false;}const h=hot(v,k);if(h&&k>v.zK&&!cross(v,k))return false;
     const o=claim(v,k),w=taken(o,v,h||v.zn.length>0);if(w){v.by=w.v;v.why="B"+w.t;return false;}book(v,o);return true;}
-  const touching=(B,v)=>{for(const o of B){const i=Math.floor(o.x/C),j=Math.floor(o.y/C);let p=null;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(const w of l){const m=w.v;if(w.t!==0||m===v||m===p||!m.bd)continue;p=m;for(const q of m.bd)if((Math.abs(q.z-o.z)<=4.5||q.end||o.end)&&meet(o,q))return true;}}}return false;};
+  const touching=(B,v)=>{for(const o of B){const i=Math.floor(o.x/C),j=Math.floor(o.y/C);let p=null;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(const w of l){const m=w.v;if(w.t!==0||m===v||m===p||!m.bd&&!m.ped)continue;if(!m.ped)p=m;for(const q of m.ped?[w]:m.bd)if((Math.abs(q.z-o.z)<=4.5||q.end||o.end)&&meet(o,q))return m;}}}return null;};
   function go(v,dt,top){ // advance one step; returns true at the end of the path
-    const B=v.B||12,need=v.v*v.v/(2*B)+v.v*dt+4;if(!(v.retry>simT)||v.retry>simT+1)while(v.K*2<v.s+need)if(!extend(v)){v.retry=v.K*2<v.end?simT+(v.v>1?.08:.25+.1*Math.random()):0;break;} // no need to ask again every frame
+    const B=v.B||12,need=v.v*v.v/(2*B)+v.v*dt+4;if(!(v.retry>simT)||v.retry>simT+1)while(v.K*2<v.s+need)if(extend(v))v.by=null;else{v.retry=v.K*2<v.end?simT+(v.v>1?.08:v.by===RED?.12:.2+.1*Math.random()):0;break;} // no need to ask again every frame
     const room=Math.max(0,Math.min(v.K*2,v.end)-v.s-(v.K*2<v.end?.3:0));let want=Math.min(top,Math.sqrt(2*B*room)*.95+(v.K*2>=v.end?1:0));
     for(const o of v.cl){const d=o.k*2-v.s,l=o.lim;if(d<-8)continue;if(l<want){const m=Math.sqrt(l*l+2*B*.6*Math.max(0,d));if(m<want)want=m;}}
     v.v+=clamp(want-v.v,-2.5*B*dt,(v.acc||9)*dt);if(v.v<0)v.v=0;let d=Math.min(v.v*dt,room);v.s+=d;let o=pose(v,v.s),bd=bodies(v,v.s,o);
-    if(d>0&&v.x!==undefined&&touching(bd,v)){v.s-=d;d=0;v.v=0;o=pose(v,v.s);bd=bodies(v,v.s,o);} // last word: the bodies themselves may not touch
+    const hit=d>0&&v.x!==undefined&&touching(bd,v);if(hit){v.by=hit;v.why='T';v.s-=d;d=0;v.v=0;o=pose(v,v.s);bd=bodies(v,v.s,o);} // last word: the bodies themselves may not touch
     if(d<.02*dt+1e-4&&v.s<v.end-.3)v.wait+=dt;else if(v.v>2){v.wait=0;unask(v);}
     v.bd=bd;if(v.A)v.pc=v.road?v.np:pieces(v,v.s);const S=v.s-(v.rel||0);while(v.cl.length&&v.cl[0].k*2+1<S)del(v.cl.shift());while(v.zn.length&&v.zn[0].k*2+1<S)del(v.zn.shift());
     v.x=o.x;v.y=o.y;v.a=Math.atan2(o.s,o.c)+(v.rev?Math.PI:0);v.dx=Math.cos(v.a);v.dy=Math.sin(v.a);v.hx=o.c;v.hy=o.s;return v.s>=v.end-.05;}
@@ -2276,30 +2286,89 @@ function lanePt(e,u,li){const p=RT.nodes[e.a],o=e.lanes[li%e.lanes.length],q=[p[
 // height of a vehicle that is on a bridge; near either end it still counts as being at road level too
 function onDeck(o){for(const b of BRG){const dx=o.x-b.g.S[0],dy=o.y-b.g.S[1],u=dx*b.ex+dy*b.ey,s=-dx*b.ey+dy*b.ex,out=Math.max(b.u0-u,u-b.u1);if(out>30||Math.abs(s)>b.hw||Math.abs(o.c*b.ex+o.s*b.ey)<=.75)continue;
   o.end=out>-30;if(out<=0)o.z=Math.max(0,b.top(u,b.L));return;}}
-function rtTurn(e,hv){ // pick the road to take at the end of this one
-  const qi=hv*2+rtWeekend(),T=e.turn[qi];if(!T)return null;const A=RT.adj[e.to].filter(f=>f.on&&f.to!==e.a);let tot=0;const w=A.map(f=>{const k=T.get(f.to)||0;tot+=k;return k;});
+/* ================= traffic lights and signs (signs.js, from OpenStreetMap) =================
+   Lights within 40 m of each other work as one junction. Each way in gets its own green in turn, longer on bigger roads. Timing is an estimate. */
+const SIG=(function(){
+  const P=SIGNS.sig.map(p=>({x:p[0],y:p[1]})),S=[];P.forEach(p=>{const near=S.filter(k=>k.p.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<40)),k={p:[p]};near.forEach(n=>{k.p.push(...n.p);S.splice(S.indexOf(n),1);});S.push(k);});
+  const inn=RT.nodes.map(()=>[]);RT.E.forEach(e=>inn[e.to].push(e));const app=[],sites=[];
+  S.forEach(k=>{k.x=k.p.reduce((a,p)=>a+p.x,0)/k.p.length;k.y=k.p.reduce((a,p)=>a+p.y,0)/k.p.length;const far=Math.max(...k.p.map(p=>Math.hypot(p.x-k.x,p.y-k.y)));let r=0;
+    RT.nodes.forEach((n,i)=>{if(RT.fork[i]){const d=Math.hypot(n[0]-k.x,n[1]-k.y);if(d<far+6)r=Math.max(r,d);}});k.r=clamp(r?r+9:4,4,55);const A=[];
+    RT.E.forEach(e=>{const p=RT.nodes[e.a],q=RT.nodes[e.to],fx=p[0]-k.x,fy=p[1]-k.y,d0=Math.hypot(fx,fy);if(d0<=k.r||d0>k.r+e.len)return;const b=fx*e.dx+fy*e.dy,c=d0*d0-k.r*k.r,D=b*b-c;if(D<=0)return;let u=-b-Math.sqrt(D);if(u<0||u>e.len)return;
+      let f=e,L=0,ok=false;for(let j=0;j<40&&f&&!ok;j++){const a=RT.nodes[f.a];ok=k.p.some(g=>{const w=clamp((g.x-a[0])*f.dx+(g.y-a[1])*f.dy,0,f.len);return Math.hypot(g.x-a[0]-w*f.dx,g.y-a[1]-w*f.dy)<5;});L+=f.len;if(L>k.r*2.2+e.len)break;const o=RT.adj[f.to].filter(h=>h.on&&h.to!==f.a).sort((m,n)=>(n.dx*f.dx+n.dy*f.dy)-(m.dx*f.dx+m.dy*f.dy))[0];f=o&&o.dx*f.dx+o.dy*f.dy>.5?o:null;}
+      if(!ok||e.c<2)return;e.hot.forEach(h=>{if(h[0]<u+2&&h[1]>u-1&&u-h[0]<12)u=Math.max(0,h[0]-.5);});A.push({e,u});});
+    if(!A.length)return;k.i=sites.length;k.off=k.i*17;
+    // one turn for each way in; a crossing in the middle of a road has one light for both ways, then a red for people on foot
+    k.ph=[];if(r)A.sort((a,b)=>b.e.c-a.e.c).forEach(a=>{let g=k.ph.findIndex(h=>h.dx*a.e.dx+h.dy*a.e.dy>.8);if(g<0){g=k.ph.length;k.ph.push({dx:a.e.dx,dy:a.e.dy,t:a.e.c>4?24:a.e.c>3?17:a.e.c>2?12:9});}a.g=g;});else{k.ph=[{t:38}];A.forEach(a=>{a.g=0;});}
+    if(k.ph.length<2)k.ph.push({t:9});let t0=0;k.ph.forEach(h=>{h.a=t0;t0+=h.t+5;});k.T=t0;
+    A.forEach(a=>{const e=a.e;const q=lanePt(e,a.u,0);(e.gate=e.gate||[]).push([a.u,k,a.g]);app.push({S:k,g:a.g,x:q[0],y:q[1],dx:e.dx,dy:e.dy,e,u:a.u});});k.two=r>0;sites.push(k);});
+  // 2 green, 1 amber, 0 red
+  const state=(k,g)=>{const h=k.ph[g],t=(simT+k.off)%k.T-h.a;return t<0||t>=h.t+3.5?0:t<h.t?2:1;};
+  const stops=[];SIGNS.stop.forEach(p=>{let b=null,bd=6;RT.E.forEach(e=>{if(e.dx*p[2]+e.dy*p[3]<.8)return;const a=RT.nodes[e.a],u=clamp((p[0]-a[0])*e.dx+(p[1]-a[1])*e.dy,0,e.len),d=Math.hypot(a[0]+u*e.dx-p[0],a[1]+u*e.dy-p[1]);if(d<bd){bd=d;b=[e,u];}});
+    if(b){let u=b[1];b[0].hot.forEach(h=>{if(h[0]<u+2&&h[1]>u-1&&u-h[0]<8)u=Math.max(0,h[0]-.5);});(b[0].gate=b[0].gate||[]).push([u,'stop']);const q=lanePt(b[0],u,0);stops.push([q[0],q[1],b[0].dx,b[0].dy]);}});
+  /* Posts stand on the verge: to the left of the traffic (side 1) or the right (side -1), clear of every road, rail line, building and the water. */
+  const verge=(x,y,dx,dy,side=1,w=0,max=26)=>{for(let o=1.5;o<max;o+=.5){const px=x+dy*o*side,py=y-dx*o*side,ok=(a,b)=>!nearRoad(a,b,.35)&&!inBld(a,b)&&!onWater(a,b);if(ok(px,py)&&(!w||(ok(px+dy*w*side,py-dx*w*side)&&ok(px+dy*w*side/2,py-dx*w*side/2)))&&!rtDeckAt(px,py))return[px,py];}return null;};
+  const posts=[],put=(q,o)=>{if(q&&!posts.some(p=>Math.hypot(p.x-q[0],p.y-q[1])<(o.t===p.t?3:1.1)&&(o.t!=='sig'||p.dx*o.dx+p.dy*o.dy>.7)))posts.push({x:q[0],y:q[1],...o});};
+  app.forEach(a=>{const o={t:'sig',S:a.S,g:a.g,dx:a.dx,dy:a.dy};put(verge(a.x,a.y,a.dx,a.dy),o);
+    if(a.S.r>10){const t=Math.max(12,-((a.x-a.S.x)*a.dx+(a.y-a.S.y)*a.dy)*2);put(verge(a.x+a.dx*t,a.y+a.dy*t,a.dx,a.dy,1),o);if(a.e.c>=4)put(verge(a.x+a.dx*t,a.y+a.dy*t,a.dx,a.dy,-1),o);}});
+  const std=(L,t,side)=>L.forEach(p=>put(verge(p[0],p[1],p[2],p[3],side||1),{t,dx:p[2],dy:p[3],v:p[4]}));
+  std(SIGNS.stop.map(p=>[p[0]-p[2]*1,p[1]-p[3]*1,p[2],p[3]]),'stop');std(SIGNS.give,'give');std(SIGNS.rbt.map(p=>[p[0]-p[2]*9,p[1]-p[3]*9,p[2],p[3]]),'rbt');std(SIGNS.speed,'speed');
+  // painted stop lines: middle, direction and width
+  const lines=app.map(a=>[a.e,a.u]).concat(RT.E.flatMap(e=>(e.gate||[]).filter(g=>g[1]==='stop').map(g=>[e,g[0]]))).map(([e,u])=>{const a=lanePt(e,u,0),b=lanePt(e,u,e.lanes.length-1);return{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,dx:e.dx,dy:e.dy,w:Math.hypot(a[0]-b[0],a[1]-b[1])+3};}).filter(l=>!rtDeckAt(l.x,l.y)&&!onWater(l.x,l.y));
+  return{app,sites,state,stops,verge,posts,put,lines};
+})();
+/* Direction signs. Text: [the junction ahead x, y], [a point back along the road x, y], colour, rows. Row: [arrow, main text, white street plate, State Route or Tourist Drive number].
+   real: worded as in photographs of the actual sign. The others are composed from the published route numbers and destinations of each road. */
+const DIRS=[
+  {at:[1925,822],to:[1,.5],real:1,rows:[['u','Perth City','',6],['r','Rockingham','STIRLING HWY',5]]},
+  {at:[2215,1075],to:[-.75,-.66],rows:[['u','Fremantle','',6],['l','Rockingham','STIRLING HWY',5],['r','North Quay','',5]]},
+  {at:[2084,858],to:[-.1,1],rows:[['u','Rockingham','',5],['l','Perth City','CANNING HWY',6],['r','Fremantle','',6]]},
+  {at:[2045,1075],to:[.1,-1],rows:[['u','North Quay','',5],['l','Fremantle','CANNING HWY',6],['r','Perth City','',6]]},
+  {at:[2106,300],to:[.05,-1],rows:[['u','Perth','',5],['l','Fremantle Harbour','TYDEMAN RD','T204']]},
+  {at:[2050,110],to:[.8,.5],rows:[['l','Perth','STIRLING HWY',5],['r','Rockingham','',5]]},
+  {at:[2215,-275],to:[-.6,.8],rows:[['u','Rockingham','',5],['r','Fremantle','QUEEN VICTORIA ST',12]]},
+  {at:[2060,-55],to:[-.6,.8],rows:[['u','Fremantle','',12],['r','Fremantle Harbour','TYDEMAN RD','T204']]},
+  {at:[1690,-360],to:[-.1,-1],blue:1,rows:[['l','NORTH QUAY','PORT BEACH RD',0],['r','COTTESLOE','','T204']]},
+  {at:[1760,-660],to:[-1,.3],rows:[['u','North Quay','',0],['l','Fremantle','TYDEMAN RD','T204']]},
+  {at:[1480,-575],to:[1,-.3],rows:[['u','Cottesloe','','T204'],['r','Fremantle','TYDEMAN RD','T204']]},
+  {at:[590,-660],to:[-1,0],blue:1,real:1,ring:1,rows:[['u','BERTHS 1 & 2 RAIL TERMINAL','',0],['l','','NOBLE CL',0],['r','TRUCK FACILITY','',0],['u','FERRY TERMINAL','',0],['r','PUBLIC WEIGHBRIDGE','',0]]},
+  {at:[1575,1672],to:[-.65,.75],rows:[['l','Perth Airport','LEACH HWY',7],['r','Fremantle','HIGH ST',7]]},
+  {at:[1760,745],to:[-.9,-.5],rows:[['u','Fremantle','',12],['r','North Fremantle','QUEEN VICTORIA ST',12]]},
+  {at:[2340,1220],to:[-.75,-.66],truck:1,rows:[['','TRUCKS TO','',0],['','NORTH QUAY','',0],['','USE LEACH HWY','',7]]},
+  {at:[2035,888],to:[1,.5],blue:1,real:1,finger:1,rows:[['l','NORTH QUAY','STIRLING HWY',0]]}
+];
+DIRS.forEach(d=>{const l=Math.hypot(...d.to),tx=d.to[0]/l,ty=d.to[1]/l;let b=null,bd=45;RT.E.forEach(e=>{if(e.c<3||e.dx*tx+e.dy*ty<.7)return;const a=RT.nodes[e.a],u=clamp((d.at[0]-a[0])*e.dx+(d.at[1]-a[1])*e.dy,0,e.len),D=Math.hypot(a[0]+u*e.dx-d.at[0],a[1]+u*e.dy-d.at[1])-e.c*3;if(D<bd){bd=D;b=[e,u];}});
+  if(!b)return;const e=b[0],p=lanePt(e,b[1],0);d.w=d.finger?3:4.6;for(const k of[0,-8,8,-16,16,-25,25,-36,36,-48]){const q=SIG.verge(p[0]+e.dx*k,p[1]+e.dy*k,e.dx,e.dy,1,d.w,15);if(q&&!SIG.posts.some(o=>Math.hypot(o.x-q[0]-e.dy*d.w/2,o.y-q[1]+e.dx*d.w/2)<d.w/2+1.2)){Object.assign(d,{x:q[0]+e.dy*d.w/2,y:q[1]-e.dx*d.w/2,dx:e.dx,dy:e.dy});break;}}});
+/* map view: lights and signs as small markers once zoomed in */
+function drawSigns(){if(cam.z<1.1)return;const r=Math.min(5,1.6*cam.z);for(const p of SIG.posts){if(p.x<VIS[0]||p.x>VIS[2]||p.y<VIS[1]||p.y>VIS[3]||rtHidden(p.x,p.y,3))continue;const a=P(p.x,p.y,0),b=P(p.x,p.y,p.t==='sig'?4.2:2.8);ctx.strokeStyle='#d9a21b';ctx.lineWidth=Math.max(1,.12*cam.z*4);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    if(p.t==='sig'){ctx.fillStyle='#15181a';ctx.fillRect(b[0]-r*.8,b[1]-r*1.7,r*1.6,r*3.4);const s=SIG.state(p.S,p.g);ctx.fillStyle=s===2?'#35e06f':s===1?'#ffb02e':'#ff3b2a';ctx.beginPath();ctx.arc(b[0],b[1]+(s===2?1:s===1?0:-1)*r*.95,r*.6,0,7);ctx.fill();}
+    else{ctx.fillStyle=p.t==='stop'?'#c4161c':'#fff';ctx.strokeStyle=p.t==='stop'?'#fff':'#c4161c';ctx.lineWidth=1.2;ctx.beginPath();if(p.t==='speed')ctx.arc(b[0],b[1],r,0,7);else if(p.t==='stop')for(let i=0;i<8;i++){const t=(i+.5)*Math.PI/4;ctx.lineTo(b[0]+Math.cos(t)*r*1.15,b[1]+Math.sin(t)*r*1.15);}else{ctx.moveTo(b[0]-r*1.2,b[1]-r);ctx.lineTo(b[0]+r*1.2,b[1]-r);ctx.lineTo(b[0],b[1]+r*1.1);}ctx.closePath();ctx.fill();ctx.stroke();}}
+  DIRS.forEach(d=>{if(!d.x||rtHidden(d.x,d.y,5))return;const c=P(d.x,d.y,5),w=4*cam.z*VW.S;ctx.fillStyle=d.blue?'#1f5fbf':'#0c7a43';ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.fillRect(c[0]-w/2,c[1]-w*.3,w,w*.6);ctx.strokeRect(c[0]-w/2,c[1]-w*.3,w,w*.6);});}
+function rtTurn(e,hv,from){ // pick the road to take at the end of this one
+  const qi=hv*2+rtWeekend(),T=e.turn[qi];if(!T)return null;const A=RT.adj[e.to].filter(f=>f.on&&f.to!==e.a);let tot=0;const w=A.map(f=>{const k=T.get(f.to)||0,x=from&&f.dx*from.dx+f.dy*from.dy<-.7?0:k;tot+=x;return x;}); // no turning back the way it came at a junction with lights
+  if(from&&tot<=0)return rtTurn(e,hv);
   if(tot<=0)return null;let r=Math.random()*tot;for(let i=0;i<A.length;i++){r-=w[i];if(r<=0&&w[i]>0)return A[i];}return A.find((f,i)=>w[i]>0)||null;}
 function rtPut(v,x,y,lim){const n=v.X.length,d=n?Math.hypot(x-v.X[n-1],y-v.Y[n-1]):0;if(n&&d<.02)return;v.X.push(x);v.Y.push(y);v.C.push(n?v.C[n-1]+d:0);v.V.push(lim);}
 function rtRoute(v,need){ // lay the path further ahead, one road at a time, rounding the corner between each pair
   while(!v.done&&v.C[v.C.length-1]<need){
     const e=v.le,P=u=>lanePt(e,u,v.ln),run=(a,b)=>{if(e.br)for(let u=a+8;u<b-4;u+=8)rtPut(v,...P(u),sp);},sp=RT_SPD[e.c],base=v.C[v.C.length-1]-v.u,mark=(a,b)=>e.hot.forEach(h=>{const x=Math.max(a,h[0]),y=Math.min(b,h[1]);if(y>x)v.H.push([base+x,base+y]);});
-    let f;if(v.plan)f=v.plan[++v.pi]||null;else{f=rtTurn(e,v.hv);if(f&&Math.random()<f.sink[v.hv*2+rtWeekend()])f=null;}
-    if(!f){mark(v.u,e.len);run(v.u,e.len);rtPut(v,...P(e.len),sp);v.done=true;break;}
+    const gates=(e,a,b,at)=>e.gate&&e.gate.forEach(g=>{if(g[0]>=a&&g[0]<b){const d=at(g[0]);if(g[1]!=='stop'&&v.sg.some(q=>q[1]===g[1]&&d-q[0]<g[1].r*3.4))return;v.sg.push([d,g[1],g[2]]);if(g[1].two)v.H.push([d+1,d+g[1].r*1.9]);}});
+    let f;if(v.plan)f=v.plan[++v.pi]||null;else{const g=v.sg[v.sg.length-1];f=rtTurn(e,v.hv,g&&g[1].two&&base+e.len-g[0]<g[1].r*2.6?g[1].ph[g[2]]:null);if(f&&Math.random()<f.sink[v.hv*2+rtWeekend()])f=null;}
+    if(!f){gates(e,v.u,e.len+1,u=>base+u);mark(v.u,e.len);run(v.u,e.len);rtPut(v,...P(e.len),sp);v.done=true;break;}
     const cr=e.dx*f.dy-e.dy*f.dx,cs=e.dx*f.dx+e.dy*f.dy,th=Math.abs(Math.atan2(cr,cs)),merge=f.lanes.length<e.lanes.length,t=th<.2?(e.lanes.length===f.lanes.length?3:14):Math.max(e.lane,f.lane)+7,te=Math.min(t,(e.len-v.u)*.95),tf=Math.min(t,f.len*.45);
     const A=P(e.len-te),B=lanePt(f,tf,v.ln);let X=[(A[0]+B[0])/2,(A[1]+B[1])/2];
     if(Math.abs(cr)>.08){const wx=B[0]-A[0],wy=B[1]-A[1],k=(wx*f.dy-wy*f.dx)/cr,j=(wx*e.dy-wy*e.dx)/cr;if(k>0&&k<3*t&&j<0&&-j<3*t)X=[A[0]+e.dx*k,A[1]+e.dy*k];else if(k>0&&j>0||k<0)X=X;}
-    mark(v.u,e.len-te);run(v.u,e.len-te);rtPut(v,...A,sp);const c0=v.C[v.C.length-1],lim=th<.2?Math.min(sp,RT_SPD[f.c]):Math.min(sp,Math.max(4.2,Math.sqrt(5.5*(te+tf)/2/Math.tan(Math.min(th,2.6)/2))));
+    gates(e,v.u,e.len+.01,u=>base+Math.min(u,e.len-te));gates(f,0,tf,()=>base+e.len-te);mark(v.u,e.len-te);run(v.u,e.len-te);rtPut(v,...A,sp);const c0=v.C[v.C.length-1],lim=th<.2?Math.min(sp,RT_SPD[f.c]):Math.min(sp,Math.max(4.2,Math.sqrt(5.5*(te+tf)/2/Math.tan(Math.min(th,2.6)/2))));
     for(let i=1;i<=6;i++){const k=i/6,m=1-k;rtPut(v,m*m*A[0]+2*m*k*X[0]+k*k*B[0],m*m*A[1]+2*m*k*X[1]+k*k*B[1],lim);}
     const c1=v.C[v.C.length-1];if(merge||RT.fork[e.to]||e.hot.some(h=>h[1]>e.len-te)||f.hot.some(h=>h[0]<tf))v.H.push([c0,Math.max(c1,c0+.5)]);
     v.le=f;v.u=tf;v.es.push([c1-tf,f]);}
   v.end=v.done?v.C[v.C.length-1]:1e9;}
 function rtTrim(v){ // forget road already driven
-  if(v.X.length<90||v.s<(v.trimAt||0))return;v.trimAt=v.s+40;  LV.at(v,v.s-100);const n=v.ai-2;if(n<40)return;v.X.splice(0,n);v.Y.splice(0,n);v.C.splice(0,n);v.V.splice(0,n);const s=v.s-v.L*2;while(v.H.length&&v.H[0][1]<s)v.H.shift();while(v.es.length>1&&v.es[1][0]<s)v.es.shift();}
+  if(v.X.length<90||v.s<(v.trimAt||0))return;v.trimAt=v.s+40;  LV.at(v,v.s-100);const n=v.ai-2;if(n<40)return;v.X.splice(0,n);v.Y.splice(0,n);v.C.splice(0,n);v.V.splice(0,n);const s=v.s-v.L*2;while(v.H.length&&v.H[0][1]<s)v.H.shift();while(v.es.length>1&&v.es[1][0]<s)v.es.shift();while(v.sg.length&&v.sg[0][0]<v.s-140)v.sg.shift();}
 function rtSpawn(fill){ // fill: anywhere on the roads (first load, time change); otherwise where traffic joins
   const we=rtWeekend(),S=fill?RT.cum:RT.src,L=S[we],H=S[2+we],n=RT.E.length;if(!n)return;
   const heavy=Math.random()*(L[n-1]+H[n-1])<H[n-1]?1:0,A=heavy?H:L,r=Math.random()*A[n-1];let lo=0,hi=n-1;while(lo<hi){const m=(lo+hi)>>1;if(A[m]<r)lo=m+1;else hi=m;}
   const e=RT.E[lo],s=rnd(0,e.len*.9),ty=rtPick(e,heavy,we);if(!ty)return;
-  const v=Object.assign({road:true,ln:Math.random()<.5?1:0,k:rnd(.88,1.12),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],es:[[0,e]],le:e,u:0,acc:6,B:11},ty);
+  const v=Object.assign({road:true,ln:Math.random()<.5?1:0,k:rnd(.88,1.12),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,acc:6,B:11},ty);
   if(e.hot.some(h=>h[0]<s+v.L/2+4&&h[1]>s-v.L/2-4))return; // not on a junction
   v.limAt=q=>{LV.at(v,q);return Math.max(v.V[v.ai],0)*v.spd*v.k;};
   rtPut(v,...lanePt(e,0,v.ln),RT_SPD[e.c]);rtRoute(v,s+160);v.v=RT_SPD[e.c]*.5;
@@ -2309,7 +2378,7 @@ const rtName=v=>v.t==='truck'?({rCurtain:'Delivery truck',rTipper:'Tipper truck'
 function rtSpawnBox(fill){ // a container truck on one of the port routes; fill: anywhere along it
   const R=RT.CR;let t=0;R.forEach(r=>t+=r.n*(fill?r.T:1));let x=Math.random()*t,c=R[0];for(const r of R){x-=r.n*(fill?r.T:1);if(x<0){c=r;break;}}if(!c)return;
   let i=0,d=0;if(fill){let u=Math.random()*c.len;while(i<c.p.length-1&&u>c.p[i].len){u-=c.p[i].len;i++;}d=u;}
-  const j=Math.max(0,i-1),e=c.p[j],v=Object.assign({road:true,ln:Math.random()<.65?0:1,k:rnd(.9,1.08),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],es:[[0,e]],le:e,u:0,acc:5,B:11,plan:c.p,pi:j,cr:c,spd:.86,hv:1},loadTruck(boxTruck(Math.random()<c.train?'train':'semi')));
+  const j=Math.max(0,i-1),e=c.p[j],v=Object.assign({road:true,ln:Math.random()<.65?0:1,k:rnd(.9,1.08),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,acc:5,B:11,plan:c.p,pi:j,cr:c,spd:.86,hv:1},loadTruck(boxTruck(Math.random()<c.train?'train':'semi')));
   v.limAt=q=>{LV.at(v,q);return Math.max(v.V[v.ai],0)*v.spd*v.k;};
   rtPut(v,...lanePt(e,0,v.ln),RT_SPD[e.c]);const s=(i?e.len:0)+d+(i?0:v.L/2);rtRoute(v,s+160);
   if(v.H.some(h=>h[0]<s+v.L/2+4&&h[1]>s-v.L/2-4)&&fill)return;v.v=fill?RT_SPD[e.c]*.5:3;
@@ -2339,6 +2408,7 @@ function updateRoadTraffic(dt){
   for(const v of RTV){
     if(!v.done&&v.C[v.C.length-1]<v.s+140)rtRoute(v,v.s+170);
     if(LV.go(v,dt,40))v.dead=true;rtPlace(v);rtTrim(v);
+    if(v.v>3)v.still=0;else if(v.v<.5&&(v.still=(v.still||0)+dt)>80&&!rtSeen(v))v.dead=true; // missed the lights for too long: takes a side street, out of sight
     const over=v.plan?nB>wB*1.3+1:nL>want*1.08,seen=(v.wait>7||over)&&rtSeen(v);
     if(v.wait>(seen?60:25)||(v.wait>7&&!seen&&rtStuck(v)))if(LV.atBooms(v))v.wait=5;else{v.dead=true;LV.gaveUp=(LV.gaveUp||0)+1;if(seen)LV.seenUp=(LV.seenUp||0)+1;} // boxed in: turn off the road, out of sight if possible
     if(over&&(rush||!seen)&&Math.random()<dt*(rush?2:1))v.dead=true;
@@ -2377,9 +2447,11 @@ function busLane(o){const n=Math.ceil(o.L/4),P=[],raw=d=>{d=clamp(d,0,o.L);let a
   let last=-1;for(let i=0;i<=n;i++)if(P[i].k!==null){if(last>=0&&i-last>1)for(let j=last+1;j<i;j++)P[j].k=i-last<=12?lerp(P[last].k,P[i].k,(j-last)/(i-last)):null;last=i;}
   const k=P.map(p=>p.k||0);for(let r=0;r<2;r++){const c=k.slice();for(let i=0;i<=n;i++){let s=0,m=0;for(let j=-2;j<=2;j++)if(c[i+j]!==undefined){s+=c[i+j];m++;}k[i]=s/m;}}
   o.p=P.map((p,i)=>[p.q[0]-p.hy*k[i],p.q[1]+p.hx*k[i]]);o.s=P.map(p=>p.d);o.X=o.p.map(q=>q[0]);o.Y=o.p.map(q=>q[1]);o.H=[];
+  o.sg=[];{const pass=(x,y,dx,dy,r,put)=>{let b=-1,bd=r;for(let i=1;i<o.p.length;i++){const q=o.p[i],p=o.p[i-1],d=Math.hypot(q[0]-x,q[1]-y);if(d<bd&&!inStn(q[0],q[1])){const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;if(((q[0]-p[0])*dx+(q[1]-p[1])*dy)/l>.8){bd=d;b=i;}}}if(b>=0){const q=o.p[b];put(o.s[b]+(x-q[0])*dx+(y-q[1])*dy);}};
+    SIG.app.forEach(g=>pass(g.x,g.y,g.dx,g.dy,9,d=>{o.sg.push([d,g.S,g.g]);}));SIG.stops.forEach(g=>pass(g[0],g[1],g[2],g[3],6,d=>o.sg.push([d,'stop'])));o.sg.sort((a,b)=>a[0]-b[0]);o.sg=o.sg.reduce((l,g)=>{if(g[1]==='stop'||!l.some(q=>q[1]===g[1]&&g[0]-q[0]<g[1].r*3.4))l.push(g);return l;},[]);}
   o.p.forEach((q,i)=>{if(inStn(q[0],q[1]))return;const a=o.p[Math.max(0,i-1)],b=o.p[Math.min(n,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,hx=(b[0]-a[0])/l,hy=(b[1]-a[1])/l,own=new Set();let hot=Math.hypot(q[0]-TRAINS.XC.x,q[1]-TRAINS.XC.y)<16;
     RT.laneAt(q[0],q[1],1.3,w=>{if(w.e.dx*hx+w.e.dy*hy>.93)own.add(w.h);});RT.laneAt(q[0],q[1],3.4,w=>{if(!own.has(w.h))hot=true;if(RT.fork[w.e.a]&&w.u<7||RT.fork[w.e.to]&&w.e.len-w.u<7)hot=true;});
-    if(hot){const z=o.H[o.H.length-1],d=o.s[i];if(z&&d-z[1]<5)z[1]=d+2;else o.H.push([d-2,d+2]);}});return o;}
+    if(hot){const z=o.H[o.H.length-1],d=o.s[i];if(z&&d-z[1]<5)z[1]=d+2;else o.H.push([d-2,d+2]);}});o.sg.forEach(g=>{if(g[1].two)o.H.push([g[0]+1,g[0]+g[1].r*1.9]);});return o;}
 const BUS=(function(){const B=BUSDATA,paths=[];
   const path=i=>{if(paths[i])return paths[i];const f=B.paths[i],p=[],s=[0];for(let k=0;k<f.length;k+=2){p.push([f[k],f[k+1]]);const n=p.length;if(n>1)s.push(s[n-2]+Math.hypot(p[n-1][0]-p[n-2][0],p[n-1][1]-p[n-2][1]));}
     const o=busLane({p,s,L:s[s.length-1],v:[]});
@@ -2408,7 +2480,7 @@ function busPlace(v){const o=v.path,s=v.s;if(v.ty==='art'){const f=BUS.at(o,s+6.
 function busSpawn(t,key,day0,sec,jump){const u=sec-t.t0,ty=BUS.type(t),o=BUS.path(t.r[0]),T=BUS.TY[ty],half=T.L/2+.5;
   const v={t:'bus',bus:true,key,trip:t,day0,ty,L:T.L,W:3,path:o,s:clamp(BUS.sched(t.r,u),half,o.L-.5),v:0,ang:0,nx:0,hold:0,wait:0,ghost:0,dead:false};
   while(v.nx<t.r[1].length-1&&t.r[2][v.nx]<u-15)v.nx++;if(t.r[2][v.nx]<u-15)v.nx++;busPlace(v);
-  Object.assign(v,{road:true,X:o.X,Y:o.Y,C:o.s,H:o.H,end:o.L-T.L/2,B:5,acc:1.6,hv:1,limAt:q=>o.v[clamp(Math.round(q/4),0,o.v.length-1)]});
+  Object.assign(v,{road:true,X:o.X,Y:o.Y,C:o.s,H:o.H,sg:o.sg,end:o.L-T.L/2,B:5,acc:1.6,hv:1,limAt:q=>o.v[clamp(Math.round(q/4),0,o.v.length-1)]});
   if(jump)for(let i=0;i<9;i++){const k=Math.floor(v.s/2),z=LV.taken(LV.claim(v,k),v)||LV.taken(LV.claim(v,k+1),v);if(!z)break;if(z.v.bus||!RTV.includes(z.v)){v.s=Math.max(half,v.s-6);continue;}LV.free(z.v);RTV.splice(RTV.indexOf(z.v),1);}
   if(ty==='art')v.W=4; // room for the bend
   if(!LV.start(v,v.s))return;LV.go(v,0,0);busPlace(v); // never on top of anything: it waits for the space
@@ -2503,6 +2575,7 @@ function draw(t){
   add(1,depth(HELIPAD.x,HELIPAD.y),drawPad);add(3,depth(-530,254),drawSub);ferries.forEach(f=>{if(f.vis)add(f.y<-440&&f.x<-700?1:2,depth(f.x,f.y),()=>drawFerry(f));});add(3,depth(-93,340),drawLanding);add(1,depth(...npXY(-22,-20)),drawNorthport);
   addPTrains(add);
   (sgn>0?[1,2,3]:[3,2,1]).forEach(L=>{if(L!==2)blit(C[L]);items.filter(i=>i.l===L).sort((a,b)=>a.k-b.k).forEach(i=>i.f());});
+  drawSigns();
   drawBirds(t);drawAir(t);
   // cloud shadows
   if(env.dirS>.03||env.cloud>.2){
