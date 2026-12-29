@@ -1,6 +1,7 @@
 ---
 title: Port Beach car park fills up on hot days
 date: 2026-12-29
+time: 17:26
 type: feature
 category: Scenery
 summary: The Port Beach car parks now fill and empty with the heat, the hour and the day of the week, and are packed on hot summer days.
