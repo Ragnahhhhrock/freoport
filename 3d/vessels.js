@@ -1,4 +1,5 @@
 /* Ships, tugs, quay cranes and vehicles. Ship sizes and colours come from the page's vessel list; bow is +x. */
+import {makeRoadVehicles} from './roadvehicles.js?v=1';
 export function makeVessels({THREE,K,GY,HB,V3}){
   const {M,Kit,vc,rnd,pick,glass,cargo,sign,lampMat,glow}=K,lp=(a,b,t)=>a+(b-a)*t;
   const winMat=M('#26343f',{roughness:.15,metalness:.4,emissive:'#ffd08a',emissiveIntensity:0});glow.push([winMat,1.5]);
@@ -154,8 +155,7 @@ export function makeVessels({THREE,K,GY,HB,V3}){
 
   /* ---------- vehicles (real sizes, slightly enlarged so they read from above) ---------- */
   const wheel=(k,x,z,r=.36,w=.28)=>k.add(new THREE.CylinderGeometry(r,r,w,12).rotateX(Math.PI/2).translate(x,r,z),'#15181a'),V={},E=1.12,done=k=>{const g=k.geo();g.scale(E,E,E);return g;};
-  {const k=new Kit();k.box(0,.32,0,4.5,.62,1.8,'#ffffff').box(2,.42,0,.6,.42,1.7,'#ffffff').box(-.25,.94,0,2.5,.52,1.56,'#28333c').box(-.3,1.42,0,1.7,.08,1.5,'#ffffff');for(const x of[-1.4,1.4])for(const z of[-.82,.82])wheel(k,x,z);for(const z of[-.6,.6])k.box(2.28,.6,z,.08,.18,.36,'#f6f3e2').box(-2.24,.65,z,.06,.18,.36,'#a8231c');V.car=done(k);}
-  {const k=new Kit();k.box(-.4,.45,0,4.2,1.85,1.95,'#ffffff').box(2,.45,0,.9,1,1.9,'#ffffff').box(1.75,1.35,0,.7,.75,1.75,'#28333c');for(const x of[-1.6,1.7])for(const z of[-.88,.88])wheel(k,x,z);V.van=done(k);}
+  Object.assign(V,makeRoadVehicles({THREE,Kit})); // cars, utes, vans, trucks and trailers
   /* Perth buses, from photos: silver-grey body, one green band under the windows, green nose and engine cover, black glass, silver roof units. No operator name or logo is drawn.
      opt = Volgren Optimus 12.5 m (Volvo B7RLE and B8RLE), gas = Volgren CR228L (Mercedes-Benz OC500LE), artF and artR = the two halves of the 18 m Volvo B8RLEA, both built around the joint. +x is forward, the kerb and doors are on -z. */
   {const SIL='#adb4bb',LO='#a2a9b0',GR='#22ab66',DG='#108a4c',BK='#191e23',RF='#bcc2c7',W=2.5,h=W/2;
@@ -173,8 +173,6 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     {const k=new Kit();side(k,-6.15,6.05);nose(k,6.05,true);tail(k,-6.15);axle(k,3.45);axle(k,-2.6);door(k,5.2,1.2);door(k,.45,1.3);pod(k,1.6,6.6,.42,2.05);pod(k,-4.5,2.2,.3);V.busGas=done(k);}
     {const k=new Kit();side(k,.35,10.45);nose(k,10.45);axle(k,7.95);axle(k,2.2);door(k,9.55,1.2);door(k,5,1.3);pod(k,6.6,4.2);V.busArtF=done(k);}
     {const k=new Kit();side(k,-7.05,-.45);tail(k,-7.05);axle(k,-4);door(k,-1.6,1.2);pod(k,-3,3.2);pod(k,-6.1,1.4,.24);for(let i=0;i<9;i++)k.box(-.45+i*.11,.42,0,.07,2.5,i%2?W-.02:W-.16,i%2?'#4b5258':'#30363b');V.busArtR=done(k);}}
-  {const k=new Kit();k.box(-1.2,1,0,5.6,2.4,2.4,'#ffffff').box(3,.5,0,1.9,2.2,2.3,'#e3e7e9').box(3.75,1.5,0,.45,.9,2.1,'#28333c').box(0,.6,0,8,.4,1.2,'#3a4147');for(const x of[-2.8,2.8])for(const z of[-1,1])wheel(k,x,z,.48);V.rigid=done(k);}
-  {const k=new Kit();k.box(6.4,.55,0,2.1,2.65,2.45,'#ffffff').box(7.35,1.8,0,.25,1.05,2.2,'#26333d').box(4.9,.6,0,2.4,.6,1.3,'#30373d').box(-3.1,1,0,12.7,.32,2.4,'#3f464b').box(7.5,.4,0,.25,.6,2.4,'#c8ced1');for(const x of[6.6,4.7,3.4,-6.4,-7.7,-9])for(const z of[-1.02,1.02])wheel(k,x,z,.5,.4);V.semi=k.geo();}
   {const k=new Kit();k.box(0,.5,0,4.6,.7,1.85,'#f2c230').box(.5,1.2,0,1.9,.75,1.7,'#28333c').box(.5,1.95,0,1.7,.1,1.6,'#f2c230').box(.5,2.05,0,.5,.2,1.2,'#ff9d1e').box(-1.5,1.1,0,1.7,.3,1.8,'#d9ad28');for(const x of[-1.5,1.5])for(const z of[-.85,.85])wheel(k,x,z,.4);V.ute=done(k);}
   // straddle carrier: stands over the box it carries
   {const k=new Kit(),c='#e3a421';for(const z of[-2.35,2.35]){k.box(0,1.3,z,8.6,.8,.75,c).box(0,11.4,z,9,.8,.7,c);for(const x of[-3.6,-1.2,1.2,3.6])wheel(k,x,z,.8,.6);for(const x of[-3.7,3.7])k.box(x,1.6,z,.6,10,.6,c);k.beam([-3.7,2.4,z],[0,11,z],.22,c).beam([3.7,2.4,z],[0,11,z],.22,c);}for(const x of[-3.7,0,3.7])k.box(x,11.5,0,.7,.7,5,c);k.box(-1.2,12.1,0,3.4,1.1,3.6,'#b98312').box(3.6,8.6,-1.3,1.9,2.1,1.7,'#f4f5f5').box(3.65,9.1,-1.3,1.94,1.2,1.74,'#26333d').box(0,7.3,0,12,.4,2.2,'#4a5157');for(const x of[-2.6,2.6])for(const z of[-.8,.8])k.box(x,7.6,z,.1,3.9,.1,'#22262a');V.straddle=k.geo();}

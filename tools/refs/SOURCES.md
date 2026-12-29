@@ -1,6 +1,6 @@
 # Reference photographs for the 3D landmarks
 
-The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from these photographs on Wikimedia Commons. None of the photographs are copied into this repository or shown on the site. Sizes come from OpenStreetMap footprints and published figures, not from the photos.
+The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from these photographs on Wikimedia Commons. Apart from three credited vehicle photographs in the blog post on container trucks (`blog/img/container-trucks/photo-*.jpg`, resized), none of the photographs are copied into this repository or shown on the site. Sizes come from OpenStreetMap footprints and published figures, not from the photos.
 
 ## Round House (36)
 
@@ -829,3 +829,121 @@ Commons has almost nothing usable here, so `3d/portbeach.js` was shaped by looki
 - Layout of all sites: Google Maps aerial and 3D views
 
 Estimated, because no clear photograph was found: walls and colours of the surf club's Port Beach annexe, the long sides of the Port Beach toilet block, and all heights.
+
+## Trucks on Port Beach Road, Rous Head (3d/roadvehicles.js) (95)
+
+- [DAF CF, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:DAF_CF,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [DAF CF, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:DAF_CF,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [DAF CF, North Fremantle, 2020 (03).jpg](https://commons.wikimedia.org/wiki/File:DAF_CF,_North_Fremantle,_2020_%2803%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Ford L series, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Ford_L_series,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Freightliner Argosy, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Argosy,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Freightliner Argosy, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Argosy,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Freightliner Columbia, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Columbia,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Freightliner Coronado, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Coronado,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Freightliner Coronado, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Coronado,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Freightliner Coronado, North Fremantle, 2020 (03).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Coronado,_North_Fremantle,_2020_%2803%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Hino 700, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Hino_700,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Hino 700, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Hino_700,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [International S series, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:International_S_series,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Isuzu F-Series, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Isuzu_F-Series,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Isuzu F-Series, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Isuzu_F-Series,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Isuzu F-Series, North Fremantle, 2020 (03).jpg](https://commons.wikimedia.org/wiki/File:Isuzu_F-Series,_North_Fremantle,_2020_%2803%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Iveco EuroCargo, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Iveco_EuroCargo,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Iveco Powerstar, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Iveco_Powerstar,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Iveco Powerstar, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Iveco_Powerstar,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Iveco Stralis X-Way, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Iveco_Stralis_X-Way,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Iveco Stralis, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Iveco_Stralis,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Iveco Stralis, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Iveco_Stralis,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth C508, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_C508,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth K104, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_K104,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth K104, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_K104,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth K104, North Fremantle, 2020 (03).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_K104,_North_Fremantle,_2020_%2803%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth K200, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_K200,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth T300, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_T300,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth T300, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_T300,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth T359, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_T359,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth T404, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_T404,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth T409, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_T409,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth T409, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_T409,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth T409, North Fremantle, 2020 (03).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_T409,_North_Fremantle,_2020_%2803%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth T409, North Fremantle, 2020 (04).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_T409,_North_Fremantle,_2020_%2804%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth T409, North Fremantle, 2020 (05).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_T409,_North_Fremantle,_2020_%2805%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Kenworth T604, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Kenworth_T604,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [MAN TGS, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:MAN_TGS,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [MAN TGS, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:MAN_TGS,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [MAN TGX, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:MAN_TGX,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [MAN TGX, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:MAN_TGX,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mack Qantum, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Mack_Qantum,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mack Trident, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Mack_Trident,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mack Trident, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Mack_Trident,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Actros 2646, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros_2646,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Actros 2646, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros_2646,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Actros 2646, North Fremantle, 2020 (03).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros_2646,_North_Fremantle,_2020_%2803%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Actros 2651, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros_2651,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Actros 2651, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros_2651,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Actros 2653, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros_2653,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Actros 2653, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros_2653,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Actros 2658, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros_2658,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Actros, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Actros, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Atego 2328, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Atego_2328,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Atego 2328, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Atego_2328,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Mercedes-Benz Axor 1833, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Axor_1833,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania G440, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Scania_G440,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania G480, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Scania_G480,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania G480, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Scania_G480,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R480, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Scania_R480,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R500, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Scania_R500,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R500, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Scania_R500,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R500, North Fremantle, 2020 (03).jpg](https://commons.wikimedia.org/wiki/File:Scania_R500,_North_Fremantle,_2020_%2803%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R500, North Fremantle, 2020 (04).jpg](https://commons.wikimedia.org/wiki/File:Scania_R500,_North_Fremantle,_2020_%2804%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R500, North Fremantle, 2020 (05).jpg](https://commons.wikimedia.org/wiki/File:Scania_R500,_North_Fremantle,_2020_%2805%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R560, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Scania_R560,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R560, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Scania_R560,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R560, North Fremantle, 2020 (03).jpg](https://commons.wikimedia.org/wiki/File:Scania_R560,_North_Fremantle,_2020_%2803%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R560, North Fremantle, 2020 (04).jpg](https://commons.wikimedia.org/wiki/File:Scania_R560,_North_Fremantle,_2020_%2804%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R560, North Fremantle, 2020 (05).jpg](https://commons.wikimedia.org/wiki/File:Scania_R560,_North_Fremantle,_2020_%2805%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R560, North Fremantle, 2020 (06).jpg](https://commons.wikimedia.org/wiki/File:Scania_R560,_North_Fremantle,_2020_%2806%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R560, North Fremantle, 2020 (07).jpg](https://commons.wikimedia.org/wiki/File:Scania_R560,_North_Fremantle,_2020_%2807%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania R560, North Fremantle, 2020 (08).jpg](https://commons.wikimedia.org/wiki/File:Scania_R560,_North_Fremantle,_2020_%2808%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Scania T500, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Scania_T500,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [UD Quon, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:UD_Quon,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [UD Quon, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:UD_Quon,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [UD Quon, North Fremantle, 2020 (03).jpg](https://commons.wikimedia.org/wiki/File:UD_Quon,_North_Fremantle,_2020_%2803%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [UD Quon, North Fremantle, 2020 (04).jpg](https://commons.wikimedia.org/wiki/File:UD_Quon,_North_Fremantle,_2020_%2804%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH 520, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH_520,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH 540, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH_540,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH 540, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH_540,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH 540, North Fremantle, 2020 (03).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH_540,_North_Fremantle,_2020_%2803%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH 540, North Fremantle, 2020 (04).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH_540,_North_Fremantle,_2020_%2804%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH 540, North Fremantle, 2020 (08).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH_540,_North_Fremantle,_2020_%2808%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH 540, North Fremantle, 2020 (10).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH_540,_North_Fremantle,_2020_%2810%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH12, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH12,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH16, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH16,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH16, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH16,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH16, North Fremantle, 2020 (03).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH16,_North_Fremantle,_2020_%2803%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH16, North Fremantle, 2020 (04).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH16,_North_Fremantle,_2020_%2804%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FH16, North Fremantle, 2020 (06).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FH16,_North_Fremantle,_2020_%2806%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FM 480, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FM_480,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FM 500, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FM_500,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Volvo FM, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:Volvo_FM,_North_Fremantle,_2020_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+
+## Canning Highway traffic (3d/roadvehicles.js) (17)
+
+- [2023-04-17-Canning-Highway-1.jpg](https://commons.wikimedia.org/wiki/File:2023-04-17-Canning-Highway-1.jpg), Betterkeks, CC BY-SA 4.0
+- [2023-04-17-Canning-Highway-2.jpg](https://commons.wikimedia.org/wiki/File:2023-04-17-Canning-Highway-2.jpg), Betterkeks, CC BY-SA 4.0
+- [2023-04-17-Canning-Highway-4.jpg](https://commons.wikimedia.org/wiki/File:2023-04-17-Canning-Highway-4.jpg), Betterkeks, CC BY-SA 4.0
+- [Canning Highway in Palmyra.jpg](https://commons.wikimedia.org/wiki/File:Canning_Highway_in_Palmyra.jpg), Sam Wilson, CC BY-SA 4.0
+- [Canning Highway near Glyde Street.jpg](https://commons.wikimedia.org/wiki/File:Canning_Highway_near_Glyde_Street.jpg), JarrahTree, CC BY 2.5 au
+- [Canning Highway near Hubble Street.jpg](https://commons.wikimedia.org/wiki/File:Canning_Highway_near_Hubble_Street.jpg), JarrahTree, CC BY 2.5 au
+- [Canning Hwy 064 E Applecross Kishorn from footbridge 2.jpg](https://commons.wikimedia.org/wiki/File:Canning_Hwy_064_E_Applecross_Kishorn_from_footbridge_2.jpg), Orderinchaos, CC BY-SA 3.0
+- [Canning Hwy 064 E Applecross Kishorn from footbridge.jpg](https://commons.wikimedia.org/wiki/File:Canning_Hwy_064_E_Applecross_Kishorn_from_footbridge.jpg), Shinjiman, Public domain
+- [Canning Hwy 064 W Applecross Kishorn.jpg](https://commons.wikimedia.org/wiki/File:Canning_Hwy_064_W_Applecross_Kishorn.jpg), Orderinchaos, CC BY-SA 3.0
+- [Canning Hwy 078 W Ardross Kearns.jpg](https://commons.wikimedia.org/wiki/File:Canning_Hwy_078_W_Ardross_Kearns.jpg), Orderinchaos, CC BY 4.0
+- [Canning Hwy 079 W Ardross near Riseley.jpg](https://commons.wikimedia.org/wiki/File:Canning_Hwy_079_W_Ardross_near_Riseley.jpg), Orderinchaos, CC BY 4.0
+- [Canning Hwy 099 E Alfred Cove Clydesdale - April 2006.jpg](https://commons.wikimedia.org/wiki/File:Canning_Hwy_099_E_Alfred_Cove_Clydesdale_-_April_2006.jpg), Ian peters at English Wikipedia, CC BY-SA 3.0
+- [Canning Hwy 138 E Bicton Westbury.jpg](https://commons.wikimedia.org/wiki/File:Canning_Hwy_138_E_Bicton_Westbury.jpg), Orderinchaos, CC BY-SA 3.0
+- [Canning Hwy 160 W EF before Stirling Hwy intersection.jpg](https://commons.wikimedia.org/wiki/File:Canning_Hwy_160_W_EF_before_Stirling_Hwy_intersection.jpg), JarrahTree, CC BY 2.5 au
+- [East Street intersection with Canning Highway.jpg](https://commons.wikimedia.org/wiki/File:East_Street_intersection_with_Canning_Highway.jpg), JarrahTree, CC BY 2.5 au
+- [Intersection Canning Highway.jpg](https://commons.wikimedia.org/wiki/File:Intersection_Canning_Highway.jpg), JarrahTree, CC BY 2.5 au
+- [OIC e fremantle canning 29.jpg](https://commons.wikimedia.org/wiki/File:OIC_e_fremantle_canning_29.jpg), Orderinchaos, CC BY-SA 3.0
