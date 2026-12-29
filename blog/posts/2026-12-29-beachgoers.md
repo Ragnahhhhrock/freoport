@@ -1,7 +1,7 @@
 ---
 title: Beachgoers arrive at Port Beach and Bathers Beach
 date: 2026-12-29
-time: 17:21
+time: 17:35
 type: feature
 category: Scenery
 summary: People now sunbake, sit and swim at Port Beach and Bathers Beach, with towels, umbrellas and sand that slopes into the water.
@@ -34,6 +34,6 @@ The sand used to end in a dark wall above the sea. From Port Beach to Leighton, 
 
 ## When it is busy
 
-The beaches are fullest in the early afternoon, on weekends and in the summer school holidays. They thin out in winter and in the rain, and empty after sunset. Move the time slider to see the day change. The numbers are estimates, not counts.
+The beaches are fullest in the early afternoon, on weekends and in the summer school holidays. Like the Port Beach car park, they fill on hot days, following the forecast top temperature. They thin out when it is cool or wet, and empty after sunset. Move the time slider to see the day change. The numbers are estimates, not counts.
 
 To go there, open the menu and choose Port Beach or Bathers Beach under "People and match days". The automatic camera now visits both too.

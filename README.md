@@ -36,6 +36,8 @@ Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `
 
 `beach.js` and `3d/beach.js` add the people at Port Beach and Bathers Beach (sunbaking, sitting, wading, swimming), their towels and umbrellas, and the slope of sand into the water. Numbers follow the hour, day, month and weather, and are estimates.
 
+`3d/beachcars.js` fills the Port Beach car parks. `beachDemand()` turns the day's forecast top temperature (Open-Meteo), current sky, rain and wind, the hour on the time slider, season, weekends, holidays and school holidays into a share of bays taken. The curve, bay layout and bay count are estimates. Rows of bays are the `ROWS` list; a bay is dropped if it would touch a road, building, sign, the coffee van or another bay. Leighton's parked cars are fixed and stay in `3d/portbeach.js`.
+
 ## Road traffic
 
 A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, utes, vans, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
@@ -71,6 +73,7 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 
 ## 3D home page (`/`) and map view (`/map/`)
 - The home page `index.html` is the 3D version. It is generated from `map/index.html` by `node tools/3d/build.js`; edit `map/index.html`, then run it.
+- The loading bar is `tools/3d/loader.js`, put inline by `build.js` with the size of every file the page waits for. Downloads are the first 70%; `say(percent, text)` in `3d/r3d.js` moves the rest. Rerun `build.js` after adding, renaming or resizing a file.
 - `/map/` is the original canvas map view. Browsers without WebGL 2 are sent there from the home page. `/3d/` redirects to `/`.
 - `3d/r3d.js` (renderer), `structures.js` (land, buildings, landmarks, bridges), `vessels.js` (ships, tugs, cranes, vehicles) and `kit.js` (materials and helpers) are edited by hand. three.js is vendored in `3d/vendor/`.
 - `3d/landmarks.js` holds the landmarks rebuilt from photographs (Town Hall, markets, station, prison, churches, Round House, Ports building, Customs House, museums, civic centre, O'Connor statue), built with the masonry, arch and roof helpers in `3d/builder.js`. Reference photos are listed in `tools/refs/SOURCES.md`. Plans follow the OSM footprints; heights and details are scaled off the photos.
@@ -82,6 +85,7 @@ Road volumes (`RT_SITES` in `map/index.html`) are adapted from the Main Roads WA
 
 - `trains.js` holds the timetable, track paths, rail heights and train positions for both views. Times are from the Transperth Fremantle Line timetable effective 1 November 2026. Positions are worked out from the clock, not from a live feed.
 - When Transperth issues a new timetable, update `TT` in `trains.js`. Public holidays are listed in `HOL` to the end of 2027 and need extending after that.
+- `riders.js` works out the passengers at Fremantle and North Fremantle from the timetable: who gets off, who waits, who boards, and when doors open. The same train always has the same people. Totals are scaled to 2013-14 station figures; the hourly pattern (`N`) is an estimate. Drawn by `riders` in `3d/people.js`.
 - `3d/railway.js` holds the A-series and B-series cars, platforms, ramps, wiring and the level crossing.
 - `tools/3d/rail-ramps.py` cuts ground-level track out of `3d/data/harbour.json` under the ramps. Run it after `prep.py`.
 - Estimated: train type and length per trip, gradients, and empty trains at the start and end of the day.

@@ -51,7 +51,8 @@ const BEACH=(function(){
   const S={level:0,port:0,bathers:0,key:''};let T=0,scan=0,last=0;
   function plan(){const ms=PEOPLE.now(),h=PEOPLE.hourOf(ms),k=PEOPLE.dayKind(ms);let v=0;for(let i=1;i<HR_.length;i++)if(h<=HR_[i][0]){const a=HR_[i-1],b=HR_[i];v=a[1]+(b[1]-a[1])*Math.max(0,(h-a[0])/(b[0]-a[0]));break;}
     const D=new Date(ms),mo=D.getUTCMonth(),hols=mo===0||mo===11&&D.getUTCDate()>18; // weekdays are busier in the summer school holidays
-    const light=Math.max(0,Math.min(1,(env.sunEl+4)/8)),wet=Math.min(1,env.rain);S.level=v*light*MONTH[mo]*(k==='sat'||k==='sun'?1:hols?.85:.62)*(1-.92*wet)*(env.thunder?.1:1);
+    const light=Math.max(0,Math.min(1,(env.sunEl+4)/8)),wet=Math.min(1,env.rain),W=typeof pickTarget==='function'?pickTarget():env,hot=Math.max(0,Math.min(1,((W.max==null?W.temp:Math.max(W.max,W.temp))-17)/14)),heat=.25+.75*hot*hot*(3-2*hot); // by the day's forecast top, like the car park (3d/beachcars.js)
+    S.level=heat*v*light*MONTH[mo]*(k==='sat'||k==='sun'?1:hols?.85:.62)*(1-.92*wet)*(env.thunder?.1:1);
     S.port=S.bathers=0;for(const o of L)if(on(o))S[o.b]++;S.key=Math.round(S.level*100)+'';}
   const on=(o,f=1)=>!o.away&&o.r<S.level*f;
   function update(dt){if(!L)build();T+=dt;scan-=dt;const ms=PEOPLE.now(),jump=Math.abs(ms-last)>4e5;last=ms;if(scan<=0||jump){scan=.5;plan();}

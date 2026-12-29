@@ -175,8 +175,10 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 #ov{position:fixed;inset:0;pointer-events:none}
 body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 #camBar{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}#camPlay{display:flex;align-items:stretch;max-width:100%;height:38px;pointer-events:auto;background:var(--fp-panel,#121C25);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px)}#camPlay button{flex:none;width:42px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:var(--fp-phosphor,#5CF2B0);cursor:pointer;touch-action:manipulation}#camPlay button:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}#camPlay button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:-2px}#camCap{align-self:center;min-width:0;padding:0 14px 0 6px;color:var(--fp-ink,#D6E2EA);font:500 12.5px var(--fp-mono,monospace);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#camRow{display:flex;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:3px;pointer-events:auto;overscroll-behavior-x:contain}#camRow::-webkit-scrollbar{display:none}#camRow button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);font:500 13px var(--fp-font,system-ui,sans-serif);white-space:nowrap;cursor:pointer;touch-action:manipulation}#camRow button:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}#camRow button.on{background:var(--fp-phosphor,#5CF2B0);border-color:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);font-weight:700}#camRow button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:1px}#hint{bottom:34px}@media (min-width:601px){#camRow{flex-wrap:wrap;justify-content:center}body.menu-open #camBar{left:266px}}@media (max-width:1100px){#p30{bottom:calc(178px + env(safe-area-inset-bottom))}}@media (max-width:600px){#p30{bottom:calc(196px + env(safe-area-inset-bottom))}#camBar{left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom))}#camPlay{max-width:calc(100% - 20px);height:44px}#camPlay button{width:48px}#camRow{padding:3px 10px;gap:6px}#camRow button{height:44px;padding:0 15px;font-size:14px}body #hint{bottom:calc(252px + env(safe-area-inset-bottom))}#sel{bottom:calc(196px + env(safe-area-inset-bottom));z-index:41}}
-#load3d{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#0B1218;color:#D6E2EA;font:500 15px "Space Grotesk",system-ui,sans-serif;padding:24px;text-align:center}
+#load3d{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#0B1218;color:#D6E2EA;font:500 15px "Space Grotesk",system-ui,sans-serif;padding:24px;text-align:center;transition:opacity .35s}
+#load3d.done{opacity:0;pointer-events:none}
 #load3d a{color:#5CF2B0}
+#ldBox{width:min(340px,100%);text-align:left}#ldTop{display:flex;justify-content:space-between;gap:16px;margin-bottom:10px}#ldPc{color:#5CF2B0;font:500 14px/1.4 "JetBrains Mono",ui-monospace,monospace}#ldBar{height:8px;padding:1px;background:#121C25;border:1px solid #24323E;border-radius:2px;overflow:hidden}#ldFill{height:100%;background:#5CF2B0;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s ease-out;will-change:transform}#ldNote{margin:10px 0 0;min-height:3em;color:#9DB0BF;font-size:13px;line-height:1.5}@media (prefers-reduced-motion:reduce){#load3d,#ldFill{transition:none}}
 </style>
 <script type="importmap">{"imports":{"three":"/3d/vendor/three.module.min.js"}}</script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -188,7 +190,27 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script defer src="https://sea.marcusholmes.me/s.js" data-t="w9s9ebas"></script>
 </head>
 <body>
-<canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d" role="status"><span>Loading the 3D port</span></div>
+<canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>
+<script>window.LOAD=(function(){
+  var F={"/geo.js":[142],"/trains.js":[5],"/buses.js":[42],"/signs.js":[4],"/ferries.js":[7],"/aircraft.js":[4],"/wildlife.js":[9],"/people-data.js":[81],"/people.js":[9],"/riders.js":[5],"/beach.js":[4],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/director.js":[13],"/3d/ferryport.js":[7],"/3d/kit.js":[4],"/3d/landmarks.js":[34],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/people.js":[5],"/3d/portbeach.js":[12],"/3d/r3d.js":[13],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/structures.js":[16],"/3d/vessels.js":[16],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[511,1747802],"/3d/data/landmarks.bin":[83,608160]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  for(var k in F)sum+=F[k][0];
+  function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
+  function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
+  function seen(l){l.forEach(function(e){try{var u=new URL(e.name);if(u.origin===location.origin&&u.pathname.slice(0,9)!=='/3d/data/')file(u.pathname,1);}catch(x){}});}
+  try{po=new PerformanceObserver(function(l){seen(l.getEntries())});po.observe({type:'resource',buffered:true});}catch(e){}
+  var note=setTimeout(function(){if(!dead)$('ldNote').textContent='Still going. The first visit takes longest, and slower connections and older phones need a little more time.';},6000);
+  function stop(){dead=true;clearTimeout(note);if(po)po.disconnect();}
+  return{
+    step:function(p,msg){to(p);if(msg&&!dead)$('ldMsg').textContent=msg;},
+    // reads a data file in pieces, so the bar moves while it arrives
+    read:async function(url){var r=await fetch(url);if(!r.ok)throw new Error('The harbour data did not load');var u=new URL(url).pathname,f=F[u];
+      if(!r.body||!r.body.getReader||!f){var b=await r.arrayBuffer();file(u,1);return b;}
+      var rd=r.body.getReader(),a=[],n=0,q;while(!(q=await rd.read()).done){a.push(q.value);n+=q.value.length;file(u,Math.min(1,n/f[1]));}
+      var o=new Uint8Array(n),i=0;a.forEach(function(c){o.set(c,i);i+=c.length});file(u,1);return o.buffer;},
+    done:function(){to(100);stop();var l=$('load3d');if(l){l.classList.add('done');setTimeout(function(){l.remove()},400);}},
+    fail:function(){stop();var l=$('load3d');if(l)l.innerHTML='<span role="alert">The 3D view could not start in this browser. <a href="/map/">Open the map view</a> instead.</span>';}
+  };
+})();</script>
 <div id="camBar" role="group" aria-label="Camera views"><div id="camPlay" role="group" aria-label="Camera player"><button class="pv" type="button" aria-label="Previous view" title="Previous view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M14 2 6 8l8 6zM2 2h2.5v12H2z"/></svg></button><button class="go" type="button"></button><button class="nx" type="button" aria-label="Next view" title="Next view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 2l8 6-8 6zM11.5 2H14v12h-2.5z"/></svg></button><span id="camCap"></span></div><div id="camRow"></div></div>
 
 <button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
@@ -217,7 +239,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
   </div>
   <details open data-mc><summary>Trains (Fremantle Line)</summary><div id="trBoard"></div>
     <div class="btns" style="margin-top:5px"><button id="trGo">Find a train</button><button id="trFre">Fremantle</button><button id="trNF">North Fremantle</button></div>
-    <div class="src" id="trNow"></div><div class="src">Scheduled times from the Transperth timetable of 1 Nov 2026, not live running. Train lengths are estimated.</div></details>
+    <div class="row"><span>Passengers, Fremantle</span><b id="trPF">0</b></div><div class="row"><span>North Fremantle</span><b id="trPN">0</b></div><div class="src" id="trNow"></div><div class="src">Scheduled times from the Transperth timetable of 1 Nov 2026, not live running. Train lengths are estimated. Passenger numbers are based on 2013-14 station totals, spread over the day by estimate.</div></details>
   <details open data-mc><summary>People and match days</summary>
     <div class="row"><span>On foot in town</span><b id="pplN">0</b></div>
     <div class="row"><span>Fremantle Markets</span><b id="pplM">-</b></div>
@@ -269,7 +291,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <div id="foot">Illustrative simulation: ship movements are simulated, not live. Not for navigation. Bus positions come from the timetable, not live tracking. Not affiliated with Fremantle Ports or the Public Transport Authority. Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>. <span id="hits" hidden>&middot; <span id="hitsN">0</span> <span id="hitsL">visits</span></span></div>
 
 <script src="/geo.js"></script>
-<script src="/trains.js"></script>
+<script src="/trains.js?v=2"></script>
 <script src="/buses.js"></script>
 <script src="/signs.js"></script>
 <script src="/3d/observed.js"></script>
@@ -278,6 +300,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script src="/wildlife.js?v=1"></script>
 <script src="/people-data.js?v=1"></script>
 <script src="/people.js?v=1"></script>
+<script src="/riders.js?v=1"></script>
 <script src="/beach.js?v=1"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('main'),sc=document.getElementById('scrim'),x=document.getElementById('menuClose'),k='freoportMenu',mq=matchMedia('(max-width:600px)'),open;
@@ -419,9 +442,9 @@ function wmo(code,cloudPct,precip,wind,dir,temp){
 async function fetchWeather(){
   try{
     const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),6000);
-    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-32.05&longitude=115.74&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kmh&timezone=Australia%2FPerth',{signal:ctl.signal});
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-32.05&longitude=115.74&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=temperature_2m_max&forecast_days=1&wind_speed_unit=kmh&timezone=Australia%2FPerth',{signal:ctl.signal});
     clearTimeout(to);const j=await r.json(),c=j.current;
-    liveWx=wmo(c.weather_code,c.cloud_cover,c.precipitation,c.wind_speed_10m,c.wind_direction_10m,c.temperature_2m);liveWx.gust=c.wind_gusts_10m==null?c.wind_speed_10m*1.35:c.wind_gusts_10m;
+    liveWx=wmo(c.weather_code,c.cloud_cover,c.precipitation,c.wind_speed_10m,c.wind_direction_10m,c.temperature_2m);liveWx.max=j.daily&&j.daily.temperature_2m_max?j.daily.temperature_2m_max[0]:null;liveWx.gust=c.wind_gusts_10m==null?c.wind_speed_10m*1.35:c.wind_gusts_10m;
     liveWx.stamp=new Date().toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'numeric',minute:'2-digit'})+' Perth';wxStatus='live';
   }catch(e){wxStatus='sample';}
   updateWxSrc();
@@ -1848,6 +1871,7 @@ function labelTrain(q){const c=q.cars[Math.floor(q.cars.length/2)],p=P(c.x,c.y,c
 let trFly=null;
 function renderTrains(){const el=$('trBoard');if(!el||!trCache)return;const n=TRAINS.next(trMs,3),q=pTrains(),mn=v=>v<=0?'now':v+' min',row=(h,l)=>'<div class="row"><span>'+h+'</span><b>'+l.map(v=>v.t).join(' &nbsp; ')+'</b></div>';
   el.innerHTML='<div class="row"><span>Next to Perth</span><b>'+(n.dep[0]?n.dep[0].t+' ('+mn(n.dep[0].in)+')':'-')+'</b></div>'+row('Then',n.dep.slice(1))+'<div class="row"><span>Next from Perth</span><b>'+(n.arr[0]?n.arr[0].t+' ('+mn(n.arr[0].in)+')':'-')+'</b></div>'+row('Then',n.arr.slice(1));
+  {const r=RIDERS.at(trMs).filter(o=>!o.in),f=r.filter(o=>o.at==='F').length;$('trPF').textContent=f;$('trPN').textContent=r.length-f;}
   $('trNow').innerHTML=(q.length?q.map(v=>(v.out?'Empty train':v.dir==='in'?'From Perth, due '+TRAINS.hm(v.m.arr):'To Perth, '+TRAINS.hm(v.m.dep))+': '+(v.stop?'at Fremantle, platform 1':v.nf?'at North Fremantle':v.s>TRAINS.info.nfD?'north of North Fremantle':'between Fremantle and North Fremantle')).join('<br>'):'No trains in view of the port right now.')+'<br>'+TRAINS.dayName(trMs)+' timetable.';}
 
 /* ================= simulation ================= */
@@ -2624,6 +2648,7 @@ function draw(t){
 /* map view: each person is a small figure, players in their colours, and the oval has its boundary */
 function drawPeople(add){const V=VIS,beachDot=o=>{if(o.x<V[0]||o.x>V[2]||o.y<V[1]||o.y>V[3]||rtHidden(o.x,o.y,0))return;add(lay(o.x,o.y),depth(o.x,o.y),()=>{const p=P(o.x,o.y,0),k=cam.z,wet=o.kind==='swim'||o.kind==='tread'||o.kind==='wade',h=wet?.35:o.kind==='stand'?1.7:o.kind==='sit'||o.kind==='hug'?.7:.25;if(o.towel){ctx.fillStyle=shade(o.towel,env.kG);ctx.fillRect(p[0]-.8*k,p[1]-.45*k,1.6*k,.9*k);}ctx.fillStyle=shade(wet?o.sk:o.sw,env.kS);ctx.fillRect(p[0]-.42*k,p[1]-h*k,.84*k,h*k);ctx.fillStyle=shade(wet?o.hr:o.sk,env.kT);ctx.beginPath();ctx.arc(p[0],p[1]-(h+.25)*k,.3*k,0,7);ctx.fill();});},dot=(x,y,c,sk)=>{if(x<V[0]||x>V[2]||y<V[1]||y>V[3]||rtHidden(x,y,0))return;add(lay(x,y),depth(x,y),()=>{const p=P(x,y,0),k=cam.z;ctx.fillStyle=shade(c,env.kS);ctx.fillRect(p[0]-.34*k,p[1]-1.9*k,.68*k,1.9*k);ctx.fillStyle=shade(sk,env.kT);ctx.beginPath();ctx.arc(p[0],p[1]-2.2*k,.32*k,0,7);ctx.fill();});};
   PEOPLE.L.forEach(g=>g.mem.forEach((m,i)=>{const q=PEOPLE.member(g,i);dot(q[0],q[1],m.sh,m.sk);}));PEOPLE.M.pl.forEach(p=>{if(!p.off)dot(p.x,p.y,p.sh,p.sk);});BEACH.L.forEach(o=>{if(BEACH.on(o))beachDot(o);});
+  RIDERS.at(trMs).forEach(o=>{if(!o.in)dot(o.x,o.y,o.p.sh,o.p.sk);});
   if(PEOPLE.S.crowd>0){const c=WALKS.c,n=Math.min(c.length/2,PEOPLE.S.crowd);for(let i=0;i<n;i+=2)dot(c[i*2]/10,c[i*2+1]/10,['#d6202a','#ffffff','#2f3b52','#7a8794'][i/2%4],'#e6b58f');}}
 window.R3D_LABELS=function(){
   ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);AIR.forEach(labelAir);labelWild();
@@ -2788,13 +2813,13 @@ function endPtr(e){
 }
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 const LM=[['North Mole Lighthouse (red, 1906)',-1280,-845,1.7],['South Mole Lighthouse (green, 1903)',-972,-145,1.9],['Port Beach',1600,-680,1.8],['Leighton Beach',2330,-850,1.6],['Bathers Beach',-578,650,2.4],['WA Maritime Museum + HMAS Ovens',-500,252,1.8],['A Shed, Gage Roads Brewery',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],2],['B to E Sheds, Victoria Quay',-40,380,1.4],['E Shed Markets',-126,421,2],['Round House, Arthur Head',-443,528,2.4],['Fremantle Ports building',-275,408,2],['Passenger terminal, Victoria Quay',670,376,1.3],['North Quay container terminal',650,-190,.8],["O'Connor Landing, Rottnest ferries",-90,335,2.6],['Northport ferry terminal',-870,-560,2.4],['Rous Head',-560,-500,.8],['Challenger Harbour',-900,860,1.2],['Fremantle station and trains',250,512,1.6],['North Fremantle station',2459,-605,1.6],['Fremantle Town Hall',115,874,1.6],['Fremantle Markets',78,1111,1.5],['Whole port',420,40,0]];
-{const go=(x,y,z)=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(x,y,z);};let k=0;$('trGo').onclick=()=>{const q=pTrains();if(!q.length){go(290,505,2.2);return;}const c=q[k++%q.length].cars[0];go(c.x,c.y,2.4);};$('trFre').onclick=()=>go(290,505,2.2);$('trNF').onclick=()=>go(2459,-605,2.2);}
+{const go=(x,y,z)=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(x,y,z);};let k=0;$('trGo').onclick=()=>{const q=pTrains();if(!q.length){go(290,505,2.2);return;}const c=q[k++%q.length].cars[0];go(c.x,c.y,2.4);};const st=(x,y,z,yaw,p)=>{window.freoportCloseMenu&&freoportCloseMenu();window.R3D?flyTo(x,y,z*(H>W?.6:1),yaw,p*rad):flyTo(x,y,2.6);};$('trFre').onclick=()=>st(262,516,22,-.61,14);$('trNF').onclick=()=>st(2445,-598,28,3.32,20);}
 LM.forEach(l=>{const d=document.createElement('div');d.className='mv';d.innerHTML='<b>'+l[0]+'</b>';d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();if(l[3]===0){fit();return;}flyTo(l[1],l[2],l[3]);};$('lmlist').appendChild(d);});
 updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInterval(fetchSea,900000);
 stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=27"></script>
+<script type="module" src="/3d/r3d.js?v=30" onerror="LOAD.fail()"></script>
 <script src="/sound.js?v=3"></script>
 <script>
 (function(){
