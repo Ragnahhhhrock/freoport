@@ -73,6 +73,12 @@ road,bld,rail,land=polys('road'),polys('bld'),polys('ballast'),polys('land')
 near_=Point(2050,500).buffer(2200);bad=unary_union([road.buffer(.7),bld.buffer(.6),rail.buffer(1)]).intersection(near_);B=prep(bad);LD=prep(land.buffer(-1))
 MID={'S':middle(STIRLING,(5,)),'B':middle(CURVE,(5,)),'C':middle(CANNING,(4,5))}
 SIGNALS=[(1688.3,1582.4)]  # traffic light posts (SIG in map/index.html) that a light would otherwise share a spot with
+_b=open(R+'/bus-stops.js').read();KEEP=[(p,3) for p in SIGNALS]  # and clear of bus stops: post, shelter, waiting places and the footway passengers walk along
+for b in json.JSONDecoder().raw_decode(_b[_b.index('const BUSSTOPS=')+15:])[0]:
+    if not b:continue
+    KEEP.append((b['p'][:2],1))
+    if b.get('s'):KEEP.append((b['s'][:2],2.9))
+    KEEP+=[(q[:2],.6) for q in b.get('q') or []]+[(b['w'][i:i+2],.6) for i in range(0,len(b['w']),2)]
 out=[];moved=[];lost=[];lines={'S':STIRLING,'B':CURVE,'C':CANNING}
 def put(x,y,kind,l,src):
     P=MID[l];q=near(P,x,y)[1];ux,uy=near(lines[l],x,y)[2];side=-(x-q[0])*uy+(y-q[1])*ux;s=-1 if side>0 else 1;ang=math.atan2(s*ux,-s*uy)  # the arm points across the road
@@ -84,7 +90,7 @@ def put(x,y,kind,l,src):
         for k in range(1 if r==0 else 32):
             a=k*math.pi/16;p=(x+r*math.cos(a),y+r*math.sin(a))
             if kind!='twin' and (-(p[0]-q[0])*uy+(p[1]-q[1])*ux)*side<0:continue  # stay on its own side
-            if B.contains(Point(p)) or not LD.contains(Point(p)) or any(math.dist(p,o[:2])<8 for o in out) or any(math.dist(p,o)<3 for o in SIGNALS):continue
+            if B.contains(Point(p)) or not LD.contains(Point(p)) or any(math.dist(p,o[:2])<8 for o in out) or any(math.dist(p,o)<d for o,d in KEEP):continue
             best=p;break
         if best:break
     if not best and kind=='twin':  # the model draws the two carriageways touching here: stand it in the middle on a short kerbed island (fifth value 1). Traffic stays 6 m or more away.

@@ -1,7 +1,7 @@
 ---
 title: Street lights on Stirling and Canning Highways
 date: 2026-12-29
-time: 18:35
+time: 18:37
 type: feature
 category: Roads & Traffic
 summary: Nearly 100 street lights now line Stirling and Canning Highways, placed from aerial views and drawn in the styles used on each stretch. They come on at dusk.
