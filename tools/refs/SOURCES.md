@@ -947,3 +947,11 @@ Estimated, because no clear photograph was found: walls and colours of the surf 
 - [East Street intersection with Canning Highway.jpg](https://commons.wikimedia.org/wiki/File:East_Street_intersection_with_Canning_Highway.jpg), JarrahTree, CC BY 2.5 au
 - [Intersection Canning Highway.jpg](https://commons.wikimedia.org/wiki/File:Intersection_Canning_Highway.jpg), JarrahTree, CC BY 2.5 au
 - [OIC e fremantle canning 29.jpg](https://commons.wikimedia.org/wiki/File:OIC_e_fremantle_canning_29.jpg), Orderinchaos, CC BY-SA 3.0
+
+## Road signs and traffic lights (3d/roadsigns.js) (5)
+
+- [Mercedes-Benz Actros 2651, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros_2651,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Isuzu F-Series, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Isuzu_F-Series,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [2023-04-17-Canning-Highway-1.jpg](https://commons.wikimedia.org/wiki/File:2023-04-17-Canning-Highway-1.jpg), Betterkeks, CC BY-SA 4.0
+- [Canning Hwy 160 W EF before Stirling Hwy intersection.jpg](https://commons.wikimedia.org/wiki/File:Canning_Hwy_160_W_EF_before_Stirling_Hwy_intersection.jpg), JarrahTree, CC BY 2.5 au
+- [Intersection Canning Highway.jpg](https://commons.wikimedia.org/wiki/File:Intersection_Canning_Highway.jpg), JarrahTree, CC BY 2.5 au

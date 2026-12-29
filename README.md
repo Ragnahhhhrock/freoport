@@ -47,6 +47,14 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - Published: 2,050 container trucks in a 12-hour working day and how full they are (port truck survey, Nov 2018, reported by FreightWaves); 89% go south via Tydeman Road (WA Parliament tabled paper 4145). Estimated: gates, short hauls to Rous Head, night and weekend shares, tractor and trailer mix (from the photos), other trucks.
 - Neither Canning Highway nor the bridge on Queen Victoria Street is on the container network tables, so container trucks are not sent along them.
 
+## Traffic lights and signs
+
+- `signs.js` holds traffic lights, stop, give way and roundabout signs and speed limits from OpenStreetMap. Rebuild with `python3 tools/signs/build-signs.py`.
+- `SIG` in `map/index.html` groups the lights into junctions, times them and finds a spot on the verge for each post (`verge`), clear of roads, rail, buildings and water. `3d/roadsigns.js` draws everything; `drawSigns` does the map view.
+- Traffic obeys them. Each stop line is a gate on the road (`e.gate`, then `v.sg` on a vehicle) that `held()` in `LV` checks before booking ground past it. Each way in gets its own green in turn, longer on bigger roads. Vehicles let go by the same green share the junction (`mate`).
+- Direction signs are the `DIRS` list. Three are worded as photographed (`real:1`). The rest are composed from published route numbers and destinations, so their exact wording is not confirmed.
+- Estimated: light timing, exact post positions, and the wording of the truck sign on Canning Highway (its existence is documented by expressway.net.au).
+
 ## Buses
 
 `buses.js` holds every timetabled bus trip that passes through the model: 21 routes, their stops, times and service days (21 Dec 2026 to 21 Mar 2027). After the last date, the same weekday of the final week is used. This data is available free of charge from [www.transperth.wa.gov.au](https://www.transperth.wa.gov.au/About/Spatial-Data-Access); its licence does not allow the operator's trademarks to be used with it, so the buses carry the livery colours but no name or logo.
