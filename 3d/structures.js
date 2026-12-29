@@ -1,3 +1,4 @@
+import {GANG} from './deckfolk.js?v=1';
 import {makeLandmarks,REPLACED} from './landmarks.js?v=5';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and trees. */
 import {notchLand,makeFerryPort} from './ferryport.js?v=2';
@@ -101,7 +102,8 @@ export function makeStructures({small,THREE,K,GY,rec,of,one,scene,V3}){
     const z=-1.4;k.box(0,5.85,z,w-6,4.6,U,'#e6dcc6');for(const e of[-1,1]){gl.box(0,7.7,z+e*(U/2+.05),w-8,2.1,.12,'#fff');for(let i=0;i<=n*2;i++){const x=-w/2+4+i*(w-8)/(n*2);k.box(x,6,z+e*(U/2+.1),.16,4.3,.16,'#e9ecec');}k.box(0,5.9,z+e*(U/2+.08),w-8,1.6,.12,'#7fa3b8');}
     k.box(0,10.45,z,w-4,.7,U+2.4,'#2f74a8');k.box(0,11.15,z,w-4.6,.25,U+1.8,'#c9cfd1');
     k.box(0,5.85,z,46,8.6,U+1.2,'#e2d4b6');for(const e of[-1,1]){gl.box(0,8.2,z+e*(U/2+.7),36,5,.12,'#fff');for(let x=-18;x<=18;x+=2.4)k.box(x,8,z+e*(U/2+.8),.18,5.4,.2,'#cfd6d9');for(const q of[-21.4,21.4])k.box(q,5.85,z+e*(U/2+.75),2,8.6,.3,'#c67a45');}k.box(0,14.45,z,48,.6,U+3,'#2f74a8').box(0,15.05,z,47.2,.2,U+2.2,'#c9cfd1');
-    for(let x=-w/2;x<=w/2;x+=2.4)for(const e of[-1,1])k.box(x,5.85,e*(h/2+.4),.08,1.1,.08,'#f2f3f1');for(const e of[-1,1])k.box(0,6.9,e*(h/2+.4),w,.1,.1,'#f2f3f1');
+    // the rail along the promenade stops either side of the cruise gangway (deckfolk.js)
+    const gx=(GANG.x-g.position.x)*Math.cos(g.rotation.y),ga=gx-1.6,gb=gx+1.6;for(let x=-w/2;x<=w/2;x+=2.4)for(const e of[-1,1])if(e<0||x<ga||x>gb)k.box(x,5.85,e*(h/2+.4),.08,1.1,.08,'#f2f3f1');k.box(0,6.9,-h/2-.4,w,.1,.1,'#f2f3f1').box((ga-w/2)/2,6.9,h/2+.4,ga+w/2,.1,.1,'#f2f3f1').box((gb+w/2)/2,6.9,h/2+.4,w/2-gb,.1,.1,'#f2f3f1');for(const x of[ga,gb])k.box(x,5.85,h/2+.4,.08,1.1,.08,'#f2f3f1');
     k.box(0,3.9,-h/2-1.9,22,.4,3.2,'#ece8dc').box(0,0,-h/2-.1,21,4.9,.5,'#d8d6cc');gl.box(0,.3,-h/2-.4,19.6,3.5,.2,'#fff');for(let x=-9.8;x<=9.8;x+=1.96)k.box(x,0,-h/2-.5,.14,4,.16,'#e9ecec');for(const x of[-10.6,-5.3,0,5.3,10.6])k.box(x,0,-h/2-3.2,.25,3.9,.25,'#4a5a66');for(let i=-3;i<=3;i++)k.cyl(i*6,11.4,z,.05,7,'#e8eaea',.05,6);
     g.add(k.mesh(),gl.mesh(glass));const s=sign('FREMANTLE PASSENGER TERMINAL',26,1.5,'#ffffff',{bg:'#2b5f96'});s.position.set(0,5.1,-h/2-3.6);s.rotation.y=Math.PI;g.add(s);const s2=sign('FREMANTLE',18,2,'#2b5f96');s2.position.set(0,12.9,z+U/2+1.5);g.add(s2);
     for(let x=-w/2+6;x<w/2;x+=16)for(const e of[-1,1])L(x,5,e*(h/2+.9),5.5);}));

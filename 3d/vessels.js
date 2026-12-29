@@ -57,7 +57,7 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     const y=H+D*dh,bx=L/2-33-8*8*.42-6.4;k.box(bx-10,y-dh*.0,0,14,3,W+.6,'#f7f8f9');w.box(bx-10,y+1.2,0,14.1,1.1,W-1,'#fff');k.box(-10,y,0,60,1,W-9,'#d5b98a').box(-14,y+1,0,20,.15,7,'#48b6d6').box(-14,y+.9,0,22,.2,9,'#ffffff');for(let i=0;i<14;i++)for(const e of[-1,1])k.box(-34+i*4,y+1,e*(W/2-6.5),1.9,.35,.7,'#3f7fb0');
     k.box(L0+48,y,0,15,10,8,s.fun).box(L0+48,y+10,0,15.2,1.6,8.2,'#23282c').box(L0+48,y+4.4,0,15.1,1.6,8.1,'#ffffff');for(const q of[-2,1.4])k.cyl(L0+46+q*2,y+11,q,.6,2,'#2b3034',.6,10);k.beam([bx-14,y+3,0],[bx-14,y+15,0],.7,'#f4f6f6').box(bx-13.6,y+11,0,.5,.5,5,'#fff').ball(bx-22,y+3.6,6,2.3,'#fff').ball(bx-22,y+3.6,-6,2.3,'#fff');
     for(let i=0;i<8;i++)for(const e of[-1,1]){const x=L0+38+i*14;k.add(new THREE.CapsuleGeometry(1.5,7,6,10).rotateZ(Math.PI/2).translate(x,H+dh*1.1,e*(W/2-.6)),i%4===3?'#ee6a1f':'#f4f6f6');k.box(x,H+dh*1.1-1.4,e*(W/2-.6),7,.9,2.7,'#ee6a1f');}
-    for(const z of[-3,3])winch(k,L/2-14,H+1.8,z);rails(k,L,W,H,{w:u=>W/2*hb(u,1),y:u=>H+(u>.78?3.2*((u-.78)/.22)**2:0)},L/2-30,L/2-4,3);g.add(k.mesh(),w.mesh(winMat));nameBoard(g,s.d&&s.d.name,L,W,H,'#1f4f8a');
+    for(const e of[-1,1]){for(let x=L0+22;x<L/2-80;x+=3)k.box(x,y,e*(W/2-2.85),.07,1.05,.07,'#eef1f2');for(const h of[.55,1.05])k.box((L0+L/2-58)/2,y+h,e*(W/2-2.85),L-102,.06,.06,'#eef1f2');}for(const z of[-3,3])winch(k,L/2-14,H+1.8,z);rails(k,L,W,H,{w:u=>W/2*hb(u,1),y:u=>H+(u>.78?3.2*((u-.78)/.22)**2:0)},L/2-30,L/2-4,3);g.add(k.mesh(),w.mesh(winMat));nameBoard(g,s.d&&s.d.name,L,W,H,'#1f4f8a');
     const lamps=[[bx-14,y+15,0,5,'red',1]];for(let i=0;i<12;i++)lamps.push([L0+20+i*(L-70)/11,y+2,0,7,'warm',.6]);return{g,lamps,update(){}};}
   function general(s,L,W,bulk){const g=new THREE.Group(),k=new Kit(),w=new Kit(),H=bulk?9:9.5,L0=-L/2,h=hull(k,L,W,H,{col:s.hull,sheer:2.2,full:.8}),heavy=s.d&&s.d.heavy;const y=house(k,w,L0+17,H,W-6,10,W,5);
     k.box(L0+7.5,H,0,7,5,9,'#eceff0').box(L0+7.5,H+5,0,5.4,8.5,5.6,s.fun).box(L0+7.5,H+13.5,0,5.5,1.4,5.7,'#23282c');for(const e of[-1,1])lifeboat(k,L0+17,H+6.6,e*(W/2-1.3),e);
@@ -109,11 +109,10 @@ export function makeVessels({THREE,K,GY,HB,V3}){
       for(let i=0;i<4;i++)k.box((-.485+i*.02)*L,H,0,.06,1,W-.9,i?'#c3cacd':'#edf0f0');}
     // red spots breaking up the white, densest forward
     if(!sl){const z0=(cat?hw1+.05:W/2-.04)+.09;for(let i=0;i<26;i++)for(let j=0;j<5;j++){const x=.035-i*.0135-j*.006+(cat?0:.05),y=H*.55+j*.42+(1-Math.cos(i*.21))*.22,r=.23*(1-i/34)*(y>H+.84?0:1)*Math.min(1,q+.12);if(r<.05||x<-.3)continue;for(const e of[-1,1])k.add(new THREE.CylinderGeometry(r,r,.03,10).rotateX(Math.PI/2).translate(x*L,y,e*z0),red);}}
-    // mast and radar, rafts, deck gear, passengers
+    // mast and radar, rafts, deck gear (the people aboard are in deckfolk.js)
     const mx=cat?-.02*L:.045*L,my=cat?U+.1:T+2.2;if(low)k.box(mx,my,0,1.6,.18,.2,'#e8eced').box(mx,my+.15,0,.2,.12,1.4,'#fff');else k.beam([mx-.3,my,0],[mx-.8,my+2.9,0],.16,'#eef1f1').beam([mx-.55,my+1.5,-1],[mx-.55,my+1.5,1],.09,'#eef1f1').box(mx-.2,my+1.1,0,.2,.15,1.5,'#fff').box(mx-.8,my+2.2,.7,.05,.5,.8,'#d8222a');
     for(const e of[-1,1])for(let i=0;i<2;i++)k.add(new THREE.CapsuleGeometry(.32,.8,4,10).rotateZ(Math.PI/2).translate((cat?-.18:-.3)*L+i*1.9,(cat?U:T+2)+.5,e*(cat?uw*.36:W*.34)),'#f3f5f5');if(cat)k.add(new THREE.CapsuleGeometry(.42,2.4,4,10).rotateZ(Math.PI/2).translate(-.07*L,U+.6,0),'#e8a21c');
-    const pc=['#2f6fa8','#c7483c','#e9e4d8','#3d4a57','#d9a43b','#5e8f6c','#f0efe9','#b96f8d'],man=(x,y,z)=>{k.box(x,y,z,.3,.95,.42,pick(pc)).ball(x,y+1.12,z,.15,'#c99a78',1,6);};for(let i=0;i<Math.round(L*.6);i++)man((cat?-.37+rnd()*.1:-.37+rnd()*.36)*L,T+.1,(rnd()-.5)*(W-1.4));for(let i=0;i<Math.round(L*.25);i++)man((cat?.35+rnd()*.07:.2+rnd()*.14)*L,H+(cat?.12:.05),(rnd()-.5)*W*(cat?.6:.3)+(cat?0:W*.28*(rnd()<.5?-1:1)*.9));
-    for(let i=0;i<5;i++)k.box((-.47+rnd()*.05)*L,H,(rnd()-.5)*(W-2),.9,.7+rnd()*.5,.8,pick(['#3b6ea5','#444b52','#b5473a','#d9dcde']));
+    for(let i=0;i<5;i++)k.box((-.47+rnd()*.03)*L,H,(rnd()-.5)*(W-2),.9,.7+rnd()*.5,.8,pick(['#3b6ea5','#444b52','#b5473a','#d9dcde']));
     g.add(k.mesh(),w.mesh(winMat));
     const put=(txt,wd,ht,c,x,y,z,flat)=>{for(const e of[-1,1]){const m=sign(txt,wd,ht,c);m.position.set(x*L,y,e*z);if(e<0)m.rotation.y=Math.PI;g.add(m);}};
     if(sl){put('SEALINK',L*.13,1.05,'#ffffff',-.055,T+h2*.55,uw/2+.12);put(d.name,L*.12,.62,'#ffffff',.16,H+.36,hw1+.09);const m=sign('SEALINK',W*.5,1.1,'#223d7c');const a=Math.atan2(T-H-.5,.18*L);m.rotation.set(-Math.PI/2,0,0);const p=new THREE.Group();p.add(m);m.rotation.z=-Math.PI/2;p.rotation.z=-a;p.position.set(.24*L,(T+H+.5)/2+.12,0);g.add(p);}
@@ -231,5 +230,5 @@ export function makeVessels({THREE,K,GY,HB,V3}){
   {const g=new THREE.BoxGeometry(1,1,1);g.translate(.5,0,0);const k=new Kit();k.add(g,'#d9541e');V.boom=k.geo();}
   {const k=new Kit(),c='#e8b63a';k.box(0,.2,0,.9,.35,3.4,c).box(0,.55,0,.6,.5,.6,'#3a4144');for(const s of[-1,1]){k.box(0,.12,s*3.6,.4,.28,4.8,c).box(0,.02,s*5.92,2.34,.32,.3,c);for(const e of[-1.1,1.1])k.box(e,-.1,s*5.92,.14,.2,.16,'#3a4144');}V.spread=k.geo();}
   {const k=new Kit(),h=hull(k,13,4.2,1.5,{col:'#ffffff',boot:'#2b4a68',deck:'#d8dcdc',sheer:.7,bulb:0,rake:1.2,full:.5});k.box(-.4,1.4,0,4.8,1.6,2.8,'#f4f6f6').box(-.2,2,0,4.6,.75,2.86,'#26333d').box(-.5,3,0,5.2,.14,3.1,'#ffffff').beam([-1,3.1,0],[-1,5,0],.1,'#dfe3e4');V.launch=k.geo();}
-  return{ferry,ship,tug,pilot,crane,vehicles:V};
+  return{ferry,ship,tug,pilot,crane,vehicles:V,hb};
 }

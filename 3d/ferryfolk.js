@@ -64,8 +64,14 @@ export function makeFerryFolk({THREE,K,GY,scene,small,crowd}){
           if(now<arr){if(now<arr-6e4)continue;const r=(f.jr=f.jr||[])[i]=(f.jr&&f.jr[i])||track([...f.j,sl]),dd=r.len-(arr-now)/1e3*WALK;if(dd>0)along(e,i,r,dd);continue;}
           man(e,i,sl,fc+(h(e.seed,i+600)-.5)*.7,rank*GAP+i,moving?.3:.03);}}}
     C.m.count=n;doors.count=nd;doors.instanceMatrix.needsUpdate=true;C.dirty(dirty);}
+  // share of her passengers on board a ferry (0 to 1), for the people drawn on her decks (deckfolk.js)
+  function share(f){const q=f.now,now=ferryNow();if(!q)return 0;const d=ferryDay(serviceDay(now));if(d!==day){day=d;make(d);was.fill('');}
+    const hr=t=>((t/36e5+8)%24+24)%24,cl=v=>Math.max(0,Math.min(1,v)),home=t=>hr(t)<12?.45:1,away=t=>hr(t)<12.5?1:.45;
+    if(q.m){const g=q.m.g;return g.pos?0:g.st[0].l==='R'?home(g.st[g.st.length-1].t):away(g.st[0].t);}
+    const s=q.s,e=plan.find(e=>e.s===s);let k=0;if(e&&e.off)k=home(s.a)*cl(1-(now-e.off.t0)/(e.off.N*e.off.dt*1e3));
+    if(e&&e.on)k=Math.max(k,away(s.z)*cl((now-e.on.t0-e.on.go[0].r.len/WALK*1e3)/(e.on.N*e.on.dt*1e3)));else if(s.nx&&!s.nx.pos&&s.nx.st[0].l!=='R')k=Math.max(k,away(s.z)*cl(1-(s.z-6e4-now)/18e4));return k;}
   let shown=true;
-  return{meshes:[C.m,doors],plan:()=>plan,
+  return{meshes:[C.m,doors],plan:()=>plan,share,
     draw(cam){const p=cam.position,vis=Math.min(Math.hypot(p.x+40,p.y,p.z-345),Math.hypot(p.x+870,p.y,p.z+560))<900;if(vis!==shown){shown=vis;C.m.visible=doors.visible=vis;}if(vis)draw();},
     // for the auto camera: the boats people are walking on or off right now
     busy(){draw();return rate.map(({e,k})=>{const v=berthPose(e.id,e.v),m=e.l==='N'?np(FBERTH[e.id].side*2,-20):on(FBERTH[e.id].x+2,3);return{k,l:e.l,name:e.v.name,x:(v.x+m[0]*2)/3,y:(v.y+m[1]*2)/3};});}};
