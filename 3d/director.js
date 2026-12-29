@@ -179,7 +179,9 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     ()=>pick(few(trucks).map(k=>chase('Port truck',()=>trucks.includes(k)?{x:k.x,y:k.y,h:2.5,a:Math.atan2(k.dy,k.dx),v:4}:null,32,14,TRAIL))),
     ()=>pick(few(RTV.filter(v=>(v.t==='car'||v.t==='van')&&v.v>5)).map(v=>chase('Traffic in Fremantle',road(v,1.5,()=>RTV),21,15,TRAIL)))];
   /* ---------- a whale or a shark: the auto camera drops what it is doing and follows until it has gone; at any other time a button offers the view ---------- */
-  let seen=null;const about=()=>{const w=WILD.whale,s=WILD.shark;return w&&w.t<100?w:s&&s.t>2.5&&s.t<112?s:null;};
+  let seen=null,left=null;const about=()=>{const w=WILD.whale,s=WILD.shark;return w&&w.t<100?w:s&&s.t>2.5&&s.t<112?s:null;};
+  // left: the animal the visitor has moved on from. The auto camera leaves it alone from then on; its button still goes back to it
+  const tracked=()=>about()!==left?beast():null;
   // stretches of coast that show where an animal is: name, x, y
   const COAST=[['the North Mole',-1010,-650],['the South Mole',-800,40],['Bathers Beach',-588,642],['Fishing Boat Harbour',-620,1000],['Rous Head',300,-770],['Port Beach',1545,-722],['Leighton Beach',2240,-930]];
   // each view starts close in, then pulls back and turns to face the nearest coast, so that the animal and the land are in one picture. A view chosen by the visitor goes in and out in turn
@@ -191,7 +193,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     return Object.assign(s,{animal:c,coast:near,clk:0,w:0,pull(q,k,d,p,dt){this.clk+=dt;const e=this.w=calm?1:pulled(this.clk),dx=near[1]-q.x,dy=near[2]-q.y,L=Math.max(380,Math.hypot(dx,dy)),far=Math.min(1900,L*1.65),z=d*Math.pow(far/d,e),o=.3*L*Math.max(0,(z-d)/(far-d)),yaw=k.yaw+wrap(behind(Math.atan2(dy,dx))+side-k.yaw)*e,f=Math.PI/4+yaw; // looking a little past the animal, along the line of sight, keeps it in the middle of the picture and below the coast
       return{q:{...q,x:q.x-Math.sin(f)*o,y:q.y-Math.cos(f)*o,h:mix(q.h,0,e)},yaw,d:z,p:mix(p,WIDEP,e)};}});}
   // otherwise a pod of dolphins or a flock of gulls
-  function wild(){const b=beast();if(b)return b;
+  function wild(){const b=tracked();if(b)return b;
     const p=WILD.PODS[Math.floor(Math.random()*2)],F=WILD.FLOCKS.filter(f=>f.sp==='gull'&&WILD.birds.some(b=>b.f===f&&b.st!=='sit'));if(F.length&&Math.random()<.5){const f=F[Math.floor(Math.random()*F.length)];return orbit('Silver gulls',{x:f.x,y:f.y,h:f.z+2},f.r*1.7,12,null,'Wildlife');}
     return pick([chase(p.name,()=>({...WILD.podAt(p),h:0,v:p.v*simSpeed}),34,11,[[60,95],[110,70]],'Wildlife',0)]);}
   let vq=0;
@@ -267,15 +269,15 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   /* ---------- running order ---------- */
   const ORDER=['roam','ship','land','veh','roam','land','ship','veh'],MAKE={roam,ship,land,veh:vehicle};
   let hers=false;const go=k=>MAKE[k]()||land();
-  function plan(){const b=!first&&beast();if(b)return b; // while a ship is on the move every second view is hers, with the rest of the port in between
+  function plan(){const b=!first&&tracked();if(b)return b; // while a ship is on the move every second view is hers, with the rest of the port in between
     if(!first&&!hers&&ships.some(sailing)){hers=true;return go('ship');}
     hers=false;let k=ORDER[turn++%ORDER.length];if(k==='ship'&&ships.some(sailing))k=ORDER[turn++%ORDER.length];if(k==='ship')hers=true;return go(k);}
   const isCut=s=>{const q=s.at(0);return!(q&&Math.hypot(q.x-cam.x,q.y-cam.y)<450&&fit(s.size)*zoomOf(s,0)<900);};
   // the views shown so far, so the visitor can step back through them and forward again
-  const hist=[];let hi=-1;const alive=s=>{const q=s.at(0);return q&&isFinite(q.x);},fresh=s=>{s.gone=false;s.clk=0;s.hold=s.pitch=s.ride=null;return s;};
-  function ahead(){while(hi<hist.length-1){const s=hist[++hi];if(alive(s))return fresh(s);}const s=plan();hist.push(s);if(hist.length>40)hist.shift();hi=hist.length-1;return s;}
+  const hist=[];let hi=-1;const alive=s=>{const q=s.at(0);return q&&isFinite(q.x);},shows=s=>alive(s)&&!(s.animal&&s.animal===left),fresh=s=>{s.gone=false;s.clk=0;s.hold=s.pitch=s.ride=null;return s;};
+  function ahead(){while(hi<hist.length-1){const s=hist[++hi];if(shows(s))return fresh(s);}const s=plan();hist.push(s);if(hist.length>40)hist.shift();hi=hist.length-1;return s;}
   function drop(){if(up){up=null;hi--;}} // the next view is lined up just before it is needed: put it back
-  function back(){drop();let k=hi-1;while(k>=0&&!alive(hist[k]))k--;if(k>=0)hi=k;if(hi<0||!alive(hist[hi]))return ahead();return fresh(hist[hi]);}
+  function back(){drop();let k=hi-1;while(k>=0&&!shows(hist[k]))k--;if(k>=0)hi=k;if(hi<0||!shows(hist[hi]))return ahead();return fresh(hist[hi]);}
   function begin(to,asked){if(to)up=null;const s=to||up||ahead(),q=s.at(0),was=shot;up=null;shot=s;t=0;s.head=q?q.a||0:0;s.pitch=s.ride=null;s.hold=null;
     if(asked&&!calm||!was||!isCut(s)){from=depart(was,2.4);fade=0;}else{from=null;fade=1;} // near by, or asked for with next or previous: fly there; on the tour's own changes further off: dip to dark and cut
     show();}
@@ -331,7 +333,7 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   const PAUSE='<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>',PLAY='<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>';
   // the player: previous, play or pause, next. On a preset view it steps along the row; otherwise it steps through the auto camera's tour, starting it if need be
   const bar=document.getElementById('camPlay'),pp=bar.querySelector('.go');
-  const step=n=>{if(held){const i=PRESETS.findIndex(v=>v[0]===held),v=PRESETS[(i+n+PRESETS.length)%PRESETS.length];hold(v[0]);}else{const s=n<0?back():undefined;if(on)begin(s,true);else start(s,true);}};
+  const step=n=>{if(shot&&shot.animal){left=shot.animal;drop();}if(held){const i=PRESETS.findIndex(v=>v[0]===held),v=PRESETS[(i+n+PRESETS.length)%PRESETS.length];hold(v[0]);}else{const s=n<0?back():undefined;if(on)begin(s,true);else start(s,true);}};
   bar.querySelector('.pv').onclick=()=>step(-1);bar.querySelector('.nx').onclick=()=>step(1);
   pp.onclick=()=>{if(on)stop(false);else start();};
   const button=(into,label,go)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=go;into.appendChild(b);return b;};
