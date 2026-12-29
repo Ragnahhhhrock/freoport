@@ -9,7 +9,7 @@ const [N,hour,speed]=[+(process.argv[2]||60),+(process.argv[3]||11),+(process.ar
  const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const p=await b.newPage({viewport:{width:900,height:560}});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());
  await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;window.NOW=performance.now();performance.now=()=>window.NOW;});
- await p.goto('http://localhost:'+srv.address().port+'/');await p.waitForFunction(()=>window.R3D&&window.DIRECTOR,null,{timeout:180000,polling:500});
+ await p.goto('http://localhost:'+srv.address().port+'/?detail=high');await p.waitForFunction(()=>window.R3D&&window.DIRECTOR,null,{timeout:180000,polling:500});
  await p.evaluate(async({hour,speed})=>{timeMode='manual';manualHour=hour;simSpeed=speed;const src=(await(await fetch('/3d/r3d.js')).text()).match(/from\s*'([^']*three[^']*)'/)[1];window.T3=await import(src.startsWith('.')?new URL(src,location.origin+'/3d/').href:src);
   window.STEP=(dt,draw)=>{window.NOW+=dt*1000;update(dt);const r=R3D.renderer.render;if(!draw)R3D.renderer.render=s=>s.updateMatrixWorld();R3D.frame(NOW/1000,dt);R3D.renderer.render=r;};
   STEP(.03,true);STEP(.03,true);STEP(.03,true);for(let i=0;i<60;i++)STEP(.05);
