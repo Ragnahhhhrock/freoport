@@ -1,5 +1,5 @@
 /* Ships, tugs, quay cranes and vehicles. Ship sizes and colours come from the page's vessel list; bow is +x. */
-import {makeRoadVehicles} from './roadvehicles.js?v=1';
+import {makeRoadVehicles} from './roadvehicles.js?v=2';
 /* Where the trolley of a quay crane is, across the wharf. The row on the ship changes while the trolley is over the wharf: at the start of a cycle when loading, at .7 of one when unloading. */
 export function trolleyZ(c){const s=c.b.ship,row=((Math.floor(c.q+(s&&s.mode==='unload'?.3:0))*7919)%9)-4,t=c.tr;return t<=-8?QN+t-2:QN-10+((s?s.y:QN+18)+row*2.52-QN+10)*Math.min(1,(t+8)/42);}
 export function makeVessels({THREE,K,GY,HB,V3}){
@@ -180,14 +180,14 @@ export function makeVessels({THREE,K,GY,HB,V3}){
       c.sy=y;c.sz=z;tr.position.set(0,p.H,z);sp.position.set(0,y,z);if(c.hang&&c.col)putBox(c.cx,y+1.32,z,0,c.col);for(const m of ropes){m.position.set(m.o[0],y+3.9,z+m.o[1]);m.scale.y=Math.max(.1,p.H-2-y-3.9);}}};}
 
   /* ---------- vehicles (real sizes, slightly enlarged so they read from above) ---------- */
-  const wheel=(k,x,z,r=.36,w=.28)=>k.add(new THREE.CylinderGeometry(r,r,w,12).rotateX(Math.PI/2).translate(x,r,z),'#15181a'),V={},E=1.12,done=k=>{const g=k.geo();g.scale(E,E,E);return g;};
+  const wheel=(k,x,z,r=.36,w=.28)=>k.add(new THREE.CylinderGeometry(r,r,w,12).rotateX(Math.PI/2).translate(x,r,z),'#15181a'),V={},E=1.12,done=k=>k.geo(E);
   Object.assign(V,makeRoadVehicles({THREE,Kit})); // cars, utes, vans, trucks and trailers
   /* Perth buses, from photos: silver-grey body, one green band under the windows, green nose and engine cover, black glass, silver roof units. No operator name or logo is drawn.
      opt = Volgren Optimus 12.5 m (Volvo B7RLE and B8RLE), gas = Volgren CR228L (Mercedes-Benz OC500LE), artF and artR = the two halves of the 18 m Volvo B8RLEA, both built around the joint. +x is forward, the kerb and doors are on -z. */
   {const SIL='#adb4bb',LO='#a2a9b0',GR='#22ab66',DG='#108a4c',BK='#191e23',RF='#bcc2c7',W=2.5,h=W/2;
     const side=(k,x0,x1)=>{const L=x1-x0,c=(x0+x1)/2;k.box(c,.3,0,L,.98,W,LO).box(c,1.27,0,L+.01,.24,W+.03,GR).box(c,1.51,0,L-.02,1.2,W-.02,BK).box(c,2.7,0,L,.24,W,SIL).box(c,2.93,0,L-.08,.1,W-.3,RF);
       for(let x=x0+1.45;x<x1-.6;x+=1.45)for(const z of[-h,h])k.box(x,1.52,z,.05,1.17,.03,'#343c44');for(let x=x0+1.1;x<x1-.6;x+=1.3)for(const z of[-h,h])k.box(x,.36,z,.025,.86,.03,'#7d848b');};
-    const axle=(k,x)=>{for(const z of[-h+.12,h-.12]){k.add(new THREE.CylinderGeometry(.64,.64,.3,18,1,false).rotateX(Math.PI/2).translate(x,.56,z*1.03),'#23272b');k.add(new THREE.CylinderGeometry(.49,.49,.32,16).rotateX(Math.PI/2).translate(x,.49,z*1.07),'#121416');k.add(new THREE.CylinderGeometry(.27,.27,.34,12).rotateX(Math.PI/2).translate(x,.49,z*1.08),'#b9bec2');}};
+    const axle=(k,x,st=0)=>{for(const z of[-h+.12,h-.12]){k.add(new THREE.CylinderGeometry(.64,.64,.3,18,1,false).rotateX(Math.PI/2).translate(x,.56,z*1.03),'#23272b');k.steer(x,z*1.07,st,0,()=>{k.add(new THREE.CylinderGeometry(.49,.49,.32,16).rotateX(Math.PI/2).translate(x,.49,z*1.07),'#121416');k.add(new THREE.CylinderGeometry(.27,.27,.34,12).rotateX(Math.PI/2).translate(x,.49,z*1.08),'#b9bec2');});}};
     const door=(k,x,w)=>{k.box(x,.34,-h-.012,w,2.32,.05,'#20262c').box(x,.34,-h-.03,.05,2.32,.04,'#59626a');for(const s of[-.32,.32])k.box(x+s,.95,-h-.04,.04,1.1,.03,'#e0b52e');};
     const nose=(k,x,g)=>{const r=g?.12:.34,P=(y,d,z)=>[x+d,y,z];// raked windscreen over a green panel and silver bumper
       k.face([P(1.2,r,-h+.12),P(1.2,r,h-.12),P(2.92,.02,h-.1),P(2.92,.02,-h+.1)],BK);for(const s of[-1,1])k.face([P(1.2,r,s*(h-.12)),P(2.92,.02,s*(h-.1)),P(2.92,-.05,s*h),P(1.2,-.05,s*h)],BK);
@@ -195,15 +195,15 @@ export function makeVessels({THREE,K,GY,HB,V3}){
       for(const s of[-1,1])k.box(x+r-.02,.84,s*(h-.36),.12,.2,.42,'#f3f5f1').box(x+r+.12,2.35,s*(h+.16),.12,.42,.18,'#1b2025').beam([x+.05,2.75,s*(h-.05)],[x+r+.12,2.72,s*(h+.16)],.06,'#1b2025');k.box(x+r+.035,.42,0,.03,.13,.5,'#f2f4f2');};
     const tail=(k,x)=>{k.box(x-.05,.3,0,.12,2.55,W-.08,SIL).box(x-.12,.72,0,.05,1.1,W-.5,DG).box(x-.12,.5,0,.05,.14,.46,'#f2f4f2');for(const s of[-1,1])k.box(x-.12,.95,s*(h-.16),.05,.62,.18,'#b3201d').box(x-.12,2.45,s*(h-.16),.05,.22,.16,'#b3201d').box(x+.75,.4,s*h,1.1,.85,.04,'#4a5157');k.box(x-.12,1.95,0,.05,.09,1.1,'#d99a2b');};
     const pod=(k,x,L,H=.36,w=1.9)=>{const y=2.98,a=[[x-L/2,y],[x-L/2+.35,y+H],[x+L/2-.7,y+H],[x+L/2,y]];k.box(x-.18,y,0,L-1.05,H,w,RF);for(const s of[-1,1])k.face(a.map(q=>[q[0],q[1],s*w/2]),'#aab0b6');k.face([[a[2][0],a[2][1],-w/2],[a[2][0],a[2][1],w/2],[a[3][0],a[3][1],w/2],[a[3][0],a[3][1],-w/2]],'#cfd4d8').face([[a[1][0],a[1][1],-w/2],[a[1][0],a[1][1],w/2],[a[0][0],a[0][1],w/2],[a[0][0],a[0][1],-w/2]],'#aab0b6');k.box(x-.3,y+H,0,L*.4,.03,w*.7,'#7b838a');};
-    {const k=new Kit();side(k,-6.2,5.95);nose(k,5.95);tail(k,-6.2);axle(k,3.45);axle(k,-2.9);door(k,5.05,1.2);door(k,.35,1.3);pod(k,2.2,4.2);pod(k,-4.6,2.6,.28);V.busOpt=done(k);}
-    {const k=new Kit();side(k,-6.15,6.05);nose(k,6.05,true);tail(k,-6.15);axle(k,3.45);axle(k,-2.6);door(k,5.2,1.2);door(k,.45,1.3);pod(k,1.6,6.6,.42,2.05);pod(k,-4.5,2.2,.3);V.busGas=done(k);}
-    {const k=new Kit();side(k,.35,10.45);nose(k,10.45);axle(k,7.95);axle(k,2.2);door(k,9.55,1.2);door(k,5,1.3);pod(k,6.6,4.2);V.busArtF=done(k);}
+    {const k=new Kit();side(k,-6.2,5.95);nose(k,5.95);tail(k,-6.2);axle(k,3.45,1);axle(k,-2.9);door(k,5.05,1.2);door(k,.35,1.3);pod(k,2.2,4.2);pod(k,-4.6,2.6,.28);V.busOpt=done(k);}
+    {const k=new Kit();side(k,-6.15,6.05);nose(k,6.05,true);tail(k,-6.15);axle(k,3.45,1);axle(k,-2.6);door(k,5.2,1.2);door(k,.45,1.3);pod(k,1.6,6.6,.42,2.05);pod(k,-4.5,2.2,.3);V.busGas=done(k);}
+    {const k=new Kit();side(k,.35,10.45);nose(k,10.45);axle(k,7.95,1);axle(k,2.2);door(k,9.55,1.2);door(k,5,1.3);pod(k,6.6,4.2);V.busArtF=done(k);}
     {const k=new Kit();side(k,-7.05,-.45);tail(k,-7.05);axle(k,-4);door(k,-1.6,1.2);pod(k,-3,3.2);pod(k,-6.1,1.4,.24);for(let i=0;i<9;i++)k.box(-.45+i*.11,.42,0,.07,2.5,i%2?W-.02:W-.16,i%2?'#4b5258':'#30363b');V.busArtR=done(k);}}
-  {const k=new Kit();k.box(0,.5,0,4.6,.7,1.85,'#f2c230').box(.5,1.2,0,1.9,.75,1.7,'#28333c').box(.5,1.95,0,1.7,.1,1.6,'#f2c230').box(.5,2.05,0,.5,.2,1.2,'#ff9d1e').box(-1.5,1.1,0,1.7,.3,1.8,'#d9ad28');for(const x of[-1.5,1.5])for(const z of[-.85,.85])wheel(k,x,z,.4);V.ute=done(k);}
+  {const k=new Kit();k.box(0,.5,0,4.6,.7,1.85,'#f2c230').box(.5,1.2,0,1.9,.75,1.7,'#28333c').box(.5,1.95,0,1.7,.1,1.6,'#f2c230').box(.5,2.05,0,.5,.2,1.2,'#ff9d1e').box(-1.5,1.1,0,1.7,.3,1.8,'#d9ad28');for(const x of[-1.5,1.5])for(const z of[-.85,.85])k.steer(x,z,x>0?1:0,0,()=>wheel(k,x,z,.4));V.ute=done(k);}
   // straddle carrier: stands over the box it carries
-  {const k=new Kit(),c='#e3a421';for(const z of[-2.35,2.35]){k.box(0,1.3,z,8.6,.8,.75,c).box(0,11.4,z,9,.8,.7,c);for(const x of[-3.6,-1.2,1.2,3.6])wheel(k,x,z,.8,.6);for(const x of[-3.7,3.7])k.box(x,1.6,z,.6,10,.6,c);k.beam([-3.7,2.4,z],[0,11,z],.22,c).beam([3.7,2.4,z],[0,11,z],.22,c);}for(const x of[-3.7,0,3.7])k.box(x,11.5,0,.7,.7,5,c);k.box(-1.2,12.1,0,3.4,1.1,3.6,'#b98312').box(3.6,8.6,-1.3,1.9,2.1,1.7,'#f4f5f5').box(3.65,9.1,-1.3,1.94,1.2,1.74,'#26333d').box(0,7.3,0,12,.4,2.2,'#4a5157');for(const x of[-2.6,2.6])for(const z of[-.8,.8])k.box(x,7.6,z,.1,3.9,.1,'#22262a');V.straddle=k.geo();}
-  {const k=new Kit();k.box(0,.7,0,19,.8,2.9,'#30373d').box(-1.4,1.5,0,14.4,2.6,2.3,'#e0861d').box(7,1.5,0,3.6,3.1,2.9,'#f2c24a').box(7.4,3,0,3.1,1,2.96,'#26333d').box(8.8,1.5,0,1.4,1.6,2.8,'#e0861d').box(-1.4,4.1,0,9,.35,1.6,'#b86a14');for(const x of[-7,-5.2,5.2,7])for(const z of[-.75,.75])wheel(k,x,z,.5,.2);V.loco=k.geo();}
-  {const k=new Kit();k.box(0,1,0,18.6,.4,2.5,'#5a5148');for(const x of[-7.4,-5.8,5.8,7.4])for(const z of[-.75,.75])wheel(k,x,z,.45,.2);V.wagon=k.geo();}
+  {const k=new Kit(),c='#e3a421';for(const z of[-2.35,2.35]){k.box(0,1.3,z,8.6,.8,.75,c).box(0,11.4,z,9,.8,.7,c);for(const x of[-3.6,-1.2,1.2,3.6])k.steer(x,z,x/3.6,0,()=>wheel(k,x,z,.8,.6));for(const x of[-3.7,3.7])k.box(x,1.6,z,.6,10,.6,c);k.beam([-3.7,2.4,z],[0,11,z],.22,c).beam([3.7,2.4,z],[0,11,z],.22,c);}for(const x of[-3.7,0,3.7])k.box(x,11.5,0,.7,.7,5,c);k.box(-1.2,12.1,0,3.4,1.1,3.6,'#b98312').box(3.6,8.6,-1.3,1.9,2.1,1.7,'#f4f5f5').box(3.65,9.1,-1.3,1.94,1.2,1.74,'#26333d').box(0,7.3,0,12,.4,2.2,'#4a5157');for(const x of[-2.6,2.6])for(const z of[-.8,.8])k.box(x,7.6,z,.1,3.9,.1,'#22262a');V.straddle=k.geo();}
+  {const k=new Kit();k.box(0,.7,0,19,.8,2.9,'#30373d').box(-1.4,1.5,0,14.4,2.6,2.3,'#e0861d').box(7,1.5,0,3.6,3.1,2.9,'#f2c24a').box(7.4,3,0,3.1,1,2.96,'#26333d').box(8.8,1.5,0,1.4,1.6,2.8,'#e0861d').box(-1.4,4.1,0,9,.35,1.6,'#b86a14');for(const x of[-7,-5.2,5.2,7])for(const z of[-.75,.75])k.steer(x>0?6.1:-6.1,0,x>0?1:0,x>0?0:1,()=>wheel(k,x,z,.5,.2));V.loco=k.geo();}
+  {const k=new Kit();k.box(0,1,0,18.6,.4,2.5,'#5a5148');for(const x of[-7.4,-5.8,5.8,7.4])for(const z of[-.75,.75])k.steer(x>0?6.6:-6.6,0,x>0?1:0,x>0?0:1,()=>wheel(k,x,z,.45,.2));V.wagon=k.geo();}
   {const k=new Kit(),h=hull(k,13,4.2,1.5,{col:'#ffffff',boot:'#2b4a68',deck:'#d8dcdc',sheer:.7,bulb:0,rake:1.2,full:.5});k.box(-.4,1.4,0,4.8,1.6,2.8,'#f4f6f6').box(-.2,2,0,4.6,.75,2.86,'#26333d').box(-.5,3,0,5.2,.14,3.1,'#ffffff').beam([-1,3.1,0],[-1,5,0],.1,'#dfe3e4');V.launch=k.geo();}
   return{ferry,ship,tug,pilot,crane,vehicles:V};
 }
