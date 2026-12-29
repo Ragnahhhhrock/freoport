@@ -64,6 +64,15 @@ details[open] summary::after{content:"\2304"}
 .mv:hover{background:#f2f5f7}
 .fr{display:grid;grid-template-columns:46px 4px 1fr;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--fp-line,#24323E)}.fr b{font-family:'JetBrains Mono',monospace}.fr i{width:4px;height:26px}.fr i.rx{background:#d3222a}.fr i.sl{background:#2f9bdc}.fr small{display:block;font-size:11px;color:var(--fp-muted,#9DB0BF)}.fh{margin-top:10px;padding-bottom:4px;font-weight:700;display:flex;justify-content:space-between}.fh em{font-style:normal;font-weight:400;color:var(--fp-muted,#9DB0BF)}
 .mv b{font-size:11px}
+/* public transport menu (transport.js) */
+.sub{margin-left:8px}.sub em{font-style:normal;color:var(--fp-muted,#9DB0BF)}#ptMenu h3{margin:8px 0 2px;font-size:12px;font-weight:700}
+.pt{display:grid;grid-template-columns:44px 1fr;gap:8px;width:100%;margin:0;padding:5px 6px;border:0;border-top:1px solid var(--fp-line,#24323E);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pt b{font-family:var(--fp-mono,monospace)}.pt i{display:block;font-style:normal}.pt small{display:block;font-size:11px;color:var(--fp-muted,#9DB0BF)}
+.pt:hover{background:var(--fp-panel-hi,#1B2A36)}.pt[aria-pressed=true]{background:var(--fp-panel-hi,#1B2A36);box-shadow:inset 0 0 0 1px var(--fp-phosphor,#5CF2B0)}.pt[aria-pressed=true] :is(b,small){color:var(--fp-phosphor,#5CF2B0)}
+.ptm{padding:6px;border:0;background:transparent;color:var(--fp-phosphor,#5CF2B0);font:inherit;text-decoration:underline;cursor:pointer}
+.pt:focus-visible,.ptm:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:-2px}
+#ptDir{display:grid;grid-template-columns:1fr 1.2fr}#ptDir button{padding:5px 0;white-space:nowrap}#sel{z-index:4}
+@media (min-width:601px){body.menu-open #sel{left:264px;top:54px;bottom:auto}}
 .mv span{display:block;color:#667;font-size:10.5px}
 .btns{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
 .btns button{font:inherit;border:1px solid #2a3b4a;background:rgba(29,43,56,.92);color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25)}
@@ -102,6 +111,7 @@ details{padding:0}
 .btns button{min-height:44px;padding:0 16px;font-size:14px}
 .mv{min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:4px 0}
 .mv b{font-size:13px}
+.pt{min-height:48px;align-items:center;grid-template-columns:52px 1fr}.pt small{font-size:12px}#ptMenu h3{font-size:13px}.ptm{min-height:44px}#ptDir button{padding:0 4px}
 .mv span{font-size:12px}
 .stats{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
 .stats .wide{grid-column:1/-1}
@@ -177,21 +187,21 @@ body.phone #tidyBtn{position:fixed;right:calc(10px + env(safe-area-inset-right))
 #tidyBtn:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
 body.phone #foot .lg{display:none}body.phone #foot .sm{display:inline}
 body.phone #ctl{bottom:calc(92px + env(safe-area-inset-bottom))}
-body.phone.tidy :is(#tod,#topnav,#radio,#blogBtn,#aboutBtn,#wind,#news,#ctl,#camBar){display:none}
+body.phone.tidy :is(#tod,#topnav,#radio,#blogBtn,#aboutBtn,#wind,#news,#ctl){display:none}
 body.phone.tidy #coffeeBtn{left:calc(10px + env(safe-area-inset-left));transform:none;bottom:calc(36px + env(safe-area-inset-bottom));box-sizing:border-box;width:44px;height:44px;padding:0;justify-content:center;font-size:18px}
 body.phone.tidy #coffeeBtn :is(span,b),body.phone.tidy #p30 span{display:none}
 body.phone.tidy #p30{left:calc(62px + env(safe-area-inset-left));right:auto;top:auto;transform:none;bottom:calc(36px + env(safe-area-inset-bottom));box-sizing:border-box;width:44px;height:44px;min-height:0;padding:0;justify-content:center;border-width:2px;box-shadow:none}
 body.phone.menu-open :is(#p30,#coffeeBtn,#tidyBtn),body.phone:not(.tidy) #hint{display:none}
 @media (max-width:380px){body.phone #p30 span{display:none}}
-body.phone.tidy #sel{bottom:calc(92px + env(safe-area-inset-bottom))}
+body.phone.tidy #sel{width:calc(100% - 20px);bottom:calc(92px + env(safe-area-inset-bottom))}
 body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 #ov{position:fixed;inset:0;pointer-events:none}
 body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
-#camBar{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}#camPlay{display:flex;align-items:stretch;max-width:100%;height:38px;pointer-events:auto;background:var(--fp-panel,#121C25);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px)}#camPlay button{flex:none;width:42px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:var(--fp-phosphor,#5CF2B0);cursor:pointer;touch-action:manipulation}#camPlay button:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}#camPlay button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:-2px}#camCap{align-self:center;min-width:0;padding:0 14px 0 6px;color:var(--fp-ink,#D6E2EA);font:500 12.5px var(--fp-mono,monospace);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#camRow{display:flex;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:3px;pointer-events:auto;overscroll-behavior-x:contain}#camRow::-webkit-scrollbar{display:none}#camRow button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);font:500 13px var(--fp-font,system-ui,sans-serif);white-space:nowrap;cursor:pointer;touch-action:manipulation}#camRow button:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}#camRow button.on{background:var(--fp-phosphor,#5CF2B0);border-color:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);font-weight:700}#camRow button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:1px}#hint{bottom:34px}@media (min-width:601px){#camRow{flex-wrap:wrap;justify-content:center}body.menu-open #camBar{left:266px}}@media (max-width:1100px){#p30{bottom:calc(178px + env(safe-area-inset-bottom))}}@media (max-width:600px){#p30{bottom:calc(196px + env(safe-area-inset-bottom))}#camBar{left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom))}#camPlay{max-width:calc(100% - 20px);height:44px}#camPlay button{width:48px}#camRow{padding:3px 10px;gap:6px}#camRow button{height:44px;padding:0 15px;font-size:14px}body #hint{bottom:calc(252px + env(safe-area-inset-bottom))}#sel{bottom:calc(196px + env(safe-area-inset-bottom));z-index:41}}
+#camBar{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}#camPlay{display:flex;align-items:stretch;max-width:100%;height:38px;pointer-events:auto;background:var(--fp-panel,#121C25);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px)}#camPlay button{flex:none;width:42px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:var(--fp-phosphor,#5CF2B0);cursor:pointer;touch-action:manipulation}#camPlay button:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}#camPlay button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:-2px}#camCap{align-self:center;min-width:0;padding:0 14px 0 6px;color:var(--fp-ink,#D6E2EA);font:500 12.5px var(--fp-mono,monospace);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#camNav{position:relative;display:flex;justify-content:center;max-width:100%;pointer-events:auto}#camRow{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%;padding:3px}#camNav button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);font:500 13px var(--fp-font,system-ui,sans-serif);text-align:left;cursor:pointer;touch-action:manipulation}#camNav [hidden]{display:none}#camRow button{white-space:nowrap}#camRow .sea{order:-1}@media (max-width:600px){#camRow .sea{margin:0 20%}}#camRow .par::after{content:"";width:6px;height:6px;margin-top:3px;border:solid currentColor;border-width:1.5px 0 0 1.5px;transform:rotate(45deg)}#camRow .par[aria-expanded=true]::after{margin-top:-3px;transform:rotate(225deg)}#camNav button:hover,#camRow .par[aria-expanded=true]{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}#camRow .par[aria-expanded=true]{border-color:var(--fp-phosphor,#5CF2B0)}#camNav button.on{background:var(--fp-phosphor,#5CF2B0);border-color:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);font-weight:700}#camNav button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:1px}#camMenu{position:absolute;left:0;right:0;bottom:100%;height:0}.camList{position:absolute;bottom:3px;box-sizing:border-box;display:grid;gap:4px;width:max-content;min-width:220px;max-width:100vw;max-height:min(440px,calc(100vh - 210px));overflow-y:auto;overscroll-behavior:contain;padding:8px;background:var(--fp-panel,#121C25);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45))}.camList.many{grid-template-columns:repeat(3,1fr)}.camHead{grid-column:1/-1;padding:2px 5px 4px;color:var(--fp-muted,#9DB0BF);font:500 12px var(--fp-mono,monospace)}#camNav .camList button{border-color:transparent}#camNav .camList button:not(.on):not(:hover){color:var(--fp-ink,#D6E2EA)}body.phone.tidy :is(#sel,#hint){bottom:calc(148px + env(safe-area-inset-bottom))}@media (max-width:380px){#camNav #camRow .par{padding:0 5px;font-size:12px;gap:4px}}@media (max-width:600px){body.phone:not(.tidy):has(#camRow .sea:not([hidden])) #p30{bottom:calc(244px + env(safe-area-inset-bottom))}body.phone.tidy:has(#camRow .sea:not([hidden])) :is(#sel,#hint){bottom:calc(196px + env(safe-area-inset-bottom))}}body.cam-open #camBar{z-index:42}body.phone.tidy #camPlay{display:none}@media (max-width:600px){#camNav{width:calc(100% - 20px)}}#hint{bottom:34px}@media (min-width:601px){body.menu-open #camBar{left:266px}}@media (max-width:1100px){#p30{bottom:calc(178px + env(safe-area-inset-bottom))}}@media (max-width:600px){#p30{bottom:calc(196px + env(safe-area-inset-bottom))}#camBar{left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom))}#camPlay{max-width:calc(100% - 20px);height:44px}#camPlay button{width:48px}#camNav button{height:44px;padding:0 10px}#camRow{gap:3px;padding:3px 0}#camRow .par{gap:5px;padding:0 7px;font-size:12.5px}#camMenu .camList{width:100%}.camList.many{grid-template-columns:1fr 1fr}.camList button{line-height:1.2}body #hint{bottom:calc(252px + env(safe-area-inset-bottom))}#sel{bottom:calc(196px + env(safe-area-inset-bottom));z-index:41}}
 #load3d{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#0B1218;color:#D6E2EA;font:500 15px "Space Grotesk",system-ui,sans-serif;padding:24px;text-align:center;transition:opacity .35s}
 #load3d.done{opacity:0;pointer-events:none}
 #load3d a{color:#5CF2B0}
-#ldBox{width:min(340px,100%);text-align:left}#ldTop{display:flex;justify-content:space-between;gap:16px;margin-bottom:10px}#ldPc{color:#5CF2B0;font:500 14px/1.4 "JetBrains Mono",ui-monospace,monospace}#ldBar{height:8px;padding:1px;background:#121C25;border:1px solid #24323E;border-radius:2px;overflow:hidden}#ldFill{height:100%;background:#5CF2B0;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s ease-out;will-change:transform}#ldNote{margin:10px 0 0;min-height:3em;color:#9DB0BF;font-size:13px;line-height:1.5}@media (prefers-reduced-motion:reduce){#load3d,#ldFill{transition:none}}
+#ldBox{width:min(340px,100%);text-align:left}#ldName{margin:0 0 28px;color:#fff;font:700 min(56px,13.5vw)/1.15 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em;white-space:pre}#ldName i{position:relative;font-style:normal;animation:ldType .01s linear var(--d) both}#ldName i::after{content:"_";position:absolute;left:100%;top:0;line-height:inherit;color:#5CF2B0;opacity:0;animation:ldCur var(--n) linear var(--d)}#ldName i:last-child::after{opacity:1;animation:ldBlink 1s linear var(--d) infinite}@keyframes ldType{from{opacity:0}to{opacity:1}}@keyframes ldCur{from,to{opacity:1}}@keyframes ldBlink{0%,55%{opacity:1}56%,99%{opacity:0}100%{opacity:1}}#ldTop{display:flex;justify-content:space-between;gap:16px;margin-bottom:10px}#ldPc{color:#5CF2B0;font:500 14px/1.4 "JetBrains Mono",ui-monospace,monospace}#ldBar{height:8px;padding:1px;background:#121C25;border:1px solid #24323E;border-radius:2px;overflow:hidden}#ldFill{height:100%;background:#5CF2B0;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s ease-out;will-change:transform}#ldNote{margin:10px 0 0;min-height:3em;color:#9DB0BF;font-size:13px;line-height:1.5}@media (prefers-reduced-motion:reduce){#load3d,#ldFill{transition:none}#ldName i,#ldName i::after,#ldName i:last-child::after{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"/3d/vendor/three.module.min.js"}}</script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -204,9 +214,9 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 </head>
 <body>
 <script>/* set before anything is drawn, so the controls never flash up */(function(){var q=window.PHONE=matchMedia('(max-width:600px),(max-height:480px) and (pointer:coarse)'),c=document.body.classList,f=function(){c.toggle('phone',q.matches)};c.add('tidy');f();if(q.addEventListener)q.addEventListener('change',f)})();</script>
-<canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>
+<canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldName" role="img" aria-label="Freo Port"><i class="st" style="--d:0s;--n:.45s"></i><i style="--d:0.45s;--n:0.13s">f</i><i style="--d:0.58s;--n:0.11s">r</i><i style="--d:0.69s;--n:0.14s">e</i><i style="--d:0.83s;--n:0.17s">o</i><i style="--d:1s;--n:0.14s"> </i><i style="--d:1.14s;--n:0.12s">p</i><i style="--d:1.26s;--n:0.15s">o</i><i style="--d:1.41s;--n:0.11s">r</i><i style="--d:1.52s">t</i></div><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>
 <script>window.LOAD=(function(){
-  var F={"/geo.js":[142],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/signs.js":[4],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[9],"/people-data.js":[81],"/people.js":[9],"/riders.js":[5],"/beach.js":[4],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/deckfolk.js":[5],"/3d/director.js":[14],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/kit.js":[4],"/3d/landmarks.js":[34],"/3d/molefolk.js":[3],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[5],"/3d/portbeach.js":[12],"/3d/r3d.js":[16],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/structures.js":[16],"/3d/truckstop.js":[11],"/3d/vessels.js":[18],"/3d/visits.js":[2],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[511,1748750],"/3d/data/landmarks.bin":[83,608160]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/bus-stops.js":[34],"/bus-people.js":[4],"/signs.js":[4],"/lights.js":[1],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[9],"/people-data.js":[81],"/people.js":[9],"/riders.js":[5],"/cyclists.js":[6],"/beach.js":[4],"/transport.js":[5],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[2],"/3d/deckfolk.js":[5],"/3d/dining-data.js":[5],"/3d/dining.js":[7],"/3d/director.js":[16],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/harbourrail.js":[7],"/3d/jshed.js":[5],"/3d/kit.js":[4],"/3d/landmarks.js":[32],"/3d/molefolk.js":[3],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[5],"/3d/portbeach.js":[12],"/3d/r3d.js":[17],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/structures.js":[16],"/3d/truckstop.js":[11],"/3d/twowheel.js":[4],"/3d/vessels.js":[19],"/3d/visits.js":[2],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[521,1777174],"/3d/data/landmarks.bin":[80,580320]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
   for(var k in F)sum+=F[k][0];
   function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
   function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
@@ -221,11 +231,14 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
       if(!r.body||!r.body.getReader||!f){var b=await r.arrayBuffer();file(u,1);return b;}
       var rd=r.body.getReader(),a=[],n=0,q;while(!(q=await rd.read()).done){a.push(q.value);n+=q.value.length;file(u,Math.min(1,n/f[1]));}
       var o=new Uint8Array(n),i=0;a.forEach(function(c){o.set(c,i);i+=c.length});file(u,1);return o.buffer;},
-    done:function(){to(100);stop();var l=$('load3d');if(l){l.classList.add('done');setTimeout(function(){l.remove()},400);}},
+    // if everything was ready before the name finished typing, let it finish (never more than 2.5 seconds)
+    done:function(){to(100);stop();var l=$('load3d'),n=$('ldName'),a=n&&n.lastChild.getAnimations&&n.lastChild.getAnimations()[0],gone=false;
+      function out(){if(gone||!l)return;gone=true;l.classList.add('done');setTimeout(function(){l.remove()},400);}
+      if(a&&a.playState!=='finished'){a.finished.then(function(){setTimeout(out,450)},out);setTimeout(out,2500);}else out();},
     fail:function(){stop();var l=$('load3d');if(l)l.innerHTML='<span role="alert">The 3D view could not start in this browser. <a href="/map/">Open the map view</a> instead.</span>';}
   };
 })();</script>
-<div id="camBar" role="group" aria-label="Camera views"><div id="camPlay" role="group" aria-label="Camera player"><button class="pv" type="button" aria-label="Previous view" title="Previous view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M14 2 6 8l8 6zM2 2h2.5v12H2z"/></svg></button><button class="go" type="button"></button><button class="nx" type="button" aria-label="Next view" title="Next view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 2l8 6-8 6zM11.5 2H14v12h-2.5z"/></svg></button><span id="camCap"></span></div><div id="camRow"></div></div>
+<div id="camBar" role="group" aria-label="Camera views"><div id="camPlay" role="group" aria-label="Camera player"><button class="pv" type="button" aria-label="Previous view" title="Previous view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M14 2 6 8l8 6zM2 2h2.5v12H2z"/></svg></button><button class="go" type="button"></button><button class="nx" type="button" aria-label="Next view" title="Next view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 2l8 6-8 6zM11.5 2H14v12h-2.5z"/></svg></button><span id="camCap"></span></div><div id="camNav"><div id="camMenu"></div><div id="camRow"></div></div></div>
 
 <button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
 <div id="tod" role="group" aria-label="Time of day"><svg viewBox="0 0 16 16" fill="none" stroke="#FFD27A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="#FFD27A"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg><input id="todSlider" type="range" min="5" max="29" step="any" value="12" aria-label="Time of day, from day to night"><svg viewBox="0 0 16 16" fill="#B9CBEA" aria-hidden="true"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z"/></svg><button id="todNow" type="button"><span id="todT">--:--</span><small id="todS">live</small></button></div>
@@ -238,7 +251,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
   <h1>Tiny Fremantle</h1>
   <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span></p>
-  <details data-mc open><summary>How it works</summary><p style="margin-top:5px">Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Rottnest ferries keep to their published timetable. Starting berths and crane positions are set from the Fremantle Ports harbourcam (29 Dec 2026, 07:10 AWST). Road traffic is typical, not live: daily volumes and truck shares are based on Main Roads WA counts, and the hour-by-hour pattern is an estimate. Container trucks follow the freight route over Stirling Bridge to High Street and Leach Highway, with some using Curtin Avenue. The <a href="/map/" style="color:inherit">original map view</a> is still available.</p></details>
+  <details data-mc open><summary>How it works</summary><p style="margin-top:5px">Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Rottnest ferries keep to their published timetable. Starting berths and crane positions are set from the Fremantle Ports harbourcam (29 Dec 2026, 07:10 AWST). Road traffic is typical, not live: daily volumes and truck shares are based on Main Roads WA counts, and the hour-by-hour pattern is an estimate. All trucks keep to the port freight route: Tydeman Road, Stirling Bridge, High Street and Leach Highway. The <a href="/map/" style="color:inherit">original map view</a> is still available.</p></details>
   <div class="stats">
   <div class="row"><span>Perth time</span><b id="clock">--:--</b></div>
   <div class="row"><span>Sky</span><b id="wxDesc">-</b></div>
@@ -249,11 +262,22 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
   <div class="row"><span>Trucks on site</span><b id="sTrucks">0</b></div>
   <div class="row"><span>Vehicles on roads</span><b id="sRoad">0</b></div>
   <div class="row"><span>Road traffic</span><b id="sRoadDay">Typical weekday</b></div>
+  <div class="row"><span>Cyclists in the bike lanes</span><b id="sCyc">0</b></div>
   <div class="row"><span>Buses running</span><b id="sBus">0</b></div>
+  <div class="row"><span>Waiting at bus stops</span><b id="sWait">0</b></div>
   </div>
-  <details open data-mc><summary>Trains (Fremantle Line)</summary><div id="trBoard"></div>
-    <div class="btns" style="margin-top:5px"><button id="trGo">Find a train</button><button id="trFre">Fremantle</button><button id="trNF">North Fremantle</button></div>
-    <div class="row"><span>Passengers, Fremantle</span><b id="trPF">0</b></div><div class="row"><span>North Fremantle</span><b id="trPN">0</b></div><div class="src" id="trNow"></div><div class="src">Scheduled times from the Transperth timetable of 1 Nov 2026, not live running. Train lengths are estimated. Passenger numbers are based on 2013-14 station totals, spread over the day by estimate.</div></details>
+  <details open data-mc id="ptMenu"><summary>Public transport</summary>
+    <div class="btns" id="ptDir" role="group" aria-label="Direction"><button type="button" data-d="in" class="on" aria-pressed="true">Into Fremantle</button><button type="button" data-d="out" aria-pressed="false">Leaving Fremantle</button></div>
+    <div class="src">Pick one and the camera follows it.</div>
+    <details open class="sub"><summary><span>Trains <em id="ptTn"></em></span></summary>
+      <div class="ptg" id="ptTgo"></div><h3 id="ptTh">Next to arrive</h3><div class="ptg" id="ptTnx"></div><button type="button" class="ptm" id="ptTmore" aria-expanded="false" hidden>Show more trains</button>
+      <div class="btns"><button id="trFre">Fremantle</button><button id="trNF">North Fremantle</button></div>
+      <div class="row"><span>Passengers, Fremantle</span><b id="trPF">0</b></div><div class="row"><span>North Fremantle</span><b id="trPN">0</b></div>
+      <div class="src"><span id="ptDay"></span> Scheduled times from the Transperth timetable of 1 Nov 2026, not live running. Train lengths are estimated. Passenger numbers are based on 2013-14 station totals, spread over the day by estimate.</div></details>
+    <details open data-mc class="sub"><summary><span>Buses <em id="ptBn"></em></span></summary>
+      <div class="ptg" id="ptBgo"></div><h3 id="ptBh">Next to arrive</h3><div class="ptg" id="ptBnx"></div><button type="button" class="ptm" id="ptBmore" aria-expanded="false" hidden>Show more buses</button>
+      <div class="src">Timetabled, not live tracking. Buses here can run late when the model's traffic holds them up. How many people wait at each stop is an estimate. Routes, stops and times: Public Transport Authority of WA. This data is available free of charge from <a href="https://www.transperth.wa.gov.au/About/Spatial-Data-Access" target="_blank" rel="noopener" style="color:inherit">www.transperth.wa.gov.au</a>.</div></details>
+  </details>
   <details open data-mc><summary>Port freight train</summary><div id="frBoard"></div>
     <div class="btns" style="margin-top:5px"><button id="frGo">Find the freight train</button><button id="frSee">Watch the next one arrive</button></div>
     <div class="src" id="frNow"></div><div class="src">Not live. Five return trips a day are published, as were the first and last times (2022). The times between are estimated. Watching the next one moves the time of day.</div></details>
@@ -262,7 +286,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
     <div class="row"><span>Fremantle Markets</span><b id="pplM">-</b></div>
     <div class="row"><span>At Port Beach</span><b id="pplPB">0</b></div>
     <div class="row"><span>At Bathers Beach</span><b id="pplBB">0</b></div>
-    <div class="btns" id="pplGo" style="margin-top:5px"><button data-v="-22,985,14,2.3,24">Cappuccino Strip</button><button data-v="50,811,17,-2.88,30">High Street Mall</button><button data-v="185,932,14,.89,30">FOMO</button><button data-v="60,1067,16,.9,30">Markets mall</button><button data-v="156,1259,4.4,.6,24">Fremantle Oval</button><button data-v="1545,-725,12,2.6,22">Port Beach</button><button data-v="-590,640,10,-1.75,24">Bathers Beach</button></div>
+    <div class="btns" id="pplGo" style="margin-top:5px"><button data-v="-22,985,14,2.3,24">Cappuccino Strip</button><button data-v="-543,940,17,1.08,30">Little Creatures</button><button data-v="-556,843,18,-1.75,24">Cicerello's</button><button data-v="50,811,17,-2.88,30">High Street Mall</button><button data-v="185,932,14,.89,30">FOMO</button><button data-v="60,1067,16,.9,30">Markets mall</button><button data-v="156,1259,4.4,.6,24">Fremantle Oval</button><button data-v="1545,-725,12,2.6,22">Port Beach</button><button data-v="-590,640,10,-1.75,24">Bathers Beach</button></div>
     <div id="mtch" style="margin-top:6px"></div>
     <div class="btns" style="margin-top:5px"><button id="mtchBtn">Preview a match day</button></div>
     <div class="src">Crowd sizes and busy times are estimates, not counts. Fixtures: WA Football, read 29 Dec 2026. The play is made up, so no scores are shown.</div></details>
@@ -294,7 +318,6 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
     <div class="btns" id="spdBtns"><button data-s="1" class="on">1x</button><button data-s="3">3x</button><button data-s="8">8x</button></div>
   </details>
   <details open data-mc><summary>Landmarks (tap to fly)</summary><div id="lmlist" style="margin-top:4px"></div></details>
-  <details><summary>Buses</summary><div id="busBoard" style="margin-top:4px"></div><div class="src">Tap a departure to find the bus. Routes and times: Public Transport Authority of WA. This data is available free of charge from <a href="https://www.transperth.wa.gov.au/About/Spatial-Data-Access" target="_blank" rel="noopener" style="color:inherit">www.transperth.wa.gov.au</a>.</div></details>
   <details><summary>Movements (sample, 3 Dec)</summary><div id="mvlist" style="margin-top:4px"></div></details>
   <details><summary>STS Leeuwin II schedule</summary><div id="lwsched" style="margin-top:4px"></div></details>
   <details><summary>About</summary>
@@ -307,22 +330,27 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <button id="tidyBtn" type="button" aria-expanded="false"></button>
 <div class="card" id="sel"></div>
 <div id="hint">Click: next view &middot; drag: move &middot; right-drag or Shift-drag: orbit<br>Scroll: zoom &middot; arrows, Q/E, Page Up/Down, +/&minus;: keyboard</div>
-<div id="foot"><span class="lg">Illustrative simulation: ship</span><span class="sm">Ship</span> movements are simulated, not live. Not for navigation. <span class="lg">Bus positions come from the timetable, not live tracking. Not affiliated with Fremantle Ports or the Public Transport Authority. </span>Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>. <span id="hits" hidden>&middot; <span id="hitsN">0</span> <span id="hitsL">visits</span></span></div>
+<div id="foot"><span class="lg">Illustrative simulation: ship</span><span class="sm">Ship</span> movements are simulated, not live. Not for navigation. <span class="lg">Bus positions come from the timetable, not live tracking. Not affiliated with Fremantle Ports or the Public Transport Authority. </span>Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>.</div>
 
 <script src="/geo.js"></script>
 <script src="/trains.js?v=3"></script>
 <script src="/freight.js?v=2"></script>
 <script src="/buses.js"></script>
+<script src="/bus-stops.js"></script>
+<script src="/bus-people.js"></script>
 <script src="/signs.js"></script>
+<script src="/lights.js?v=2"></script>
 <script src="/3d/observed.js"></script>
 <script src="/ferries.js?v=2"></script>
 <script src="/aircraft.js?v=1"></script>
 <script src="/watercraft.js?v=1"></script>
 <script src="/wildlife.js?v=1"></script>
-<script src="/people-data.js?v=1"></script>
+<script src="/people-data.js?v=2"></script>
 <script src="/people.js?v=1"></script>
 <script src="/riders.js?v=1"></script>
-<script src="/beach.js?v=1"></script>
+<script src="/cyclists.js?v=1"></script>
+<script src="/beach.js?v=2"></script>
+<script src="/transport.js?v=1"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('main'),sc=document.getElementById('scrim'),x=document.getElementById('menuClose'),k='freoportMenu',mq=matchMedia('(max-width:600px)'),open;
 function stored(){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -358,7 +386,7 @@ const PITCH0=35.264*rad;
 const cam={x:160,y:0,z:1,yaw:0,pitch:PITCH0};
 const VW={c:.7071,s:.7071,sp:.5774,zf:.95,S:1.2247};
 function updView(){const f=Math.PI/4+cam.yaw;VW.c=Math.cos(f);VW.s=Math.sin(f);VW.sp=Math.sin(cam.pitch);VW.zf=1.16*Math.cos(cam.pitch);}
-function fit(){cam.x=430;cam.y=120;cam.yaw=-.22;cam.pitch=27*rad;cam.z=clamp(H>W*1.3?W/1350:Math.min(W/1900,H/900),.2,2);updView();}
+function fit(){if(window.PTREADY)PT.drop();cam.x=430;cam.y=120;cam.yaw=-.22;cam.pitch=27*rad;cam.z=clamp(H>W*1.3?W/1350:Math.min(W/1900,H/900),.2,2);updView();}
 fit();
 function P(x,y,z=0){if(XF){const dx=x-XF.ox,dy=y-XF.oy;x=XF.ox+dx*XF.c-dy*XF.s;y=XF.oy+dx*XF.s+dy*XF.c;}const u=x-cam.x,v=y-cam.y,ru=u*VW.c-v*VW.s,rv=u*VW.s+v*VW.c;return[ru*VW.S*cam.z+W/2,rv*VW.S*VW.sp*cam.z-z*VW.zf*cam.z+H/2];}
 function unP(X,Y,z=0){const ru=(X-W/2)/(VW.S*cam.z),rv=(Y-H/2+z*VW.zf*cam.z)/(VW.S*VW.sp*cam.z);return[ru*VW.c+rv*VW.s+cam.x,-ru*VW.s+rv*VW.c+cam.y];}
@@ -412,7 +440,7 @@ function newBox(avoid){ // one container: weighted random livery (avoiding a rep
   if(q<.3)c=mixHex(c,'#8a4a2a',.15+Math.random()*.3);         // rust and scuffing
   else if(q<.6)c=mixHex(c,'#8c8b84',.1+Math.random()*.25);     // sun-faded and dirty
   else if(q>.9)c=mixHex(c,'#000000',.1+Math.random()*.15);     // grimy
-  return{L:l,c,tp:mixHex(mixHex(c,'#ffffff',.1),'#8f8a80',.2)}; // roofs are sun-bleached and dusty
+  return{L:l,c,w:.72+.3*Math.random(),tp:mixHex(mixHex(c,'#ffffff',.1),'#8f8a80',.2)}; // roofs are sun-bleached and dusty
 }
 const BNY=8;
 function genTier(sl){ // grid of boxes: slots along the stack x colour columns across it
@@ -421,7 +449,7 @@ function genTier(sl){ // grid of boxes: slots along the stack x colour columns a
 function mkBlock(b,c,r){
   const lens=[];let sum=0;while(sum<34){lens.push(Math.random()<.6?12.19:6.1);sum=lens.reduce((a,v)=>a+v,0);}
   const k=38/sum,sl=[0];lens.forEach(l=>sl.push(sl[sl.length-1]+l*k));
-  return{b,c,r,x:b.x0+c*46,y:QN-184+r*34,w:38,h:26,tiers:1+Math.floor(Math.random()*4),sl,g:[0,1,2,3,4].map(()=>genTier(sl))};
+  return{b,c,r,x:b.x0+c*46,y:QN-184+r*34,w:38,h:26,tiers:1+Math.floor(Math.random()*4),k:0,sl,g:[0,1,2,3,4].map(()=>genTier(sl))};
 }
 function addTier(bl){if(bl.tiers<5){bl.tiers++;bl.g[bl.tiers-1]=genTier(bl.sl);}}
 const shipCols=()=>[0,1,2,3].map(()=>newBox().c);
@@ -706,7 +734,7 @@ const inPoly=(x,y,f)=>{let c=false;const n=f.length/2;for(let i=0,j=n-1;i<n;j=i+
 const LAYERS={
   ind:GEO.ind.map(f=>mkF(f)),park:GEO.park.map(f=>mkF(f)),wood:GEO.wood.map(f=>mkF(f)),sand:GEO.sand.map(f=>mkF(f)),
   lot:GEO.park_lot.map(f=>mkF(f)),pitch:GEO.pitch.map(f=>mkF(f)),plat:GEO.plat.map(f=>mkF(f)),
-  road:GEO.road.slice().sort((a,b)=>a[0]-b[0]).map(r=>mkF(r[1],{c:r[0]})),
+  road:GEO.road.slice().sort((a,b)=>a[0]-b[0]).map(r=>mkF(r[1],{c:r[0],one:r[2]})),
   rail:GEO.rail.map(r=>mkF(r[1],{c:r[0]})),
   mole:GEO.mole.map(m=>mkF(m[2],{n:m[0],t:m[1],closed:polyArea(m[2])!==0&&m[2].length>8&&m[2][0]===m[2][m[2].length-2]&&m[2][1]===m[2][m[2].length-1]})),
   pier:GEO.pier.map(p=>mkF(p[1],{n:p[0],closed:p[2]})),
@@ -776,9 +804,9 @@ const fishBoats=[];
   for(let k=0;k<Math.floor(L/15);k++)[-1,1].forEach(sd=>{if(R()<.8){const tt=(k+.5)*15-L/2;fishBoats.push({x:cx+ux*tt-uy*sd*8,y:cy+uy*tt+ux*sd*8,a:Math.atan2(uy,ux)+Math.PI/2*sd,len:9+R()*5,col:['#e8e8e8','#b5473a','#3f7fb0','#e0b52b','#4f9a64'][Math.floor(R()*5)],ph:R()*6});}});});})();
 
 const cranes=[];
-berths.filter(b=>b.side==='N').forEach(b=>{({CT1:[-30],CT2:[-66,0,58],CT3:[-80,64],CT4:[-66,0,62]})[b.id].forEach(o=>cranes.push({b,cx:b.x+o,liv:b.id==='CT1'||b.id==='CT2'?'wht':b.id==='CT3'&&o<0?'str':'org',q:Math.random()*2,T:rnd(7.5,9.5),tr:-14,h:56,hang:false,raise:1,col:null}));});
+berths.filter(b=>b.side==='N').forEach(b=>{({CT1:[-30],CT2:[-66,0,58],CT3:[-80,64],CT4:[-66,0,62]})[b.id].forEach(o=>cranes.push({b,cx:b.x+o,liv:b.id==='CT1'||b.id==='CT2'?'wht':b.id==='CT3'&&o<0?'str':'org',home:b.x+o,q:Math.random()*2,T:rnd(7.5,9.5),tr:-14,h:56,hang:false,raise:1,box:null,pad:null,at0:true}));});
 const movers=[],trucks=[],cars=[],ships=[],boats=[],utes=[];
-let truckTimer=2,carTimer=1,moverTimer=3,count=0,selected=null;
+let truckTimer=2,carTimer=1,count=0,selected=null;
 const anchored=[{x:-1750,y:-260,a:.5,len:200,wid:34,hull:'#40302a',kind:'bulk',fun:'#e8e8e8'},{x:-1950,y:250,a:.9,len:220,wid:36,hull:'#2c3b4b',kind:'bulk',fun:'#e8e8e8'},{x:-1500,y:620,a:.3,len:180,wid:30,hull:'#6a2c2c',kind:'bulk',fun:'#d9a21b'},{x:-2150,y:-900,a:.7,len:210,wid:34,hull:'#26405a',kind:'cont',fun:'#e8e8e8'}]; // all clear of the ship channel
 anchored.forEach(a=>{a.dir=1;a.load=1;a.cargo=[];a.d={name:'',kind:a.kind};const n=Math.floor((a.len-60)/9);for(let i=0;i<n*4;i++)a.cargo.push({t:1+Math.floor(Math.random()*4),c:Math.floor(Math.random()*PAL.length),cl:shipCols()});});
 /* Tug pool: two per berth, moored in one row on the free stretch of Victoria Quay, far enough apart to turn without touching. */
@@ -980,14 +1008,15 @@ function drawBoat(b){
 }
 
 /* ================= cranes (ship-to-shore) ================= */
-function stackFor(b,cx,forUnload){
-  const k=clamp(Math.round((cx-b.x0-19)/46),0,5);
-  const cand=blocks.filter(bl=>bl.b===b&&!bl.noYard&&Math.abs(bl.c-k)<=1);
-  cand.sort((a,c)=>(aisles.has(aisleOf(a))-aisles.has(aisleOf(c)))||(Math.abs(a.c-k)-Math.abs(c.c-k))||(c.r-a.r));
-  return forUnload?cand.find(bl=>bl.tiers<5)||cand[0]:cand.find(bl=>bl.tiers>1)||cand[0];
-}
+/* The yard counts single boxes. bl.k is how many more (or fewer) a stack holds than when the page opened; the 3D view keeps every box in its own place (bl.put3, bl.take3). */
+function yardPut(bl,bx,v){if(++bl.k>11&&bl.tiers<5){addTier(bl);bl.k-=24;}if(bl.put3)bl.put3(bx,v);}
+function yardTake(bl,v){const g=bl.g[bl.tiers-1][0],bx=bl.take3?bl.take3(v):g[Math.floor(Math.random()*g.length)];if(--bl.k<-11&&bl.tiers>1){bl.tiers--;bl.k+=24;}return bx;}
+const canPut=bl=>bl.room3?bl.room3()>0:bl.tiers<5||bl.k<11,canTake=bl=>bl.stock3?bl.stock3()>4:bl.tiers>1||bl.k>-11;
+/* Where the stacks of boxes on a container ship stand, bow to stern. A crane rolls along its rails until it is in line with one of them. */
+function shipBays(s){const x0=39-s.len/2,n=Math.floor((s.len/2-26-x0)/14.4),L=[];for(let i=0;i<n;i++)L.push(s.berth.x+Math.cos(s.berth.a)*(x0+i*14.4+6.2));return L;}
+function crewShip(b){const s=b.ship,B=shipBays(s);let last=-1e9;cranes.filter(c=>c.b===b).sort((p,q)=>p.home-q.home).forEach(c=>{c.ship=s;c.slot=null;c.mode=null;c.at0=true;c.q=Math.floor(c.q)+1;c.lag=rnd(0,5);c.bi=-1;let d=23;B.forEach((x,i)=>{if(Math.abs(x-c.home)<d&&x>last+57){d=Math.abs(x-c.home);c.bi=i;}});c.bay=c.bi<0?null:B[c.bi];if(c.bi>=0)last=c.bay;});}
 function cranePose(c){
-  const p=c.q%1,mode=c.b.ship.mode;
+  const p=c.q%1,mode=c.mode;
   const shipT=34,quayT=-8,src=mode==='unload'?shipT:quayT,dst=mode==='unload'?quayT:shipT;
   const hs=mode==='unload'?20:6,hd=mode==='unload'?6:20;
   let tr,h,hang=false;
@@ -1027,12 +1056,12 @@ function drawCrane(c){
   lattice(cx,qy-2,60,tipY,tipZ,9,Wt,1.2);
   line3(cx,qy-8,104,cx,tipY,tipZ,.7,'#d7d9da');line3(cx,qy-8,104,cx,qy-50,62,.7,'#d7d9da');
   // trolley, operator cab, spreader
-  const ty=c.raise<.15?qy+c.tr:qy-4;
+  const ty=c.raise<.15?qy+c.tr-2:qy-4;
   box(cx-3.5,ty-2.5,7,5,63,'#3b4249','#2c3238',false,59);
   box(cx+4,ty-1.5,4,3,59,W?'#dfe3e5':'#d4562b',W?'#cdd2d5':'#cf4a22',false,53);
   if(c.raise<.15){
     line3(cx-3,ty,c.h+6,cx-3,ty,60,.5,'#222');line3(cx+3,ty,c.h+6,cx+3,ty,60,.5,'#222');
-    if(c.hang&&c.col)box(cx-6.2,ty-2.7,12.4,5.4,c.h+5.2,c.col,c.col,false,c.h);
+    if(c.hang&&c.box)box(cx-6.2,ty-2.7,12.4,5.4,c.h+5.2,c.box.c,c.box.c,false,c.h);
     else box(cx-6,ty-2.2,12,4.4,c.h+1.2,'#2d3338','#23282c',false,c.h);
   }
   // lights
@@ -1046,7 +1075,7 @@ function drawStraddle(m){
   const leg=(lx,ly)=>{box(lx,ly,1.8,1.8,12,'#e0a526','#d19a1f',false);box(lx-.3,ly-.3,2.4,2.4,3,'#222','#222',false);};
   const legs=[[x,y],[x+L-1.8,y],[x,y+Wd-1.8],[x+L-1.8,y+Wd-1.8]].sort((a,b)=>depth(a[0],a[1])-depth(b[0],b[1]));
   legs.slice(0,2).forEach(l=>leg(l[0],l[1]));
-  if(m.col)box(m.x-(long?5.6:2.4),m.y-(long?2.4:5.6),long?11.2:4.8,long?4.8:11.2,9,m.col,m.col,false,3.5);
+  if(m.box)box(m.x-5.6,m.y-2.4,11.2,4.8,5.5+3.5*m.lift,m.box.c,m.box.c,false,3.5*m.lift);
   box(x-.3,y-.3,L+.6,Wd+.6,15,'#f0b82e','#e0a526',false,12);
   legs.slice(2).forEach(l=>leg(l[0],l[1]));
   box(m.x-2,m.y-2,4,4,19,'#f2f4f5','#cfd5d9',false,15);
@@ -1216,6 +1245,12 @@ function drawTree(t){
   ctx.fillStyle=shade('#2f5a2a',env.kS*.85);ctx.beginPath();ctx.arc(q[0],q[1]+r*.25,r,0,7);ctx.fill();
   ctx.fillStyle=shade('#4a7d3c',env.kT);ctx.beginPath();ctx.arc(q[0]-r*.15,q[1]-r*.1,r*.8,0,7);ctx.fill();
 }
+/* Highway street lights (lights.js). LKIND: height, arm length, arm rise and lamps for each kind of pole; 3d/streetlights.js uses the same heights. */
+const LKIND={timber:[9,2.6,.7,1],twin:[12.6,3.4,1.1,2],one:[12.6,3.2,1.1,1],bridge:[13,2,.3,2],blue:[11,2.8,.2,1],grey:[11,2.8,.2,1],mast:[20,.8,0,4]};
+function drawStreetLight(l){const[x,y,k,a,isl]=l,[h,r,up]=LKIND[k],c=Math.cos(a),s=Math.sin(a),col=shade({timber:'#7d6a52',blue:'#2747a0'}[k]||'#7c848a',env.kS);
+  if(isl)poly([[4,1.2],[4,-1.2],[-4,-1.2],[-4,1.2]].map(q=>[x-s*q[0]+c*q[1],y+c*q[0]+s*q[1]]),.1,shade('#8f9a68',env.kT));
+  const H=k==='timber'?12:h;line3(x,y,0,x,y,H,k==='timber'||k==='mast'?.9:.6,col);if(k==='timber')line3(x-s,y+c,11.4,x+s,y-c,11.4,.5,col);
+  for(const e of k==='twin'?[1,-1]:[1]){line3(x,y,h,x+c*r*e,y+s*r*e,h+up,.5,col);lamp(x+c*r*e,y+s*r*e,h+up,k==='mast'?52:34,k==='mast'?'white':'warm',.75);}}
 function drawPole(p){line3(p.x,p.y,0,p.x,p.y,p.z,p.z>40?1.4:.8,shade('#7c848a',env.kS));box(p.x-1.6,p.y-1.6,3.2,3.2,p.z+1.8,'#cfd6da','#aab1b6',false,p.z);lamp(p.x,p.y,p.z,p.r,p.type,p.type==='white'?.8:.65);}
 
 /* ================= landmarks ================= */
@@ -1441,7 +1476,7 @@ function drawStirlingBridge(){
     poly([[x0,y0-W/2+.5],[x0+L,y0-W/2+.5],[x0+L,y0-W/2+2.1],[x0,y0-W/2+2.1]].map(p=>[p[0],p[1]]),ts-.2,shade('#b8b4a6',env.kT));
     line3(x0,y0,top(0)+.08,x0+L,y0,top(L)+.08,.5,shade('#e8e8e0',env.kT*.8));
     [-1,1].forEach(s=>line3(x0,y0+s*(W/2-.2),top(0)+.9,x0+L,y0+s*(W/2-.2),top(L)+.9,.7,'#d7d4cb'));
-    for(let u=20;u<L-10;u+=30)[-1,1].forEach(s=>{line3(x0+u,y0+s*(W/2-.4),top(u),x0+u,y0+s*(W/2-.4),top(u)+9,.6,'#7c848a');lamp(x0+u,y0+s*(W/2-.4),top(u)+9,34,'warm',.7);});
+    LIGHTS.forEach(l=>{if(l[2]!=='bridge')return;const u=((l[0]-S[0])*(N[0]-S[0])+(l[1]-S[1])*(N[1]-S[1]))/L,v=y0-(W/2-.6),z=top(u)+13;line3(x0+u,v,top(u),x0+u,v,z,.6,'#7c848a');line3(x0+u,v,z,x0+u,v+2,z+.3,.5,'#7c848a');lamp(x0+u,v+2,z,34,'warm',.8);}); // lights along the seaward side only (lights.js)
   });
 }
 /* Walyalup Bridge (new Fremantle Traffic Bridge, opened 2026): Australia's first extradosed bridge, on the 1939 alignment. 219 m overall,
@@ -1617,7 +1652,7 @@ function drawGroundStatic(t){
   for(let c=1;c<=5;c++){ctx.lineCap='butt';strokeL(LAYERS.road,'#2d3034',rw[c],o=>o.c===c&&!o.nw);}strokeL(LAYERS.road,'#2d3034',7,o=>o.nw);
   strokeL(RAILG,'#585148',6.5);
   if(cam.z>.55){ctx.lineCap='butt';strokeL(RAILG,'#b9b4a8',3.4,null,0);ctx.lineWidth=Math.max(.5,1.4*cam.z);strokeL(RAILG,'#585148',2.2);}
-  if(cam.z>1){const kc=shade('#d8d38a',env.kG);ctx.setLineDash([8*cam.z,10*cam.z]);strokeL(LAYERS.road,kc,.5,o=>o.c>=3&&!o.nw,1);ctx.setLineDash([]);}
+  if(cam.z>1){const kc=shade('#d8d38a',env.kG);ctx.setLineDash([8*cam.z,10*cam.z]);strokeL(LAYERS.road,kc,.5,o=>o.c>=3&&!o.nw,1);ctx.setLineDash([]);drawCycleLanes();}
   // paved setback round every building: a clear gap between structures and roads, rail and land-use edges
   // moles, groynes, piers
   LAYERS.mole.forEach(o=>{if(!inV(o,VIS))return;
@@ -1888,12 +1923,8 @@ function rampItems(L,it){[...TRAINS.ramps(),...FREIGHT.ramps()].forEach(S=>{for(
     polyP([[a.L[0],a.L[1],RZ(a.h)],[b.L[0],b.L[1],RZ(b.h)],[b.R[0],b.R[1],RZ(b.h)],[a.R[0],a.R[1],RZ(a.h)]],shade('#6d6054',env.kT));
     ['q','w'].forEach(k=>line3(a[k][0],a[k][1],RZ(a.h)+.1,b[k][0],b[k][1],RZ(b.h)+.1,1.5,shade('#b9b4a8',env.kT)));}]);}});}
 function labelTrain(q){const c=q.cars[Math.floor(q.cars.length/2)],p=P(c.x,c.y,c.h+9),tx=q.out&&!q.stop||q.m.eout&&q.stop?'NOT IN SERVICE':q.dir==='in'&&!q.stop?'FREMANTLE '+TRAINS.hm(q.m.arr):'PERTH '+TRAINS.hm(q.m.dep);
-  ctx.font='bold '+Math.max(9,10*Math.min(1.2,cam.z))+'px system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(12,60,40,.9)';ctx.strokeText(tx,p[0],p[1]);ctx.fillStyle='#d9f5e6';ctx.fillText(tx,p[0],p[1]);}
-let trFly=null;
-function renderTrains(){const el=$('trBoard');if(!el||!trCache)return;const n=TRAINS.next(trMs,3),q=pTrains(),mn=v=>v<=0?'now':v+' min',row=(h,l)=>'<div class="row"><span>'+h+'</span><b>'+l.map(v=>v.t).join(' &nbsp; ')+'</b></div>';
-  el.innerHTML='<div class="row"><span>Next to Perth</span><b>'+(n.dep[0]?n.dep[0].t+' ('+mn(n.dep[0].in)+')':'-')+'</b></div>'+row('Then',n.dep.slice(1))+'<div class="row"><span>Next from Perth</span><b>'+(n.arr[0]?n.arr[0].t+' ('+mn(n.arr[0].in)+')':'-')+'</b></div>'+row('Then',n.arr.slice(1));
-  {const r=RIDERS.at(trMs).filter(o=>!o.in),f=r.filter(o=>o.at==='F').length;$('trPF').textContent=f;$('trPN').textContent=r.length-f;}
-  $('trNow').innerHTML=(q.length?q.map(v=>(v.out?'Empty train':v.dir==='in'?'From Perth, due '+TRAINS.hm(v.m.arr):'To Perth, '+TRAINS.hm(v.m.dep))+': '+(v.stop?'at Fremantle, platform 1':v.nf?'at North Fremantle':v.s>TRAINS.info.nfD?'north of North Fremantle':'between Fremantle and North Fremantle')).join('<br>'):'No trains in view of the port right now.')+'<br>'+TRAINS.dayName(trMs)+' timetable.';}
+  ctx.font='bold '+Math.max(9,10*Math.min(1.2,cam.z))+'px system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(12,60,40,.9)';ctx.strokeText(tx,p[0],p[1]);ctx.fillStyle=PT.is('T',q)?'#ffd166':'#d9f5e6';ctx.fillText(tx,p[0],p[1]);}
+function renderTrains(){if(!trCache)return;const r=RIDERS.at(trMs).filter(o=>!o.in),f=r.filter(o=>o.at==='F').length;$('trPF').textContent=f;$('trPN').textContent=r.length-f;PT.render();}
 
 /* ================= simulation ================= */
 let last=performance.now(),simT=0,statT=0,rain=[],ripples=[],cloudBlobs=[];
@@ -1939,7 +1970,7 @@ function updateShips(dt){
       else{
         if(b.side==='S'&&!s.call)s.load+=(s.mode==='unload'?-1:1)*dt*.011;
         if(s.mode==='unload'&&s.load<=.32)s.mode='load';
-        if(s.mode==='load'&&s.load>=.9&&!s.call&&maySail()&&!yachtDue()&&basinClear())s.call=true;
+        if(s.mode==='load'&&s.load>=(s.d.kind==='cont'?.885:.9)&&!s.call&&(s.d.kind!=='cont'||!onHand(b))&&maySail()&&!yachtDue()&&basinClear())s.call=true;
         if(s.call&&set&&!s.folk){s.call=false;s.state='depart';s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
     }
     else if(s.state==='depart'){
@@ -2028,35 +2059,15 @@ function step(dt){
   // STS Leeuwin II follows the published schedule: sail out when a voyage or day sail starts, come back alongside when it ends
   berths.filter(b=>b.sched).forEach(b=>{if(!b.ship&&leeuwinAt(vNow()).here&&!chanBusy()&&ferriesClear(55,120,yachtTrack))spawnLeeuwin(b,false);});
   updateShips(dt);updateTugs(dt);updateBoats(dt);updateFerries(dt);updateAir(dt);updateCraft(dt);
-  // cranes
-  cranes.forEach(c=>{
-    const s=c.b.ship,act=s&&s.state==='work'&&!s.call&&s.d.kind==='cont';
-    c.raise+=((act?0:1)-c.raise)*Math.min(1,dt*.6);
-    if(act&&c.raise<.12){
-      const pq=c.q,slow=c.slow||1;c.q+=dt/(c.T*slow); // slow: the crane seen from its own cab runs nearer to real speed, and each box counts for more so the ship still sails on time
-      const pose=cranePose(c),go=(a,b,r)=>a+clamp(b-a,-r*dt/slow,r*dt/slow);c.tr=go(c.tr,pose.tr,60);c.h=go(c.h,pose.h,130);c.hang=pose.hang; // a limit on speed, so nothing jumps when work starts or turns from unloading to loading
-      if(!c.col)c.col=newBox().c;
-      const crossed=th=>Math.floor(c.q-th)>Math.floor(pq-th),mode=s.mode;
-      if(crossed(.12)){c.col=newBox().c;
-        if(mode==='load'){const bl=stackFor(c.b,c.cx,false);if(bl){bl.tiers=Math.max(1,bl.tiers-1);carry(bl,c.cx,c.col,null);}}}
-      if(crossed(.62)){count++;
-        if(mode==='unload'){s.load=Math.max(0,s.load-.014*slow);const bl=stackFor(c.b,c.cx,true);if(bl)carry(c.cx,bl,c.col,()=>{addTier(bl);});}
-        else s.load=Math.min(1,s.load+.014*slow);}
-    }else{c.tr+=(-14-c.tr)*Math.min(1,dt*2);c.h+=(56-c.h)*Math.min(1,dt*2);c.hang=false;}
-  });
-  // straddle carriers (crane work + ambient yard moves)
+  cranes.forEach(c=>updCrane(c,dt));
   updateMovers(dt);
-  moverTimer-=dt;
-  if(moverTimer<=0&&movers.length<9){moverTimer=rnd(2,4);
-    const a=blocks[Math.floor(Math.random()*blocks.length)],b2=blocks.filter(q=>q.b===a.b&&q!==a&&q.tiers<5&&!q.noYard);
-    if(a.tiers>1&&!a.noYard&&b2.length){const t2=b2[Math.floor(Math.random()*b2.length)];a.tiers--;carry(a,t2,newBox().c,()=>{addTier(t2);});}}
   // trucks
   truckTimer-=dt;
   const working=berths.filter(b=>b.side==='N'&&b.ship&&b.ship.state==='work'&&b.ship.d.kind==='cont').length;
   if(truckTimer<=0&&working&&trucks.length<Math.min(6+working*4,OBS.trucks)){spawnTruck();truckTimer=rnd(2.2,4.5)/working;}
   trucks.forEach(t=>updTruck(t,dt));
   for(let i=trucks.length-1;i>=0;i--)if(trucks[i].dead)trucks.splice(i,1);
-  updateRoadTraffic(dt);updateBuses(dt);
+  updateRoadTraffic(dt);updateBuses(dt);CYC.update(dt);PT.step(dt);
   updateQuayCars(dt);
   // cloud shadows drift with wind
   const wv=env.windDir*rad,sp=env.wind*.35;
@@ -2114,7 +2125,7 @@ const LV=(function(){
   /* Traffic lights and stop signs. v.sg lists the stop lines on the way: [distance along the path, light, which of its approaches] or [distance, 'stop'].
      Room that is already booked past a line stays booked, so nobody brakes for a light that changes too late. */
   const RED={boom:true};
-  const held=(v,a,b)=>{if(v.sg)for(const g of v.sg)if(g[0]>=a&&g[0]<b){if(g[1]==='stop'){if(v.okS===g[0])continue;if(v.v<.6&&g[0]-v.s-v.L/2<7){v.okS=g[0];continue;}return true;}if(SIG.state(g[1],g[2])!==2)return true;}return false;};
+  const held=(v,a,b)=>{if(v.sg)for(const g of v.sg)if(g[0]>=a&&g[0]<b){if(g[1]==='stop'){if(v.okS===g[0])continue;if(v.v<.6&&g[0]-v.s-v.L/2<9){v.okS=g[0];continue;}return true;}if(SIG.state(g[1],g[2])!==2)return true;}return false;};
   function extend(v){const k=v.K+1;if(k*2>v.end+2)return false;if(held(v,v.K*2+v.L/2+1,k*2+v.L/2+1)){unask(v);v.by=RED;v.why='L';return false;}const h=hot(v,k);if(h&&k>v.zK&&!cross(v,k))return false;
     const o=claim(v,k),w=taken(o,v,h||v.zn.length>0);if(w){v.by=w.v;v.why="B"+w.t;return false;}book(v,o);return true;}
   const touching=(B,v)=>{for(const o of B){const i=Math.floor(o.x/C),j=Math.floor(o.y/C);let p=null;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=g.get((i+a)*20000+j+b);if(l)for(const w of l){const m=w.v;if(w.t!==0||m===v||m===p||!m.bd&&!m.ped)continue;if(!m.ped)p=m;for(const q of m.ped?[w]:m.bd)if((Math.abs(q.z-o.z)<=4.5||q.end||o.end)&&meet(o,q))return m;}}}return null;};
@@ -2154,21 +2165,90 @@ function loadTruck(v){const B=(p,x,l)=>[p,x,l,newBox().c],r=Math.random();v.load
   if(v.dog){if(r<.22)return v;if(r<.25)v.load=[B('trl',-8.2,6.06)];else if(r<.67)v.load=Math.random()<.5?[B('trl',-5.15,12.19)]:[B('trl',-8.2,6.06),B('dog',0,6.06)];else v.load=Math.random()<.65?[B('trl',-5.15,12.19),B('dog',0,6.06)]:[B('trl',-2.08,6.06),B('trl',-8.22,6.06),B('dog',0,6.06)];}
   else if(r>=.21){if(r<.41)v.load=[B('trl',v.trl==='side'?-5.15:-7.6,6.06)];else v.load=v.trl==='side'||Math.random()<.8?[B('trl',-5.15,12.19)]:[B('trl',-2.08,6.06),B('trl',-8.22,6.06)];}
   return v;}
+/* ================= quay cranes and straddle carriers: a box is always somewhere =================
+   A box is on the ship, on a crane's hook (c.box), on the wharf under the crane (c.pad), on a straddle carrier (m.box), in a stack or on a truck, and it is passed from one to the next.
+   A crane starts to unload only when a straddle carrier is waiting beside it, and lands a box only on a clear wharf. Loading, it waits for a carrier to bring the next box. */
+const PADY=QN-10,padX=c=>c.cx-19;
+const working=c=>{const s=c.b.ship;return !!(s&&s===c.ship&&c.bay!==null&&s.state==='work'&&!s.call&&s.d.kind==='cont');};
+const onHand=b=>{let n=0;for(const c of cranes)if(c.b===b){if(c.pad)n++;if(c.box)n++;}for(const m of movers)if(m.c.b===b&&m.job==='ship')n++;return n;}; // boxes between the stacks and the ship
+function updCrane(c,dt){
+  const s=c.b.ship;if(s&&s.d.kind==='cont'&&s.state==='work'&&!s.call&&c.ship!==s){crewShip(c.b);if(simT<1)cranes.forEach(k=>{if(k.b===c.b&&k.bay!==null)k.cx=k.bay;});}
+  const act=working(c),there=act&&Math.abs(c.cx-c.bay)<.01;
+  if(act&&!there&&c.raise>.5)c.cx+=clamp(c.bay-c.cx,-1.6*dt,1.6*dt); // roll along the rails with the boom up
+  c.raise+=((there?0:1)-c.raise)*Math.min(1,dt*.6);
+  if(!there||c.raise>=.12){if(!act){c.box=null;c.at0=true;}c.tr+=clamp((-14-c.tr)*Math.min(1,dt*2),-45*dt,45*dt);c.h+=(56-c.h)*Math.min(1,dt*2);c.hang=false;return;}
+  const slow=c.slow||1,D=s.deck,go=(a,b,r)=>a+clamp(b-a,-r*dt/slow,r*dt/slow); // slow: the crane seen from its own cab runs nearer to real speed, and each box counts for more so the ship still sails on time
+  if(c.at0){ // between boxes: hold the hook high until there is something to do
+    c.mode=s.mode;c.lag-=dt;const un=c.mode==='unload';if(un&&!c.slot&&D)c.slot=D.top(c);
+    const p=cranePose(c);c.tr=go(c.tr,p.tr,60/(slow>1?1.5:1));c.h=go(c.h,56,130);c.hang=false;
+    if(c.lag>0||Math.abs(c.tr-p.tr)>.4||c.h<55.5||!(un?!c.pad&&!c.padV&&c.stage&&c.stage.at==='stage'&&!c.stage.box:c.pad&&!c.padIn&&!c.padV))return;
+    c.at0=false;}
+  const f=Math.floor(c.q),p0=c.q-f;let p1=p0+dt/(c.T*slow);
+  if(c.mode==='unload'&&p0<.5&&p1>=.5&&(c.pad||c.padV))p1=.4999; // the wharf is not clear yet: hold the box up
+  if(p1>=1){c.q=f+1;c.at0=true;return;}
+  c.q=f+p1;
+  if(p0<.12&&p1>=.12){if(c.mode==='unload'){c.box=D&&c.slot?D.take(c.slot):newBox();}else{c.box=c.pad;c.pad=null;c.slot=D?D.free(c):null;}}
+  if(p0<.62&&p1>=.62){count++;
+    if(c.mode==='unload'){c.pad=c.box;c.padIn=true;s.load=Math.max(0,s.load-.014*slow);c.slot=D?D.top(c):null;}
+    else{if(D&&c.slot)D.put(c.slot,c.box);s.load=Math.min(1,s.load+.014*slow);}
+    c.box=null;}
+  const pose=cranePose(c);c.tr=go(c.tr,pose.tr,60);c.h=go(c.h,pose.h,130);c.hang=!!c.box&&pose.hang; // a limit on speed, so nothing jumps
+}
 /* container yard: one vehicle at a time in each aisle between the stacks */
-const aisles=new Set(),aisleOf=bl=>bl.x+42,moverQ=[];
-function carry(from,to,col,cb){moverQ.push({from,to,col,cb});if(moverQ.length>12){const q=moverQ.shift();q.cb&&q.cb();}}
-function startCarry(q){
-  if(movers.length>13)return false;const A=typeof q.from==='number'?null:q.from,B=typeof q.to==='number'?null:q.to,ax=A?aisleOf(A):q.from,bx=B?aisleOf(B):q.to;
-  if((A&&aisles.has(ax))||(B&&aisles.has(bx)))return false;
-  const lane=bx>ax?QN-34:QN-43,ya=A?A.y+A.h/2:QN-8,yb=B?B.y+B.h/2:QN-8,m={L:12.4,W:5.5,B:36,acc:26,vmax:44,col:q.col,cb:q.cb,q,wait:0,locks:[A&&ax,B&&bx].filter(k=>k)};
-  let p;if(Math.abs(ax-bx)<1){if(Math.abs(ya-yb)<1){q.cb&&q.cb();return true;}const d=Math.sign(yb-ya);p=[[ax,ya-d*16],[ax,yb+d*16]];}
-  else p=[[ax,ya+(A?-16:16)],[ax,lane],[bx,lane],[bx,yb+(B?-16:16)]];
-  lvPath(m,p,9);m.end=m.len-16;if(m.cor.length)m.H=[[0,m.cor[0][1]],[m.cor[m.cor.length-1][0],m.len]];else m.H=[[0,m.len]];m.cap=200;
-  if(!LV.start(m,16)||!(LV.go(m,0,0),true))return false;m.locks.forEach(k=>aisles.add(k));movers.push(m);return true;}
+const aisles=new Set(),aisleOf=bl=>bl.x+42;
+/* Two straddle carriers to a crane. They are never made or removed: each drives the loop beside the crane > under it > yard aisle > back.
+   A trip across the wharf is booked from end to end before it starts, so two carriers can never block each other half way. */
+function strGo(m,pts,then){
+  const n={...m};lvPath(n,pts,9);n.H=[[0,n.len]];n.cap=200;const ux=pts[1][0]-pts[0][0],uy=pts[1][1]-pts[0][1];n.rev=m.hx!==undefined&&m.hx*ux+m.hy*uy<0?!m.rev:!!m.rev;
+  for(const k of[0,1])if(LV.taken(LV.claim(n,k),m))return false;
+  const sl=(m.c.slow||1)>1;LV.free(m);Object.assign(m,{X:n.X,Y:n.Y,C:n.C,cor:n.cor,len:n.len,end:n.end,H:n.H,cap:200,rev:n.rev,v:0,wait:0,retry:0,vmax:sl?15:40,acc:sl?4:20,B:sl?14:36});
+  m.limAt=s=>m.cor.some(k=>s>k[0]-2&&s<k[1]+2)?(sl?7:15):m.vmax;LV.start(m,0);m.then=then;return true;}
+const strOp=(m,t,fn)=>{m.t=t;m.fin=fn;},strHop=(a,b,out)=>{const d=Math.abs(a-b),l=b>a?QN-34:QN-43;return d<.5?[]:d<20?(out?[[a,QN-28],[b,QN-46]]:[[a,QN-46],[b,QN-28]]):[[a,l],[b,l]];};
+// drive to a stack, from under the crane or from another stack
+function strTo(m,bl,then){const ax=aisleOf(bl),y=bl.y+bl.h/2,pad=m.at==='pad',c=m.c,x0=pad?c.cx+22:m.ax;let p;
+  if(!pad&&ax===m.ax){if(Math.abs(y-m.y)<1){then();return true;}p=[[ax,m.y],[ax,y]];}
+  else p=[...(pad?[[m.x,PADY],[x0,PADY]]:[[x0,m.y]]),...strHop(x0,ax,pad),[ax,y]];
+  if(!strGo(m,p,()=>{m.at='aisle';then();}))return false;
+  if(ax!==m.ax){aisles.add(ax);m.old=m.ax;m.oldS=pad?0:QN-42-m.y;m.ax=ax;}m.fromPad=pad;m.at='go';return true;}
+function strStage(m){const c=m.c,xi=c.cx-34;if(!strGo(m,[[m.ax,m.y],...strHop(m.ax,xi,false),[xi,PADY],[padX(c),PADY]],()=>{m.at='stage';}))return false;c.stage=m;m.old=m.ax;m.oldS=QN-42-m.y;m.ax=null;m.at='go';return true;}
+// the stack to use: near the crane, with its aisle free, and the one that is owed a box (or has one too many)
+function strBlock(m,put,not){const x=m.c.cx;let r=null,q=1e9;for(const bl of blocks){const ax=aisleOf(bl);if(bl.noYard||bl===not||Math.abs(ax-x)>130||aisles.has(ax)&&ax!==m.ax||!(put?canPut(bl):canTake(bl)))continue;const d=Math.abs(ax-x)/46+(put?bl.k:-bl.k)*.5+Math.random()*1.5;if(d<q){q=d;r=bl;}}return r;}
+const strPut=(m,bl)=>{m.job=null;strOp(m,1.4,()=>{});const b=m.box;m.box=null;yardPut(bl,b,m);},strTake=(m,bl)=>{const b=yardTake(bl,m);strOp(m,1.4,()=>{m.box=b;m.lift=1;});};
+function strThink(m){const c=m.c,s=c.b.ship,act=working(c),still=Math.abs(m.x-padX(c))<.5,low=!c.at0&&(c.mode==='unload'?c.q%1>.49995&&c.q%1<.7:c.q%1<.2);
+  // loading: fetch a box while the ship has room for it and this crane has finished unloading
+  const want=act&&s.mode==='load'&&c.mode==='load'&&!(c.pad&&c.padIn)&&s.load+.014*onHand(c.b)<.9,take=c.pad&&(c.padIn||!act),mate=movers.some(k=>k.c===c&&k!==m&&k.at==='aisle'&&k.box&&k.job==='ship'); // mate: the other carrier has a box for the ship and needs this place; padIn: the box on the wharf came off the ship
+  if(m.at==='stage'){
+    if(!still){if(!act||Math.abs(c.cx-c.bay)<.01)if(strGo(m,[[m.x,PADY],[padX(c),PADY]],()=>{m.at='stage';}))m.at='go';return;}
+    if(c.padV||low||(m.box?c.pad:!take&&(c.pad||!want&&!mate)))return;
+    if(strGo(m,[[m.x,PADY],[c.cx,PADY]],()=>{m.at='pad';
+      if(m.box&&act)strOp(m,.9,()=>{c.pad=m.box;c.padIn=false;m.box=null;m.job=null;});else if(m.box)m.job=null;
+      else if(c.pad){m.box=c.pad;c.pad=null;m.lift=0;strOp(m,.9,()=>{});}})){c.padV=m;c.stage=null;m.at='go';}
+    return;}
+  if(m.at==='pad'){
+    if(m.box){const bl=strBlock(m,true);if(bl)strTo(m,bl,()=>strPut(m,bl));}
+    else if(want){const bl=strBlock(m,false);if(bl&&strTo(m,bl,()=>strTake(m,bl)))m.job='ship';}
+    else{const bl=strBlock(m,true);if(bl)strTo(m,bl,()=>{});}
+    return;}
+  // in an aisle
+  if(m.box){if(m.job==='ship'&&act){if(!c.stage)strStage(m);return;}const bl=strBlock(m,true,m.src);if(bl)strTo(m,bl,()=>strPut(m,bl));return;}
+  if(m.job==='ship')m.job=null;
+  if(want){const bl=strBlock(m,false);if(bl&&strTo(m,bl,()=>strTake(m,bl)))m.job='ship';return;}
+  if(!c.stage){strStage(m);return;}
+  if(act&&s.mode==='unload')return; // next in line for this crane
+  if((m.rest-=.2)<0){m.rest=rnd(2,5);const bl=strBlock(m,false);if(bl)strTo(m,bl,()=>{m.src=bl;strTake(m,bl);});} // nothing for the ship: tidy the yard
+}
+function updStr(m,dt){
+  if(m.box&&m.lift!==undefined){const down=m.at==='pad'&&m.fin&&m.job==='ship';m.lift=clamp(m.lift+(down?-1:1)*dt/.85,0,1);}
+  if(m.then){const end=LV.go(m,dt,m.vmax);
+    if(m.old&&(end||m.s>m.oldS)){aisles.delete(m.old);m.old=null;}
+    if(m.fromPad&&(end||m.s>19)){m.fromPad=false;m.c.padV=null;}
+    if(end){const f=m.then;m.then=null;f();}return;}
+  if(m.t>0){m.t-=dt;if(m.t<=0){const f=m.fin;m.fin=null;f();}return;}
+  if((m.think=(m.think||0)-dt)>0)return;m.think=.2;strThink(m);}
 function updateMovers(dt){
-  for(let i=0;i<moverQ.length;i++)if(startCarry(moverQ[i])){moverQ.splice(i,1);break;}
-  movers.forEach(m=>{if(LV.go(m,dt,m.vmax)||m.wait>25){m.done=true;LV.free(m);m.locks.forEach(k=>aisles.delete(k));m.cb&&m.cb();}});
-  for(let i=movers.length-1;i>=0;i--)if(movers[i].done)movers.splice(i,1);
+  if(!movers.length)cranes.forEach(c=>{const N=(at,o)=>{const m={L:12.4,W:5.5,c,at,box:null,job:null,lift:1,v:0,wait:0,rest:rnd(0,4),vmax:40,acc:20,B:36,cap:200,...o};lvPath(m,at==='stage'?[[padX(c)-10,PADY],[padX(c),PADY]]:[[m.ax,m.y0+10],[m.ax,m.y0]],1);m.H=[];if(LV.start(m,10)){LV.go(m,0,0);movers.push(m);return m;}return null;};
+    c.stage=N('stage',{});const bl=strBlock({c},true);if(bl&&N('aisle',{ax:aisleOf(bl),y0:bl.y+bl.h/2}))aisles.add(aisleOf(bl));});
+  movers.forEach(m=>updStr(m,dt));
   utes.forEach((u,i)=>{
     if(!u.X){const y0=QN-18.5,y1=QN-23.5;lvPath(u,[[600,y0],[1290,y0],[1303,y0+4],[1311,(y0+y1)/2],[1303,y1-4],[1290,y1],[112,y1],[99,y1-4],[91,(y0+y1)/2],[99,y0+4],[112,y0],[600,y0]],5);u.L=6;u.W=2.4;u.vmax=26;u.B=14;u.wait=0;u.limAt=s=>{const p=LV.at(u,s);return p[0]>1285||p[0]<117?7:26;};if(!LV.start(u,20+i*620)){u.X=null;return;}}
     if(LV.go(u,dt,26)){const v=u.v;LV.free(u);LV.start(u,.01);u.v=v;}});
@@ -2179,18 +2259,18 @@ function spawnTruck(){
   const act=berths.filter(x=>x.side==='N'&&x.ship&&x.ship.state==='work'&&x.ship.d.kind==='cont');if(!act.length)return;
   const bb=act[Math.floor(Math.random()*act.length)];
   const bl=blocks.filter(q=>q.b===bb&&!q.noTruck&&!trucks.some(k=>k.ax===aisleOf(q)));if(!bl.length)return;const b=bl[Math.floor(Math.random()*bl.length)],ax=aisleOf(b),y=b.y+b.h/2;
-  const t={...boxTruck('semi','skel'),B:20,acc:9,wait:0,state:'in',loaded:Math.random()<.5,box:newBox().c,bl:b,ax,sp:rnd(28,38),cap:400,limAt:s=>t.cor.some(c=>s>c[0]-3&&s<c[1]+3)?8:s>t.len-90&&t.state==='in'?14:40};
-  lvPath(t,[[GX-20,TL_IN],[ax,TL_IN],[ax,y+20]],15);t.end=t.len-20;t.H=[[t.cor[0][0]-4,t.len]];
+  const t={...boxTruck('semi','skel'),B:20,acc:9,wait:0,state:'in',loaded:Math.random()<.5,bx:newBox(),bl:b,ax,sp:rnd(28,38),cap:400,limAt:s=>t.cor.some(c=>s>c[0]-3&&s<c[1]+3)?8:s>t.len-90&&t.state==='in'?14:40};
+  t.box=t.bx.c;lvPath(t,[[GX-20,TL_IN],[ax,TL_IN],[ax,y+20]],15);t.end=t.len-20;t.H=[[t.cor[0][0]-4,t.len]];
   if(LV.start(t,20)){LV.go(t,0,0);trucks.push(t);}
 }
 function updTruck(t,dt){
-  if(t.state==='stop'){t.hold-=dt;if(t.hold>0)return;const y=t.bl.y+t.bl.h/2,v={...t};LV.free(t);t.rev=true;t.state='back';lvPath(t,[[t.ax,y+20],[t.ax,TL_OUT],[t.ax+46,TL_OUT]],15);t.end=t.len-20;t.H=[[0,t.len]];t.v=0;LV.start(t,20);}
+  if(t.state==='stop'){t.hold-=dt;if(t.hold>0)return;if(t.pend){t.box=t.pend.c;t.bx=t.pend;t.pend=null;t.loaded=true;}const y=t.bl.y+t.bl.h/2,v={...t};LV.free(t);t.rev=true;t.state='back';lvPath(t,[[t.ax,y+20],[t.ax,TL_OUT],[t.ax+46,TL_OUT]],15);t.end=t.len-20;t.H=[[0,t.len]];t.v=0;LV.start(t,20);}
   if(t.state==='in'&&!t.locked){ // take the aisle before turning into it, or wait on the lane
     if(!aisles.has(t.ax)){if(t.s>t.cor[0][0]-90){aisles.add(t.ax);t.locked=true;t.end=t.len-20;}}else if(t.s<=t.cor[0][0]-20)t.end=Math.max(t.s+.2,Math.floor(t.cor[0][0]/2-10)*2);
     if(!t.locked&&t.end<t.len-20&&t.s>=t.end-1){t.v=0;return;}}
   if(!LV.go(t,dt,t.state==='back'?9:t.sp))return;
   if(t.state==='in'){if(!t.locked)return;t.state='stop';t.hold=rnd(2.5,4.5);
-    if(t.loaded){addTier(t.bl);t.loaded=false;}else if(t.bl.tiers>1){t.bl.tiers--;t.loaded=true;t.box=t.bl.g[t.bl.tiers][0][0].c;}
+    if(t.loaded){if(canPut(t.bl)){t.loaded=false;yardPut(t.bl,t.bx,t);}}else if(canTake(t.bl))t.pend=yardTake(t.bl,t);
     count++;}
   else if(t.state==='back'){LV.free(t);aisles.delete(t.ax);t.rev=false;t.state='out';lvPath(t,[[t.ax+46,TL_OUT],[GX-20,TL_OUT]],1);t.end=t.len-20;t.v=0;LV.start(t,20);}
   else{LV.free(t);t.dead=true;}
@@ -2266,7 +2346,7 @@ const RT_DEF=[0,0,700,4500,11000,25000],RT_DEFH=[0,0,.04,.07,.09,.12];
     const p=RT.nodes[o.a],rx=m[0]-p[0],ry=m[1]-p[1],u=rx*o.dx+ry*o.dy,d=Math.abs(rx*o.dy-ry*o.dx);if(u<-4||u>o.len+4||d<4||d>=bd)return;bd=d;e.twin=o;});});
   // each half of a divided road runs one way, in the direction it is drawn in OpenStreetMap
   const ways=new Map();E.forEach(e=>{if(e.w===undefined)return;const k=ways.get(e.w)||[0,0];k[0]+=e.len;if(e.twin)k[1]+=e.len;ways.set(e.w,k);});
-  E.forEach(e=>{const k=ways.get(e.w);e.one=!!k&&k[1]>k[0]*.4;e.no=e.one&&!e.fw;});
+  E.forEach(e=>{const k=ways.get(e.w);e.one=e.w!==undefined&&!!LAYERS.road[e.w]?.one||!!k&&k[1]>k[0]*.4;e.no=e.one&&!e.fw;});
   const acc=E.map(()=>({w:0,v:[0,0,0,0],d:1e9}));
   RT_SITES.forEach(s=>{const ex=(s[1]-LON)*111320*Math.cos(LAT*rad),ey=(LAT-s[2])*110900,x=ex*FRC-ey*FRS,y=ex*FRS+ey*FRC;let b=null,bd=16;
     E.forEach(e=>{const p=RT.nodes[e.a],rx=x-p[0],ry=y-p[1],u=clamp(rx*e.dx+ry*e.dy,0,e.len),d=Math.hypot(rx-u*e.dx,ry-u*e.dy);if(d<bd){bd=d;b=e;}});
@@ -2279,17 +2359,18 @@ const RT_DEF=[0,0,700,4500,11000,25000],RT_DEFH=[0,0,.04,.07,.09,.12];
     e.q=[q[0]-q[2],q[1]-q[3],q[2],q[3]];}); // light weekday, light weekend, heavy weekday, heavy weekend
   const cumul=f=>{let s=0;return Float64Array.from(RT.E,e=>s+=f(e));};
   RT.E=E.filter(e=>!e.no&&RT.ok(e.a)&&RT.ok(e.to)&&Math.hypot(RT.nodes[e.a][0]-RT.CX,RT.nodes[e.a][1]-RT.CY)<RT.R);RT.E.forEach(e=>{e.on=true;});
-  /* Container trucks keep to their real routes. South: Port Beach Road, Tydeman Road, Stirling Highway and Stirling Bridge to High Street and Leach Highway, the only way out approved for road trains up to 27.5 m.
-     North: Port Beach Road and Curtin Avenue, single semis only. The port's truck survey counted about 2,050 container trucks in a 12-hour working day (November 2018); 89% go south over Tydeman Road.
-     The rest is short hauls between the terminals and the container parks at Rous Head. Gates and the number of short hauls are estimates. Container trucks stay off the Walyalup Bridge. */
+  /* Every truck in the model keeps to one route: Port Beach Road, Tydeman Road, Stirling Highway over Stirling Bridge, High Street and Leach Highway. It is the only way out on the Main Roads container network
+     for road trains up to 27.5 m. (Some real single semis also go north on Curtin Avenue; the model leaves them out.) The port's truck survey counted about 2,050 container trucks in a 12-hour working day (November 2018).
+     Other trucks (curtain-siders, tippers, delivery trucks) are what is left of the heavy count on Tydeman Road, about 1,400 a day. The rest is short hauls between the terminals and the container parks at Rous Head.
+     Gates and the number of short hauls are estimates. */
   const out=new Map();RT.E.forEach(e=>{let l=out.get(e.a);if(!l)out.set(e.a,l=[]);l.push(e);});
   const stop=(x,y,o)=>{let b=null,bd=60;RT.E.forEach(e=>{const p=RT.nodes[o?e.a:e.to],d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=o?e.a:e.to;}});return b;};
   const way=(A,B)=>{const a=stop(A[0],A[1],true),b=stop(B[0],B[1],false);if(a===null||b===null)return null;const D=new Map(),F=new Map(),Q=[];const push=(e,d,f)=>{if(e.w===undefined||d>=(D.get(e)??1e9))return;D.set(e,d);F.set(e,f);let i=Q.length;Q.push([d,e]);while(i&&Q[i-1][0]<d){Q[i]=Q[i-1];i--;}Q[i]=[d,e];};
-    const cost=e=>e.len/RT_SPD[e.c]*(e.c<3?1.6:1);(out.get(a)||[]).forEach(e=>push(e,cost(e),null));
+    const cost=e=>e.len/RT_SPD[e.c]*(e.c<3?1.6:LAYERS.road[e.w]?.one===2?.5:1);(out.get(a)||[]).forEach(e=>push(e,cost(e),null));
     while(Q.length){const[d,e]=Q.pop();if(d>D.get(e))continue;if(e.to===b){const r=[];for(let q=e;q;q=F.get(q))r.unshift(q);return r;}(out.get(e.to)||[]).forEach(o=>{if(o.to!==e.a)push(o,d+cost(o),e);});}return null;};
-  const GT=[[474,-498,.45],[195,-417,.25],[-60,-222,.2],[476,-889,.1]],PARK=[[-646,-225],[-989,-550]],S_OUT=[1464,1816],S_IN=[1466,1768],N=[2513,-672],DAY=2050,south=DAY*.89/2,north=DAY*.11/2,local=375; // one way, in 12 hours
-  RT.CR=[];const add=(a,b,n,name,train)=>{const p=way(a,b);if(!p){console.warn('no container route',name);return;}let T=0;p.forEach(e=>{e.cq=(e.cq||0)+n;T+=e.len/(RT_SPD[e.c]*.85);});RT.CR.push({p,n,name,train,T,len:p.reduce((s,e)=>s+e.len,0)});};
-  GT.forEach(g=>{add(g,S_OUT,south*g[2],'to High Street and Leach Highway',.29);add(S_IN,g,south*g[2],'to North Quay',.29);add(g,N,north*g[2],'to Curtin Avenue',0);add(N,g,north*g[2],'to North Quay',0);PARK.forEach(q=>{add(g,q,local/2*g[2],'to Rous Head',.15);add(q,g,local/2*g[2],'to North Quay',.15);});});
+  const GT=[[474,-498,.45],[195,-417,.25],[-60,-222,.2],[476,-889,.1]],PARK=[[-646,-225],[-989,-550]],S_OUT=[1784,2285],S_IN=[1784,2285],DAY=2050,OTHER=1180,local=375; // one way, in 12 hours
+  RT.CR=[];const add=(a,b,n,name,train,gen)=>{const p=way(a,b);if(!p){console.warn('no container route',name);return;}let T=0;p.forEach(e=>{e.cq=(e.cq||0)+n;T+=e.len/(RT_SPD[e.c]*.85);});RT.CR.push({p,n,name,train,gen,T,len:p.reduce((s,e)=>s+e.len,0)});};
+  GT.forEach(g=>{for(const[n,t,o]of[[DAY/2,.29],[OTHER/2,0,1]]){add(g,S_OUT,n*g[2],'to High Street and Leach Highway',t,o);add(S_IN,g,n*g[2],'to North Quay',t,o);}PARK.forEach(q=>{add(g,q,local/2*g[2],'to Rous Head',.15);add(q,g,local/2*g[2],'to North Quay',.15);});});
   RT.E.forEach(e=>{if(e.cq){e.q[2]-=Math.min(e.q[2]*.92,2.4*e.cq);e.q[3]-=Math.min(e.q[3]*.92,2.4*e.cq*RT_CWE);}}); // they are already inside the heavy counts
   /* Balance every junction so that the traffic turning into each road adds up to its count: turning shares start from "mostly straight on" and are
      scaled until arrivals and departures agree. Whatever cannot balance joins or leaves along the way (e.src, e.sink), as it does at side streets and car parks. */
@@ -2313,13 +2394,14 @@ BRG.forEach(b=>{const dx=b.g.N[0]-b.g.S[0],dy=b.g.N[1]-b.g.S[1];const l=Math.hyp
 function rtDeckAt(x,y){for(const b of BRG){const px=x-b.g.S[0],py=y-b.g.S[1],u=px*b.ex+py*b.ey,v=-px*b.ey+py*b.ex;if(u>=b.u0&&u<=b.u1&&Math.abs(v)<=b.hw)return{z:b.top(u,b.L),b};}return null;}
 const RTV=[];let rtTimer=0;
 const RT_COL=['#f2f4f4','#f2f4f4','#eceff0','#eceff0','#c3c8cc','#aeb4b9','#8b9197','#5b6167','#33383d','#1d2023','#1d2023','#a3241f','#7d1f24','#27518a','#5e86ad','#d8dcde','#46584a','#b9ad95'];
-function rtPick(e,heavy,we){const r=Math.random();
-  if(heavy){const h=e.q[2+we]/(e.q[we]+e.q[2+we]||1),semi=e.c>=4||h>.15?clamp((h-.03)/.38,.08,.8)*.6:0; // the more trucks a road carries, the more of them are semis (split estimated)
-    if(r<semi)return{...truckOf(oneOf(['euro','euroBar'],[55,45]),oneOf(['curtain','tipSemi'],[68,32])),spd:.88,hv:1,col:oneOf(['#2b4f94','#6b7279','#e9ecec','#23282c','#a8261f','#2f6a45'],[26,22,24,10,10,8])};
-    if(e.c>=3&&r<semi+(1-semi)*.25)return null; // buses are part of the heavy count, but they come from the timetable (updateBuses)
-    const m=oneOf(['rCurtain','rTipper','rBin','rCrane'],[46,26,14,14]);
-    return{t:'truck',m,L:11,W:2.7,spd:.9,hv:1,col:m==='rTipper'?oneOf(['#d5d9dc','#8f979d','#a8261f','#c9a227'],[50,25,12,13]):m==='rBin'?oneOf(['#3aa0d0','#2f6a45','#c9762a','#5b6167'],[35,30,20,15]):oneOf(['#eef0f0','#2b4f94','#4a5663','#a8261f'],[50,24,16,10])};}
+const RT_MOTO=.04; // motorcycles and scooters as a share of light traffic: an estimate
+function rtOther(){ // a truck without containers, for the port route (mix estimated)
+  if(Math.random()<.5)return{...truckOf(oneOf(['euro','euroBar'],[55,45]),oneOf(['curtain','tipSemi'],[68,32])),spd:.88,col:oneOf(['#2b4f94','#6b7279','#e9ecec','#23282c','#a8261f','#2f6a45'],[26,22,24,10,10,8])};
+  const m=oneOf(['rCurtain','rTipper','rCrane'],[54,30,16]);
+  return{t:'truck',m,L:11,W:2.7,spd:.9,col:m==='rTipper'?oneOf(['#d5d9dc','#8f979d','#a8261f','#c9a227'],[50,25,12,13]):oneOf(['#eef0f0','#2b4f94','#4a5663','#a8261f'],[50,24,16,10])};}
+function rtPick(){const r=Math.random(); // cars, utes, vans and motorcycles only: trucks come from rtSpawnBox and stay on the port route
   const c=RT_COL[Math.floor(Math.random()*RT_COL.length)];
+  if(Math.random()<RT_MOTO)return{t:'moto',m:oneOf(['mSport','mCruise','mScoot'],[45,30,25]),L:2.5,W:1,spd:1.06,hv:0,col:oneOf(['#c4161c','#17191c','#1d4fa0','#f2f3f3','#e8641b','#3f8f4e','#f2c21b','#7a838a'],[18,24,14,14,9,7,5,9]),jk:oneOf(['#17191c','#2b3036','#5b4030','#a3241f','#d9f03a'],[50,22,12,8,8])};
   if(r<.1)return{t:'van',m:'van',L:7,W:2.3,spd:1,hv:0,col:Math.random()<.85?'#f0f2f2':c};
   if(r<.28){const T=r<.15;return{t:'car',m:T?'uteT':'uteR',L:7.2,W:2.3,spd:1.02,hv:0,col:Math.random()<.45?'#f0f2f2':c};}
   return{t:'car',m:oneOf(['suv','sedan','hatch'],[45,25,30]),L:6.4,W:2.2,spd:1.04,hv:0,col:c};}
@@ -2357,7 +2439,8 @@ const SIG=(function(){
     if(!A.length)return;k.i=sites.length;k.off=k.i*17;
     // one turn for each way in; a crossing in the middle of a road has one light for both ways, then a red for people on foot
     k.ph=[];if(r)A.sort((a,b)=>b.e.c-a.e.c).forEach(a=>{let g=k.ph.findIndex(h=>h.dx*a.e.dx+h.dy*a.e.dy>.8);if(g<0){g=k.ph.length;k.ph.push({dx:a.e.dx,dy:a.e.dy,t:a.e.c>4?24:a.e.c>3?17:a.e.c>2?12:9});}a.g=g;});else{k.ph=[{t:38}];A.forEach(a=>{a.g=0;});}
-    if(k.ph.length<2)k.ph.push({t:9});let t0=0;k.ph.forEach(h=>{h.a=t0;t0+=h.t+5;});k.T=t0;
+    k.stn=!r&&Math.hypot(k.x-252,k.y-588)<12;if(k.ph.length<2)k.ph.push({t:k.stn?16:9}); // at the way out of the bus station the red is the buses' green
+    let t0=0;k.ph.forEach(h=>{h.a=t0;t0+=h.t+5;});k.T=t0;
     A.forEach(a=>{const e=a.e;const q=lanePt(e,a.u,0);(e.gate=e.gate||[]).push([a.u,k,a.g]);app.push({S:k,g:a.g,x:q[0],y:q[1],dx:e.dx,dy:e.dy,e,u:a.u});});k.two=r>0;sites.push(k);});
   // 2 green, 1 amber, 0 red
   const state=(k,g)=>{const h=k.ph[g],t=(simT+k.off)%k.T-h.a;return t<0||t>=h.t+3.5?0:t<h.t?2:1;};
@@ -2423,20 +2506,20 @@ function rtRoute(v,need){ // lay the path further ahead, one road at a time, rou
 function rtTrim(v){ // forget road already driven
   if(v.X.length<90||v.s<(v.trimAt||0))return;v.trimAt=v.s+40;  LV.at(v,v.s-100);const n=v.ai-2;if(n<40)return;v.X.splice(0,n);v.Y.splice(0,n);v.C.splice(0,n);v.V.splice(0,n);const s=v.s-v.L*2;while(v.H.length&&v.H[0][1]<s)v.H.shift();while(v.es.length>1&&v.es[1][0]<s)v.es.shift();while(v.sg.length&&v.sg[0][0]<v.s-140)v.sg.shift();}
 function rtSpawn(fill){ // fill: anywhere on the roads (first load, time change); otherwise where traffic joins
-  const we=rtWeekend(),S=fill?RT.cum:RT.src,L=S[we],H=S[2+we],n=RT.E.length;if(!n)return;
-  const heavy=Math.random()*(L[n-1]+H[n-1])<H[n-1]?1:0,A=heavy?H:L,r=Math.random()*A[n-1];let lo=0,hi=n-1;while(lo<hi){const m=(lo+hi)>>1;if(A[m]<r)lo=m+1;else hi=m;}
-  const e=RT.E[lo],s=rnd(0,e.len*.9),ty=rtPick(e,heavy,we);if(!ty)return;
+  const we=rtWeekend(),A=(fill?RT.cum:RT.src)[we],n=RT.E.length;if(!n)return;
+  const r=Math.random()*A[n-1];let lo=0,hi=n-1;while(lo<hi){const m=(lo+hi)>>1;if(A[m]<r)lo=m+1;else hi=m;}
+  const e=RT.E[lo],s=rnd(0,e.len*.9),ty=rtPick();
   const v=Object.assign({road:true,ln:Math.random()<.5?1:0,k:rnd(.88,1.12),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,acc:6,B:11},ty);
   if(e.hot.some(h=>h[0]<s+v.L/2+4&&h[1]>s-v.L/2-4))return; // not on a junction
   v.limAt=q=>{LV.at(v,q);return Math.max(v.V[v.ai],0)*v.spd*v.k;};
   rtPut(v,...lanePt(e,0,v.ln),RT_SPD[e.c]);rtRoute(v,s+160);v.v=RT_SPD[e.c]*.5;
   if(!LV.start(v,s))return;LV.go(v,0,0);rtPlace(v);RTV.push(v);}
 /* what a truck is, for the camera caption */
-const rtName=v=>v.t==='truck'?({rCurtain:'Delivery truck',rTipper:'Tipper truck',rBin:'Bin truck',rCrane:'Crane truck'})[v.m]:!v.cr?(v.trl==='tipSemi'?'Tipper semi-trailer':'Curtain-side semi-trailer'):(v.dog?'Road train ':v.trl==='side'?'Side loader ':'Container truck ')+v.cr.name;
-function rtSpawnBox(fill){ // a container truck on one of the port routes; fill: anywhere along it
+const rtName=v=>v.t==='truck'?({rCurtain:'Delivery truck',rTipper:'Tipper truck',rBin:'Bin truck',rCrane:'Crane truck'})[v.m]:v.cr.gen?(v.trl==='tipSemi'?'Tipper semi-trailer':'Curtain-side semi-trailer'):(v.dog?'Road train ':v.trl==='side'?'Side loader ':'Container truck ')+v.cr.name;
+function rtSpawnBox(fill){ // a truck on the port route; fill: anywhere along it
   const R=RT.CR;let t=0;R.forEach(r=>t+=r.n*(fill?r.T:1));let x=Math.random()*t,c=R[0];for(const r of R){x-=r.n*(fill?r.T:1);if(x<0){c=r;break;}}if(!c)return;
   let i=0,d=0;if(fill){let u=Math.random()*c.len;while(i<c.p.length-1&&u>c.p[i].len){u-=c.p[i].len;i++;}d=u;}
-  const j=Math.max(0,i-1),e=c.p[j],v=Object.assign({road:true,ln:Math.random()<.65?0:1,k:rnd(.9,1.08),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,acc:5,B:11,plan:c.p,pi:j,cr:c,spd:.86,hv:1},loadTruck(boxTruck(Math.random()<c.train?'train':'semi')));
+  const j=Math.max(0,i-1),e=c.p[j],v=Object.assign({road:true,ln:Math.random()<.65?0:1,k:rnd(.9,1.08),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,acc:5,B:11,plan:c.p,pi:j,cr:c,spd:.86,hv:1},c.gen?rtOther():loadTruck(boxTruck(Math.random()<c.train?'train':'semi')));
   v.limAt=q=>{LV.at(v,q);return Math.max(v.V[v.ai],0)*v.spd*v.k;};
   rtPut(v,...lanePt(e,0,v.ln),RT_SPD[e.c]);const s=(i?e.len:0)+d+(i?0:v.L/2);rtRoute(v,s+160);
   if(v.H.some(h=>h[0]<s+v.L/2+4&&h[1]>s-v.L/2-4)&&fill)return;v.v=fill?RT_SPD[e.c]*.5:3;
@@ -2453,13 +2536,13 @@ function rtWeekend(){const d=new Date(simDate().getTime()+288e5).getUTCDay();ret
 function rtK(){const d=simDate(),h=(d.getUTCHours()+8)%24+d.getUTCMinutes()/60,we=rtWeekend(),pts=RT_DAY[we];let k=pts[0][1];
   for(let i=0;i<pts.length-1;i++)if(h<=pts[i+1][0]){k=lerp(pts[i][1],pts[i+1][1],(h-pts[i][0])/(pts[i+1][0]-pts[i][0]));break;}
   return k;}
-function rtWant(){const we=rtWeekend(),n=RT.E.length,k=rtK();return n?Math.min(RT_MAX,Math.round((RT.cum[we][n-1]+RT.cum[2+we][n-1])*k/RT_SUM[we])):0;}
-/* container trucks on the road: trips x time on the way. Steady from 6 am to 6 pm, a fifth of that overnight (the night share is an estimate). */
+function rtWant(){const we=rtWeekend(),n=RT.E.length,k=rtK();return n?Math.min(RT_MAX,Math.round(RT.cum[we][n-1]*k/RT_SUM[we])):0;}
+/* trucks on the road: trips x time on the way. Steady from 6 am to 6 pm, a fifth of that overnight (the night share is an estimate). */
 function rtWantBox(){const d=simDate(),h=(d.getUTCHours()+8)%24+d.getUTCMinutes()/60,k=.2+.8*clamp(Math.min(h-5,19-h),0,1);return Math.round(RT.CR.reduce((s,r)=>s+r.n*r.T,0)*(rtWeekend()?RT_CWE:1)*k/43200);}
 const RT_MAX=900;let rtRush=0; // seconds left of catching up after the time of day is changed
 function updateRoadTraffic(dt){
   if(!RT.spawn.length)return;dt=Math.min(dt,.25);
-  const want=Math.max(0,rtWant()-BUSV.length),rush=rtRush>0;rtRush-=dt;rtTimer-=dt;
+  const want=rtWant(),rush=rtRush>0;rtRush-=dt;rtTimer-=dt;
   let nB=0;for(const v of RTV)if(v.plan)nB++;const wB=rtWantBox(),nL=RTV.length-nB;if(nB<wB&&(rush||rtTimer<=0))for(let i=0;i<(rush?3:1);i++)rtSpawnBox(rush||nB<wB*.6);
   if(nL<want&&(rush||rtTimer<=0)){rtTimer=.04;for(let i=0;i<(rush?14:3);i++)rtSpawn(rush||nL<want*.8);}
   LV.boom(TRAINS.crossing(trMs)||FREIGHT.XG.some(g=>g.shared&&g.shut));LV.booms();
@@ -2468,9 +2551,9 @@ function updateRoadTraffic(dt){
   for(const v of RTV){
     if(!v.done&&v.C[v.C.length-1]<v.s+140)rtRoute(v,v.s+170);
     if(LV.go(v,dt,40))v.dead=true;rtPlace(v);rtTrim(v);
-    if(v.v>3)v.still=0;else if(v.v<.5&&(v.still=(v.still||0)+dt)>80&&!rtSeen(v))v.dead=true; // missed the lights for too long: takes a side street, out of sight
+    if(v.v>3)v.still=0;else if(v.v<.5&&(v.still=(v.still||0)+dt)>(v.plan?240:80)&&!rtSeen(v))v.dead=true; // missed the lights for too long: takes a side street, out of sight
     const over=v.plan?nB>wB*1.3+1:nL>want*1.08,seen=(v.wait>7||over)&&rtSeen(v);
-    if(v.wait>(seen?60:25)||(v.wait>7&&!seen&&rtStuck(v)))if(LV.atBooms(v))v.wait=5;else{v.dead=true;LV.gaveUp=(LV.gaveUp||0)+1;if(seen)LV.seenUp=(LV.seenUp||0)+1;} // boxed in: turn off the road, out of sight if possible
+    if(v.wait>(v.plan?150:seen?60:25)||(v.wait>(v.plan?40:7)&&!seen&&rtStuck(v)))if(LV.atBooms(v))v.wait=5;else{v.dead=true;LV.gaveUp=(LV.gaveUp||0)+1;if(seen)LV.seenUp=(LV.seenUp||0)+1;} // boxed in: turn off the road, out of sight if possible
     if(over&&(rush||!seen)&&Math.random()<dt*(rush?2:1))v.dead=true;
   }
   for(let i=RTV.length-1;i>=0;i--)if(RTV[i].dead){LV.free(RTV[i]);RTV.splice(i,1);}
@@ -2484,13 +2567,14 @@ function drawArt(v){const lit=env.lights>.04;(v.pc||[]).slice().sort((a,b)=>dept
       (v.loaded?[['trl',-5.15,12.19,v.box]]:v.load).forEach(l=>{if(l[0]===k)box(x+l[1]-l[2]/2,by+.05,l[2],W-.1,z+4.02,shade(l[3],1.12),l[3],false,z+1.43);});
       if(lit&&(k==='dog'||!v.dog)){lamp(x+x0,y-.9,z+1,6,'red',.7);lamp(x+x0,y+.9,z+1,6,'red',.7);}}});});}
 const tank0=(x,y,z)=>{for(const s of[-1,1])box(x+1.5,y+s*1.02-.28,1.2,.56,z+1.1,'#c9ced2','#aab1b6',false,z+.5);};
-function drawRoadVeh(v){if(v.t==='semi')return drawArt(v);
+function drawRoadVeh(v){if(v.t==='semi')return drawArt(v);if(v.t==='moto'&&!rtDeckAt(v.px,v.py))return drawRider(v);
   const x=v.px,y=v.py,dk=rtDeckAt(x,y),z=dk?dk.z:0,L=v.L,W=v.W,lit=env.lights>.04;
   withFrame(x,y,v.ang,()=>{
     const bx=x-L/2,by=y-W/2;
     if(env.shA>.02&&!dk)shadowRect(bx,by,L,W,4);
     const wh=(ox,len)=>{box(x+ox-len/2,by-.15,len,W+.3,z+1.1,'#1d1f21','#111',false,z);};
     if(v.t==='car'){wh(-L*.27,1.8);wh(L*.27,1.8);box(bx,by,L,W,z+2.2,v.col,v.col,false,z+.5);box(x-L*.22,by+.35,L*.46,W-.7,z+3.5,'#2c3946','#2c3946',false,z+2.2);}
+    else if(v.t==='moto'){box(bx,by+W*.25,L,W*.5,z+1.1,v.col,v.col,false,z+.1);box(x-.3,by+W*.25,.55,W*.5,z+1.85,v.jk,v.jk,false,z+1);}
     else if(v.t==='van'){wh(-L*.27,1.8);wh(L*.27,1.8);box(bx,by,L,W,z+3.6,v.col,v.col,false,z+.5);box(x+L*.18,by+.3,L*.3,W-.6,z+3.2,'#2c3946','#2c3946',false,z+2);}
     else if(v.t==='truck'){wh(-L*.3,2);wh(L*.32,2);box(bx,by,L*.3,W,z+4,v.col,v.col,false,z+.6);box(bx+L*.3+.4,by,L*.7-.4,W,z+5.6,'#d9dde0','#aab1b6',false,z+1);}
     if(lit){const f=x+L/2,s=W*.32;lamp(f,y-s,z+1.6,13,'warm',.8);lamp(f,y+s,z+1.6,13,'warm',.8);lamp(x-L/2,y-s,z+1.6,6,'red',.7);lamp(x-L/2,y+s,z+1.6,6,'red',.7);}
@@ -2498,25 +2582,42 @@ function drawRoadVeh(v){if(v.t==='semi')return drawArt(v);
 const rtVis=v=>v.px>VIS[0]&&v.px<VIS[2]&&v.py>VIS[1]&&v.py<VIS[3]&&!rtHidden(v.px,v.py,rtDeckAt(v.px,v.py)?.z||0);
 function addRoadTraffic(add){RTV.forEach(v=>{if(v.px===undefined||!rtVis(v))return;const dk=rtDeckAt(v.px,v.py);
   if(dk)add(3,depth(dk.b.cx,dk.b.cy)+.5,()=>drawRoadVeh(v));else add(lay(v.px,v.py),depth(v.px,v.py),()=>drawRoadVeh(v));});}
+/* ================= cycling lanes and the people in them (cyclists.js) ================= */
+const CYC=makeCyclists();
+function drawRider(v){const x=v.px,y=v.py,k=v.g===undefined?1:v.g,m=v.t==='moto',L=v.L*k,w=(m?.5:.35)*k;withFrame(x,y,v.ang,()=>{if(env.shA>.02)shadowRect(x-L/2,y-w/2,L,w,1.6);
+  for(const s of[-1,1])box(x+s*L*.34-.3*k,y-.08,.6*k,.16,.66*k,'#17191c','#111',false,0);if(m)box(x-L*.3,y-w/2,L*.62,w,.95*k,v.col,v.col,false,.4*k);
+  box(x-.3*k,y-.24*k,.5*k,.48*k,1.55*k,m?v.jk:v.col,m?v.jk:v.col,false,.8*k);box(x-.05*k,y-.14*k,.28*k,.28*k,1.85*k,'#f1f2f0','#d9dbd8',false,1.55*k);
+  if(env.lights>.04&&k>.5){lamp(x+L/2,y,.9,m?11:5,'warm',m?.8:.5);lamp(x-L/2,y,.8,m?5:3,'red',.7);}});}
+function addCyclists(add){CYC.V.forEach(v=>{if(cam.z>.8&&rtVis(v))add(lay(v.px,v.py),depth(v.px,v.py),()=>drawRider(v));});}
+function drawCycleLanes(){ctx.strokeStyle=shade('#e9e9e2',env.kG);ctx.lineWidth=Math.max(.5,.16*cam.z*VW.S);ctx.beginPath();CYC.lines.forEach(l=>{if(!l.some(p=>p[0]>VIS[0]&&p[0]<VIS[2]&&p[1]>VIS[1]&&p[1]<VIS[3]))return;l.forEach((p,i)=>{const q=P(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});});ctx.stroke();}
+const inStn=(x,y)=>x>85&&x<268&&y>538&&y<585; // bus station stands
 /* ================= buses: every timetabled trip around the port, on its published route (buses.js) ================= */
 const BUSV=[];let busOff=0,busKey='',busScan=0;
-/* Published bus routes are drawn near the middle of the road. Move each one sideways into its proper lane, so buses and other traffic share the same lanes, and note where it crosses other lanes. */
-function busLane(o){const n=Math.ceil(o.L/4),P=[],raw=d=>{d=clamp(d,0,o.L);let a=0,b=o.s.length-1;while(b-a>1){const m=(a+b)>>1;if(o.s[m]<=d)a=m;else b=m;}const t=(d-o.s[a])/(o.s[a+1]-o.s[a]||1);return[lerp(o.p[a][0],o.p[a+1][0],t),lerp(o.p[a][1],o.p[a+1][1],t)];};
+/* Published bus routes are drawn near the middle of the road. Move each one sideways into its proper lane, so buses and other traffic share the same lanes, and note where it crosses other lanes. Queen Street and Adelaide Street have two carriageways: buses keep to the one that runs their way. */
+function busLane(o){const n=Math.ceil(o.L/4),P=[],wrong=w=>{if(w.e.c!==2||w.e.fw||w.e.w===undefined)return false;let t=false;RT.laneAt(w.x,w.y,11,z=>{if(z.e.c===2&&z.e.fw&&z.e.w!==w.e.w&&z.e.dx*w.e.dx+z.e.dy*w.e.dy>.93)t=true;});return t;},raw=d=>{d=clamp(d,0,o.L);let a=0,b=o.s.length-1;while(b-a>1){const m=(a+b)>>1;if(o.s[m]<=d)a=m;else b=m;}const t=(d-o.s[a])/(o.s[a+1]-o.s[a]||1);return[lerp(o.p[a][0],o.p[a+1][0],t),lerp(o.p[a][1],o.p[a+1][1],t)];};
   for(let i=0;i<=n;i++){const d=Math.min(o.L,i*4),q=raw(d),a=raw(d-3),b=raw(d+3),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,hx=(b[0]-a[0])/l,hy=(b[1]-a[1])/l;let k=null,bd=1e9;
-    if(!inStn(q[0],q[1]))RT.laneAt(q[0],q[1],13,(w,D)=>{if(w.li||w.e.dx*hx+w.e.dy*hy<.93)return;const al=(w.x-q[0])*hx+(w.y-q[1])*hy,sd=-(w.x-q[0])*hy+(w.y-q[1])*hx,c=Math.abs(sd)+Math.abs(al)*2;if(Math.abs(al)<2.5&&c<bd){bd=c;k=sd;}});P.push({d,q,hx,hy,k});}
+    if(!inStn(q[0],q[1]))RT.laneAt(q[0],q[1],13,(w,D)=>{if(w.li||w.e.dx*hx+w.e.dy*hy<.93)return;if(wrong(w))return;const al=(w.x-q[0])*hx+(w.y-q[1])*hy,sd=-(w.x-q[0])*hy+(w.y-q[1])*hx,c=Math.abs(sd)+Math.abs(al)*2;if(Math.abs(al)<2.5&&c<bd){bd=c;k=sd;}});P.push({d,q,hx,hy,k});}
   let last=-1;for(let i=0;i<=n;i++)if(P[i].k!==null){if(last>=0&&i-last>1)for(let j=last+1;j<i;j++)P[j].k=i-last<=12?lerp(P[last].k,P[i].k,(j-last)/(i-last)):null;last=i;}
   const k=P.map(p=>p.k||0);for(let r=0;r<2;r++){const c=k.slice();for(let i=0;i<=n;i++){let s=0,m=0;for(let j=-2;j<=2;j++)if(c[i+j]!==undefined){s+=c[i+j];m++;}k[i]=s/m;}}
   o.p=P.map((p,i)=>[p.q[0]-p.hy*k[i],p.q[1]+p.hx*k[i]]);o.s=P.map(p=>p.d);o.X=o.p.map(q=>q[0]);o.Y=o.p.map(q=>q[1]);o.H=[];
   o.sg=[];{const pass=(x,y,dx,dy,r,put)=>{let b=-1,bd=r;for(let i=1;i<o.p.length;i++){const q=o.p[i],p=o.p[i-1],d=Math.hypot(q[0]-x,q[1]-y);if(d<bd&&!inStn(q[0],q[1])){const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;if(((q[0]-p[0])*dx+(q[1]-p[1])*dy)/l>.8){bd=d;b=i;}}}if(b>=0){const q=o.p[b];put(o.s[b]+(x-q[0])*dx+(y-q[1])*dy);}};
     SIG.app.forEach(g=>pass(g.x,g.y,g.dx,g.dy,9,d=>{o.sg.push([d,g.S,g.g]);}));SIG.stops.forEach(g=>pass(g[0],g[1],g[2],g[3],6,d=>o.sg.push([d,'stop'])));o.sg.sort((a,b)=>a[0]-b[0]);o.sg=o.sg.reduce((l,g)=>{if(g[1]==='stop'||!l.some(q=>q[1]===g[1]&&g[0]-q[0]<g[1].r*3.4))l.push(g);return l;},[]);}
+  const gate=()=>{const K=SIG.sites.find(k=>k.stn),h=o.H[0];if(!K||!h||!inStn(o.p[0][0],o.p[0][1]))return;const i=Math.min(n,Math.round(h[0]/4)),q=o.p[i];if(Math.hypot(q[0]-K.x,q[1]-K.y)>34)return;const d=Math.max(h[0]-.5,1),e=o.p[Math.max(0,i-2)],l=Math.hypot(q[0]-e[0],q[1]-e[1])||1,dx=(q[0]-e[0])/l,dy=(q[1]-e[1])/l;
+    o.sg=o.sg.filter(g=>g[1]!==K);o.sg.unshift([d,K,1]);if(!SIG.posts.some(p=>p.bus&&Math.hypot(p.bx-q[0],p.by-q[1])<9))SIG.put(SIG.verge(q[0],q[1],dx,dy)||SIG.verge(q[0],q[1],dx,dy,-1),{t:'sig',S:K,g:1,dx,dy,bus:1,bx:q[0],by:q[1]});};
   o.p.forEach((q,i)=>{if(inStn(q[0],q[1]))return;const a=o.p[Math.max(0,i-1)],b=o.p[Math.min(n,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,hx=(b[0]-a[0])/l,hy=(b[1]-a[1])/l,own=new Set();let hot=Math.hypot(q[0]-TRAINS.XC.x,q[1]-TRAINS.XC.y)<16||FREIGHT.nearXing(q[0],q[1],10);
     RT.laneAt(q[0],q[1],1.3,w=>{if(w.e.dx*hx+w.e.dy*hy>.93)own.add(w.h);});RT.laneAt(q[0],q[1],3.4,w=>{if(!own.has(w.h))hot=true;if(RT.fork[w.e.a]&&w.u<7||RT.fork[w.e.to]&&w.e.len-w.u<7)hot=true;});
-    if(hot){const z=o.H[o.H.length-1],d=o.s[i];if(z&&d-z[1]<5)z[1]=d+2;else o.H.push([d-2,d+2]);}});o.sg.forEach(g=>{if(g[1].two)o.H.push([g[0]+1,g[0]+g[1].r*1.9]);});return o;}
+    if(hot){const z=o.H[o.H.length-1],d=o.s[i];if(z&&d-z[1]<5)z[1]=d+2;else o.H.push([d-2,d+2]);}});gate();o.sg.forEach(g=>{if(g[1].two)o.H.push([g[0]+1,g[0]+g[1].r*1.9]);});return o;}
 const BUS=(function(){const B=BUSDATA,paths=[];
+  // routes that start or end at the station are given room for the whole bus behind the first stop and past the last one
+  const RB=20,RF=6;{const ext=B.paths.map(f=>{const n=f.length,a=inStn(f[0],f[1]);if(inStn(f[n-2],f[n-1])){const d=Math.hypot(f[n-2]-f[n-4],f[n-1]-f[n-3])||1;f.push(f[n-2]+(f[n-2]-f[n-4])/d*RF,f[n-1]+(f[n-1]-f[n-3])/d*RF);}if(a)f.unshift(f[0]-RB,f[1]);return a;});B.runs.forEach(r=>{if(ext[r[0]])r[1]=r[1].map(d=>d+RB);});}
+  // the point on a path nearest to x, y, within 60 m of distance d along it
+  const near=(o,x,y,d)=>{let b=d,bd=1e9;for(let s=Math.max(0,d-60);s<=Math.min(o.L,d+60);s+=.5){const q=at(o,s),e=Math.hypot(q[0]-x,q[1]-y);if(e<bd-.01){bd=e;b=s;}}return b;};
   const path=i=>{if(paths[i])return paths[i];const f=B.paths[i],p=[],s=[0];for(let k=0;k<f.length;k+=2){p.push([f[k],f[k+1]]);const n=p.length;if(n>1)s.push(s[n-2]+Math.hypot(p[n-1][0]-p[n-2][0],p[n-1][1]-p[n-2][1]));}
     const o=busLane({p,s,L:s[s.length-1],v:[]});
     // corner speed every 4 m, from the change of heading over 12 m
     for(let d=0;d<=o.L+4;d+=4){const a=at(o,d-6)[2],b=at(o,d+6)[2],t=Math.abs(Math.atan2(Math.sin(b-a),Math.cos(b-a)));o.v.push(clamp(Math.sqrt(1.7*12/Math.max(t,.05)),3.4,14.5));}return paths[i]=o;};
+  // where along its route each of a run's stops has its post
+  const posts=r=>{if(!r.q){const o=path(r[0]);r.q=[];r[1].forEach((d,i)=>{const s=BUSSTOPS[r[3][i]];r.q.push(Math.max(i?r.q[i-1]+16:0,near(o,s.p[0],s.p[1],d)));});r[1]=r.q;}return r.q;};
   const at=(o,d)=>{d=clamp(d,0,o.L-.01);let a=0,b=o.s.length-1;while(b-a>1){const m=(a+b)>>1;if(o.s[m]<=d)a=m;else b=m;}const p=o.p[a],q=o.p[a+1],t=(d-o.s[a])/(o.s[a+1]-o.s[a]||1);return[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,Math.atan2(q[1]-p[1],q[0]-p[0])];};
   // service days: Perth date as yymmdd. Past the end of the published timetable the same weekday of its last week is used.
   const ymd=d=>(d.getUTCFullYear()%100)*1e4+(d.getUTCMonth()+1)*100+d.getUTCDate(),D8=t=>Date.UTC(+t.slice(0,4),+t.slice(4,6)-1,+t.slice(6,8)),F0=D8(B.from),F1=D8(B.to),cache=new Map();
@@ -2525,46 +2626,49 @@ const BUS=(function(){const B=BUSDATA,paths=[];
     for(let i=0;i<B.trips.length;i+=4)if(on[B.trips[i+2]]){const r=B.runs[B.trips[i+1]];L.push({id:i/4,h:B.heads[B.trips[i]],r,t0:B.trips[i+3],t1:B.trips[i+3]+r[4],stn:B.stops[r[3][0]][0].startsWith('Fremantle Stn')});}
     if(cache.size>6)cache.clear();cache.set(k,L);return L;}
   // where the timetable puts a trip u seconds after it starts
-  function sched(r,u){const d=r[1],t=r[2],n=d.length,L=path(r[0]).L;if(u<=t[0])return d[0]<=40?d[0]:lerp(0,d[0],clamp(u/(t[0]||1),0,1));for(let i=1;i<n;i++)if(u<=t[i])return lerp(d[i-1],d[i],(u-t[i-1])/(t[i]-t[i-1]||1));return r[4]>t[n-1]?lerp(d[n-1],L,clamp((u-t[n-1])/(r[4]-t[n-1]),0,1)):d[n-1];}
+  function sched(r,u){const d=posts(r),t=r[2],n=d.length,L=path(r[0]).L;if(u<=t[0])return d[0]<=40?d[0]:lerp(0,d[0],clamp(u/(t[0]||1),0,1));for(let i=1;i<n;i++)if(u<=t[i])return lerp(d[i-1],d[i],(u-t[i-1])/(t[i]-t[i-1]||1));return r[4]>t[n-1]?lerp(d[n-1],L,clamp((u-t[n-1])/(r[4]-t[n-1]),0,1)):d[n-1];}
   /* Vehicle for a trip. Types and their mix follow the December 2026 depot lists (Fremantle, Rockingham and Mount Claremont depots); which bus works which trip is not published, so that is estimated. */
   const TY={b8:{n:'Volvo B8RLE, Volgren Optimus body',L:14},b7:{n:'Volvo B7RLE, Volgren Optimus body',L:14},art:{n:'Volvo B8RLEA articulated, Volgren Optimus body',L:20.2},gas:{n:'Mercedes-Benz OC500LE gas bus, Volgren CR228L body',L:14}};
   function type(t){const q=((t.id*2654435761)>>>0)/4294967296,r=t.h[0],a=t.h[2];if(a==='SCT-ROC')return q<.55?'gas':q<.63?'art':'b8';if(a==='SWA-CLA')return r==='996'&&q<.35?'art':'b8';
     if(q<(/^(910|111|158|520|658|659)$/.test(r)?.6:.08))return'art';return q>.9?'b7':'b8';}
-  return{B,path,at,day,sched,TY,type};})();
+  return{B,path,at,near,posts,day,sched,TY,type};})();
+// work out the routes out of the station first, so the lights at its exit are in place before anything is drawn
+BUSDATA.paths.forEach((f,i)=>{if(inStn(f[0],f[1]))BUS.path(i);});
 const busNow=()=>simDate().getTime()+busOff+8*36e5; // Perth wall clock, as if it were UTC
 const busHM=s=>{s=((Math.floor(s/60)%1440)+1440)%1440;return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
-const inStn=(x,y)=>x>85&&x<268&&y>538&&y<585; // bus station stands
 function busPlace(v){const o=v.path,s=v.s;if(v.ty==='art'){const f=BUS.at(o,s+6.7),j=BUS.at(o,s-2.1),r=BUS.at(o,s-9);v.jx=j[0];v.jy=j[1];v.ang=Math.atan2(f[1]-j[1],f[0]-j[0]);v.ang2=Math.atan2(j[1]-r[1],j[0]-r[0]);v.px=(f[0]+j[0])/2;v.py=(f[1]+j[1])/2;}
   else{const f=BUS.at(o,s+3.6),r=BUS.at(o,s-3.6),m=[(f[0]+r[0])/2,(f[1]+r[1])/2];v.px=m[0];v.py=m[1];if(Math.hypot(f[0]-r[0],f[1]-r[1])>1)v.ang=Math.atan2(f[1]-r[1],f[0]-r[0]);}
   v.x=v.px;v.y=v.py;v.hx=Math.cos(v.ang);v.hy=Math.sin(v.ang);}
 function busSpawn(t,key,day0,sec,jump){const u=sec-t.t0,ty=BUS.type(t),o=BUS.path(t.r[0]),T=BUS.TY[ty],half=T.L/2+.5;
   const v={t:'bus',bus:true,key,trip:t,day0,ty,L:T.L,W:3,path:o,s:clamp(BUS.sched(t.r,u),half,o.L-.5),v:0,ang:0,nx:0,hold:0,wait:0,ghost:0,dead:false};
-  while(v.nx<t.r[1].length-1&&t.r[2][v.nx]<u-15)v.nx++;if(t.r[2][v.nx]<u-15)v.nx++;busPlace(v);
+  while(v.nx<t.r[1].length-1&&t.r[2][v.nx]<u-15)v.nx++;if(t.r[2][v.nx]<u-15)v.nx++;if(v.nx<t.r[1].length)v.s=Math.min(v.s,BUSPAX.target(v,v.nx));busPlace(v);
   Object.assign(v,{road:true,X:o.X,Y:o.Y,C:o.s,H:o.H,sg:o.sg,end:o.L-T.L/2,B:5,acc:1.6,hv:1,limAt:q=>o.v[clamp(Math.round(q/4),0,o.v.length-1)]});
   if(jump)for(let i=0;i<9;i++){const k=Math.floor(v.s/2),z=LV.taken(LV.claim(v,k),v)||LV.taken(LV.claim(v,k+1),v);if(!z)break;if(z.v.bus||!RTV.includes(z.v)){v.s=Math.max(half,v.s-6);continue;}LV.free(z.v);RTV.splice(RTV.indexOf(z.v),1);}
   if(ty==='art')v.W=4; // room for the bend
   if(!LV.start(v,v.s))return;LV.go(v,0,0);busPlace(v); // never on top of anything: it waits for the space
   if(!t.stn||u>5)v.v=6;BUSV.push(v);}
 function updateBuses(dt){
-  const k=timeMode+(timeMode==='live'?'':manualHour);if(k!==busKey||(timeMode==='live'&&simSpeed===1&&busOff)){if(k!==busKey||busOff>3e3){BUSV.forEach(LV.free);BUSV.length=0;}busKey=k;busOff=0;busScan=0;}
+  const k=timeMode+(timeMode==='live'?'':manualHour);if(k!==busKey||(timeMode==='live'&&simSpeed===1&&busOff)){if(k!==busKey||busOff>3e3){BUSV.forEach(LV.free);BUSV.length=0;BUSPAX.clear();}busKey=k;busOff=0;busScan=0;}
   if(timeMode==='live')busOff+=(dt-dt/simSpeed)*1e3;else busOff+=dt*1e3;
   const ms=busNow(),d0=Math.floor(ms/864e5)*864e5,sec=(ms-d0)/1e3;
   busScan-=dt;if(busScan<=0){const first=!BUSV.length;busScan=.5;const have=new Set(BUSV.map(v=>v.key));
     for(const b of[0,1]){const D=d0-b*864e5,q=sec+b*86400;for(const t of BUS.day(D)){if(q<t.t0-(t.stn?80:0)||q>t.t1-20)continue;const key=D+'|'+t.id;if(!have.has(key)&&(first||q<t.t0+90))busSpawn(t,key,D,q,first);}}}
   const n=Math.max(1,Math.ceil(dt/.1)),h=dt/n;
   for(const v of BUSV){const r=v.trip.r,u=(ms-v.day0)/1e3-v.trip.t0,sD=BUS.sched(r,u);
-    if(Math.abs(sD-v.s)>420){v.dead=true;continue;}
+    if(v.s-sD>420||u>r[4]+1200){v.dead=true;continue;} // held up by lights and traffic it runs late, as a real one does; 20 minutes behind it is given up
     for(let i=0;i<n&&!v.dead;i++){
       let tgt=v.path.v[Math.min(v.path.v.length-1,Math.floor(v.s/4))];for(let a=1;a<5;a++){const q=v.path.v[Math.min(v.path.v.length-1,Math.floor(v.s/4)+a)];tgt=Math.min(tgt,Math.sqrt(q*q+2*1.3*a*4));}
       const stn=inStn(v.px,v.py);if(stn)tgt=Math.min(tgt,5);else tgt=Math.min(tgt,12+clamp((sD-v.s)/40,-4,3));
-      const atEnd=v.nx>=r[1].length,ds=atEnd?1e9:Math.min(v.path.L-v.L/2-.5,Math.max(r[1][v.nx],v.L/2+.5))-v.s;
-      if(ds<.7){ // at a stop: doors open for a few seconds, then hold until the timetable says go
-        v.v=0;LV.go(v,h,0);v.wait=0;v.hold+=h;const last=v.nx===r[1].length-1;if(last&&r[4]<=r[2][v.nx]+1){if(v.hold>35)v.dead=true;}
-        else if((v.hold>(v.nx===0&&v.trip.stn?0:7)&&u>=r[2][v.nx]-(v.nx?8:0))){v.nx++;v.hold=0;}continue;}
+      const atEnd=v.nx>=r[1].length,ds=atEnd?1e9:BUSPAX.target(v,v.nx)-v.s;
+      if(ds<45&&ds>.7&&BUSPAX.pass(v,u)){v.nx++;continue;}
+      if(ds<.7){ // at a stop: doors open until everyone is on or off, then hold until the timetable says go
+        v.v=0;LV.go(v,h,0);v.wait=0;v.hold+=h;const using=BUSPAX.serve(v,h),last=v.nx===r[1].length-1;if(last&&r[4]<=r[2][v.nx]+1){if(v.hold>35&&!using)v.dead=true;}
+        else if((!using&&v.hold>(v.nx===0&&v.trip.stn?0:5)&&u>=r[2][v.nx]-(v.nx?8:0))){BUSPAX.go(v);v.nx++;v.hold=0;}continue;}
       tgt=Math.min(tgt,Math.sqrt(2*1.2*Math.max(ds,0))+.25);
       LV.go(v,h,tgt);if(LV.atBooms(v))v.wait=0;if(v.wait>90||v.s>v.path.L-v.L/2-.1)v.dead=true;}
     busPlace(v);}
-  for(let i=BUSV.length-1;i>=0;i--)if(BUSV[i].dead){LV.free(BUSV[i]);if(selected===BUSV[i])selectShip(null);BUSV.splice(i,1);}
+  for(let i=BUSV.length-1;i>=0;i--)if(BUSV[i].dead){BUSPAX.gone(BUSV[i]);LV.free(BUSV[i]);if(selected===BUSV[i])selectShip(null);BUSV.splice(i,1);}
+  BUSPAX.update(dt,ms);
 }
 const BUSC={body:'#a7adb3',roof:'#c3c8cc',green:'#1c9e5b',glass:'#1e252b'};
 function drawBus(v){const lit=env.lights>.04;
@@ -2575,13 +2679,11 @@ function drawBus(v){const lit=env.lights>.04;
     if(lit){if(front){lamp(x+x1,y-.9,z+1,12,'warm',.8);lamp(x+x1,y+.9,z+1,12,'warm',.8);}if(rear){lamp(bx,y-1,z+1.2,6,'red',.7);lamp(bx,y+1,z+1.2,6,'red',.7);}}});};
   if(v.ty==='art'){part(v.jx,v.jy,v.ang2,-8,-.4,false,true);part(v.jx,v.jy,v.ang,-.2,11.8,true,false);}else part(v.px,v.py,v.ang,-7,7,true,true);}
 function addBuses(add){BUSV.forEach(v=>{if(!rtVis(v))return;const dk=rtDeckAt(v.px,v.py);if(dk)add(3,depth(dk.b.cx,dk.b.cy)+.5,()=>drawBus(v));else add(lay(v.px,v.py),depth(v.px,v.py),()=>drawBus(v));});}
-function labelBus(v){const sel=v===selected;if(!sel&&cam.z<(window.R3D?1.5:.9))return;const dk=rtDeckAt(v.px,v.py),q=P(v.px,v.py,(dk?dk.z:0)+6),s=sel?v.trip.h[0]+' '+v.trip.h[1]:v.trip.h[0];ctx.font='600 11px "JetBrains Mono",ui-monospace,monospace';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(8,16,22,.85)';ctx.strokeText(s,q[0],q[1]);ctx.fillStyle=sel?'#ffd166':'#d7f26a';ctx.fillText(s,q[0],q[1]);}
+function labelBus(v){const sel=v===selected||PT.is('B',v);if(!sel&&cam.z<(window.R3D?1.5:.9))return;const dk=rtDeckAt(v.px,v.py),q=P(v.px,v.py,(dk?dk.z:0)+6),s=sel?v.trip.h[0]+' '+v.trip.h[1]:v.trip.h[0];ctx.font='600 11px "JetBrains Mono",ui-monospace,monospace';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(8,16,22,.85)';ctx.strokeText(s,q[0],q[1]);ctx.fillStyle=sel?'#ffd166':'#d7f26a';ctx.fillText(s,q[0],q[1]);}
+function labelStops(){const z=window.R3D?4.5:2.2;if(cam.z<z)return;ctx.font='600 10px "JetBrains Mono",ui-monospace,monospace';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(8,16,22,.85)';ctx.fillStyle='#a9f5d3';for(const s of BUSPAX.S){if(!s)continue;const q=P(s.x,s.y,3.5);if(q[0]<0||q[0]>W||q[1]<0||q[1]>H)continue;const t=s.name.replace('Fremantle Stn ','')+(s.n?' \u00b7 '+s.n+' waiting':'');ctx.strokeText(t,q[0],q[1]);ctx.fillText(t,q[0],q[1]);}}
 function busSel(v){const r=v.trip.r,B=BUS.B,i=Math.min(v.nx,r[1].length-1),done=v.nx>=r[1].length,u=(busNow()-v.day0)/1e3-v.trip.t0,late=Math.round((u-r[2][i])/60);
   const row=(a,b)=>'<div class="row"><span>'+a+'</span><b style="text-align:right">'+b+'</b></div>';
   return'<h2>Route '+v.trip.h[0]+'</h2>'+row('To',v.trip.h[1])+row(v.v<.1&&v.hold>0?'At stop':'Next stop',done?'Leaving the model':B.stops[r[3][i]][0])+(done?'':row('Timetabled',busHM(v.trip.t0+r[2][i])+(late>1?' ('+late+' min late)':'')))+row('Bus',BUS.TY[v.ty].n)+'<div class="src">Position is worked out from the timetable, not live tracking.</div>';}
-function busBoard(){const el=$('busBoard');if(!el)return;const ms=busNow(),d0=Math.floor(ms/864e5)*864e5,sec=(ms-d0)/1e3,L=[];
-  for(const b of[0,1])for(const t of BUS.day(d0-b*864e5)){const w=t.t0+t.r[2][0]-b*86400;if(t.stn&&w>=sec-20&&w<sec+7200)L.push([w,t,(d0-b*864e5)+'|'+t.id]);}
-  L.sort((a,b)=>a[0]-b[0]);el.innerHTML='<div class="row"><span>Next from Fremantle Station</span><b>'+busHM(sec)+'</b></div>'+(L.slice(0,8).map(([w,t,k])=>'<div class="mv" data-k="'+k+'"><b>'+busHM(w)+' &middot; '+t.h[0]+'</b><span>'+t.h[1]+' &middot; '+BUS.B.stops[t.r[3][0]][0].replace('Fremantle Stn ','')+'</span></div>').join('')||'<div class="src">No departures in the next two hours.</div>');}
 /* ================= render ================= */
 const LNP=[[-120,138],[-300,92],[-540,-10],[-790,-190],[-1060,-390]];
 function lay(x,y){let yc;if(x>=LNP[0][0])yc=LNP[0][1];else if(x<=LNP[4][0])yc=LNP[4][1];else{for(let i=0;i<4;i++)if(x<=LNP[i][0]&&x>=LNP[i+1][0]){yc=lerp(LNP[i+1][1],LNP[i][1],(x-LNP[i+1][0])/(LNP[i][0]-LNP[i+1][0]));break;}}return y<yc?1:3;}
@@ -2598,10 +2700,11 @@ function updateStatic(t){
   [1,3].forEach(L=>{ctx=C[L].getContext('2d');ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);const it=[];
     BLD.forEach(b=>{if(!b.skip&&inV(b,VIS)&&lay(b.cx,b.cy)===L)it.push([depth(b.cx,b.cy),()=>drawPrism(b)]);});
     if(typeof LMK3D!=='undefined')LMK3D.items(L,it,VIS);
-    rampItems(L,it);
+    rampItems(L,it);if(cam.z>.8)BUSPAX.S.forEach(s=>{if(!s||!onS(s))return;if(lay(s.x,s.y)===L)it.push([depth(s.x,s.y),()=>withFrame(s.x,s.y,s.a,()=>{box(s.x-.07,s.y-.07,.14,.14,2.3,'#8d959b','#8d959b',false,0);box(s.x-.3,s.y-.07,.6,.14,2.95,'#1c9e5b','#1c9e5b',false,2.3);})]);const h=s.shelter;if(h&&lay(h[0],h[1])===L)it.push([depth(h[0],h[1]),()=>withFrame(h[0],h[1],h[2],()=>{box(h[0]-2,h[1]-.7,4,.08,2.2,'#9fb6bf','#9fb6bf',false,0);box(h[0]-2.1,h[1]-.75,4.2,1.5,2.4,'#3c5a4c','#3c5a4c',false,2.25);})]);});
     tanks.forEach(k=>{if(onS(k)&&lay(k.x,k.y)===L)it.push([depth(k.x,k.y),()=>cyl(k.x,k.y,k.r,k.z,'#e8ecee','#d9dee1')]);});
     if(cam.z>.3)trees.forEach(k=>{if(onS(k)&&lay(k.x,k.y)===L)it.push([depth(k.x,k.y),()=>drawTree(k)]);});
     poles.forEach(p=>{if(onS(p)&&lay(p.x,p.y)===L)it.push([depth(p.x,p.y),()=>drawPole(p)]);});
+    LIGHTS.forEach(l=>{if(l[2]!=='bridge'&&onS({x:l[0],y:l[1]})&&lay(l[0],l[1])===L)it.push([depth(l[0],l[1]),()=>drawStreetLight(l)]);});
     it.sort((a,b)=>a[0]-b[0]).forEach(i=>i[1]());});
   C.lamps=LAMPS.slice();LAMPS.length=0;ctx=main;
 }
@@ -2621,9 +2724,10 @@ function draw(t){
   CRAFT.forEach(c=>add(2,depth(c.x,c.y),()=>drawCraft(c)));
   tugs.forEach(tg=>add(2,tugDepth(tg),rock(tg,3.4,()=>drawTugR(tg))));
   cranes.forEach(c=>add(2,Math.max(depth(c.cx,QN+8),c.b.ship?depth(c.b.ship.x,c.b.ship.y)+1:-1e9),()=>drawCrane(c)));
+  cranes.forEach(c=>{if(c.pad)add(1,depth(c.cx,PADY),()=>box(c.cx-6.2,PADY-2.7,12.4,5.4,5.2,c.pad.c,c.pad.c,false));});
   trucks.forEach(tr=>add(1,depth(tr.x,tr.y),()=>drawArt(tr)));
   utes.forEach(u=>add(1,depth(u.x,u.y),()=>withFrame(u.x,u.y,u.a,()=>drawUte(u))));
-  addRoadTraffic(add);addBuses(add);
+  addRoadTraffic(add);addBuses(add);addCyclists(add);
   movers.forEach(m=>add(1,depth(m.x,m.y),()=>withFrame(m.x,m.y,m.a,()=>drawStraddle(m))));
   cars.forEach(c=>add(3,depth(c.x,c.y),()=>withFrame(c.x,c.y,c.a,()=>drawCar(c))));
   addFreight(add);
@@ -2643,7 +2747,7 @@ function draw(t){
     const al=.2*env.cloud*(.35+.65*env.dirS)*env.day;
     if(al>.01)cloudBlobs.forEach(c=>{const q=P(c.x,c.y,0),r=c.r*cam.z*1.22;ctx.save();ctx.translate(q[0],q[1]);ctx.scale(1,VW.sp);const g=ctx.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba(0,0,0,'+al.toFixed(3)+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(-r,-r,2*r,2*r);ctx.restore();});
   }
-  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);AIR.forEach(labelAir);CRAFT.forEach(labelCraft);labelWild();
+  ships.forEach(s=>labelShip(s));ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);labelStops();AIR.forEach(labelAir);CRAFT.forEach(labelCraft);labelWild();
   if(cam.z>.45)pTrains().forEach(q=>labelTrain(q));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',1560,-790,0],['BATHERS BEACH',-625,655,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
@@ -2670,11 +2774,11 @@ function draw(t){
 }
 /* map view: each person is a small figure, players in their colours, and the oval has its boundary */
 function drawPeople(add){const V=VIS,beachDot=o=>{if(o.x<V[0]||o.x>V[2]||o.y<V[1]||o.y>V[3]||rtHidden(o.x,o.y,0))return;add(lay(o.x,o.y),depth(o.x,o.y),()=>{const p=P(o.x,o.y,0),k=cam.z,wet=o.kind==='swim'||o.kind==='tread'||o.kind==='wade',h=wet?.35:o.kind==='stand'?1.7:o.kind==='sit'||o.kind==='hug'?.7:.25;if(o.towel){ctx.fillStyle=shade(o.towel,env.kG);ctx.fillRect(p[0]-.8*k,p[1]-.45*k,1.6*k,.9*k);}ctx.fillStyle=shade(wet?o.sk:o.sw,env.kS);ctx.fillRect(p[0]-.42*k,p[1]-h*k,.84*k,h*k);ctx.fillStyle=shade(wet?o.hr:o.sk,env.kT);ctx.beginPath();ctx.arc(p[0],p[1]-(h+.25)*k,.3*k,0,7);ctx.fill();});},dot=(x,y,c,sk)=>{if(x<V[0]||x>V[2]||y<V[1]||y>V[3]||rtHidden(x,y,0))return;add(lay(x,y),depth(x,y),()=>{const p=P(x,y,0),k=cam.z;ctx.fillStyle=shade(c,env.kS);ctx.fillRect(p[0]-.34*k,p[1]-1.9*k,.68*k,1.9*k);ctx.fillStyle=shade(sk,env.kT);ctx.beginPath();ctx.arc(p[0],p[1]-2.2*k,.32*k,0,7);ctx.fill();});};
-  PEOPLE.L.forEach(g=>g.mem.forEach((m,i)=>{const q=PEOPLE.member(g,i);dot(q[0],q[1],m.sh,m.sk);}));PEOPLE.M.pl.forEach(p=>{if(!p.off)dot(p.x,p.y,p.sh,p.sk);});BEACH.L.forEach(o=>{if(BEACH.on(o))beachDot(o);});
+  PEOPLE.L.forEach(g=>g.mem.forEach((m,i)=>{const q=PEOPLE.member(g,i);dot(q[0],q[1],m.sh,m.sk);}));PEOPLE.M.pl.forEach(p=>{if(!p.off)dot(p.x,p.y,p.sh,p.sk);});BUSPAX.L.forEach(p=>{if(p.g>.4)dot(p.x,p.y,p.sh,p.sk);});BEACH.L.forEach(o=>{if(BEACH.on(o))beachDot(o);});
   RIDERS.at(trMs).forEach(o=>{if(!o.in)dot(o.x,o.y,o.p.sh,o.p.sk);});
   if(PEOPLE.S.crowd>0){const c=WALKS.c,n=Math.min(c.length/2,PEOPLE.S.crowd);for(let i=0;i<n;i+=2)dot(c[i*2]/10,c[i*2+1]/10,['#d6202a','#ffffff','#2f3b52','#7a8794'][i/2%4],'#e6b58f');}}
 window.R3D_LABELS=function(){
-  ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);AIR.forEach(labelAir);CRAFT.forEach(labelCraft);labelWild();
+  ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);labelStops();AIR.forEach(labelAir);CRAFT.forEach(labelCraft);labelWild();
   if(cam.z>.45)pTrains().forEach(q=>labelTrain(q));
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(225,238,244,'+(.5+.3*env.day).toFixed(2)+')';
   [['GAGE ROADS ANCHORAGE',-1750,-60,0],['INDIAN OCEAN',-1700,700,0],['PORT BEACH',1560,-790,0],['BATHERS BEACH',-625,655,0],['NORTH QUAY',700,-95,2],['VICTORIA QUAY',950,372,2],['FREMANTLE INNER HARBOUR',500,140,0],['SWAN RIVER',2500,100,0],['ROUS HEAD',-560,-440,0],['CHALLENGER HARBOUR',-900,880,0],['FISHING BOAT HARBOUR',-640,1300,0],['NORTH FREMANTLE',2080,-200,10],['FREMANTLE',250,820,30]].forEach(l=>{const q=P(l[1],l[2],l[3]);ctx.fillText(l[0],q[0],q[1]);});
@@ -2730,7 +2834,7 @@ function stats(){
   $('seaTemp').textContent=env.sst.toFixed(1)+'°C';
   drawTideChart();
   const el=env.sunEl;$('sunInfo').textContent=(el>0?Math.round(el)+'° up':'below horizon')+(el>-1&&el<12?' (golden hour)':'');
-  $('sShips').textContent=ships.filter(s=>s.state==='work').length;$('sBox').textContent=count;$('sTrucks').textContent=trucks.length;$('sRoad').textContent=RTV.length;$('sRoadDay').textContent=rtWeekend()?'Typical weekend':'Typical weekday';$('sBus').textContent=BUSV.length;busBoard();
+  $('sShips').textContent=ships.filter(s=>s.state==='work').length;$('sBox').textContent=count;$('sTrucks').textContent=trucks.length;$('sRoad').textContent=RTV.length;$('sRoadDay').textContent=rtWeekend()?'Typical weekend':'Typical weekday';$('sBus').textContent=BUSV.length;$('sCyc').textContent=CYC.V.length;$('sWait').textContent=BUSPAX.waiting;
   if(selected)showSel();
 }
 function drawTideChart(){
@@ -2743,11 +2847,11 @@ function drawTideChart(){
   svg.innerHTML='<line x1="4" x2="236" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="#9ab" stroke-opacity=".4" stroke-dasharray="3 3"/><path d="'+d+'" fill="none" stroke="#6fb8c8" stroke-width="1.6"/><line x1="'+nx.toFixed(1)+'" x2="'+nx.toFixed(1)+'" y1="2" y2="48" stroke="#e8c36a" stroke-opacity=".7"/><circle cx="'+nx.toFixed(1)+'" cy="'+ny.toFixed(1)+'" r="3" fill="#e8c36a"/>';
 }
 function showSel(){
-  const s=selected,el=$('sel');el.style.display='block';if(s.bus){el.innerHTML=busSel(s);return;}
+  const s=selected,el=$('sel');el.style.display='block';if(s.bus||s.isPT){PT.show(el,s);return;}
   if(s.ferry){const r=(a,b)=>'<div class="row"><span>'+a+'</span><b style="text-align:right">'+b+'</b></div>',d=s.d;el.innerHTML='<h2>'+d.name+'</h2>'+r('Type',d.type)+r('Operator',d.op)+r('Status',ferryStatus(s))+r('Length / beam',d.len+' / '+d.wid+' m')+r('Passengers','up to '+d.pax)+r('Top speed',d.kn+' knots')+'<div style="color:#778;margin-top:4px">'+(d.note?d.note+' ':'')+'Sailing times are published; which boat runs which sailing is assumed.</div>';return;}
   el.innerHTML='<h2>'+s.d.name+'</h2><div class="row"><span>Type</span><b>'+s.d.type+'</b></div><div class="row"><span>IMO</span><b>'+s.d.imo+'</b></div><div class="row"><span>Status</span><b style="text-align:right">'+shipStatus(s)+'</b></div><div class="row"><span>'+(s.d.dwt?'Last / next port':'Next voyage')+'</span><b style="text-align:right">'+(s.d.dwt?s.d.last+' / '+s.d.next:lwNext())+'</b></div>'+(s.d.dwt?'<div class="row"><span>Deadweight</span><b>'+s.d.dwt.toLocaleString()+' t</b></div>':'<div class="row"><span>Length / beam</span><b>'+s.d.len+' / '+s.d.wid+' m</b></div><div class="row"><span>Rig</span><b style="text-align:right">Barquentine, 3 masts, 16 sails</b></div>')+'<div class="row"><span>'+(s.d.dwt?'Agent':'Operator')+'</span><b style="text-align:right">'+s.d.agent+'</b></div><div style="color:#778;margin-top:4px">'+(s.d.dwt?'Sample vessel data; movement is simulated.':'Movements follow the voyage schedule published at sailleeuwin.com (sailing times assumed).')+'</div>';
 }
-function selectShip(s){selected=s;if(!s)$('sel').style.display='none';else showSel();}
+function selectShip(s){selected=s;if(PT.trk&&PT.trk!==s)PT.drop();if(!s)$('sel').style.display='none';else showSel();}
 function lwNext(){const L=leeuwinAt(vNow());const v=L.state==='voyage'?L.v:(L.nxt||SCHED.find(x=>x.b>vNow()));return v?v.n+', '+SRANGE(v):'No voyages published';}
 function lwNow(){const L=leeuwinAt(vNow());return L.state==='voyage'?'Out sailing: '+L.label:L.label+(L.state==='transit'?'':'');}
 function renderLw(){
@@ -2761,8 +2865,6 @@ function renderLw(){
 $('mvlist').innerHTML=VOY.map(v=>'<div class="mv" data-n="'+v.name+'"><b>'+v.name+'</b><span>'+v.type+' &middot; '+v.last+' &rarr; '+v.next+'</span></div>').join('');
 renderLw();setInterval(renderLw,5000);
 $('mvlist').addEventListener('click',e=>{const m=e.target.closest('.mv');if(!m)return;const s=ships.find(x=>x.d.name===m.dataset.n);if(s){selectShip(s);cam.x=s.x;cam.y=s.y;window.freoportCloseMenu&&freoportCloseMenu();}});
-$('busBoard').addEventListener('click',e=>{const m=e.target.closest('.mv');if(!m)return;const v=BUSV.find(b=>b.key===m.dataset.k),t=BUS.B.trips;window.freoportCloseMenu&&freoportCloseMenu();
-  if(v){selectShip(v);flyTo(v.px,v.py,window.R3D?4:2.2);}else{const st=BUS.B.stops[BUS.B.runs[t[m.dataset.k.split('|')[1]*4+1]][3][0]];flyTo(st[1],st[2],window.R3D?4:2.2);}});
 /* Rottnest ferry board: published departures and arrivals at the two Fremantle terminals */
 function renderFerries(){const t=ferryNow(),b=ferryBoard(t,5),day=ferryDay(serviceDay(t)),row=e=>'<div class="fr"><b>'+fhm(e.t)+'</b><i class="'+(e.op===REX?'rx':'sl')+'"></i><span>'+(e.op===REX?'Rottnest Express':'SeaLink')+'<small>'+(e.dep?'from ':'at ')+TERM[e.l]+'</small></span></div>',
     est=[REX,SLK].filter(o=>day.est[o]);
@@ -2836,16 +2938,16 @@ function endPtr(e){
 }
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 const LM=[['North Mole Lighthouse (red, 1906)',-1280,-845,1.7],['South Mole Lighthouse (green, 1903)',-972,-145,1.9],['Port Beach',1600,-680,1.8],['Leighton Beach',2330,-850,1.6],['Bathers Beach',-578,650,2.4],['WA Maritime Museum + HMAS Ovens',-500,252,1.8],['A Shed, Gage Roads Brewery',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],2],['B to E Sheds, Victoria Quay',-40,380,1.4],['E Shed Markets',-126,421,2],['Round House, Arthur Head',-443,528,2.4],['Fremantle Ports building',-275,408,2],['Passenger terminal, Victoria Quay',670,376,1.3],['North Quay container terminal',650,-190,.8],['North Quay Rail Terminal',800,-432,1.5],["O'Connor Landing, Rottnest ferries",-90,335,2.6],['Northport ferry terminal',-870,-560,2.4],['Rous Head',-560,-500,.8],['Challenger Harbour',-900,860,1.2],['Fremantle station and trains',250,512,1.6],['North Fremantle station',2459,-605,1.6],['Fremantle Town Hall',115,874,1.6],['Fremantle Markets',78,1111,1.5],['Whole port',420,40,0]];
-{const go=(x,y,z)=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(x,y,z);};let k=0;$('trGo').onclick=()=>{const q=pTrains();if(!q.length){go(290,505,2.2);return;}const c=q[k++%q.length].cars[0];go(c.x,c.y,2.4);};const st=(x,y,z,yaw,p)=>{window.freoportCloseMenu&&freoportCloseMenu();window.R3D?flyTo(x,y,z*(H>W?.6:1),yaw,p*rad):flyTo(x,y,2.6);};$('trFre').onclick=()=>st(262,516,22,-.61,14);$('trNF').onclick=()=>st(2445,-598,28,3.32,20);
+{const go=(x,y,z)=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(x,y,z);};const st=(x,y,z,yaw,p)=>{window.freoportCloseMenu&&freoportCloseMenu();window.R3D?flyTo(x,y,z*(H>W?.6:1),yaw,p*rad):flyTo(x,y,2.6);};$('trFre').onclick=()=>st(262,516,22,-.61,14);$('trNF').onclick=()=>st(2445,-598,28,3.32,20);
  $('frGo').onclick=()=>{const c=frNow&&frNow.cars[0];c?go(c.x,c.y,2.2):go(800,-430,1.5);};
  // set the clock to just before the next daytime train reaches the river bridge, and look there
  $('frSee').onclick=()=>{const n=FREIGHT.next(trMs,6).arr.find(q=>{const h=(q.v.A/3600)%24;return h>5.5;})||FREIGHT.next(trMs,1).arr[0];setTime((n.v.A-FREIGHT.IN.total+FREIGHT.fitsIn.a+14)/3600%24);go(1575,374,1.5);};}
 LM.forEach(l=>{const d=document.createElement('div');d.className='mv';d.innerHTML='<b>'+l[0]+'</b>';d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();if(l[3]===0){fit();return;}flyTo(l[1],l[2],l[3]);};$('lmlist').appendChild(d);});
 updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInterval(fetchSea,900000);
-stats();requestAnimationFrame(frame);
+PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=42" onerror="LOAD.fail()"></script>
+<script type="module" src="/3d/r3d.js?v=57" onerror="LOAD.fail()"></script>
 <script src="/sound.js?v=4"></script>
 <script>
 (function(){
@@ -2876,9 +2978,6 @@ stats();requestAnimationFrame(frame);
   fetch(B+(seen?'get/':'hit/')+K).then(function(r){return r.json()}).then(function(d){
     if(typeof d.value!=='number')return;
     try{sessionStorage.setItem('fpHit','1')}catch(e){}
-    document.getElementById('hitsN').textContent=d.value.toLocaleString('en-AU');
-    document.getElementById('hitsL').textContent=d.value===1?'visit':'visits';
-    document.getElementById('hits').hidden=false;
     window.fpVisits=d.value;dispatchEvent(new Event('fpvisits')); // the home page block, 3d/visits.js
   }).catch(function(){});
 })();
