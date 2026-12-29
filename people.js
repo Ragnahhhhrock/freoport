@@ -146,6 +146,6 @@ const PEOPLE=(function(){
     const n=Math.max(1,Math.ceil(dt/.2)),h=dt/n;for(let i=L.length-1;i>=0;i--){let end=false;for(let k=0;k<n&&!end;k++)end=walk(L[i],h);if(end)drop(i);}
     for(const l of LK)if(l.held&&!l.n&&T-l.open>.5)release(l);
     matchStep(dt,ms,jump);S.total=heads;}
-  return{FIX,KIT,PH,S,L,M,LK,O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
+  return{FIX,KIT,PH,S,L,M,LK,O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
 })();
 if(typeof module!=='undefined')module.exports=PEOPLE;

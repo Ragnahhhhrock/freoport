@@ -1,7 +1,7 @@
 ---
 title: Camera views now sit in four menus, with Fremantle's landmarks added
 date: 2026-12-29
-time: 18:32
+time: 18:42
 type: feature
 category: Interface
 image: /blog/img/view-menus/town.jpg

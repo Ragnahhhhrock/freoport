@@ -11,10 +11,11 @@ import {makeHarbourRail} from './harbourrail.js?v=1';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=1';
-import {makeDirector} from './director.js?v=18';
+import {makeDirector} from './director.js?v=19';
+import {makeBusStops} from './busstops.js?v=1';
 import {makeWildlife} from './wildlife.js?v=2';
 import {makeOcean} from './ocean.js?v=3';
-import {makePeople} from './people.js?v=5';
+import {makePeople} from './people.js?v=6';
 import {makeFerryFolk} from './ferryfolk.js?v=1';
 import {makeBeachCars,inBeachLots} from './beachcars.js?v=1';
 import {makeTruckPark,inTruckArea} from './truckstop.js?v=1';
@@ -123,7 +124,7 @@ async function boot(){
       if(s.box)s.box.forEach((_,j)=>box(100+n,s.x+c*s.reach,yb+s.h,s.y+q*s.reach,s.a+Math.PI/2,0,s.box,j));if(s.busy)dyn(s.x-c*3,yb+4.3,s.y-q*3,3.4,'amber',(Math.sin(performance.now()/110+n)>0?1:.25));});
     fbox.instanceMatrix.needsUpdate=true;if(sty){fbox.instanceColor.needsUpdate=true;fbox.geometry.attributes.aRow.needsUpdate=true;}}
   const fst=[];
-  const signage=makeRoadSigns({THREE,K,scene,GY});
+  const signage=makeRoadSigns({THREE,K,scene,GY}),halts=makeBusStops({THREE,K,scene,GY,pool});
   const live=new Map(),tugM=tugs.map((t,i)=>{const g=ves.tug(i);scene.add(g);return g;}),pilotM=ves.pilot();scene.add(pilotM);
   const lines=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(tugs.length*6),3)),new THREE.LineBasicMaterial({color:'#d8cfa8'}));lines.frustumCulled=false;scene.add(lines);
   const air=makeAircraft(ctxS),wcr=makeWatercraft(ctxS),wild=makeWildlife({...ctxS,lift:ocean?(x,y)=>ocean.on?ocean.at(x,y):0:null});
@@ -196,8 +197,8 @@ async function boot(){
   function drawBuses(night,far){sn=0;
     for(const v of BUSV){const c=Math.cos(v.ang),n=Math.sin(v.ang),r=v.trip.h[0],near=Math.hypot(v.px-camera.position.x,v.py-camera.position.z,camera.position.y)<420;let hx,hy,hz,tx,ty,tz;
       const unit=(p,x,y,a,f,b,st=0)=>{const ca=Math.cos(a),sa=Math.sin(a),zf=hAt(x+ca*f,y+sa*f,a),zb=hAt(x+ca*b,y+sa*b,a),pt=Math.atan2(zf-zb,f-b),z=GY+.22+zb-b*(zf-zb)/(f-b);p.put(x,z,y,a,null,1,1,1,pt,st);return z;};
-      if(v.ty==='art'){let z=unit(pBR,v.jx,v.jy,v.ang2,-.4,-4.5);if(near){putSign(sR,signMat(r),-7.2,2.55,0);}tx=v.jx-Math.cos(v.ang2)*8;ty=v.jy-Math.sin(v.ang2)*8;tz=z;z=unit(pBF,v.jx,v.jy,v.ang,8.9,2.4,steerOf(v,v.jx,v.jy,v.ang,6.4));if(near){putSign(sF,signMat(r,v.trip.h[1]),10.62,2.6,0,.19);putSign(sS,signMat(r),8.3,2.4,-1.29);}hx=v.jx+c*12;hy=v.jy+n*12;hz=z;}
-      else{const g=v.ty==='gas',z=unit(g?pB2:pB1,v.px,v.py,v.ang,3.8,-3.1,steerOf(v,v.px,v.py,v.ang,g?6.8:7.1));if(near){putSign(sF,signMat(r,v.trip.h[1]),g?6.14:6.12,2.6,0,g?.06:.19);putSign(sR,signMat(r),g?-6.3:-6.35,2.55,0);putSign(sS,signMat(r),3.9,2.4,-1.29);}hx=v.px+c*7;hy=v.py+n*7;tx=v.px-c*7;ty=v.py-n*7;hz=tz=z;}
+      if(v.ty==='art'){let z=unit(pBR,v.jx,v.jy,v.ang2,-.4,-4.5);if(near){putSign(sR,signMat(r),-7.2,2.55,0);}tx=v.jx-Math.cos(v.ang2)*8;ty=v.jy-Math.sin(v.ang2)*8;tz=z;z=unit(pBF,v.jx,v.jy,v.ang,8.9,2.4,steerOf(v,v.jx,v.jy,v.ang,6.4));if(near){putSign(sF,signMat(r,v.trip.h[1]),10.62,2.6,0,.19);putSign(sS,signMat(r),8.3,2.4,-1.29);}halts.open(v,z);hx=v.jx+c*12;hy=v.jy+n*12;hz=z;}
+      else{const g=v.ty==='gas',z=unit(g?pB2:pB1,v.px,v.py,v.ang,3.8,-3.1,steerOf(v,v.px,v.py,v.ang,g?6.8:7.1));if(near){putSign(sF,signMat(r,v.trip.h[1]),g?6.14:6.12,2.6,0,g?.06:.19);putSign(sR,signMat(r),g?-6.3:-6.35,2.55,0);putSign(sS,signMat(r),3.9,2.4,-1.29);}halts.open(v,z);hx=v.px+c*7;hy=v.py+n*7;tx=v.px-c*7;ty=v.py-n*7;hz=tz=z;}
       if(night&&Math.abs(v.px-cam.x)<far&&Math.abs(v.py-cam.y)<far){dyn(hx,hz+1.1,hy,3.4,'white',.8);dyn(tx,tz+1.3,ty,2,'red',.65);dyn(v.px,hz+2.4,v.py,5,'warm',.35);}}
     for(let i=sn;i<signs.length;i++)signs[i].visible=false;}
   /* ---------- tractor and trailers, each at its own angle and pitch, with their containers ---------- */
@@ -216,7 +217,7 @@ async function boot(){
 
   function sync(t,dt){
     simT=t;if(ocean){ocean.set(seaNow());ocean.frame(Math.min(dt,.1),camera,env,dir,seaMat.color);atAnchor.forEach(([o,s])=>afloat(o,s.x,s.y,s.a,s.len,s.wid,0));}
-    ln=0;gn=0;[...tk,pSign,pB1,pB2,pBF,pBR,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].forEach(p=>p.begin());
+    ln=0;gn=0;[...tk,pSign,halts.door,pB1,pB2,pBF,pBR,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].forEach(p=>p.begin());
     const heave=(x,y,k)=>seaHeave(x,y,t,k,true);
     ships.forEach(s=>{let g=live.get(s);if(!g){g=ves.ship(s);live.set(s,g);scene.add(g.root);}
       const z=s.y;const a=s.a||0;g.root.position.set(s.x,s.hv=heave(s.x,s.y,.8),z);g.root.rotation.y=-a;if(ocean){afloat(g.root,s.x,s.y,a,s.len,s.wid,.8);s.hv=g.root.position.y;}g.update(s,t);
@@ -235,7 +236,7 @@ async function boot(){
     RTV.forEach(q=>{if(q.px===undefined)return;if(q.t==='semi')return drawSemi(q,night&&Math.abs(q.px-cx)<far&&Math.abs(q.py-cy)<far);const v=roadPos(q);if(!v)return;const y=GY+v.z+.24,a=q.ang,c=Math.cos(a),n=Math.sin(a);
       TK[q.m].put(v.x,y,v.y,a,q.col,1,1,1,0,steerOf(q,q.px,q.py,a,WB[q.m]||3));
       if(night&&Math.abs(v.x-cx)<far&&Math.abs(v.y-cy)<far){const h=(q.L||5)*.36;dyn(v.x+c*h,y+.7,v.y+n*h,3.2,'white',.75);dyn(v.x-c*h,y+.8,v.y-n*h,1.7,'red',.6);}});
-    drawBuses(night,far);signage.update(night,dyn);
+    drawBuses(night,far);signage.update(night,dyn);if(night)halts.lights(dyn);
     drawFreight(dt);
     pTrains().forEach(q=>{const n=q.cars.length;q.cars.forEach(c=>{const[b,flip]=rly.shape(q.f[0],c.i,c.n),a=flip?c.a+Math.PI:c.a,y=rly.RY+c.h,tr=u=>TRAINS.at(q.R,u),bf=bogie(tr,c.s+8.5,c.a),br=bogie(tr,c.s-8.5,c.a);for(const p of pRail[b])p.put(c.x,y,c.y,a,null,1,1,1,flip?-c.p:c.p,flip?br:bf,flip?bf:br);
       const lead=q.dir==='out'?0:c.n-1,tail=q.dir==='out'?c.n-1:0,ex=c.i===0?1:-1;if(c.i===lead||c.i===tail){const h=c.i===lead,A=c.a+(ex<0?Math.PI:0),cs=Math.cos(A),sn=Math.sin(A);for(const s of[-1,1])dyn(c.x+cs*12.05-sn*s*.95,y+1.35,c.y+sn*12.05+cs*s*.95,h?3.4:1.8,h?'white':'red',h?.9:.7);}});});
@@ -244,7 +245,7 @@ async function boot(){
     folk.draw(camera);ppl.draw(dt,camera,Math.hypot(camera.position.x+20,camera.position.y,camera.position.z-960));bch.draw(camera,ocean&&ocean.on?ocean.at:null);
     boats.forEach(b=>{const a=b.a,q=ocean&&ocean.on?ocean.ride(b.x,b.y,a,b.len,b.len*.32):null,hv=b.hv=q?q.y:heave(b.x,b.y,1);if(b.pilot){pilotM.position.set(b.x,hv,b.y);pilotM.rotation.y=-a;if(ocean)afloat(pilotM,b.x,b.y,a,b.len,b.len*.32,1);if(director.aboard!==b)dyn(b.x-3.7*Math.cos(a),8.2,b.y-3.7*Math.sin(a),4,'white',.7);return;}pBoat.put(b.x,hv,b.y,a,'#ffffff',b.len/13,b.len/13,b.len/13,q?q.p:0);dyn(b.x,5,b.y,4,'white',.7);});
     {const L=[];for(const p of[pLoc,pWag]){const a=p.m.instanceMatrix.array;for(let i=0;i<p.n;i++)if(a[i*16+12]<-250)L.push([a[i*16+12],a[i*16+14]]);}hrl.people(dt,camera,L);} // the container train, where it runs past Fishing Boat Harbour
-    [...tk,pSign,pB1,pB2,pBF,pBR,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].forEach(p=>p.end());
+    [...tk,pSign,halts.door,pB1,pB2,pBF,pBR,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].forEach(p=>p.end());
     loose.count=ln;loose.instanceMatrix.needsUpdate=true;loose.instanceColor.needsUpdate=true;loose.geometry.attributes.aRow.needsUpdate=true;
     if(env.lights>.04)gg.attributes.position.needsUpdate=gg.attributes.gcol.needsUpdate=gg.attributes.sz.needsUpdate=true;gg.setDrawRange(0,stat.length+gn);
     S.update(t,env);if(beach.update(t))shadowDirty=true;if(tma.update(t))shadowDirty=true;if((frameNo&15)===0)syncYard();
@@ -263,7 +264,7 @@ async function boot(){
   // height of everything fixed, on a 4 m grid, read back from one drawing of the port seen from straight above (in half metres)
   function heights(){const x0=-1900,y0=-1500,c=4,nx=1200,ny=820,rt=new THREE.WebGLRenderTarget(nx,ny),o=new THREE.OrthographicCamera(-nx*c/2,nx*c/2,ny*c/2,-ny*c/2,1,900),px=new Uint8Array(nx*ny*4),h=new Float32Array(nx*ny);
     o.position.set(x0+nx*c/2,500,y0+ny*c/2);o.up.set(0,0,-1);o.lookAt(o.position.x,0,o.position.z);o.updateMatrixWorld();
-    const hide=[fbox,...(ocean?[ocean.mesh]:[]),...ppl.meshes,...folk.meshes,...hrl.meshes,...beach.meshes,...tma.meshes,...bch.meshes,air.root,wcr.root,wild.root,sky,glows,rainM,lines,loose,...[...tk,pSign,pB1,pB2,pBF,pBR,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].map(p=>p.m),...signs,...tugM,pilotM,...ferM.map(g=>g.root),...[...live.values()].map(g=>g.root)].map(m=>[m,m.visible]);hide.forEach(q=>q[0].visible=false);
+    const hide=[fbox,...(ocean?[ocean.mesh]:[]),...ppl.meshes,...folk.meshes,...hrl.meshes,...beach.meshes,...tma.meshes,...bch.meshes,air.root,wcr.root,wild.root,sky,glows,rainM,lines,loose,...[...tk,pSign,halts.door,pB1,pB2,pBF,pBR,pStr,pUte,pLoc,pWag,pStk,pBom,pSpr,pBoat,...rails].map(p=>p.m),...signs,...tugM,pilotM,...ferM.map(g=>g.root),...[...live.values()].map(g=>g.root)].map(m=>[m,m.visible]);hide.forEach(q=>q[0].visible=false);
     const m=new THREE.ShaderMaterial({side:THREE.DoubleSide,vertexShader:'varying float h;void main(){vec4 p=vec4(position,1.);\n#ifdef USE_INSTANCING\np=instanceMatrix*p;\n#endif\np=modelMatrix*p;h=p.y;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'varying float h;void main(){gl_FragColor=vec4(clamp(h/127.5,0.,1.),0.,0.,1.);}'});
     const f=scene.fog,cc=R.getClearColor(new THREE.Color()),ca=R.getClearAlpha();scene.overrideMaterial=m;scene.fog=null;R.setClearColor(0,1);R.setRenderTarget(rt);R.clear();R.render(scene,o);R.readRenderTargetPixels(rt,0,0,nx,ny,px);
     R.setRenderTarget(null);R.setClearColor(cc,ca);scene.overrideMaterial=null;scene.fog=f;hide.forEach(q=>q[0].visible=q[1]);rt.dispose();m.dispose();shadowDirty=true;
