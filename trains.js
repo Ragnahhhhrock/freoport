@@ -79,6 +79,6 @@ const TRAINS=(function(){
   const hm=t=>String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
   function next(ms,n=3){const o={arr:[],dep:[]},d0=dayOf(ms);for(const d of[d0-1,d0,d0+1]){const t=(ms+PT-d*DAY)/6e4,k=TT[kind(d)];for(const w of['arr','dep'])for(const m of k[w])if(m>=t&&o[w].length<n)o[w].push({t:hm(m),in:Math.ceil(m-t)});}return o;}
   const label={week:'Monday to Friday',fri:'Friday',sat:'Saturday',sun:'Sunday and public holiday'};
-  return{TT,day,kind,trains,next,crossing,ramps,down,up,at,near,pose,roadGap,hm,XC,NF,uNF,uS,uN,uX,uT,dayName:ms=>label[kind(dayOf(ms))],dayOf,PT,DAY,info:{sP,nfD,nfU,KP}};
+  return{TT,day,kind,place,trains,next,crossing,ramps,down,up,at,near,pose,roadGap,hm,XC,NF,uNF,uS,uN,uX,uT,dayName:ms=>label[kind(dayOf(ms))],dayOf,PT,DAY,info:{sP,nfD,nfU,KP}};
 })();
 if(typeof module!=='undefined')module.exports=TRAINS;

@@ -1,6 +1,7 @@
 ---
 title: Port vehicles no longer appear and disappear
 date: 2026-12-29
+time: 17:55
 type: fix
 category: Port Operations
 summary: Straddle carriers and yard trucks are now a permanent fleet with their own parking bays, and container trucks drive in and out of the port instead of vanishing at the gate.
