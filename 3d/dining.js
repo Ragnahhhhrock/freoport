@@ -38,6 +38,7 @@ const BUSY={lc:[[11,0],[11.4,.4],[12.2,.94],[13.6,.97],[15,.75],[16.5,.72],[18,.
   cic:[[9.6,0],[10.5,.25],[11.9,.94],[13.6,.97],[15,.6],[16.5,.55],[18,.92],[19.3,.85],[20.1,.3],[20.6,0]],
   strip:[[6,0],[7,.3],[8.5,.72],[10,.8],[12.3,.95],[14,.88],[15.5,.68],[17.5,.72],[19,.93],[21,.7],[22.5,.35],[24,0]]};
 
+import {lift} from './terrain.js?v=1';
 export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
   const V=PEOPLE,Y=GY+.17,{inst,vc,M}=K,h=(...a)=>{let s=2166136261;for(const v of a){s=Math.imul(s^(v|0),16777619);s^=s>>>13;}s=Math.imul(s^s>>>15,2246822519);s^=s>>>13;return(s>>>0)/4294967296;};
   /* ---------- furniture ---------- */
@@ -85,7 +86,7 @@ export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
   {let k=new K.Kit();k.cyl(0,0,0,.17,.02,'#b98a55',.17,12).cyl(0,.02,0,.15,.02,'#e0a94e',.15,12);for(const[x,z]of[[.05,.04],[-.07,.02],[.01,-.08]])k.cyl(x,.03,z,.03,.02,'#b5392a',.03,6);k.cyl(.05,0,.2,.035,.13,'#e0a63a',.042,8).cyl(.05,.13,.2,.042,.03,'#fbf6e6',.042,8);B.lc=kit(k,CAP);
    k=new K.Kit();k.box(0,0,0,.24,.05,.32,'#f4f1e8').box(0,.05,.04,.19,.05,.2,'#e6b34a').box(0,.06,-.09,.15,.05,.09,'#c98a3c').cyl(.03,0,.24,.032,.14,'#d8463a',.036,8);B.cic=kit(k,CAP);
    k=new K.Kit();k.cyl(0,0,0,.1,.015,'#f5f3ee',.1,12).cyl(0,.015,0,.04,.065,'#ffffff',.05,8).cyl(0,.076,0,.042,.006,'#7a4a2a',.042,8).cyl(-.02,0,.19,.09,.015,'#f5f3ee',.09,10).box(-.02,.015,.19,.09,.05,.07,'#a8683c');B.strip=kit(k,CAP);}
-  const O=new THREE.Object3D(),serve=(b,x,z,a)=>{if(b.n>=CAP)return;O.position.set(x,Y+.745,z);O.rotation.set(0,-a,0);O.updateMatrix();b.m.setMatrixAt(b.n++,O.matrix);};
+  const O=new THREE.Object3D(),serve=(b,x,z,a)=>{if(b.n>=CAP)return;O.position.set(x,Y+.745+lift(x,z),z);O.rotation.set(0,-a,0);O.updateMatrix();b.m.setMatrixAt(b.n++,O.matrix);};
   const show=(p,x,z,a,k,ph,sw,sit)=>{if(n>=CAP)return;if(on[n]!==p){on[n]=p;C.look(n,p);ch=true;}const q=SPACE.want(p.id,x,z,a,p.k,0,.5);if(!q.on)C.pose(n++,x,Y,z,a,0,0,0,0);else{const down=sit&&q.lag<.15;C.pose(n++,q.x,Y,q.y,q.a,p.k*k*q.s,down?ph:q.ph,down?sw:Math.max(.05,Math.min(.85,q.mv*.36)),down?1:0);}};
   const ease=v=>{v=Math.max(0,Math.min(1,v));return v*(2-v);};
   // someone on a route, d metres along it; lane keeps them to the left, so people coming and going pass each other
@@ -98,7 +99,7 @@ export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
     v.sp=sp;v.a0=hh(6)*40;v.l0=P-Q/sp-N-6-hh(7)*50;visits.set(key,v);return v;}
   // what is underfoot round the harbour as drawn here: decks over the water can be walked on, and these buildings stand in for the plain footprints
   {const box=p=>[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1])),p],inP=(x,y,[a,b,c,d,p])=>{if(x<a||x>c||y<b||y>d)return false;let q=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>y)!==(p[j][1]>y)&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])q=!q;return q;},S=SOLID.map(box),D=DECKS.map(box);
-   SPACE.ways=(x,y,b)=>x>-499||x<-700||y<780||y>1100?b:(D.some(p=>inP(x,y,p))?b&~2:b)|(S.some(p=>inP(x,y,p))?1:0);}
+   const near=(x,y)=>x<-499&&x>-700&&y>780&&y<1100;SPACE.ways={near,deck:(x,y)=>D.some(p=>inP(x,y,p)),wall:(x,y)=>S.some(p=>inP(x,y,p))};}
   let near=true,seated=0,walking=0;
   function draw(ms,cam){const vis=[[-540,900],[-24,985]].some(q=>Math.hypot(cam.position.x-q[0],cam.position.y,cam.position.z-q[1])<900);if(vis!==near){near=vis;C.m.visible=vis;for(const k in B)B[k].m.visible=vis;}if(!vis)return;
     const sec=ms/1e3;wet=typeof env==='undefined'?0:Math.min(1,env.rain);n=0;ch=false;seated=walking=0;for(const k in B)B[k].n=0;

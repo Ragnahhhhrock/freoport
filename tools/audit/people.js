@@ -20,7 +20,7 @@ for(const P of PLACES){if(only&&!P[0].includes(only))continue;const p=await b.ne
    const pairs=(L,f)=>{const g=new Map();L.forEach((o,i)=>{const k=Math.floor(o[0])*1e5+Math.floor(o[1]);(g.get(k)||g.set(k,[]).get(k)).push(i);});L.forEach((o,i)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const c=g.get((Math.floor(o[0])+a)*1e5+Math.floor(o[1])+b);if(c)for(const j of c)if(j>i&&Math.abs(L[j][2]-o[2])<1.5){const v=o[3]+L[j][3]-Math.hypot(L[j][0]-o[0],L[j][1]-o[1]);if(v>.005)f(o,L[j],v);}}});};
    pairs(L,(a,b,v)=>{T.hits++;T.widest=Math.max(T.widest,+v.toFixed(2));const k=a[4]+'|'+b[4];T.at[k]=(T.at[k]||0)+1;T.where=[a[0].toFixed(1),a[1].toFixed(1),+s.toFixed(1)];});T.checked++;
    const A=SPACE.list.filter(q=>q.on);for(const l of new Set(A.map(q=>q.l)))pairs(A.filter(q=>q.l===l).map(q=>[q.tx,q.ty,q.z,q.r,0]),()=>T.raw++);
-   for(const q of A)if(!q.l&&q.off<9&&q.lag>.05){const u=(x,y)=>SPACE.under(x,y),b=u(q.x,q.y)&3;if(b&&![-1,-.5,0,.5,1].some(i=>[-1,-.5,0,.5,1].some(j=>u(q.px+i,q.py+j)&b||u(q.tx+i,q.ty+j)&b))){T.stray++;T.off=[q.x.toFixed(1),q.y.toFixed(1),b];}}}
+   for(const q of A)if(!q.l&&q.off<9&&q.lag>.05){const u=(x,y)=>SPACE.under(x,y)&3,b=u(q.x,q.y);if(b&&![-1,-.5,0,.5,1].some(i=>[-1,-.5,0,.5,1].some(j=>u(q.px+i,q.py+j)&b||u(q.tx+i,q.ty+j)&b))){T.stray++;T.off=[q.x.toFixed(1),q.y.toFixed(1),b];}}}
   const A=SPACE.list;T.lost=SPACE.lost;T.hidden=A.filter(q=>!q.on).length;T.agents=A.length;
   T.lag=['>.3','>1','>3'].map((k,i)=>A.filter(q=>q.on&&q.lag>[.3,1,3][i]).length);T.ms=+(ms/calls).toFixed(2);T.moving=A.filter(q=>q.mv>.2).length;return T;},{P,secs});
  console.log(P[0].padEnd(24),JSON.stringify(r));if(r.hits||r.stray)bad++;await p.close();}

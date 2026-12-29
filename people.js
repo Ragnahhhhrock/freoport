@@ -89,6 +89,7 @@ const PEOPLE=(function(){
     if(g.L){const l=g.L,p=l.p[l.i],q=l.p[l.i+1],d=Math.hypot(q[0]-p[0],q[1]-p[1]);
       if(l.i===1&&!l.on){if(l.l.road&&!ask(l.l)){l.wait+=dt;g.mv=0;if(l.wait>28){l.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.dir=-g.dir;g.o=.5;g.to=lane(g);place(g,0);}return false;}l.on=true;l.l.n++;if(l.l.road)l.l.q-=g.mem.length;}
       if(l.l.road&&l.i===1)v=1.55;l.u+=v*dt;g.mv=v;
+      if(l.u>=d&&l.i===1&&lag>.3&&(l.late=(l.late||0)+dt)<15){l.u=d;g.mv=0;place(g,dt);return false;} // the traffic waits until everyone is over
       if(l.u>=d){if(l.i===0){l.i=1;l.u=0;}else{l.l.n--;g.L=null;g.w=l.w;g.s=l.s;g.dir=g.s<1?1:g.s>W[g.w].n-2?-1:Math.random()<.5?1:-1;g.o=.5;g.to=lane(g);g.seen=l.s;}}
       place(g,dt);return false;}
     const w=W[g.w],k0=Math.round(g.s);g.s+=g.dir*v*dt/3;g.mv=v;g.o+=(g.to-g.o)*Math.min(1,dt*.5);const k=Math.round(g.s);
@@ -154,7 +155,7 @@ const PEOPLE=(function(){
     const n=Math.max(1,Math.ceil(dt/.2)),h=dt/n;for(let i=L.length-1;i>=0;i--){let end=false;for(let k=0;k<n&&!end;k++)end=walk(L[i],h);if(end)drop(i);}
     for(const l of LK)if(l.held&&!l.n&&T-l.open>.5)release(l);
     matchStep(dt,ms,jump);S.total=heads;
-    for(const g of L)for(let i=0;i<g.mem.length;i++){const p=g.mem[i],q=member(g,i);p.q=SPACE.want(p,q[0],q[1],q[2],p.k,0,1.5);}
+    for(const g of L)for(let i=0;i<g.mem.length;i++){const p=g.mem[i],q=member(g,i);p.q=SPACE.want(p,q[0],q[1],q[2],p.k,0,g.L&&g.L.l.road?.5:1.5);}
     for(const p of M.pl)p.q=p.off?null:SPACE.want(p,p.x,p.y,p.a,p.k,0,99,null,9);}
   return{FIX,KIT,PH,S,L,M,LK,O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
 })();

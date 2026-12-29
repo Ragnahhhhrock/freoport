@@ -84,18 +84,6 @@ for g in (land.geoms if hasattr(land,'geoms') else [land]):
             if not solid.contains(Point(x,y)):rk.append([round(x,1),round(y,1),round(z+random.uniform(-.3,.3),1),round(random.uniform(1.1,2.1),1)])
 out.append(dict(k='rocks',v=rk));print('rocks',len(rk))
 rd=lambda a:[round(v,1) for v in a]
-# container depots on Rous Head and behind the terminals, as the harbourcam shows: stacks on the paved port land, clear of buildings, roads, rail and the simulated yard
-yard=unary_union([box(b[0],b[1],b[0]+b[2],b[1]+b[3]) for b in d['blocks']]).buffer(9)
-free=ind.buffer(-7).difference(unary_union([p for p,b in blds]).buffer(7)).difference(roads.buffer(5)).difference(ballast.buffer(5)).difference(yard).difference(box(-60,-125,1400,-60)).difference(lot.buffer(3)).difference(park.buffer(3)).intersection(box(-1000,-900,1400,-80))
-dep=[]
-x=-1000
-while x<1400:
-    y=-900
-    while y<-80:
-        w,h=(26,18) if (int(x/34)+int(y/27))%3 else (39,18)
-        if random.random()<.62 and free.contains(box(x,y,x+w,y+h)):dep.append([x,y,w//13,random.randint(1,4)])
-        y+=27
-    x+=44
 # rows of vehicles in the Victoria Quay import yards
 yards=lot.buffer(-2).intersection(unary_union([box(1030,360,1420,560),box(530,396,800,560)])).difference(unary_union([p for p,b in blds]).buffer(3)).difference(roads.buffer(1.5)).difference(ballast.buffer(2))
 nc=[];y=360
@@ -105,7 +93,6 @@ while y<560:
         if i%26<23 and random.random()<.86 and yards.contains(box(x-1,y-2.4,x+1,y+2.4)):nc.append([round(x,1),round(y,1)])
     y+=5.6 if int(y*10)%3 else 9
 out.append(dict(k='newcars',v=nc));print('newcars',len(nc))
-out.append(dict(k='depot',v=dep));print('depots',len(dep))
 out.append(dict(k='trees',v=[rd(x) for x in d['trees']]));out.append(dict(k='pines',v=[[round(t['x'],1),round(t['y'],1),t['h'],t['r'],1 if t.get('leaf') else 0] for t in cap['trees']]))
 for k in('poles','tanks'):out.append(dict(k=k,v=[rd(x) for x in d[k]]))
 out.append(dict(k='fish',v=[[round(z,2) for z in x] for x in d['fish']]));out.append(dict(k='WH',**cap['WH']))

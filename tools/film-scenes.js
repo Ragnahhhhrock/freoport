@@ -3,6 +3,7 @@
    In the page: until(test) runs the port on until something turns up. follow(at, metres to fill the picture, [yaw from, to], [pitch from, to], secs, skip, behind) holds a camera on a moving thing; with behind, yaw is measured from straight behind it. */
 const SAT='2026-12-26T12:00:00+08:00';
 module.exports={
+  portlights:{slug:'port-lights',file:'lights-coming-on',hour:18.9,pre:20,secs:9,still:.9,crf:25,setup:()=>{show(follow(()=>({x:860,y:-330,h:8,a:0}),360,[-36,-6],[19,16],9));},each:u=>{setTime(18.9+Math.min(1,u*1.15)*1.7);}},
   crane:{settle:75,slug:'crane-operator-view',file:'lift',hour:11,pre:20,secs:9,setup:()=>{DIRECTOR.hold('crane');}},
   whale:{slug:'wildlife',file:'whale-breach',hour:10,pre:20,secs:6,still:.5,setup:()=>{const w=WILD.callWhale(0);until(()=>WILD.whale.t>48);show(follow(()=>({x:w.x,y:w.y,h:1.5,a:w.a}),21,[65,80],[8,7],6,0,true));}},
   dolphins:{slug:'wildlife',file:'dolphins-surfacing',hour:10,pre:20,secs:9,setup:()=>{const p=WILD.PODS[0];until(()=>WILD.animals.find(d=>d.pod===p&&d.leap&&d.up));FILM.skip(3);show(follow(()=>{const L=WILD.animals.filter(d=>d.pod===p),n=L.length;return{x:L.reduce((a,d)=>a+d.x,0)/n,y:L.reduce((a,d)=>a+d.y,0)/n,h:-1,a:L[0].a}},10,[60,80],[14,12],9,0,true));}},
@@ -21,4 +22,7 @@ module.exports={
   daynight:{settle:75,slug:'day-to-night-slider',file:'day-to-night',hour:16.5,pre:20,secs:10,still:.72,setup:()=>{DIRECTOR.hold('harbour');},each:u=>{manualHour=16.5+4.5*u;}},
   train:{slug:'fremantle-line-trains',file:'crossing-the-river',hour:10,pre:5,secs:9,setup:()=>{const q=until(()=>pTrains().find(q=>!q.stop&&q.cars.length>1&&q.dir==='in'&&q.cars[0].x>1600&&q.cars[0].x<1720)),dep=q.m.dep,arr=q.m.arr;let l=q.cars[1];show(follow(()=>{const n=pTrains().find(v=>v.dir==='in'&&v.m.dep===dep&&v.m.arr===arr);if(n)l=n.cars[1];return{x:l.x,y:l.y,h:l.h+2.5,a:l.a}},48,[-76,-88],[10,9],9));}},
   space:{slug:'personal-space',file:'stepping-aside',day:SAT,hour:12.7,pre:60,secs:10,setup:()=>{const q={x:-31,y:981,h:.8};until(()=>PEOPLE.L.reduce((a,g)=>a+(Math.hypot(g.x+31,g.y-981)<9?g.mem.length:0),0)>13);show(follow(()=>q,11,[-20,-14],[38,36],10));}},
+  trucklift:{slug:'boxes-obey-gravity',file:'truck-lift',hour:10,pre:60,secs:10,still:.42,setup:()=>{const m=until(()=>movers.find(m=>!m.c&&m.over&&!m.box&&m.over.loaded&&m.ops&&m.h>5));const x=m.x,y=m.y;show(follow(()=>({x,y,h:4,a:0}),17,[52,62],[17,15],10));return[x,y];}},
+  stacklift:{slug:'boxes-obey-gravity',file:'stacking',hour:10,pre:60,secs:10,still:.35,setup:()=>{const m=until(()=>movers.find(m=>m.box&&m.then&&m.yard&&m.end-m.s<14&&m.end-m.s>5&&m.Y[m.Y.length-1]>QN-75&&!movers.some(k=>k!==m&&Math.hypot(k.x-m.x,k.y-m.y)<55)));const x=m.X[m.X.length-1],y=m.Y[m.Y.length-1];show(follow(()=>({x,y,h:4.5,a:0}),19,[28,40],[24,21],10));return[x,y];}},
+  wharflift:{slug:'boxes-obey-gravity',file:'under-the-crane',hour:10,pre:40,secs:9,still:.4,setup:()=>{const c=until(()=>cranes.find(c=>c.mode==='unload'&&c.box&&c.q%1>.56&&c.q%1<.6));const x=c.cx;show(follow(()=>({x:x+2,y:PADY,h:8,a:0}),30,[128,140],[20,17],9));return[x];}},
 };

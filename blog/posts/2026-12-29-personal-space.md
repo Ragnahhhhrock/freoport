@@ -16,13 +16,13 @@ People in the port used to walk straight through one another, which showed most 
 
 - Each person looks ahead a little under two seconds. If they are about to bump into somebody, they step aside, slow down or wait.
 - They tend to pass on the left.
-- Nobody steps aside into a wall, a road, the water or a café table unless their own path already goes there.
+- Nobody steps aside into a wall, a road, the water, a tree or a café table unless their own path already goes there.
 - If the footpath ahead is packed, people turn back instead of pushing in.
 - People are only moved when the new spot is clear, so two bodies cannot overlap.
 
 ## Where it applies
 
-Shoppers, diners and waiters, bus and train passengers, ferry and cruise passengers, ship crews, people on the moles and at the railway crossings, and the footballers and crowd at Fremantle Oval.
+Shoppers, diners and waiters, bus and train passengers, ferry and cruise passengers, ship crews, people on the moles and at the railway crossings, visitors at the signal cannon, and the footballers and crowd at Fremantle Oval.
 
 ## Checked
 

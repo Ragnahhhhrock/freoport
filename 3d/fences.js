@@ -2,7 +2,7 @@
    0 = black chainmesh on pipe posts with strands of barbed wire above it, as beside Port Beach Road (terminals, container yards and North Quay berths);
    1 = black steel palisade with flat tops, as at the Fremantle Passenger Terminal (Victoria Quay).
    Lines come from tools/fences/build-fences.py, which keeps them clear of roads, rail, water, buildings, stacks and everything that moves. Heights are scaled off the photographs by eye. */
-import {FENCES,GATES} from './fences-data.js?v=2';
+import {FENCES,GATES} from './fences-data.js?v=3';
 export function makeFences({THREE,K,scene,GY}){
   const {tex,M,Kit,inst,vc}=K,BK='#17191b',PX=512,Y0=GY+.1;
   // one 3 m bay of each kind, drawn as a picture so the wire fades to a fine grey with distance instead of flickering
