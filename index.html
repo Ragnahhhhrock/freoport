@@ -216,7 +216,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script>/* set before anything is drawn, so the controls never flash up */(function(){var q=window.PHONE=matchMedia('(max-width:600px),(max-height:480px) and (pointer:coarse)'),c=document.body.classList,f=function(){c.toggle('phone',q.matches)};c.add('tidy');f();if(q.addEventListener)q.addEventListener('change',f)})();</script>
 <canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldName" role="img" aria-label="Freo Port"><i class="st" style="--d:0s;--n:.45s"></i><i style="--d:0.45s;--n:0.13s">f</i><i style="--d:0.58s;--n:0.11s">r</i><i style="--d:0.69s;--n:0.14s">e</i><i style="--d:0.83s;--n:0.17s">o</i><i style="--d:1s;--n:0.14s"> </i><i style="--d:1.14s;--n:0.12s">p</i><i style="--d:1.26s;--n:0.15s">o</i><i style="--d:1.41s;--n:0.11s">r</i><i style="--d:1.52s">t</i></div><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>
 <script>window.LOAD=(function(){
-  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/bus-stops.js":[34],"/bus-people.js":[5],"/signs.js":[9],"/lights.js":[1],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[12],"/people-data.js":[81],"/cafes.js":[3],"/people.js":[9],"/riders.js":[5],"/cyclists.js":[7],"/beach.js":[4],"/drone.js":[4],"/transport.js":[5],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[1],"/3d/deckfolk.js":[5],"/3d/dining-data.js":[4],"/3d/dining.js":[7],"/3d/director.js":[21],"/3d/drone.js":[3],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/harbourrail.js":[7],"/3d/jshed.js":[5],"/3d/kit.js":[4],"/3d/landmarks.js":[32],"/3d/molefolk.js":[3],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/portbeach.js":[12],"/3d/r3d.js":[18],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/strip.js":[12],"/3d/structures.js":[16],"/3d/truckstop.js":[11],"/3d/twowheel.js":[4],"/3d/vehiclelights.js":[2],"/3d/vessels.js":[20],"/3d/visits.js":[2],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[521,1777227],"/3d/data/landmarks.bin":[80,580320]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/bus-stops.js":[34],"/personal-space.js":[5],"/bus-people.js":[5],"/signs.js":[9],"/lights.js":[1],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[12],"/people-data.js":[81],"/cafes.js":[3],"/people.js":[10],"/riders.js":[6],"/cyclists.js":[7],"/beach.js":[4],"/drone.js":[4],"/transport.js":[5],"/sound.js":[7],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[1],"/3d/deckfolk.js":[6],"/3d/dining-data.js":[4],"/3d/dining.js":[7],"/3d/director.js":[21],"/3d/drone.js":[3],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/harbourrail.js":[7],"/3d/jshed.js":[5],"/3d/kit.js":[4],"/3d/landmarks.js":[32],"/3d/molefolk.js":[3],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/portbeach.js":[12],"/3d/r3d.js":[18],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/strip.js":[12],"/3d/structures.js":[16],"/3d/truckstop.js":[11],"/3d/twowheel.js":[4],"/3d/vehiclelights.js":[2],"/3d/vessels.js":[20],"/3d/visits.js":[2],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[521,1777227],"/3d/data/landmarks.bin":[80,580320]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
   for(var k in F)sum+=F[k][0];
   function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
   function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
@@ -337,7 +337,8 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script src="/freight.js?v=3"></script>
 <script src="/buses.js"></script>
 <script src="/bus-stops.js"></script>
-<script src="/bus-people.js?v=4"></script>
+<script src="/personal-space.js?v=1"></script>
+<script src="/bus-people.js?v=5"></script>
 <script src="/signs.js"></script>
 <script src="/lights.js?v=2"></script>
 <script src="/3d/observed.js"></script>
@@ -347,8 +348,8 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script src="/wildlife.js?v=4"></script>
 <script src="/people-data.js?v=3"></script>
 <script src="/cafes.js?v=1"></script>
-<script src="/people.js?v=1"></script>
-<script src="/riders.js?v=3"></script>
+<script src="/people.js?v=2"></script>
+<script src="/riders.js?v=4"></script>
 <script src="/cyclists.js?v=2"></script>
 <script src="/beach.js?v=2"></script>
 <script src="/drone.js?v=1"></script>
@@ -2053,7 +2054,7 @@ function updateBoats(dt){
     if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},1)){b.v=0;return;}
     b.s=(b.s+b.v*dt)%b.loop.len;b.x=q.x;b.y=q.y;b.a=q.a;});
 }
-function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);WILD.update(dt);BEACH.update(dt);DRONE.update(dt);} // small steps, so nothing jumps past anything at 8x
+function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);RIDERS.crowd(trMs);SPACE.step(dt);WILD.update(dt);BEACH.update(dt);DRONE.update(dt);} // small steps, so nothing jumps past anything at 8x
 let fLast=0;
 function step(dt){
   simT+=dt;trainStep();{const f=ferryNow();if(Math.abs(f-fLast-dt*1e3)>4e3){settle();clearXings();}fLast=f;}
@@ -2802,9 +2803,9 @@ function draw(t){
 }
 /* map view: each person is a small figure, players in their colours, and the oval has its boundary */
 function drawPeople(add){const V=VIS,beachDot=o=>{if(o.x<V[0]||o.x>V[2]||o.y<V[1]||o.y>V[3]||rtHidden(o.x,o.y,0))return;add(lay(o.x,o.y),depth(o.x,o.y),()=>{const p=P(o.x,o.y,0),k=cam.z,wet=o.kind==='swim'||o.kind==='tread'||o.kind==='wade',h=wet?.35:o.kind==='stand'?1.7:o.kind==='sit'||o.kind==='hug'?.7:.25;if(o.towel){ctx.fillStyle=shade(o.towel,env.kG);ctx.fillRect(p[0]-.8*k,p[1]-.45*k,1.6*k,.9*k);}ctx.fillStyle=shade(wet?o.sk:o.sw,env.kS);ctx.fillRect(p[0]-.42*k,p[1]-h*k,.84*k,h*k);ctx.fillStyle=shade(wet?o.hr:o.sk,env.kT);ctx.beginPath();ctx.arc(p[0],p[1]-(h+.25)*k,.3*k,0,7);ctx.fill();});},dot=(x,y,c,sk)=>{if(x<V[0]||x>V[2]||y<V[1]||y>V[3]||rtHidden(x,y,0))return;add(lay(x,y),depth(x,y),()=>{const p=P(x,y,0),k=cam.z;ctx.fillStyle=shade(c,env.kS);ctx.fillRect(p[0]-.34*k,p[1]-1.9*k,.68*k,1.9*k);ctx.fillStyle=shade(sk,env.kT);ctx.beginPath();ctx.arc(p[0],p[1]-2.2*k,.32*k,0,7);ctx.fill();});};
-  PEOPLE.L.forEach(g=>g.mem.forEach((m,i)=>{const q=PEOPLE.member(g,i);dot(q[0],q[1],m.sh,m.sk);}));PEOPLE.M.pl.forEach(p=>{if(!p.off)dot(p.x,p.y,p.sh,p.sk);});BUSPAX.L.forEach(p=>{if(p.g>.4)dot(p.x,p.y,p.sh,p.sk);});BEACH.L.forEach(o=>{if(BEACH.on(o))beachDot(o);});
+  {const at=p=>{const q=p.q;if(q&&q.on&&q.s>.4)dot(q.x,q.y,p.sh,p.sk);};PEOPLE.L.forEach(g=>g.mem.forEach(at));PEOPLE.M.pl.forEach(at);BUSPAX.L.forEach(p=>{if(p.g>.4)at(p);});}BEACH.L.forEach(o=>{if(BEACH.on(o))beachDot(o);});
   {const n=Math.min(.94,PEOPLE.S.seat*1.4),C=['#f2efe6','#2f3b52','#7a8794','#3a6ea5','#b9423a','#d98a3d','#5c8a63'];CAFES.S.forEach((q,i)=>{if(q.r<n)dot(q.x,q.y,C[i*5%7],['#f0c9a8','#d79f78','#9a6440'][i%3]);});} // at the café tables on the Cappuccino Strip
-  RIDERS.at(trMs).forEach(o=>{if(!o.in)dot(o.x,o.y,o.p.sh,o.p.sk);});
+  RIDERS.at(trMs).forEach(o=>{if(!o.in&&o.q&&o.q.on)dot(o.q.x,o.q.y,o.p.sh,o.p.sk);});
   if(PEOPLE.S.crowd>0){const c=WALKS.c,n=Math.min(c.length/2,PEOPLE.S.crowd);for(let i=0;i<n;i+=2)dot(c[i*2]/10,c[i*2+1]/10,['#d6202a','#ffffff','#2f3b52','#7a8794'][i/2%4],'#e6b58f');}}
 window.R3D_LABELS=function(){
   ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});ferries.forEach(f=>{if(f.vis&&(cam.z>.7||f===selected))labelShip(f);});BUSV.forEach(labelBus);labelStops();AIR.forEach(labelAir);CRAFT.forEach(labelCraft);labelDrone();labelWild();
@@ -2976,7 +2977,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=70" onerror="LOAD.fail()"></script>
+<script type="module" src="/3d/r3d.js?v=71" onerror="LOAD.fail()"></script>
 <script src="/sound.js?v=5"></script>
 <script>
 (function(){

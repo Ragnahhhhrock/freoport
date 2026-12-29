@@ -12,6 +12,6 @@ for(const h of [8,16.5]){const n=await p.evaluate(h=>{const S=window.OCC=window.
   trucks.forEach(v=>v.pc&&v.pc.forEach(([k,x,y,a,x0,x1])=>{const m=(x0+x1)/2;add(x+Math.cos(a)*m,y+Math.sin(a)*m,a,x1-x0,2.6);}));movers.forEach(m=>add(m.x,m.y,m.a,9,5.4));utes.forEach(m=>add(m.x,m.y,m.a||0,5,2));cars.forEach(m=>add(m.x,m.y,m.a||0,5,2));BUSV.forEach(v=>add(v.px,v.py,v.ang,13,2.8));
   if(frNow)frNow.cars.forEach(c=>add(c.x,c.y,c.a,20,3));
   if(i%12==0&&typeof BUSPAX!=='undefined')BUSPAX.L.forEach(q=>add(q.x,q.y,0,1,1));
-  if(i%60==0)PEOPLE.L.forEach(g=>g.mem.forEach((m,k)=>{const q=PEOPLE.member(g,k);add(q[0],q[1],0,1,1);}));}
+  if(i%60==0)PEOPLE.L.forEach(g=>g.mem.forEach(m=>{if(m.q&&m.q.on)add(m.q.x,m.q.y,0,1,1);}));}
  return[i*.05,S.size];},h);console.log(h,n);}
 fs.writeFileSync(process.argv[2]||'occ.json',JSON.stringify(await p.evaluate(()=>({occ:[...OCC],blocks:blocks.map(b=>[b.x,b.y,b.w,b.h]),rail:FREIGHT.R.p?FREIGHT.R.p.map(q=>[q[0],q[1]]):[],parked:xSlots.concat(lotSlots).filter(q=>q.x>-800&&q.x<1950&&q.y<620).map(q=>[q.x+4,q.y+2]),poles:poles.map(p=>[p.x,p.y]),road:LAYERS.road.map(o=>[o.c,o.nw||RWID[o.c],o.f])}))));await b.close();srv.close();})();

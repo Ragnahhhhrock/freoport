@@ -2,7 +2,7 @@
    Everyone walks in the ship's own frame (bow +x, starboard +z, heights above the water), so they turn, travel and heave with her. Paths follow the decks drawn in vessels.js: if a deck, hatch or deckhouse there moves, move its path here.
    Ferries fill and empty with the boarding in ferryfolk.js. A cruise ship's passengers walk out of the Passenger Terminal and along its gangway; she does not sail until the gangway is clear (s.folk, read in map/index.html).
    Numbers of crew and passengers, and what they do, are estimates. */
-import {makeWalkers} from './walkers.js?v=1';
+import {makeWalkers} from './walkers.js?v=2';
 export const GANG={x:676,up:6,shed:360.6,edge:351.6}; // cruise gangway: model x, height above the wharf, and the fixed part from the terminal to just short of the wharf edge
 export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
   const {walker,step,at,phase}=makeWalkers(),CAP=small?260:760,C=crowd(CAP),was=new Array(CAP).fill(null),P=new THREE.Vector3(),PI=Math.PI,q=[0,0,0],R=Math.random,share=small?.5:1;
@@ -86,12 +86,12 @@ export function makeDeckFolk({THREE,K,GY,scene,small,crowd,hb,folk}){
     for(const w of flow){step(w,dt,true);w.goal=w.len;}flow=flow.filter(w=>w.d<w.len-.02);if(s)s.folk=flow.length;} // she waits for them: see updateShips()
 
   /* ---------- drawing ---------- */
-  function put(w,m,a){if(n>=CAP||w.a!==w.a)return;at(w,q);P.set(q[0],q[1],q[2]);if(m)P.applyMatrix4(m);if(was[n]!==w){was[n]=w;C.look(n,w.look);dirty=true;}
-    const arm=!w.mv&&w.arm<0,sit=w.sit&&!w.mv;C.pose(n++,P.x,P.y-(sit?.04:0),P.z,a+w.a,w.look.k,arm?(simT*7+w.v*9)%6.283:phase(w),w.mv?.47:.04,sit?1:arm?w.arm:0);}
+  function put(w,m,a,ship=null){if(n>=CAP||w.a!==w.a)return;at(w,q);const s=w.q=SPACE.want(w,q[0],q[2],w.a,w.look.k,q[1],.45,ship);if(!s.on)return;P.set(s.x,q[1],s.y);if(m)P.applyMatrix4(m);if(was[n]!==w){was[n]=w;C.look(n,w.look);dirty=true;}
+    const go=s.mv>.1,arm=!go&&w.arm<0,sit=w.sit&&!w.mv&&s.lag<.15;C.pose(n++,P.x,P.y-(sit?.04:0),P.z,a+s.a,w.look.k*s.s,arm?(simT*7+w.v*9)%6.283:s.ph,go?Math.min(.85,s.mv*.36):.04,sit?1:arm?w.arm:0);}
   const crew=new WeakMap();
   // everyone is settled in place at once on a ship that has just come into view, or after the time was changed
   function group(o,make,root,a,dt,cam,reach,wanted){let g=crew.get(o);const near=root.visible&&Math.hypot(root.position.x-cam.x,cam.y,root.position.z-cam.z)<reach;if(!near){if(g)g.t=-1;return;}
-    if(!g)crew.set(o,g={A:make(o),t:-1});const fresh=g.t<0;g.t=0;root.updateMatrix();for(const w of g.A){step(w,dt,wanted(w),fresh);if(fresh)step(w,0,w.on);if(w.on)put(w,root.matrix,a);}}
+    if(!g)crew.set(o,g={A:make(o),t:-1});const fresh=g.t<0;g.t=0;root.updateMatrix();for(const w of g.A){step(w,dt,wanted(w),fresh);if(fresh)step(w,0,w.on);if(w.on)put(w,root.matrix,a,o);}}
   return{mesh:C.m,GANG,flow:()=>flow,count:()=>n,
     draw(dt,cam,V){dt=Math.min(2,dt*simSpeed);n=0;dirty=false;const c=cam.position;gangway(dt);
       const seenG=Math.hypot(c.x-X,c.y,c.z-356)<900;if(seenG)for(const w of flow)put(w,null,0);

@@ -65,18 +65,25 @@ const PEOPLE=(function(){
     if(g.L){const l=g.L,p=l.p[l.i],q=l.p[l.i+1],d=Math.hypot(q[0]-p[0],q[1]-p[1])||.01;tx=(q[0]-p[0])/d;ty=(q[1]-p[1])/d;x=p[0]+tx*l.u;y=p[1]+ty*l.u;}
     else{const e=edge(g.w,g.s),f=edge(g.w,Math.min(W[g.w].n-1,g.s+.5)),h=edge(g.w,Math.max(0,g.s-.5));x=e[0]+(e[2]-e[0])*g.o;y=e[1]+(e[3]-e[1])*g.o;tx=(f[0]+f[2]-h[0]-h[2])*g.dir;ty=(f[1]+f[3]-h[1]-h[3])*g.dir;}
     g.x=x;g.y=y;const a=Math.atan2(ty,tx);if(!dt)g.a=a;else{let d=a-g.a;d=Math.atan2(Math.sin(d),Math.cos(d));g.a+=d*Math.min(1,dt*5);}}
-  // where each member of the group stands: side by side where there is room, else in file
+  // where each member of the group would like to stand (where they are is in p.q, from personal-space.js): side by side where there is room, else in file
   function member(g,i){const n=g.mem.length;if(n===1)return[g.x,g.y,g.a];
-    if(g.L){const c=Math.cos(g.a),s=Math.sin(g.a),o=(i-(n-1)/2)*.62;return[g.x-s*o,g.y+c*o,g.a];}
-    const w=Math.max(.3,width(g.w,g.s)),side=w>1.7?2:1,row=Math.floor(i/side),col=side===1?0:(i%2?1:-1)*.31/w,s=Math.max(0,Math.min(W[g.w].n-1,g.s-g.dir*row*.3)),e=edge(g.w,s),o=Math.max(.04,Math.min(.96,g.o+(n%2&&row===((n-1)>>1)?0:col)));return[e[0]+(e[2]-e[0])*o,e[1]+(e[3]-e[1])*o,g.a];}
+    if(g.L){const c=Math.cos(g.a),s=Math.sin(g.a),o=(i-(n-1)/2)*.66;return[g.x-s*o,g.y+c*o,g.a];}
+    const w=Math.max(.3,width(g.w,g.s)),side=w>1.7?2:1,row=Math.floor(i/side),col=side===1?0:(i%2?1:-1)*.34/w,s=Math.max(0,Math.min(W[g.w].n-1,g.s-g.dir*row*.32)),e=edge(g.w,s),o=Math.max(.04,Math.min(.96,g.o+(n%2&&row===((n-1)>>1)?0:col)));return[e[0]+(e[2]-e[0])*o,e[1]+(e[3]-e[1])*o,g.a];}
   function take(g,l){const here=l.a===g.w&&Math.abs(l.k-g.s)<1.2,A=here?mid(l.a,l.k):mid(l.b,l.m),B=here?mid(l.b,l.m):mid(l.a,l.k),d=Math.hypot(B[0]-A[0],B[1]-A[1]),px=-(B[1]-A[1])/d,py=(B[0]-A[0])/d,r=l.road?Math.max(0,1.25-(g.mem.length-1)*.31):0,o=rnd(-r,r),bk=l.road?rnd(0,Math.min(.9,width(g.w,here?l.k:l.m)*.4)):0,cx=(B[0]-A[0])/d,cy=(B[1]-A[1])/d;if(l.road)l.q+=g.mem.length;
     const a=[A[0]+px*o-cx*bk,A[1]+py*o-cy*bk],b=[B[0]+px*o,B[1]+py*o];g.L={l,p:[[g.x,g.y],a,b],i:0,u:0,w:here?l.b:l.a,s:here?l.m:l.k,wait:0,on:false};}
   function drop(i){const g=L[i];if(g.L){if(g.L.on)g.L.l.n--;else if(g.L.l.road)g.L.l.q-=g.mem.length;}cnt[g.ch]-=g.mem.length;heads-=g.mem.length;g.mem.forEach(p=>{if(p.slot>=0&&free)free(p);});L[i]=L[L.length-1];L.pop();}
   let free=null;
   const cells=new Map(),key=(x,y)=>Math.floor(x/2)*4096+Math.floor(y/2);
+  // is it shoulder to shoulder a few steps ahead?
+  function packed(g,d){const e=edge(g.w,g.s+d*1.1),x=(e[0]+e[2])/2,y=(e[1]+e[3])/2;let n=0;for(const i of[-2,0,2])for(const j of[-2,0,2]){const c=cells.get(key(x+i,y+j));if(c)for(const o of c)if(o!==g&&Math.hypot(o.x-x,o.y-y)<2)n+=o.mem.length;}return n>=8;}
   function walk(g,dt){
     g.age+=dt;g.g+=((g.age>g.life&&!g.L?-1:1))*dt/.7;if(g.g>1)g.g=1;if(g.g<=0&&g.age>.1)return true;
-    let v=g.v;if(g.stop>0){g.stop-=dt;g.mv=0;return false;}
+    let v=g.v;
+    // somebody in the group has been held up by other people: the rest wait, and if it goes on they turn back or give up on crossing
+    let lag=0;for(const p of g.mem)if(p.q)lag=Math.max(lag,p.q.on?p.q.lag:g.age<2?2:0);if(lag>.9){g.jam=(g.jam||0)+dt;if(g.jam>5&&!(g.L&&g.L.on)){g.jam=0;if(g.L){if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.o=.5;}g.dir=-g.dir;g.to=lane(g);place(g,0);}if(g.jam<(g.L&&g.L.on?22:9)||!g.L){g.mv=0;return false;}}else{g.jam=0;if(lag>.4)v*=.6;}
+    // somebody who has stepped aside carries on from there, and drifts back to the left later, rather than pushing back into the people coming the other way
+    const q0=g.mem[0].q;if(!g.L&&q0&&q0.on&&q0.lag>.12){const e=edge(g.w,g.s),ex=e[2]-e[0],ey=e[3]-e[1],l2=ex*ex+ey*ey,off=((q0.x-q0.tx)*ex+(q0.y-q0.ty)*ey)/(l2||1);g.o=Math.max(.05,Math.min(.95,g.o+off*Math.min(1,dt*2.5)));}
+    if(g.stop>0){g.stop-=dt;g.mv=0;return false;}
     // slow down behind someone going the same way
     const c=cells.get(key(g.x+Math.cos(g.a),g.y+Math.sin(g.a)));if(c)for(const o of c)if(o!==g){const dx=o.x-g.x,dy=o.y-g.y,f=dx*Math.cos(g.a)+dy*Math.sin(g.a);if(f>.15&&f<1.5&&Math.abs(-dx*Math.sin(g.a)+dy*Math.cos(g.a))<.5&&Math.cos(o.a-g.a)>.5&&o.mv<=v)v=Math.max(.35,o.mv*.96);}
     if(g.L){const l=g.L,p=l.p[l.i],q=l.p[l.i+1],d=Math.hypot(q[0]-p[0],q[1]-p[1]);
@@ -85,8 +92,9 @@ const PEOPLE=(function(){
       if(l.u>=d){if(l.i===0){l.i=1;l.u=0;}else{l.l.n--;g.L=null;g.w=l.w;g.s=l.s;g.dir=g.s<1?1:g.s>W[g.w].n-2?-1:Math.random()<.5?1:-1;g.o=.5;g.to=lane(g);g.seen=l.s;}}
       place(g,dt);return false;}
     const w=W[g.w],k0=Math.round(g.s);g.s+=g.dir*v*dt/3;g.mv=v;g.o+=(g.to-g.o)*Math.min(1,dt*.5);const k=Math.round(g.s);
-    if(g.s<=0||g.s>=w.n-1){g.s=Math.max(0,Math.min(w.n-1,g.s));const e=g.s<1?0:w.n-1,o=(w.at.get(e)||[]).filter(l=>l.q<6);if(o.length&&Math.random()<.85){g.s=e;place(g,dt);take(g,pick(o));}else{g.dir=-g.dir;g.to=lane(g);}}
-    else if(k!==k0&&k!==g.seen){g.seen=k;const o=(w.at.get(k)||[]).filter(l=>l.q<6);if(o.length&&Math.random()<.13){place(g,dt);take(g,pick(o));}else if(Math.random()<.006)g.stop=rnd(3,14);}
+    if(g.s<=0||g.s>=w.n-1){g.s=Math.max(0,Math.min(w.n-1,g.s));const e=g.s<1?0:w.n-1,o=(w.at.get(e)||[]).filter(l=>l.q<4);if(o.length&&Math.random()<.85){g.s=e;place(g,dt);take(g,pick(o));}else{g.dir=-g.dir;g.to=lane(g);}}
+    else if(k!==k0&&k!==g.seen&&packed(g,(g.dir>0?1:-1))){g.seen=k;g.dir=-g.dir;g.to=lane(g);} // too many people ahead: turn back rather than push in
+    else if(k!==k0&&k!==g.seen){g.seen=k;const o=(w.at.get(k)||[]).filter(l=>l.q<4);if(o.length&&Math.random()<.13){place(g,dt);take(g,pick(o));}else if(Math.random()<.006)g.stop=rnd(3,14);}
     place(g,dt);return false;}
 
   /* ---------- the match ---------- */
@@ -129,7 +137,7 @@ const PEOPLE=(function(){
       p.off=off&&d<2.5;}
     // nobody runs through anybody else
     if(dt>0)for(let i=0;i<M.pl.length;i++)for(let j=i+1;j<M.pl.length;j++){const a=M.pl[i],b=M.pl[j];if(a.off||b.off)continue;const dx=b.u-a.u,dy=b.w-a.w,d=dx*dx+dy*dy;if(d<1.1&&d>1e-6){const r=Math.sqrt(d),f=(1.05-r)*.5/r;a.u-=dx*f;a.w-=dy*f;b.u+=dx*f;b.w+=dy*f;}}
-    for(const p of M.pl){p.u+=p.vx*dt;p.w+=p.vy*dt;const c=field(p.u,p.w);p.x=c[0];p.y=c[1];p.mv=Math.hypot(p.vx,p.vy);if(p.mv>.4){const a=Math.atan2(p.vy,p.vx)+O.a;let d=a-p.a;p.a+=Math.atan2(Math.sin(d),Math.cos(d))*Math.min(1,dt*6+(jump?1:0));}else if(M.ball){const a=Math.atan2(M.ball[1]-p.y,M.ball[0]-p.x);let d=a-p.a;p.a+=Math.atan2(Math.sin(d),Math.cos(d))*Math.min(1,dt*3);}}
+    for(const p of M.pl){if(p.q&&p.q.on&&!p.off&&!jump){const x=p.q.x-O.x,y=p.q.y-O.y;p.u=x*OC+y*OS;p.w=-x*OS+y*OC;}p.u+=p.vx*dt;p.w+=p.vy*dt;const c=field(p.u,p.w);p.x=c[0];p.y=c[1];p.mv=Math.hypot(p.vx,p.vy);if(p.mv>.4){const a=Math.atan2(p.vy,p.vx)+O.a;let d=a-p.a;p.a+=Math.atan2(Math.sin(d),Math.cos(d))*Math.min(1,dt*6+(jump?1:0));}else if(M.ball){const a=Math.atan2(M.ball[1]-p.y,M.ball[0]-p.x);let d=a-p.a;p.a+=Math.atan2(Math.sin(d),Math.cos(d))*Math.min(1,dt*3);}}
     if(M.ball&&carry&&kind!=='g'&&kind!=='t'){let b=null,bd=5;for(const p of M.pl)if(p.role==='p'){const d=Math.hypot(p.x-M.ball[0],p.y-M.ball[1]);if(d<bd){bd=d;b=p;}}if(b)M.ball=[b.x+Math.cos(b.a)*.32,b.y+Math.sin(b.a)*.32,1.05];}}
 
   /* ---------- how many of everyone ---------- */
@@ -145,7 +153,9 @@ const PEOPLE=(function(){
     cells.clear();for(const g of L){const k=key(g.x,g.y);const c=cells.get(k);c?c.push(g):cells.set(k,[g]);}
     const n=Math.max(1,Math.ceil(dt/.2)),h=dt/n;for(let i=L.length-1;i>=0;i--){let end=false;for(let k=0;k<n&&!end;k++)end=walk(L[i],h);if(end)drop(i);}
     for(const l of LK)if(l.held&&!l.n&&T-l.open>.5)release(l);
-    matchStep(dt,ms,jump);S.total=heads;}
+    matchStep(dt,ms,jump);S.total=heads;
+    for(const g of L)for(let i=0;i<g.mem.length;i++){const p=g.mem[i],q=member(g,i);p.q=SPACE.want(p,q[0],q[1],q[2],p.k,0,1.5);}
+    for(const p of M.pl)p.q=p.off?null:SPACE.want(p,p.x,p.y,p.a,p.k,0,99,null,9);}
   return{FIX,KIT,PH,S,L,M,LK,O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
 })();
 if(typeof module!=='undefined')module.exports=PEOPLE;

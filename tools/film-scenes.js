@@ -20,4 +20,5 @@ module.exports={
   captain:{settle:75,slug:'captains-view',file:'under-way',hour:10,pre:5,secs:10,setup:()=>{const s=until(()=>ships.find(s=>s.state==='arrive'&&!s.near&&s.x>-1100&&s.x<-300));DIRECTOR.hold('bridge');FILM.skip(1);return s.d.name;}},
   daynight:{settle:75,slug:'day-to-night-slider',file:'day-to-night',hour:16.5,pre:20,secs:10,still:.72,setup:()=>{DIRECTOR.hold('harbour');},each:u=>{manualHour=16.5+4.5*u;}},
   train:{slug:'fremantle-line-trains',file:'crossing-the-river',hour:10,pre:5,secs:9,setup:()=>{const q=until(()=>pTrains().find(q=>!q.stop&&q.cars.length>1&&q.dir==='in'&&q.cars[0].x>1600&&q.cars[0].x<1720)),dep=q.m.dep,arr=q.m.arr;let l=q.cars[1];show(follow(()=>{const n=pTrains().find(v=>v.dir==='in'&&v.m.dep===dep&&v.m.arr===arr);if(n)l=n.cars[1];return{x:l.x,y:l.y,h:l.h+2.5,a:l.a}},48,[-76,-88],[10,9],9));}},
+  space:{slug:'personal-space',file:'stepping-aside',day:SAT,hour:12.7,pre:60,secs:10,setup:()=>{const q={x:-31,y:981,h:.8};until(()=>PEOPLE.L.reduce((a,g)=>a+(Math.hypot(g.x+31,g.y-981)<9?g.mem.length:0),0)>13);show(follow(()=>q,11,[-20,-14],[38,36],10));}},
 };

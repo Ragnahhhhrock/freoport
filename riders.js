@@ -42,18 +42,18 @@ const RIDERS=(function(){
     const size=+m.f[1]===2?.6:1,on=(F&&m.eout)?0:curve(kd.on,b/3600)*vary*size,off=(F&&m.ein)?0:curve(kd.off,h)*vary*size;
     // out trains at North Fremantle: people going to Perth get on, a few from Fremantle get off; in trains the other way round
     const nOn=count(R,F?on:dir==='out'?on*NFK*1.5:off*NFK*.5),nOff=count(R,F?off:dir==='in'?off*NFK*1.5:on*NFK*.5);
-    const open=a+2.5,close=b-5,last=D.map(()=>open-.2),mk=(l,inA,inB,face)=>{const p=look(R);p.kk=p.k;p.k=l.k;p.inA=inA;p.inB=inB;p.face=face;p.d=[0];for(let i=1;i<l.k.length;i++)p.d.push(p.d[i-1]+Math.hypot(l.k[i][1]-l.k[i-1][1],l.k[i][2]-l.k[i-1][2]));p.fade=!F;P.push(p);};
+    const open=a+2.5,close=b-5,last=D.map(()=>open-.2),mk=(l,inA,inB,face)=>{const p=look(R);p.kk=p.k;p.k=l.k;p.inA=inA;p.inB=inB;p.face=face;p.d=[0];for(let i=1;i<l.k.length;i++)p.d.push(p.d[i-1]+Math.hypot(l.k[i][1]-l.k[i-1][1],l.k[i][2]-l.k[i-1][2]));p.fade=!F;p.id=[d,m.arr,m.dep,at,dir,P.length].join();P.push(p);};
     const inside=(q,v)=>[q.x-Math.sin(q.a)*q.s*v,q.y+Math.cos(q.a)*q.s*v];   // v metres from the middle of the track towards the platform
     const away=[];                                                       // [door x or d, time they pass it] for people getting off
     if(F){
-      const L=[515.55,516,516.45,516.9].map(y=>({y,s:slots()})),B=[518,518.4].map(y=>({y,s:slots()}));
-      for(let i=0;i<nOff;i++){const j=Math.floor(R()*D.length),q=D[j],e=EX[R()<EX[0][2]?0:1],l0=Math.floor(R()*4);let t=last[j]+.95+R()*.5,ln=null,p;
-        for(let g=0;g<400&&!ln;g++){for(let c=0;c<4&&!ln;c++){const l=L[(l0+c)%4],tl=t+(l.y-inside(q,.9)[1])/V;p=tl+q.x/V;if(l.s.ok(p))ln=l;}if(!ln)t+=.25;}
-        if(!ln||t>close-1)continue;ln.s.add(p);last[j]=t;const o=-.22-.36*L.indexOf(ln);const s=inside(q,.9),l=line(t,...s,TOP).to(q.x,ln.y).to(e[0]+o,ln.y).to(e[0]+o,e[1]);away.push([q.x,p]);mk(l,0,l.k[0][0]+.75,0);}
+      const L=[515.5,516.12,516.74].map(y=>({y,s:slots()})),B=[517.7,518.34].map(y=>({y,s:slots()}));
+      for(let i=0;i<nOff;i++){const j=Math.floor(R()*D.length),q=D[j],e=EX[R()<EX[0][2]?0:1],l0=Math.floor(R()*3);let t=last[j]+.95+R()*.5,ln=null,p;
+        for(let g=0;g<400&&!ln;g++){for(let c=0;c<3&&!ln;c++){const l=L[(l0+c)%3],tl=t+(l.y-inside(q,.9)[1])/V;p=tl+q.x/V;if(l.s.ok(p))ln=l;}if(!ln)t+=.25;}
+        if(!ln||t>close-1)continue;ln.s.add(p);last[j]=t;const o=-.3-.62*L.indexOf(ln);const s=inside(q,.9),l=line(t,...s,TOP).to(q.x,ln.y).to(e[0]+o,ln.y).to(e[0]+o,e[1]);away.push([q.x,p]);mk(l,0,l.k[0][0]+.75,0);}
       const start=D.map((q,j)=>Math.min(Math.max(last[j]+1.5,...away.filter(w=>w[0]>=q.x-.5).map(w=>w[1]-q.x/V+1)),Math.max(last[j]+1.5,close-24)));
       const wait=D.map(()=>[]),used=D.map(()=>new Set()),door=D.map(()=>slots()),e0=Math.max(a-330,prev===null?-1e9:prev+25),e1=close-6;
       const want=Array.from({length:nOn},()=>{const u=R();return e0+(e1-e0)*(u<.75?u:.4+R()*.6);}).sort((x,y)=>x-y);
-      for(let g of want){const j=Math.floor(R()*D.length),q=D[j],e=EX[R()<EX[0][2]?0:1],kb=R()<.5?0:1,o=.35+kb*.6,ln=B[kb],Yc=ln.y,run=(e[1]-Yc)/V+(q.x-e[0]-o)/V;
+      for(let g of want){const j=Math.floor(R()*D.length),q=D[j],e=EX[R()<EX[0][2]?0:1],kb=R()<.5?0:1,o=.35+kb*.64,ln=B[kb],Yc=ln.y,run=(e[1]-Yc)/V+(q.x-e[0]-o)/V;
         const ph=()=>g+(e[1]-Yc)/V-(e[0]+o)/V;let c=0;while(!ln.s.ok(ph())&&c++<200)g+=.25;
         const l=line(g,e[0]+o,e[1],TOP).to(e[0]+o,Yc);let arrive=g+run;const s=inside(q,.9);
         if(arrive<start[j]){// waits behind the line, then goes to the door
@@ -89,8 +89,10 @@ const RIDERS=(function(){
         const s=p.fade?Math.min(1,p.inB<1e8?(K[n][0]-t)/.7:(t-K[0][0])/.7):1;
         o.push({p,x:a[1]+dx*f,y:a[2]+dy*f,z:a[3]+(b[3]-a[3])*f,a:g,s,mv,ph:(p.d[i]+D*f)*4.1/p.kk%6.28318,in:t<p.inB&&p.inA===0||p.inA>0&&t>p.inA,wait:mv<.05,at:v.at});}}
     return lr=o;}
+  // give everyone their place for this tick (personal-space.js); o.q is where they really are
+  function crowd(ms){for(const o of at(ms))o.q=SPACE.want(o.p.id,o.x,o.y,o.a,o.p.kk,o.z,.5);}
   /* open doors on the platform side: q is how far through opening, 0 to 1, at a steady rate; the drawing eases it. Opening ends before the first person steps off, and closing starts after the last one is in */
   function doors(ms){const o=[];for(const v of visits(ms)){const t=v.t,q=Math.max(0,Math.min(1,(t-v.a-.6)/2.1,(v.b-1.2-t)/2.1));if(q<=0)continue;for(const e of doorsOf(v.m.f,v.at,v.dir))o.push({...e,q});}return o;}
-  return{at,doors,visits,build,shut,nf,wid,NX,EX,FY,TOP,V,N};
+  return{at,crowd,doors,visits,build,shut,nf,wid,NX,EX,FY,TOP,V,N};
 })();
 if(typeof module!=='undefined')module.exports=RIDERS;

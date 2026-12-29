@@ -58,5 +58,5 @@ export function makeNorthMole({THREE,K,GY,scene,rocks,root,put,anim}){
    const pose=t=>{folk.forEach((f,i)=>{const[c,s]=[Math.cos(f.a),Math.sin(f.a)],[hx,hy,hz]=f.hand;O.position.set(f.x+c*hx+s*hz,f.y+hy,f.z-s*hx+c*hz);O.rotation.set(-.05*Math.sin(t*.9+f.ph)-.07*Math.max(0,Math.sin(t*.23+f.ph*2))**8,f.a,0);O.updateMatrix();rod.setMatrixAt(i,O.matrix);
      T.set(...tip).applyMatrix4(O.matrix);lp.set([T.x,T.y,T.z,f.x+f.d[0]*f.cast,.08,f.z+f.d[1]*f.cast],i*6);});rod.instanceMatrix.needsUpdate=true;lg.attributes.position.needsUpdate=true;};
    pose(0);anim.push(pose);const g=new THREE.Group();g.name='North Mole rods';g.add(rod,fl,ln);scene.add(g);}
-  window.R3D_MOLE={folk,cars};
+  SPACE.fix('anglers',folk.map(f=>[f.x,f.z,1]));window.R3D_MOLE={folk,cars};
 }

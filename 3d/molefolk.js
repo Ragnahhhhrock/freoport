@@ -1,7 +1,7 @@
 /* People on the rocks round the North and South Mole lighthouses. Some just sit and look at the sea. Others turn up when a ship is coming in or going out, watch her past, wave or take a photo, and wander off again.
    Everyone walks out from the end of the road and round the lighthouse to a rock of their own. How many there are is an estimate: fewer in rain or wind, a few at dusk, none at night.
    If the rocks, the lighthouses, the road ends or the buildings on the South Mole move, check SPOT. */
-import {makeWalkers} from './walkers.js?v=1';
+import {makeWalkers} from './walkers.js?v=2';
 // lighthouse, end of the road, buildings to walk round (x0, y0, x1, y1), extra corners to walk by, and where ships pass
 const SPOT=[{x:-1280,y:-845,road:[-1251,-831],box:null,via:[],ship:[-1330,-435]},{x:-972,y:-145,road:[-936,-116],box:[-966.5,-136.5,-940.6,-120.6],via:[[-938.5,-139.5],[-953,-117.5],[-969.5,-119]],ship:[-1010,-350]}];
 export function makeMoleFolk({THREE,K,GY,scene,small,crowd,rocks,land}){
@@ -38,6 +38,7 @@ export function makeMoleFolk({THREE,K,GY,scene,small,crowd,rocks,land}){
       for(const w of all){step(w,dt,w.watch?due&&w.rank<fine:w.rank<fine*.85,first);if(first)step(w,0,w.on);if(!w.on||n>=CAP||w.a!==w.a)continue;at(w,q);const up=!w.mv,sit=up&&w.sit,s=w.o.see,big=s&&!s.ferry&&Math.hypot(s.x-w.sx,s.y-w.sz)<520;
         // waving, or holding up a phone, as she goes by
         const arm=up&&!w.sit&&big?w.act<.4?-2:w.act<.75?-.3:0:0,x=q[0]+(sit?Math.cos(w.a)*.6:0),z=q[2]+(sit?Math.sin(w.a)*.6:0);
-        if(was[n]!==w){was[n]=w;C.look(n,w.look);dirty=true;}C.pose(n++,x,q[1]-(sit?.385*w.look.k:0),z,w.a,w.look.k,arm<-1?(simT*7+w.act*9)%6.283:phase(w),w.mv?.47:.03,sit?1:arm);}
+        const p=w.q=SPACE.want(w,x,z,w.a,w.look.k,q[1],.6);if(!p.on)continue;const down=sit&&p.lag<.15,go=p.mv>.1;
+        if(was[n]!==w){was[n]=w;C.look(n,w.look);dirty=true;}C.pose(n++,p.x,q[1]-(down?.385*w.look.k:0),p.y,p.a,w.look.k*p.s,arm<-1&&!go?(simT*7+w.act*9)%6.283:p.ph,go?Math.min(.85,p.mv*.36):.03,down?1:go?0:arm);}
       for(let i=n;i<CAP&&was[i];i++)was[i]=null;first=false;C.m.count=n;C.dirty(dirty);}};
 }

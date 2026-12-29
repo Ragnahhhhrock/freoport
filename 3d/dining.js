@@ -5,6 +5,7 @@
    Walking routes are generated into dining-data.js by tools/people/dining-ways.js. Run that after moving any table, door or building here.
    Venue facts are in the project's landmark notes. Table counts, layouts and how busy it is are estimates. Coordinates are model metres. */
 import WAYS from './dining-data.js?v=2';
+import {SOLID,DECKS} from './fishharbour.js?v=1';
 const U=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]);return[(q[0]-p[0])/l,(q[1]-p[1])/l];};
 // a frame on the ground: origin, direction of s; o is measured to the right of it in plan
 const frame=(p,d)=>(s,o)=>[p[0]+d[0]*s-d[1]*o,p[1]+d[1]*s+d[0]*o];
@@ -43,7 +44,7 @@ export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
   const strip=WALKS.t.map((t,i)=>({v:'strip',x:t[0],z:t[1],a:t[2],k:t[3],i})).filter(t=>t.k===0),T=[...TABLES,...strip];T.forEach((t,i)=>{t.id=i;t.cs=Math.cos(t.a);t.sn=Math.sin(t.a);});
   const at=(t,u,v)=>[t.x+t.cs*u-t.sn*v,t.z+t.sn*u+t.cs*v];
   // seats: [along the table, across it, way they face from the table's own direction]
-  const LONG=[[-.27,.64],[-.27,-.64],[.27,.64],[.27,-.64],[.81,.64],[.81,-.64],[-.81,.64],[-.81,-.64]].map(([u,v])=>[u,v,v>0?-Math.PI/2:Math.PI/2]),CAFE=[[-.72,0,0],[.72,0,Math.PI],[0,-.6,Math.PI/2]];
+  const LONG=[[-.31,.64],[-.31,-.64],[.31,.64],[.31,-.64],[.93,.64],[.93,-.64],[-.93,.64],[-.93,-.64]].map(([u,v])=>[u,v,v>0?-Math.PI/2:Math.PI/2]),CAFE=[[-.72,0,0],[.72,0,Math.PI],[0,-.6,Math.PI/2]];
   strip.forEach(t=>{t.n=h(t.i,3)<.45?3:2;});
   const add=(...o)=>o.forEach(m=>scene.add(m));
   {const L=TABLES.map(t=>({x:t.x,y:Y,z:t.z,a:-t.a,c:t.v==='land'||t.v==='front'?'#8a5038':'#94664c'})),k=new K.Kit();
@@ -64,7 +65,7 @@ export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
 
   /* ---------- people, made once from a number ---------- */
   const who=new Map();function person(id,staff,kid){let p=who.get(id);if(p)return p;if(who.size>2500)who.clear();let s=Math.floor(h(id,77)*2147483645)+1;const R=Math.random;Math.random=()=>{s=(s*16807)%2147483647;return s/2147483647;};
-    try{p=V.look(false);}finally{Math.random=R;}if(staff){p.sh=p.tr='#23272b';p.pt=staff==='cic'?'#24427a':'#1d2024';}if(kid)p.k=.66+h(id,5)*.14;p.r=h(id,9);who.set(id,p);return p;}
+    try{p=V.look(false);}finally{Math.random=R;}if(staff){p.sh=p.tr='#23272b';p.pt=staff==='cic'?'#24427a':'#1d2024';}if(kid)p.k=.66+h(id,5)*.14;p.r=h(id,9);p.id='d'+id;who.set(id,p);return p;}
 
   /* ---------- routes ---------- */
   const dm=a=>{const p=[];for(let i=0;i<a.length;i+=2)p.push([a[i]/10,a[i+1]/10]);return p;};
@@ -75,7 +76,7 @@ export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
   // to a table's seat: the generated route to one side of the table, along behind the bench, then in
   const LS=WAYS.long||[],SS=WAYS.strip||{};
   const toSeat=(t,from,s)=>way([t.id,from,s].join(),()=>{if(t.v==='strip'){const w=(SS[t.x+','+t.z]||[])[from],q=CAFE[s];return w?track([...dm(w),at(t,q[0],q[1])]):null;}
-    const q=LONG[s],sd=q[1]>0?1:-1,w=(LS[t.id]||{})[from];if(!w)return null;return track([...DR(from),...dm(w[sd>0?0:1]),at(t,q[0],sd*1.2),at(t,q[0],q[1])]);});
+    const q=LONG[s],sd=q[1]>0?1:-1,w=(LS[t.id]||{})[from];if(!w)return null;return track([...DR(from),...dm(w[sd>0?0:1]),at(t,q[0],sd*1.28),at(t,q[0],q[1])]);});
   const FL=FLOW.map((f,i)=>{const w=(WAYS.flow||[])[i];if(!w)return null;const p=[...DR(f[0]),...dm(w),...DR(f[1])];return{f,i,go:track(p),back:track([...p].reverse()),dt:3600/f[2]};}).filter(Boolean);
 
   /* ---------- drawing ---------- */
@@ -85,7 +86,7 @@ export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
    k=new K.Kit();k.box(0,0,0,.24,.05,.32,'#f4f1e8').box(0,.05,.04,.19,.05,.2,'#e6b34a').box(0,.06,-.09,.15,.05,.09,'#c98a3c').cyl(.03,0,.24,.032,.14,'#d8463a',.036,8);B.cic=kit(k,CAP);
    k=new K.Kit();k.cyl(0,0,0,.1,.015,'#f5f3ee',.1,12).cyl(0,.015,0,.04,.065,'#ffffff',.05,8).cyl(0,.076,0,.042,.006,'#7a4a2a',.042,8).cyl(-.02,0,.19,.09,.015,'#f5f3ee',.09,10).box(-.02,.015,.19,.09,.05,.07,'#a8683c');B.strip=kit(k,CAP);}
   const O=new THREE.Object3D(),serve=(b,x,z,a)=>{if(b.n>=CAP)return;O.position.set(x,Y+.745,z);O.rotation.set(0,-a,0);O.updateMatrix();b.m.setMatrixAt(b.n++,O.matrix);};
-  const show=(p,x,z,a,k,ph,sw,sit)=>{if(n>=CAP)return;if(on[n]!==p){on[n]=p;C.look(n,p);ch=true;}C.pose(n++,x,Y,z,a,p.k*k,ph,sw,sit);};
+  const show=(p,x,z,a,k,ph,sw,sit)=>{if(n>=CAP)return;if(on[n]!==p){on[n]=p;C.look(n,p);ch=true;}const q=SPACE.want(p.id,x,z,a,p.k,0,.5);if(!q.on)C.pose(n++,x,Y,z,a,0,0,0,0);else{const down=sit&&q.lag<.15;C.pose(n++,q.x,Y,q.y,q.a,p.k*k*q.s,down?ph:q.ph,down?sw:Math.max(.05,Math.min(.85,q.mv*.36)),down?1:0);}};
   const ease=v=>{v=Math.max(0,Math.min(1,v));return v*(2-v);};
   // someone on a route, d metres along it; lane keeps them to the left, so people coming and going pass each other
   const walk=(p,t,d,v,lane=0,ends=3)=>{const q=pt(t,d),a=pt(t,d-.45),b=pt(t,d+.45),r=Math.atan2(b[1]-a[1],b[0]-a[0]),e=Math.min(ends&1?ease(d/.8):1,ends&2?ease((t.L-d)/.8):1),o=lane*Math.min(1,d/2,(t.L-d)/2);if(e<=0)return;show(p,(a[0]+b[0]+q[0]*2)/4+Math.sin(r)*o,(a[1]+b[1]+q[1]*2)/4-Math.cos(r)*o,r,e,(d*4.1/p.k)%6.28318+p.r*6,Math.min(.85,v*.36),0);};
@@ -93,8 +94,11 @@ export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
   const visits=new Map();
   function visit(t,k,P,t0){const key=t.id*1e7+k%1e7;let v=visits.get(key);if(v)return v;if(visits.size>1500)visits.clear();const E=VEN[t.v],hh=i=>h(t.id+1,k%1e7,i),cafe=t.v==='strip';v={want:hh(1),seed:t.id*7919+(k%1e6)*31,m:[]};
     const N=cafe?(hh(2)<.16?1:hh(2)<.75?2:t.n):SIZE[Math.floor(hh(2)*9)],from=cafe?+(hh(3)<.5):pickFrom(E.from,hh(3)),to=cafe?+(hh(4)<.5):pickFrom(E.from,hh(4)),eve=V.hourOf(t0*1e3)>20,sp=1.12+hh(5)*.22,flip=hh(8)<.5;let L=0,Q=0;
-    for(let j=0;j<N;j++){const s=cafe?j:flip?j^1:j,a=toSeat(t,from,s),b=toSeat(t,to,s);if(!a||!b)break;v.m.push({p:person(v.seed+j*101,null,!cafe&&N>3&&!eve&&j>1&&hh(20+j)<.5),a,b,s,j});L=Math.max(L,a.L);Q=Math.max(Q,b.L);}
+    for(let j=0;j<N;j++){const s=cafe?j:flip?j^1:j,a=toSeat(t,from,s),b=toSeat(t,to,s);if(!a||!b)break;v.m.push({p:{...person(v.seed+j*101,null,!cafe&&N>3&&!eve&&j>1&&hh(20+j)<.5),id:'v'+key+','+j},a,b,s,j});L=Math.max(L,a.L);Q=Math.max(Q,b.L);}
     v.sp=sp;v.a0=hh(6)*40;v.l0=P-Q/sp-N-6-hh(7)*50;visits.set(key,v);return v;}
+  // what is underfoot round the harbour as drawn here: decks over the water can be walked on, and these buildings stand in for the plain footprints
+  {const box=p=>[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1])),p],inP=(x,y,[a,b,c,d,p])=>{if(x<a||x>c||y<b||y>d)return false;let q=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>y)!==(p[j][1]>y)&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])q=!q;return q;},S=SOLID.map(box),D=DECKS.map(box);
+   SPACE.ways=(x,y,b)=>x>-499||x<-700||y<780||y>1100?b:(D.some(p=>inP(x,y,p))?b&~2:b)|(S.some(p=>inP(x,y,p))?1:0);}
   let near=true,seated=0,walking=0;
   function draw(ms,cam){const vis=[[-540,900],[-24,985]].some(q=>Math.hypot(cam.position.x-q[0],cam.position.y,cam.position.z-q[1])<900);if(vis!==near){near=vis;C.m.visible=vis;for(const k in B)B[k].m.visible=vis;}if(!vis)return;
     const sec=ms/1e3;wet=typeof env==='undefined'?0:Math.min(1,env.rain);n=0;ch=false;seated=walking=0;for(const k in B)B[k].n=0;
@@ -107,7 +111,7 @@ export function makeDining({THREE,K,GY,scene,small,crowd,lampAt}){
     for(const w of FL)for(const dir of[0,1]){const t=dir?w.back:w.go,j1=Math.floor(sec/w.dt);for(let j=j1;j>=j1-Math.ceil((t.L/1.1+8)/w.dt)-1;j--){const id=j%1e7*2+dir,H=i=>h(w.i+500,id,i),s0=(j+H(1)*.9)*w.dt,e=sec-s0;if(e<0||H(2)>=full(w.f[3],s0))continue;const N=[1,2,2,2,3,4][Math.floor(H(3)*6)],v=1.12+H(4)*.25;
         for(let m=0;m<N;m++){const d=(e-Math.floor(m/2)*.85)*v;if(d<=0||d>=t.L)continue;walking++;walk(person(9e7+w.i*4e6+(id%3e5)*8+m,null,N>2&&m>1&&H(9)<.6),t,d,v,m%2*.52-.16);}}}
     for(const vn in VEN){const E=VEN[vn];if(!E.n||!LS.length)continue;const list=TABLES.filter(t=>t.v===vn),lv=full(E.on,sec);for(let j=0;j<E.n;j++){if(lv<.12||(j+.5)/E.n>lv+.25)continue;const Cy=96,S=sec/Cy+j/E.n+.13,k=Math.floor(S),f=(S-k)*Cy;let r=null;for(let q=0;q<5&&!r;q++){const t=list[Math.floor(h(k,j,q,E.stay)*list.length)],dn=E.staff[(j+q)%E.staff.length],w=(LS[t.id]||{})[dn];if(!w)continue;const sd=h(k,j,q+9)<.5?0:1,z=way(['s',t.id,dn,sd].join(),()=>track([...DR(dn),...dm(w[sd])]));if(z.L/1.35*2+7<Cy)r=[z,t];}
-        if(!r)continue;const[z,t]=r,W=z.L/1.35,p=person(8e7+vn.length*1000+j,E.on);if(f<W)walk(p,z,f*1.35,1.35,.1,1);else if(f<W+6){const q=pt(z,z.L);show(p,q[0],q[1],Math.atan2(t.z-q[1],t.x-q[0]),1,0,.05,0);}else if(f<2*W+6){const y=z.r||(z.r=track([...z.p].reverse()));walk(p,y,(f-W-6)*1.35,1.35,.1,2);}else continue;walking++;}}
+        if(!r)continue;const[z,t]=r,W=z.L/1.35,p=person(8e7+Object.keys(VEN).indexOf(vn)*1000+j,E.on);if(f<W)walk(p,z,f*1.35,1.35,.1,1);else if(f<W+6){const q=pt(z,z.L);show(p,q[0],q[1],Math.atan2(t.z-q[1],t.x-q[0]),1,0,.05,0);}else if(f<2*W+6){const y=z.r||(z.r=track([...z.p].reverse()));walk(p,y,(f-W-6)*1.35,1.35,.1,2);}else continue;walking++;}}
     C.m.count=n;C.dirty(ch);for(const k in B){B[k].m.count=B[k].n;B[k].m.instanceMatrix.needsUpdate=true;}}
   const api={draw,meshes:[C.m,...Object.values(B).map(b=>b.m)],tables:T,strip,TABLES,DOORS,GATES,VEN,FLOW,at,ways:cache,get n(){return{drawn:n,seated,walking,cap:CAP};}};window.R3D_DINING=api;return api;
 }

@@ -17,6 +17,7 @@ export function makeWalkers(){
   function step(w,dt,want,settle){if(settle){w.on=want;w.d=w.goal=want?goal(w):0;w.wait=Math.random()*w.rest[1];w.mv=0;w.a=NaN;return;}
     if(want&&!w.on){w.on=true;w.d=0;w.goal=goal(w);w.a=NaN;}if(!w.on)return;
     if(!want)w.goal=0;else if(w.goal===0&&w.lo>0)w.goal=goal(w);
+    if(w.q&&(!w.q.on||w.q.lag>.7)&&(w.held=(w.held||0)+dt)<10){w.mv=0;return;}if(w.q&&w.q.on&&w.q.lag<.3)w.held=0; // held up by somebody in the way (personal-space.js)
     const g=w.goal-w.d,m=Math.min(Math.abs(g),w.v*dt);w.mv=m>1e-4?Math.sign(g):0;w.d+=Math.sign(g)*m;
     if(Math.abs(w.goal-w.d)<1e-3){if(!want){w.on=false;return;}if(!w.mv&&(w.wait-=dt)<=0){w.goal=goal(w);w.wait=w.rest[0]+Math.random()*(w.rest[1]-w.rest[0]);}}
     let i=0;while(i<w.p.length-2&&w.d>w.s[i+1])i++;const p=w.p[i],q=w.p[i+1]||p;

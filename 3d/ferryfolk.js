@@ -44,7 +44,7 @@ export function makeFerryFolk({THREE,K,GY,scene,small,crowd}){
   /* ---------- drawing ---------- */
   const door=new K.Kit();door.box(0,0,0,1.5,2.12,.2,'#dfe5e7').box(0,.04,0,1.2,1.98,.26,'#1a2228');const doors=new THREE.InstancedMesh(door.geo(),K.vc,16);doors.frustumCulled=false;doors.count=0;scene.add(doors);
   const O=new THREE.Object3D(),was=new Array(CAP).fill('');let n=0,nd=0,dirty=false;
-  function man(e,i,p,a,d,sw){if(n>=CAP)return;const id=e.seed+(i<0?'a'+~i:'b'+i),q=look(e.seed+(i<0?5e4:0),i<0?~i:i);if(was[n]!==id){was[n]=id;C.look(n,q);dirty=true;}C.pose(n++,p[0],GY+p[2],p[1],a,q.k,(d*4.1/q.k)%6.28318,sw);}
+  function man(e,i,p,a,d,sw){if(n>=CAP)return;const id=e.seed+(i<0?'a'+~i:'b'+i),q=look(e.seed+(i<0?5e4:0),i<0?~i:i);if(was[n]!==id){was[n]=id;C.look(n,q);dirty=true;}const s=SPACE.want(id,p[0],p[1],a,q.k,p[2],.4);C.pose(n++,s.x,GY+p[2],s.y,s.a,s.on?q.k*s.s:0,s.ph,Math.max(.03,Math.min(.85,s.mv*.36)));}
   function along(e,i,r,d){const p=spot(r,d),a=spot(r,d-.35),b=spot(r,d+.35);man(e,i,p,Math.atan2(b[1]-a[1],b[0]-a[0]),d,.47);}
   const rate=[];
   function draw(){const cp=O.position,now=ferryNow(),d=ferryDay(serviceDay(now));if(d!==day){day=d;make(d);was.fill('');}

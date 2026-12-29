@@ -310,7 +310,8 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script src="/freight.js?v=3"></script>
 <script src="/buses.js"></script>
 <script src="/bus-stops.js"></script>
-<script src="/bus-people.js?v=4"></script>
+<script src="/personal-space.js?v=1"></script>
+<script src="/bus-people.js?v=5"></script>
 <script src="/signs.js"></script>
 <script src="/lights.js?v=2"></script>
 <script src="/observed.js"></script>
@@ -320,8 +321,8 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script src="/wildlife.js?v=4"></script>
 <script src="/people-data.js?v=3"></script>
 <script src="/cafes.js?v=1"></script>
-<script src="/people.js?v=1"></script>
-<script src="/riders.js?v=3"></script>
+<script src="/people.js?v=2"></script>
+<script src="/riders.js?v=4"></script>
 <script src="/cyclists.js?v=2"></script>
 <script src="/beach.js?v=2"></script>
 <script src="/drone.js?v=1"></script>
@@ -2026,7 +2027,7 @@ function updateBoats(dt){
     if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},1)){b.v=0;return;}
     b.s=(b.s+b.v*dt)%b.loop.len;b.x=q.x;b.y=q.y;b.a=q.a;});
 }
-function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);WILD.update(dt);BEACH.update(dt);DRONE.update(dt);} // small steps, so nothing jumps past anything at 8x
+function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);RIDERS.crowd(trMs);SPACE.step(dt);WILD.update(dt);BEACH.update(dt);DRONE.update(dt);} // small steps, so nothing jumps past anything at 8x
 let fLast=0;
 function step(dt){
   simT+=dt;trainStep();{const f=ferryNow();if(Math.abs(f-fLast-dt*1e3)>4e3){settle();clearXings();}fLast=f;}
@@ -2775,9 +2776,9 @@ function draw(t){
 }
 /* map view: each person is a small figure, players in their colours, and the oval has its boundary */
 function drawPeople(add){const V=VIS,beachDot=o=>{if(o.x<V[0]||o.x>V[2]||o.y<V[1]||o.y>V[3]||rtHidden(o.x,o.y,0))return;add(lay(o.x,o.y),depth(o.x,o.y),()=>{const p=P(o.x,o.y,0),k=cam.z,wet=o.kind==='swim'||o.kind==='tread'||o.kind==='wade',h=wet?.35:o.kind==='stand'?1.7:o.kind==='sit'||o.kind==='hug'?.7:.25;if(o.towel){ctx.fillStyle=shade(o.towel,env.kG);ctx.fillRect(p[0]-.8*k,p[1]-.45*k,1.6*k,.9*k);}ctx.fillStyle=shade(wet?o.sk:o.sw,env.kS);ctx.fillRect(p[0]-.42*k,p[1]-h*k,.84*k,h*k);ctx.fillStyle=shade(wet?o.hr:o.sk,env.kT);ctx.beginPath();ctx.arc(p[0],p[1]-(h+.25)*k,.3*k,0,7);ctx.fill();});},dot=(x,y,c,sk)=>{if(x<V[0]||x>V[2]||y<V[1]||y>V[3]||rtHidden(x,y,0))return;add(lay(x,y),depth(x,y),()=>{const p=P(x,y,0),k=cam.z;ctx.fillStyle=shade(c,env.kS);ctx.fillRect(p[0]-.34*k,p[1]-1.9*k,.68*k,1.9*k);ctx.fillStyle=shade(sk,env.kT);ctx.beginPath();ctx.arc(p[0],p[1]-2.2*k,.32*k,0,7);ctx.fill();});};
-  PEOPLE.L.forEach(g=>g.mem.forEach((m,i)=>{const q=PEOPLE.member(g,i);dot(q[0],q[1],m.sh,m.sk);}));PEOPLE.M.pl.forEach(p=>{if(!p.off)dot(p.x,p.y,p.sh,p.sk);});BUSPAX.L.forEach(p=>{if(p.g>.4)dot(p.x,p.y,p.sh,p.sk);});BEACH.L.forEach(o=>{if(BEACH.on(o))beachDot(o);});
+  {const at=p=>{const q=p.q;if(q&&q.on&&q.s>.4)dot(q.x,q.y,p.sh,p.sk);};PEOPLE.L.forEach(g=>g.mem.forEach(at));PEOPLE.M.pl.forEach(at);BUSPAX.L.forEach(p=>{if(p.g>.4)at(p);});}BEACH.L.forEach(o=>{if(BEACH.on(o))beachDot(o);});
   {const n=Math.min(.94,PEOPLE.S.seat*1.4),C=['#f2efe6','#2f3b52','#7a8794','#3a6ea5','#b9423a','#d98a3d','#5c8a63'];CAFES.S.forEach((q,i)=>{if(q.r<n)dot(q.x,q.y,C[i*5%7],['#f0c9a8','#d79f78','#9a6440'][i%3]);});} // at the café tables on the Cappuccino Strip
-  RIDERS.at(trMs).forEach(o=>{if(!o.in)dot(o.x,o.y,o.p.sh,o.p.sk);});
+  RIDERS.at(trMs).forEach(o=>{if(!o.in&&o.q&&o.q.on)dot(o.q.x,o.q.y,o.p.sh,o.p.sk);});
   if(PEOPLE.S.crowd>0){const c=WALKS.c,n=Math.min(c.length/2,PEOPLE.S.crowd);for(let i=0;i<n;i+=2)dot(c[i*2]/10,c[i*2+1]/10,['#d6202a','#ffffff','#2f3b52','#7a8794'][i/2%4],'#e6b58f');}}
 let fly=null;
 function flyTo(x,y,z){fly={x0:cam.x,y0:cam.y,z0:cam.z,x1:x,y1:y,z1:z,t:0};}

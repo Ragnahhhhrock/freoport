@@ -66,13 +66,16 @@ const BUSPAX=(function(){
   function update(dt,ms){T+=dt;scan-=dt;if(scan<=0){scan=.5;plan(ms);}
     for(const c of calls.values())while(c.due.length&&c.due[c.due.length-1]<=ms){const late=ms-c.due.pop();enter(c,late>2e4);}
     for(let i=L.length-1;i>=0;i--){const p=L[i];
-      if(p.st==='step'){p.in+=dt;p.mv=IN;p.up=Math.min(1,p.in/.4);p.x+=p.ix*dt;p.y+=p.iy*dt;if(p.in>=1)drop(i);continue;} // through the door
-      p.g=Math.min(1,p.g+dt/.6);
+      if(p.st==='step'){if(p.q&&p.q.on&&p.q.lag>.35&&(p.jam=(p.jam||0)+dt)<8)continue;p.in+=dt;p.mv=IN;p.up=Math.min(1,p.in/.4);p.x+=p.ix*dt;p.y+=p.iy*dt;if(p.in>=1)drop(i);continue;} // through the door
+      const lag=!p.q?0:p.q.on?p.q.lag:9;p.g=Math.min(1,p.g+dt/.6);
       if(p.st==='wait'){const s=p.s,v=s.bus;turn(p,p.sit?s.a+Math.PI/2:v?Math.atan2(v.py-p.y,v.px-p.x):s.a+Math.PI-.45+p.turn,dt*2.2);continue;}
       const a=p.path[p.k0],b=p.path[p.k0+1];if(!b){end(p,i);continue;}
+      // held up by somebody else: wait for them, and do not step up to the door until they are really there
+      if((lag>.6||lag>.2&&p.st==='on'&&p.k0===p.path.length-2&&p.u>.9*Math.hypot(b[0]-a[0],b[1]-a[1]))&&(p.jam=(p.jam||0)+dt)<14){p.mv=0;continue;}if(lag<.2)p.jam=0;
       const d=Math.hypot(b[0]-a[0],b[1]-a[1]);p.u+=p.v*dt;p.mv=p.v;const f=Math.min(1,p.u/d);p.up=p.st==='off'&&!p.k0?Math.min(1,(1-f)/.35):0;p.x=a[0]+(b[0]-a[0])*f;p.y=a[1]+(b[1]-a[1])*f;turn(p,Math.atan2(b[1]-a[1],b[0]-a[0]),dt*7);
       if(p.st==='away'&&p.k0>=p.path.length-3){p.fade=(p.fade===undefined?1:p.fade)-dt/1.6;p.g=Math.max(0,Math.min(p.g,p.fade));if(p.g<=0){drop(i);continue;}}
-      if(p.u>=d){p.u-=d;p.k0++;if(p.k0>=p.path.length-1)end(p,i);}}}
+      if(p.u>=d){p.u-=d;p.k0++;if(p.k0>=p.path.length-1)end(p,i);}}
+    for(const p of L)p.q=SPACE.want(p,p.x,p.y,p.a,p.k,0,p.st==='step'?.2:.6);}
   function end(p,i){if(p.st==='in')stand(p);else if(p.st==='on'){p.st='step';p.in=0;const o=doorAt(p.bus,0),q=doorAt(p.bus,0,SIDE-IN);p.ix=q[0]-o[0];p.iy=q[1]-o[1];p.a=Math.atan2(p.iy,p.ix);p.bus.load=(p.bus.load||0)+1;}else if(p.st==='off'){p.bus=null;if(p.after&&p.after.length)send(p,p.after,'away');else away(p);if(p.path.length<2)drop(i);}else drop(i);}
   function gone(v){for(const p of L)if(p.bus===v){if(p.st==='step')continue;away(p);if(p.path.length<2)p.path.push([p.x+.1,p.y]);}}
   function clear(){for(let i=L.length-1;i>=0;i--)drop(i);calls.clear();done.clear();scan=0;}
