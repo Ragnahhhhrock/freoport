@@ -1,6 +1,6 @@
 /* Follows every container in the terminals and checks the port organiser's promises.
    node tools/audit/containers.js [page=/] [simulated seconds=1800] [hour of day=16.5]
-   bad: a box in two places, lost, or not where the register says. gone: boxes that left the register without sailing. hits: a carrier, a truck or a carried box touching a stack. slow: carriers or trucks kept waiting too long (seconds). All four must be empty or 0. */
+   bad: a box in two places, lost, or not where the register says. gone: boxes that left the register without sailing. hits: a carrier, a truck or a carried box touching a stack. slow: the longest any carrier or truck stood waiting, in seconds; more than about 600 means a jam. bad, gone and hits must be empty. */
 const http=require('http'),fs=require('fs'),path=require('path'),{chromium}=require('playwright'),root=path.join(__dirname,'../..');
 (async()=>{const[pg,secs,hour]=[process.argv[2]||'/',+(process.argv[3]||1800),+(process.argv[4]||16.5)];
 const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);

@@ -1,6 +1,6 @@
 # Freoport design system: Control Room
 
-A port operations console: near-black ground, phosphor and cyan signals, monospaced data, square corners. Source of truth is `freoport.css` (tokens on `:root`, prefixed `--fp-`). Live reference: https://freoport.com/design/
+A port operations console: near-black ground, phosphor and cyan signals, monospaced data, square corners. Source of truth is `freoport.css` (tokens on `:root`, prefixed `--fp-`).
 
 ## Colour
 | Token | Hex | Use |
@@ -27,7 +27,7 @@ Blog category colours live in `CATS` in `tools/build-blog.js`, one unique colour
 Radius 2px everywhere, except the blog category menu, category labels and type labels, which are pills (`--fp-pill`). Border `1px solid var(--fp-line)`. Spacing scale 4, 8, 12, 16, 24, 32, 48px (`--fp-s1`…`--fp-s7`). Shadow only on floating map controls.
 
 ## Components
-Header + nav, post card (16:9 screenshot at left, stacked above the text on phones), category label, category menu pill (tinted in its colour, solid when selected), pager, previous/next post links (`.postnav`: older left, newer right, stacked on phones), figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls. See `/design/` for live examples.
+Header + nav, post card (16:9 screenshot at left, stacked above the text on phones), category label, category menu pill (tinted in its colour, solid when selected), pager, previous/next post links (`.postnav`: older left, newer right, stacked on phones), figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls.
 
 ### Wind readout
 `#wind` on the model borrows from "The Doctor" design proposal; it is the only element that does. Everything else stays Control Room.
@@ -43,7 +43,7 @@ Header + nav, post card (16:9 screenshot at left, stacked above the text on phon
 On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and 30 Products icons, and a short footer show. Controls reveals the time slider, sound, Blog, About, wind, latest update and the camera player. Every menu section starts closed. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
 
 ### View menus
-`#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle), always on show, phones included. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS` and `TOWN` in `3d/director.js`; do not add loose view buttons to the row. The only exception is the whale or shark sighting button.
+`#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle), always on show, phones included. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS` and `TOWN` in `3d/director.js`; do not add loose view buttons to the row.
 
 `#camPlay`, the camera player, is a fixed width (full width on phones) and must never resize or move when the view changes. Captions take the space left over: one line on desktop, up to two on phones. Nothing in `#camRow` may change width when selected, so mark the active button without changing its font weight, and the sighting button sits above the player, out of the flow.
 

@@ -106,14 +106,14 @@ const WILD=(function(){
 
   /* ---------- the menu buttons: go to an animal and stay with it until the visitor moves the camera ---------- */
   const podAt=p=>{const q=p.p.at(p.s-5);return{x:q[0],y:q[1],a:q[2]};};
-  function find(k){if(k==='whale'){if(!whale||whale.t>whale.end-70)callWhale(0);return{o:whale,h:2};}if(k==='shark'){if(!shark||shark.t>shark.end-70)callShark(0);return{o:shark,h:1};}
+  function find(k){
     if(k==='dolphin')return{get o(){return podAt(PODS[0]);},h:1};if(k==='sealion')return{o:animals.find(a=>a.k==='sealion'),h:2,still:true};const f=FLOCKS.find(f=>f.id==='port');return{o:f,h:8,still:true};}
-  function look(){const o=watch.o;if(!o||(o===whale&&!whale)){watch=null;return;}if((watch.i&&typeof fly!=='undefined'&&fly)||(window.DIRECTOR&&(DIRECTOR.on||DIRECTOR.held))){return;}const e=watch.e=Math.min(1,(watch.e||0)+.02);const q=aim(o,cam.yaw,cam.z);cam.x+=(q[0]-cam.x)*e*.2;cam.y+=(q[1]-cam.y)*e*.2;}
+  function look(){const o=watch.o;if(!o){watch=null;return;}if((watch.i&&typeof fly!=='undefined'&&fly)||(window.DIRECTOR&&(DIRECTOR.on||DIRECTOR.held))){return;}const e=watch.e=Math.min(1,(watch.e||0)+.02);const q=aim(o,cam.yaw,cam.z);cam.x+=(q[0]-cam.x)*e*.2;cam.y+=(q[1]-cam.y)*e*.2;}
   // the 3D camera looks a little above the ground, so aim short of a swimmer to bring it to the middle of the view
   const aim=(o,yaw,z)=>{if(!window.R3D)return[o.x,o.y];const k=.27*H/(2*Math.tan(16*Math.PI/180)*VW.S*z),f=Math.PI/4+yaw;return[o.x+Math.sin(f)*k,o.y+Math.cos(f)*k];};
-  function go(k){const w=find(k);if(!w.o)return;if((k==='whale'||k==='shark')&&window.DIRECTOR){watch=null;DIRECTOR.hold('sea',k);return;} // the chase camera also pulls back to show the coast
-    if(k==='birds')birds.forEach(b=>{if(b.f===w.o&&awake())b.t=b.st==='sit'?rr(1,5):Math.max(b.t,60);});const o=w.o,size={whale:46,shark:22,dolphin:34,sealion:17,birds:36}[k],three=!!window.R3D,z=three?H/(2*Math.tan(16*Math.PI/180)*VW.S*size*1.75)*(H>W?.75:1):k==='whale'||k==='shark'?.6:Math.min(3.4,300/size),yaw={whale:-.5,birds:-.75,sealion:3.2,shark:2.2,dolphin:-.6}[k];
-    const q=w.still?[o.x,o.y]:aim(o,yaw,z);three?flyTo(q[0],q[1],z,yaw,{birds:.17}[k]||.24):flyTo(o.x,o.y,z);watch=w.still?null:Object.assign(Object.create(null),{get o(){return k==='whale'?whale:k==='shark'?shark:w.o;},i:true,e:0});}
+  function go(k){const w=find(k);if(!w.o)return;
+    if(k==='birds')birds.forEach(b=>{if(b.f===w.o&&awake())b.t=b.st==='sit'?rr(1,5):Math.max(b.t,60);});const o=w.o,size={dolphin:34,sealion:17,birds:36}[k],three=!!window.R3D,z=three?H/(2*Math.tan(16*Math.PI/180)*VW.S*size*1.75)*(H>W?.75:1):Math.min(3.4,300/size),yaw={birds:-.75,sealion:3.2,dolphin:-.6}[k];
+    const q=w.still?[o.x,o.y]:aim(o,yaw,z);three?flyTo(q[0],q[1],z,yaw,{birds:.17}[k]||.24):flyTo(o.x,o.y,z);watch=w.still?null:Object.assign(Object.create(null),{get o(){return w.o;},i:true,e:0});}
   const stop=()=>{watch=null;};addEventListener('pointerdown',e=>{if(e.target&&e.target.id==='c')stop();},true);addEventListener('wheel',stop,{capture:true,passive:true});addEventListener('keydown',stop,true);
   return{birds,animals,splashes,puffs,FLOCKS,PODS,RAYS,LANES,SP,SEATS,update,go,gone,podAt,callWhale,callShark,where,shoreOf,awake,season,step,get whale(){return whale;},get shark(){return shark;},get T(){return T;}};
 })();
@@ -130,10 +130,10 @@ function drawBirds(t){if(cam.z<.5)return;const V=VIS,C={gull:['#fff','#aab2b8'],
     if(env.dirS>.1&&b.z<40){ctx.globalAlpha=.18*env.dirS;const q=[b.x+b.z*env.shV[0],b.y+b.z*env.shV[1]];line3(q[0]-n*k*.8,q[1]+c*k*.8,0,q[0]+n*k*.8,q[1]-c*k*.8,0,.22*k,'#0b1218');ctx.globalAlpha=1;}
     for(const e of[-1,1]){L(at(.05,0,.1),at(.12,e*.45,.1+f*.45),.24,C[b.sp][1]);L(at(.12,e*.45,.1+f*.45),at(-.12,e*.98,.1+f*.7),.15,C[b.sp][1]);}L(at(.42,0,.1),at(-.4,0,.1),.2,C[b.sp][0]);});}
 /* The tracker: where a whale or shark has been, which way it is going, and a dashed line to the nearest shore with the distance on it. Drawn over both views whenever the animal and that bit of shore are both on the screen. */
-function trackWild(o){const v=window.DIRECTOR&&(DIRECTOR.on||DIRECTOR.held)&&DIRECTOR.shot,A=v&&v.animal===o?Math.max(0,Math.min(1,(v.w-.35)*3)):1;if(!A)return 0; // it fades in as the chase camera pulls back
+function trackWild(o){
   const at=(x,y)=>P(x,y,-2.2),p=at(o.x,o.y),q=at(o.sx,o.sy),on=v=>v[0]>8&&v[0]<W-8&&v[1]>8&&v[1]<H-8;if(!on(p)||!on(q))return 0;const L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<60)return 0;
-  const cy='#5CF2B0',am='#FFB547',C=Math.cos(o.a),S=Math.sin(o.a);ctx.save();ctx.globalAlpha=A;ctx.lineCap='round';
-  ctx.fillStyle=cy;o.track.forEach((v,i)=>{const e=at(v[0],v[1]);if(!on(e)||Math.hypot(e[0]-p[0],e[1]-p[1])<16)return;ctx.globalAlpha=A*(.35+.55*i/o.track.length);ctx.beginPath();ctx.arc(e[0],e[1],2.2,0,7);ctx.fill();});ctx.globalAlpha=A;
+  const cy='#5CF2B0',am='#FFB547',C=Math.cos(o.a),S=Math.sin(o.a);ctx.save();ctx.lineCap='round';
+  ctx.fillStyle=cy;o.track.forEach((v,i)=>{const e=at(v[0],v[1]);if(!on(e)||Math.hypot(e[0]-p[0],e[1]-p[1])<16)return;ctx.globalAlpha=(.35+.55*i/o.track.length);ctx.beginPath();ctx.arc(e[0],e[1],2.2,0,7);ctx.fill();});ctx.globalAlpha=1;
   const r=Math.max(12,Math.min(26,L*.07)),ux=(q[0]-p[0])/L,uy=(q[1]-p[1])/L,line=(c,n)=>{ctx.strokeStyle=c;ctx.lineWidth=n;ctx.beginPath();ctx.moveTo(p[0]+ux*r,p[1]+uy*r);ctx.lineTo(q[0],q[1]);ctx.stroke();};
   ctx.setLineDash([7,6]);line('rgba(11,18,24,.55)',4);line(am,2);ctx.setLineDash([]);ctx.fillStyle=am;ctx.beginPath();ctx.arc(q[0],q[1],4,0,7);ctx.fill();
   ctx.strokeStyle=cy;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.stroke();
