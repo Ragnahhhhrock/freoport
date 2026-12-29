@@ -112,8 +112,17 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     ()=>pick(few(trucks).map(k=>chase('Port truck',()=>trucks.includes(k)?{x:k.x,y:k.y,h:2.5,a:Math.atan2(k.dy,k.dx),v:4}:null,32,14,TRAIL))),
     ()=>pick(few(RTV.filter(v=>(v.t==='car'||v.t==='van')&&v.v>5)).map(v=>chase('Traffic in Fremantle',road(v,1.5,()=>RTV),21,15,TRAIL)))];
   /* ---------- a whale or a shark: the auto camera drops what it is doing and follows until it has gone; at any other time a button offers the view ---------- */
-  let seen=null;const about=()=>{const w=WILD.whale,s=WILD.shark;return w&&w.t<100?w:s&&s.t>2.5&&s.t<112?s:null;};
-  function beast(){const c=about();if(!c)return null;const w=c===WILD.whale;return pick([chase(c.name,()=>(w?WILD.whale:WILD.shark)===c&&c.t<(w?101:113)?{x:c.x,y:c.y,h:w?0:-1.8,a:c.a,v:(w?1.9:2.1)*simSpeed}:null,w?33:12,w?9:14,[[60,95],[125,80],[35,75]],'Chase',0)]);}
+  let seen=null;const about=()=>{const w=WILD.whale,s=WILD.shark;return w&&w.t<w.end-6?w:s&&s.t<s.end-6?s:null;};
+  const there=c=>(c===WILD.whale||c===WILD.shark)&&c.t<c.end-5;
+  // from close by
+  function near(c){const w=c===WILD.whale;return pick([chase(c.name,()=>there(c)?{x:c.x,y:c.y,h:w?0:-1.8,a:c.a,v:c.v*simSpeed}:null,w?33:12,w?9:14,[[60,95],[125,80],[35,75]],'Chase',0)]);}
+  // the coast view: animal and nearest shore together, seen from high up. On a wide screen the camera looks up or down the coast with the animal on one side and the beach on the other; on a tall one it looks in from the sea
+  function coast(c){const w=c===WILD.whale,tall=()=>H>W,name=()=>c.name+', '+WILD.where(c);let last=null;
+    const at=()=>{if(!there(c))return null;const b=Math.atan2(c.sy-c.y,c.sx-c.x),a=tall()?b:c.a+wrap(b-c.a)*.3;return last={x:mix(c.x,c.sx,.5),y:mix(c.y,c.sy,.5),h:0,a};};if(!at())return null;
+    return{name:name(),title:()=>there(c)?name():c.name,note:'Coast view',coast:true,at,follow:true,fixed:true,get size(){const d=Math.hypot(c.sx-c.x,c.sy-c.y);return Math.max(110,d*(tall()?1.15:1));},skip:0,p0:(tall()?38:27)*D,p1:(tall()?38:27)*D,k0:1,k1:1,o0:0,o1:0};}
+  // the tour takes the two in turn, the coast view first
+  let bn=0;function beast(){const c=about();if(!c)return null;if(c!==beast.c){beast.c=c;bn=0;}return bn++%2?near(c):coast(c);}
+  let close=false;const sea=()=>{const c=about();return c&&(close?near(c):coast(c));};
   // otherwise a pod of dolphins or a flock of gulls
   function wild(){const b=beast();if(b)return b;
     const p=WILD.PODS[Math.floor(Math.random()*2)],F=WILD.FLOCKS.filter(f=>f.sp==='gull'&&WILD.birds.some(b=>b.f===f&&b.st!=='sit'));if(F.length&&Math.random()<.5){const f=F[Math.floor(Math.random()*F.length)];return orbit('Silver gulls',{x:f.x,y:f.y,h:f.z+2},f.r*1.7,12,null,'Wildlife');}
@@ -183,7 +192,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   // round and round one place, a lap every 80 seconds
   function circle(name){const l=LANDMARKS.find(v=>v[0]===name),q={x:l[1],y:l[2],h:l[3]},y0=cam.yaw;return{name,note:'Orbit',at:()=>q,size:l[4]*1.1,skip:l[4]*.55,p0:l[5]*D,p1:l[5]*D,k0:1,k1:1,o0:y0,o1:y0,spin:calm?0:TAU/80,spun:0};}
   function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
-  function hold(id){drop();on=false;idle=null;fly=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():id==='museum'?circle('WA Maritime Museum'):id==='anglers'?circle('Fishing off the North Mole'):id==='sea'?beast()||still('entrance'):/^(tug|pilot)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=null;shot.hold=q;
+  function hold(id){drop();on=false;idle=null;fly=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():id==='museum'?circle('WA Maritime Museum'):id==='anglers'?circle('Fishing off the North Mole'):id==='sea'?sea()||still('entrance'):/^(tug|pilot)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=null;shot.hold=q;
     if(calm){from=null;fade=1;}else{from={...cam,h:cam.hk?cam.h:null};ft=0;fade=0;}show();}
 
   /* ---------- running order ---------- */
@@ -241,13 +250,15 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   bar.querySelector('.pv').onclick=()=>step(-1);bar.querySelector('.nx').onclick=()=>step(1);
   pp.onclick=()=>{if(on)stop(false);else start();};
   function add(id,label,go){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{go();b.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'});};btn[id]=b;row.appendChild(b);}
-  add('sea','',()=>hold('sea'));btn.sea.hidden=true;btn.sea.style.display='none';
+  add('sea','',()=>{close=held==='sea'&&!close;hold('sea');}); // pressed again, it swaps between the coast view and the close-up
+  btn.sea.hidden=true;btn.sea.style.display='none';
   PRESETS.forEach(v=>add(v[0],v[1],()=>hold(v[0])));
   // a sighting begins or ends
   function watch(){const c=about();if(c===seen)return;seen=c;const b=btn.sea;b.style.display=c?'':'none';b.hidden=!c;
-    if(c){b.textContent=c===WILD.whale?'Whale spotted: watch':'Shark spotted: watch';row.scrollTo({left:0,behavior:calm?'auto':'smooth'});if(on&&shot&&!first&&!shot.opening){drop();hi=hist.length-1;begin();}}
+    if(c){row.scrollTo({left:0,behavior:calm?'auto':'smooth'});if(on&&shot&&!first&&!shot.opening){drop();hi=hist.length-1;begin();}show();}
     else if(held==='sea')stop(false);}
-  function show(){for(const id in btn){const o=held===id;btn[id].classList.toggle('on',o);btn[id].setAttribute('aria-pressed',o);}
+  function show(){const c=seen;if(c)btn.sea.textContent=(c===WILD.whale?'Whale':'Shark')+(held!=='sea'?' spotted: watch':close?': coast view':': close up');
+    for(const id in btn){const o=held===id;btn[id].classList.toggle('on',o);btn[id].setAttribute('aria-pressed',o);}
     pp.innerHTML=on?PAUSE:PLAY;pp.title=on?'Pause auto camera':'Start auto camera';pp.setAttribute('aria-label',pp.title);bar.classList.toggle('on',!!(on||held));
     const s=(on||held)&&shot&&shot.name;cap.textContent=s?shot.note+': '+shot.name:held&&held!=='sea'?PRESETS.find(v=>v[0]===held)[1]:idle!==null?'Auto camera resumes in a minute':'Auto camera paused';}
   show();
@@ -255,6 +266,7 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
 
   let was=performance.now(),ready=0;
   return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,see,LANDMARKS,ROUTES,
+    sea(){close=false;watch();hold('sea');}, // from the menu: the animal is already on its way
     // for screenshots and checks: hold one view at a point u (0 to 1) of its run
     pose(s,u){on=true;held=null;shot=s;from=null;fade=0;t=u*every;const q=s.at(u);s.head=q.a||0;s.pitch=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
     tick(){const now=performance.now(),dt=Math.min(.25,(now-was)/1000);was=now;for(const c of cranes)c.slow=held==='crane'&&shot&&shot.crane===c?4:1;if(ready<2){if(++ready===2)H0=heights();return;}
