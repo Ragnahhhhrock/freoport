@@ -94,3 +94,11 @@ No two moving things may overlap, in either view.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
 - Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. Visitors whose device asks for reduced motion start with it off.
 - `/map/` has no auto camera.
+
+## Sound effects
+
+- `sound.js` (shared by both views) listens to the simulation and plays it; it never changes any movement. `sound-synth.js` makes every sound in a worker, so there are no recordings and no licences to track.
+- Loudness, full-volume distance and fade-out distance for each sound are in `KIND` (engines and other loops) and `HIT` (clunks, horns). The ear sits part-way between the camera and what it looks at.
+- Terminals work in rushes (`rush`), scaled by how many of the berth's cranes are working.
+- Off until the visitor presses the button (N key); the choice is kept in `localStorage` as `fpSfx`.
+- After changing either file, raise its `?v=` number (in `map/index.html` for `sound.js`, in `sound.js` for `sound-synth.js`).
