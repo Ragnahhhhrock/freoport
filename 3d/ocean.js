@@ -1,4 +1,4 @@
-/* Moving sea for the 3D port (preview at /sea-preview/ only; the home page keeps its flat sea).
+/* Moving sea for the 3D port (home page). The /map/ view keeps its flat colour.
    Swell and wind waves are sums of real wave trains at true scale (1 unit = 1 m) and true speed, driven by the Open-Meteo marine model for Gage Roads.
    - fields(): travel time of the swell across an estimated seabed (eikonal equation), so crests slow, bend and wrap round the moles; plus how much swell and wind each spot is exposed to.
    - the same sums run on the graphics card (surface) and in ride() (how vessels heave, pitch and roll).

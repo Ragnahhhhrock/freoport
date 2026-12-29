@@ -1,7 +1,7 @@
 ---
 title: Surf rescue craft and jet skis run the coast off Port Beach
 date: 2026-12-29
-time: 17:36
+time: 17:37
 type: feature
 category: Sea
 summary: The surf club's inflatable rescue boat and rescue jet ski now work the water off Port Beach and Leighton, and people ride their own jet skis up and down the coast.
@@ -25,7 +25,7 @@ Both are out on weekends and public holidays from October to early April, the da
 
 Riders come down from the north alone, in pairs or in threes, turn off the North Mole and head back. Some carry a passenger. There are more on weekends, and none after dark, in heavy rain or fog, or when it is blowing close to a gale.
 
-![Jet skis in different sizes and colours](/blog/img/surf-rescue-jet-skis/jet-skis.jpg)
+![A jet ski with a passenger off Port Beach](/blog/img/surf-rescue-jet-skis/jet-skis.jpg)
 
 They stay more than 200 m off the beach, and the rescue boat slows down as it nears the sand. WA's limit is [8 knots within 50 m of the shore or swimmers](https://transport.wa.gov.au/imarine/speed-limits.asp).
 
