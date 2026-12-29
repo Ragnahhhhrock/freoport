@@ -11,12 +11,12 @@ export function makeRoadSigns({THREE,K,scene,GY}){
     k.box(-.16,3.05*S,0,.05,1.5*S,.66*S,WH).box(-.19,3.09*S,0,.05,1.42*S,.58*S,BK).box(-.02,3.2*S,0,.24,1.2*S,.36*S,'#1f2326');
     for(let i=0;i<3;i++){const y=(3.42+i*.38)*S;k.box(-.36,y+.13*S,0,.3,.025,.34*S,BK);for(const s of[-1,1])k.box(-.33,y-.06*S,s*.165*S,.24,.2*S,.02,BK);}
     k.box(-.1,1.05,0,.1,.2,.14,'#d9d9d2');place(k.geo(),vc,sig);}
-  const lens=new THREE.InstancedMesh(new THREE.CircleGeometry(.145*S,14).rotateY(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#fff'}),Math.max(1,sig.length*3));lens.frustumCulled=false;
+  const lens=new THREE.InstancedMesh(new THREE.CircleGeometry(.165*S,16).rotateY(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#fff'}),Math.max(1,sig.length*3));lens.frustumCulled=false;
   const LY=i=>(4.18-i*.38)*S;sig.forEach((p,n)=>{const c=p.dx,s=p.dy;for(let i=0;i<3;i++){D.position.set(p.x-c*.222,GY+.1+LY(i),p.y-s*.222);D.rotation.set(0,-yaw(p),0);D.updateMatrix();lens.setMatrixAt(n*3+i,D.matrix);lens.setColorAt(n*3+i,col.set('#222'));}p.st=-1;});scene.add(lens);
   const ON=['#ff2d1f','#ffae1a','#2cf07a'],OFF=['#3a100d','#38270a','#0b3018'];
 
   /* ---------- stop lines ---------- */
-  if(SIG.lines.length){const m=inst(new THREE.PlaneGeometry(.45,1).rotateX(-Math.PI/2),M('#e9e9e2',{roughness:.7,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-20}),SIG.lines.map(l=>({x:l.x,y:GY+.235,z:l.y,a:-Math.atan2(l.dy,l.dx),sz:l.w})),false);m.renderOrder=9;scene.add(m);}
+  if(SIG.lines.length){const m=inst(new THREE.PlaneGeometry(.45,1).rotateX(-Math.PI/2),M('#e9e9e2',{roughness:.7,polygonOffset:true,polygonOffsetFactor:-9,polygonOffsetUnits:-36}),SIG.lines.map(l=>({x:l.x,y:GY+.235,z:l.y,a:-Math.atan2(l.dy,l.dx),sz:l.w})),false);m.renderOrder=9;scene.add(m);}
 
   /* ---------- standard signs: one texture per kind ---------- */
   const face=(w,h,fn,px=256)=>new THREE.MeshStandardMaterial({map:tex(px,Math.round(px*h/w),fn),roughness:.55,alphaTest:.5});
@@ -51,5 +51,5 @@ export function makeRoadSigns({THREE,K,scene,GY}){
     const k=new Kit();for(const s of[-1,1])k.cyl(0,0,s*w*.3,.08,y0+h*(d.finger&&s?.9:.94),GV,.08,8);g.add(m,b,k.mesh());g.position.set(d.x,GY+.1,d.y);g.rotation.y=-Math.atan2(d.dy,d.dx);scene.add(g);made.push(g);});
 
   return{made,update(night,dyn){let ch=false;sig.forEach((p,n)=>{const s=SIG.state(p.S,p.g);if(s!==p.st){p.st=s;for(let i=0;i<3;i++)lens.setColorAt(n*3+i,col.set(i===2-0&&s===2||i===1&&s===1||i===0&&s===0?ON[i]:OFF[i]));ch=true;}
-      if(night&&Math.abs(p.x-cam.x)<700&&Math.abs(p.y-cam.y)<700)dyn(p.x-p.dx*.4,GY+.1+LY(s),p.y-p.dy*.4,2.2,s===2?'green':s===1?'amber':'red',.9);});if(ch)lens.instanceColor.needsUpdate=true;}};
+      if(night&&Math.abs(p.x-cam.x)<700&&Math.abs(p.y-cam.y)<700)dyn(p.x-p.dx*.4,GY+.1+LY(s),p.y-p.dy*.4,3.2,s===2?'green':s===1?'amber':'red',1);});if(ch)lens.instanceColor.needsUpdate=true;}};
 }

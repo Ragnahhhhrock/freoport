@@ -1,4 +1,5 @@
 /* Eating out: the café tables on the Cappuccino Strip, Cicerello's on the harbour, and the Little Creatures complex.
+   On the Cappuccino Strip this covers the tables towards the Markets; Market Street to Essex Street, venue by venue, is in /cafes.js and strip.js.
    Draws the furniture, the people at it, those walking to and from it, and the floor staff.
    Everyone is worked out from the clock: each table has a run of visits, and hashes decide who comes, from where, and how long they stay. The same moment always shows the same people.
    Walking routes are generated into dining-data.js by tools/people/dining-ways.js. Run that after moving any table, door or building here.

@@ -1,7 +1,7 @@
 ---
 title: Container trucks no longer reverse the length of the yard
 date: 2026-12-29
-time: 19:45
+time: 20:13
 type: fix
 category: Port Operations
 summary: Trucks in the container yard were backing up for as much as 200 metres. They now drive a one-way loop between the stacks and never reverse.

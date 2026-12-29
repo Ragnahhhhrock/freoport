@@ -18,7 +18,7 @@ road=ras([rings(o) for o in H if o['k']=='road'])
 from shapely.geometry import LineString,Polygon
 from shapely.ops import unary_union
 NARROW={433,873,15,788,1248,1249,1654,946,872,1653};RW=[0,5,7,11,15,18];pt=lambda f:[(f[i],f[i+1]) for i in range(0,len(f),2)]
-u=unary_union([LineString(pt(f)).buffer((5.5 if i in NARROW else RW[c])/2+.5,cap_style=1) for i,(c,f) in enumerate(geo['road']) if c>=2]).buffer(1.6).buffer(-1.6)
+u=unary_union([LineString(pt(f)).buffer((5.5 if i in NARROW else RW[c])/2+.5,cap_style=1) for i,(c,f,*_) in enumerate(geo['road']) if c>=2]).buffer(1.6).buffer(-1.6)
 drive=ras([[[c for q in r.coords for c in q] for r in [p.exterior,*p.interiors]] for p in getattr(u,'geoms',[u])])
 land=ras([rings(o) for o in H if o['k']=='land'])
 rail=ras([rings(o) for o in H if o['k']=='ballast'])

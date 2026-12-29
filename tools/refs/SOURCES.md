@@ -996,6 +996,13 @@ Looked at only; none of these photographs are copied into this repository or sho
 - [DAF CF, North Fremantle, 2020 (01).jpg](https://commons.wikimedia.org/wiki/File:DAF_CF,_North_Fremantle,_2020_%2801%29.jpg) and [Freightliner Coronado, North Fremantle, 2020 (02).jpg](https://commons.wikimedia.org/wiki/File:Freightliner_Coronado,_North_Fremantle,_2020_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0: posts and wire along Port Beach Road
 - Boundaries and Victoria Quay fence lines: OpenStreetMap
 
+## The Cappuccino Strip, Market Street to Essex Street (3d/strip.js, cafes.js)
+
+- Tenants, order along the street and plots: OpenStreetMap API, read 29 Dec 2026 (ODbL)
+- Fronts, awnings, verandahs and table styles: Google Street View, March 2025, viewed only, not stored
+- Capri closing 13 Dec 2026, reopening early 2027 under new owners: PerthNow, 9 Dec 2026
+- 37 South Terrace: no tenant found, so it carries no name
+
 ## Container truck movements in the yard (LOOPS in map/index.html)
 
 - Google Maps aerial views of North Quay, viewed 29 Dec 2026, not stored (imagery credited to Airbus, Maxar and Vexcel): Patrick's truck area at 32.0387 S, 115.7457 E has angled bays between two roads whose arrows point the same way, and a separate lane out

@@ -166,7 +166,8 @@ No two moving things may overlap, in either view.
 
 ## Birds and marine life
 
-- `wildlife.js` (shared by both views) moves the animals and draws them on the map; `3d/wildlife.js` builds the 3D bodies. Flocks are the `FLOCKS` list, dolphin tracks `PODS`, whale places `SPOTS`, shark tracks `HUNT`.
+- `wildlife.js` (shared by both views) moves the animals and draws them on the map; `3d/wildlife.js` builds the 3D bodies. Flocks are the `FLOCKS` list, dolphin tracks `PODS`, whale and shark tracks `LANES`.
+- Whales and sharks always travel up or down the coast: each visit runs one way along a lane for 180 s (whale, 2.4 m/s) or 170 s (shark, 2.1 m/s). Humpbacks go north June to August and south September to November; outside those months, and for sharks, the direction is random. `shoreOf()` finds the nearest shore and distance; `trackWild()` draws the track, heading and distance line in both views, once the camera has pulled back.
 - Known: species; dolphins in the Inner Harbour all year (Fremantle Ports); humpbacks June to November (WA whale watch operators); the Rous Head fairy tern sanctuary (Fremantle Ports). Assumed: numbers, places, timing and tracks. Whales and sharks appear far more often than in life.
 - Birds circle over fixed places clear of ship, ferry and boat tracks. Swimmers stay under while a hull is near. Bodies are enlarged, and distant birds more so.
 - Resting places are read off the finished 3D scene: run `node tools/wildlife/seats.js` after moving a beach, mole, shed or terminal.
@@ -194,6 +195,13 @@ No two moving things may overlap, in either view.
 - Swell height, period and direction, a second swell and wind waves come from the Open-Meteo marine model for Gage Roads (`SEA_URL` in `map/index.html`), checked every 15 minutes (a failed first try is repeated after 15 seconds). It is a forecast model, not the Cottesloe or Rottnest wave buoy. A weather preset in the panel uses that preset's sea instead.
 - Waves are drawn at true height, length and speed. They slow and bend over the seabed and are blocked by the moles. Vessels heave, pitch and roll on the same waves, and swimmers follow the surface.
 - Estimated: seabed depth, sheltering, surf, foam and the beach slope.
+
+## Beach drone
+
+- `drone.js` (shared by both views) flies a quadcopter from the sand between Port Beach and Leighton and turns its pilot to watch it. `3d/drone.js` builds both. The map view draws its own simple shapes. The sound is `drone` in `sound-synth.js`.
+- Check after any change to it, the beachgoers, gulls, small craft or helicopter routes: `node tools/audit/drone.js 7200 11`; `bad` must be empty. To see a flight at once, run `DRONE.launch()` in the console.
+- Published: under 120 m, 30 m from people and never over them, in sight, daylight only, not in cloud or fog, and land when a helicopter is near ([CASA](https://www.casa.gov.au/sites/default/files/2021-07/know-your-drone-flying-for-fun.pdf), [CASA](https://www.casa.gov.au/node/566)).
+- Estimated: that anyone flies here, places, tracks, heights, speeds, timing and the wind limit. Local council rules were not checked. It is drawn 1.25 times real size beside the pilot, and up to about 9 times when high and far away.
 
 ## Surf rescue craft and jet skis
 

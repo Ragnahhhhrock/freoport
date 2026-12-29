@@ -48,7 +48,9 @@ const PT=(function(){
   function gate(){if(trk.m){if(trk.w==='out')return[262,516];const R=TRAINS.down;return TRAINS.at(R,R.len-60);}
     if(trk.w==='in'){const q=BUS.at(BUS.path(trk.trip.r[0]),20);return[q[0],q[1]];}const s=BUS.B.stops[trk.trip.r[3][spot(trk.trip,'out')]];return[s[1],s[2]];}
   const three=()=>window.R3D&&window.DIRECTOR,BASE=27*Math.PI/180,near=(a,b)=>b+Math.atan2(Math.sin(a-b),Math.cos(a-b));
-  function go(o){trk.on=true;trk.p=[o.x,o.y];const k=H>W?.62:1;
+  // a spring that settles without bouncing, and does not trail behind a target moving at a steady speed tv (as in 3d/director.js)
+  const spring=(o,k,to,tv,w,dt)=>{const v=k+'v';o[v]=(o[v]+dt*(w*w*(to-o[k])+2*w*tv))/(1+2*w*dt+w*w*dt*dt);o[k]+=o[v]*dt;};
+  function go(o){trk.on=true;trk.p=[o.x,o.y];trk.l=null;trk.top=null;const k=H>W?.62:1;
     if(three()){const z=(trk.m?6.5:11)*k,dist=H/(2*Math.tan(R3D.camera.fov*Math.PI/360)*VW.S*z),b=Math.atan2(-Math.cos(o.a),-Math.sin(o.a))-Math.PI/4;
       // over the shoulder, from whichever side has the clearest view
       const best=[.6,-.6,1.1,-1.1,.2,2.4,-2.4].map((w,i)=>[DIRECTOR.see({x:o.x,y:o.y,h:o.h+2},b+w,BASE,dist,14)+i*.02,b+w]).sort((a,c)=>a[0]-c[0])[0];
@@ -64,10 +66,12 @@ const PT=(function(){
     const o=pos();if(!o){if(trk.on){trk.gone+=dt;if(trk.gone>9)drop();else if(trk.gone-dt<1&&trk.gone>=1)showSel();}else if(!waiting())drop();return;}
     trk.gone=0;if(!trk.on){go(o);showSel();return;}
     if(Math.hypot(o.x-trk.p[0],o.y-trk.p[1])>400){go(o);return;}                       // the clock was moved
-    const e=1-Math.exp(-dt*Math.max(1,simSpeed)/.35),x=lerp(trk.p[0],o.x,e),y=lerp(trk.p[1],o.y,e);
+    // the camera rides on a point sprung to the vehicle, so a hard stop or a kink in its lane does not shake the whole picture
+    const l=trk.l,V=l&&dt>0?[clamp((o.x-l[0])/dt,-60,60),clamp((o.y-l[1])/dt,-60,60)]:[0,0],q={x:trk.p[0],y:trk.p[1],xv:trk.v?trk.v[0]:0,yv:trk.v?trk.v[1]:0};if(!l)trk.v=null;else if(!trk.v){q.x=o.x;q.y=o.y;q.xv=V[0];q.yv=V[1];}else{spring(q,'x',o.x,V[0],4,dt);spring(q,'y',o.y,V[1],4,dt);}
+    if(l)trk.v=[q.xv,q.yv];trk.l=[o.x,o.y];const x=q.x,y=q.y;
     if(fly){fly.x1=x;fly.y1=y;}else{cam.x+=x-trk.p[0];cam.y+=y-trk.p[1];
       // in 3D the camera rises when a building or bridge gets in the way, until the visitor tilts it themselves
-      if(three()&&!trk.hand){if(Math.abs(cam.pitch-trk.pt)>.012)trk.hand=true;else{const c=R3D.camera.position,d=Math.hypot(c.x-x,c.z-y)/Math.cos(cam.pitch),want=Math.min(1,D.see({x,y,h:o.h+2},cam.yaw,BASE,d,14));cam.pitch=trk.pt=cam.pitch+(want-cam.pitch)*(1-Math.exp(-dt/(want>cam.pitch?.6:1.8)));}}}
+      if(three()&&!trk.hand){if(Math.abs(cam.pitch-trk.pt)>.012)trk.hand=true;else{const c=R3D.camera.position,d=Math.hypot(c.x-x,c.z-y)/Math.cos(cam.pitch),want=Math.min(1,D.see({x,y,h:o.h+2},cam.yaw,BASE,d,14));if(trk.top===null){trk.top=cam.pitch;trk.low=0;trk.pitch=cam.pitch;trk.pitchv=0;}if(want>=trk.top){trk.top=want;trk.low=0;}else if((trk.low+=dt)>1)trk.top+=(want-trk.top)*(1-Math.exp(-dt/1.2));spring(trk,'pitch',trk.top,0,3,dt);cam.pitch=trk.pt=trk.pitch;}}}
     trk.p=[x,y];}
   const secs=()=>trk.m?(trMs+TRAINS.PT-trk.d*TRAINS.DAY)/1e3:(busNow()-trk.D)/1e3;
   const due=()=>trk.m?(trk.w==='in'?trk.m.arr:trk.m.dep)*60:trk.trip.t0+trk.trip.r[2][spot(trk.trip,trk.w)];
@@ -88,5 +92,5 @@ const PT=(function(){
     $('ptMenu').addEventListener('click',e=>{const b=e.target.closest('.pt');if(b)track(b.dataset.k);});
     for(const c of['T','B'])$('pt'+c+'more').onclick=()=>{more[c]=!more[c];render();};
     $('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)track(b.dataset.k);else if(b.hasAttribute('data-stop'))drop();});}
-  return{init,step,render,show,track,drop,trains,buses,get trk(){return trk;},is:(t,x)=>!!trk&&(t==='B'?trk.trip&&x.key===trk.D+'|'+trk.trip.id:!!trk.m&&x.d===trk.d&&x.m.arr===trk.m.arr&&x.m.dep===trk.m.dep)};
+  return{init,step,render,show,track,drop,trains,buses,get trk(){return trk;},get close(){return !!trk&&trk.on;},is:(t,x)=>!!trk&&(t==='B'?trk.trip&&x.key===trk.D+'|'+trk.trip.id:!!trk.m&&x.d===trk.d&&x.m.arr===trk.m.arr&&x.m.dep===trk.m.dep)};
 })();
