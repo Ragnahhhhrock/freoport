@@ -1,7 +1,7 @@
 ---
 title: Rous Head gets its truck stop, cafe and truck marshalling area
 date: 2026-12-29
-time: 17:49
+time: 17:56
 type: feature
 category: Scenery
 summary: The Ampol truck stop at Rous Head, Café Rous and the Truck Marshalling Area next door are now modelled, with trucks that come and go through the day.
