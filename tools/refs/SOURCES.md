@@ -708,7 +708,7 @@ The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from t
 - [Hotel Fremantle, May 2026 01.jpg](https://commons.wikimedia.org/wiki/File:Hotel_Fremantle,_May_2026_01.jpg), Calistemon, CC BY-SA 4.0
 - [Hotel Fremantle, May 2026 02.jpg](https://commons.wikimedia.org/wiki/File:Hotel_Fremantle,_May_2026_02.jpg), Calistemon, CC BY-SA 4.0
 
-## Esplanade Hotel (16)
+## Esplanade Hotel (28)
 
 - [AUS Perth, Fremantle, Esplanade Hotel 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_001.jpg), -wuppertaler, CC BY 4.0
 - [AUS Perth, Fremantle, Esplanade Hotel 002.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_002.jpg), -wuppertaler, CC BY 4.0
@@ -726,6 +726,22 @@ The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from t
 - [Sofa at Esplanade Hotel Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Sofa_at_Esplanade_Hotel_Fremantle.jpg), Orderinchaos, CC BY-SA 4.0
 - [WMAU Perth Wikimania bid 2020 151118 gnangarra-12.jpg](https://commons.wikimedia.org/wiki/File:WMAU_Perth_Wikimania_bid_2020_151118_gnangarra-12.jpg), Gnangarra, CC BY 2.5 au
 - [WTF Marlene Oostryck Esplanade Hotel, new section.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Esplanade_Hotel,_new_section.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+
+- [AUS Perth, Fremantle, Esplanade Hotel 003.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_003.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 005.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_005.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 008.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_008.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 010.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_010.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 013.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_013.jpg), -wuppertaler, CC BY 4.0
+- [Ball and Chain sign at the Esplanade.jpg](https://commons.wikimedia.org/wiki/File:Ball_and_Chain_sign_at_the_Esplanade.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Freo lumpers bench plaque.jpg](https://commons.wikimedia.org/wiki/File:Freo_lumpers_bench_plaque.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Furniture at Esplanade Hotel Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Furniture_at_Esplanade_Hotel_Fremantle.jpg), Orderinchaos, CC BY-SA 4.0
+- [WMAU Perth Wikimania bid 2020 151118 gnangarra-11.jpg](https://commons.wikimedia.org/wiki/File:WMAU_Perth_Wikimania_bid_2020_151118_gnangarra-11.jpg), Gnangarra, CC BY 2.5 au
+- [WTF Marlene Oostryck Esplanade Hotel front fo cafe.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Esplanade_Hotel_front_fo_cafe.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Esplanade Hotel sign.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Esplanade_Hotel_sign.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Esplanade Hotel, old section.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Esplanade_Hotel,_old_section.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- Rebuilt 30 Dec 2026 (`3d/esplanade.js`). Outline: OpenStreetMap. Roof plan, lookout, dormers, atrium and pools: Google satellite pictures (imagery credited to Airbus, Maxar and Vexcel). Fronts: Google Street View, Marine Terrace and Essex Street (April 2024), Collie Street (April and November 2024). Viewed only, not stored
+- History: Heritage Council of Western Australia, Register of Heritage Places 0947; https://en.wikipedia.org/wiki/Esplanade_Hotel_(Fremantle)
+- Heights are estimates. The blocks behind the fronts and the garden pool are simplified, and the mural panel on Collie Street is left plain
 
 ## Fremantle Post Office (12)
 

@@ -1,7 +1,7 @@
 ---
 title: The freight train now swaps real boxes with the port
 date: 2026-12-30
-time: 10:32
+time: 10:42
 type: feature
 category: Port Operations
 summary: Containers that arrive by train now go to assigned places in the yard, and boxes landed from ships leave by rail.
