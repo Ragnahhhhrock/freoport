@@ -1,5 +1,5 @@
 import {GANG} from './deckfolk.js?v=3';
-import {makeLandmarks,REPLACED} from './landmarks.js?v=17';
+import {makeLandmarks,REPLACED} from './landmarks.js?v=26';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and rocks. Trees are in trees.js. */
 import {makeYards} from './yards.js?v=1';
 import {lift} from './terrain.js?v=4';
@@ -25,7 +25,6 @@ export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain
   flat(of('road'),GY+.2,wet(M('#4a4d51'),.92),7);
   if(!low)flat(of('sleep'),GY+.24,M('#6d6054',{roughness:1}),8);
   flat(of('rails'),GY+.3,M('#a59e94',{roughness:.35,metalness:.7}),9);
-  {const L=one('dash').v,g=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),mt=M('#e9e6d8',{polygonOffset:true,polygonOffsetFactor:-12,polygonOffsetUnits:-36});const m=inst(g,mt,L.map(q=>({x:(q[0]+q[2])/2,y:GY+.24,z:(q[1]+q[3])/2,a:-Math.atan2(q[3]-q[1],q[2]-q[0]),sx:Math.hypot(q[2]-q[0],q[3]-q[1]),sz:.16})),false);m.renderOrder=10;add(m);}
 
   /* ---------- quays: concrete cope, timber fenders, bollards, crane rails, straddle lanes ---------- */
   {const k=new Kit(),inW=(x,z)=>onWater(x,z);
@@ -115,10 +114,7 @@ export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain
     g.add(k.mesh(),gl.mesh(glass));const s=sign('FREMANTLE PASSENGER TERMINAL',26,1.5,'#ffffff',{bg:'#2b5f96'});s.position.set(0,5.1,-h/2-3.6);s.rotation.y=Math.PI;g.add(s);const s2=sign('FREMANTLE',18,2,'#2b5f96');s2.position.set(0,12.9,z+U/2+1.5);g.add(s2);
     for(let x=-w/2+6;x<w/2;x+=16)for(const e of[-1,1])L(x,5,e*(h/2+.9),5.5);}));
 
-  /* Round House (1831): twelve-sided limestone gaol around an open courtyard, on its bluff at Arthur Head, with the signal mast and time ball */
-  {const B=of('bluff'),top=B.length?Math.max(...B.map(b=>b.z)):0;
-   if(B.length){const c1=['#b9a67c','#ad9a70','#c2b088','#7f8d55'],lv=[...new Set(B.map(b=>b.z))].sort((a,b)=>a-b);lv.forEach((z,i)=>{const nx=lv[i+1]===undefined?null:lv[i+1];if(nx===null)return;const g=new THREE.ExtrudeGeometry(B.filter(b=>b.z===z).map(o=>shapeOf(o.r)),{depth:nx-z,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,GY+z,0);const m=new THREE.Mesh(g,[i===lv.length-2?M('#fff',{map:noise('#8f9468','#6f7a4c',6000,30),roughness:1}):M('#fff',{map:noise('#a39a7c','#77734f',6000,20),roughness:1}),M('#fff',{map:noise(['#b8ac90','#aea285','#bdb298'][i%3],'#6f654c',9000,14),roughness:1})]);m.castShadow=m.receiveShadow=true;add(m);});}
-   }
+  /* Round House (1831): twelve-sided limestone gaol around an open courtyard, on its bluff at Arthur Head, with the signal mast and time ball: landmarks.js. The bluff itself: whalers.js */
   /* WA Maritime Museum (Cox Howlett + Bailey Woodland, 2002): a low upturned hull over the entrance runs into a 34 m sail of lapped white aluminium,
      with a zinc wall behind, standing over the harbour on raked concrete piers. Plan corners follow the surveyed footprint. */
   {const k=new Kit(),gl=new Kit(),W='#f1f3f2',W2='#e3e7e7',bi=(c,s,q)=>[lp(lp(c[0][0],c[1][0],q),lp(c[3][0],c[2][0],q),s),lp(lp(c[0][1],c[1][1],q),lp(c[3][1],c[2][1],q),s)];
@@ -165,8 +161,7 @@ export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain
        for(const u of p){const q=at(u,e*(W-1.15),0);k.box(q[0],-4,q[2],11,5.2,8,'#b4b0a5',ry);k.box(q[0],1.2,q[2],5.2,top(u)-2.6-1.2,3.4,'#d8d4c8',ry);
          const ty=36,b0=top(u)+1,vv=e*(W-1.15);for(const[du,wd,y1]of[[-.95,.75,ty],[.95,.75,ty],[0,1.2,ty-2.2]]){const c=at(u+du,vv,0);k.box(c[0],b0-1.6,c[2],wd,y1-b0+1.6,du?1.5:1.05,du?'#dcd9ce':'#b3b0a5',ry);}k.box(q[0],b0-1.6,q[2],3.4,2.4,2.3,'#d3d0c4',ry);k.box(q[0],ty-2.9,q[2],2.7,.5,1.5,'#cfccc1',ry);lamp(q[0],ty+.5,q[2],4,'red',.9);
          for(let i=0;i<8;i++)for(const s of[-1,1]){const du=u+s*(11+i*5.1);if(du<3||du>L-3)continue;const f=at(u+s*.8,e*(W-1.15),18.5+i*2.1),t=at(du,e*(W-1.15),top(du)+1.1);k.beam(f,t,.2,'#f7f7f3');const a2=[t[0]+(f[0]-t[0])*.09,t[1]+(f[1]-t[1])*.09,t[2]+(f[2]-t[2])*.09];k.beam(t,a2,.62,'#eceeed');}}
-       for(let u=10;u<L;u+=26){const q=at(u,e*(W-5),0);k.beam([q[0],top(u),q[2]],[q[0],top(u)+9,q[2]],.16,'#8a9298');lamp(q[0],top(u)+9,q[2],6);}}
-     for(let u=4;u<L-4;u+=8){const a=at(u,0,top(u)+.08),b=at(u+3,0,top(u+3)+.08);k.beam(a,b,.16,'#ecead9',.04);}});
+       for(let u=10;u<L;u+=26){const q=at(u,e*(W-5),0);k.beam([q[0],top(u),q[2]],[q[0],top(u)+9,q[2]],.16,'#8a9298');lamp(q[0],top(u)+9,q[2],6);}}});
    // Stirling Bridge (1974): seven spans on paired columns, twin box beams that get shallower to the north
    run(STIR,(at,L,ry)=>{const sof=u=>GY+lp(12.5,7.5,u/L),dep=u=>lp(3.4,1.8,u/L),top=u=>sof(u)+dep(u),us=[];for(let u=0;u<L;u+=8)us.push(u);us.push(L);const W=STIR.W/2;
      strip(at,us,-W,W,top,'#4a4d51');for(const e of[-1,1]){k.skin(us.map(u=>at(u,e*W,top(u)+.9)),us.map(u=>at(u,e*W,top(u)-.45)),'#d6d2c5');strip(at,us,e*W,e*(W-.35),u=>top(u)+.9,'#e2dfd3');strip(at,us,e*W,e*(W-2.6),u=>top(u)-.45,'#a7a397');const c=e*4.8;for(const s of[-1,1])k.skin(us.map(u=>at(u,c+s*3,top(u)-.45)),us.map(u=>at(u,c+s*2.2,sof(u))),'#bfbbae');strip(at,us,c-2.2,c+2.2,sof,'#a39f93');
@@ -204,11 +199,7 @@ export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain
    for(let i=0;i<12;i++){const a=i/12*6.283;lamp(w.x+Math.cos(w.a)*Math.cos(a)*w.R,GY+w.zc+Math.sin(a)*w.R,w.y+Math.sin(w.a)*Math.cos(a)*w.R,3.4,['warm','red','white','green'][i%4],.9);}
    anim.push(t=>{const s=t*.05;rot.rotation.z=s;cs.forEach((m,i)=>{const a=s+i/N*6.283;m.position.set(Math.cos(a)*w.R,w.zc+Math.sin(a)*w.R,0);});});}
 
-  makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks:one('rocks').v});
-
-  /* coastal scrub on the ledges of Arthur Head, clear of the tunnel portal */
-  {const B=of('bluff').sort((a,b)=>a.z-b.z);B.forEach((o,i)=>{if(!i)return;const f=o.r[0],n=f.length/2,y=GY+B[i-1].z;for(let j=0;j<n;j++){const k=(j+1)%n,x0=f[2*j],z0=f[2*j+1],dx=f[2*k]-x0,dz=f[2*k+1]-z0,l=Math.hypot(dx,dz);for(let u=0;u<l;u+=2.2){const x=x0+dx*u/l,z=z0+dz*u/l,a=(x+443)*.866+(z-528)*.5,c=-(x+443)*.5+(z-528)*.866;if(rnd()<.3||(a>18&&Math.abs(c)<10.5))continue;const r=.8+rnd()*.9;K.plant('shrub',x,z,r*1.1,r*1.3,y-.1+(rnd()<.4?(B[i].z-B[i-1].z)*.8:0));}}});
-  }
+  makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks:one('rocks').v,of});
 
   /* ---------- rocks, small craft, tanks, light poles ---------- */
   {const onJetty=(x,z)=>{const a=x-NP.o[0],b=z-NP.o[1];return Math.abs(a*NP.e[0]+b*NP.e[1])<3.4&&Math.abs(a*NP.n[0]+b*NP.n[1])<4.2;}; // no rocks standing on the foot of the ferry jetty
@@ -225,6 +216,5 @@ export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain
   makeYards({THREE,K,GY,add,lamp,small}); // North Quay's lights, stacks and paving
   return{seaMat,wetMats,lamps,gy,pool:makePool,update(t,env){anim.forEach(f=>f(t));}};
 }
-let makePool=null,landmarks=null;
-let statues;
+let makePool=null,landmarks=null,statues;
 export const setLandmarks=(b,s)=>{landmarks=b;statues=s;};

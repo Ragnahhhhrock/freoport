@@ -15,7 +15,7 @@ const L={open:async(pg,opt={})=>{
 (async()=>{const[pg,secs,hour,speed]=[process.argv[2]||'/',+(process.argv[3]||600),process.argv[4],+(process.argv[5]||1)];const{p,close}=await L.open(pg,{noraf:true});await p.waitForTimeout(1500);
 const r=await p.evaluate(({secs,hour,speed})=>{
  if(hour){timeMode='manual';manualHour=+hour;}simSpeed=speed;
- const D={car:[5.04,2.05],uteR:[5.95,2.1],uteT:[5.95,2.1],van:[5.85,2.14],bus:[13.4,2.8],truck:[9,2.6],moto:[2.4,.85],cyclist:[1.95,.7]};
+ const D={car:[5.04,2.05],sedan:[5.47,2.06],sedanB:[5.54,2.13],hatch:[4.89,2.00],suv:[5.15,2.07],estate:[5.40,2.06],cruiser:[5.59,2.22],prado:[5.52,2.12],uteR:[6.05,2.08],uteF:[6.12,2.08],uteH:[5.69,2.13],uteT:[5.99,2.11],van:[5.85,2.14],bus:[13.4,2.8],truck:[9,2.6],moto:[2.4,.85],cyclist:[1.95,.7]};
  const art=(t,v,z)=>v.pc.forEach(([k,x,y,a,x0,x1])=>{const m=(x0+x1)/2,px=x+Math.cos(a)*m,py=y+Math.sin(a)*m;V.push(mk(t,px,py,a,x1-x0,2.5,v,z?(rp({px,py,ang:a})||{z:0}).z:0));});let V=[];
  const c=(x,y,a)=>[x,y,Math.cos(a),Math.sin(a)];
  const hit=(A,B)=>{const dx=B.x-A.x,dy=B.y-A.y;if(dx*dx+dy*dy>(A.L+B.L+A.W+B.W)**2/4)return 0;let m=1e9;for(const Q of[A,B])for(const k of[0,1]){const ux=k?-Q.s:Q.c,uy=k?Q.c:Q.s;const d=Math.abs(dx*ux+dy*uy),r=O=>O.L/2*Math.abs(O.c*ux+O.s*uy)+O.W/2*Math.abs(-O.s*ux+O.c*uy);const pen=r(A)+r(B)-d;if(pen<=0)return 0;m=Math.min(m,pen);}return m;};
@@ -37,14 +37,15 @@ const r=await p.evaluate(({secs,hour,speed})=>{
   tugs.forEach(k=>W.push(mk('tug',k.x,k.y,k.a,29,11.4,k)));if(typeof ferries!=='undefined')ferries.forEach(f=>{if(f.vis)W.push(mk('ferry',f.x,f.y,f.a,f.len,f.wid,f));});boats.forEach(b=>W.push(mk('boat',b.x,b.y,b.a!==undefined?b.a:(b.dx>0?0:Math.PI),b.len,b.len/13*4.2,b)));
   fishBoats.forEach(b=>W.push(mk('moored',b.x,b.y,b.a,b.len,4,b)));
   if(typeof CRAFT!=='undefined')CRAFT.forEach(c=>{if(!(c.delay>0))W.push(mk(c.kind,c.x,c.y,c.a,(c.len+(c.kind==='rwc'?3:0))*1.25,c.wid*1.25,c));});
-  W.forEach(q=>{if(q.t==='irb'||q.t==='rwc'||q.t==='pwc'||q.t==='tug'||q.t==='boat'||q.t==='ferry'||q.t==='ship'||q.t==='leeuwin'){if(!onWater(q.x,q.y)){land[q.t]=(land[q.t]||0)+1;(land.at=land.at||{})[q.t]=[Math.round(q.x),Math.round(q.y)];}const l=lastP.get(q.o);if(l){const d=Math.hypot(q.x-l[0],q.y-l[1])/(dt*2*speed),da=Math.abs(Math.atan2(Math.sin(Math.atan2(q.s,q.c)-l[2]),Math.cos(Math.atan2(q.s,q.c)-l[2])))/(dt*2*speed);const J=jumps[q.t]||(jumps[q.t]=[0,0]);J[0]=Math.max(J[0],d);J[1]=Math.max(J[1],da);}lastP.set(q.o,[q.x,q.y,Math.atan2(q.s,q.c)]);}});
+  if(typeof PLEASURE!=='undefined')PLEASURE.L.forEach(b=>W.push(mk('private',b.x,b.y,b.a,b.len,b.wid,b)));
+  W.forEach(q=>{if(q.t==='private'||q.t==='irb'||q.t==='rwc'||q.t==='pwc'||q.t==='tug'||q.t==='boat'||q.t==='ferry'||q.t==='ship'||q.t==='leeuwin'){if(!onWater(q.x,q.y)){land[q.t]=(land[q.t]||0)+1;(land.at=land.at||{})[q.t]=[Math.round(q.x),Math.round(q.y)];}const l=lastP.get(q.o);if(l){const d=Math.hypot(q.x-l[0],q.y-l[1])/(dt*2*speed),da=Math.abs(Math.atan2(Math.sin(Math.atan2(q.s,q.c)-l[2]),Math.cos(Math.atan2(q.s,q.c)-l[2])))/(dt*2*speed);const J=jumps[q.t]||(jumps[q.t]=[0,0]);J[0]=Math.max(J[0],d);J[1]=Math.max(J[1],da);}lastP.set(q.o,[q.x,q.y,Math.atan2(q.s,q.c)]);}});
   RTV.forEach(v=>{if(v.px===undefined)return;if(v.pc)return art(v.dog?'train27':'semi',v,1);const q=rp(v);if(q)V.push(mk(v.t,q.x,q.y,v.ang,...(D[v.m]||D[v.t]),v,q.z));});
   if(typeof CYC!=='undefined')CYC.V.forEach(v=>{if(v.g<.5)return;if(onWater(v.px,v.py))land.cyclist=(land.cyclist||0)+1;V.push(mk('cyclist',v.px,v.py,v.ang,...D.cyclist,v,v.z||0));});
   trucks.forEach(k=>art('ytruck',k));
   // a straddle carrier is two rows of wheels with an open middle. Only the truck it is serving may stand in the middle, and never touch the wheels
   movers.forEach(m=>{const c=Math.cos(m.a),s=Math.sin(m.a);for(const e of[-2.35,2.35])V.push(mk('straddle',m.x-s*e,m.y+c*e,m.a,9,.75,m));const q=mk('straddle',m.x,m.y,m.a,9,4,m);q.over=[m.over,m.oldT];V.push(q);});
-  utes.forEach(u=>V.push(mk('ute',u.x,u.y,u.a||0,5.2,2.1,u)));cars.forEach(k=>V.push(mk('qcar',k.x,k.y,k.a||0,5.04,2.02,k)));
-  lotSlots.forEach(s=>{if(s.car)V.push(mk('parked',s.x+4,s.y+2,0,5.04,2.02,s));});
+  utes.forEach(u=>V.push(mk('ute',u.x,u.y,u.a||0,5.27,1.85,u)));cars.forEach(k=>V.push(mk('qcar',k.x,k.y,k.a||0,5.15,2,k)));
+  lotSlots.forEach(s=>{if(s.car)V.push(mk('parked',s.x+4,s.y+2,0,5.15,2,s));});
   frNow.cars.forEach(c=>V.push(mk('freight',c.x,c.y,c.a,c.k==='loco'?19.6:12.6,2.9,FREIGHT,c.h)));frNow.stackers.forEach(s=>V.push(mk('stacker',s.x,s.y,s.a,8.2,3.9,s)));
   if(typeof pTrains==='function')pTrains().forEach(q=>q.cars.forEach(c=>V.push(mk('train',c.x,c.y,c.a,24,2.9,q,c.h))));
   if(typeof BUSV!=='undefined')BUSV.forEach(v=>{const z=(rp(v)||{z:0}).z,st=inStn(v.px,v.py)?'stnbus':'bus';if(v.ty==='art'){const f=(x,y,a,u)=>[x+Math.cos(a)*u,y+Math.sin(a)*u];V.push(mk(st,...f(v.jx,v.jy,v.ang,5.8),v.ang,12,2.6,v,z),mk(st,...f(v.jx,v.jy,v.ang2,-4.2),v.ang2,7.6,2.6,v,z));}else V.push(mk(st,v.px,v.py,v.ang,14,2.6,v,z));});

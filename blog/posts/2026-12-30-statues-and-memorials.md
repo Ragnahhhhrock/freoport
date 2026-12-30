@@ -1,7 +1,7 @@
 ---
 title: Fremantle's older statues and memorials, rebuilt from photographs
 date: 2026-12-30
-time: 11:07
+time: 11:21
 type: feature
 category: Scenery
 summary: C.Y. O'Connor, the North Fremantle soldier, the Explorers' Monument and a dozen more memorials have been modelled from photographs, with a new Memorials menu that orbits each one.

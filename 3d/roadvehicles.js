@@ -1,7 +1,8 @@
 /* Road vehicles, shaped from photographs taken on Port Beach Road and Canning Highway (listed in tools/refs/SOURCES.md). No operator names or logos are drawn.
    +x is forward, y is up, metres. White parts take the colour given to each vehicle. Tractors and semi-trailers are built around the kingpin (x = 0) so they bend there; the dog trailer is built around the middle of its container.
    Trucks are true size. Cars and rigid trucks are drawn 12% over, like the buses, so they read from above. */
-export function makeRoadVehicles({THREE,Kit}){
+import {makeCars} from './cars.js?v=1';
+export function makeRoadVehicles({THREE,Kit,lite=false}){
   const V={},E=1.12,W='#ffffff',CH='#c9ced2',DK='#23282c',TY='#15181a',GL='#1f2a33',RD='#b3211c',AM='#ff9d1e',LT='#f6f3e2';
   const scaled=(k,s=E)=>k.geo(s);
   const cylZ=(k,x,y,z,r,w,c,n=12)=>k.add(new THREE.CylinderGeometry(r,r,w,n).rotateX(Math.PI/2).translate(x,y,z),c);
@@ -88,23 +89,12 @@ export function makeRoadVehicles({THREE,Kit}){
   {const k=rig(new Kit(),true);k.box(-1,.95,0,5.8,.14,1,'#3a4147').box(-1,1.12,0,5.6,1.75,2.2,W).box(-1,2.8,0,5.7,.14,2.26,W).box(-1,2.86,0,5.4,.03,2,'#4b4238');for(let x=-3.5;x<1.8;x+=.55)for(const z of[-1.12,1.12])k.box(x,1.15,z,.12,1.65,.1,W);k.beam([1.95,1.05,0],[1.95,2.3,0],.18,DK);V.rBin=scaled(k);}
   {const k=rig(new Kit(),true);k.box(-1.35,.95,0,5.1,.16,2.26,'#9b8a70').box(-1.35,.9,0,5.2,.1,2.3,'#7b8389').box(1.2,1.1,0,.08,1,2.2,'#7b8389').box(1.65,.8,0,.45,1.1,.9,'#c22a22').beam([1.65,1.9,0],[1.65,2.85,0],.32,'#c22a22').beam([1.65,2.85,.1],[-1.6,2.6,.1],.26,'#c22a22').box(-1.4,1.11,0,2.6,.75,1.7,W).box(-3.2,1.11,.2,.8,.5,1.2,'#b08d58');V.rCrane=scaled(k);}
 
-  /* ---------- cars, utes and vans ---------- */
+  /* ---------- cars and utes (cars.js), vans ---------- */
   const cw=(k,x,z,r=.33)=>{const s=Math.sign(z);k.steer(x,z,x>0?1:0,0,()=>{cylZ(k,x,r,z,r,.22,TY,10);cylZ(k,x,r,z+s*.1,r*.62,.05,'#b9bfc4',8);});}; // front wheels steer
-  // tapered glasshouse with a painted roof
-  const house=(k,b,t,y0,y1,wb,wt)=>{const p=(x,y,z)=>[x,y,z],h=wb/2,g=wt/2;for(const s of[-1,1])k.face([p(b[0],y0,s*h),p(b[1],y0,s*h),p(t[1],y1,s*g),p(t[0],y1,s*g)],GL);
-    k.face([p(b[1],y0,-h),p(b[1],y0,h),p(t[1],y1,g),p(t[1],y1,-g)],GL).face([p(b[0],y0,-h),p(b[0],y0,h),p(t[0],y1,g),p(t[0],y1,-g)],GL).box((t[0]+t[1])/2,y1-.01,0,t[1]-t[0]+.05,.05,wt+.03,W);
-    for(const s of[-1,1])k.beam([b[1],y0,s*h],[t[1],y1,s*g],.055,W).beam([b[0],y0,s*h],[t[0],y1,s*g],.07,W);};
-  const pillar=(k,x,y0,y1,wb,wt)=>{for(const s of[-1,1])k.beam([x,y0,s*(wb/2+.005)],[x,y1,s*(wt/2+.005)],.07,W);};
   const lights=(k,xf,xr,y,w,yr=y)=>{for(const s of[-1,1])k.box(xf,y,s*(w/2-.24),.07,.13,.36,LT).box(xr,yr,s*(w/2-.2),.06,.17,.32,RD);k.box(xf+.02,y-.24,0,.05,.2,.9,'#262c31').box(xf+.045,y-.3,0,.02,.1,.36,'#e6ecf2').box(xr-.03,yr-.18,0,.02,.1,.36,'#e6ecf2');};
   const sills=(k,L,w)=>{k.box(0,.2,0,L-.5,.16,w-.06,DK);};
   const wing=(k,x,y,w)=>{for(const s of[-1,1])k.box(x,y,s*(w/2+.06),.16,.12,.14,W);};
-  const small=(o)=>{const k=new Kit();prism(k,o.p,o.w,W,o.w-.1);sills(k,o.L,o.w);house(k,o.b,o.t,o.y0,o.y1,o.w-.14,o.w-.42);o.pl.forEach(x=>pillar(k,x,o.y0,o.y1,o.w-.14,o.w-.42));for(const x of o.wh)for(const s of[-1,1]){cylZ(k,x,(o.r||.33)+.03,s*(o.w/2-.1),(o.r||.33)+.07,.2,'#101315',10);cw(k,x,s*(o.w/2-.09),o.r||.33);}lights(k,o.L/2-.02,-o.L/2+.02,o.yl||.6,o.w,o.yr||.68);wing(k,o.b[1]-.35,o.y0+.02,o.w);for(const x of[o.b[1]-.25,...o.pl.slice(0,1)])for(const s of[-1,1])k.box(x,.42,s*(o.w/2-.012),.025,o.y0-.46,.03,'#4a5157');o.x&&o.x(k);return scaled(k);};
-  V.sedan=small({L:4.5,w:1.8,p:[[-2.2,.3],[2.2,.3],[2.25,.58],[2.12,.74],[1.05,.9],[-1.35,.93],[-2.1,.92],[-2.25,.7]],b:[-1.65,1.1],t:[-1,.3],y0:.9,y1:1.42,pl:[-.3],wh:[1.38,-1.36]});
-  V.hatch=small({L:4.1,w:1.76,p:[[-2,.3],[2,.3],[2.05,.6],[1.9,.78],[1.05,.94],[-1.95,.98],[-2.05,.7]],b:[-1.98,1.12],t:[-1.55,.35],y0:.94,y1:1.48,pl:[-.3,-1.15],wh:[1.28,-1.26],yr:.8});
-  V.suv=small({L:4.5,w:1.86,r:.37,p:[[-2.2,.36],[2.2,.36],[2.25,.72],[2.12,.94],[1.05,1.06],[-2.15,1.1],[-2.25,.8]],b:[-2.12,1.15],t:[-1.85,.4],y0:1.05,y1:1.66,pl:[-.3,-1.3],wh:[1.38,-1.36],yl:.74,yr:.92,x:k=>{for(const s of[-1,1])k.box(-.7,1.7,s*.6,2,.05,.05,'#60686e');}});
-  V.uteR=small({L:5.3,w:1.86,r:.39,p:[[-2.62,.42],[2.6,.42],[2.65,.76],[2.52,1],[1.5,1.12],[-.98,1.12],[-.98,1.06],[-2.65,1.06]],b:[-.92,1.6],t:[-.72,.92],y0:1.1,y1:1.7,pl:[.2],wh:[1.68,-1.5],yl:.8,yr:.82,x:k=>{k.box(-1.8,1.05,0,1.55,.03,1.5,'#23282c');for(const s of[-1,1])k.box(-1.8,1.05,s*.84,1.66,.1,.08,W);k.box(-2.6,1.05,0,.08,.1,1.7,W);}});
-  // tradie's ute: alloy tray and ladder rack
-  V.uteT=small({L:5.3,w:1.86,r:.39,p:[[-.9,.42],[2.6,.42],[2.65,.76],[2.52,1],[1.5,1.12],[-.95,1.12]],b:[-.92,1.6],t:[-.72,.92],y0:1.1,y1:1.7,pl:[.2],wh:[1.68,-1.5],yl:.8,yr:.7,x:k=>{k.box(-1.82,.62,0,1.7,.1,.8,DK).box(-1.82,.84,0,1.66,.08,1.86,'#aeb5ba');for(const s of[-1,1])k.box(-1.82,.92,s*.91,1.66,.24,.04,'#c2c8cc');k.box(-2.63,.92,0,.04,.24,1.84,'#c2c8cc').box(-1.02,.92,0,.04,.85,1.7,'#8f979d').box(-1.45,.92,0,.6,.42,1.6,'#50585e');for(const s of[-1,1])k.beam([-2.5,.95,s*.8],[-2.5,1.8,s*.8],.05,'#8f979d').beam([-2.5,1.8,s*.8],[.6,1.84,s*.8],.05,'#8f979d');}});
+  {const c=makeCars({THREE,Kit,lite});Object.assign(V,c.V);V.carLamps=c.lamps;V.carsFar=lite?null:makeCars({THREE,Kit,lite:true}).V;} // sedans, hatches, wagons, four-wheel drives and utes: cars.js
   {const k=new Kit();prism(k,[[-2.6,.36],[2.55,.36],[2.62,.72],[2.42,1.12],[1.72,1.98],[1.5,2.04],[-2.6,2.04]],1.9,W,1.74);sills(k,5.2,1.9);k.face([[2.44,1.14,-.82],[2.44,1.14,.82],[1.78,1.94,.76],[1.78,1.94,-.76]],GL).box(-2.6,1.2,0,.04,.62,1.4,GL);
     for(const s of[-1,1]){k.face([[1.05,1.16,s*.935],[2.2,1.16,s*.935],[1.62,1.86,s*.895],[1.05,1.86,s*.895]],GL);k.box(-.2,1.12,s*.93,2,.03,.03,'#b7bdc1');for(const x of[1.72,-1.55]){cylZ(k,x,.37,s*.84,.41,.2,'#101315',10);cw(k,x,s*.86,.34);}}lights(k,2.58,-2.62,.72,1.9,.95);wing(k,1.95,1.2,1.86);V.van=scaled(k);}
   return V;

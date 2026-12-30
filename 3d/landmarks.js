@@ -2,18 +2,22 @@
    everything else is scaled off the photos. Each model sits in its own frame, in metres, on its real plot. */
 import {makeBuilder} from './builder.js?v=1';
 /* plain footprints that these models stand in for, by plan centre */
-import {makePortBeach} from './portbeach.js?v=3';
-import {makeNorthMole} from './northmole.js?v=1';
+import {makePortBeach} from './portbeach.js?v=4';
+import {makeNorthMole} from './northmole.js?v=2';
 import {makeStrip,STRIP_PLOTS} from './strip.js?v=1';
 import {makeTruckStop} from './truckstop.js?v=2';
+import {makeWhalers} from './whalers.js?v=1';
 import {makeFishHarbour,HARBOUR_REPLACED} from './fishharbour.js?v=2';
 import {makeJShed} from './jshed.js?v=1';
+import {makeTafe,TAFE_REPLACED} from './tafe.js?v=2';
 import {makeNorthFreo} from './northfreo.js?v=2';
+import {makeEsplanade} from './esplanade.js?v=1';
+import {makeNotreDame,CAMPUS_REPLACED} from './notredame.js?v=1';
 import {makeMonument} from './monument.js?v=2';
 import {makeStatues} from './statues.js?v=1';
-import {makeGunDeck,MAST} from './cannon.js?v=2';
-export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],...HARBOUR_REPLACED];
-export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){
+import {makeGunDeck,MAST} from './cannon.js?v=3';
+export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],...HARBOUR_REPLACED,...CAMPUS_REPLACED,...TAFE_REPLACED];
+export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks,of}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
   const root=(x,z,a=0,y=GY)=>new B({},new THREE.Matrix4().makeRotationY(-a).setPosition(x,y,z));
@@ -50,16 +54,11 @@ export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTo
    for(let i=0;i<6;i++)e.bx(-2.1-i*.16,2.1+i*.16,-.9,-.15*i,0,.9+i*.55,'#d6cba9');
    for(const s of[-1,1]){const q=e.sub(s*2.35,0,.1,-Math.PI/2+s*.2);q.ext([[0,-.9],[4.3,-.9],[4.3,-.1],[.4,1.1],[0,1.1]],-.25,.5,Ld,'lime');}
    light(e,0,3,1.2,6);
-   // Whalers Tunnel portal at the foot of the bluff, on the line of High Street, with a stair either side
-   {const p=root(-443+Math.cos(30*D2)*32,528+Math.sin(30*D2)*32,30*D2-Math.PI/2),T=blTop;
-    const s=new THREE.Shape();[[-3.6,0],[-3.6,4.7],[-2.2,5.6],[2.2,5.6],[3.6,4.7],[3.6,0],[1.75,0]].forEach((q,i)=>i?s.lineTo(q[0],q[1]):s.moveTo(q[0],q[1]));s.lineTo(1.75,1.9);s.absarc(0,1.9,1.75,0,Math.PI,false);s.lineTo(-1.75,0);s.lineTo(-3.6,0);
-    p.ext(s,-1.4,2.4,L,'lime').bx(-1.75,1.75,0,3.6,-1.3,-1.1,'#1d1a17').beam([-3.7,4.8,-.2],[-2.2,5.75,-.2],2.6,Lt,.2).beam([3.7,4.8,-.2],[2.2,5.75,-.2],2.6,Lt,.2).bx(-2.3,2.3,5.65,5.85,-1.5,1.1,Lt);
-    for(let i=-4;i<=4;i++)p.bx(i*.36-.03,i*.36+.03,0,1.9+Math.sqrt(Math.max(0,3.06-(i*.36)**2)),-.35,-.3,'#2a2b2c');
-    for(const q of[-1,1]){p.ext(q>0?[[3.6,0],[9.6,0],[9.6,.7],[3.6,4.7]]:[[-3.6,0],[-3.6,4.7],[-9.6,.7],[-9.6,0]],-1,.55,L,'lime').beam([q*3.6,4.75,-.72],[q*9.7,.75,-.72],.75,Lt,.18);for(let i=0;i<9;i++)p.bx(Math.min(q*(3.6+i*.62),q*(4.22+i*.62)),Math.max(q*(3.6+i*.62),q*(4.22+i*.62)),0,4.1-i*.44,-2.6,-1,'#cbbd98');p.bx(q*9.9-.45,q*9.9+.45,0,1.5,-1.3,-.3,L,'lime').bx(q*9.9-.55,q*9.9+.55,1.5,1.7,-1.4,-.2,Lt);}
-    light(p,0,2.6,.6,5);put(p,'Whalers Tunnel');}
+   // the tunnel underneath, its two entrances and the cliffs
+   makeWhalers({THREE,K,GY,root,put,light,blTop,small,of});
    // signal station mast with its yard and gaff, and the line the time ball runs on. The ball itself, the gun and its smoke are in cannon.js
    {const m=root(MAST.x,MAST.z,0,GY+blTop),w='#f3f4f2';m.cyl(0,0,0,.24,17,w,.1,10).beam([-4.6,10.8,0],[4.6,10.8,0],.15,w).beam([0,12.5,0],[-2.8,15.2,0],.09,w).rod([-2.1,.1,0],[-2.1,10.8,0],.03,'#333').cyl(0,10.3,0,.5,.12,'#26292b');
-    for(const[x,z]of[[-6,-3.4],[-6,3.4],[4.4,-3.6],[4.4,3.8]])m.rod([x,.3,z],[0,12.4,0],.022,'#c9cdd0',4);for(const s of[-4.5,4.5])m.rod([s,10.8,0],[0,13.8,0],.02,'#c9cdd0',4);put(m,'Signal mast');}
+    for(const[x,z]of[[-4.8,-3.4],[-4.8,3.4],[4.4,-3.6],[4.4,3.8]])m.rod([x,.3,z],[0,12.4,0],.022,'#c9cdd0',4);for(const s of[-4.5,4.5])m.rod([s,10.8,0],[0,13.8,0],.02,'#c9cdd0',4);put(m,'Signal mast');}
    makeGunDeck({THREE,root,put,GY,blTop});
    put(b,'Round House');}
 
@@ -392,18 +391,8 @@ export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTo
        if(g){e.bx(x-bw/2,x+bw/2,4.4,7.7,.02,.06,'#3a3833').column(x-bw/2,4.4,.14,.19,3.3,C);for(let j=0;j<9;j++)e.bx(x-bw/2+j*bw/9,x-bw/2+j*bw/9+.06,4.4,5.3,.1,.16,'#3d4a44');}else e.open(x,5.1,1.1,1.8,'round',{s:C,bars:[0,1],key:1});e.open(x,8.9,1.05,1.5,'seg',{s:C,bars:[0,1]});e.lathe(x+bw/2-.2,H+1.2,-.15,[[.2,0],[.1,.15],[.24,.4],[.16,.62],[0,.75]],C,8);}if(L>14)ped(e,L/2,H+1.2,.9,C,-.4,.5);});
    put(b,'Hotel Fremantle');}
 
-  /* ---------- Esplanade Hotel: long white hotel on the park, two tiers of verandah, set-back attic floor, porch gable, cupola, and the 1890s wing with its domed turret ---------- */
-  {const P=[[-271,928],[-268,999],[-259,1009],[-179,1023],[-179,1021],[-122,1031],[-121,1022],[-123,1021],[-118,990],[-134,988],[-138,1011],[-177,1004],[-177,1007],[-182,1006],[-178,985],[-192,983],[-196,1005],[-222,999],[-218,974],[-232,971],[-230,958],[-207,961],[-203,935],[-250,926],[-256,927],[-256,924],[-267,925]],b=root(0,0),W1='#f1f0ea',G='#c9ccca',H=8.4;
-   b.prism(P,0,H,W1).prism(P,0,.8,'#3d4247','plain',.05).prism(P,4,4.25,G,'plain',.1).prism(P,H,H+.25,G,'plain',.35).prism(offset(P,-2.4),H,H+3,W1).prism(offset(P,-1.9),H+3,H+3.2,'#d5d8d5');
-   {const A=offset(P,-2),B2=offset(P,-6),n=P.length;for(let i=0;i<n;i++){const j=(i+1)%n;if(Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1])<12)continue;b.face([[A[i][0],H+3.2,A[i][1]],[A[j][0],H+3.2,A[j][1]],[B2[j][0],H+5,B2[j][1]],[B2[i][0],H+5,B2[i][1]]],'#dfe2df','corr');}b.prism(B2,H+3.2,H+5,'#dfe2df','plain');}
-   P.forEach((q,i)=>{const e=edge(b,P,i),L=e.L;if(L<6)return;const st=[0,1,2,4,22].includes(i),n=Math.max(1,Math.round(L/3.6)),bw=L/n;for(let k=0;k<n;k++){const x=(k+.5)*bw;e.open(x,st?.4:1.2,1.5,st?2:1.4,'round',{s:G,sw:.15,bars:[1,1],f:W1,sill:0}).open(x,4.7,1.1,2.2,'rect',{s:G,sw:.12,bars:[1,1],f:W1,sill:0});const u=e.sub(x,0,-2.4);u.open(0,H+.8,1.2,1.4,'rect',{s:G,sw:.1,bars:[1,0],f:W1});}
-     if(st){verandah(e,.2,L-.2,[4.3],7.7,{post:'#eceee9',lace:'#f4f4ef',fascia:'#f4f4ef',roof:'#dfe2df',deck:'#b9b9b0',bay:3.6,max:2.8,bs:.6});const m=Math.round(L/.8);e.bx(0,L,H+1.1,H+1.2,-.5,-.38,W1);for(let j=0;j<=m;j++)e.bx(j*L/m-.05,j*L/m+.05,H+.25,H+1.1,-.48,-.4,W1);}});
-   // cupola over the corner and gabled porch
-   {const c=b.sub(-257,0,994,-.72);c.bx(-2.6,2.6,H+4,H+7,-2.6,2.6,W1).hip(-2.6,2.6,-2.6,2.6,H+7,1.6,'#dfe2df',{ov:.9});for(let i=0;i<4;i++)c.sub(0,0,0,i*Math.PI/2).bx(-1.9,1.9,H+5,H+6.4,2.6,2.68,'#5c6970','glass');}
-   {const e=edge(b,P,1),d=Math.min(5,reach(e,5));if(d>2.4){const x=e.L/2;e.sub(x,0,d/2,Math.PI/2).gable(-d/2,d/2,-3.2,3.2,8,2.2,'#e3e6e3',{ov:.3,end:.3,wall:W1});for(const s of[-1,1])e.bx(x+s*3-.25,x+s*3+.25,0,8,d-.6,d-.1,W1);e.bx(x-3.2,x+3.2,4.1,4.4,0,d,W1);text(e,'ESPLANADE HOTEL',x,8.55,d+.36,3.6,.5,'#3c4650');}}
-   // 1890s wing: balustraded parapet and drum with a grey dome
-   {const e=edge(b,P,22),x=near2(e,-203,935)?e.L-24:0;parapet(e,x+2,x+22,H+.2,W1);text(e,'ESPLANADE HOTEL',x+12,H-.15,.4,8,.6,'#3c4650');const t=b.sub(-259.5,H,931.5);t.cyl(0,0,0,2.3,2.8,W1,2.3,20).cyl(0,2.8,0,2.6,.3,G,2.6,20).dome(0,3.1,0,2.2,1.9,'#8b979c',18,'metal').cyl(0,4.9,0,.35,.5,W1,.25,8);for(let i=0;i<8;i++){const a=t.sub(0,0,0,i*Math.PI/4);a.sub(0,0,2.27).open(0,.7,.55,1,'round',{s:G,sw:.1,sill:0});a.sub(0,0,0,Math.PI/8).cyl(0,0,2.36,.14,2.8,G,.12,8);}flag(t,0,5.3,0,3);}
-   put(b,'Esplanade Hotel');}
+  /* ---------- Esplanade Hotel: 3d/esplanade.js ---------- */
+  makeEsplanade({small,THREE,K,root,put,light,text});
 
   /* ---------- Fremantle Post Office, 1907: brick and cream stucco, arched corner porch, ornate shaped gable on Market Street and steep iron roofs ---------- */
   {const P=nip([[49,642],[53,635],[78.9,649],[72.4,660.1],[60,681],[32,665],[39,654],[27,648],[35,634]],2,2.2,1),b=root(0,0),BR='#9a4636',C='#e6dab4',S='#8d8468',H=9;b.prism(P,0,H,BR,'brick').prism(P,0,1.1,S,'ash',.1).prism(P,4.4,5.5,C,'plain',.1).prism(P,5.5,5.7,C,'plain',.25).prism(P,H-.4,H,C,'plain',.2);for(const y of[1.9,2.7,3.5,6.4,7.3,8.1])b.prism(P,y,y+.22,C,'plain',.03);mansardless(b,P,H);
@@ -460,7 +449,10 @@ makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offset});
 makeFishHarbour({small,THREE,K,GY,root,put,at,light,text,flag,offset,W,anim});
 makeNorthMole({THREE,K,GY,scene,rocks,root,put,anim});
 makeNorthFreo({small,THREE,K,root,put,at,light,text,fig});
+  /* ---------- University of Notre Dame Australia, West End ---------- */
+  makeNotreDame({small,THREE,K,root,put,at,light,text,verandah,parapet,ped,nip,offset});
 makeJShed({THREE,K,GY,root,put,light,text});
+makeTafe({small,THREE,K,GY,root,put,light,text});
 makeMonument({small,THREE,K,GY,scene,root,put,light,text,mats});
 makeStatues({small,low,THREE,K,GY,scene,root,put,light,text,data:statues});
 makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene});

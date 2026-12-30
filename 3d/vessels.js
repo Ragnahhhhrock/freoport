@@ -1,8 +1,8 @@
 /* Ships, tugs, quay cranes and vehicles. Ship sizes and colours come from the page's vessel list; bow is +x. */
-import {makeRoadVehicles} from './roadvehicles.js?v=2';
+import {makeRoadVehicles} from './roadvehicles.js?v=3';
 /* Where the trolley of a quay crane is, across the wharf. Over the ship it goes to the row of the box it is lifting, or of the space it is filling (c.slot, in the ship's own frame). */
 export function trolleyZ(c){const s=c.b.ship,t=c.tr;return t<=-8?QN+t-2:QN-10+((s?s.y+(c.slot?c.slot.z*Math.cos(s.a||0):0):QN+18)-QN+10)*Math.min(1,(t+8)/42);}
-export function makeVessels({THREE,K,GY,HB,V3}){
+export function makeVessels({THREE,K,GY,HB,V3,small}){
   const {M,Kit,vc,rnd,pick,glass,cargo,sign,lampMat,glow}=K,lp=(a,b,t)=>a+(b-a)*t;
   const winMat=M('#26343f',{roughness:.15,metalness:.4,emissive:'#ffd08a',emissiveIntensity:0});glow.push([winMat,1.5]);
   const flood=lampMat('#fff1d6',6),beacon=lampMat('#ff3322',6);
@@ -196,7 +196,7 @@ export function makeVessels({THREE,K,GY,HB,V3}){
 
   /* ---------- vehicles (real sizes, slightly enlarged so they read from above) ---------- */
   const wheel=(k,x,z,r=.36,w=.28)=>k.add(new THREE.CylinderGeometry(r,r,w,12).rotateX(Math.PI/2).translate(x,r,z),'#15181a'),V={},E=1.12,done=k=>k.geo(E);
-  Object.assign(V,makeRoadVehicles({THREE,Kit})); // cars, utes, vans, trucks and trailers
+  Object.assign(V,makeRoadVehicles({THREE,Kit,lite:small})); // cars, utes, vans, trucks and trailers
   /* Perth buses, from photos: silver-grey body, one green band under the windows, green nose and engine cover, black glass, silver roof units. No operator name or logo is drawn.
      opt = Volgren Optimus 12.5 m (Volvo B7RLE and B8RLE), gas = Volgren CR228L (Mercedes-Benz OC500LE), artF and artR = the two halves of the 18 m Volvo B8RLEA, both built around the joint. +x is forward, the kerb and doors are on -z.
      Each doorway is a real opening RD deep. V.busDoors lists them (middle, width) and V.busLeaf is one door leaf, hinged at x = 0 and 1 long; r3d.js puts two in every doorway and swings them inwards. */
@@ -220,7 +220,6 @@ export function makeVessels({THREE,K,GY,HB,V3}){
     {const k=new Kit();side(k,-6.15,6.05,V.busDoors.gas);nose(k,6.05,true);tail(k,-6.15);axle(k,3.45,1);axle(k,-2.6);pod(k,1.6,6.6,.42,2.05);pod(k,-4.5,2.2,.3);V.busGas=done(k);}
     {const k=new Kit();side(k,.35,10.45,V.busDoors.artF);nose(k,10.45);axle(k,7.95,1);axle(k,2.2);pod(k,6.6,4.2);V.busArtF=done(k);}
     {const k=new Kit();side(k,-7.05,-.45,V.busDoors.artR);tail(k,-7.05);axle(k,-4);pod(k,-3,3.2);pod(k,-6.1,1.4,.24);for(let i=0;i<9;i++)k.box(-.45+i*.11,.42,0,.07,2.5,i%2?W-.02:W-.16,i%2?'#4b5258':'#30363b');V.busArtR=done(k);}}
-  {const k=new Kit();k.box(0,.5,0,4.6,.7,1.85,'#f2c230').box(.5,1.2,0,1.9,.75,1.7,'#28333c').box(.5,1.95,0,1.7,.1,1.6,'#f2c230').box(.5,2.05,0,.5,.2,1.2,'#ff9d1e').box(-1.5,1.1,0,1.7,.3,1.8,'#d9ad28');for(const x of[-1.5,1.5])for(const z of[-.85,.85])k.steer(x,z,x>0?1:0,0,()=>wheel(k,x,z,.4));V.ute=done(k);}
   // straddle carrier: stands over the box it carries
   {const k=new Kit(),c='#e3a421';for(const z of[-2.35,2.35]){k.box(0,1.3,z,8.6,.8,.75,c).box(0,11.4,z,9,.8,.7,c);for(const x of[-3.6,-1.2,1.2,3.6])k.steer(x,z,x/3.6,0,()=>wheel(k,x,z,.8,.6));for(const x of[-3.7,3.7])k.box(x,1.6,z,.6,10,.6,c);k.beam([-3.7,2.4,z],[0,11,z],.22,c).beam([3.7,2.4,z],[0,11,z],.22,c);}for(const x of[-3.7,0,3.7])k.box(x,11.5,0,.7,.7,5,c);k.box(-1.2,12.1,0,3.4,1.1,3.6,'#b98312').box(3.6,9.2,-1.25,1.9,2.1,1.7,'#f4f5f5').box(3.65,9.7,-1.25,1.94,1.2,1.74,'#26333d');V.straddle=k.geo();
    // its spreader and hoist ropes, drawn apart so that they rise and fall with the box: r3d.js puts them at m.h
@@ -253,6 +252,5 @@ export function makeVessels({THREE,K,GY,HB,V3}){
    for(const s of[-1,1]){wheel(k,2.6,s*1.62,.86,.62);wheel(k,2.6,s*.98,.86,.5);k.steer(-2.6,s*1.35,0,1,()=>wheel(k,-2.6,s*1.35,.8,.55));k.box(2.6,1.75,s*1.3,2.1,.1,1.4,'#e8b63a');}V.stacker=k.geo();}
   {const g=new THREE.BoxGeometry(1,1,1);g.translate(.5,0,0);const k=new Kit();k.add(g,'#d9541e');V.boom=k.geo();}
   {const k=new Kit(),c='#e8b63a';k.box(0,.2,0,.9,.35,3.4,c).box(0,.55,0,.6,.5,.6,'#3a4144');for(const s of[-1,1]){k.box(0,.12,s*3.6,.4,.28,4.8,c).box(0,.02,s*5.92,2.34,.32,.3,c);for(const e of[-1.1,1.1])k.box(e,-.1,s*5.92,.14,.2,.16,'#3a4144');}V.spread=k.geo();}
-  {const k=new Kit(),h=hull(k,13,4.2,1.5,{col:'#ffffff',boot:'#2b4a68',deck:'#d8dcdc',sheer:.7,bulb:0,rake:1.2,full:.5});k.box(-.4,1.4,0,4.8,1.6,2.8,'#f4f6f6').box(-.2,2,0,4.6,.75,2.86,'#26333d').box(-.5,3,0,5.2,.14,3.1,'#ffffff').beam([-1,3.1,0],[-1,5,0],.1,'#dfe3e4');V.launch=k.geo();}
   return{ferry,ship,tug,HULL,pilot,crane,vehicles:V,hb};
 }
