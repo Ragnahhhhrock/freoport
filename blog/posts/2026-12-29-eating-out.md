@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: Diners now fill the tables on the Cappuccino Strip and beside the harbour at Cicerello's. Little Creatures has its deck, a front terrace and people coming and going all day.
 image: /blog/img/eating-out/deck.jpg
+seoTitle: Cicerello's, Little Creatures and Fremantle dining in 3D
+guide: guide-fishing-boat-harbour
+keywords: Cicerello's, Little Creatures, Fremantle restaurants, Cappuccino Strip
 ---
 
 Update, same evening: the harbour buildings have since been [rebuilt from photos](/blog/fishing-boat-harbour-and-bathers-beach-rebuilt-from-photos/) and Cicerello's moved to its real site, so the tables there are laid out differently from the pictures below.

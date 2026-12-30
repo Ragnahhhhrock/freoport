@@ -5,6 +5,9 @@ type: feature
 category: Scenery
 summary: The Town Hall, Round House, markets, railway station, prison, churches, museums and bridges have been remodelled from 574 reference photos.
 image: /blog/img/landmarks-from-photos/town-hall.jpg
+seoTitle: Fremantle landmarks in 3D: Town Hall, prison, Round House
+guide: guide-things-to-do
+keywords: Fremantle landmarks, Fremantle Prison, Town Hall, Round House, St Patrick's Basilica
 ---
 
 The major landmarks in the 3D port have been remodelled from photographs. I collected 574 reference photos from Wikimedia Commons and rebuilt each building to match, on its surveyed footprint.

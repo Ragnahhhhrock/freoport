@@ -5,6 +5,9 @@ type: update
 category: Port Operations
 summary: North Quay now has three ship-to-shore cranes per berth in two liveries, white-grey in the east and red-orange in the west, and the starting berths follow the 12:10 camera reading.
 image: /blog/img/crane-liveries/cranes.jpg
+seoTitle: Fremantle Port cranes at North Quay
+guide: guide-fremantle-port
+keywords: Fremantle cranes, North Quay, ship-to-shore cranes
 ---
 
 Looking at the Victoria Quay and Cantonment Hill harbourcams next to the model showed two things the model had wrong: too many cranes, and all of them one colour.

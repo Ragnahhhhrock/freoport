@@ -6,6 +6,9 @@ type: feature
 category: Sea
 image: /blog/img/whale-shark-coast/whale.jpg
 summary: Every whale and shark now swims up or down the coast, tracked with its distance from the beach.
+seoTitle: Whales and sharks off the Fremantle coast in 3D
+guide: guide-beaches
+keywords: whales Fremantle, sharks Fremantle, Perth coast
 ---
 Whales used to surface in one small patch of sea and sharks swam in circles. Now both are always on their way somewhere, north or south along the coast.
 

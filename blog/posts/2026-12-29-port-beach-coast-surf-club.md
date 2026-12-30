@@ -5,6 +5,10 @@ type: feature
 category: Scenery
 summary: Coast, Alchemy Saunas, the public toilets, the surf club and the Orange Box are now modelled, with dunes, rock wall, beach paths and parked cars.
 image: /blog/img/port-beach-coast-surf-club/coast.jpg
+seoTitle: Port Beach and Leighton: Coast, sauna and surf club
+guide: guide-beaches
+keywords: Port Beach, Leighton Beach, Coast Port Beach, Fremantle Surf Life Saving Club, Alchemy Saunas
+updated: 2026-12-30
 ---
 
 Port Beach was three plain boxes beside the road, and Leighton was empty sand. Both now have their real buildings.
@@ -39,3 +43,7 @@ Scrub, fences, the rock wall, timber steps, red and yellow patrol flags, umbrell
 ## How accurate it is
 
 Building plans and paths come from OpenStreetMap, and the looks from photographs and aerial views. Heights are estimates. I found no clear photo of the annexe walls or the long sides of the toilet block, so those are a best guess.
+
+## Visiting Port Beach and Leighton
+
+They are one long strip of sand in North Fremantle. Our [Fremantle beaches guide](/blog/fremantle-beaches-bathers-port-beach-leighton-and-south-beach/) covers patrols and dogs.

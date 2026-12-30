@@ -16,7 +16,7 @@ A port operations console: near-black ground, phosphor and cyan signals, monospa
 | `--fp-cyan` | #4CC9F0 | Secondary signal (berthed, footer links) |
 | `--fp-amber` | #FFB547 | Alerts and tags only |
 
-Blog category colours live in `CATS` in `tools/build-blog.js`, one unique colour each: Scenery #7ED957, Sea #4DA3FF, Port Operations #FF8A4C, Roads & Traffic #B794FF, Interface #FF7EB6, Changelog #F2DC4E ("All" is #D6E2EA). They are bright so that dark text (`--fp-bg`) sits on them. The build stops if two categories share a colour.
+Blog category colours live in `CATS` in `tools/build-blog.js`, one unique colour each: Scenery #7ED957, Sea #4DA3FF, Port Operations #FF8A4C, Roads & Traffic #B794FF, Interface #FF7EB6, Changelog #F2DC4E, Fremantle Guides #38E0D0 ("All" is #D6E2EA). They are bright so that dark text (`--fp-bg`) sits on them. The build stops if two categories share a colour.
 
 ## Type
 - Space Grotesk (400, 500, 700): headings and text. Page body 16px/1.6; model panels 12px.
@@ -43,11 +43,11 @@ Header + nav, post card (16:9 screenshot at left, stacked above the text on phon
 `#news` on the model: a small panel under the instrument units with the newest post's card thumbnail, a phosphor mono label and the post's title, linked to the post. The picture runs across the top of the panel on screens at least 821px tall and 601px wide, and sits beside the title on smaller ones; beside the visit counter it is left out under 375px wide. `tools/build-blog.js` writes the block. Hidden on screens under 480px tall, where there is no room.
 
 ### Phone view
-On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the sound and radio buttons, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and Mal Gordon Made icons, and a short footer with the 30 Products badge show. Controls reveals the time slider, Blog, the instrument units, latest update and the camera player. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
+On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the sound and radio buttons, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and Mal Gordon icons, and a short footer with the 30 Products badge show. Controls reveals the time slider, Blog, the instrument units, latest update and the camera player. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
 
 ### Badges
 Home page only; both hide during a Freo Hunt. Styles are in `MGM` in `tools/3d/build.js`.
-- **Mal Gordon Made** (`#malBadge`): at the top, beside Menu (centred on screens over 1720px wide). It follows Control Room (Malcolm, 30 Dec 2026): standard panel, 1px phosphor border, 2px corners, square photo, JetBrains Mono, "Made" in phosphor, 34px high like the controls beside it. Where the top row is short of room (under 781px, and 901 to 974px wide) it is the photo alone. On phones it is a 44px photo button in the tidy view and on short screens; otherwise Controls shows it in full above the camera player. The snippet is `tools/brand/mal-gordon-badge.html`, copied as is from `assets/logos/mal-gordon-badge-themed.html` in the malgordon repo; restyle it only through its `--mgm-*` properties, and do not change its photo, words or link.
+- **Mal Gordon** (`#malBadge`): at the top, beside Menu (centred on screens over 1720px wide). It follows Control Room (Malcolm, 30 Dec 2026): standard panel, 1px phosphor border, 2px corners, square photo, JetBrains Mono in phosphor, 34px high like the controls beside it. Where the top row is short of room (under 781px, and 901 to 974px wide) it is the photo alone. On phones it is a 44px photo button in the tidy view and on short screens; otherwise Controls shows it in full above the camera player. The snippet is `tools/brand/mal-gordon-badge.html`, copied as is from `assets/logos/mal-gordon-badge-themed.html` in the malgordon repo; restyle it only through its `--mgm-*` properties, and do not change its photo, words or link.
 - **30 Products 30 Days** (`#p30`): at the right of the footer, in its own colours: 40px high on desktop, 28px at 900px wide or less, icon only under 390px. `/map/` still has it at the top.
 
 ### Menu

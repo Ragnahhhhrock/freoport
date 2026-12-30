@@ -5,6 +5,10 @@ type: feature
 category: Port Operations
 image: /blog/img/rottnest-ferries/landing.jpg
 summary: Seven ferries from Rottnest Express and SeaLink now come and go at their published times, from rebuilt terminals at Victoria Quay and Northport.
+seoTitle: Rottnest ferries from Fremantle, on their real timetable
+guide: guide-rottnest-ferry
+keywords: Rottnest ferry, Rottnest Express, SeaLink, B Shed, Northport
+updated: 2026-12-30
 ---
 The Rottnest ferries are in the model. Rottnest Express and SeaLink boats leave and arrive at their published times, and the two Fremantle terminals have been rebuilt to match how they look now.
 
@@ -38,3 +42,7 @@ The operators publish times and terminals, not which boat runs which sailing. Th
 
 ## Also fixed
 A truck or bus could flash up on the water in the middle of the harbour for a moment. Unused vehicles are now invisible until they are on a road.
+
+## Catching the real ferry
+
+The crossing from Fremantle to Rottnest Island takes about 25 to 30 minutes. Our [Rottnest ferry guide](/blog/rottnest-ferry-from-fremantle-b-shed-or-northport/) compares the two terminals.

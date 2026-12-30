@@ -6,6 +6,9 @@ type: fix
 category: Roads & Traffic
 summary: People walking around Fishing Boat Harbour could step in front of the container train where the road crosses the line. Now they wait until it has gone.
 image: /blog/img/freight-crossing-people/waiting.jpg
+seoTitle: Mews Road rail crossing and container train, Fremantle
+guide: guide-fishing-boat-harbour
+keywords: Mews Road, Fremantle freight train, level crossing
 ---
 
 People out walking near Fishing Boat Harbour could walk straight through the container train. The ten footpath crossings on this line already had people stopping and looking both ways, but some of the ordinary footpaths also cross the track, where a street goes over it. Nobody on those paths was looking for trains.

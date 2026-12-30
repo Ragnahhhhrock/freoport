@@ -5,6 +5,9 @@ type: feature
 category: Port Operations
 summary: Ship berths and truck volume are now set from the Fremantle Ports live harbourcams, so the model opens on a quiet port with one container ship working and a vehicle carrier alongside.
 image: /blog/img/webcam-calibration/overview.jpg
+seoTitle: Fremantle Port webcams and how the model uses them
+guide: guide-watch-ships
+keywords: Fremantle Ports webcam, harbourcam, Fremantle Harbour
 ---
 
 The model used to open with every North Quay berth full and a lot of trucks. We checked the Fremantle Ports harbourcams instead and matched the starting scene to what they show.

@@ -1,5 +1,5 @@
 /* Shared materials, textures and geometry helpers for the 3D port. */
-export function makeKit(THREE,merge,GY,scene){
+export function makeKit(THREE,merge,GY,scene,small){
   /* Light from the port's masts after dark (portLightMap in yards.js): a map of how bright the ground is, added to whatever stands there, so boxes, cranes, trucks and paving are lit alike. Tops get more of it than sides, and nothing above the masts gets any. */
   const portU={map:{value:null},box:{value:new THREE.Vector4(0,0,1,1)},k:{value:0}};
   const portLit=m=>{const was=m.onBeforeCompile,key='port|'+was.toString();m.onBeforeCompile=(s,r)=>{was.call(m,s,r);s.uniforms.portMap=portU.map;s.uniforms.portBox=portU.box;s.uniforms.portK=portU.k;
@@ -7,8 +7,9 @@ export function makeKit(THREE,merge,GY,scene){
       s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPort;uniform sampler2D portMap;uniform vec4 portBox;uniform float portK;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(portK>.01){vec2 q=(vPort.xz-portBox.xy)/portBox.zw;if(q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.)totalEmissiveRadiance+=diffuseColor.rgb*texture2D(portMap,q).rgb*portK*(.42+.58*max(0.,dot(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)))*smoothstep(48.,28.,vPort.y);}');};
     m.customProgramCacheKey=()=>key;return m;};
   let seed=98;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-  const pick=a=>a[Math.floor(rnd()*a.length)],V3=THREE.Vector3,glow=[];
-  const tex=(w,h,fn,rx=1,ry=1)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t;};
+  const pick=a=>a[Math.floor(rnd()*a.length)],V3=THREE.Vector3,glow=[],drawn=[]; // drawn: canvas pictures not yet on the graphics chip (slim.js)
+  // phones and lower detail draw the larger pictures at half size: a quarter of the memory
+  const tex=(w,h,fn,rx=1,ry=1)=>{const c=document.createElement('canvas');const q=small&&w>=512?.5:1,x=c.getContext('2d');c.width=Math.round(w*q);c.height=Math.round(h*q);x.scale(c.width/w,c.height/h);fn(x,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;drawn.push(t);return t;};
   const M=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.8,...o});
   const vc=M('#ffffff',{vertexColors:true,roughness:.62});
   /* Wheels that steer. Parts built inside Kit.steer() carry their pivot (x, z) and two gains; each instance has two angles (aSteer: front, rear), so the wheels turn inside one shared mesh. Right is positive, as in the model's headings. */
@@ -50,7 +51,7 @@ export function makeKit(THREE,merge,GY,scene){
 
   /* ---------- containers: one atlas row per livery (side, doors, roof), drawn once and instanced ---------- */
   const rows=LIV.length,RH=128,cw=2048;
-  const atlas=(()=>{const c=document.createElement('canvas');c.width=cw;c.height=RH*rows;const g=c.getContext('2d');
+  const atlas=(()=>{const c=document.createElement('canvas');const s=small?.5:1;c.width=cw*s;c.height=RH*rows*s;const g=c.getContext('2d');g.scale(s,s);
     LIV.forEach((L,r)=>{const y=r*RH,sw=1408,dw=256,rw=cw-sw-dw;g.fillStyle=L.c;g.fillRect(0,y,cw,RH);
       for(let i=0;i<40;i++){const x=i*sw/40;g.fillStyle='rgba(0,0,0,.17)';g.fillRect(x,y+9,sw/40*.4,RH-18);g.fillStyle='rgba(255,255,255,.1)';g.fillRect(x+sw/40*.42,y+9,sw/40*.16,RH-18);}
       if(L.band){g.fillStyle=L.band;g.fillRect(0,y+RH*.78,sw,RH*.13);}
@@ -58,7 +59,7 @@ export function makeKit(THREE,merge,GY,scene){
       const x=sw;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x+dw/2-3,y+8,6,RH-16);for(const u of[.14,.36,.64,.86]){g.fillStyle='rgba(235,235,235,.75)';g.fillRect(x+dw*u-4,y+7,7,RH-14);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x+dw*u+3,y+7,3,RH-14);}
       const q=sw+dw;for(let i=0;i<18;i++){g.fillStyle='rgba(0,0,0,.1)';g.fillRect(q+i*rw/18,y+6,rw/18*.45,RH-12);}g.fillStyle='rgba(255,255,255,.1)';g.fillRect(q,y,rw,RH);
       g.fillStyle='rgba(0,0,0,.3)';for(const[a,b]of[[0,sw],[sw,dw],[q,rw]]){g.fillRect(a,y,b,6);g.fillRect(a,y+RH-6,b,6);g.fillRect(a,y,7,RH);g.fillRect(a+b-7,y,7,RH);}});
-    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.flipY=false;return t;})();
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.flipY=false;drawn.push(t);return t;})();
   const boxGeo=()=>{const g=new THREE.BoxGeometry(1,1,1),u=g.attributes.uv,sp=[[.6875,.125],[.6875,.125],[.8125,.1875],[.8125,.1875],[0,.6875],[0,.6875]];for(let f=0;f<6;f++)for(let i=0;i<4;i++){const k=f*4+i;u.setXY(k,sp[f][0]+u.getX(k)*sp[f][1],1-u.getY(k));}g.clearGroups();return g;};
   const boxMat=M('#fff',{map:atlas,roughness:.58,metalness:.1});
   boxMat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float aRow;').replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv=vec2(uv.x,(aRow+clamp(uv.y,.02,.98))/'+rows.toFixed(1)+');');};
@@ -81,5 +82,5 @@ export function makeKit(THREE,merge,GY,scene){
   const planted=[],plant=(...a)=>{planted.push(a);};
   // cars other files want parked for good, drawn in r3d.js: type (cars.js), x, z, turn about y, paint
   const parked=[],park=(k,x,z,a,c)=>{parked.push({k,x,z,a,c});};
-  return{parked,park,portU,portLit,planted,plant,M,tex,Kit,inst,flat,glow,vc,paint,vcS,steerable,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,boxOf,cargo,sign,tint,strip,merge};
+  return{drawn,parked,park,portU,portLit,planted,plant,M,tex,Kit,inst,flat,glow,vc,paint,vcS,steerable,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,boxOf,cargo,sign,tint,strip,merge};
 }

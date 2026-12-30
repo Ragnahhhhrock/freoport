@@ -12,7 +12,7 @@ const SPACE=(function(){
   const wrap=a=>a-TAU*Math.round(a/TAU);
   const file=(M,o)=>{const k=key(o.l,ix(o.x),ix(o.y)),c=M.get(k);o.c=k;c?c.push(o):M.set(k,[o]);};
 
-  /* ---------- what is underfoot: 1 building, 2 water, 4 road, 8 a café table, tree or shrub, 16 a wall runs through this quarter of a metre. Nobody steps aside onto anything their own path does not cross ---------- */
+  /* ---------- what is underfoot: 1 building, 2 water, 4 road, 32 ground a vehicle covers on its way past (sweep.js), 8 a café table, tree or shrub, 16 a wall runs through this quarter of a metre. Nobody steps aside onto anything their own path does not cross ---------- */
   const ground=new Map(),rough=new Map(),blocks=new Map();let tables=false,ways=null;
   // small things to keep off: café tables, and tree trunks and shrubs from 3d/trees.js. [x, y, radius to stay clear by], filed by 3 m square
   const things=new Map(),posts=P=>{for(const t of P)for(let i=Math.floor((t[0]-t[2])/3);i<=Math.floor((t[0]+t[2])/3);i++)for(let j=Math.floor((t[1]-t[2])/3);j<=Math.floor((t[1]+t[2])/3);j++){const k=i*65536+j,c=things.get(k);c?c.push(t):things.set(k,[t]);}ground.clear();};
@@ -27,7 +27,7 @@ const SPACE=(function(){
     if(ground.size>4e5){ground.clear();rough.clear();}ground.set(k,b);return b;}
   const kerbs=new Map(),kerb=(x,y)=>{const i=Math.floor(x*8),j=Math.floor(y*8),k=(i+4e4)*131072+j+4e4;let v=kerbs.get(k);if(v===undefined){if(kerbs.size>4e5)kerbs.clear();kerbs.set(k,v=nearRoad((i+.5)/8,(j+.5)/8,.38)||bikes((i+.5)/8,(j+.5)/8,.9));}return v;}; // to 12 cm: looking it up afresh is slow
   // the same for one exact point: walls, kerbs and the edges of the decks round Fishing Boat Harbour (3d/dining.js), do not follow quarter-metre squares
-  const exact=(x,y)=>{const b=under(x,y);let e=b&10|(b&4&&kerb(x,y)?4:0)|(b&17&&wall(x,y)?1:0);if(ways&&ways.near(x,y)){e=e&~2|(onWater(x,y)&&!ways.deck(x,y)?2:0);if(ways.wall(x,y))e|=1;}return e;},may=(x,y,own,q)=>!(exact(x,y)&~own)&&!(q.no&&q.no(x,y));
+  const exact=(x,y)=>{const b=under(x,y);let e=b&10|(b&4&&kerb(x,y)?4:0)|(typeof SWEEP!=='undefined'&&SWEEP(x,y)?32:0)|(b&17&&wall(x,y)?1:0);if(ways&&ways.near(x,y)){e=e&~2|(onWater(x,y)&&!ways.deck(x,y)?2:0);if(ways.wall(x,y))e|=1;}return e;},may=(x,y,own,q)=>!(exact(x,y)&~own)&&!(q.no&&q.no(x,y)&&!(q.on&&q.no(q.x,q.y)&&Math.hypot(q.hx-x,q.hy-y)<Math.hypot(q.hx-q.x,q.hy-q.y)));
 
   /* ---------- asking for a place ----------
      who: the same key every tick for the same person. x, y, a: where they would like to be, and facing. k: their height scale. z: height, so that decks one above another do not mix.
@@ -36,7 +36,7 @@ const SPACE=(function(){
   function want(who,x,y,a,k=1,z=0,off=.9,on=null,top=0){let q=A.get(who);
     if(!q)A.set(who,q={x,y,a,mv:0,ph:Math.random()*TAU,s:0,on:false,lag:9,vx:0,vy:0,px:x,py:y,tx:x,ty:y,hx:x,hy:y,C:[],sp:0,stuck:0,hold:0,out:false,seen:0,l:0,c:0,r:R,z:0,off,top,k,wa:a});
     q.tx=x;q.ty=y;q.wa=a===a?a:q.wa;q.z=z;q.k=k;q.r=R*k;q.off=off;q.top=top;q.l=layerOf(on);q.seen=F;return q;}
-     // q.no, if set: a function that says whether a point is off limits, for something that moves, such as a bus at a stop
+     // q.no, if set: a function that says whether a point is off limits, for something that moves, such as a bus at a stop. Somebody already inside may still move towards their place, such as the door
   const N=[];
   function around(q,x,y,m){N.length=0;const i0=ix(x-m),i1=ix(x+m),j0=ix(y-m),j1=ix(y+m);for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const k=key(q.l,i,j);for(const M of[cells,still]){const c=M.get(k);if(c)for(const o of c)if(o!==q&&o.l===q.l&&Math.abs(o.z-q.z)<1.7&&Math.abs(o.x-x)<m+.6&&Math.abs(o.y-y)<m+.6)N.push(o);}}return N;}
   const clear=(q,x,y)=>{for(const o of N){const dx=o.x-x,dy=o.y-y,r=q.r+o.r+GAPX;if(dx*dx+dy*dy<r*r)return false;}return true;};

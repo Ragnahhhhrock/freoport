@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: The Fremantle War Memorial, the submariners' torpedo and the park around them have been rebuilt from photographs, aerial imagery and the state heritage listing.
 image: /blog/img/monument-hill/memorial.jpg
+seoTitle: Monument Hill, Fremantle: war memorial and torpedo
+guide: guide-things-to-do
+keywords: Monument Hill, Fremantle War Memorial, submariners torpedo memorial
 ---
 
 Monument Hill had a plain block with a tower where the war memorial should be. The whole reserve has now been redrawn, with the memorial and the torpedo done in detail.

@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: The old tunnel under the Round House now runs all the way through, from High Street to Bathers Beach, rebuilt from photographs, with a view that walks you along it.
 image: /blog/img/whalers-tunnel/walking-through.jpg
+seoTitle: Whalers Tunnel, Fremantle: history and 3D walk-through
+guide: guide-round-house
+keywords: Whalers Tunnel, Round House, Arthur Head, Bathers Beach, High Street Fremantle
 ---
 
 Until today the Whalers Tunnel was only a front: an arch at the foot of the Round House with solid hill behind it. It is now a real way through Arthur Head, and people use it to get between High Street and the beach.

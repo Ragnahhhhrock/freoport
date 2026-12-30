@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: North Fremantle's two old hotels and the shops along Queen Victoria Street are now modelled one by one, from the Swan's brick and cream bands to the red and blue front of Mojos.
 image: /blog/img/north-fremantle/along-queen-victoria-street.jpg
+seoTitle: North Fremantle in 3D: Swan Hotel, Railway Hotel, Mojos
+guide: guide-things-to-do
+keywords: North Fremantle, Swan Hotel, Railway Hotel, Mojos Bar, Queen Victoria Street
 ---
 
 North Fremantle used to be plain blocks. The Swan Hotel, the Railway Hotel and the Queen Victoria Street strip have now been built one at a time from street photos.

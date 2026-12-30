@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: People now sunbake, sit and swim at Port Beach and Bathers Beach, with towels and umbrellas, and more of them on hot days.
 image: /blog/img/beachgoers/port.jpg
+seoTitle: Port Beach and Bathers Beach, Fremantle, in 3D
+guide: guide-beaches
+keywords: Port Beach, Bathers Beach, Fremantle beaches
 ---
 
 It is summer in Fremantle, and the beaches in the model were empty. Now they have people on them.

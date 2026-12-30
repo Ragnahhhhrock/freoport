@@ -6,6 +6,9 @@ type: feature
 category: Port Operations
 summary: Containers that arrive by train now go to assigned places in the yard, and boxes landed from ships leave by rail.
 image: /blog/img/rail-linked/truck-at-the-siding.jpg
+seoTitle: Loading container trains at North Quay, Fremantle
+guide: guide-fremantle-port
+keywords: North Quay Rail Terminal, container train, reach stacker
 ---
 
 The freight train used to carry its own loads, separate from everything else in the port. Now every box on it is part of the port organiser's plan.

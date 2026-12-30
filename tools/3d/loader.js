@@ -7,7 +7,7 @@ window.LOAD=(function(){
   function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
   function seen(l){l.forEach(function(e){try{var u=new URL(e.name);if(u.origin===location.origin&&u.pathname.slice(0,9)!=='/3d/data/')file(u.pathname,1);}catch(x){}});}
   try{po=new PerformanceObserver(function(l){seen(l.getEntries())});po.observe({type:'resource',buffered:true});}catch(e){}
-  var note;function wait(){note=setTimeout(function(){if(!dead)$('ldNote').textContent='Still going. The first visit takes longest, and slower connections and older phones need a little more time.';},6000);}
+  var note;function wait(){if(fell)return;note=setTimeout(function(){if(!dead)$('ldNote').textContent='Still going. The first visit takes longest, and slower connections and older phones need a little more time.';},6000);}
   /* ---------- level of detail ----------
      Asked for once, before the port is built. The choice is kept in this browser, and can be changed from the menu, which loads the page again. ?detail=low, medium or high in the address skips the question without saving anything (the tools use it). */
   var KEY='freoport.detail',L=['low','medium','high'],SAY=['Fastest to load. No trees or shadows, a still sea, and fewer people and parked cars.','Lighter to run than high, and a little quicker to load. Half of the wild trees and fewer people.','Everything: all the trees, full shadows and the moving sea. Takes the longest to load.'];
@@ -18,9 +18,16 @@ window.LOAD=(function(){
   function slider(box,at,ch){var r=box.querySelector('input'),p=box.querySelector('p'),n=[].slice.call(box.querySelectorAll('.dtN span'));
     function show(){var i=+r.value,w=L[i];p.textContent=SAY[i];r.setAttribute('aria-valuetext',w.charAt(0).toUpperCase()+w.slice(1)+'. '+SAY[i]);n.forEach(function(e,j){e.classList.toggle('on',j===i)});if(ch)ch(w);}
     r.value=at;r.addEventListener('input',show);n.forEach(function(e,j){e.addEventListener('click',function(){r.value=j;show();r.focus()})});show();return function(){return L[+r.value]};}
+  /* If the page was on show when it died, the browser closed it, nearly always for want of memory. The mark is only there while the page is on show, so leaving, reloading or switching apps does not count. Next time in the same tab it loads one level lower, and below low it opens the map view. */
+  var MARK='freoport.open',fell=false;
+  function mark(v){try{v?sessionStorage.setItem(MARK,v):sessionStorage.removeItem(MARK)}catch(e){}}
+  function died(){try{return sessionStorage.getItem(MARK)}catch(e){return null}}
+  function watch(v){function m(){mark(document.visibilityState==='visible'&&v)}m();document.addEventListener('visibilitychange',m);addEventListener('pagehide',function(){mark()});addEventListener('pageshow',m);}
   var url=(/[?&]detail=(low|medium|high)\b/.exec(location.search)||[])[1],now=url||saved(),box=$('ldBox');
   var level=new Promise(function(go){
-    function start(v){now=v;(ONLY[v]||[]).forEach(function(u){if(F[u]){sum-=F[u][0];delete F[u];delete got[u];}});box.classList.remove('ask');wait();go(v);}
+    function start(v){var was=url?null:died();
+      if(was){mark();if(was==='low'){location.replace('/map/');return;}v=L[Math.max(0,L.indexOf(was)-1)];save(v);fell=true;$('ldNote').textContent='Your browser closed the port last time, most likely because it ran out of memory. This time it is loading in '+v+' detail. You can change that in the menu, under Detail.';}
+      if(!url)watch(v);now=v;(ONLY[v]||[]).forEach(function(u){if(F[u]){sum-=F[u][0];delete F[u];delete got[u];}});box.classList.remove('ask');wait();go(v);}
     if(now)return start(now);
     box.classList.add('ask');var f=$('ldAsk'),pick=slider(f,guess());f.addEventListener('submit',function(e){e.preventDefault();var v=pick();save(v);start(v);});
   });

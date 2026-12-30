@@ -6,6 +6,9 @@ type: feature
 category: Interface
 summary: A new Crane operator view puts you in the cab of a working quay crane, looking down through the glass floor as containers come off and go on.
 image: /blog/img/crane-operator-view/over-the-ship.jpg
+seoTitle: Crane operator's cab view at Fremantle Port
+guide: guide-fremantle-port
+keywords: container crane, crane operator, North Quay, Fremantle
 ---
 
 There is a new button under the port: **Crane operator**. It puts you in the cab of a quay crane, about 35 metres above the wharf.

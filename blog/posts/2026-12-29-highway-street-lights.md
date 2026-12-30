@@ -6,6 +6,9 @@ type: feature
 category: Roads & Traffic
 summary: Nearly 100 street lights now line Stirling and Canning Highways, placed from aerial views and drawn in the styles used on each stretch. They come on at dusk.
 image: /blog/img/highway-street-lights/dusk.jpg
+seoTitle: Stirling and Canning Highway lights, Fremantle
+guide: guide-walyalup-bridge
+keywords: Stirling Highway, Canning Highway, Fremantle street lights
 ---
 
 Stirling Highway and Canning Highway now have their overhead street lights. There are 98 poles, and each stretch has its own style, as it does on the real roads.
