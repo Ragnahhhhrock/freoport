@@ -181,7 +181,7 @@ carfree=(inlot|Rpave)&~(used&~grow(Rr,1.5))&~block&~tr&~foot&~Rr&~(Rk&~Rpave)
 access=(carfree|Rr)
 fill(carfree,access,'car',2,24,angs,3);fill(carfree,access,'par',2,26,angs,1)
 # ---- hardstand ----
-FOOT=unary_union([box(90,810,245,955),box(-690,190,-380,335),box(-640,700,-470,1040)])                                            # paved for people, not vehicles: Walyalup Koort (Kings Square), the Maritime Museum forecourt, the restaurants at Fishing Boat Harbour
+FOOT=unary_union([Polygon([(12,1176),(37,1176),(51,1186),(48,1206),(24,1203),(1,1219),(-1,1208),(6,1180)]),box(90,810,245,955),box(-690,190,-380,335),box(-640,700,-470,1040)])                                            # paved for people, not vehicles: Walyalup Koort (Kings Square), the Maritime Museum forecourt, the restaurants at Fishing Boat Harbour
 hf=hard&~block&~tr&~foot&~grow(Rr|Rk,.7)&~used&~ras(FOOT)
 hacc=hf|Rr|Rk|used&~block
 angH=lambda c,s:angs(c,s,(Erd,Eb),3)
