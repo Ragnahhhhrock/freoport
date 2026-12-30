@@ -5,6 +5,9 @@ type: feature
 category: Scenery
 summary: 36 people now fish off the North Mole rocks, and the sealed car park at the bend in the mole is in the model with their cars in it.
 image: /blog/img/north-mole-fishing/car-park.jpg
+seoTitle: North Mole fishing and car park, Fremantle, in 3D
+guide: guide-north-mole
+keywords: North Mole fishing, North Mole Drive, Fremantle fishing spots
 ---
 
 The North Mole is one of Fremantle's best-known land-based fishing spots. The 3D port only had nine small figures standing back from the edge, and no car park.

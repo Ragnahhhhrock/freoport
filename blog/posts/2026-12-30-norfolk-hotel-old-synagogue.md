@@ -1,11 +1,14 @@
 ---
 title: The Norfolk Hotel and the Old Synagogue, corner to corner
 date: 2026-12-30
-time: 13:10
+time: 13:08
 type: feature
 category: Scenery
 summary: The two corners where South Terrace meets Norfolk and Parry Streets are now modelled from photos, with the hotel's limestone courtyards and the 1902 synagogue behind its 1920s shops.
 image: /blog/img/norfolk-hotel-old-synagogue/old-synagogue.jpg
+seoTitle: Norfolk Hotel and Old Synagogue, Fremantle, in 3D
+guide: guide-markets-strip
+keywords: Norfolk Hotel Fremantle, Old Synagogue Fremantle, Mr Chapple, South Terrace, Oddfellows Hotel
 ---
 
 The Norfolk Hotel was a simple block and the Old Synagogue was a plain box. Both are now full models, built from street views and photos.
@@ -38,4 +41,4 @@ The Norfolk Hotel was a simple block and the Old Synagogue was a plain box. Both
 
 Heights are judged from photos, and the backs and courtyard layouts are simplified. The shops stand about a metre further back than the real ones, because South Terrace is wider in the model. The mural on the hotel's Norfolk Street wall is a recent artwork, so it is not copied. Nobody sits in the courtyards yet.
 
-To see them, open Town of Fremantle and choose Norfolk Hotel or Old Synagogue.
+To see them, open Town of Fremantle, or go straight to the [Norfolk Hotel](/#norfolk-hotel) or the [Old Synagogue](/#old-synagogue).

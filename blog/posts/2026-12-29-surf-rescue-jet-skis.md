@@ -6,6 +6,9 @@ type: feature
 category: Sea
 summary: The surf club's inflatable rescue boat and rescue jet ski now work the water off Port Beach and Leighton, and people ride their own jet skis up and down the coast.
 image: /blog/img/surf-rescue-jet-skis/rescue-jet-ski.jpg
+seoTitle: Surf rescue and jet skis off Port Beach, Fremantle
+guide: guide-beaches
+keywords: surf rescue, jet ski, Port Beach, Leighton Beach
 ---
 
 The water off Port Beach and Leighton was empty. Now there are small craft heading up and down the coast.

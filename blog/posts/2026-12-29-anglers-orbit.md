@@ -6,6 +6,9 @@ type: feature
 category: Interface
 image: /blog/img/anglers-orbit/orbit.jpg
 summary: A new Anglers button circles the people fishing off the North Mole rocks, and the auto camera now stops there too.
+seoTitle: North Mole anglers, Fremantle: an orbiting view
+guide: guide-north-mole
+keywords: North Mole, Fremantle fishing
 ---
 The people fishing off the North Mole were easy to miss from the wider views. There is now a view just for them.
 

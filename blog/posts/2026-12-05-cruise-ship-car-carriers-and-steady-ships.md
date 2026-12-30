@@ -5,6 +5,9 @@ type: update
 category: Port Operations
 summary: Reddit feedback fixed - ships no longer vibrate on the water, a cruise ship now calls at the Passenger Terminal, and car carriers berth more often.
 image: /blog/img/cruise-ship-and-car-carrier/cruise.jpg
+seoTitle: Fremantle cruise ships and car carriers in the 3D port
+guide: guide-watch-ships
+keywords: Fremantle cruise ship, Fremantle Passenger Terminal, car carrier, Victoria Quay
 ---
 
 Thanks to everyone on r/perth for the feedback. Three changes came out of it.

@@ -6,6 +6,9 @@ type: feature
 category: Interface
 image: /blog/img/view-menus/town.jpg
 summary: The long row of view buttons is now four menus, and a new Town of Fremantle menu takes you to 24 landmarks.
+seoTitle: Fremantle landmark views in the 3D port
+guide: guide-things-to-do
+keywords: Fremantle landmarks, Fremantle views
 ---
 The row of views under the port had grown to 15 buttons. It is now four menus: Harbour, Ships, Cranes and Town of Fremantle.
 

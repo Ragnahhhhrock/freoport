@@ -6,6 +6,9 @@ type: feature
 category: Roads & Traffic
 summary: Every truck in the model now uses one road in and out of the port, over Stirling Bridge to Leach Highway. The High Street roundabout and the start of the highway have been added.
 image: /blog/img/truck-route/route.jpg
+seoTitle: The Fremantle Port truck route
+guide: guide-fremantle-port
+keywords: Fremantle freight route, Leach Highway, Stirling Bridge, Port Beach Road
 ---
 
 Semi-trailers were turning up on roads all over Fremantle. Now every moving truck keeps to one route between North Quay and Leach Highway.

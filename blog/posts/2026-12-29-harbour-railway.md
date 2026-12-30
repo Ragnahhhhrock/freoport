@@ -6,6 +6,9 @@ type: feature
 category: Roads & Traffic
 summary: The freight line beside Fishing Boat Harbour is now drawn with proper track, fences and ten pedestrian crossings. People stop, look both ways and wait for the container train.
 image: /blog/img/harbour-railway/train-passing.jpg
+seoTitle: Fishing Boat Harbour railway crossings, Fremantle
+guide: guide-fishing-boat-harbour
+keywords: Fremantle freight railway, pedestrian crossings, Mews Road, Fishing Boat Harbour
 ---
 
 The line between the Esplanade and Fishing Boat Harbour used to be a flat brown stripe. Now it looks like a railway, and you can see where people walk across it.

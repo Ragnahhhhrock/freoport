@@ -6,6 +6,9 @@ type: feature
 category: Port Operations
 image: /blog/img/ferry-passengers/boarding.jpg
 summary: People queue for the Rottnest ferries, walk down the gangways and go aboard before each sailing, and passengers from the island walk ashore.
+seoTitle: Boarding the Rottnest ferry in Fremantle, in 3D
+guide: guide-rottnest-ferry
+keywords: Rottnest ferry, Victoria Quay, Northport, ferry boarding
 ---
 The ferries already kept to their timetable, but nobody got on or off. Now they do, at both Victoria Quay and Northport.
 

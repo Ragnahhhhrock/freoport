@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: The Fremantle TAFE campus is rebuilt block by block from street and aerial views, from the 2005 Maritime Centre to the green-doored sheds on Slip Street.
 image: /blog/img/tafe-campus/maritime-centre.jpg
+seoTitle: South Metropolitan TAFE, Fremantle campus in 3D
+guide: guide-things-to-do
+keywords: South Metropolitan TAFE Fremantle, Fleet Street, maritime training
 ---
 
 The TAFE campus at 1 Fleet Street was a set of plain grey boxes. It is now modelled block by block from street-level and aerial views.

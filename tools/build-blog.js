@@ -15,6 +15,7 @@ const AUTHOR = 'Malcolm Gordon';
 
 // Category -> colour, one each (bright, as dark text sits on it; >= 4.5:1 contrast). Add new categories here.
 const CATS = {
+  'Fremantle Guides': { color: '#38E0D0', blurb: 'Visitor guides to Fremantle: the port, ferries, beaches, landmarks and where to eat.', title: 'Fremantle guides: port, ferries, beaches and landmarks' },
   'Scenery':         { color: '#7ED957', blurb: 'Buildings, landmarks and people that make the Fremantle scene.' },
   'Sea':             { color: '#4DA3FF', blurb: 'Water, swell, tide and weather in the model.' },
   'Port Operations': { color: '#FF8A4C', blurb: 'Ships, cranes, containers and how the port works.' },
@@ -23,7 +24,9 @@ const CATS = {
   'Changelog':       { color: '#F2DC4E', blurb: 'Roundups of everything that has changed.' },
 };
 if (new Set(Object.values(CATS).map(c => c.color.toLowerCase())).size < Object.keys(CATS).length) throw new Error('Two categories share a colour in CATS');
-const TYPES = { feature: 'Feature', fix: 'Fix', update: 'Update' };
+const TYPES = { feature: 'Feature', fix: 'Fix', update: 'Update', guide: 'Guide' };
+// The guide linked from the foot of a post that does not name one with `guide:` in its front matter (a filename slug).
+const CAT_GUIDE = { 'Scenery': 'guide-things-to-do', 'Sea': 'guide-beaches', 'Port Operations': 'guide-fremantle-port', 'Roads & Traffic': 'guide-things-to-do', 'Interface': 'guide-fremantle-port', 'Changelog': 'guide-fremantle-port' };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = s => {
@@ -32,7 +35,7 @@ const slugify = s => {
   return t;
 };
 const jsonld = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>\n';
-const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>')
+const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/^\*([^*]+)\*$/, '<em>$1</em>')
   .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
 function md(src) {
   const out = []; let list = false;
@@ -74,6 +77,10 @@ function parse(file) {
 }
 const posts = fs.readdirSync(postsDir).filter(f => f.endsWith('.md')).map(parse)
   .sort((a, b) => b.date.localeCompare(a.date) || (b.time || '').localeCompare(a.time || '') || b.id.localeCompare(a.id));
+// Titles for search results: `seoTitle` when a post has one (the heading and permalink still come from `title`), otherwise the title plus the site and place.
+for (const p of posts) p.docTitle = p.seoTitle ? (p.seoTitle.length > 49 ? p.seoTitle : p.seoTitle + ' — Freoport') : p.title + (/fremantle/i.test(p.title) ? ' — Freoport' : ' — Freoport, Fremantle');
+const guides = posts.filter(p => p.type === 'guide');
+for (const p of posts) if (p.guide && !guides.some(g => g.id === p.guide)) throw new Error(p.id + ': unknown guide "' + p.guide + '"');
 const seen = {};
 for (const p of posts) { if (seen[p.slug]) throw new Error('Duplicate permalink "' + p.slug + '" (' + p.id + ' and ' + seen[p.slug] + ')'); seen[p.slug] = p.id; }
 
@@ -175,10 +182,10 @@ function listing(list, cat) {
   const url = n => n === 1 ? base : `${base}page/${n}/`;
   for (let n = 1; n <= pages; n++) {
     const slice = list.slice((n - 1) * PER_PAGE, n * PER_PAGE);
-    const name = cat ? `${cat} posts` : 'Blog';
-    const title = `${name}${n > 1 ? ` — page ${n}` : ''} — Freoport`;
+    const name = cat ? (CATS[cat].title ? cat : `${cat} posts`) : 'Blog';
+    const title = `${cat ? CATS[cat].title || `${cat}: Fremantle Port model` : 'Fremantle Port blog and guides'}${n > 1 ? ` — page ${n}` : ''} — Freoport`;
     const desc = cat ? `${CATS[cat].blurb} ${list.length} Freoport blog post${list.length === 1 ? '' : 's'} in ${cat}${n > 1 ? `, page ${n} of ${pages}` : ''}.`
-      : `What is new in the Freoport model of Fremantle Port: every feature added and bug fixed${n > 1 ? ` (page ${n} of ${pages})` : ''}.`;
+      : `Guides to Fremantle and its port, and what is new in Freoport, the 3D model of Fremantle Port${n > 1 ? ` (page ${n} of ${pages})` : ''}.`;
     const links = (n > 1 ? `<link rel="prev" href="${abs(url(n - 1))}">\n` : '') + (n < pages ? `<link rel="next" href="${abs(url(n + 1))}">\n` : '');
     const ld = jsonld({
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url: abs(url(n)),
@@ -195,7 +202,7 @@ ${Array.from({ length: pages }, (_, i) => i + 1).map(i => i === n ? `    <span a
       title, desc, url: abs(url(n)), og: 'website', current: true, extraHead: links + ld,
       body: `<main>
   <h1>${cat ? esc(cat) : 'Blog'}</h1>
-  <p class="lede">${cat ? esc(CATS[cat].blurb) : 'Every feature added and bug fixed in the Freoport model, newest first.'}</p>
+  <p class="lede">${cat ? esc(CATS[cat].blurb) : 'Guides to Fremantle and its port, and every change to the Freoport model, newest first.'}</p>
   ${pills(cat)}
 ${slice.map((p, i) => `  <article class="post${p.thumb ? ' has-thumb' : ''}" style="--c:${CATS[p.category].color}">
 ${p.thumb ? `    <a class="thumb" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${p.thumb}" alt="" width="720" height="405"${i > 2 ? ' loading="lazy"' : ''}></a>\n` : ''}    <div class="txt">
@@ -221,7 +228,12 @@ for (const [i, p] of posts.entries()) {
   const url = `${SITE}/blog/${p.slug}/`;
   const image = p.ogImage ? SITE + p.ogImage : undefined;
   const iso = d => d;
-  const keywords = [p.category, TYPES[p.type], 'Freoport', 'Fremantle Port'].join(', ');
+  const keywords = [...new Set([...(p.keywords ? p.keywords.split(',').map(k => k.trim()) : [p.category]), 'Fremantle', 'Fremantle Port', 'Freoport'])].join(', ');
+  // Guides list the other guides; every other post links to the one closest to its subject.
+  const guide = guides.find(g => g.id === (p.guide || CAT_GUIDE[p.category]));
+  const more = p.type === 'guide'
+    ? `  <h2>More Fremantle guides</h2>\n  <ul>\n${guides.filter(g => g !== p).map(g => `    <li><a href="/blog/${g.slug}/">${esc(g.title)}</a></li>`).join('\n')}\n  </ul>\n`
+    : guide ? `  <p><strong>Fremantle guide:</strong> <a href="/blog/${guide.slug}/">${esc(guide.title)}</a></p>\n` : '';
   const extraHead = `<meta name="keywords" content="${esc(keywords)}">
 <meta property="article:published_time" content="${iso(p.date)}">
 <meta property="article:modified_time" content="${iso(p.updated || p.date)}">
@@ -243,13 +255,13 @@ for (const [i, p] of posts.entries()) {
     ],
   });
   write(`blog/${p.slug}/index.html`, page({
-    title: p.title + ' — Freoport', desc: p.summary, url, og: 'article', image, imageAlt: p.title, extraHead,
+    title: p.docTitle, desc: p.summary, url, og: 'article', image, imageAlt: p.title, extraHead,
     body: `<main>
   <p class="meta"><a href="/blog/">&larr; Blog</a></p>
   <h1>${esc(p.title)}</h1>
   <p class="meta">${catPill(p)}<span class="tag">${TYPES[p.type]}</span>${fmt(p.date)}</p>
 ${p.body}
-  <a class="cta" href="/">See it in the model</a>
+${more}  <a class="cta" href="/">See it in the model</a>
   <nav class="postnav" aria-label="More posts">
 ${postLink(older, 'prev')}${postLink(newer, 'next')}  </nav>
 </main>`,
@@ -271,7 +283,7 @@ for (const id of legacy) {
 // ---- Feed ----
 const rfc = d => new Date(d + 'T00:00:00+08:00').toUTCString();
 write('blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>Freoport blog</title><link>${SITE}/blog/</link><description>Features added and bugs fixed in the Freoport model of Fremantle Port.</description><language>en-AU</language>
+<rss version="2.0"><channel><title>Freoport blog</title><link>${SITE}/blog/</link><description>Guides to Fremantle, and features added and bugs fixed in the Freoport model of Fremantle Port.</description><language>en-AU</language>
 ${posts.map(p => `<item><title>${esc(p.title)}</title><link>${SITE}/blog/${p.slug}/</link><guid>${SITE}/blog/${p.slug}/</guid><pubDate>${rfc(p.date)}</pubDate><category>${esc(p.category)}</category><description>${esc(p.summary)}</description></item>`).join('\n')}
 </channel></rss>
 `);

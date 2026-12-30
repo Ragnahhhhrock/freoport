@@ -6,6 +6,9 @@ type: feature
 category: Port Operations
 summary: 71 light masts and about 6,500 stacked containers now stand where an aerial photo shows them, and the masts light up the whole port after dark.
 image: /blog/img/port-lights/patrick-night.jpg
+seoTitle: North Quay container yards and light masts, Fremantle
+guide: guide-fremantle-port
+keywords: North Quay, container terminal, Rous Head, Fremantle Port
 ---
 
 The lights at North Quay used to sit on an even grid, and the container yards were filled at random. Both now follow the real port.

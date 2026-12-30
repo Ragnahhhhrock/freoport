@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: The Esplanade Hotel has been modelled again from about 40 photos and street views, with its old curved corner, four-storey wings, gabled porch, atrium and pool courtyard.
 image: /blog/img/esplanade-hotel/around-the-corner.jpg
+seoTitle: Esplanade Hotel, Fremantle, rebuilt in 3D
+guide: guide-things-to-do
+keywords: Esplanade Hotel Fremantle, Marine Terrace, heritage hotel
 ---
 
 The Esplanade Hotel was a simplified shape with verandahs. It is now a full model of the building as it looks today, in its all-white colours.
