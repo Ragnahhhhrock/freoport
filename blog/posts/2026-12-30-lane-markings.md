@@ -6,6 +6,9 @@ type: feature
 category: Roads & Traffic
 summary: Centre lines, lane lines and edge lines are now painted across the road network, and both road bridges are marked with two lanes each way.
 image: /blog/img/lane-markings/stirling-bridge.jpg
+seoTitle: Walyalup and Stirling Bridge lanes, Fremantle, in 3D
+guide: guide-walyalup-bridge
+keywords: Walyalup Bridge, Stirling Bridge, Fremantle roads
 ---
 
 Until now only the bigger roads had a line down the middle, Stirling Bridge had none, and side streets were bare asphalt. The whole road network now has proper lane markings.

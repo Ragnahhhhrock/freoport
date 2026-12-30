@@ -6,6 +6,9 @@ type: feature
 category: Interface
 summary: The wind readout now matches the rest of the control room, swell and tide have a display of their own, and each one can be switched on or off.
 image: /blog/img/instrument-units/desktop.jpg
+seoTitle: Fremantle wind, swell and tide readings in the 3D port
+guide: guide-beaches
+keywords: Fremantle wind, Fremantle tide, Fremantle swell
 ---
 
 The wind readout has been redrawn as a control room panel, and there is a new one beside it for swell and tide. Two buttons at the top right switch each display on or off.

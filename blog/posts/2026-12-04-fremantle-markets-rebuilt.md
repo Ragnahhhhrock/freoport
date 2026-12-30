@@ -5,6 +5,10 @@ type: update
 category: Scenery
 summary: The 1897 Fremantle Markets now have red-and-cream brick, two stepped gables with striped turrets, and a striped-awning street verandah.
 image: /blog/img/fremantle-markets-rebuilt/markets-front.jpg
+seoTitle: Fremantle Markets in 3D, rebuilt from photos
+guide: guide-markets-strip
+keywords: Fremantle Markets, South Terrace, Henderson Street, heritage building
+updated: 2026-12-30
 ---
 
 The Fremantle Markets model has been redrawn from reference photos, replacing the earlier plain red block with a green roof.
@@ -24,3 +28,7 @@ The Fremantle Markets model has been redrawn from reference photos, replacing th
 ## Staying inside the lines
 
 The model is fitted inside its OpenStreetMap footprint, and the verandah and gables are kept inside that fitted rectangle. Nothing overhangs the road. Because the real building is irregular, the model covers the largest clean rectangle inside it, so it is smaller than the real thing.
+
+## The real Fremantle Markets
+
+The markets have traded since 1897 on the corner of South Terrace and Henderson Street, and open from Friday to Sunday. Our [Fremantle Markets guide](/blog/fremantle-markets-and-the-cappuccino-strip-hours-and-tips/) has the hours.

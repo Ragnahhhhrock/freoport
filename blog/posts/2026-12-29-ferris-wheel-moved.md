@@ -6,6 +6,9 @@ type: fix
 category: Scenery
 summary: The Fremantle tourist wheel has moved from the Marine Terrace side of the Esplanade to where it really stands, beside the railway line.
 image: /blog/img/ferris-wheel-moved/wheel.jpg
+seoTitle: Fremantle Ferris wheel on Esplanade Reserve in 3D
+guide: guide-things-to-do
+keywords: Fremantle Ferris wheel, tourist wheel, Esplanade Reserve
 ---
 
 The Ferris wheel was in the wrong place. The model had it on the north edge of the Esplanade, squeezed between Marine Terrace and the buildings on the town side. The real one stands about 145 metres away, on the harbour side of the park next to the railway line.

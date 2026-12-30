@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: C.Y. O'Connor, the North Fremantle soldier, the Explorers' Monument and a dozen more memorials have been modelled from photographs, with a new Memorials menu that orbits each one.
 image: /blog/img/statues-and-memorials/oconnor.jpg
+seoTitle: Fremantle statues and memorials in 3D
+guide: guide-things-to-do
+keywords: Fremantle statues, Fremantle memorials, public art
 ---
 
 The port now has its older statues and memorials, modelled closely from photographs. A new Memorials menu takes the camera to each one and circles it.

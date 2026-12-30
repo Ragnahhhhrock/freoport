@@ -14,11 +14,10 @@
 @media (max-width:600px){#visits{left:calc(10px + env(safe-area-inset-left));right:auto;top:calc(126px + var(--dk,52px) + env(safe-area-inset-top));min-width:0;padding:8px 10px;font-size:12px;--h:44px}#visits .n{gap:3px;margin-bottom:6px}}
 @media (min-width:601px) and (max-height:620px){#visits{min-width:0;left:266px;right:auto;top:54px;padding:8px 10px;font-size:11px;--h:40px}#visits .n{gap:3px;margin-bottom:4px}}
 @media (min-width:601px) and (max-width:820px) and (max-height:620px){#visits{left:10px}}
-/* tidy phone view: shown on load, then cleared so the port has the screen; Controls brings it back */
+/* not shown in the tidy phone view; Controls brings it back */
 #visits{transition:opacity .5s,visibility .5s}
 body.phone #visits{left:calc(10px + env(safe-area-inset-left));right:auto}
-body.phone.tidy #visits{top:calc(64px + env(safe-area-inset-top))}
-body.phone.tidy #visits.seen{opacity:0;visibility:hidden}
+body.phone.tidy #visits{opacity:0;visibility:hidden}
 /* make room: the Latest update panel goes under the counter, or beside it on phones */
 @media (min-width:601px) and (min-height:621px){body.visits #news{top:calc(70px + var(--dk,42px) + var(--vh))}}
 @media (max-width:600px){body.visits #news{top:calc(126px + var(--dk,52px) + env(safe-area-inset-top));left:calc(18px + var(--vw) + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));width:auto;height:var(--vh);overflow:hidden}body.visits #news span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}`;
@@ -56,7 +55,6 @@ body.phone.tidy #visits.seen{opacity:0;visibility:hidden}
     document.body.append(el);
     new ResizeObserver(()=>{if(!el.hidden)for(const[k,n]of[['--vw',el.offsetWidth],['--vh',el.offsetHeight]])document.body.style.setProperty(k,n+'px');}).observe(el);
     set();btn.addEventListener('click',set);
-    setTimeout(()=>el.classList.add('seen'),8000);
   }
   // wait for the loading screen to go, so the roll is seen
   function ready(){if(typeof window.fpVisits!=='number')return;button();const l=document.getElementById('load3d');if(!l)return show(window.fpVisits);

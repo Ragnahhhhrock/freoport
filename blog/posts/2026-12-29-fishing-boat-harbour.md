@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 image: /blog/img/fishing-boat-harbour/harbour.jpg
 summary: Kailis', Cicerello's, Little Creatures, Char Char, Bathers Beach House, Twin Fin and Kidogo now look like themselves. Cicerello's is also back where it belongs.
+seoTitle: Fremantle Fishing Boat Harbour and Bathers Beach in 3D
+guide: guide-fishing-boat-harbour
+keywords: Fishing Boat Harbour, Bathers Beach, Kailis, Cicerello's, Little Creatures, Mews Road
 ---
 The restaurants round Fishing Boat Harbour were mostly plain blocks, and one was in the wrong place. All of them have been redrawn from photographs, on their surveyed footprints.
 

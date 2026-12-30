@@ -6,6 +6,9 @@ type: feature
 category: Port Operations
 summary: A pilot climbs aboard in Gage Roads, tugs make fast before the moles, and the crews pass the lines by hand. Tug positions follow published Fremantle procedures.
 image: /blog/img/docking-procedures/making-fast.jpg
+seoTitle: How pilots and tugs dock ships in Fremantle Harbour
+guide: guide-fremantle-port
+keywords: Fremantle pilots, tugs, ship docking, Gage Roads, Fremantle Harbour
 ---
 
 Every cargo and cruise ship now goes through the stages of a real port call, with the pilot boat and tugs placed where Fremantle's published procedures put them.

@@ -5,6 +5,9 @@ type: update
 category: Interface
 summary: The footer and About page now say plainly that ship movements in the model are simulated from a schedule, not tracked live.
 image: /blog/img/simulated-not-live/footer.jpg
+seoTitle: Are Freoport's Fremantle ship movements live?
+guide: guide-watch-ships
+keywords: Fremantle ship movements, ship schedule, simulated shipping
 ---
 
 A visitor asked whether the ship information in the model is live. It isn't, and the site should have said so.

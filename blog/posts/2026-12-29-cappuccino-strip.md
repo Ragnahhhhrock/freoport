@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: South Terrace now has its real shopfronts, from Flight Club and Gino's to Metropolis, with umbrellas, waiters and people eating pizza and pasta outside.
 image: /blog/img/cappuccino-strip/ginos-corner.jpg
+seoTitle: Cappuccino Strip, Fremantle: South Terrace shop by shop
+guide: guide-markets-strip
+keywords: Cappuccino Strip, South Terrace Fremantle, Gino's, Fremantle cafes
 ---
 
 The Cappuccino Strip used to be plain blocks with a few tables out front. From Market Street to Essex Street it is now modelled one venue at a time.

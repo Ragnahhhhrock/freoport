@@ -5,6 +5,9 @@ type: feature
 category: Scenery
 summary: Hand-built 3D models of the Town Hall, Markets, FOMO, Cicerello's, Little Creatures, pubs, churches, Esplanade pines and a turning Ferris wheel.
 image: /blog/img/fremantle-town-landmarks/town-hall.jpg
+seoTitle: Fremantle town landmarks in 3D
+guide: guide-things-to-do
+keywords: Fremantle Town Hall, Fremantle landmarks, FOMO Fremantle
 ---
 
 The model now reaches into Fremantle town. The plain OpenStreetMap blocks for well-known places have been replaced by hand-built 3D models.

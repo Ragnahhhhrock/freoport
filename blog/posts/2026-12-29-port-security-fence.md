@@ -6,6 +6,9 @@ type: feature
 category: Port Operations
 summary: About 10 km of security fence now runs around the terminals, wharves and container yards, in the two styles seen in photos of the real port.
 image: /blog/img/port-security-fence/chainmesh.jpg
+seoTitle: Fremantle Port's security fence in 3D
+guide: guide-fremantle-port
+keywords: Fremantle Port security, North Quay, Rous Head
 ---
 
 You can't just wander into a working port, but in the model you could. Now the terminals, wharves and container yards are fenced off.

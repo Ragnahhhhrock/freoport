@@ -5,6 +5,9 @@ type: feature
 category: Roads & Traffic
 summary: Transperth A-series and B-series trains now run through the port on the published timetable, calling at Fremantle and North Fremantle.
 image: /blog/img/fremantle-line-trains/bridge.jpg
+seoTitle: Fremantle Line trains on the Transperth timetable
+guide: guide-things-to-do
+keywords: Fremantle Line, Transperth, Fremantle Station, North Fremantle Station
 ---
 
 The old train was a plain white shape that shuttled in and out of the station every 80 seconds. It has been replaced with modelled Transperth trains that follow the real timetable.

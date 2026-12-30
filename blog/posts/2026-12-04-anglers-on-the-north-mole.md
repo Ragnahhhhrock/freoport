@@ -5,6 +5,9 @@ type: feature
 category: Scenery
 summary: Small figures now fish off the west side of the North Mole rocks, as they do in real life.
 image: /blog/img/anglers-on-the-north-mole/anglers.jpg
+seoTitle: Fishing on North Mole, Fremantle, in the 3D port
+guide: guide-north-mole
+keywords: North Mole, Fremantle fishing
 ---
 The model now shows anglers fishing off the west side of the North Mole rocks.
 

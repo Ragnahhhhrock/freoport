@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: The Port Beach car parks now fill and empty with the heat, the hour and the day of the week, and are packed on hot summer days.
 image: /blog/img/port-beach-car-park/hot-day.jpg
+seoTitle: Port Beach car park, North Fremantle, on hot days
+guide: guide-beaches
+keywords: Port Beach parking, Port Beach, North Fremantle
 ---
 
 On a hot day, finding a bay at Port Beach is hard work. The model used to show the same scatter of cars whatever the weather. Now the car parks follow the day.

@@ -193,17 +193,16 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 @media (max-width:600px){#news.th{width:min(290px,calc(100% - 20px))}body.visits #news.th{width:auto;grid-template-columns:52px 1fr;column-gap:8px;padding:6px}body.visits #news.th img{height:100%;aspect-ratio:auto}}
 @media (max-width:389px){body.visits #news.th{grid-template-columns:38px 1fr}}@media (max-width:374px){body.visits #news.th{display:block}body.visits #news.th img{display:none}}
 @media (max-height:480px){#news,#news.th{display:none}}
-/* phones start tidy: only Menu, the sound and radio buttons, Controls and two small link icons over the port; Controls shows the rest (DESIGN.md, "Phone view") */
+/* phones start tidy: only Menu, the sound button and Controls over the port; Controls shows the rest (DESIGN.md, "Phone view"). The radio button stays while the radio is playing, so it can be stopped */
 #tidyBtn,#foot .sm{display:none}
 body.phone #tidyBtn{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(36px + env(safe-area-inset-bottom));z-index:5;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));font:600 14px var(--fp-font,system-ui,sans-serif);cursor:pointer;touch-action:manipulation}
 #tidyBtn:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
 body.phone #foot .lg{display:none}body.phone #foot .sm{display:inline}
 body.phone #ctl{bottom:calc(92px + env(safe-area-inset-bottom))}
-body.phone.tidy :is(#tod,#blogBtn,#dock,#news,#ctl){display:none}
+body.phone.tidy :is(#tod,#blogBtn,#dock,#news,#ctl,#coffeeBtn,#p30,#radioPlay[aria-pressed=false]){display:none}
 body.phone.tidy #radio{right:calc(12px + env(safe-area-inset-right))}
-body.phone.tidy #coffeeBtn{left:calc(10px + env(safe-area-inset-left));transform:none;bottom:calc(36px + env(safe-area-inset-bottom));box-sizing:border-box;width:44px;height:44px;padding:0;justify-content:center;font-size:18px}
-body.phone.tidy #coffeeBtn :is(span,b),body.phone.tidy #p30 span{display:none}
-body.phone.tidy #p30{left:calc(62px + env(safe-area-inset-left));right:auto;top:auto;transform:none;bottom:calc(36px + env(safe-area-inset-bottom));box-sizing:border-box;width:44px;height:44px;min-height:0;padding:0;justify-content:center;border-width:2px;box-shadow:none}
+body.phone #coffeeBtn{left:calc(10px + env(safe-area-inset-left));transform:none;bottom:calc(36px + env(safe-area-inset-bottom));box-sizing:border-box;width:44px;height:44px;padding:0;justify-content:center;font-size:18px}
+body.phone #coffeeBtn :is(span,b){display:none}
 body.phone.menu-open :is(#p30,#coffeeBtn,#tidyBtn),body.phone:not(.tidy) #hint{display:none}
 @media (max-width:380px){body.phone #p30 span{display:none}}
 body.phone.tidy #sel{width:calc(100% - 20px);bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -231,7 +230,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/freo-port-now-needs-about-half-the-memory-on-phones/"><img src="/blog/img/thumbs/phone-memory.jpg?v=16fc842769" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Freo Port now needs about half the memory on phones</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/electric-cars-join-fremantles-traffic/"><img src="/blog/img/thumbs/electric-cars.jpg?v=d7f84b13aa" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Electric cars join Fremantle's traffic</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
   <details name="menu"><summary>Transport</summary>
@@ -300,7 +299,7 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
 <script src="/freight.js?v=4"></script>
 <script src="/buses.js"></script>
 <script src="/bus-stops.js"></script>
-<script src="/personal-space.js?v=1"></script>
+<script src="/personal-space.js?v=2"></script>
 <script src="/bus-people.js?v=6"></script>
 <script src="/signs.js?v=2"></script>
 <script src="/lights.js?v=2"></script>
@@ -316,10 +315,11 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
 <script src="/wildlife.js?v=6"></script>
 <script src="/people-data.js?v=4"></script>
 <script src="/cafes.js?v=1"></script>
-<script src="/people.js?v=5"></script>
+<script src="/people.js?v=6"></script>
 <script src="/riders.js?v=4"></script>
 <script src="/cyclists.js?v=2"></script>
 <script src="/roadmarks.js?v=1"></script>
+<script src="/sweep.js?v=1"></script>
 <script src="/beach.js?v=2"></script>
 <script src="/drone.js?v=1"></script>
 <script src="/transport.js?v=4"></script>
