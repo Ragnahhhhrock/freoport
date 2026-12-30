@@ -4,7 +4,7 @@
 const SAT='2026-12-26T12:00:00+08:00';
 module.exports={
   // the film on the Freo Hunt start screen: a finger drags, zooms and taps. It films the page, so the clue panel shows
-  hunthow:{page:true,view:{width:640,height:360},scale:1.5,slug:'freo-hunt',file:'how-to-play',day:'2026-12-30T12:00:00+08:00',hour:14,pre:10,secs:10,still:.93,crf:25,setup:()=>{
+  hunthow:{ui:true,view:{width:640,height:360},scale:1.5,slug:'freo-hunt',file:'how-to-play',day:'2026-12-30T12:00:00+08:00',hour:14,pre:10,secs:10,still:.93,crf:25,setup:()=>{
       HUNT.begin(['kerr']);for(let i=0;i<400&&HUNT.phase!=='play';i++)FILM.step(1/30);
       const f=document.createElement('div'),c=document.createElement('div');f.style.cssText='position:fixed;z-index:99;left:0;top:0;width:34px;height:34px;margin:-17px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.6);box-sizing:border-box';
       c.style.cssText='position:fixed;z-index:99;left:50%;bottom:26px;transform:translateX(-50%);padding:5px 16px;background:#5CF2B0;color:#0B1218;border-radius:2px;font:700 20px "Space Grotesk",system-ui,sans-serif';document.body.append(f,c);window.HOW={f,c,a:{...cam}};document.getElementById('foot').style.display='none';},
@@ -54,4 +54,5 @@ module.exports={
   wharflift:{slug:'boxes-obey-gravity',file:'under-the-crane',hour:10,pre:40,secs:9,still:.4,setup:()=>{const c=until(()=>cranes.find(c=>c.mode==='unload'&&c.box&&c.q%1>.56&&c.q%1<.6));const x=c.cx;show(follow(()=>({x:x+2,y:PADY,h:8,a:0}),30,[128,140],[20,17],9));return[x];}},
   organiser:{slug:'port-organiser',file:'ship-to-stack',hour:10.5,pre:40,secs:11,still:.45,setup:()=>{const m=until(()=>movers.find(m=>m.do==='D'&&m.box&&m.at==='go'&&m.y<QN-30&&m.h>5&&m.job.to.q.bl.r>1&&m.end-m.s<42&&m.end-m.s>30)),q=m.job.to.q,c={x:q.x,y:q.y+7,h:4};show(follow(()=>c,34,[30,44],[27,25],11));return[m.n,PORT.code(m.job.to)];}},
   yardtruck:{slug:'port-organiser',file:'loading-a-truck',hour:10.5,pre:40,secs:9,still:.45,setup:()=>{const m=until(()=>movers.find(m=>m.do==='TL'&&m.box&&m.at==='go'&&m.job.truck.x-m.x<60&&Math.abs(m.y-m.job.truck.by2)<34&&Math.abs(m.x-m.job.truck.ax)<3)),t=m.job.truck,q={x:t.ax,y:t.by2+3,h:4};show(follow(()=>q,30,[120,140],[26,24],9));return[m.n,t.n];}},
+  units:{ui:true,slug:'instrument-units',file:'units-in-use',hour:9,pre:5,secs:10,still:.12,setup:()=>{document.body.classList.contains('menu-open')&&document.getElementById('menuBtn').click();DIRECTOR.hold('harbour');},each:(u,i)=>{const b=k=>document.querySelector('#dockT [data-u='+k+']');if(i===75||i===150)b('wind').click();if(i===105||i===165)b('sea').click();if(u>.6){manualHour=9+(u-.6)*20;stats();}}}, // the units switched off and on, then the tide following the time slider
 };

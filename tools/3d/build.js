@@ -41,7 +41,7 @@ sub('ang:Math.atan2(b.y-a.y,b.x-a.x)};drag=null;','ang:Math.atan2(b.y-a.y,b.x-a.
 sub('rotate(da);pinch={d,ang};','rotate(da);const my=(a.y+b.y)/2;tilt((pinch.my-my)*.003);pinch={d,ang,my};');
 // labels: reuse the live model's own label code on the overlay canvas
 {const a=t.indexOf('  ships.forEach(s=>labelShip(s));'),b=t.indexOf('  // rain ripples on water');if(a<0||b<a)throw new Error('label block');const code=t.slice(a,b).replace('ships.forEach(s=>labelShip(s));','ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});');sub('let fly=null;\n','window.R3D_LABELS=function(){\n'+code+'};\nlet fly=null;\n');}
-sub('/* Visitor counter: one hit','/* Visitor counter (large block: 3d/visits.js): one hit');sub('</body>','<script src="/3d/visits.js?v=1"></script>\n</body>');
+sub('/* Visitor counter: one hit','/* Visitor counter (large block: 3d/visits.js): one hit');sub('</body>','<script src="/3d/visits.js?v=2"></script>\n</body>');
 // the "Mal Gordon Made" badge takes the place of the text credit in the home page footer. Snippet copied as is from assets/logos/mal-gordon-badge.html in the malgordon repo; only its size is set here
 sub('Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>.</div>',fs.readFileSync(root+'/tools/brand/mal-gordon-badge.html','utf8').trim()+'</div>');
 sub('</head>','<style>body.hunting #foot a{display:none!important}#foot{padding-right:220px}#foot a{position:absolute;right:0;bottom:0}#foot a:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px;border-radius:999px}@media (min-width:901px){body:not(.phone) #hint{bottom:62px}}@media (max-width:900px){#foot{padding-right:145px}#foot a{bottom:-6px}#foot a svg{width:133px;height:30px}}</style>\n</head>');

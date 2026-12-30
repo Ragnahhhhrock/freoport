@@ -29,18 +29,21 @@ Radius 2px everywhere, except the blog category menu, category labels and type l
 ## Components
 Header + nav, post card (16:9 screenshot at left, stacked above the text on phones), category label, category menu pill (tinted in its colour, solid when selected), pager, previous/next post links (`.postnav`: older left, newer right, stacked on phones), figure, primary and ghost button (`.btn`, `.cta`), status chips, model panel (`.card`), map controls.
 
-### Wind readout
-`#wind` on the model borrows from "The Doctor" design proposal; it is the only element that does. Everything else stays Control Room.
-- No panel: white Geologica set straight on the scene with a soft dark shadow, top right (below the time slider on phones). It never takes clicks.
-- The slant follows the wind: 0.32 degrees per km/h, up to 12.
-- The arrow points the way the air is moving across the model as seen, so it and the N tick turn with the camera.
-- Always say when the figure is a sample or a preset. "The Doctor is in" shows only for a live, dry, 20 to 39 km/h wind from the south to west between 11:00 and 20:00.
+### Instrument units
+`#dock` on the model, top right (below the time slider on phones), holds the Wind unit (`#wind`) and the Swell / tide unit (`#sea`). Malcolm, 30 Dec 2026: they follow Control Room like everything else; the earlier white "Doctor" readout is gone.
+- Standard panel, JetBrains Mono: phosphor label at left, source at right, white figures, muted detail. A square dial shows direction: phosphor arrow for wind, cyan for swell.
+- Two buttons (`#dockT`) switch the units on and off: filled phosphor with a solid square when on, outlined with an empty square when off. They never move or change size. The choice is kept in the browser (`freoportUnits`); both start on.
+- The arrows point the way the air or swell is moving across the model as seen, so they and the N ticks turn with the camera.
+- Always say when a figure is a sample or a preset (amber). Tide is a sea level model, not the Fremantle gauge, and reads "estimated tide" when the feed is missing. The time slider moves the tide, not the wind or swell.
+- "The Doctor is in" shows only for a live, dry, 20 to 39 km/h wind from the south to west between 11:00 and 20:00.
+- The units sit side by side on phones and on screens under 900px tall, and stacked otherwise. The panels never take clicks.
+- `--dk` on `body` is the height of `#dock`; the visit counter and Latest update are placed from it. A new unit goes in `#dockU` with a button in `#dockT`.
 
 ### Latest update
-`#news` on the model: a small panel under the wind readout with the newest post's card thumbnail, a phosphor mono label and the post's title, linked to the post. The picture runs across the top of the panel on screens at least 761px tall and 601px wide, and sits beside the title on smaller ones; beside the visit counter it is left out under 375px wide. `tools/build-blog.js` writes the block. Hidden on screens under 480px tall, where there is no room.
+`#news` on the model: a small panel under the instrument units with the newest post's card thumbnail, a phosphor mono label and the post's title, linked to the post. The picture runs across the top of the panel on screens at least 821px tall and 601px wide, and sits beside the title on smaller ones; beside the visit counter it is left out under 375px wide. `tools/build-blog.js` writes the block. Hidden on screens under 480px tall, where there is no room.
 
 ### Phone view
-On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the sound and radio buttons, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and 30 Products icons, and a short footer show. Controls reveals the time slider, Blog, wind, latest update and the camera player. Every menu section starts closed. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
+On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the sound and radio buttons, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and 30 Products icons, and a short footer show. Controls reveals the time slider, Blog, the instrument units, latest update and the camera player. Every menu section starts closed. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
 
 ### Mal Gordon Made badge
 The badge sits at the right of the home page footer (`#foot a`) in place of a text credit: 208 x 47 on desktop, 133 x 30 at 900px wide or less, where it fits under the bottom buttons. The snippet is `tools/brand/mal-gordon-badge.html`, copied as is from the malgordon repo; do not change its text, colours or link. Home page only. It hides during a Freo Hunt.
@@ -59,7 +62,7 @@ The badge sits at the right of the home page footer (`#foot a`) in place of a te
 On a first visit `#ldAsk` shows under the name before the bar: the detail slider (three stops, level name in phosphor, one line saying what it includes) and a "Load the port" button. The choice is kept in the browser, so later visits go straight to the bar. The same slider (`.dtR`, `.dt`) is under Detail in the menu.
 
 ### Visit counter
-`#visits` on the home page (`3d/visits.js`): standard panel, phosphor JetBrains Mono digits on `--fp-bg` tiles, below the wind readout. It slides in and the digits roll once, after the port has loaded; no roll with reduced motion. Label it "visits", not "visitors": the count is per browser session. It never takes clicks. On the home page the Latest update panel moves below it (beside it on phones). In the tidy phone view it shows for about 8 seconds on page load, then clears; Controls brings it back.
+`#visits` on the home page (`3d/visits.js`): standard panel, phosphor JetBrains Mono digits on `--fp-bg` tiles, below the instrument units. It slides in and the digits roll once, after the port has loaded; no roll with reduced motion. Label it "visits", not "visitors": the count is per browser session. It never takes clicks. On the home page the Latest update panel moves below it (beside it on phones). In the tidy phone view it shows for about 8 seconds on page load, then clears; Controls brings it back.
 
 ## Rules
 - Phosphor is the only primary action colour. Amber is for alerts.
