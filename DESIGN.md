@@ -42,6 +42,9 @@ Header + nav, post card (16:9 screenshot at left, stacked above the text on phon
 ### Phone view
 On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the sound and radio buttons, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and 30 Products icons, and a short footer show. Controls reveals the time slider, Blog, wind, latest update and the camera player. Every menu section starts closed. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
 
+### Mal Gordon Made badge
+The badge sits at the right of the home page footer (`#foot a`) in place of a text credit: 208 x 47 on desktop, 133 x 30 at 900px wide or less, where it fits under the bottom buttons. The snippet is `tools/brand/mal-gordon-badge.html`, copied as is from the malgordon repo; do not change its text, colours or link. Home page only. It hides during a Freo Hunt.
+
 ### View menus
 `#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle), always on show, phones included. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS` and `TOWN` in `3d/director.js`; do not add loose view buttons to the row.
 
