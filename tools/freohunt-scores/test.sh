@@ -8,4 +8,4 @@ A=$(tok);B=$(tok);C=$(tok);echo "too quick (422):";post "{\"token\":\"$A\",\"nam
 sleep 21;echo "saved (200):";post "{\"token\":\"$A\",\"name\":\"Mal\",\"score\":900,\"found\":5}";echo "again (409):";post "{\"token\":\"$A\",\"name\":\"Mal\",\"score\":900,\"found\":5}"
 echo "impossible (400):";post "{\"token\":\"$B\",\"name\":\"X\",\"score\":1001,\"found\":5}";echo "rude (400):";post "{\"token\":\"$B\",\"name\":\"f.u.c.k\",\"score\":500,\"found\":5}"
 echo "markup stripped, second (200):";post "{\"token\":\"$B\",\"name\":\"<b>Jo</b>\",\"score\":900,\"found\":5}";echo "junk (400):";post "nope";echo "invented token (409):";post "{\"token\":\"x\",\"name\":\"Jo\",\"score\":900,\"found\":5}"
-kill $P
+kill $P;pkill -f 'wrangler.*--port 8799'

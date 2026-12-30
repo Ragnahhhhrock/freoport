@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=4';
 import {makeKit} from './kit.js?v=9';
-import {makeStructures,setLandmarks} from './structures.js?v=32';
+import {makeStructures,setLandmarks} from './structures.js?v=33';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=10';
@@ -15,6 +15,7 @@ import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=6';
 import {makeTwoWheel} from './twowheel.js?v=5';
+import {makeRoadMarksMesh} from './roadmarks.js?v=1';
 import {makeVehicleLights} from './vehiclelights.js?v=1';
 import {makeDirector} from './director.js?v=48';
 import {makeBusStops} from './busstops.js?v=9';
@@ -32,7 +33,7 @@ import {makeFences} from './fences.js?v=3';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
 import {makeCannon} from './cannon.js?v=2';
-import {makeHunt} from './hunt.js?v=1';
+import {makeHunt} from './hunt.js?v=2';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // moves the loading bar (tools/3d/loader.js) and lets the browser paint it
@@ -44,7 +45,7 @@ async function boot(){
   /* level of detail, picked on the loading screen (tools/3d/loader.js). high: everything. medium: the lighter counts phones get, and half the wild trees. low: no trees, shadows or moving sea, and a third of the parked cars.
      Files only some levels need are imported here, so the others never download them. */
   const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=5'),import('./ocean.js?v=4')];
-  const [jb,bin]=await Promise.all(['data/harbour.json?v=18','data/landmarks.bin?v=5'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const [jb,bin]=await Promise.all(['data/harbour.json?v=19','data/landmarks.bin?v=5'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   const [{makeTrees}={},{makeOcean}={}]=await Promise.all(extra);
   await say(70,'Building the port');
@@ -125,7 +126,9 @@ async function boot(){
   {const C=['#e9ecee','#c9ced2','#2d3338','#8b1f22','#28497a','#dfe2e4','#7d8488','#f0f1f1'],L=one('newcars').v.filter(([x,z])=>!inWorks(x,z)).map(([x,z],i)=>({x,y:GY+.12,z,a:Math.PI/2,c:C[Math.floor(rnd()*rnd()*8)]})).concat(xSlots.filter(s=>s.car&&!inBeachLots(s.x+4,s.y+2)).map(s=>({x:s.x+4,y:GY+.17,z:s.y+2,a:-s.a,c:pick(C)})).filter(s=>!inTruckArea(s.x,s.z)));const P=low?L.filter((c,i)=>i%3===0):L,by=new Map();
    // in patches of 160 m: the full car when the camera is near, a plain shape of the same size and colour further off
    const far=new Kit().box(0,.32,0,4.9,.56,1.86,'#ffffff').box(-.25,.88,0,2.7,.4,1.6,'#27313a').box(-.3,1.28,0,1.9,.1,1.5,'#ffffff').box(0,.02,0,3.9,.34,1.7,'#1b1d20').geo();
-   P.forEach(c=>{const k=Math.floor(c.x/160)+','+Math.floor(c.z/160);by.has(k)?by.get(k).push(c):by.set(k,[c]);});by.forEach(q=>{const full=inst(G.sedan,K.paint,q),plain=inst(far,K.paint,q);full.visible=false;scene.add(full,plain);parkedCars.push({full,plain,x:q.reduce((a,c)=>a+c.x,0)/q.length,z:q.reduce((a,c)=>a+c.z,0)/q.length});});}
+   // paving and paint are drawn with a depth offset that grows with distance and would cover a car from far away, so the plain ones have a little more
+   const farM=K.portLit(M('#ffffff',{vertexColors:true,roughness:.5,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-28}));
+   P.forEach(c=>{const k=Math.floor(c.x/160)+','+Math.floor(c.z/160);by.has(k)?by.get(k).push(c):by.set(k,[c]);});by.forEach(q=>{const full=inst(G.sedan,K.paint,q),plain=inst(far,farM,q);full.visible=false;scene.add(full,plain);parkedCars.push({full,plain,x:q.reduce((a,c)=>a+c.x,0)/q.length,z:q.reduce((a,c)=>a+c.z,0)/q.length});});}
   const loose=K.boxes(420);loose.castShadow=true;for(let i=0;i<420;i++)loose.setMatrixAt(i,Z0);scene.add(loose);let ln=0;
   const putBox=(x,y,z,a,c,L=12.19,rz=0)=>{if(ln>=420)return;O.position.set(x,y,z);O.rotation.set(0,-a,rz,'YZX');O.scale.set(L,2.59,2.44);O.updateMatrix();loose.setMatrixAt(ln,O.matrix);if(c&&c.c)K.boxStyle(loose,ln,c.L,c.c,c.w);else K.boxStyle(loose,ln,null,c||'#9a4a32');ln++;};
   const beach=makeBeachCars({THREE,K,GY,scene,vehicles:G,small}),tma=makeTruckPark({THREE,K,GY,scene,vehicles:G,small});
@@ -143,7 +146,7 @@ async function boot(){
       if(s.box)s.box.forEach((_,j)=>box(100+n,s.x+c*s.reach,yb+s.h,s.y+q*s.reach,s.a+Math.PI/2,0,s.box,j));if(s.busy)dyn(s.x-c*3,yb+4.3,s.y-q*3,3.4,'amber',(Math.sin(performance.now()/110+n)>0?1:.25));});
     fbox.instanceMatrix.needsUpdate=true;if(sty){fbox.instanceColor.needsUpdate=true;fbox.geometry.attributes.aRow.needsUpdate=true;}}
   const fst=[];
-  const signage=makeRoadSigns({THREE,K,scene,GY}),halts=makeBusStops({THREE,K,scene,GY});
+  makeRoadMarksMesh({THREE,K,GY,scene});const signage=makeRoadSigns({THREE,K,scene,GY}),halts=makeBusStops({THREE,K,scene,GY});
   const live=new Map(),tugM=tugs.map((t,i)=>{const g=ves.tug(i);scene.add(g);return g;}),pilotM=ves.pilot();scene.add(pilotM);
   const tow=makeTowlines({THREE,K,scene,small,crowd:ppl.crowd,hb:ves.hb,tugM});
   const ropes=makeLinework({THREE,K,GY,scene,small});

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds /markings.js: the painted lines on roads, car parks and hardstand. Never edit that file by hand.
+"""Builds /markings.js: the painted lines on car parks, hardstand, wharves and narrow service lanes. Wider roads have theirs from roadmarks.js. Never edit that file by hand.
    node tools/fences/occupancy.js work/occ.json && node tools/trees/ground.js work/ground.json && node tools/markings/junctions.js work/junctions.json && python3 tools/markings/build-markings.py work/      needs numpy, scipy, shapely, Pillow
    Bays are fitted by rule to the outline of each car park and yard; they are not traced from aerial photographs. A bay is painted only where every part of it is clear of buildings, stacks, masts, trees, fences, roads, rail and the paths of moving machines, and where a vehicle can get to its open end.
    --map saves a picture of the result as work/markings.png."""
@@ -232,19 +232,13 @@ land_=Pland.buffer(-1);zeb=unary_union([Point(z[0],z[1]).buffer(8) for z in sig[
 U=Proad.buffer(-.35).boundary.intersection(land_);mainz=unary_union([l.buffer(w/2+.6,cap_style=2) for c,w,l in roads if c>2]);portz=unary_union([l.buffer(w/2+.6,cap_style=2) for c,w,l in roads if c==2]).intersection(port);any1=unary_union([l.buffer(w/2+.6,cap_style=2) for c,w,l in roads if c==1]).intersection(port)
 mouth=unary_union([l.buffer(w/2-.2,cap_style=2) for c,w,l in roads])
 own2=unary_union([box(480,-920,712,-676).buffer(-3)])
-add(lm(U.intersection(unary_union([mainz,portz])).difference(unary_union([cyc,zeb]))),'w',.12,5)
 add(lm(U.intersection(any1).difference(unary_union([mainz,portz,Plot,own2]))),'w',.1,6)
-J=[p for p in deg if len({id(q[2]) for q in deg[p]})>1 and sum((1 if q[3] in(0,len(q[2].coords)-1) else 2) for q in deg[p] if q[0]>1)>=3]
-town=unary_union([Point(p).buffer(15) for p in J if not port.contains(Point(p))]);minor=unary_union([l.buffer(w/2+.6,cap_style=2) for c,w,l in roads if c==2])
-add(lm(U.intersection(town).intersection(minor).difference(unary_union([mainz,zeb,cyc]))),'y',.1,3)                          # yellow no-stopping lines at street corners in town
-inner=unary_union([Point(p).buffer(6) for p in J]+[l.buffer(w/2+.4) for c,w,l in roads if c>2]+[zeb]);cars_=set()
-for c,w,l in roads:
-    if c==2 and w>=5.5 and l.length>12 and not l.within(own2):add(l.intersection(land_).intersection(Proad).difference(inner),'w',.1,5,1)
+# wider roads are painted by roadmarks.js, from the lanes traffic drives in
 # holding lines where a side road meets a bigger one, and arrows along the port's and car parks' own lanes
 hold=0
 for c,w,l in roads:
     P=list(l.coords)
-    if P[0]==P[-1]:continue
+    if c>1 or P[0]==P[-1]:continue
     for E in(P,P[::-1]):
         e,f=E[-1],E[-2];on=[q for q in deg[key(e)] if q[2] is not l and q[0]>1 and q[0]>=c]
         if sum(1 if q[3] in(0,len(q[2].coords)-1) else 2 for q in on)<2 or l.length<14 or c>1 and all(q[0]==c for q in on) and len(on)>1:continue

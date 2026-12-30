@@ -25,13 +25,13 @@ export function terminalStripes(){
   return o;}
 export function makeMarkings({THREE,K,GY,scene,low}){
   const all=[],layer=(L,y)=>{for(const s of L)all.push([...s,y]);};
-  if(!low)K.flat(MARKS.pave.map(r=>({r})),GY+.165,K.portLit(K.M('#6a6d70',{roughness:.95})),5.5); // kerbs between a car park's bays and its aisles
-  layer(MARKS.stripes(),.236);layer(terminalStripes(),.13);
+  if(!low)K.flat(PAVEMARKS.pave.map(r=>({r})),GY+.165,K.portLit(K.M('#6a6d70',{roughness:.95})),5.5); // kerbs between a car park's bays and its aisles
+  layer(PAVEMARKS.stripes(),.236);layer(terminalStripes(),.13);
   // a stripe is lifted over the hills with the ground, so long ones are cut up
   const by=new Map(),c0={w:new THREE.Color(COL.w),y:new THREE.Color(COL.y)};
   for(const[x0,y0,x1,y1,w,c,h]of all){const L=Math.hypot(x1-x0,y1-y0);if(L<.05)continue;const hilly=[[x0,y0],[x1,y1],[(x0+x1)/2,(y0+y1)/2]].some(p=>lift(p[0],p[1])!==0),n=hilly?Math.ceil(L/6):Math.ceil(L/60),k=Math.floor(x0/350)+','+Math.floor(y0/350);let q=by.get(k);if(!q)by.set(k,q={p:[],n:[],c:[],s:[],i:[]});
     const nx=-(y1-y0)/L*w/2,ny=(x1-x0)/L*w/2;for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t,b=q.p.length/3;for(const e of[1,-1]){q.p.push(x+nx*e,GY+h,y+ny*e);q.n.push(0,1,0);q.c.push(c0[c].r,c0[c].g,c0[c].b);q.s.push(nx*e*2/w,ny*e*2/w,w/2);}if(i)q.i.push(b-2,b,b-1,b-1,b,b+1);}}
-  const mat=K.M('#fff',{vertexColors:true,roughness:.8,transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-12,polygonOffsetUnits:-36}),px={value:.001};
+  const mat=K.M('#fff',{vertexColors:true,roughness:.8,transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-7.6,polygonOffsetUnits:-26}),px={value:.001};
   mat.onBeforeCompile=s=>{s.uniforms.uPx=px;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 stripe;uniform float uPx;varying float vThin;')
       .replace('#include <begin_vertex>','#include <begin_vertex>\n{float d=-(modelViewMatrix*vec4(position,1.)).z,need=max(d,1.)*uPx*.55,half_=stripe.z;vThin=clamp(half_/need,0.,1.);transformed.xz+=stripe.xy*max(0.,need-half_);}');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vThin;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a*=.86*pow(vThin,.8);');};

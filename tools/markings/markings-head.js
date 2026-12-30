@@ -1,7 +1,7 @@
-/* Painted markings on roads, car parks and hardstand, in model metres. Built by tools/markings/build-markings.py; do not edit by hand.
+/* Painted markings on car parks, hardstand, wharves and narrow service lanes (every wider road has its lines from roadmarks.js), in model metres. Built by tools/markings/build-markings.py; do not edit by hand.
    The road and car park outlines they are fitted to are from OpenStreetMap (c) OpenStreetMap contributors, ODbL. Bays are laid out by rule, not traced.
    rows: [kind, x, y of a corner, heading, bays, side the open end is on (-1, 1, or 0 for both)]. lines: [colour, width, 0 solid / 1 broken / 2 holding line, points]. arrows: [x, y, heading]. pave: kerbs inside car parks that are paved over. */
-const MARKS=(()=>{
+const PAVEMARKS=(()=>{
   const KIND={car:[2.5,5.2,0],par:[6.2,2.3,0],truck:[4.6,15.2,.5],truckL:[4.6,15.2,-.5],slot:[2.9,12.5,0],cargo:[10,8,0],store:[2.7,5.2,0],lane:[3,5.2,0],yard:[2.5,5.2,0]}; // width of a bay, depth, slant
   const rows=__ROWS__,
     lines=__LINES__,
