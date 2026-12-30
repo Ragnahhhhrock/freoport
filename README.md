@@ -169,9 +169,9 @@ No two moving things may overlap, in either view.
 - Captain's view (`bridge()`) and Dockside (`dock()`) are eye-level views built with `eyes()`: dragging turns the head, scrolling or pinching narrows the view. `BRIDGE` holds the eye position for each kind of ship and must match the bridges in `3d/vessels.js`.
 - Crane operator (`cab()`) rides in the cab of the crane Dockside watches. `CAB` must match the cab in `craneParts()` in `3d/vessels.js`. While it is on screen that crane runs at a quarter of the usual speed (`c.slow`), and each box counts four times towards the ship's load, so ship movements keep their timing.
 - Tug and pilot boat views: `around()` laps the craft and turns back rather than pass through another hull (`hidden()`); `deck()` is the view from the helm. `HELM` holds the eye positions and must match the wheelhouses in `tug()` and `pilot()` in `3d/vessels.js`. `tugNow()` picks the working tug.
-- A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Movements in the menu.
+- A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Ships and cargo, Ships in the menu.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
-- Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. A pause is not remembered between visits. Visitors whose device asks for reduced motion start with it off.
+- Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a place from the menu, turns it off until Auto is pressed. A pause is not remembered between visits. Visitors whose device asks for reduced motion start with it off.
 - `/map/` has no auto camera.
 
 ## Birds and marine life

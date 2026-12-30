@@ -1,7 +1,7 @@
 ---
 title: Yachts, cruisers and fishing boats now pass through the harbour
 date: 2026-12-30
-time: 09:50
+time: 10:21
 type: feature
 category: Sea
 summary: Private boats now make the trip between the Swan River and the ocean. They keep right, hold to 8 knots, wait for ships, and the yachts lower their masts for the bridges.
