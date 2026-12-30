@@ -1,7 +1,7 @@
 ---
 title: Cars and utes now look like the ones on Fremantle's roads
 date: 2026-12-30
-time: 10:55
+time: 11:09
 type: feature
 category: Roads & Traffic
 summary: Sedans, hatches, wagons, four-wheel drives and utes have been rebuilt from photographs of cars taken in Fremantle, in the colours people really drive.
@@ -31,7 +31,7 @@ Most of the photographs are from 2017 and 2018. The share of each type of car is
 
 ## Where they are
 
-The new cars are in the traffic, the car parks, the truck stop, the wharf and the North Mole, where the anglers park.
+The new cars are in the traffic, the car parks, the truck stop, the TAFE, the wharf and the North Mole, where the anglers park.
 
 ![Cars parked on the North Mole](/blog/img/fremantle-cars/parked-lap.mp4)
 
