@@ -1084,3 +1084,11 @@ The flybridge cruiser follows the one beside the container ship Phoebe, the moto
 - [00 1633 Motor yachts in Fremantle Harbour.jpg](https://commons.wikimedia.org/wiki/File:00_1633_Motor_yachts_in_Fremantle_Harbour.jpg), W. Bulach, CC BY-SA 4.0
 - [Autumn River Sunset.jpg](https://commons.wikimedia.org/wiki/File:Autumn_River_Sunset.jpg), Jopparker, CC BY-SA 4.0
 - [Club sailing on the Swan. - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Club_sailing_on_the_Swan._-_panoramio.jpg), grumpylumixuser, CC BY 3.0
+
+## Whalers Tunnel (`3d/whalers.js`)
+
+Looked at for shape and colour only. Not copied into the repository or shown on the site.
+
+- [Places I Love: Whalers Tunnel Fremantle](https://fremantleshippingnews.com.au/2022/03/12/places-i-love-whalers-tunnel-fremantle/), Jean Hudson, Fremantle Shipping News, 12 March 2022: 14 photographs of both entrances, the inside and the steel canopy
+- [Whalers Tunnel](https://freotopia.org/buildings/whalerstunnel.html), Freotopia: photographs from 1892 to 1978, and the City of Fremantle information sheet of February 1990 with the 1844 survey dimensions
+- Line of the tunnel, cliffs and paths: OpenStreetMap contributors, ODbL (way 50063847 and those listed in `tools/3d/arthur-head.py`)
