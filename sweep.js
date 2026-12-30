@@ -9,7 +9,7 @@ const SWEEP=(function(){
   const near=(x,y)=>G.has(key(Math.floor(x/C),Math.floor(y/C)));
   // a body L by W stood here: file it in every square it reaches
   function put(x,y,c,s,B){const hl=B[0]/2+AIR,hw=B[1]/2+AIR,rx=Math.abs(c)*hl+Math.abs(s)*hw,ry=Math.abs(s)*hl+Math.abs(c)*hw,o=[x,y,c,s,hl,hw];for(let i=Math.floor((x-rx)/C);i<=Math.floor((x+rx)/C);i++)for(let j=Math.floor((y-ry)/C);j<=Math.floor((y+ry)/C);j++){const l=G.get(key(i,j));if(l)l.push(o);}}
-  function drive(plan,ln){const e=plan[0],v={road:true,L:7.2,W:2.3,hv:0,ln,X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,plan,pi:0};rtPut(v,...lanePt(e,0,ln),e.sp);rtRoute(v,1e6);
+  function drive(plan,ln){const e=plan[0],v={road:true,...rtPath(e),l0:ln,L:7.2,W:2.3,hv:0,spd:1,k:1,ln,X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,plan,pi:0};rtPut(v,...lanePt(e,0,ln),e.sp);rtRoute(v,1e6);
     const i=plan.p?1:0,a=v.es[i],b=v.es[i+1],s0=i?a[0]+a[1].len*.5:0,s1=b?b[0]+b[1].len*.5:v.end,B=e.cq?TRUCK:CAR;for(let s=s0;s<=s1;s+=.7){const o=LV.pose(v,s);if(near(o.x,o.y)&&!o.z)put(o.x,o.y,o.c,o.s,B);}}
   function build(){ready=true;mark();const on=n=>RT.adj[n].filter(e=>e.on),str=(L,e,q)=>L.filter(f=>q?f.a!==e.to:f.to!==e.a).sort((a,b)=>b.dx*e.dx+b.dy*e.dy-a.dx*e.dx-a.dy*e.dy)[0];
     for(const e of RT.E){const p=RT.nodes[e.a],q=RT.nodes[e.to];let any=false;for(let u=0;u<=e.len&&!any;u+=Math.min(C,Math.max(1,e.len/2)))any=near(p[0]+e.dx*u,p[1]+e.dy*u);if(!any&&!near(q[0],q[1]))continue;

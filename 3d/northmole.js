@@ -9,16 +9,11 @@ export function makeNorthMole({THREE,K,GY,scene,rocks,root,put,anim}){
   /* ---------- car park ---------- */
   K.flat([{r:[LOT.flat()]}],GY+.11,K.M('#6a6d70',{roughness:.95}),4);
   const cars=[],b=root(0,0);
-  {const PAINT=['#e9ebea','#e9ebea','#f3f4f2','#c9cdcf','#8f979b','#3a4046','#23282c','#8c2f2b','#2d5379','#6d7f86','#b9a98a','#4d6b4f'];
-   const vehicle=(x,z,ry)=>{const c=b.sub(x,.12,z,ry),k=pick(PAINT),u=R(),wheels=(e,r)=>{for(const s of[-1,1])for(const w of e){const q=c.sub(s*.8,r,w);for(const[a,l,k,n]of[[r,.24,'#1b1d1f',14],[r*.55,.27,'#9aa1a5',10]])q.put(new THREE.CylinderGeometry(a,a,l,n).rotateZ(Math.PI/2),k);}},lights=(f,r,y)=>{for(const s of[-.68,.68])c.box(s,y,f,.36,.16,.05,'#f4f1df').box(s,y,-r,.26,.24,.05,'#b3261d');};
-    if(u<.36){// dual-cab ute, some with rods and an esky in the tray
-      c.box(0,.42,0,1.82,.55,5,k).box(0,.97,.35,1.64,.62,1.9,'#28323a').box(0,1.56,.3,1.5,.07,1.7,k).box(0,.97,-1.6,1.55,.02,1.6,'#2a2d2f');for(const s of[-.85,.85])c.box(s,.95,-1.62,.1,.32,1.75,k);c.box(0,.95,-2.45,1.8,.32,.1,k);wheels([-1.5,1.6],.37);lights(2.52,2.52,.72);
-      if(R()<.7){c.box(-.35,.98,-1.9,.65,.4,.42,'#e9eef0').box(-.35,1.38,-1.9,.68,.06,.45,pick(['#2f6fb0','#c23a2c']));for(const s of[.25,.42])c.beam([s,1.05,-2.3],[s-.1,2.6,1.3],.035,'#23262a');}}
-    else if(u<.72){// wagon or four-wheel drive, a few with the tailgate up
-      const h=.62+R()*.16;c.box(0,.38,0,1.84,.62,4.6,k).box(0,1,-.45,1.66,h,3.2,'#28323a').box(0,1+h,-.5,1.54,.07,2.95,k);for(const s of[-.8,.8])for(const e of[-1.9,-.5,.85])c.box(s,1,e,.09,h,.1,k);wheels([-1.4,1.42],.36);lights(2.32,2.32,.7);
-      if(R()<.4)c.beam([0,1.05+h,-2],[0,1.35+h,-2.95],1.5,k,.07);if(R()<.4)for(const s of[-.6,.6])c.box(s,1.09+h,-.5,.06,.1,2.4,'#30363a');}
-    else{// hatch or sedan
-      const r=R()<.5?-.55:-.2;c.box(0,.3,0,1.76,.55,4.2,k).box(0,.85,r,1.56,.52,2.3,'#28323a').box(0,1.37,r,1.4,.06,1.75,k);wheels([-1.3,1.32],.32);lights(2.12,2.12,.6);}};
+  {const vehicle=(x,z,ry)=>{const c=b.sub(x,.12,z,ry),q=R(),u=R(),park=(k,p=q)=>K.park(k,x,z,ry-Math.PI/2,carPaint(k,p));
+    if(u<.36){if(R()>=.7)return park(u<.14?'uteR':u<.27?'uteF':'uteH');// utes; those with rods and an esky aboard have a tray
+      park('uteT');c.box(-.35,.88,-2,.65,.4,.42,'#e9eef0').box(-.35,1.28,-2,.68,.06,.45,pick(['#2f6fb0','#c23a2c']));for(const s of[.25,.42])c.beam([s,.95,-2.35],[s-.1,2.45,.2],.035,'#23262a');}
+    else if(u<.72){const h=R();R();R();park(h<.3?'cruiser':h<.62?'prado':h<.84?'suv':'estate');}
+    else{const h=R();park(h<.55?'hatch':h<.8?'sedan':'sedanB');}};
    // nose to the rocks along the harbour and channel edges, never touching the road or each other
    const E=[[12,11],[11,10],[10,9],[0,1],[1,2],[2,3]];
    for(const[i,j]of E){const p=LOT[i],q=LOT[j],L=Math.hypot(q[0]-p[0],q[1]-p[1]),ux=(q[0]-p[0])/L,uz=(q[1]-p[1])/L;let nx=uz,nz=-ux;if(!inP((p[0]+q[0])/2+nx,(p[1]+q[1])/2+nz)){nx=-nx;nz=-nz;}

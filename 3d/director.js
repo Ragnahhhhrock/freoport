@@ -3,24 +3,25 @@
    Any touch, scroll or control hands the camera straight back to the visitor. Model x,y are metres; heights are metres above the quay.
    To add a landmark, add a line to LANDMARKS. To add a roaming route, add a line to ROUTES.
    The row of buttons under the port is MENUS: each opens a list of the PRESETS under it, and choosing one holds that view until the visitor moves the camera or picks another.
-   To add a view, add it to PRESETS and put its id in a menu. To add a town landmark, one line in TOWN is enough (NORTH for North Fremantle). */
+   To add a view, add it to PRESETS and put its id in a menu. To add a town landmark, one line in TOWN is enough (NORTH for North Fremantle, CAMPUS for Notre Dame, MEMORIALS for a statue or memorial). */
 const LENS=32,TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
 
 // name, x, y, height looked at, size to fit in the view (m), lowest pitch (degrees), and if it matters the yaw its own view starts from (degrees)
 const LANDMARKS=[
   ['Fremantle Town Hall',114,878,15,52,13],['Fremantle Markets',78,1111,5,85,20],['The Cappuccino Strip',-22,985,2,62,24],["Gino's corner, Cappuccino Strip",-40,905,2,40,34],['High Street Mall',50,811,2,58,24],['FOMO and Kings Square',165,915,3,90,26],['Henderson Street Mall, Fremantle Markets',60,1067,2,58,30],['Fremantle Oval',156,1259,2,150,18],
   ['Fremantle Prison',401,1336,8,170,18],['Port Beach',1545,-722,1,110,18],['Bathers Beach',-588,642,1,110,20],
-  ['J Shed studios, Bathers Beach',-466,471,3,46,13],['Round House, Arthur Head',-443,528,7,66,14],['Cannon at the Round House',-475,545,8.3,13,13,75],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
+  ['J Shed studios, Bathers Beach',-466,471,3,46,13],['South Metropolitan TAFE',-526,402,4,92,22,-62],['TAFE Maritime Centre',-541,419,4,46,14,-80],['TAFE fish mural, Slip Street',-463,374,4,34,24,140],['Round House, Arthur Head',-443,528,7,66,14],['Cannon at the Round House',-451.4,552,8.3,13,13,75],['Whalers Tunnel, Bathers Beach',-467,529,2,22,15],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
   ['WA Shipwrecks Museum',-452,697,6,75,16],['Fremantle Ports building',-275,408,20,95,10],['Fremantle station',290,508,5,140,14],
   ["St Patrick's Basilica",525,789,11,70,15],["St John's Church",187,860,8,55,18],['Scots Church',35,1145,9,46,18],
   ['Norfolk pines and Ferris wheel',-430,935,14,85,10],['Rainbow containers',1703,669,4,40,12],
   ['North Mole Lighthouse',-1280,-845,9,50,7],['Fishing off the North Mole',-1069,-630,2,28,13],['South Mole Lighthouse',-972,-145,9,50,7],
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
   ['Fishing Boat Harbour',-565,880,4,210,14],["Kailis', Fishing Boat Harbour",-608,803,4,62,10],["Cicerello's, Fishing Boat Harbour",-549,834,4,66,12],['Lunch on the deck at Little Creatures',-543,940,2,42,24],["Cicerello's Landing",-558,846,2,44,22],['Little Creatures',-545,960,5,110,14],['Bathers Beach House',-560,733,4,70,12],['Harbour railway, Esplanade crossing',-448,957,2,46,16],['B to E Sheds, Victoria Quay',-40,380,5,230,14],
-  ["C.Y. O'Connor statue",-247,417,4,34,14],['North Quay cranes',640,-60,26,260,9],['North Quay Rail Terminal',800,-430,4,150,14],['Northport ferry terminal',-850,-572,4,120,13],
+  ["C.Y. O'Connor statue",-243.3,409.6,5,22,12],["Explorers' Monument, Esplanade Reserve",-381.7,841,3,13,10],['North Fremantle War Memorial',2071.9,-67.3,3.2,13,10],['North Quay cranes',640,-60,26,260,9],['North Quay Rail Terminal',800,-430,4,150,14],['Northport ferry terminal',-850,-572,4,120,13],
   ['Fremantle War Memorial, Monument Hill',811,1403,8,40,12,80],['Submariners torpedo, Monument Hill',837.6,1374.2,1.4,8,10,60],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12],
   ['Queen Victoria Street, North Fremantle',2040,-72,3,72,20,5],['Swan Hotel, North Fremantle',1868,143,5,38,13,40],['Railway Hotel, North Fremantle',1780,-99,3,46,14,-60],['Mojos, North Fremantle',2047,-79,3,24,12,-15],['Flipside and Mrs Brown, North Fremantle',2060,-94,4,32,13,-32],['North Fremantle Town Hall',2101,-104,5,36,13,-165],
+  ['University of Notre Dame, West End',-285,690,5,290,30,20],['P&O Hotel, Notre Dame',-263,645,5,46,16,150],['Malloy Courtyard, Mouat Street',-317,705,3,42,24,48],['Tannock Hall of Education',-394,703,6,46,14,-120],['Old Court House',-384,784,3,30,11,-112],['School of Medicine, Henry Street',-240,762,6,46,20,-165],['Old banks of High Street, Notre Dame',-240,630,5,58,20,-75],['P&O Building, Phillimore Street',-246,556,5,52,12,105],
   ['Rous Head truck stop and Café Rous',668,-712,4,80,16],['Truck Marshalling Area, Rous Head',560,-785,2,180,22]];
 
 // the first view on every page load, a slow steady orbit of the Inner Harbour: x, y, height looked at, size to fit in the view (m), the same for tall phone screens, pitch, starting yaw and degrees turned in one view
@@ -35,26 +36,37 @@ const ROUTES=[
   ['Down the harbour to the sea',[1250,340],[500,340],[-400,265],360,12,-10,-50]];
 
 // town landmarks in the menu: id, button, and either the name of a line in LANDMARKS or a line of its own. Each is a slow lap round the place
-const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['cannon','Round House cannon','Cannon at the Round House'],['townhall','Town Hall','Fremantle Town Hall'],['markets','Fremantle Markets','Fremantle Markets'],['prison','Fremantle Prison','Fremantle Prison'],
+const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['cannon','Round House cannon','Cannon at the Round House'],['tunnel','Whalers Tunnel walk'],['townhall','Town Hall','Fremantle Town Hall'],['markets','Fremantle Markets','Fremantle Markets'],['prison','Fremantle Prison','Fremantle Prison'],
   ['museum','Maritime Museum','WA Maritime Museum'],['ovens','HMAS Ovens','HMAS Ovens'],['wrecks','Shipwrecks Museum','WA Shipwrecks Museum'],['station','Railway Station','Fremantle station'],
-  ['strip','Cappuccino Strip','The Cappuccino Strip'],['mall','High Street Mall','High Street Mall'],['kings','Kings Square and FOMO','FOMO and Kings Square'],['oval','Fremantle Oval','Fremantle Oval'],['monument','Monument Hill War Memorial','Fremantle War Memorial, Monument Hill'],['torpedo','Submariners\' torpedo','Submariners torpedo, Monument Hill'],
-  ['wheel','Ferris wheel','Norfolk pines and Ferris wheel'],['esplanade','Esplanade Hotel',['Esplanade Hotel',-215,975,8,85,18]],['fishing','Fishing Boat Harbour','Fishing Boat Harbour'],['kailis',"Kailis'","Kailis', Fishing Boat Harbour"],['creatures','Little Creatures','Little Creatures'],['cicerellos',"Cicerello's","Cicerello's Landing"],['bathers','Bathers Beach House','Bathers Beach House'],['jshed','J Shed studios','J Shed studios, Bathers Beach'],['arts','Arts Centre',['Fremantle Arts Centre',1045,834,7,95,20]],
-  ['basilica',"St Patrick's Basilica","St Patrick's Basilica"],['stjohns',"St John's Church","St John's Church"],['scots','Scots Church','Scots Church'],['portsbuilding','Fremantle Ports building','Fremantle Ports building'],['oconnor',"C.Y. O'Connor statue","C.Y. O'Connor statue"]];
+  ['strip','Cappuccino Strip','The Cappuccino Strip'],['mall','High Street Mall','High Street Mall'],['kings','Kings Square and FOMO','FOMO and Kings Square'],['oval','Fremantle Oval','Fremantle Oval'],
+  ['wheel','Ferris wheel','Norfolk pines and Ferris wheel'],['esplanade','Esplanade Hotel',['Esplanade Hotel',-250,976,6,66,20,-105]],['fishing','Fishing Boat Harbour','Fishing Boat Harbour'],['kailis',"Kailis'","Kailis', Fishing Boat Harbour"],['creatures','Little Creatures','Little Creatures'],['cicerellos',"Cicerello's","Cicerello's Landing"],['bathers','Bathers Beach House','Bathers Beach House'],['jshed','J Shed studios','J Shed studios, Bathers Beach'],['tafe','South Metropolitan TAFE','South Metropolitan TAFE'],['arts','Arts Centre',['Fremantle Arts Centre',1045,834,7,95,20]],
+  ['basilica',"St Patrick's Basilica","St Patrick's Basilica"],['stjohns',"St John's Church","St John's Church"],['scots','Scots Church','Scots Church'],['portsbuilding','Fremantle Ports building','Fremantle Ports building']];
 
 // the same for North Fremantle
 const NORTH=[['northstrip','Queen Victoria Street','Queen Victoria Street, North Fremantle'],['swanhotel','Swan Hotel','Swan Hotel, North Fremantle'],['railwayhotel','Railway Hotel','Railway Hotel, North Fremantle'],['mojos','Mojos','Mojos, North Fremantle'],['flipside','Flipside and Mrs Brown','Flipside and Mrs Brown, North Fremantle'],['northhall','North Fremantle Town Hall','North Fremantle Town Hall']];
 
+// the University of Notre Dame's buildings in the West End (3d/notredame.js)
+const CAMPUS=[['ndcampus','Whole campus','University of Notre Dame, West End'],['ndhotel','P&O Hotel','P&O Hotel, Notre Dame'],['ndcourtyard','Malloy Courtyard','Malloy Courtyard, Mouat Street'],['ndtannock','Tannock Hall','Tannock Hall of Education'],['ndcourt','Old Court House','Old Court House'],['ndmedicine','School of Medicine','School of Medicine, Henry Street'],['ndbanks','High Street banks','Old banks of High Street, Notre Dame'],['ndpando','P&O Building','P&O Building, Phillimore Street']];
+
+// statues and memorials: name, x, y, height looked at, size to fit in the view (m), pitch, the yaw that faces its front. The camera circles close in; where a tree or a building stands in the way it swings to and fro round the open side instead (nearby()). With only a name, that line of LANDMARKS gets the usual wide lap
+const MEMORIALS=[['oconnor',"C.Y. O'Connor statue",["C.Y. O'Connor statue",-243.3,409.6,4.6,9.2,8,15]],['explorers',"Explorers' Monument",["Explorers' Monument, Esplanade Reserve",-381.7,841,3.1,7.4,8,-171]],['nfsoldier','North Fremantle War Memorial',['North Fremantle War Memorial',2071.9,-67.3,3.1,6.6,8,-95]],
+  ['monument','Monument Hill War Memorial','Fremantle War Memorial, Monument Hill'],['torpedo','Submariners\' torpedo','Submariners torpedo, Monument Hill'],['periscope','HMS Tabard periscope',['Submarine periscope, Monument Hill',872.7,1321.8,3.6,9.5,8,-140]],
+  ['corvettes','Corvettes memorial',['Navy corvettes memorial, Monument Hill',820.5,1368.2,.6,5.5,20,150]],['royalnavy','Royal Navy memorial',['Royal Navy memorial, Monument Hill',841.2,1390.6,.9,5,16,-135]],['mariners','Merchant Mariners memorial',['Merchant Mariners memorial, Monument Hill',841.4,1409,.7,4.8,20,-135]],['marines','Royal Marines memorial',['Royal Marines memorial, Monument Hill',837.6,1429.2,.8,4.2,16,-160]],['netherlands','Netherlands memorial',['Netherlands Navy memorial, Monument Hill',805.4,1441.2,.7,4.8,16,135]],
+  ['marmion','Marmion Memorial',['Marmion Memorial and the Proclamation Tree',582,735.6,2.5,6.8,8,-131]],['tomedwards','Tom Edwards fountain',['Tom Edwards memorial fountain, Kings Square',142.2,835.9,1.1,3.4,10,-177]],['taylor','Taylor fountain and trough',['Taylor memorial fountain and horse trough',128.2,604.6,1.9,5.2,10,92]],['macdonald','Hector MacDonald fountain',['Hector MacDonald fountain, Esplanade',-330.7,907,1.9,5,8,-11]],['forrest','John Forrest memorial',['John Forrest memorial, North Fremantle',1689.3,615.2,1.2,2.4,9,166]],
+  ['welcome','Welcome Walls',['Welcome Walls, WA Maritime Museum',-410,291,.8,19,22,50]],['bonscott','Bon Scott statue',['Bon Scott statue, Fishing Boat Harbour',-520.4,863.5,1.2,4,9,-79]],['fishers','Fishermen\'s memorial',["Fishermen's memorial, Fishing Boat Harbour",-550.7,878.8,1.1,5,14,-140]]];
+
 // preset views: id, button, x, y, height looked at, size to fit in the view (m), camera yaw and pitch (degrees), then size and pitch for tall phone screens if they need their own. The harbour view fits the whole port; views with only an id and a button are worked out live in hold().
 export const PRESETS=[['harbour','Whole harbour',430,120,6,0,-12.6,27],['entrance','Harbour entrance',-1044,-351,8,330,13,5,560,9],['quay','Victoria Quay',-120,335,8,250,157,11],['rail','Harbour railway',-449,957,2,34,-168,15],['anglers','Anglers on the North Mole'],
-  ['ship','Follow ship'],['bridge',"Captain's view"],['tug','Tug orbit'],['tugdeck','Aboard the tug'],['pilot','Pilot boat orbit'],['pilotdeck','Aboard the pilot boat'],
-  ['terminal','Container terminal',600,-95,14,255,-43,17],['dock','Dockside'],['crane','Crane operator'],...[...TOWN,...NORTH].map(v=>[v[0],v[1]])];
+  ['ship','Follow ship'],['bridge',"Captain's view"],['tug','Tug orbit'],['tugdeck','Aboard the tug'],['pilot','Pilot boat orbit'],['pilotdeck','Aboard the pilot boat'],['boat','Boats and yachts'],
+  ['terminal','Container terminal',600,-95,14,255,-43,17],['dock','Dockside'],['crane','Crane operator'],...[...TOWN,...NORTH,...CAMPUS,...MEMORIALS].map(v=>[v[0],v[1]])];
 // the views that keep circling one place
-const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORTH])LAPS[v[0]]=v[2];
+const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORTH,...CAMPUS])LAPS[v[0]]=v[2];const CLOSE=Object.fromEntries(MEMORIALS.map(v=>[v[0],v[2]]));
 // the menus: button, heading, ids in PRESETS order (previous and next step through them in this order too)
-const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North Fremantle','North Fremantle hotels and shops',NORTH.map(v=>v[0])]];
+const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck','boat']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North Fremantle','North Fremantle hotels and shops',NORTH.map(v=>v[0])],['Notre Dame','University of Notre Dame buildings',CAMPUS.map(v=>v[0])],['Memorials','Statues and memorials',MEMORIALS.map(v=>v[0])]];
 
+import {stroll} from './whalers.js?v=1';
 import {lift} from './terrain.js?v=4';
-export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
+export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]}){
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let on=!calm,held=on?null:'harbour',key=null;const every=15;
   let shot=null,t=0,turn=0,idle=null,from=null,free=null,fade=0,first=true,last=[],H0=null,mine=false,up=null;
@@ -82,7 +94,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     for(const s of[...ships,...anchored])add(s.x,s.y,s.a,s.len,s.wid,TOPS[s.kind||(s.d&&s.d.kind)]||46,s.v||0);
     for(const s of ships)if(s.near||s.call||(under(s)&&Math.abs(Math.sin(s.a||0))>.05))add(s.x,s.y,0,s.len+20,s.len+20,TOPS[s.d.kind]||46); // swinging round or moving sideways: keep clear of the whole circle
     for(const f of ferries)if(f.vis)add(f.x,f.y,f.a,f.len,f.wid||10,13,f.state==='under way'?6:0);
-    for(const k of tugs)add(k.x,k.y,k.a,30,12,19,Math.hypot(k.vx||0,k.vy||0));for(const b of boats)add(b.x,b.y,b.a,b.len,b.len*.35,9,b.v||0);for(const m of movers)add(m.x,m.y,m.a,10,6,17,4);
+    for(const k of tugs)add(k.x,k.y,k.a,30,12,19,Math.hypot(k.vx||0,k.vy||0));for(const b of boats)add(b.x,b.y,b.a,b.len,b.len*.35,9,b.v||0);for(const b of PLEASURE.L)add(b.x,b.y,b.a,b.len+(b.sail?6:0),b.wid+(b.sail?3:0),b.sail?16:9,b.v);for(const m of movers)add(m.x,m.y,m.a,10,6,17,4);
     for(const c of cranes){add(c.cx,QN-22,0,26,52,GY+66);add(c.cx,QN+7,0,14,24,GY+95);if(c.raise<.98)add(c.cx,QN+27,0,14,60,GY+44+52*Math.sin(c.raise*1.34));} // a boom may go up or down during the flight, so allow for both
     return B;}
   const boxTop=(B,x,y,r)=>{let m=0;for(const b of B){if(b.top<=m)continue;const X=x-b.x,Y=y-b.y;if(Math.abs(X*b.c+Y*b.s)<b.l+r&&Math.abs(Y*b.c-X*b.s)<b.w+r)m=b.top;}return m;};
@@ -179,7 +191,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     ()=>pick(few(movers).map(m=>chase('Straddle carrier',()=>movers.includes(m)?{x:m.x,y:m.y,h:6,a:m.a,v:4}:null,40,16,TRAIL))),
     ()=>{const o=frNow,ok=()=>frNow&&frNow.moving&&frNow.v===o.v&&frNow.phase===o.phase,car=i=>()=>{if(!ok())return null;const c=frNow.cars[i];return c&&c.x>-740&&(i>0||c.k==='loco')?{x:c.x,y:c.y,h:c.h+3,a:c.a+(frNow.dir>0?0:Math.PI),v:frNow.speed}:null;};return o&&o.moving&&o.cars.length>12&&o.cars[0].k==='loco'?pick([chase('Container train '+(o.dir>0?'to North Quay':'to '+o.v.to),car(0),70,11,TRAIL)]):null;},
     ()=>{const b=pilotBoat();if(b.ph==='home')return null;const n=craftTurn.pilot++%3;return n===1?around(b):n===2?deck(b):pick([chase('Pilot boat',()=>({x:b.x,y:b.y,h:2,a:b.a,v:b.v*simSpeed}),b.len*2.6,10,TRAIL)]);},
-    ()=>pick(boats.filter(b=>!b.pilot).map(b=>chase('Small boat in the harbour',()=>({x:b.x,y:b.y,h:2,a:b.a,v:b.v*simSpeed}),b.len*2.6,10,TRAIL))),
+    ()=>{const L=PLEASURE.L.filter(b=>b.v>1.5&&b.x>-1700&&b.x<2500);return pick(few(L).map(b=>chase(boatName(b),()=>PLEASURE.L.includes(b)&&b.x>-2300&&b.x<2800?{x:b.x,y:b.y,h:b.sail?(b.mast>.5?4:1.5):1.5,a:b.a,v:b.v*simSpeed}:null,b.sail?b.len*2:Math.max(15,b.len*2),11,TRAIL)));},
     ()=>{const L=CRAFT.filter(c=>c.v>3&&c.x>-150&&c.x<2700),q=L.filter(c=>c.kind!=='pwc');return pick(few(q.length&&Math.random()<.6?q:L).map(c=>chase(c.kind==='pwc'?'Jet ski off Port Beach':c.name+' off Port Beach and Leighton',()=>CRAFT.includes(c)&&c.x>-240&&c.x<2950?{x:c.x,y:c.y,h:1.2,a:c.a,v:c.v*simSpeed}:null,15,9,TRAIL,'Chase',0)));},
     ()=>{const f=a=>()=>AIR.includes(a)&&a.x>-2600&&a.x<3000&&a.y>-1900&&a.y<1900?{x:a.x,y:a.y,h:a.z+2,a:a.a,v:a.v*simSpeed}:null,L=AIR.filter(a=>a.z>20),r=L.includes(rescue)&&Math.random()<.6?[rescue]:few(L,3);return pick(r.map(a=>chase(a.name,f(a),a.len*3.4,9,TRAIL,'Chase',0)));},
     ()=>wild(),
@@ -209,7 +221,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   // a pair of eyes: gaze() gives where they are, which way is ahead, and where to look by default (radians from ahead, and up)
   function eyes(o,low,gaze){let az=null,el=0,oa=0,oe=0,free=false,lens=0;
     const s=Object.assign(o,{eye:true,fixed:true,size:0,skip:0,turn(da,de){oa+=da;oe=Math.max(low-el,Math.min(1.3-el,oe+de));free=true;},zoom(f){lens=Math.max(22,Math.min(80,s.lens()*f));},lens:()=>lens||(H>W?76:64),
-      look(dt){const g=gaze();if(!g)return null;if(az===null){az=g.a;el=g.e;}if(!free){const m=1-Math.exp(-dt/.9);az+=wrap(g.a-az)*m;el+=(g.e-el)*m;}
+      look(dt){const g=gaze(dt);if(!g)return null;if(az===null){az=g.a;el=g.e;}if(!free){const m=1-Math.exp(-dt/.9);az+=wrap(g.a-az)*m;el+=(g.e-el)*m;}
         const A=g.head+az+oa,p=Math.max(low,Math.min(1.35,el+oe)),L=o.reach||40;return{q:{x:g.x+Math.cos(A)*Math.cos(p)*L,y:g.y+Math.sin(A)*Math.cos(p)*L,h:g.h+Math.sin(p)*L},yaw:behind(A),p:-p,d:L};},at(){const k=s.look(0);return k&&k.q;}});return s;}
   const craneFor=s=>{const b=s?s.berth:berths.find(v=>v.id==='CT2');return cranes.filter(v=>v.b===b).sort((p,q)=>Math.abs(p.cx-b.x)-Math.abs(q.cx-b.x))[0];};
   // the operator's cab hangs behind the trolley and travels with it, facing the water. Eyes follow the box down through the glass floor. CAB matches the cab in vessels.js: [metres below the boom, metres behind the trolley]
@@ -217,6 +229,8 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   function cab(){const s=worker();key={s,g:s&&s.mode};const c=craneFor(s),E0=-.62;
     return eyes({name:job(s),note:'Crane cab',crane:c,reach:16,door:()=>({x:c.cx+14,y:trolleyZ(c)-CAB[1],h:HB-CAB[0]})},-1.48,()=>{const h=HB-CAB[0],z=trolleyZ(c),drop=h-(c.sy===undefined?h-3:c.sy+2),e=-Math.atan2(drop,CAB[1]);
       return{x:c.cx,y:z-CAB[1],h:h-GY,head:Math.PI/2,a:0,e:s?(calm?-.85:E0+(e-E0)*.8):-.3};});}
+  // through the Whalers Tunnel on foot, there and back (whalers.js)
+  function walk(){const go=stroll(calm);return eyes({name:'Whalers Tunnel',note:'Walking through',id:'tunnel',door:()=>{const o=go(0).outside;return{x:o.x,y:o.y,h:GY+10};}},-1.1,go);}
   function dock(){const s=worker();key={s,g:s&&s.mode};const c=craneFor(s);
     const y=QN-5,h=1.7,A0=Math.atan2(4,-31),E0=14*D; // at the water's edge, clear of the straddle carriers' way out
     return eyes({name:job(s),note:'Dockside'},-.3,()=>{const x=c.cx+33,dx=c.cx-x,dz=c.sz-y,on=!calm&&c.sz!==undefined&&c.raise<.2;
@@ -232,17 +246,17 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   const pilotBoat=()=>boats.find(b=>b.pilot),TUGRANK={swing:0,shift:0,push:0,draw:1,tow:1,escort:2,part:2,slip:3,go:4,wait:4,hold:5,back:6,home:9};
   // the tug to watch: stay with the one on screen until she is back on her berth, then take the busiest
   function tugNow(){const k=key&&tugs.includes(key.s)?key.s:null;if(k&&k.ph!=='home')return k;const b=[...tugs].sort((p,q)=>TUGRANK[p.ph]-TUGRANK[q.ph])[0];return k&&b.ph==='home'?k:b;}
-  function craftName(v){if(v.pilot){const n=v.s?nice(v.s.d.name):'',o=v.s&&v.s.state==='depart';return'Pilot boat'+({home:' at Victoria Quay',out:' heading out to '+n,wait:' waiting for '+n,round:' coming up on '+n,board:o?', pilot leaving '+n:', pilot boarding '+n,clear:' standing off',hold:' waiting for a clear channel',back:' heading home'}[v.ph]||'');}const s=v.s,n=s?nice(s.d.name):'',at={stern:', fast astern',shoulder:', at the shoulder',quarter:', off the quarter'}[v.role]||'';return'Harbour tug'+({home:' at Victoria Quay',go:n?' heading out to '+n:'',wait:n?' waiting for '+n:'',tow:(v.ln&&v.ln.on&&v.ln.st!=='fast'?' making fast to '+n:' bringing in '+n)+at,swing:' swinging '+n+at,shift:' moving round '+n,push:' pushing '+n+' alongside',slip:' letting go of '+n,draw:(v.ln&&v.ln.on&&v.ln.st!=='fast'?' making fast to '+n:' drawing '+n+' off'),part:' letting go of '+n,escort:' following '+n+' out',hold:' waiting for a clear channel',back:' heading home'}[v.ph]||'');}
+  function craftName(v){if(v.dir)return boatName(v);if(v.pilot){const n=v.s?nice(v.s.d.name):'',o=v.s&&v.s.state==='depart';return'Pilot boat'+({home:' at Victoria Quay',out:' heading out to '+n,wait:' waiting for '+n,round:' coming up on '+n,board:o?', pilot leaving '+n:', pilot boarding '+n,clear:' standing off',hold:' waiting for a clear channel',back:' heading home'}[v.ph]||'');}const s=v.s,n=s?nice(s.d.name):'',at={stern:', fast astern',shoulder:', at the shoulder',quarter:', off the quarter'}[v.role]||'';return'Harbour tug'+({home:' at Victoria Quay',go:n?' heading out to '+n:'',wait:n?' waiting for '+n:'',tow:(v.ln&&v.ln.on&&v.ln.st!=='fast'?' making fast to '+n:' bringing in '+n)+at,swing:' swinging '+n+at,shift:' moving round '+n,push:' pushing '+n+' alongside',slip:' letting go of '+n,draw:(v.ln&&v.ln.on&&v.ln.st!=='fast'?' making fast to '+n:' drawing '+n+' off'),part:' letting go of '+n,escort:' following '+n+' out',hold:' waiting for a clear channel',back:' heading home'}[v.ph]||'');}
   // is another hull in the way when looking at craft v from this side? [list, height]
   function hidden(v,yaw,p,R,h){const f=Math.PI/4+yaw,dx=Math.sin(f),dy=Math.cos(f),t=Math.tan(p);
-    for(const[L,top]of[[ships,46],[anchored,46],[ferries,12],[tugs,13],[boats,8]])for(const w of L){if(w===v||w.vis===false)continue;const X=w.x-v.x,Y=w.y-v.y,r=w.len/2+R+10;if(X*X+Y*Y>r*r)continue;const c=Math.cos(w.a||0),n=Math.sin(w.a||0);
+    for(const[L,top]of[[ships,46],[anchored,46],[ferries,12],[tugs,13],[boats,8],[PLEASURE.L,8]])for(const w of L){if(w===v||w.vis===false)continue;const X=w.x-v.x,Y=w.y-v.y,r=w.len/2+R+10;if(X*X+Y*Y>r*r)continue;const c=Math.cos(w.a||0),n=Math.sin(w.a||0);
       for(let d=v.len*.45;d<=R;d+=3){if(h+d*t>top)break;const a=dx*d-X,b=dy*d-Y;if(Math.abs(a*c+b*n)<w.len/2+5&&Math.abs(b*c-a*n)<w.wid/2+5)return true;}}
     return false;}
   // a lap every 70 seconds. The camera swings back the other way rather than pass through a ship alongside
-  function around(v,y0=Math.random()*TAU){const P=v.pilot,size=v.len*(P?1.45:2.1),p=(P?11:15)*D,h=P?2.5:5,R=()=>fit(size)*Math.cos(p)+4,bad=a=>hidden(v,a,p,R(),h);let dir=1,w=0;
+  function around(v,y0=Math.random()*TAU){const P=v.pilot,B=!!v.dir,size=B?Math.max(13,v.len*(v.sail?1.9:1.6)):v.len*(P?1.45:2.1),p=(P?11:B?16:15)*D,h=P?2.5:B?v.sail?4.2:1.4:5,R=()=>fit(size)*Math.cos(p)+4,bad=a=>hidden(v,a,p,R(),h);let dir=1,w=0;
     const way=a=>{for(let i=1;i<=18;i++)for(const s of[dir,-dir])if(!bad(a+s*i*10*D))return s*i*10*D;return 0;}; // nearest clear angle
     if(bad(y0))y0+=way(y0);
-    return{name:craftName(v),title:()=>craftName(v),note:'Orbit',at:()=>({x:v.x,y:v.y,h:h-GY+(v.hv||0)*.5,a:v.a}),size,skip:v.len*.6,p0:p,p1:p,k0:1,k1:1,o0:y0,o1:y0,spun:0,
+    return{name:craftName(v),title:()=>craftName(v),note:'Orbit',at:()=>B&&!PLEASURE.L.includes(v)?null:({x:v.x,y:v.y,h:h-GY+(v.hv||0)*.5,a:v.a}),size,skip:v.len*.6,p0:p,p1:p,k0:1,k1:1,o0:y0,o1:y0,spun:0,
       lap(dt){const a=y0+this.spun;let want=calm?0:dir*TAU/70;if(bad(a)){const g=way(a);if(g){dir=Math.sign(g);want=dir*.8;}}else if(bad(a+dir*.3)){dir=-dir;want=bad(a+dir*.3)?0:dir*(calm?0:TAU/70);}
         w+=(want-w)*(1-Math.exp(-dt/.7));this.spun+=w*dt;}};}
   // eye positions match the wheelhouses in vessels.js: [metres forward of midships, height above the water, metres to starboard]
@@ -251,14 +265,35 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     return eyes({name:craftName(v),title:()=>craftName(v),note:'On board',id:P?'pilotdeck':'tugdeck',aboard:v,reach:16,door:()=>{const c=Math.cos(v.a),n=Math.sin(v.a),f=X+(P?4:5);return{x:v.x+f*c,y:v.y+f*n,h:Y+.5+(v.hv||0)};}},-1.1,()=>{const a=v.a,c=Math.cos(a),n=Math.sin(a),s=!P&&v.s;let b=0,e=P?-.06:-.1;
       if(!P){if(v.line){b=wrap(Math.atan2(v.line[1]-v.y,v.line[0]-v.x)-a);e=-.02;}else if(v.ph==='push'||v.ph==='shift')e=.04;else if(v.ph==='escort'&&s)b=wrap(Math.atan2(s.y-v.y,s.x-v.x)-a)*.45;} // watch the line, or the ship she is minding
       return{x:v.x+X*c-Z*n,y:v.y+X*n+Z*c,h:Y-GY+(v.hv||0),head:a,a:b,e};});}
-  function craft(id){const v=id[0]==='t'?tugNow():pilotBoat();key={s:v};return id.endsWith('deck')?deck(v):around(v,cam.yaw);}
+  /* private boats: the one to watch is a yacht at work on her mast, or the nearest to the middle of the harbour. She is kept until she has gone */
+  function boatName(b){const out=b.dir==='out';return b.name+(b.hold>0?out?' raising her mast after the bridges':' lowering her mast for the bridges':b.v<.3?' waiting for the harbour to clear':b.sail&&b.set>.5?out?' sailing out to sea':' sailing home':out?' heading out to the ocean':' heading up the river');}
+  function boatNow(){const L=PLEASURE.L,k=key&&L.includes(key.s)?key.s:null;if(k)return k;const mid=b=>Math.abs(b.x+300)+(b.hold>0?-2500:0)-(b.sail?250:0)+(b.v<.3&&!(b.hold>0)?500:0);return L.filter(b=>b.x>-2300&&b.x<2600).sort((p,q)=>mid(p)-mid(q))[0]||null;}
+  function boat(){const b=boatNow();if(!b)return null;key={s:b};return around(b,cam.yaw);}
+  function craft(id){if(id==='boat'){const s=boat();if(s)return s;key=null;return{...still('entrance'),name:'no private boats out just now',note:'Harbour entrance'};}const v=id[0]==='t'?tugNow():pilotBoat();key={s:v};return id.endsWith('deck')?deck(v):around(v,cam.yaw);}
   // round and round one place, a lap every 80 seconds
   function circle(name){const l=Array.isArray(name)?name:LANDMARKS.find(v=>v[0]===name),q={x:l[1],y:l[2],h:l[3]+lift(l[1],l[2])},p=l[5]*D,d=fit(l[4]*1.1);
     let y0=cam.yaw,c0=9;for(let i=0;i<24;i++){const a=cam.yaw+(i%2?1:-1)*Math.ceil(i/2)*15*D,c=see(q,a,p,d,l[4]*.55)-p+Math.ceil(i/2)*.012;if(c<c0){c0=c;y0=a;}} // start from the nearest side with a clear, low view
     if(l[6]!==undefined)y0=l[6]*D; // or from the side it asks for
     return{name:l[0],note:'Orbit',at:()=>q,size:l[4]*1.1,skip:l[4]*.55,p0:l[5]*D,p1:l[5]*D,k0:1,k1:1,o0:y0,o1:y0,spin:calm?0:TAU/80,spun:0};}
+  // close round a statue or memorial: a full lap a minute if nothing is in the way at that height, otherwise to and fro across the widest clear side, never through a tree or a wall
+  function nearby(l){const size=l[4]*(H>W&&l[5]<=10?.8:1.2),q={x:l[1],y:l[2],h:l[3]-size*.05+lift(l[1],l[2])}, // a little low in aim, so the player and the menus do not cover the foot of it
+      d=fit(size),N=72,own=Math.min(3,l[4]*.42),face=l[6]*D,reach=d+14,R=[];
+    // trees one by one: the height grid is too coarse for small ones, and takes the ground under a high crown for solid. CROWN: where the leaves start, as a share of the height, in the order of KINDS in trees.js
+    const CROWN=[.1,.28,.36,.18,.34,.15,.5,0];trees.forEach((L,i)=>{for(const t of L)if(Math.hypot(t.x-q.x,t.z-q.y)<reach+t.r)R.push({x:t.x,z:t.z,r:t.r,a:t.y+t.h*CROWN[i],b:t.y+t.h});});
+    for(const k in SIGNS)if(Array.isArray(SIGNS[k]))for(const v of SIGNS[k])if(Array.isArray(v)&&Math.hypot(v[0]-q.x,v[1]-q.y)<reach)R.push({x:v[0],z:v[1],r:.55,a:0,b:GY+lift(v[0],v[1])+6}); // signs and traffic lights
+    for(const v of BUSSTOPS)if(v&&v.s&&Math.hypot(v.s[0]-q.x,v.s[1]-q.y)<reach)R.push({x:v.s[0],z:v.s[1],r:2.7,a:0,b:GY+lift(v.s[0],v.s[1])+3}); // bus shelters
+    for(const v of LIGHTS)if(Math.hypot(v[0]-q.x,v[1]-q.y)<reach)R.push({x:v[0],z:v[1],r:.3,a:0,b:GY+lift(v[0],v[1])+14});
+    const leaf=(x,y,h,m)=>R.some(t=>{const e=Math.hypot(x-t.x,y-t.z);return e<.9+m&&h<t.b||e<t.r*1.05+m&&h>t.a-m&&h<t.b+m;}),under=(x,y)=>R.some(t=>Math.hypot(x-t.x,y-t.z)<t.r+5);
+    const block=(x,y,h,m)=>leaf(x,y,h,m)||top(x,y)>h&&!(under(x,y)&&!inBld(x,y))||inBld(x,y)&&h<GY+lift(x,y)+9;
+    const open=(yaw,p)=>{const f=Math.PI/4+yaw,c=Math.cos(p),dx=Math.sin(f)*c,dy=Math.cos(f)*c,s=Math.sin(p),h0=GY+q.h;for(let r=own;r<d;r+=.7)if(r*c>own&&block(q.x+dx*r,q.y+dy*r,h0+s*r+.2,.15))return false;
+      const X=q.x+dx*d,Y=q.y+dy*d,h=h0+s*d;for(let a=0;a<8;a++)if(block(X+Math.cos(a*TAU/8)*1.7,Y+Math.sin(a*TAU/8)*1.7,h-.6,.6))return false;return h>GY+lift(X,Y)+(nearRoad(X,Y,1.2)?4.6:.7);}; // over a road, above the roof of a bus
+    let best=null;for(let k=0;k<7&&(!best||best.n<(k<5?12:5));k++){const p=(l[5]+k*6)*D,raw=Array.from({length:N},(_,i)=>open(i*TAU/N,p)),ok=raw.map((_,i)=>[-2,-1,0,1,2].every(j=>raw[(i+j+N)%N]));if(ok.every(Boolean)){if(!best||k<3)best={p,n:N};break;}
+      for(let i=0;i<N;i++)if(ok[i]&&!ok[(i+N-1)%N]){let n=1;while(ok[(i+n)%N])n++;if(!best||n>best.n*(best.p===p?1:1.5))best={p,n,a:i*TAU/N,b:(i+n-1)*TAU/N};}}
+    const s={name:l[0],note:'Orbit',near:true,at:()=>q,size,skip:own,fixed:true,p0:l[5]*D,p1:l[5]*D,k0:1,k1:1,o0:face,o1:face,spun:0};if(!best)return circle(l);s.p0=s.p1=best.p;s.arc=best.n===N?360:Math.round((best.b-best.a)/D);
+    if(best.n===N){s.spin=calm?0:TAU/60;return s;}
+    const m=(best.a+best.b)/2,w=Math.max(.02,(best.b-best.a)/2-.03),off=Math.max(-w,Math.min(w,wrap(face-m)));let ph=Math.asin(off/w);s.o0=s.o1=m+off;s.lap=dt=>{if(from||calm)return;ph+=dt*Math.min(.6,TAU/60/w);s.spun=w*Math.sin(ph)-off;};return s;}
   function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]+lift(v[2],v[3])};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
-  function hold(id){drop();const was=shot;on=false;idle=null;fly=free=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():LAPS[id]?circle(LAPS[id]):/^(tug|pilot)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=shot.ride=null;shot.hold=q;
+  function hold(id){drop();const was=shot;on=false;idle=null;fly=free=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot|boat)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():id==='tunnel'?walk():CLOSE[id]?(Array.isArray(CLOSE[id])?nearby:circle)(CLOSE[id]):LAPS[id]?circle(LAPS[id]):/^(tug|pilot|boat)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=shot.ride=null;shot.hold=q;
     if(calm){from=null;fade=1;}else{from=depart(was,1.5);fade=0;}show();}
 
   /* ---------- running order ---------- */
@@ -359,7 +394,7 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
     // step: the time the simulation has just moved on by. The camera has to use the same, or it slips against what it follows
     get close(){return !!(shot&&(on||held)&&shot.follow&&!shot.path&&shot.size<120);},
     tick(step){const now=performance.now(),dt=step===undefined?Math.min(.25,(now-was)/1000):step;was=now;if(ready<2){if(++ready===2)H0=heights();return;}
-      if(held){if(!shot||(held==='ship'||held==='bridge')&&(target()!==key.s||stage(key.s)!==key.g))hold(held);if((held==='tug'||held==='tugdeck')&&tugNow()!==key.s)hold(held);if(held==='dock'||held==='crane'){const s=worker();if(s!==key.s)hold(held);else if(s&&s.mode!==key.g){key.g=s.mode;shot.name=job(s);show();}}apply(dt);fade=Math.max(0,fade-dt/.45);return;}
+      if(held){if(!shot||(held==='ship'||held==='bridge')&&(target()!==key.s||stage(key.s)!==key.g))hold(held);if((held==='tug'||held==='tugdeck')&&tugNow()!==key.s)hold(held);if(held==='boat'&&boatNow()!==(key&&key.s||null))hold(held);if(held==='dock'||held==='crane'){const s=worker();if(s!==key.s)hold(held);else if(s&&s.mode!==key.g){key.g=s.mode;shot.name=job(s);show();}}apply(dt);fade=Math.max(0,fade-dt/.45);return;}
       if(!on&&free&&fly!==free.fly){free=null;level();}
       if(!on&&free){free.to.x=fly.x1;free.to.y=fly.y1;const w=along(free.F,free.to,{},dt);put(w||free.to);if(!w)free=fly=null;fade=Math.max(0,fade-dt/.45);return;}
       if(!on){if(cam.hk){cam.hk*=Math.exp(-dt/.35);if(cam.hk<.004)cam.hk=0;}const m=1-Math.exp(-dt/.35);if(cam.fov)cam.fov=Math.abs(cam.fov-LENS)<.05?0:mix(cam.fov,LENS,m);if(!fly&&cam.pitch<.1)cam.pitch=mix(cam.pitch,.12,m);

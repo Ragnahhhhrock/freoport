@@ -1,0 +1,17 @@
+/* Runs container trains past Fishing Boat Harbour with the town full of people, and checks nobody is on the freight line in front of one.
+   node tools/audit/freightline.js [page=/map/] [trains=6]
+   "hit" (somebody within reach of the train), "shut" (somebody still on the line 20 seconds after the crossing shut) and "odd" (joins over the track away from a level crossing) must be 0. "waited" is how many groups stopped for a train. */
+const{chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),root=path.join(__dirname,'../..');
+(async()=>{const pg=process.argv[2]||'/map/',srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
+const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader']}),p=await b.newPage();p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
+await p.goto('http://localhost:'+srv.address().port+pg+(pg==='/'?'?detail=high':''));await p.waitForTimeout(1500);p.setDefaultTimeout(0);
+console.log(JSON.stringify(await p.evaluate(n=>{const real=trainNow,D0=FREIGHT.next(trainNow(),12),J=[...D0.arr.map(q=>[q.in,'in']),...D0.dep.map(q=>[q.in,'out'])].slice(0),t0=trainNow(),out={hit:0,shut:0,odd:0,waited:0,trains:0,onLine:0};let off=0,clock=0;
+  const now=()=>t0+(off+clock)*1e3;trainNow=now;PEOPLE.S.boost=1;PEOPLE.cap=3;out.cap=PEOPLE.cap;const seen=new Set();
+  for(const[at,k]of J.sort((a,b)=>a[0]-b[0]).slice(0,n)){off=at+(k==='in'?-FREIGHT.IN.total-70:-60);clock=0;let on=false,since=new Map();out.trains++;
+    for(let u=0;u<900;u+=.1){clock+=.1;simT+=.1;trainStep();PEOPLE.update(.1);SPACE.step(.1);
+      const near=frNow&&frNow.cars.length?frNow.cars.filter(c=>c.x<-300):[];for(const g of FREIGHT.XG){if(g.shut)since.set(g,(since.get(g)||0)+.1);else since.set(g,0);}
+      for(const g of PEOPLE.L){if((g.L?g.L.l.gate:PEOPLE.W[g.w].rail)&&PEOPLE.railRule(g)==='wait'&&!seen.has(g)){seen.add(g);out.waited++;}
+        for(const m of g.mem){if(!m.q||!m.q.on)continue;const x=m.q.x,y=m.q.y,G=PEOPLE.gateAt(x,y);if(!G)continue;let d=1e9;for(let e=-8;e<=8;e+=.5){const q=FREIGHT.pose(FREIGHT.near(x,y)+e);d=Math.min(d,Math.hypot(q.x-x,q.y-y));}if(d<1.9){out.onLine++;if(since.get(G)>20&&PEOPLE.T>30){out.shut++;out.where=[Math.round(x),Math.round(y),Math.round(since.get(G))];}}
+          for(const c of near){const a=x-c.x,b=y-c.y,X=a*Math.cos(c.a)+b*Math.sin(c.a),Y=-a*Math.sin(c.a)+b*Math.cos(c.a);if(Math.abs(X)<(c.k==='loco'?9.8:6.3)+.3&&Math.abs(Y)<1.45+.3){out.hit++;out.at=[Math.round(x),Math.round(y),u|0,g.L?'join':'walk '+g.w];}}}}}}
+  PEOPLE.LK.forEach(l=>{if(l.gate)return;const a=PEOPLE.mid(l.a,l.k),b=PEOPLE.mid(l.b,l.m);if(![...PEOPLE.W[l.a].at.values()].some(M=>M.includes(l)))return;for(let i=0;i<=40;i++){const x=a[0]+(b[0]-a[0])*i/40,y=a[1]+(b[1]-a[1])*i/40,q=FREIGHT.pose(FREIGHT.near(x,y));if(x<200&&Math.hypot(q.x-x,q.y-y)<.7){out.odd++;return;}}});
+  return out;},+(process.argv[3]||6))));await b.close();srv.close();})();
