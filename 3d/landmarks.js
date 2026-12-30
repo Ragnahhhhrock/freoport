@@ -13,10 +13,11 @@ import {makeTafe,TAFE_REPLACED} from './tafe.js?v=2';
 import {makeNorthFreo} from './northfreo.js?v=2';
 import {makeEsplanade} from './esplanade.js?v=1';
 import {makeNotreDame,CAMPUS_REPLACED} from './notredame.js?v=1';
+import {makeNorfolk,NORFOLK_REPLACED} from './norfolk.js?v=1';
 import {makeMonument} from './monument.js?v=2';
 import {makeStatues} from './statues.js?v=1';
 import {makeGunDeck,MAST} from './cannon.js?v=3';
-export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],...HARBOUR_REPLACED,...CAMPUS_REPLACED,...TAFE_REPLACED];
+export const REPLACED=[...STRIP_PLOTS,...NORFOLK_REPLACED,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],...HARBOUR_REPLACED,...CAMPUS_REPLACED,...TAFE_REPLACED];
 export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks,of}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
@@ -393,6 +394,9 @@ export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTo
 
   /* ---------- Esplanade Hotel: 3d/esplanade.js ---------- */
   makeEsplanade({small,THREE,K,root,put,light,text});
+
+  /* ---------- Norfolk Hotel, Old Synagogue and Beers Buildings: 3d/norfolk.js ---------- */
+  makeNorfolk({small,THREE,K,root,put,at,light,text});
 
   /* ---------- Fremantle Post Office, 1907: brick and cream stucco, arched corner porch, ornate shaped gable on Market Street and steep iron roofs ---------- */
   {const P=nip([[49,642],[53,635],[78.9,649],[72.4,660.1],[60,681],[32,665],[39,654],[27,648],[35,634]],2,2.2,1),b=root(0,0),BR='#9a4636',C='#e6dab4',S='#8d8468',H=9;b.prism(P,0,H,BR,'brick').prism(P,0,1.1,S,'ash',.1).prism(P,4.4,5.5,C,'plain',.1).prism(P,5.5,5.7,C,'plain',.25).prism(P,H-.4,H,C,'plain',.2);for(const y of[1.9,2.7,3.5,6.4,7.3,8.1])b.prism(P,y,y+.22,C,'plain',.03);mansardless(b,P,H);
