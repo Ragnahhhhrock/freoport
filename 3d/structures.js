@@ -25,10 +25,7 @@ export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain
   flat(of('road'),GY+.2,wet(M('#4a4d51'),.92),7);
   if(!low)flat(of('sleep'),GY+.24,M('#6d6054',{roughness:1}),8);
   flat(of('rails'),GY+.3,M('#a59e94',{roughness:.35,metalness:.7}),9);
-  /* lane markings follow the lanes the traffic uses (MARKS in map/index.html). Roads beyond the traffic keep the plain broken line from the ground data. */
-  {const g=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),mt=()=>M('#e9e6d8',{polygonOffset:true,polygonOffsetFactor:-12,polygonOffsetUnits:-36}),far=one('dash').v.filter(q=>{let k=false;RT.laneAt((q[0]+q[2])/2,(q[1]+q[3])/2,9,w=>{if(w.e.c>=3)k=true;});return!k;}).map(q=>[...q,0,0]);
-   const put=(L,y,fixed)=>{if(!L.length)return;const m=inst(g,mt(),L.map(q=>({x:(q[0]+q[2])/2,y:y(q),z:(q[1]+q[3])/2,a:-Math.atan2(q[3]-q[1],q[2]-q[0]),sx:Math.hypot(q[2]-q[0],q[3]-q[1])+(q[4]?.05:0),sz:.16})),false);m.renderOrder=10;if(fixed)m.userData.fixed=true;add(m);};
-   put(MARKS.filter(q=>!q[5]).concat(far),()=>GY+.24);put(MARKS.filter(q=>q[5]),q=>GY+q[5]+.05,true);}
+  {const L=one('dash').v,g=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),mt=M('#e9e6d8',{polygonOffset:true,polygonOffsetFactor:-12,polygonOffsetUnits:-36});const m=inst(g,mt,L.map(q=>({x:(q[0]+q[2])/2,y:GY+.24,z:(q[1]+q[3])/2,a:-Math.atan2(q[3]-q[1],q[2]-q[0]),sx:Math.hypot(q[2]-q[0],q[3]-q[1]),sz:.16})),false);m.renderOrder=10;add(m);}
 
   /* ---------- quays: concrete cope, timber fenders, bollards, crane rails, straddle lanes ---------- */
   {const k=new Kit(),inW=(x,z)=>onWater(x,z);

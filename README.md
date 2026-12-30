@@ -49,7 +49,7 @@ Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `
 
 ## Road traffic
 
-A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, utes, vans, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
+A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, utes, vans, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. Traffic keeps left: on roads with two lanes one way the right lane is used only to overtake or to get ready for a right turn (`rtLane()`), and lane lines are painted from the same lanes (`MARKS`). Check with `tools/audit/lanes.js`. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
 
 
 ## Trucks and container routes
