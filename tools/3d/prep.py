@@ -34,16 +34,7 @@ def emit(k,g,tol=.4,mn=8,**ex):
         if p.geom_type!='Polygon' or p.area<mn:continue
         out.append(dict(k=k,r=[[round(c,1 if tol>.1 else 2) for q in list(r.coords)[:-1] for c in q] for r in [p.exterior]+[r for r in p.interiors if Polygon(r).area>mn]],**ex))
 emit('land',land);emit('pier',piers,.2,4);emit('ind',ind);emit('park',park,.6,30);emit('sand',sand);emit('lot',lot);emit('kerb',kerb,.3,4);emit('road',roads,.3);emit('ballast',ballast,.3);emit('sleep',sleep,.2,2);emit('rails',rails,.05,.2)
-# centre lines on the bigger roads
-for o in L['road']:
-    if o['c']>=3:
-        l=LineString(pt(o['f'])).intersection(land)
-        for g in (l.geoms if hasattr(l,'geoms') else [l]):
-            if g.geom_type=='LineString' and g.length>18:
-                s=6
-                while s+3<g.length-6:
-                    a=g.interpolate(s);b=g.interpolate(s+3);out.append([round(a.x,1),round(a.y,1),round(b.x,1),round(b.y,1)]);s+=9
-dash=[o for o in out if isinstance(o,list)];out=[o for o in out if not isinstance(o,list)];out.append(dict(k='dash',v=dash))
+out.append(dict(k='dash',v=[])) # lane markings are worked out in roadmarks.js; the empty entry is kept for the tools that look for it
 SPEC={'Western Australian Maritime Museum','Fremantle Passenger Terminal','B Shed','C Shed','D Shed','E Shed Markets','J Shed','Round House','Fremantle Bell Tower'}
 blds=[]
 for b in cap['bld']:

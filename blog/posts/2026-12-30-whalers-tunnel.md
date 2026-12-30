@@ -1,7 +1,7 @@
 ---
 title: Walk through the Whalers Tunnel
 date: 2026-12-30
-time: 09:55
+time: 10:36
 type: feature
 category: Scenery
 summary: The old tunnel under the Round House now runs all the way through, from High Street to Bathers Beach, rebuilt from photographs, with a view that walks you along it.
