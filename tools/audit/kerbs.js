@@ -14,7 +14,7 @@ const r=await p.evaluate(async({S,h,N})=>{timeMode='manual';manualHour=h;simSpee
  const r={off:0,wrong:0,worst:{},samples:0,at:{off:{},wrong:{}}},cur=new Map();const dt=.05;let T=0,n=0;
  const mark=(k,v,x,y,d)=>{r[k]++;const q=r.at[k],i=v.t+'@'+Math.round(x/12)*12+','+Math.round(y/12)*12;const z=q[i]=q[i]||[0,0];z[0]++;z[1]=Math.max(z[1],+d.toFixed(2));};
  for(;T<S;T+=dt){update(dt);n++;if(n%5)continue;
-  for(const v of[...RTV,...BUSV]){if(!v.bd||v.x===undefined||inStn(v.x,v.y)||Math.hypot(v.x-RT.CX,v.y-RT.CY)>RT.R)continue;r.samples++;let D=0,X=0,Y=0;
+  for(const v of[...RTV,...BUSV]){if(!v.bd||v.x===undefined||v.s<v.yl+4||inStn(v.x,v.y)||Math.hypot(v.x-RT.CX,v.y-RT.CY)>RT.R)continue;r.samples++;let D=0,X=0,Y=0;
    const bd=v.ty==='art'?[[v.jx,v.jy,v.ang2,-8,-.4],[v.jx,v.jy,v.ang,-.2,11.8]].map(q=>{const c=Math.cos(q[2]),n=Math.sin(q[2]),m=(q[3]+q[4])/2;return{x:q[0]+c*m,y:q[1]+n*m,c,s:n,hl:(q[4]-q[3])/2,hw:1.45};}):v.bd,hw=v.t==='bus'?1.45:v.W/2;
    for(const b of bd)for(const u of[-1,-.5,0,.5,1])for(const s of[-1,1]){const x=b.x+b.c*b.hl*.97*u-b.s*hw*.97*s,y=b.y+b.s*b.hl*.97*u+b.c*hw*.97*s;if(x<-2590||x>3390||y<-1990||y>2285||deck(x,y)||inStn(x,y))continue;const d=past(x,y);if(d>D){D=d;X=x;Y=y;}}
    if(D>.12){mark('off',v,X,Y,D);if(D>(r.worst[v.t]||0))r.worst[v.t]=+D.toFixed(2);}

@@ -1,7 +1,7 @@
 ---
 title: High Street, rebuilt shop by shop from Henry Street to Market Street
 date: 2026-12-30
-time: 22:55
+time: 23:24
 type: feature
 category: Scenery
 summary: The middle of High Street was a row of plain blocks. Twenty-odd shops, banks, hotels and clubs now stand there, each with its own front.
