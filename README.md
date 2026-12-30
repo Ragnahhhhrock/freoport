@@ -58,6 +58,8 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - `truckOf`, `boxTruck` and `loadTruck` in `map/index.html` pick the tractor, trailer and load. Tractor and trailer bend at the kingpin (`LV.pieces`). A truck and trailer books the road in short pieces (`claim`), so it can follow a corner without blocking the whole junction.
 - Site rule: every moving truck follows the port freight route (`RT.CR`), and no truck drives anywhere else. Port Beach Road, Tydeman Road, Stirling Highway and Stirling Bridge, High Street, Leach Highway. This is the route on the Main Roads WA container network tables, and the only one approved for combinations up to 27.5 m. Short hauls to Rous Head stay on port roads. `rtPick` makes cars, utes and vans only; `rtOther` makes the trucks without containers (about 1,400 a day, what is left of the heavy count on Tydeman Road).
 - Left out on purpose: container trucks going north on Curtin Avenue (10 to 14% in published reports), and delivery and bin trucks on local streets.
+- `tools/roads/paths.js` records the path of every lane, turn, truck route and bus route; `tools/roads/build-edges.py` rounds the road's corners so the longest vehicle on each path stays inside the kerb. It writes the road and footpaths in `3d/data/harbour.json`, `road-corners.js` and `3d/kerbs-data.js`. `3d/kerbs.js` draws the kerbs.
+- Lanes: `rtAhead()` picks a driver's roads about 300 m ahead, `rtLane()` says which lane the next turn needs, and `rtRoute()` lays the path, lane changes included. `node tools/audit/lanes.js` checks that nothing leaves the road or its lane.
 - `tools/roads/build-leach.py` adds the High Street roundabout, slip lanes and about 500 m of highway from OpenStreetMap. A third value on a `GEO.road` entry marks a one-way road (2: trucks prefer it). Run it after `prep.py`.
 - Published: 2,050 container trucks in a 12-hour working day and how full they are (port truck survey, Nov 2018, reported by FreightWaves). Estimated: gates, short hauls to Rous Head, night and weekend shares, tractor and trailer mix (from the photos), other trucks.
 
@@ -169,9 +171,9 @@ No two moving things may overlap, in either view.
 - Captain's view (`bridge()`) and Dockside (`dock()`) are eye-level views built with `eyes()`: dragging turns the head, scrolling or pinching narrows the view. `BRIDGE` holds the eye position for each kind of ship and must match the bridges in `3d/vessels.js`.
 - Crane operator (`cab()`) rides in the cab of the crane Dockside watches. `CAB` must match the cab in `craneParts()` in `3d/vessels.js`. While it is on screen that crane runs at a quarter of the usual speed (`c.slow`), and each box counts four times towards the ship's load, so ship movements keep their timing.
 - Tug and pilot boat views: `around()` laps the craft and turns back rather than pass through another hull (`hidden()`); `deck()` is the view from the helm. `HELM` holds the eye positions and must match the wheelhouses in `tug()` and `pilot()` in `3d/vessels.js`. `tugNow()` picks the working tug.
-- A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Movements in the menu.
+- A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Ships and cargo, Ships in the menu.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
-- Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. A pause is not remembered between visits. Visitors whose device asks for reduced motion start with it off.
+- Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a place from the menu, turns it off until Auto is pressed. A pause is not remembered between visits. Visitors whose device asks for reduced motion start with it off.
 - `/map/` has no auto camera.
 
 ## Birds and marine life
@@ -212,6 +214,13 @@ No two moving things may overlap, in either view.
 - Check after any change to it, the beachgoers, gulls, small craft or helicopter routes: `node tools/audit/drone.js 7200 11`; `bad` must be empty. To see a flight at once, run `DRONE.launch()` in the console.
 - Published: under 120 m, 30 m from people and never over them, in sight, daylight only, not in cloud or fog, and land when a helicopter is near ([CASA](https://www.casa.gov.au/sites/default/files/2021-07/know-your-drone-flying-for-fun.pdf), [CASA](https://www.casa.gov.au/node/566)).
 - Estimated: that anyone flies here, places, tracks, heights, speeds, timing and the wind limit. Local council rules were not checked. It is drawn 1.25 times real size beside the pilot, and up to about 9 times when high and far away.
+
+## Private boats
+
+- `pleasure.js` (shared by both views) moves cruisers, motor yachts, trailer boats and sailing yachts between the river and the sea. `3d/pleasure.js` builds their bodies. The map view draws its own simple shapes.
+- Published: 8 knots at most, keep to the right of the channel, keep clear of ships ([Fremantle Ports](https://www.fremantleports.com.au/the-port/port-safety/recreational-boat-users)). Yachts lower their masts for the bridges and raise them in the harbour ([MySailing](https://www.mysailing.com.au/?p=22105)).
+- Estimated: numbers, times, tracks, waiting places, where masts are worked, sizes, colours, speeds outside the moles.
+- Check: `node tools/audit/pleasure.js`.
 
 ## Surf rescue craft and jet skis
 

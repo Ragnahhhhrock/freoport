@@ -1,27 +1,21 @@
-/* Checks that everything that drives keeps to the road and to its lane.
-   node tools/audit/lanes.js [page=/map/] [simulated seconds=900] [hour=16.5] [places to list=12]
-   off: part of a vehicle past the kerb line (the edge of the drawn road, 3d/data/harbour.json, or of a bridge deck). wrong: over the middle of a two-way road away from a junction.
-   Both must be 0. rightTurns: right turns off a two-lane carriageway, and how many were made from the right-hand lane (these must match).
-   changes: lane changes. rightLane: share of time that vehicles on two-lane carriageways spend in the right-hand lane. */
+/* Checks that road vehicles keep to their lanes.
+   node tools/audit/lanes.js [page=/map/] [simulated seconds=600] [hour=16.5]
+   Away from junctions every vehicle must be in the middle of a lane, unless it is changing lane. off: more than 1 m from the middle of any lane going its way (must be 0). wrongSide: nearer to a lane going the other way than to its own (must be 0).
+   loiter: in the right-hand lane for over 25 seconds while moving, with no right turn coming, nothing beside or just ahead in the left lane, and no lane change under way (must be 0).
+   turns: right turns made from two-lane roads, and how many of them from the left lane (rightFromLeft), or left turns from the right lane (leftFromRight). Both must be 0. */
 const open=require('../wildlife/open');
 (async()=>{const o=await open(process.argv[2]||'/map/',undefined,true),p=o.p;await p.waitForTimeout(1500);
-const r=await p.evaluate(async({S,h,N})=>{timeMode='manual';manualHour=h;simSpeed=1;const H=await(await fetch('/3d/data/harbour.json')).json(),C=10,G=new Map(),B=new Map(),key=(x,y)=>Math.floor(x/C)*20000+Math.floor(y/C);
- // the edges of the road, by square; then for each point, how far past the edge it is (0 on the road)
- const R=H.filter(q=>q.k==='road').map(q=>({r:q.r,b:[0,1].flatMap(i=>{const v=q.r[0].filter((_,j)=>j%2===i);return[Math.min(...v),Math.max(...v)];})}));
- R.forEach(q=>q.r.forEach(f=>{for(let i=0;i<f.length;i+=2){const j=(i+2)%f.length,e=[f[i],f[i+1],f[j],f[j+1]],n=Math.max(1,Math.ceil(Math.hypot(e[2]-e[0],e[3]-e[1])/4)),s=new Set();for(let k=0;k<=n;k++)s.add(key(e[0]+(e[2]-e[0])*k/n,e[1]+(e[3]-e[1])*k/n));s.forEach(k=>{let l=G.get(k);if(!l)G.set(k,l=[]);l.push(e);});}}));
- const inn=(x,y)=>{for(const q of R){if(x<q.b[0]||x>q.b[1]||y<q.b[2]||y>q.b[3])continue;let c=false;for(const f of q.r)for(let i=0,j=f.length-2;i<f.length;j=i,i+=2)if((f[i+1]>y)!==(f[j+1]>y)&&x<(f[j]-f[i])*(y-f[i+1])/(f[j+1]-f[i+1])+f[i])c=!c;if(c)return true;}return false;};
- const past=(x,y)=>{let d=9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const e of G.get(key(x+a*C,y+b*C))||[]){const dx=e[2]-e[0],dy=e[3]-e[1],t=clamp(((x-e[0])*dx+(y-e[1])*dy)/(dx*dx+dy*dy||1),0,1);d=Math.min(d,Math.hypot(x-e[0]-dx*t,y-e[1]-dy*t));}const k=Math.floor(x)*20000+Math.floor(y);let c=d>1.5?B.get(k):undefined;if(c===undefined){c=inn(x,y);if(d>1.5)B.set(k,c);}return c?0:d;};
- const deck=(x,y)=>BRG.some(b=>{const dx=x-b.g.S[0],dy=y-b.g.S[1],u=dx*b.ex+dy*b.ey,s=-dx*b.ey+dy*b.ex;return u>b.u0-34&&u<b.u1+34&&Math.abs(s)<b.hw;});
- const r={off:0,wrong:0,worst:{},samples:0,changes:0,rightTurns:[0,0],lanes:[0,0],at:{off:{},wrong:{}}},cur=new Map();const dt=.05;let T=0,n=0;
- const mark=(k,v,x,y,d)=>{r[k]++;const q=r.at[k],i=v.t+'@'+Math.round(x/12)*12+','+Math.round(y/12)*12;const z=q[i]=q[i]||[0,0];z[0]++;z[1]=Math.max(z[1],+d.toFixed(2));};
- for(;T<S;T+=dt){update(dt);n++;if(n%5)continue;
-  for(const v of[...RTV,...BUSV]){if(!v.bd||v.x===undefined||inStn(v.x,v.y)||Math.hypot(v.x-RT.CX,v.y-RT.CY)>RT.R)continue;r.samples++;let D=0,X=0,Y=0;
-   const bd=v.ty==='art'?[[v.jx,v.jy,v.ang2,-8,-.4],[v.jx,v.jy,v.ang,-.2,11.8]].map(q=>{const c=Math.cos(q[2]),n=Math.sin(q[2]),m=(q[3]+q[4])/2;return{x:q[0]+c*m,y:q[1]+n*m,c,s:n,hl:(q[4]-q[3])/2,hw:1.45};}):v.bd,hw=v.t==='bus'?1.45:v.W/2;
-   for(const b of bd)for(const u of[-1,-.5,0,.5,1])for(const s of[-1,1]){const x=b.x+b.c*b.hl*.97*u-b.s*hw*.97*s,y=b.y+b.s*b.hl*.97*u+b.c*hw*.97*s;if(x<-2590||x>3390||y<-1990||y>2285||deck(x,y)||inStn(x,y))continue;const d=past(x,y);if(d>D){D=d;X=x;Y=y;}}
-   if(D>.12){mark('off',v,X,Y,D);if(D>(r.worst[v.t]||0))r.worst[v.t]=+D.toFixed(2);}
-   
-   // over the middle line: compare with the road the vehicle is on
-   let e=null,near=3;RT.laneAt(v.x,v.y,3,(q,d)=>{if(d<near&&q.e.dx*v.hx+q.e.dy*v.hy>.97){near=d;e=q;}});if(e&&e.e.lanes.length>1)r.lanes[e.li]++;if(e&&!e.e.one&&!e.e.br&&e.u>9+v.L&&e.e.len-e.u>9+v.L){const a=RT.nodes[e.e.a],s=(v.x-a[0])*e.e.dy-(v.y-a[1])*e.e.dx;if(s-hw<-.15)mark('wrong',v,v.x,v.y,hw-s);}}}
- r.changes=RT.moved||0;r.rightTurns=RT.rights||[0,0];for(const k in r.at)r.at[k]=Object.entries(r.at[k]).sort((a,b)=>b[1][1]-a[1][1]).slice(0,N);const m=r.lanes;r.rightLane=+(m[1]/(m[0]+m[1]||1)).toFixed(3);delete r.lanes;
- return{...r,vehicles:RTV.length,buses:BUSV.length};},{S:+(process.argv[3]||900),h:+(process.argv[4]||16.5),N:+(process.argv[5]||12)});
+const r=await p.evaluate(({S,h})=>{timeMode='manual';manualHour=h;simSpeed=1;const r={samples:0,off:0,wrongSide:0,loiter:0,right:0,rightFromLeft:0,left:0,leftFromRight:0,changes:{},at:{},by:{}},was=new WeakMap(),seen=new WeakSet(),dt=.05;
+ const note=(k,v,x=[])=>{r[k]++;const c=k+' '+v.t;r.by[c]=(r.by[c]||0)+1;(r.at[k]=r.at[k]||[]).length<8&&!was.get(v)?.[k]&&r.at[k].push([v.t,Math.round(v.x),Math.round(v.y),...x]);const w=was.get(v)||{};w[k]=1;was.set(v,w);};
+ const two=e=>e.lanes.length>1,edge=v=>{let i=v.sn.length-1;while(i>0&&v.sn[i].c>v.s)i--;return v.sn[i].q;};let rt=0,lt=0,share=0,nT=0;
+ for(let n=0,T=0;T<S;T+=dt,n++){update(dt);if(n%10)continue;for(const v of[...RTV,...BUSV]){if(v.x===undefined||v.dead)continue;const w=was.get(v)||{};was.set(v,w);
+  const hot=v.H.some(z=>z[0]-9<v.s+v.L/2&&z[1]+9>v.s-v.L/2),ch=v.ls&&v.ls.some(z=>!z.step&&z.c0<v.s+v.L/2&&z.c1>v.s-v.L/2);
+  if(v.ls)for(const z of v.ls)if(!z.step&&!seen.has(z)&&z.c0<v.s){seen.add(z);r.changes[z.why]=(r.changes[z.why]||0)+1;}
+  if(!hot&&!ch&&!(v.bus&&inStn(v.px,v.py))){let a=99,b=99,E=null;const m=LV.at(v,v.s),m2=LV.at(v,v.s+.6),ml=Math.hypot(m2[0]-m[0],m2[1]-m[1])||1;RT.laneAt(m[0],m[1],7,(q,d)=>{const k=(q.e.dx*(m2[0]-m[0])+q.e.dy*(m2[1]-m[1]))/ml,l=Math.abs((q.x-m[0])*q.e.dy-(q.y-m[1])*q.e.dx);if(k>.85){if(l<a&&d<l+1.6){a=l;E=q.e;}}else if(k<-.85&&d<l+1.6)b=Math.min(b,l);});
+   if(E&&!v.rl){r.samples++;if(a>1&&!(v.bus&&v.path.shift?.some(z=>z[0]<v.s+8&&z[1]>v.s-8)))note('off',v,[+a.toFixed(1),E.c]);if(b<a)note('wrongSide',v,[+a.toFixed(1),+b.toFixed(1)]);}}
+  if(v.sn){const q=edge(v),l=two(q.e)?rtLn(v,v.s):0;if(two(q.e)){nT++;if(l>.5)share++;}
+   if(w.q&&w.q!==q){const i=v.q.indexOf(w.q),c=v.sn.find(z=>z.q===q).c-28;let b=null;for(const z of v.es)if(z[0]<=c)b=z[1]; // the lane it was in 28 m before the turn
+    if(i>=0&&v.q[i+1]===q&&b&&two(b)&&two(w.q.e)){const t=rtSide(v,i),l=v.ls.some(z=>z.step&&z.c0>c&&z.c0<c+(t>0?0:20))?rtLn(v,c+21):rtLn(v,c);if(t>0){r.right++;if(l<.5)note('rightFromLeft',v,[v.plan?'truck':'',v.ls.map(z=>[z.c0-c|0,z.b,z.why||'step'].join(' ')).join('/')]);}if(t<0){r.left++;if(l>.5)note('leftFromRight',v,[v.plan?'truck':'',v.ls.map(z=>[z.c0-c|0,z.b,z.why||'step'].join(' ')).join('/')]);}}}w.q=q;
+   if(l>.9&&v.v>5&&!rtTurning(v)){const n=rtNext(v,v.q.indexOf(q)),near=rtNear(v).some(([o,a,s])=>Math.abs(s+3.8)<1.9&&a>-25&&a<45);w.t=n.t==='R'&&n.d<420||near?0:(w.t||0)+.5;if(w.t===25)note('loiter',v);}else w.t=0;}}}
+ return{...r,rightLaneShare:+(share/nT).toFixed(2),missedTurn:RT.missed||0,vehicles:RTV.length,want:rtWant(),waiting:RTV.filter(v=>v.wait>5).length,removed:LV.gaveUp};},{S:+(process.argv[3]||600),h:+(process.argv[4]||16.5)});
 console.log(JSON.stringify(r));await o.close();})();

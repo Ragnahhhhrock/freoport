@@ -52,11 +52,12 @@ def drive(X,Y,fns,s0,s1,st,C=None):
 used=[{n for m in(e if e else []) if m for n,w in m if w>1e-6} for e in d['turnk']]
 for i,j,ln,X,Y in d['T']:
     if E[j]['n1'] in used[i]:L=E[i]['len'];drive(X,Y,[rigid(7.2,2.3,2.0)],3.6,L+min(20,max(0,E[j]['len']-3.6)),.6)
+for X,Y in d['S']:drive(X,Y,[rigid(7.2,2.3,2.0)],3.6,1e9,.6)
 for X,Y in d['TR']:drive(X,Y,[semi(0),semi(1),rigid(11,2.7,3.1)],14,1e9,1)
 for b in d['bus']:
     if b:drive(b['X'],b['Y'],[rigid(14,2.9,3.6),artic],7,1e9,1,b['C'])
 sweep=unary_union(need)
-hard=unary_union([lay('bld','spec').buffer(.25),lay('ballast').buffer(.1)]+[Point(q).buffer(.12) for s in d['stops'] for q in s]).union(box(-3e3,-3e3,4e3,3e3).difference(land.buffer(-.4)))
+hard=unary_union([lay('bld','spec').buffer(.08),lay('ballast').buffer(.1)]+[Point(q).buffer(.12) for s in d['stops'] for q in s]).union(box(-3e3,-3e3,4e3,3e3).difference(land.buffer(-.4)))
 want=sweep.buffer(M+1.5,resolution=4).buffer(-1.5,resolution=4).difference(ok)
 near=want.buffer(5);new=old.union(want).buffer(.05).buffer(-.05);new=new.union(new.buffer(2.6,resolution=5).buffer(-2.6,resolution=5).intersection(near)) # no notches left between a corner and the old edge
 add=new.difference(old).difference(hard).difference(deck);add=unary_union([p for p in parts(add.buffer(-.04).buffer(.06)) if p.area>.15]);road=old.union(add);slits=road.buffer(.4,join_style=2).buffer(-.4,join_style=2).difference(road).difference(hard);road=road.union(slits).buffer(.03).buffer(-.03) # and no slivers of footpath too thin for a kerb
