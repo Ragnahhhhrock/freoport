@@ -230,7 +230,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/wheels-now-roll-with-the-road/"><img src="/blog/img/thumbs/rolling-wheels.jpg?v=cb615345f0" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Wheels now roll with the road</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/skateboarders-are-grinding-the-woolstores-ledge/"><img src="/blog/img/thumbs/skate-ledge.jpg?v=fb653013e8" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Skateboarders are grinding the Woolstores ledge</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
   <details name="menu"><summary>Transport</summary>
@@ -723,7 +723,8 @@ const BLD=[];
   });
 })();
 /* ---- no simulated road, stack, car or pole may sit inside a real building footprint ---- */
-const inBld=(x,y)=>{for(let i=0;i<BLD.length;i++){const b=BLD[i];if(x<b.x0||x>b.x1||y<b.y0||y>b.y1)continue;const p=b.p,n=p.length;let c=false;for(let a=0,j=n-1;a<n;j=a++){const xi=p[a][0],yi=p[a][1],xj=p[j][0],yj=p[j][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}if(c)return true;}return false;};
+// asked hundreds of thousands of times while the page loads, so buildings are looked up by 40 m square (each square is filled the first time it is asked for)
+const BLDSQ=new Map(),inBld=(x,y)=>{const X=Math.floor(x/40),Y=Math.floor(y/40),k=X*65536+Y;let S=BLDSQ.get(k);if(!S)BLDSQ.set(k,S=BLD.filter(b=>b.x1>=X*40&&b.x0<=X*40+40&&b.y1>=Y*40&&b.y0<=Y*40+40));for(let i=0;i<S.length;i++){const b=S[i];if(x<b.x0||x>b.x1||y<b.y0||y>b.y1)continue;const p=b.p,n=p.length;let c=false;for(let a=0,j=n-1;a<n;j=a++){const xi=p[a][0],yi=p[a][1],xj=p[j][0],yj=p[j][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}if(c)return true;}return false;};
 const nearBld=(x,y,m)=>BLD.some(b=>x>b.x0-m&&x<b.x1+m&&y>b.y0-m&&y<b.y1+m);
 const rectInBld=(x,y,w,h,pad)=>{pad=pad||0;x-=pad;y-=pad;w+=2*pad;h+=2*pad;for(let i=0;i<BLD.length;i++){const b=BLD[i];if(b.x1<x||b.x0>x+w||b.y1<y||b.y0>y+h)continue;
   for(let yy=y;yy<=y+h+.01;yy+=Math.max(2,h/6))for(let xx=x;xx<=x+w+.01;xx+=Math.max(2,w/10))if(inBld(xx,yy))return true;

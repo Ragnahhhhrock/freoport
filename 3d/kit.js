@@ -47,6 +47,10 @@ export function makeKit(THREE,merge,GY,scene,small){
     blur(n,m,fn){const f=this.g.length;fn();for(let i=f;i<this.g.length;i++)this.g[i].sp=[m,n];return this;}
     // n holes of radius q in the face of a wheel, R from its middle; s is the side they face. One stays sharp at road speeds, so the wheel can still be seen to turn.
     holes(x,y,z,s,R,q,n,c,m,seg=6){for(let i=0;i<n;i++)this.blur(i?n:1,m,()=>{const a=i/n*Math.PI*2,g=new THREE.CircleGeometry(q,seg);if(s<0)g.rotateY(Math.PI);g.rotateZ(s<0?a:a+Math.PI);this.add(g.translate(x+Math.cos(a)*R,y+Math.sin(a)*R,z),c);});return this;}
+    /* a train wheel standing on the rail (y = 0): bright steel tread, dark web with holes, hub. cap: how far out the end of the axle shows, with its three bolts, as on freight bogies */
+    railWheel(x,z,r,w=.14,cap=0){const s=Math.sign(z),n=small?12:20,cy=(z0,q,d,c,m=n)=>this.add(new THREE.CylinderGeometry(q,q,d,m).rotateX(Math.PI/2).translate(x,r,z0),c);
+      return this.roll(x,r,()=>{cy(z,r,w,'#b4b9bc');cy(z+s*.006,r*.84,w,'#7a7068');this.holes(x,r,z+s*(w/2+.009),s,r*.56,r*.15,small?4:6,'#121314',.13);cy(z+s*.02,r*.27,w,'#8d857d',10);
+        if(cap){const c=s*cap;cy(c,r*.36,.06,'#a7adb1',14);for(let i=0;i<3;i++){const a=i/3*Math.PI*2;this.blur(i?3:1,.32,()=>this.add(new THREE.CylinderGeometry(r*.075,r*.075,.02,6).rotateX(Math.PI/2).translate(x+Math.cos(a)*r*.22,r+Math.sin(a)*r*.22,c+s*.035),'#1a1c1e'));}}});}
     geo(s=1){if(this.g.some(g=>g.pv||g.ax))for(const g of this.g){const n=g.attributes.position.count,a=new Float32Array(n*4),p=g.pv;if(p)for(let i=0;i<n;i++)a.set([p[0]*s,p[1]*s,p[2],p[3]],i*4);g.setAttribute('piv',new THREE.BufferAttribute(a,4));const e=new Int16Array(n*4),u=g.ax,v=g.sp||[0,0];if(u)for(let i=0;i<n;i++)e.set([Math.round(u[0]*s*1000),Math.round(u[1]*s*1000),Math.round(v[0]*1000),v[1]],i*4);g.setAttribute('axl',new THREE.BufferAttribute(e,4));}
       const g=merge(this.g);if(s!==1)g.scale(s,s,s);return g;}
     mesh(mat=vc){const m=new THREE.Mesh(this.geo(),mat);m.castShadow=m.receiveShadow=true;return m;}

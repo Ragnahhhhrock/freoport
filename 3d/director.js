@@ -74,10 +74,13 @@ const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','ang
 // permalinks: every view has an address, /#round-house, made from its button label (or SLUG, where the label says too little on its own). The id works too.
 // Links are out in the world for good: when a label changes, put the old slug and the view's id in MOVED
 const SLUG={ndcampus:'notre-dame-campus',ndbanks:'high-street-banks-notre-dame',northstrip:'queen-victoria-street-north-fremantle'},MOVED={};
-export const slugOf=id=>SLUG[id]||PRESETS.find(v=>v[0]===id)[1].toLowerCase().replace(/['.\u2019]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-// what an address asks for: a view id, five numbers for a camera position (#at=x,y,distance,yaw,pitch, angles in degrees), or null if it is not one of ours
+const slugify=t=>t.toLowerCase().replace(/['.\u2019]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+export const slugOf=id=>SLUG[id]||slugify(PRESETS.find(v=>v[0]===id)[1]);
+// the parent menus have addresses too, /#memorials, made from their button labels: the link opens the menu, on its first view. In MOVED a menu is given as {menu:its place in MENUS}
+export const menuSlug=i=>slugify(MENUS[i][0]);
+// what an address asks for: a view id, {menu:i} for a parent menu, five numbers for a camera position (#at=x,y,distance,yaw,pitch, angles in degrees), or null if it is not one of ours
 function wanted(hash){const h=hash.replace(/%2c/gi,',').toLowerCase(),a=/^#at=(-?[\d.]+(?:,-?[\d.]+){4})/.exec(h);if(a){const n=a[1].split(',').map(parseFloat);return n.every(isFinite)?n:null;}
-  const w=(/^#([a-z0-9-]+)/.exec(h)||[])[1];if(!w)return null;const v=PRESETS.find(v=>v[0]===w||slugOf(v[0])===w);return v?v[0]:Object.hasOwn(MOVED,w)?MOVED[w]:null;}
+  const w=(/^#([a-z0-9-]+)/.exec(h)||[])[1];if(!w)return null;const i=MENUS.findIndex((m,i)=>menuSlug(i)===w);if(i>=0)return{menu:i};const v=PRESETS.find(v=>v[0]===w||slugOf(v[0])===w);return v?v[0]:Object.hasOwn(MOVED,w)?MOVED[w]:null;}
 
 import {stroll} from './whalers.js?v=1';
 import {lift} from './terrain.js?v=5';
@@ -247,7 +250,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]})
       return{x:c.cx,y:z-CAB[1],h:h-GY,head:Math.PI/2,a:0,e:s?(calm?-.85:E0+(e-E0)*.8):-.3};});}
   // through the Whalers Tunnel on foot, there and back (whalers.js)
   // across Cantonment Street from the Woolstores ledge, moving along with whoever is skating it (3d/skaters.js)
-  function ledge(){return{name:'Woolstores skate ledge',note:SKATE.n?'Cantonment Street':'Nobody skating just now',at:()=>SKATE.look(),fixed:true,size:H>W?7.4:7.6,skip:12,p0:15*D,p1:15*D,k0:1,k1:1,o0:-57*D,o1:-15*D};}
+  function ledge(){return{name:'Woolstores skate ledge',note:'Follow',at:()=>SKATE.look(),fixed:true,size:H>W?7.4:7.6,skip:12,p0:15*D,p1:15*D,k0:1,k1:1,o0:-57*D,o1:-15*D};}
   function walk(){const go=stroll(calm);return eyes({name:'Whalers Tunnel',note:'Walking through',id:'tunnel',door:()=>{const o=go(0).outside;return{x:o.x,y:o.y,h:GY+10};}},-1.1,go);}
   function dock(){const s=worker();key={s,g:s&&s.mode};const c=craneFor(s);
     const y=QN-5,h=1.7,A0=Math.atan2(4,-31),E0=14*D; // at the water's edge, clear of the straddle carriers' way out
@@ -389,33 +392,38 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   const button=(into,label,go)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=go;into.appendChild(b);return b;};
   // each parent opens its list above the row; choosing a view, tapping elsewhere or Escape closes it
   let open=null;const menus=MENUS.map(([label,head,ids],i)=>{
-    const m={ids,b:button(row,label,()=>open===m?shut():unfold(m)),list:document.createElement('div')};
+    const m={ids,head,slug:menuSlug(i),b:button(row,label,()=>open===m?shut():unfold(m)),list:document.createElement('div')};
     m.b.className='par';m.b.setAttribute('aria-expanded','false');m.b.setAttribute('aria-controls','camMenu'+i);
     m.list.id='camMenu'+i;m.list.className='camList'+(ids.length>8?' many':'');m.list.hidden=true;m.list.setAttribute('role','group');m.list.setAttribute('aria-label',head);
-    const h=document.createElement('div');h.className='camHead';h.textContent=head;m.list.appendChild(h);
+    const h=document.createElement('div');h.className='camHead';h.appendChild(m.say=document.createElement('span')).textContent=head;m.list.appendChild(h);
+    const l=m.link=document.createElement('button');l.type='button';l.className='ln';l.innerHTML=bar.querySelector('.ln').innerHTML;l.title='Copy link to this menu';l.setAttribute('aria-label',l.title);l.onclick=()=>copy(l);h.appendChild(l); // the open list can cover the player and its link button
+    
     for(const id of ids)btn[id]=button(m.list,PRESETS.find(v=>v[0]===id)[1],()=>{shut();hold(id);m.b.focus({preventScroll:true});});
     panel.appendChild(m.list);return m;});
   const nav=row.parentNode,place=()=>{if(!open)return;const a=nav.getBoundingClientRect(),r=open.b.getBoundingClientRect(),w=open.list.offsetWidth;open.list.style.left=Math.max(0,Math.min(a.width-w,r.left+r.width/2-a.left-w/2))+'px';};
-  function shut(){if(!open)return;open.list.hidden=true;open.b.setAttribute('aria-expanded','false');open=null;document.body.classList.remove('cam-open');}
-  function unfold(m){shut();open=m;m.list.hidden=false;m.b.setAttribute('aria-expanded','true');document.body.classList.add('cam-open');place();const c=m.ids.includes(held)&&btn[held];m.list.scrollTop=c?c.offsetTop-m.list.clientHeight/2:0;}
+  function shut(){if(!open)return;open.list.hidden=true;open.b.setAttribute('aria-expanded','false');open=null;document.body.classList.remove('cam-open');address();}
+  function unfold(m){shut();open=m;m.list.hidden=false;m.b.setAttribute('aria-expanded','true');document.body.classList.add('cam-open');place();const c=m.ids.includes(held)&&btn[held];m.list.scrollTop=c?c.offsetTop-m.list.clientHeight/2:0;address();}
   addEventListener('resize',place);
   addEventListener('pointerdown',e=>{if(!open||nav.contains(e.target))return;shut();if(e.target===cv)swallow=true;},true); // a tap on the port that closes a menu does not also change the view
   addEventListener('keydown',e=>{if(e.key==='Escape'&&open){const b=open.b;shut();b.focus({preventScroll:true});e.stopImmediatePropagation();}},true);
   /* ---------- permalinks ---------- */
-  // the address bar always holds the link to the view on screen, so a bookmark or the browser's own share button works. replaceState, so Back still leaves the page. pin: the link to a camera position the visitor copied or arrived by, until the camera moves
+  // the address bar always holds the link to the view on screen, or to the parent menu while one is open, so a bookmark or the browser's own share button works. replaceState, so Back still leaves the page. pin: the link to a camera position the visitor copied or arrived by, until the camera moves
   let pin='',said='',hush;const TITLE=document.title,link=bar.querySelector('.ln'),live=document.getElementById('camSay');
-  function address(){if(ready<2)return;const h=held?'#'+slugOf(held):pin;document.title=held?PRESETS.find(v=>v[0]===held)[1]+' | Freoport':TITLE;
+  function address(){if(ready<2)return;const h=open?'#'+open.slug:held?'#'+slugOf(held):pin;document.title=open?open.head+' | Freoport':held?PRESETS.find(v=>v[0]===held)[1]+' | Freoport':TITLE;
     if(h!==location.hash&&(h||wanted(location.hash)))try{history.replaceState(history.state,'',location.pathname+location.search+h);}catch(e){}}
   // the camera as it stands, in the form it settles into once let go, so the link opens on the same picture
   function here(){const E=eyeOf(cam);if(E.pitch>.12)for(let i=0;i<6;i++)E.d=Math.max(8,(E.h-lifted({...camAt(E),hk:0}))/Math.sin(E.pitch));const c=camAt(E),n=(v,k)=>+v.toFixed(k);return'#at='+[n(c.x,1),n(c.y,1),n(E.d,1),n(wrap(c.yaw)/D,1),n(c.pitch/D,1)];}
-  function visit(w){if(typeof w==='string')return hold(w);const[x,y,d,yaw,p]=w;stop(false);fly=null;
+  function visit(w){if(typeof w==='string')return hold(w);
+    if(w.menu!==undefined){const m=menus[w.menu],c=document.body.classList;if(!shot||!m.ids.includes(held))hold(m.ids[0]);if(c.contains('phone')&&c.contains('tidy'))document.getElementById('tidyBtn').click();return unfold(m);} // on phones the menus are behind Controls
+    const[x,y,d,yaw,p]=w;stop(false);fly=null;
     Object.assign(cam,{x:clamp(x,-6000,6000),y:clamp(y,-6000,6000),z:clamp(H/(2*TAN*S0*Math.max(8,d)),.14,26),yaw:wrap(yaw*D),pitch:clamp(p,2.5,88)*D,hk:0,fov:0});fade=1;pin=here();address();}
   addEventListener('hashchange',()=>{const w=wanted(location.hash);if(w&&ready>1&&!(window.HUNT&&HUNT.on)){shut();visit(w);}});
-  const tell=s=>{said=live.textContent=s;clearTimeout(hush);hush=setTimeout(()=>{said=live.textContent='';link.classList.remove('ok');caption();},2400);caption();};
-  link.onclick=async()=>{const id=held||(on&&shot&&shot.id),h=id?'#'+slugOf(id):here(),url=location.origin+location.pathname+h,name=id?PRESETS.find(v=>v[0]===id)[1]:'Fremantle Port';if(!id&&!on){pin=h;address();}
+  const tell=(s,m)=>{const quiet=()=>{said=live.textContent='';link.classList.remove('ok');for(const n of menus){n.link.classList.remove('ok');n.say.textContent=n.head;}};clearTimeout(hush);said=live.textContent=s;if(m)m.say.textContent=s;hush=setTimeout(()=>{quiet();caption();},2400);caption();};
+  link.onclick=()=>copy(link);
+  async function copy(by){const m=open,id=!m&&(held||(on&&shot&&shot.id)),h=m?'#'+m.slug:id?'#'+slugOf(id):here(),url=location.origin+location.pathname+h,name=m?m.head:id?PRESETS.find(v=>v[0]===id)[1]:'Fremantle Port';if(!m&&!id&&!on){pin=h;address();}
     if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:name+' | Freoport',url});return;}catch(e){if(e.name==='AbortError')return;} // phones: the share sheet, which has Copy in it
-    let ok=false;try{await navigator.clipboard.writeText(url);ok=true;}catch(e){const i=document.createElement('input');i.value=url;document.body.appendChild(i);i.select();try{ok=document.execCommand('copy');}catch(x){}i.remove();link.focus({preventScroll:true});}
-    link.classList.toggle('ok',ok);tell(ok?id?'Link copied: '+name:'Link copied: this camera position':'Could not copy. Use the address bar');};
+    let ok=false;try{await navigator.clipboard.writeText(url);ok=true;}catch(e){const i=document.createElement('input');i.value=url;document.body.appendChild(i);i.select();try{ok=document.execCommand('copy');}catch(x){}i.remove();by.focus({preventScroll:true});}
+    by.classList.toggle('ok',ok);tell(ok?m||id?'Link copied: '+name:'Link copied: this camera position':'Could not copy. Use the address bar',m);}
 
   function show(){pin='';address();for(const id in btn){const o=held===id;btn[id].classList.toggle('on',o);btn[id].setAttribute('aria-pressed',o);}
     for(const m of menus)m.b.classList.toggle('on',m.ids.includes(held));
@@ -425,7 +433,7 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   if(on){begin();from=null;apply(0);} // already on the opening orbit when the loading screen lifts
 
   let was=performance.now();
-  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},slugOf,get flight(){return from||(free&&free.F);},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,peak,see,LANDMARKS,ROUTES,
+  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},slugOf,get menu(){return open&&open.slug;},get flight(){return from||(free&&free.F);},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,peak,see,LANDMARKS,ROUTES,
     // for screenshots and checks: hold one view at a point u (0 to 1) of its run
     pose(s,u){on=true;held=null;shot=s;from=null;fade=0;t=u*every;const q=s.at(u);s.head=q.a||0;s.pitch=s.ride=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
     // step: the time the simulation has just moved on by. The camera has to use the same, or it slips against what it follows

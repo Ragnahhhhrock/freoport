@@ -1,7 +1,7 @@
 ---
 title: Skateboarders are grinding the Woolstores ledge
 date: 2026-12-30
-time: 17:41
+time: 17:48
 type: feature
 category: Scenery
 summary: The famous skate ledge on Cantonment Street is now in the model at its real length, with its steel edge, its three gaps and a crew of skaters taking turns on it.
