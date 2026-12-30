@@ -19,7 +19,7 @@ const ROWS=[[[1403,-587.5],[1396.4,-608.4],2],[[1420.8,-593],[1413.9,-614.2],2],
   [[1589.7,-651],[1581.9,-670.3]],[[1546.4,-635.4],[1588.9,-654.8]],[[1519.9,-625.3],[1511.7,-650]],[[1535.6,-631.8],[1530.2,-646.5]],[[1386.8,-582.4],[1382.5,-610.7]],[[1384.8,-615.3],[1517.4,-652.7]]];
 const VAN={x:1512.5,y:-650.5,a:.3,len:4.4,wid:4}; // the coffee van in portbeach.js, with room at its counter
 export const inBeachLots=(x,z)=>x>1375&&x<1745&&z>-735&&z<-570;
-import {CARS,bayScale} from './cars.js?v=2';
+import {CARS,bayScale} from './cars.js?v=3';
 export function makeBeachCars({THREE,K,GY,scene,vehicles,small}){
   let sd=4042;const R=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
   const lots=LAYERS.lot.filter(L=>L.x0>1370&&L.x1<1750&&L.y1<-560),W=2.6,bays=[],

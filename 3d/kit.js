@@ -13,8 +13,10 @@ export function makeKit(THREE,merge,GY,scene,small){
   const M=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.8,...o});
   const vc=M('#ffffff',{vertexColors:true,roughness:.62});
   /* Wheels that steer. Parts built inside Kit.steer() carry their pivot (x, z) and two gains; each instance has two angles (aSteer: front, rear), so the wheels turn inside one shared mesh. Right is positive, as in the model's headings. */
-  const steerVS=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 piv;attribute vec2 aSteer;vec2 steerBy(vec2 p){float a=dot(aSteer,piv.zw),c=cos(a),n=sin(a);return vec2(p.x*c-p.y*n,p.x*n+p.y*c);}')
-    .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal.xz=steerBy(objectNormal.xz);').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.xz=piv.xy+steerBy(transformed.xz-piv.xy);');};
+  /* Wheels that roll. Parts built inside Kit.roll() carry their axle (x, height = radius) in axl; aSteer also holds how far the vehicle has gone and how far it goes in one frame, both in metres. A wheel turns by distance / radius, so it never slips.
+     Parts built inside Kit.blur() are one of a ring of n spokes or holes: as they pass too quickly for the screen to show, they fade to the average grey of the wheel, as they do to the eye. Without that a wheel seems to turn backwards at speed. */
+  const steerVS=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 piv;attribute vec4 axl;attribute vec4 aSteer;vec2 rollBy(vec2 p){float a=axl.y>0.?aSteer.z*1000./axl.y:0.,c=cos(a),n=sin(a);return vec2(p.x*c+p.y*n,p.y*c-p.x*n);}vec2 steerBy(vec2 p){float a=dot(aSteer.xy,piv.zw),c=cos(a),n=sin(a);return vec2(p.x*c-p.y*n,p.x*n+p.y*c);}')
+    .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal.xy=rollBy(objectNormal.xy);objectNormal.xz=steerBy(objectNormal.xz);').replace('#include <begin_vertex>','#include <begin_vertex>\nif(axl.y>0.){vec2 q=axl.xy*.001;transformed.xy=q+rollBy(transformed.xy-q);\n#ifdef USE_COLOR\nif(axl.w>0.)vColor.xyz=mix(vColor.xyz,vec3(axl.z*.001),.94*smoothstep(.16,.4,abs(aSteer.w)/q.y*axl.w/6.2832));\n#endif\n}\ntransformed.xz=piv.xy+steerBy(transformed.xz-piv.xy);');};
   const steerable=m=>{m.onBeforeCompile=s=>steerVS(s);return m;},vcS=steerable(M('#ffffff',{vertexColors:true,roughness:.62}));
   // road vehicles: the colour of each vehicle goes on its white panels only, so glass, wheels, lights and chrome keep their own
   const paint=M('#ffffff',{vertexColors:true,roughness:.5,shadowSide:THREE.FrontSide}); /* the shadow bias is over a metre deep here, so roofs must cast, not floors */paint.onBeforeCompile=s=>{steerVS(s);s.vertexShader=s.vertexShader.replace('#include <color_vertex>','vColor.xyz=color.xyz;\n#ifdef USE_INSTANCING_COLOR\nvColor.xyz*=mix(vec3(1.),instanceColor.xyz,step(.985,min(color.r,min(color.g,color.b))));\n#endif');};
@@ -39,7 +41,13 @@ export function makeKit(THREE,merge,GY,scene,small){
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(q,3));g.computeVertexNormals();this.add(g,c);}return this;}
     // parts added by fn turn about (x, z): by f times the instance's front angle plus r times its rear angle
     steer(x,z,f,r,fn){const n=this.g.length;fn();for(let i=n;i<this.g.length;i++)this.g[i].pv=[x,z,f,r];return this;}
-    geo(s=1){if(this.g.some(g=>g.pv))for(const g of this.g){const n=g.attributes.position.count,a=new Float32Array(n*4),p=g.pv;if(p)for(let i=0;i<n;i++)a.set([p[0]*s,p[1]*s,p[2],p[3]],i*4);g.setAttribute('piv',new THREE.BufferAttribute(a,4));}
+    // parts added by fn roll with the vehicle about an axle at x, r above the ground
+    roll(x,r,fn){const n=this.g.length;fn();for(let i=n;i<this.g.length;i++)this.g[i].ax=[x,r];return this;}
+    // parts added by fn are a ring of n, which fades to the grey m (0 to 1) at speed
+    blur(n,m,fn){const f=this.g.length;fn();for(let i=f;i<this.g.length;i++)this.g[i].sp=[m,n];return this;}
+    // n holes of radius q in the face of a wheel, R from its middle; s is the side they face. One stays sharp at road speeds, so the wheel can still be seen to turn.
+    holes(x,y,z,s,R,q,n,c,m,seg=6){for(let i=0;i<n;i++)this.blur(i?n:1,m,()=>{const a=i/n*Math.PI*2,g=new THREE.CircleGeometry(q,seg);if(s<0)g.rotateY(Math.PI);g.rotateZ(s<0?a:a+Math.PI);this.add(g.translate(x+Math.cos(a)*R,y+Math.sin(a)*R,z),c);});return this;}
+    geo(s=1){if(this.g.some(g=>g.pv||g.ax))for(const g of this.g){const n=g.attributes.position.count,a=new Float32Array(n*4),p=g.pv;if(p)for(let i=0;i<n;i++)a.set([p[0]*s,p[1]*s,p[2],p[3]],i*4);g.setAttribute('piv',new THREE.BufferAttribute(a,4));const e=new Int16Array(n*4),u=g.ax,v=g.sp||[0,0];if(u)for(let i=0;i<n;i++)e.set([Math.round(u[0]*s*1000),Math.round(u[1]*s*1000),Math.round(v[0]*1000),v[1]],i*4);g.setAttribute('axl',new THREE.BufferAttribute(e,4));}
       const g=merge(this.g);if(s!==1)g.scale(s,s,s);return g;}
     mesh(mat=vc){const m=new THREE.Mesh(this.geo(),mat);m.castShadow=m.receiveShadow=true;return m;}
     get empty(){return !this.g.length;}

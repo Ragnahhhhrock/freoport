@@ -1,14 +1,14 @@
 /* Cyclists, motorcyclists and the painted cycling lanes. Positions come from cyclists.js and the road traffic in the page; this file only draws them.
    +x is forward, y is up, metres. White parts take the colour given to each rider. Drawn 12% over, like the cars around them. No brands are shown. */
 import {lift} from './terrain.js?v=5';
-export function makeTwoWheel({THREE,K,scene,GY,pool}){
+export function makeTwoWheel({THREE,K,scene,GY,pool,rollOf}){
   const {Kit,tex,M}=K,E=1.12,BK='#17191c',DK='#2a2e33',CH='#c3c8cc',GL='#26323d',TY='#141618',W='#ffffff',HM='#f1f2ef',LT='#f6f3e2',RD='#b3211c';
   const torus=(k,x,y,r,t,c,z=0)=>k.add(new THREE.TorusGeometry(r,t,6,20).translate(x,y,z),c),ball=(k,x,y,z,r,c,sx=1,sy=1,sz=1)=>k.add(new THREE.SphereGeometry(r,10,7).scale(sx,sy,sz).translate(x,y,z),c);
-  const done=k=>{const g=k.geo();g.scale(E,E,E);return g;},hub=(k,x,y,z,r,w,c,n=14)=>k.add(new THREE.CylinderGeometry(r,r,w,n).rotateX(Math.PI/2).translate(x,y,z),c);
+  const done=k=>k.geo(E),hub=(k,x,y,z,r,w,c,n=14)=>k.add(new THREE.CylinderGeometry(r,r,w,n).rotateX(Math.PI/2).translate(x,y,z),c);
   /* ---------- bicycle and rider, without the legs ---------- */
   const HIP=[-.2,.98],BB=[-.06,.29],CR=.17,TH=.45;
   function bike(o){const k=new Kit(),F=o.frame,t=.036,sh=o.sh,hd=o.hand;
-    for(const x of[-.5,.52]){torus(k,x,.34,.32,.02,TY);torus(k,x,.34,.295,.012,CH);hub(k,x,.34,0,.03,.1,CH,8);for(let i=0;i<4;i++){const a=i*Math.PI/4,c=Math.cos(a)*.3,s=Math.sin(a)*.3;k.beam([x-c,.34-s,0],[x+c,.34+s,0],.007,CH);}}
+    for(const x of[-.5,.52])k.roll(x,.34,()=>{torus(k,x,.34,.32,.02,TY);torus(k,x,.34,.295,.012,CH);hub(k,x,.34,0,.03,.1,CH,8);for(let i=0;i<4;i++){const a=i*Math.PI/4,c=Math.cos(a)*.3,s=Math.sin(a)*.3;k.beam([x-c,.34-s,0],[x+c,.34+s,0],.007,CH);}k.box(x+.265,.33,0,.05,.02,.012,RD);});/* a reflector on the spokes */
     const st=[-.2,.86],hb=[.36,.62],ht=[.32,.86];k.beam([...BB,0],[...st,0],t,F).beam([...BB,0],[...hb,0],t+.012,F).beam([-.18,.76,0],[.34,.8,0],t,F).beam([...hb,0],[...ht,0],t+.008,F);
     for(const s of[-1,1])k.beam([...BB,s*.03],[-.5,.34,s*.05],.02,F).beam([-.18,.76,s*.02],[-.5,.34,s*.05],.018,F).beam([hb[0],hb[1],s*.03],[.52,.34,s*.05],.024,F);
     hub(k,BB[0],BB[1],.05,.095,.012,DK,14);k.beam([st[0],st[1],0],[-.22,.92,0],.028,DK).box(-.23,.91,0,.27,.05,.13,BK).beam([ht[0],ht[1],0],[hd[0]-.06,hd[1]-.02,0],.03,DK).beam([hd[0]-.05,hd[1],-.21],[hd[0]-.05,hd[1],.21],.028,DK);
@@ -27,7 +27,7 @@ export function makeTwoWheel({THREE,K,scene,GY,pool}){
   const crank=new Kit().box(0,-.012,0,.17,.024,.02,CH).geo().translate(.085,0,0),shoe=new Kit().box(.03,-.03,0,.25,.075,.09,BK).geo();
   const P={};for(const k in G)P[k]=pool(G[k],K.paint,50);const pTh=pool(limb(.078,.058),K.paint,150),pSn=pool(limb(.054,.04),K.paint,150),pCk=pool(crank,K.vc,150),pSh=pool(shoe,K.vc,150);
   /* ---------- motorcycles: a sports bike, a cruiser and a scooter ---------- */
-  const wheel=(k,x,r,w)=>{hub(k,x,r,0,r,w,TY,18);for(const s of[-1,1]){hub(k,x,r,s*(w/2+.004),r*.66,.008,'#8d9499',14);hub(k,x,r,s*(w/2+.02),r*.38,.02,CH,12);}};
+  const wheel=(k,x,r,w)=>k.roll(x,r,()=>{hub(k,x,r,0,r,w,TY,18);for(const s of[-1,1]){hub(k,x,r,s*(w/2+.004),r*.7,.008,'#8d9499',16);k.holes(x,r,s*(w/2+.0095),s,r*.47,r*.16,5,'#1b1e21',.2).box(x+r*.76,r-.01,s*(w/2+.004),r*.1,.02,.008,'#59616a');hub(k,x,r,s*(w/2+.02),r*.24,.02,CH,12);}});
   const ends=(k,f,r,y,yr)=>{k.box(f,y,0,.07,.15,.2,LT).box(r,yr,0,.05,.08,.2,RD).box(r-.05,yr-.22,0,.02,.16,.2,'#e6ecf2');};
   const rider=(o)=>{const k=new Kit(),{hip,sh,hd,kn,ft}=o;k.beam([hip[0],hip[1],0],[sh[0]-.02,sh[1],0],.25,W,.4);ball(k,sh[0],sh[1],0,.17,W,.85,.8,1.4);k.box(hip[0],hip[1]-.12,0,.3,.2,.36,'#22262b');
     for(const s of[-1,1]){const e=[(sh[0]+hd[0])/2-.03,(sh[1]+hd[1])/2-.07];k.beam([sh[0],sh[1],s*.24],[e[0],e[1],s*.33],.115,W).beam([e[0],e[1],s*.33],[hd[0],hd[1]+.02,s*.32],.095,W).box(hd[0],hd[1]-.03,s*.32,.11,.09,.11,BK);
@@ -50,11 +50,11 @@ export function makeTwoWheel({THREE,K,scene,GY,pool}){
    const m=K.inst(new THREE.PlaneGeometry(1,1.75).rotateX(-Math.PI/2).rotateY(-Math.PI/2),paint({map:T,transparent:true,depthWrite:false}),CYC.marks.map(p=>({x:p.x,y:GY+.237,z:p.y,a:-p.a})),false);m.renderOrder=10;scene.add(m);}
   /* ---------- draw ---------- */
   const seg=(p,x,y,z,a,u0,w0,u1,w1,side,c,k)=>{const cs=Math.cos(a),sn=Math.sin(a),L=Math.hypot(u1-u0,w1-w0);p.put(x+(cs*u0-sn*side)*k,y+w0*k,z+(sn*u0+cs*side)*k,a,c,L*k,k,k,Math.atan2(w1-w0,u1-u0));};
-  return{pools,
-    cyclists(night,dyn,far){for(const v of CYC.V){const g=v.g*(2-v.g);if(g<.02)continue;const x=v.px,z=v.py,y=GY+.24+lift(x,z),a=v.ang,cs=Math.cos(a),sn=Math.sin(a),k=E*g;P[v.m].put(x,y,z,a,v.col,g,g,g);
+  return{pools,rolling:{...P,...PB},
+    cyclists(night,dyn,far){for(const v of CYC.V){const g=v.g*(2-v.g);if(g<.02)continue;const x=v.px,z=v.py,y=GY+.24+lift(x,z),a=v.ang,cs=Math.cos(a),sn=Math.sin(a),k=E*g;P[v.m].put(x,y,z,a,v.col,g,g,g,0,0,0,rollOf(v,x,z,a));
       const d=Math.hypot(x-cam.x,z-cam.y);if(d<Math.max(500,far*.4))for(const s of[-1,1]){const t=-(v.ph+(s>0?Math.PI:0)),fx=BB[0]+Math.cos(t)*CR,fy=BB[1]+Math.sin(t)*CR+.04,hx=HIP[0],hy=HIP[1]-.03,dx=fx-hx,dy=fy-hy,D=Math.min(TH*1.998,Math.hypot(dx,dy)),h=Math.sqrt(TH*TH-D*D/4),nx=-dy/D,ny=dx/D,kx=(hx+fx)/2+nx*h,ky=(hy+fy)/2+ny*h; // the knee bends forward
         seg(pTh,x,y,z,a,hx,hy,kx,ky,s*.09,v.pt,k);seg(pSn,x,y,z,a,kx,ky,fx,fy,s*.1,v.m==='race'?v.sk:v.pt,k);
         pCk.put(x+(cs*BB[0]-sn*s*.07)*k,y+BB[1]*k,z+(sn*BB[0]+cs*s*.07)*k,a,null,k,k,k,t);pSh.put(x+(cs*fx-sn*s*.11)*k,y+(fy-.02)*k,z+(sn*fx+cs*s*.11)*k,a,null,k,k,k);}
       if(night&&d<far){dyn(x+cs*.7,y+1,z+sn*.7,1.5,'white',.7*g);dyn(x-cs*.4,y+.9,z-sn*.4,1,'red',.7*g);}}},
-    moto(v,q,y,a){PB[v.m].put(q.x,y,q.y,a,v.col);PJ[v.m].put(q.x,y,q.y,a,v.jk);}};
+    moto(v,q,y,a){PB[v.m].put(q.x,y,q.y,a,v.col,1,1,1,0,0,0,rollOf(v,q.x,q.y,a));PJ[v.m].put(q.x,y,q.y,a,v.jk);}};
 }

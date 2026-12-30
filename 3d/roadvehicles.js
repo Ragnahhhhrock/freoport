@@ -1,7 +1,7 @@
 /* Road vehicles, shaped from photographs taken on Port Beach Road and Canning Highway (listed in tools/refs/SOURCES.md). No operator names or logos are drawn.
    +x is forward, y is up, metres. White parts take the colour given to each vehicle. Tractors and semi-trailers are built around the kingpin (x = 0) so they bend there; the dog trailer is built around the middle of its container.
    Trucks are true size. Cars and rigid trucks are drawn 12% over, like the buses, so they read from above. */
-import {makeCars} from './cars.js?v=2';
+import {makeCars} from './cars.js?v=3';
 export function makeRoadVehicles({THREE,Kit,lite=false}){
   const V={},E=1.12,W='#ffffff',CH='#c9ced2',DK='#23282c',TY='#15181a',GL='#1f2a33',RD='#b3211c',AM='#ff9d1e',LT='#f6f3e2';
   const scaled=(k,s=E)=>k.geo(s);
@@ -13,7 +13,7 @@ export function makeRoadVehicles({THREE,Kit,lite=false}){
     p.forEach((a,i)=>{const b=p[(i+1)%p.length];k.face([[a[0],a[1],-h(a[1])],[a[0],a[1],h(a[1])],[b[0],b[1],h(b[1])],[b[0],b[1],-h(b[1])]],c);});return k;};
 
   /* ---------- heavy vehicle parts ---------- */
-  const wheel=(k,x,z,r=.5,w=.3,hub='#aeb4b9')=>{const s=Math.sign(z);cylZ(k,x,r,z,r,w,TY,14);cylZ(k,x,r,z+s*(w/2),r*.55,.05,hub,10);cylZ(k,x,r,z+s*(w/2+.03),r*.2,.06,'#6d747a',8);};
+  const wheel=(k,x,z,r=.5,w=.3,hub='#aeb4b9')=>{const s=Math.sign(z);k.roll(x,r,()=>{cylZ(k,x,r,z,r,w,TY,lite?14:18);cylZ(k,x,r,z+s*(w/2),r*.58,.05,hub,14);k.holes(x,r,z+s*(w/2+.028),s,r*.42,r*.085,lite?6:10,'#14171a',.3).box(x+r*.7,r-.025,z+s*w/2,r*.16,.05,.03,'#59616a');cylZ(k,x,r,z+s*(w/2+.03),r*.2,.06,'#6d747a',8);});}; // hand holes and a tyre valve show that it rolls
   const steer=(k,x)=>{for(const z of[-1.06,1.06])k.steer(x,z,1,0,()=>wheel(k,x,z,.5,.3));k.box(x,.4,0,.14,.16,1.9,DK);};
   const duals=(k,x)=>{for(const z of[-.93,.93])wheel(k,x,z,.5,.6,'#8d9499');k.box(x,.42,0,.16,.18,1.5,DK);};
   const plate=(k,x,y)=>k.box(x,y,0,.03,.13,.42,'#dfe8f2');
@@ -90,7 +90,7 @@ export function makeRoadVehicles({THREE,Kit,lite=false}){
   {const k=rig(new Kit(),true);k.box(-1.35,.95,0,5.1,.16,2.26,'#9b8a70').box(-1.35,.9,0,5.2,.1,2.3,'#7b8389').box(1.2,1.1,0,.08,1,2.2,'#7b8389').box(1.65,.8,0,.45,1.1,.9,'#c22a22').beam([1.65,1.9,0],[1.65,2.85,0],.32,'#c22a22').beam([1.65,2.85,.1],[-1.6,2.6,.1],.26,'#c22a22').box(-1.4,1.11,0,2.6,.75,1.7,W).box(-3.2,1.11,.2,.8,.5,1.2,'#b08d58');V.rCrane=scaled(k);}
 
   /* ---------- cars and utes (cars.js), vans ---------- */
-  const cw=(k,x,z,r=.33)=>{const s=Math.sign(z);k.steer(x,z,x>0?1:0,0,()=>{cylZ(k,x,r,z,r,.22,TY,10);cylZ(k,x,r,z+s*.1,r*.62,.05,'#b9bfc4',8);});}; // front wheels steer
+  const cw=(k,x,z,r=.33)=>{const s=Math.sign(z);k.steer(x,z,x>0?1:0,0,()=>k.roll(x,r,()=>{cylZ(k,x,r,z,r,.22,TY,14);cylZ(k,x,r,z+s*.1,r*.64,.05,'#b9bfc4',12);k.holes(x,r,z+s*.128,s,r*.4,r*.13,lite?5:6,'#1b1e21',.33).box(x+r*.74,r-.014,z+s*.108,r*.12,.028,.012,'#59616a');}));}; // front wheels steer
   const lights=(k,xf,xr,y,w,yr=y)=>{for(const s of[-1,1])k.box(xf,y,s*(w/2-.24),.07,.13,.36,LT).box(xr,yr,s*(w/2-.2),.06,.17,.32,RD);k.box(xf+.02,y-.24,0,.05,.2,.9,'#262c31').box(xf+.045,y-.3,0,.02,.1,.36,'#e6ecf2').box(xr-.03,yr-.18,0,.02,.1,.36,'#e6ecf2');};
   const sills=(k,L,w)=>{k.box(0,.2,0,L-.5,.16,w-.06,DK);};
   const wing=(k,x,y,w)=>{for(const s of[-1,1])k.box(x,y,s*(w/2+.06),.16,.12,.14,W);};

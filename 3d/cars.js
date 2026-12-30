@@ -21,12 +21,12 @@ export function makeCars({THREE,Kit,lite=false}){
   const flat=(k,P,c,out)=>{for(let i=1;i<P.length-1;i++)band(k,[P[0],P[i]],[P[0],P[i+1]],c,out);};
   const cyl=(k,x,y,z,r,w,c,n)=>k.add(new THREE.CylinderGeometry(r,r,w,n).rotateX(Math.PI/2).translate(x,y,z),c);
   /* tyre, dark wheel, rim and five double spokes (steel: a plain steel wheel) */
-  const wheel=(k,x,z,r,o)=>{const s=Math.sign(z),n=lite?9:14,w=o.tw||.22,rr=r*(o.rim||.68),out=[0,0,s];
+  const wheel=(k,x,z,r,o)=>{const s=Math.sign(z),n=lite?12:16,w=o.tw||.22,rr=r*(o.rim||.68),out=[0,0,s];
     const go=()=>{k.add(new THREE.CylinderGeometry(r,r,w,n,1,true).rotateX(Math.PI/2).translate(x,r,z),BK);
       const arc=a=>Array.from({length:n+1},(_,i)=>{const t=i/n*6.28319;return[Math.cos(t)*a,Math.sin(t)*a];}),ring=(a,b,c,d)=>{const f=q=>arc(q).map(p=>[x+p[0],r+p[1],z+s*(w/2+d)]);band(k,f(a),f(b),c,out);},disc=(a,c,d,m=n)=>k.add((g=>s<0?g.rotateY(Math.PI):g)(new THREE.CircleGeometry(a,m)).translate(x,r,z+s*(w/2+d)),c);
-      ring(rr*.96,r,BK,0);if(lite)return disc(rr,o.steel?'#4a4f54':SV,.002);disc(rr,o.steel?'#3a3f44':'#2b2f33',.002);ring(rr*.9,rr,o.steel?'#565c61':SV,.006);
-      if(o.steel)return disc(rr*.34,'#6b7176',.009,8);for(let i=0;i<5;i++){const t=i/5*6.28319+.3,c=Math.cos(t),q=Math.sin(t),P=(u,v)=>[x+c*u-q*v,r+q*u+c*v,z+s*(w/2+.01)];band(k,[P(rr*.08,-rr*.2),P(rr*.94,-rr*.17)],[P(rr*.08,-rr*.03),P(rr*.94,-rr*.04)],o.spoke||SV,out);band(k,[P(rr*.08,rr*.03),P(rr*.94,rr*.04)],[P(rr*.08,rr*.2),P(rr*.94,rr*.17)],o.spoke||SV,out);}disc(rr*.2,o.spoke||SV,.013,7);};
-    if(x>0)k.steer(x,z,1,0,go);else go();};
+      ring(rr*.96,r,BK,0);const grey=o.steel?.045:.2,face=z+s*(w/2+.008);if(lite){k.blur(5,grey,()=>disc(rr,o.steel?'#4a4f54':SV,.002));return k.holes(x,r,face,s,rr*.56,rr*.36,5,'#24282c',grey,3);}k.blur(5,grey,()=>disc(rr,o.steel?'#3a3f44':'#2b2f33',.002));ring(rr*.9,rr,o.steel?'#565c61':SV,.006);
+      k.box(x+rr*.95,r-.014,z+s*(w/2+.008),rr*.1,.028,.006,'#33383c');/* tyre valve */if(o.steel){k.holes(x,r,face,s,rr*.66,rr*.13,8,'#0f1112',grey);return disc(rr*.34,'#6b7176',.009,8);}for(let i=0;i<5;i++)k.blur(i?5:1,grey,()=>{const t=i/5*6.28319+.3,c=Math.cos(t),q=Math.sin(t),P=(u,v)=>[x+c*u-q*v,r+q*u+c*v,z+s*(w/2+.01)];band(k,[P(rr*.08,-rr*.2),P(rr*.94,-rr*.17)],[P(rr*.08,-rr*.03),P(rr*.94,-rr*.04)],o.spoke||SV,out);band(k,[P(rr*.08,rr*.03),P(rr*.94,rr*.04)],[P(rr*.08,rr*.2),P(rr*.94,rr*.17)],o.spoke||SV,out);});disc(rr*.2,o.spoke||SV,.013,7);};
+    const spin=()=>k.roll(x,r,go);if(x>0)k.steer(x,z,1,0,spin);else spin();};
 
   function build(o){
     const k=new Kit(),H=o.W/2,X0=o.x0===undefined?-o.L/2:o.x0,X1=o.L/2,r=o.r,ar=r+(o.gap||.055),wx=o.wx;

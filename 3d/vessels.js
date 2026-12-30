@@ -1,5 +1,5 @@
 /* Ships, tugs, quay cranes and vehicles. Ship sizes and colours come from the page's vessel list; bow is +x. */
-import {makeRoadVehicles} from './roadvehicles.js?v=4';
+import {makeRoadVehicles} from './roadvehicles.js?v=5';
 /* Where the trolley of a quay crane is, across the wharf. Over the ship it goes to the row of the box it is lifting, or of the space it is filling (c.slot, in the ship's own frame). */
 export function trolleyZ(c){const s=c.b.ship,t=c.tr;return t<=-8?QN+t-2:QN-10+((s?s.y+(c.slot?c.slot.z*Math.cos(s.a||0):0):QN+18)-QN+10)*Math.min(1,(t+8)/42);}
 export function makeVessels({THREE,K,GY,HB,V3,small}){
@@ -196,6 +196,8 @@ export function makeVessels({THREE,K,GY,HB,V3,small}){
 
   /* ---------- vehicles (real sizes, slightly enlarged so they read from above) ---------- */
   const wheel=(k,x,z,r=.36,w=.28)=>k.add(new THREE.CylinderGeometry(r,r,w,12).rotateX(Math.PI/2).translate(x,r,z),'#15181a'),V={},E=1.12,done=k=>k.geo(E);
+  // big yellow-rimmed wheels of the port's own machines, with holes in the rim so that they are seen to roll
+  const yardWheel=(k,x,z,r,w,c)=>k.roll(x,r,()=>{const s=Math.sign(z);k.add(new THREE.CylinderGeometry(r,r,w,18).rotateX(Math.PI/2).translate(x,r,z),'#15181a').add(new THREE.CylinderGeometry(r*.56,r*.56,w+.04,14).rotateX(Math.PI/2).translate(x,r,z),c);for(const e of[-1,1])k.holes(x,r,z+e*(w/2+.026),e,r*.38,r*.085,6,'#1b1e21',.3).box(x+r*.7,r-.04,z+e*w/2,r*.16,.08,.03,'#59616a');k.add(new THREE.CylinderGeometry(r*.17,r*.17,w+.1,8).rotateX(Math.PI/2).translate(x,r,z),'#6d747a');});
   Object.assign(V,makeRoadVehicles({THREE,Kit,lite:small})); // cars, utes, vans, trucks and trailers
   /* Perth buses, from photos: silver-grey body, one green band under the windows, green nose and engine cover, black glass, silver roof units. No operator name or logo is drawn.
      opt = Volgren Optimus 12.5 m (Volvo B7RLE and B8RLE), gas = Volgren CR228L (Mercedes-Benz OC500LE), artF and artR = the two halves of the 18 m Volvo B8RLEA, both built around the joint. +x is forward, the kerb and doors are on -z.
@@ -207,7 +209,7 @@ export function makeVessels({THREE,K,GY,HB,V3,small}){
         for(const s of[-1,1])k.box(d+s*(w/2-.012),.35,-h+RD/2,.02,2.3,RD-.04,'#8d969b');k.cyl(d,.35,b-.1,.022,2.27,'#e8bd2c',.022,8);}
       k.box(c,2.7,0,L,.24,W,SIL).box(c,2.93,0,L-.08,.1,W-.3,RF);
       for(let x=x0+1.45;x<x1-.6;x+=1.45)for(const z of[-h,h])if(z>0||!inD(x))k.box(x,1.52,z,.05,1.17,.03,'#343c44');for(let x=x0+1.1;x<x1-.6;x+=1.3)for(const z of[-h,h])if(z>0||!inD(x))k.box(x,.36,z,.025,.86,.03,'#7d848b');};
-    const axle=(k,x,st=0)=>{for(const z of[-h+.12,h-.12]){k.add(new THREE.CylinderGeometry(.64,.64,.3,18,1,false).rotateX(Math.PI/2).translate(x,.56,z*1.03),'#23272b');k.steer(x,z*1.07,st,0,()=>{k.add(new THREE.CylinderGeometry(.49,.49,.32,16).rotateX(Math.PI/2).translate(x,.49,z*1.07),'#121416');k.add(new THREE.CylinderGeometry(.27,.27,.34,12).rotateX(Math.PI/2).translate(x,.49,z*1.08),'#b9bec2');});}};
+    const axle=(k,x,st=0)=>{for(const z of[-h+.12,h-.12]){k.add(new THREE.CylinderGeometry(.64,.64,.3,18,1,false).rotateX(Math.PI/2).translate(x,.56,z*1.03),'#23272b');k.steer(x,z*1.07,st,0,()=>k.roll(x,.49,()=>{k.add(new THREE.CylinderGeometry(.49,.49,.32,16).rotateX(Math.PI/2).translate(x,.49,z*1.07),'#121416');k.add(new THREE.CylinderGeometry(.27,.27,.34,14).rotateX(Math.PI/2).translate(x,.49,z*1.08),'#b9bec2');const s=Math.sign(z);k.holes(x,.49,z*1.08+s*.173,s,.2,.04,small?6:10,'#14171a',.38).box(x+.34,.465,z*1.07+s*.162,.08,.05,.012,'#59616a').add(new THREE.CylinderGeometry(.1,.1,.36,8).rotateX(Math.PI/2).translate(x,.49,z*1.08),'#7b8389');}));}};
     V.busDoors={opt:[[5.05,1.2],[.35,1.3]],gas:[[5.2,1.2],[.45,1.3]],artF:[[9.55,1.2],[5,1.3]],artR:[[-1.6,1.2]]};V.busDoorZ=-h+.03;
     {const k=new Kit(),f='#262d33';k.box(.5,.36,0,.96,.1,.045,f).box(.5,2.56,0,.96,.09,.045,f).box(.055,.36,0,.07,2.29,.045,f).box(.945,.36,0,.07,2.29,.045,f).box(.5,.46,0,.84,2.1,.02,'#35424c').box(.985,.36,0,.03,2.29,.05,'#59626a').box(.5,1.36,0,.84,.05,.04,f);for(const s of[-1,1])k.box(.72,.95,s*.04,.045,1.1,.025,'#e0b52e');V.busLeaf=done(k);}
     const nose=(k,x,g)=>{const r=g?.12:.34,P=(y,d,z)=>[x+d,y,z];// raked windscreen over a green panel and silver bumper
@@ -221,7 +223,7 @@ export function makeVessels({THREE,K,GY,HB,V3,small}){
     {const k=new Kit();side(k,.35,10.45,V.busDoors.artF);nose(k,10.45);axle(k,7.95,1);axle(k,2.2);pod(k,6.6,4.2);V.busArtF=done(k);}
     {const k=new Kit();side(k,-7.05,-.45,V.busDoors.artR);tail(k,-7.05);axle(k,-4);pod(k,-3,3.2);pod(k,-6.1,1.4,.24);for(let i=0;i<9;i++)k.box(-.45+i*.11,.42,0,.07,2.5,i%2?W-.02:W-.16,i%2?'#4b5258':'#30363b');V.busArtR=done(k);}}
   // straddle carrier: stands over the box it carries
-  {const k=new Kit(),c='#e3a421';for(const z of[-2.35,2.35]){k.box(0,1.3,z,8.6,.8,.75,c).box(0,11.4,z,9,.8,.7,c);for(const x of[-3.6,-1.2,1.2,3.6])k.steer(x,z,x/3.6,0,()=>wheel(k,x,z,.8,.6));for(const x of[-3.7,3.7])k.box(x,1.6,z,.6,10,.6,c);k.beam([-3.7,2.4,z],[0,11,z],.22,c).beam([3.7,2.4,z],[0,11,z],.22,c);}for(const x of[-3.7,0,3.7])k.box(x,11.5,0,.7,.7,5,c);k.box(-1.2,12.1,0,3.4,1.1,3.6,'#b98312').box(3.6,9.2,-1.25,1.9,2.1,1.7,'#f4f5f5').box(3.65,9.7,-1.25,1.94,1.2,1.74,'#26333d');V.straddle=k.geo();
+  {const k=new Kit(),c='#e3a421';for(const z of[-2.35,2.35]){k.box(0,1.3,z,8.6,.8,.75,c).box(0,11.4,z,9,.8,.7,c);for(const x of[-3.6,-1.2,1.2,3.6])k.steer(x,z,x/3.6,0,()=>yardWheel(k,x,z,.8,.6,'#c9912a'));for(const x of[-3.7,3.7])k.box(x,1.6,z,.6,10,.6,c);k.beam([-3.7,2.4,z],[0,11,z],.22,c).beam([3.7,2.4,z],[0,11,z],.22,c);}for(const x of[-3.7,0,3.7])k.box(x,11.5,0,.7,.7,5,c);k.box(-1.2,12.1,0,3.4,1.1,3.6,'#b98312').box(3.6,9.2,-1.25,1.9,2.1,1.7,'#f4f5f5').box(3.65,9.7,-1.25,1.94,1.2,1.74,'#26333d');V.straddle=k.geo();
    // its spreader and hoist ropes, drawn apart so that they rise and fall with the box: r3d.js puts them at m.h
    V.strSpread=new Kit().box(0,.02,0,11.9,.34,.9,'#4a5157').box(-5.9,0,0,.35,.36,2.4,'#e3a421').box(5.9,0,0,.35,.36,2.4,'#e3a421').box(0,.3,0,5.6,.14,1.9,'#363d43').geo();V.strRope=new Kit().box(0,0,0,.1,1,.1,'#22262a').geo();}
   /* Port container train. Locomotive: G class (Clyde/EMD JT26C-2SS, Co-Co, a cab at each end, 19.82 m long). The yellow and black follow captions of the Fremantle trains; where each colour goes, and small fittings, are estimated. y = 0 is the top of the rail. */
@@ -249,7 +251,7 @@ export function makeVessels({THREE,K,GY,HB,V3,small}){
   /* Reach stacker: body with the boom's pivot at the back; the boom and the spreader are separate parts, stretched and placed in r3d.js */
   {const k=new Kit(),c='#d9541e',d='#2a3034';k.box(-.2,.95,0,7.4,.75,2.3,c).box(-3,1.6,0,2,1.35,2.9,c).box(-3.95,.8,0,.5,1.6,3,'#3a4144').box(-.3,1.7,-1.25,1.9,.7,.6,d).box(-.3,1.7,1.25,1.9,.7,.6,d);
    k.box(-.35,2.35,0,1.9,1.75,1.6,'#e9ecec').box(.05,2.75,0,1.35,1.05,1.64,'#1f2c36').box(-3,2.9,-.75,.7,1.1,.22,c).box(-3,2.9,.75,.7,1.1,.22,c);
-   for(const s of[-1,1]){wheel(k,2.6,s*1.62,.86,.62);wheel(k,2.6,s*.98,.86,.5);k.steer(-2.6,s*1.35,0,1,()=>wheel(k,-2.6,s*1.35,.8,.55));k.box(2.6,1.75,s*1.3,2.1,.1,1.4,'#e8b63a');}V.stacker=k.geo();}
+   for(const s of[-1,1]){yardWheel(k,2.6,s*1.62,.86,.62,'#c9ced2');yardWheel(k,2.6,s*.98,.86,.5,'#c9ced2');k.steer(-2.6,s*1.35,0,1,()=>yardWheel(k,-2.6,s*1.35,.8,.55,'#c9ced2'));k.box(2.6,1.75,s*1.3,2.1,.1,1.4,'#e8b63a');}V.stacker=k.geo();}
   {const g=new THREE.BoxGeometry(1,1,1);g.translate(.5,0,0);const k=new Kit();k.add(g,'#d9541e');V.boom=k.geo();}
   {const k=new Kit(),c='#e8b63a';k.box(0,.2,0,.9,.35,3.4,c).box(0,.55,0,.6,.5,.6,'#3a4144');for(const s of[-1,1]){k.box(0,.12,s*3.6,.4,.28,4.8,c).box(0,.02,s*5.92,2.34,.32,.3,c);for(const e of[-1.1,1.1])k.box(e,-.1,s*5.92,.14,.2,.16,'#3a4144');}V.spread=k.geo();}
   return{ferry,ship,tug,HULL,pilot,crane,vehicles:V,hb};
