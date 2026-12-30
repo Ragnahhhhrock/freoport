@@ -309,7 +309,7 @@ body.phone.tidy #foot{padding-right:0}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/swipe-through-pictures-of-fremantles-landmarks-and-memorials/"><img src="/blog/img/thumbs/picture-strip.jpg?v=83d2198bdd" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Swipe through pictures of Fremantle's landmarks and memorials</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/the-flat-map-view-is-now-just-a-backup/"><img src="/blog/img/thumbs/map-view-backup.jpg?v=f353e89cdb" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>The flat map view is now just a backup</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
   <details name="menu"><summary>Transport</summary>
@@ -348,7 +348,7 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
     <div class="btns" id="spdBtns"><button data-s="1" class="on">1x</button><button data-s="3">3x</button><button data-s="8">8x</button></div>
   </details>
   <details name="menu"><summary>About</summary>
-    <p>A simulated model of the Port of Fremantle. Not live, and not for navigation. Not affiliated with Fremantle Ports, the Public Transport Authority, the ferry operators or the University of Notre Dame. There is also a <a href="/map/">flat map view</a>.</p>
+    <p>A simulated model of the Port of Fremantle. Not live, and not for navigation. Not affiliated with Fremantle Ports, the Public Transport Authority, the ferry operators or the University of Notre Dame.</p>
     <details class="sub"><summary>Sources and credits</summary>
       <p><b>Estimates.</b> Cranes, trucks, containers, crowds, passenger numbers and train lengths are simulated or estimated. Road traffic is typical for the hour, and only some freight train times are published. Tide is a sea level model, not a gauge.</p>
       <p><b>Map.</b> &copy; OpenStreetMap contributors, ODbL. Building heights are estimated. Hills on the 3D page are adapted from <a href="https://catalogue.data.wa.gov.au/dataset/dpird-2-metre-contours">2 metre contours (DPIRD-072)</a>, Department of Primary Industries and Regional Development WA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, smoothed and levelled in places.</p>

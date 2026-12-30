@@ -39,4 +39,4 @@ There is now a full 3D version of the port on the [home page](https://freoport.c
 - Dimensions come from published figures where we found them. Everything else is estimated from photos.
 - Most town buildings are real footprints with simple walls and roofs, not individual models.
 - Ship movements are simulated, not live.
-- It needs a reasonably recent phone or computer. The original map view is at [freoport.com/map](https://freoport.com/map/).
+- It needs a reasonably recent phone or computer.

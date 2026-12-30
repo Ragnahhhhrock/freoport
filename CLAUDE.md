@@ -1,6 +1,7 @@
 # Freoport rules
 
 - The home page `index.html` is generated. Edit `map/index.html` or `3d/*.js`, then run `node tools/3d/build.js`.
+- **Hidden map view** (Malcolm, 30 Dec 2026): `/map/` is only a fallback for devices that cannot run the 3D port. Do not link to it from the menu, blog or sitemap; only the redirects and the error message in `loader.js` and `r3d.js` lead there. Its canonical address is the home page. Do not add `noindex`: a crawler without WebGL 2 is redirected there from the home page, which could drop the home page from search.
 - Push every update to this repo (`main`), committing automatically.
 - **Blog rule:** every feature added or bug fixed gets a blog post, published in the same commit as the change.
   1. Add `blog/posts/YYYY-MM-DD-slug.md` with front matter `title`, `date`, `time` (HH:MM, 24-hour Perth time; sets the order of posts on the same day), `type` (`feature` | `fix` | `update` | `guide`), `category` (one of the `CATS` in `tools/build-blog.js`: Scenery, Sea, Port Operations, Roads & Traffic, Interface, Changelog, Fremantle Guides; a new category needs a colour added to `CATS`) and `summary`, then a short body (paragraphs, `## headings`, `- ` lists). Add `image:` (a `/blog/img/...` path) to front matter for the social preview and the blog card thumbnail (without it, the first screenshot in the post is used). Every post needs one or the other.

@@ -98,7 +98,7 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 ## 3D home page (`/`) and map view (`/map/`)
 - The home page `index.html` is the 3D version. It is generated from `map/index.html` by `node tools/3d/build.js`; edit `map/index.html`, then run it.
 - The loading bar is `tools/3d/loader.js`, put inline by `build.js` with the size of every file the page waits for. Downloads are the first 70%; `say(percent, text)` in `3d/r3d.js` moves the rest. Rerun `build.js` after adding, renaming or resizing a file.
-- `/map/` is the original canvas map view. Browsers without WebGL 2 are sent there from the home page. `/3d/` redirects to `/`.
+- `/map/` is the original canvas map view, kept as a hidden fallback and as the source of the shared code. Browsers without WebGL 2 are sent there from the home page. Nothing else links to it, it is not in the sitemap, and its canonical address is the home page. `/3d/` redirects to `/`.
 - `3d/r3d.js` (renderer), `structures.js` (land, buildings, landmarks, bridges), `vessels.js` (ships, tugs, cranes, vehicles) and `kit.js` (materials and helpers) are edited by hand. three.js is vendored in `3d/vendor/`.
 - `3d/statues.js` draws the older statues and memorials; their figures come from `tools/statues/sculpt.py` as `3d/data/statues.bin`.
 - `3d/landmarks.js` holds the landmarks rebuilt from photographs (Town Hall, markets, station, prison, churches, Round House, Ports building, Customs House, museums, civic centre), built with the masonry, arch and roof helpers in `3d/builder.js`. Reference photos are listed in `tools/refs/SOURCES.md`. Plans follow the OSM footprints; heights and details are scaled off the photos.
