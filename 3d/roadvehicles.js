@@ -1,7 +1,7 @@
 /* Road vehicles, shaped from photographs taken on Port Beach Road and Canning Highway (listed in tools/refs/SOURCES.md). No operator names or logos are drawn.
    +x is forward, y is up, metres. White parts take the colour given to each vehicle. Tractors and semi-trailers are built around the kingpin (x = 0) so they bend there; the dog trailer is built around the middle of its container.
    Trucks are true size. Cars and rigid trucks are drawn 12% over, like the buses, so they read from above. */
-import {makeCars} from './cars.js?v=1';
+import {makeCars} from './cars.js?v=2';
 export function makeRoadVehicles({THREE,Kit,lite=false}){
   const V={},E=1.12,W='#ffffff',CH='#c9ced2',DK='#23282c',TY='#15181a',GL='#1f2a33',RD='#b3211c',AM='#ff9d1e',LT='#f6f3e2';
   const scaled=(k,s=E)=>k.geo(s);

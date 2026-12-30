@@ -15,7 +15,7 @@ const L={open:async(pg,opt={})=>{
 (async()=>{const[pg,secs,hour,speed]=[process.argv[2]||'/',+(process.argv[3]||600),process.argv[4],+(process.argv[5]||1)];const{p,close}=await L.open(pg,{noraf:true});await p.waitForTimeout(1500);
 const r=await p.evaluate(({secs,hour,speed})=>{
  if(hour){timeMode='manual';manualHour=+hour;}simSpeed=speed;
- const D={car:[5.04,2.05],sedan:[5.47,2.06],sedanB:[5.54,2.13],hatch:[4.89,2.00],suv:[5.15,2.07],estate:[5.40,2.06],cruiser:[5.59,2.22],prado:[5.52,2.12],uteR:[6.05,2.08],uteF:[6.12,2.08],uteH:[5.69,2.13],uteT:[5.99,2.11],van:[5.85,2.14],bus:[13.4,2.8],truck:[9,2.6],moto:[2.4,.85],cyclist:[1.95,.7]};
+ const D={car:[5.04,2.05],sedan:[5.47,2.06],sedanB:[5.54,2.13],hatch:[4.89,2.00],suv:[5.15,2.07],estate:[5.40,2.06],cruiser:[5.59,2.22],prado:[5.52,2.12],uteR:[6.05,2.08],uteF:[6.12,2.08],uteH:[5.69,2.13],uteT:[5.99,2.11],uteS:[6.20,2.21],ev3:[5.29,2.07],evY:[5.36,2.15],evSL:[5.41,2.16],evAt:[4.99,2.10],evSe:[5.38,2.10],evDo:[4.80,1.98],van:[5.85,2.14],bus:[13.4,2.8],truck:[9,2.6],moto:[2.4,.85],cyclist:[1.95,.7]};
  const art=(t,v,z)=>v.pc.forEach(([k,x,y,a,x0,x1])=>{const m=(x0+x1)/2,px=x+Math.cos(a)*m,py=y+Math.sin(a)*m;V.push(mk(t,px,py,a,x1-x0,2.5,v,z?(rp({px,py,ang:a})||{z:0}).z:0));});let V=[];
  const c=(x,y,a)=>[x,y,Math.cos(a),Math.sin(a)];
  const hit=(A,B)=>{const dx=B.x-A.x,dy=B.y-A.y;if(dx*dx+dy*dy>(A.L+B.L+A.W+B.W)**2/4)return 0;let m=1e9;for(const Q of[A,B])for(const k of[0,1]){const ux=k?-Q.s:Q.c,uy=k?Q.c:Q.s;const d=Math.abs(dx*ux+dy*uy),r=O=>O.L/2*Math.abs(O.c*ux+O.s*uy)+O.W/2*Math.abs(-O.s*ux+O.c*uy);const pen=r(A)+r(B)-d;if(pen<=0)return 0;m=Math.min(m,pen);}return m;};
