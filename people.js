@@ -103,14 +103,14 @@ const PEOPLE=(function(){
     g.age+=dt;g.g+=((g.age>g.life&&!g.L?-1:1))*dt/.7;if(g.g>1)g.g=1;if(g.g<=0&&g.age>.1)return true;
     let v=g.v,line=W[g.w].rail||g.L&&g.L.l.gate?railRule(g):'';
     if(line==='off'){const q=gateAt(g.x,g.y);if(q.on)return true;g.stop=0;v=1.55;if(g.L&&!g.L.on){if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));line=railRule(g);}} // q.on: the clock was moved and the train is suddenly here
-    if(line==='wait'){g.mv=0;return false;}if(line&&g.stop>0)g.stop=0;
+    g.clear=line==='off';if(line==='wait'){g.mv=0;return false;}if(line&&g.stop>0)g.stop=0;
     // somebody in the group has been held up by other people: the rest wait, and if it goes on they turn back or give up on crossing
-    let lag=0;for(const p of g.mem)if(p.q)lag=Math.max(lag,p.q.on?p.q.lag:g.age<2?2:0);if(lag>.9){g.jam=(g.jam||0)+dt;if(g.jam>5&&!(g.L&&g.L.on)){g.jam=0;if(g.L){if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.o=.5;}g.dir=-g.dir;g.to=lane(g);place(g,0);}if(g.jam<(g.L&&g.L.on?22:9)||!g.L){g.mv=0;return false;}}else{g.jam=0;if(lag>.4)v*=.6;}
+    let lag=0;for(const p of g.mem)if(p.q)lag=Math.max(lag,p.q.on?p.q.lag:g.age<2?2:0);if(lag>.9&&!g.clear){g.jam=(g.jam||0)+dt;if(g.jam>5&&!(g.L&&g.L.on)){g.jam=0;if(g.L){if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.o=.5;}g.dir=-g.dir;g.to=lane(g);place(g,0);}if(g.jam<(g.L&&g.L.on?22:9)||!g.L){g.mv=0;return false;}}else{g.jam=0;if(lag>.4&&!g.clear)v*=.6;}
     // somebody who has stepped aside carries on from there, and drifts back to the left later, rather than pushing back into the people coming the other way
     const q0=g.mem[0].q;if(!g.L&&q0&&q0.on&&q0.lag>.12){const e=edge(g.w,g.s),ex=e[2]-e[0],ey=e[3]-e[1],l2=ex*ex+ey*ey,off=((q0.x-q0.tx)*ex+(q0.y-q0.ty)*ey)/(l2||1);g.o=Math.max(.05,Math.min(.95,g.o+off*Math.min(1,dt*2.5)));}
     if(g.stop>0){g.stop-=dt;g.mv=0;return false;}
     // slow down behind someone going the same way
-    const c=cells.get(key(g.x+Math.cos(g.a),g.y+Math.sin(g.a)));if(c)for(const o of c)if(o!==g){const dx=o.x-g.x,dy=o.y-g.y,f=dx*Math.cos(g.a)+dy*Math.sin(g.a);if(f>.15&&f<1.5&&Math.abs(-dx*Math.sin(g.a)+dy*Math.cos(g.a))<.5&&Math.cos(o.a-g.a)>.5&&o.mv<=v)v=Math.max(.35,o.mv*.96);}
+    const c=cells.get(key(g.x+Math.cos(g.a),g.y+Math.sin(g.a)));if(c&&!g.clear)for(const o of c)if(o!==g){const dx=o.x-g.x,dy=o.y-g.y,f=dx*Math.cos(g.a)+dy*Math.sin(g.a);if(f>.15&&f<1.5&&Math.abs(-dx*Math.sin(g.a)+dy*Math.cos(g.a))<.5&&Math.cos(o.a-g.a)>.5&&o.mv<=v)v=Math.max(.35,o.mv*.96);}
     if(g.L){const l=g.L,p=l.p[l.i],q=l.p[l.i+1],d=Math.hypot(q[0]-p[0],q[1]-p[1]);l.file=Math.max(0,Math.min(1,l.file+(l.on?-1:1)*dt/.5));
       if(l.i===1&&!l.on){if(l.l.road&&!ask(l.l)){l.wait+=dt;g.mv=0;if(l.wait>(l.l.sig?95:28)){l.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.dir=-g.dir;g.o=.5;g.to=lane(g);place(g,0);}return false;}l.on=true;l.l.n++;if(l.l.road)l.l.q-=g.mem.length;}
       if(l.l.road&&l.i===1)v=1.55;l.u+=v*dt;g.mv=v;
@@ -183,7 +183,7 @@ const PEOPLE=(function(){
     const n=Math.max(1,Math.ceil(dt/.2)),h=dt/n;for(let i=L.length-1;i>=0;i--){let end=false;for(let k=0;k<n&&!end;k++)end=walk(L[i],h);if(end)drop(i);}
     for(const l of LK)if(l.held&&!l.n&&T-l.open>.5&&(T-l.open>60||!stillOn(l.held)))release(l);
     matchStep(dt,ms,jump);S.total=heads;
-    for(const g of L)for(let i=0;i<g.mem.length;i++){const p=g.mem[i],q=member(g,i);p.q=SPACE.want(p,q[0],q[1],q[2],p.k,0,g.L&&g.L.l.road?.5:1.5);}
+    for(const g of L)for(let i=0;i<g.mem.length;i++){const p=g.mem[i],q=member(g,i);p.q=SPACE.want(p,q[0],q[1],q[2],p.k,0,g.clear?4:g.L&&g.L.l.road?.5:1.5);}
     for(const p of M.pl)p.q=p.off?null:SPACE.want(p,p.x,p.y,p.a,p.k,0,99,null,9);}
   return{W,byLane,gateAt,railRule,FIX,KIT,PH,S,L,M,LK,mid,get T(){return T;},O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
 })();
