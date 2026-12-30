@@ -2,7 +2,7 @@
    Positions are the ones the model already works out from the published timetables (trains.js, buses.js); nothing here is live tracking.
    A service is known by its key: 'T|day|arr|dep|in' or 'B|day|trip|out'. Uses the page's own cam, fly, flyTo, BUSV and pTrains(), so it loads before the page script and is started by it. */
 const PT=(function(){
-  let dir='in',trk=null;const more={T:false,B:false},FEW=4,LOTS=14;
+  let dir='in',trk=null;const more={T:false,B:false},FEW=3,LOTS=14;
   const isStn=i=>BUS.B.stops[i][0].startsWith('Fremantle Stn'),stop=i=>BUS.B.stops[i][0],stand=i=>stop(i).replace('Fremantle Stn ','');
   const mins=s=>{const m=Math.ceil(s/60);return m<=0?'now':m<60?'in '+m+' min':'in '+Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');};
   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -33,10 +33,9 @@ const PT=(function(){
   function fill(id,L,none){const el=$(id),sig=L.map(o=>o.k).join()||none;if(el._s!==sig){const f=el.contains(document.activeElement)&&document.activeElement.dataset.k;el._s=sig;el.innerHTML=L.map(row).join('')||'<div class="src">'+none+'</div>';if(f){const b=[...el.children].find(e=>e.dataset.k===f);if(b)b.focus();}}
     L.forEach((o,i)=>{const e=el.children[i],on=!!trk&&trk.k===o.k,put=(n,s)=>{if(n.textContent!==s)n.textContent=s;};put(e.firstChild,o.t);put(e.querySelector('i'),(o.rt?o.rt+' ':'')+o.ti);put(e.querySelector('small'),(on?'Following. ':'')+o.sub);if(e.getAttribute('aria-pressed')!==String(on)){e.setAttribute('aria-pressed',on);}});}
   function render(){if(!$('ptMenu')||!trCache)return;
-    for(const[c,all,word]of[['T',trains(dir),'trains'],['B',buses(dir),'buses']]){const go=all.filter(o=>o.go),nx=all.filter(o=>!o.go),n=more[c]?LOTS:FEW,way=dir==='in'?'into':'out of';
-      $('pt'+c+'n').textContent=go.length+' on the move';fill('pt'+c+'go',go.slice(0,more[c]?99:6),'No '+word+' on the way '+way+' Fremantle right now.');fill('pt'+c+'nx',nx.slice(0,n),'None in the next few hours.');
-      $('pt'+c+'h').textContent=dir==='in'?'Next to arrive':'Next to leave';const b=$('pt'+c+'more');b.hidden=!more[c]&&go.length<=6&&nx.length<=n;b.textContent=more[c]?'Show fewer':'Show more '+word;b.setAttribute('aria-expanded',more[c]);}
-    $('ptDay').textContent=TRAINS.dayName(trMs)+' train timetable.';}
+    for(const[c,all,word]of[['T',trains(dir),'trains'],['B',buses(dir),'buses']]){const go=all.filter(o=>o.go),nx=all.filter(o=>!o.go),n=more[c]?LOTS:FEW;
+      fill('pt'+c+'go',go.slice(0,more[c]?99:FEW),'No '+word+' on the move.');fill('pt'+c+'nx',nx.slice(0,n),'None in the next few hours.');
+      $('pt'+c+'h').textContent=dir==='in'?'Next to arrive':'Next to leave';const b=$('pt'+c+'more');b.hidden=!more[c]&&go.length<=FEW&&nx.length<=n;b.textContent=more[c]?'Fewer':'More '+word;b.setAttribute('aria-expanded',more[c]);}}
 
   /* ---------- following ---------- */
   function find(k){const p=k.split('|');if(p[0]==='T'){const d=+p[1],m=TRAINS.day(d).find(q=>q.arr===+p[2]&&q.dep===+p[3]);return m&&{d,m,w:p[4]};}
@@ -88,7 +87,7 @@ const PT=(function(){
   function show(el,s){put(el,s.isPT?card():busSel(s)+'<div class="btns"><button type="button" data-k="B|'+s.key+'|'+kind(s.trip)+'">Follow this bus</button></div>');}
 
   function init(){
-    $('ptDir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dir=b.dataset.d;$('ptDir').querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});render();});
+    const D=document.querySelectorAll('.ptDir button');D.forEach(b=>b.onclick=()=>{dir=b.dataset.d;D.forEach(x=>{const o=x.dataset.d===dir;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o);});render();}); // trains and buses share the one direction
     $('ptMenu').addEventListener('click',e=>{const b=e.target.closest('.pt');if(b)track(b.dataset.k);});
     for(const c of['T','B'])$('pt'+c+'more').onclick=()=>{more[c]=!more[c];render();};
     $('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)track(b.dataset.k);else if(b.hasAttribute('data-stop'))drop();});}

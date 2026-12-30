@@ -49,7 +49,7 @@ Posts live in `blog/posts/*.md` and are built to static pages at `/blog/` with `
 
 ## Road traffic
 
-A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, utes, vans, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. Traffic keeps left: on roads with two lanes one way the right lane is used only to overtake or to get ready for a right turn (`rtLane()`), and lane lines are painted from the same lanes (`MARKS`). Check with `tools/audit/lanes.js`. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
+A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`. Cars, utes, vans, trucks and container semi-trailers drive it on the left, follow the vehicle ahead, slow for corners, and cross the Stirling and Walyalup bridges at deck height. Volume follows Perth time of day. Traffic keeps left: on roads with two lanes one way the right lane is used only to overtake or to get ready for a right turn (`rtLane()`). Check with `tools/audit/lanes.js`. The Walyalup Bridge links to the surrounding streets with hand-added edges because it is not yet in OSM. Vehicles are hidden when a taller building stands between them and the camera.
 
 
 ## Trucks and container routes
@@ -169,9 +169,9 @@ No two moving things may overlap, in either view.
 - Captain's view (`bridge()`) and Dockside (`dock()`) are eye-level views built with `eyes()`: dragging turns the head, scrolling or pinching narrows the view. `BRIDGE` holds the eye position for each kind of ship and must match the bridges in `3d/vessels.js`.
 - Crane operator (`cab()`) rides in the cab of the crane Dockside watches. `CAB` must match the cab in `craneParts()` in `3d/vessels.js`. While it is on screen that crane runs at a quarter of the usual speed (`c.slow`), and each box counts four times towards the ship's load, so ship movements keep their timing.
 - Tug and pilot boat views: `around()` laps the craft and turns back rather than pass through another hull (`hidden()`); `deck()` is the view from the helm. `HELM` holds the eye positions and must match the wheelhouses in `tug()` and `pilot()` in `3d/vessels.js`. `tugNow()` picks the working tug.
-- A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Movements in the menu.
+- A tap or left click goes to the next view (next preset, or next in the auto tour). Ship details open from Ships and cargo, Ships in the menu.
 - Follow ship picks a ship on the move, or the one alongside closest to sailing.
-- Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a landmark from the menu, turns it off until Auto is pressed. A pause is not remembered between visits. Visitors whose device asks for reduced motion start with it off.
+- Dragging, scrolling or using the keyboard pauses the auto camera for a minute. Choosing a preset, or a place from the menu, turns it off until Auto is pressed. A pause is not remembered between visits. Visitors whose device asks for reduced motion start with it off.
 - `/map/` has no auto camera.
 
 ## Birds and marine life
@@ -212,6 +212,13 @@ No two moving things may overlap, in either view.
 - Check after any change to it, the beachgoers, gulls, small craft or helicopter routes: `node tools/audit/drone.js 7200 11`; `bad` must be empty. To see a flight at once, run `DRONE.launch()` in the console.
 - Published: under 120 m, 30 m from people and never over them, in sight, daylight only, not in cloud or fog, and land when a helicopter is near ([CASA](https://www.casa.gov.au/sites/default/files/2021-07/know-your-drone-flying-for-fun.pdf), [CASA](https://www.casa.gov.au/node/566)).
 - Estimated: that anyone flies here, places, tracks, heights, speeds, timing and the wind limit. Local council rules were not checked. It is drawn 1.25 times real size beside the pilot, and up to about 9 times when high and far away.
+
+## Private boats
+
+- `pleasure.js` (shared by both views) moves cruisers, motor yachts, trailer boats and sailing yachts between the river and the sea. `3d/pleasure.js` builds their bodies. The map view draws its own simple shapes.
+- Published: 8 knots at most, keep to the right of the channel, keep clear of ships ([Fremantle Ports](https://www.fremantleports.com.au/the-port/port-safety/recreational-boat-users)). Yachts lower their masts for the bridges and raise them in the harbour ([MySailing](https://www.mysailing.com.au/?p=22105)).
+- Estimated: numbers, times, tracks, waiting places, where masts are worked, sizes, colours, speeds outside the moles.
+- Check: `node tools/audit/pleasure.js`.
 
 ## Surf rescue craft and jet skis
 
