@@ -1,5 +1,5 @@
 /* The port organiser. It keeps the register of every container in the terminals and plans every move before it is made. Shared by the 3D page and the map view.
-   Register: each container has a number (made up for the model) and one place at a time: a slot on a ship, a crane's hook, the wharf, a straddle carrier, a yard truck, or a yard position.
+   Register: each container has a number (made up for the model) and one place at a time: a slot on a ship, a crane's hook, the wharf, a straddle carrier, a yard truck, a yard position, or somewhere at the rail terminal (rail.js).
    Plan: when a ship berths, each of her cranes gets a list of boxes to land, in order, each with its own yard position, and a list of boxes to load, each with its own slot aboard. Yard trucks get one box at a time, with the place it comes from and the place it goes to.
    Nothing is lifted without a job, and a place that has been promised to one box is never given to another.
    Layout and numbers are choices for the model, not the real terminals' plans. The main script does the driving (updCrane, strThink, updTruck). */
@@ -10,7 +10,7 @@ const PORT=(function(){
   const put=(b,w,o)=>{b.at={w,...o};return b;}; // the one place a box is in
   /* ---------- the yard ---------- */
   const term=b=>b.id==='CT1'||b.id==='CT2'?0:1;O.terms=['DP World','Patrick'];O.term=term;
-  O.code=p=>p.q?p.q.bl.n+'-'+two(p.q.r+1)+'-'+(p.q.b+1)+'-'+(p.t+1):two(p.c.no)+two(p.c.rn)+(82+2*p.t); // yard: block, row, bay, tier. Ship: bay, row, tier, as ships number them
+  O.code=p=>p.w!==undefined?'wagon '+(p.w+1):p.q&&p.q.rail?'R-'+two(p.q.i+1)+'-'+(p.t+1):p.q?p.q.bl.n+'-'+two(p.q.r+1)+'-'+(p.q.b+1)+'-'+(p.t+1):two(p.c.no)+two(p.c.rn)+(82+2*p.t); // yard: block, row, bay, tier. Ship: bay, row, tier, as ships number them
   O.long=p=>p.q?'block '+p.q.bl.n+', row '+(p.q.r+1)+', bay '+(p.q.b+1)+', tier '+(p.t+1):'bay '+two(p.c.no)+', row '+two(p.c.rn)+', tier '+(82+2*p.t);
   O.rowX=(bl,r)=>bl.x+(r+.5)*PITCH;O.placeY=(bl,b)=>bl.y+bl.h*(b+.5)/BAYS;
   O.yard=function(list){B=list;for(const bl of B){bl.S=[];const k=bl.b.id.slice(2),t=term(bl.b);bl.n=k+'ABCDEF'[bl.c]+(bl.r+1);bl.term=t;
@@ -28,13 +28,15 @@ const PORT=(function(){
   const free=q=>HIGH-q.st.length-q.in,ready=q=>q.st.length-q.out;
   /* the best place to put a box, or to take one from: in the right part of the yard, near x, and not beside the last one, as two carriers cannot work side by side. o: whose plan it is */
   function pick(kind,x,o,t,zone,last,far=135){let best=null,m=1e9;
-    for(const q of O.cols){if(q.bl.term!==t||q.tw||!q.ok||q.own&&q.own!==o||!clear(q))continue;if(kind==='put'?q.out||free(q)<1:q.in||ready(q)<1)continue;const d=Math.abs(q.x-x);if(d>far)continue;const z=zone[q.bl.z];if(z===undefined)continue;
+    for(const q of O.cols){if(q.bl.term!==t||q.tw||!q.ok||q.own&&q.own!==o||!clear(q))continue;if(kind==='put'?q.out||free(q)<1:q.in||ready(q)<1)continue;const d=Math.abs(q.x-x);if(d>far)continue;const z=zone[q.bl.z];if(z===undefined||kind==='take'&&o.cx!==undefined&&q.st[ready(q)-1].b2)continue; // pairs of 20 ft boxes travel by rail and truck, not by ship
+     
       const c=d+z+(last&&Math.abs(q.x-last.x)<6.4?70:0)-(q.own===o?10:0)+(q.b?0:3)+(kind==='put'?-4*q.st.length:0)+R()*6;if(c<m){m=c;best=q;}}
     if(!best&&far<400)return pick(kind,x,o,t,{E:0,I:0,S:0,...zone},last,400);return best;}
   const bookIn=(q,o)=>{q.own=o;const p={q,t:q.st.length+q.in};q.in++;return p;},bookOut=(q,o)=>{q.own=o;q.out++;const t=q.st.length-q.out;return[q.st[t],{q,t}];};
+  O.cancel=j=>{j.from.q.out--;j.to.q.in--;loose(j.from.q);loose(j.to.q);j.box.job=null;};
   const loose=q=>{if(!q.in&&!q.out)q.own=null;};
-  O.store=function(j){const{q,t}=j.to,b=j.box;if(q.st.length!==t)O.bad('store',j);q.st.push(b);q.in--;loose(q);put(b,'yard',{q,t});O.onYard&&O.onYard(q,t,b);O.moved++;};
-  O.lift=function(j,w,o){const{q,t}=j.from,b=q.st.pop();if(b!==j.box||q.st.length!==t)O.bad('lift',j);q.out--;loose(q);put(b,w,o);O.onYard&&O.onYard(q,t,null);};
+  O.store=function(j){const{q,t}=j.to,b=j.box;if(q.st.length!==t)O.bad('store',j);q.st.push(b);q.in--;loose(q);put(b,q.rail?'rail':'yard',{q,t});!q.rail&&O.onYard&&O.onYard(q,t,b);O.moved++;};
+  O.lift=function(j,w,o){const{q,t}=j.from,b=q.st.pop();if(b!==j.box||q.st.length!==t)O.bad('lift',j);q.out--;loose(q);put(b,w,o);!q.rail&&O.onYard&&O.onYard(q,t,null);};
   O.faults=[];O.bad=(k,j)=>{O.faults.push(k+' '+j.box.id);console.error('Port organiser: '+k,j.box.id);};
   /* ---------- the stow of a container ship: bays from the stern forward, rows across, tiers up from the hatch covers ---------- */
   const beam=(s,u)=>{let w=1;if(u<.2){const q=1-u/.2;w=1-.12*q*q;}if(u>.74)w*=1-Math.pow((u-.74)/.26,3.2);return s.wid/2*Math.max(w,.004);}; // half width of the deck: the same curve as hull() in 3d/vessels.js
@@ -55,28 +57,39 @@ const PORT=(function(){
       last=null;for(let n=Math.min(each(nl),cols.reduce((a,c)=>a+6-h.get(c),0));n>0;n--){const c=cols.slice().sort((p,q)=>h.get(p)-h.get(q)||near(q)-near(p))[0],u=h.get(c),q=pick('take',k.bay,k,t,{E:0,S:45},last);if(u>5||!q)break;h.set(c,u+1);last=q;const[b,from]=bookOut(q,k);const j={k:'L',box:b,from,to:{c,t:u},crane:k,n:k.lod.length};b.job=j;k.lod.push(j);}
       s.plan.nd+=k.dis.length;s.plan.nl+=k.lod.length;});};
   O.done=s=>!!s.plan&&s.plan.off===s.plan.nd&&s.plan.on===s.plan.nl;
+  /* ---------- yard trucks to and from the rail terminal (rail.js): landed imports go to the next train, and what the train brought goes to the export stacks ---------- */
+  function railHaul(k,loops,here){const W=RAIL.wants(),j={k:'T',truck:k},S=(l)=>loops.slice().sort((p,q)=>Math.abs(p.down-l)-Math.abs(q.down-l));
+    const kinds=here?['in']:W.out>=W.in?['out','in']:['in','out'];
+    for(const d of kinds){if(here?W.in<-3:W[d]<1)continue;const c=d==='out'?RAIL.room():RAIL.ready(here);if(!c)continue;
+      const L=S(R()<.3?100+R()*1080:d==='out'?700+R()*480:390+R()*400);for(const l of L){if(trucks.some(v=>v!==k&&v.job&&(v.job.a===l&&!v.loaded||v.job.b===l))&&R()<.8)continue;
+        if(d==='out'){const p=pick('take',l.down,j,l.term,{I:0,S:25},null,75);if(!p||p.bl.z==='E')continue;[j.box,j.from]=bookOut(p,j);j.to=bookIn(c,j);j.a=l;j.b=RAIL.loop;}
+        else{const two=!!c.st[c.st.length-1].b2,q=pick('put',l.down,j,l.term,two?{S:0}:{E:0,S:30},null,75);if(!q||two&&q.bl.z!=='S'||q.bl.z==='I')continue;[j.box,j.from]=bookOut(c,j);j.to=bookIn(q,j);j.a=RAIL.loop;j.b=l;}
+        j.box.job=j;return j;}}
+    return null;}
+  O.railHaul=railHaul;
   /* ---------- yard trucks: long moves inside one terminal. Boxes from the import stacks go to storage, and boxes from storage go to the export stacks, whichever is more urgent ---------- */
   const level=(t,z)=>{let n=0,c=0;for(const q of O.cols)if(q.bl.term===t&&q.bl.z===z&&q.ok&&!q.tw){n+=q.st.length+q.in-q.out;c+=HIGH;}return c?n/c:.5;};O.level=level;
   O.haul=function(k,loops){ // loops: the pairs of aisles a truck may use
+    {const j=railHaul(k,loops);if(j)return j;}
     const opt=[];for(const t of[0,1]){opt.push([level(t,'I')-.42,t,'I','S'],[.74-level(t,'E'),t,'S','E']);}opt.forEach(o=>o[0]+=R()*.12);opt.sort((a,b)=>b[0]-a[0]);
     for(const[,t,za,zb]of opt){const A=loops.filter(a=>a.term===t);if(A.length<2)continue;const j={k:'T',truck:k};
       for(let n=0;n<20;n++){const a=A[Math.floor(R()*A.length)],b=A[Math.floor(R()*A.length)];if(a===b||n<12&&[a,b].some(l=>trucks.some(v=>v!==k&&v.job&&(v.job.a===l&&!v.loaded||v.job.b===l))))continue;
-        const p=pick('take',a.down,j,t,{[za]:0},null,75),q=pick('put',b.down,j,t,{[zb]:0},null,75);if(!p||!q||Math.abs(p.x-q.x)<90||p.bl.z!==za||q.bl.z!==zb)continue;[j.box,j.from]=bookOut(p,j);j.to=bookIn(q,j);j.a=a;j.b=b;j.box.job=j;return j;}}
+        const p=pick('take',a.down,j,t,{[za]:0},null,75),q=pick('put',b.down,j,t,{[zb]:0},null,75);if(!p||!q||Math.abs(p.x-q.x)<90||p.bl.z!==za||q.bl.z!==zb||zb==='E'&&p.st[ready(p)-1].b2)continue;[j.box,j.from]=bookOut(p,j);j.to=bookIn(q,j);j.a=a;j.b=b;j.box.job=j;return j;}}
     return null;};
   /* ---------- check: every box in one place, every place with the box it says ---------- */
   O.audit=function(){const seen=new Map(),bad=[],add=(b,w)=>{if(!b)return;if(seen.has(b))bad.push(b.id+' in '+seen.get(b)+' and '+w);seen.set(b,w);if(b.at.w!==w)bad.push(b.id+' says '+b.at.w+' but is in '+w);};
     for(const q of O.cols){q.st.forEach((b,t)=>{add(b,'yard');if(b.at.q!==q||b.at.t!==t)bad.push(b.id+' misplaced');});if(q.in&&q.out||q.st.length+q.in>TIERS||q.out>q.st.length)bad.push('column '+q.bl.n+q.r);}
     for(const s of ships)if(s.stow)for(const v of s.stow.bays)for(const c of v.cols){if(c.st.length>6)bad.push('ship stack');c.st.forEach((b,t)=>{add(b,'ship');if(b.at.c!==c||b.at.t!==t)bad.push(b.id+' misplaced aboard');});}
-    for(const c of cranes){add(c.box,'crane');add(c.pad,'wharf');}for(const m of movers)add(m.box,'carrier');for(const t of trucks)add(t.bx,'truck');
+    for(const c of cranes){add(c.box,'crane');add(c.pad,'wharf');}for(const m of movers)add(m.box,'carrier');for(const t of trucks)add(t.bx,'truck');RAIL.audit(add,bad);
     return{boxes:seen.size,bad:bad.concat(O.faults)};};
   /* ---------- the board in the menu ---------- */
-  const esc=t=>String(t).replace(/[<>&]/g,''),place=p=>p.q?'yard '+O.code(p):'ship '+O.code(p);
+  const esc=t=>String(t).replace(/[<>&]/g,''),place=p=>p.w!==undefined?O.code(p):p.q?(p.q.rail?'rail ':'yard ')+O.code(p):'ship '+O.code(p);
   O.jobs=function(){const L=[];for(const c of cranes){if(c.box&&c.box.job)L.push([c.box.job,'crane '+c.n]);if(c.pad&&c.pad.job)L.push([c.pad.job,'on the wharf, crane '+c.n]);}
-    for(const m of movers)if(m.job)L.push([m.job,(m.box?'':'to be fetched by ')+'carrier '+m.n]);for(const t of trucks)if(t.job&&t.bx)L.push([t.job,'yard truck '+t.n]);return L;};
+    for(const m of movers)if(m.job)L.push([m.job,(m.box?'':'to be fetched by ')+'carrier '+m.n]);for(const s of RAIL.S)if(s.job&&s.u)L.push([s.job,'reach stacker '+(s.n+1)]);for(const t of trucks)if(t.job&&t.bx)L.push([t.job,'yard truck '+t.n]);return L;};
   O.board=function(){const w=berths.filter(b=>!b.sched).map(b=>{const s=b.ship,p=s&&s.d.kind==='cont'&&s.plan;return'<div class="row"><span>'+esc(b.name.replace(/^North Quay, | berth$/g,'').replace('Victoria Quay, ',''))+'</span><b>'+(s?esc(s.d.name):'Free')+'</b></div>'+(s?'<div class="src">'+(p&&s.state==='work'?'Landed '+p.off+' of '+p.nd+', loaded '+p.on+' of '+p.nl:esc(shipStatus(s)))+'</div>':'');}).join('');
     const y=O.terms.map((n,t)=>'<div class="row"><span>'+n+' yard</span><b>'+O.cols.reduce((a,q)=>a+(q.bl.term===t?q.st.length*(q.tw?2:1):0),0).toLocaleString()+' boxes</b></div>').join('');
-    const v=typeof frNow!=='undefined'&&frNow?frNow.cars.reduce((a,c)=>a+(c.box?c.box.length:0),0)+frNow.ground.reduce((a,g)=>a+g.box.length,0):0,at=frNow&&frNow.phase==='terminal';
+    const v=RAIL.stats(),at=frNow&&frNow.phase==='terminal';
     const m=O.jobs().slice(0,8).map(([j,who])=>'<div class="mv"><b>'+j.box.id+'</b> '+who+'<br><small>'+place(j.from)+' &rarr; '+place(j.to)+'</small></div>').join('');
-    return w+y+'<div class="row"><span>Rail terminal</span><b>'+(at?v+' boxes':'No train in')+'</b></div><h3>Moving now</h3>'+(m||'<div class="src">Nothing on the move</div>');};
-  return Object.assign(O,{ROWS,BAYS,TIERS,PITCH,TH,BH,pick,box});
+    return w+y+'<div class="row"><span>Rail terminal</span><b>'+(at?v.aboard+' on the train':'No train in')+'</b></div><div class="src">Beside the track: '+v.landed+' off the train, '+v.ready+' ready for '+(at?'loading':'the next')+'</div><h3>Moving now</h3>'+(m||'<div class="src">Nothing on the move</div>');};
+  return Object.assign(O,{bookIn,bookOut,ROWS,BAYS,TIERS,PITCH,TH,BH,pick,box});
 })();

@@ -2,7 +2,7 @@
    Everything depends only on the Perth time shown, so the train follows the time slider.
    Published: the route (OpenStreetMap); five return services a day, three to Forrestfield and two to Kenwick (Intermodal Group); first train out about 05:10, last one in about 00:50 (Fremantle Shipping News, 2022);
    no freight on the passenger line on weekdays 06:15-09:30 and 15:15-18:30 (Main Roads WA); up to 100 TEU behind one locomotive (Fremantle Ports); 50 wagons (Watco); G class locomotive 19.82 m long.
-   Estimated: every other time, four services at weekends, speeds, gradients, what is on each wagon, and how the terminal works a train. */
+   Estimated: every other time, four services at weekends, speeds, gradients, and how the terminal works a train. */
 const FREIGHT=(function(){
   const T=TRAINS,STEP=2,rail=n=>{const f=GEO.rail[Math.abs(n)][1],q=[];for(let i=0;i<f.length;i+=2)q.push([f[i],f[i+1]]);return n<0?q.reverse():q;};
   const clamp=(v,a,b)=>v<a?a:v>b?b:v,ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t);},mix=(a,b,t)=>a+(b-a)*t;
@@ -50,38 +50,19 @@ const FREIGHT=(function(){
   // the visit in progress or on its way in or out, if any
   const visit=ms=>{const t=tod(ms);return day(dayOf(ms)).find(v=>t>v.A-IN.total&&t<v.D+OUT.total)||null;};
 
-  /* ---------- what is on each wagon: one 40 ft box, two 20 ft boxes or nothing. The same for everyone watching ---------- */
-  const loads=new Map(),load=(id,out)=>{const k=id*2+(out?1:0);let L=loads.get(k);if(L)return L;let s=(k*7919)|0;const rn=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-    const col=()=>{let r=rn()*LIVW,i=0;while(i<LIV.length-1&&(r-=LIV[i].w)>0)i++;return LIV[i].c;};L=[];for(let i=0;i<N;i++){const r=rn();L.push(r<.06?null:r<.7?[[0,12.19,col()]]:[[-3.07,6.06,col()],[3.07,6.06,col()]]);}if(loads.size>12)loads.clear();loads.set(k,L);return L;};
-
-  /* ---------- the terminal: the locomotive runs round its train on the loop, and two reach stackers empty and refill the wagons over a row of boxes beside the track ---------- */
+  /* ---------- the terminal: the locomotive runs round its train on the loop. What is on the wagons, and the reach stackers that work them, are in rail.js ---------- */
   const LOOP=path(smooth([[380,-439.6],[441,-439],[493,-440],[1238,-436],[1259,-437],[1302,-442],[1330,-441.8]],2)),lx=x=>T.near(LOOP,x,at(LOOP,x-380)[1]);
   const pW=pose(W0+LL/2),pE=pose(E0-LL/2),RUN=(()=>{const a=pW.x,b=pE.x,h=lx(418),e=lx(1284);return[{t0:180,d:26,f:u=>pose(near(mix(a,418,ease(u)),-438))},{t0:226,d:175,f:u=>pose(mix(h,e,ease(u)),LOOP)},{t0:421,d:62,f:u=>pose(near(mix(1284,b,ease(u)),-437))}];})();
   const locoAt=q=>{let p=pW;for(const r of RUN){if(q<r.t0)break;p=r.f(clamp((q-r.t0)/r.d,0,1));}return p;};
-  const laneY=x=>-424+(x-374)*3/780,SL=[];for(let i=0;i<N;i++){const w=pose(W0-(i+.5)*PW);SL.push({x:w.x,wy:w.y,wa:w.a,gy:laneY(w.x)-3.9,sy:laneY(w.x)+2.2});}
-  const WH=1.02,LIFT=4.6; // wagon deck above the rail, and how high a box is carried
-  function stackers(v,t){const r=[];for(let j=0;j<2;j++){const base=j*25,first=SL[base],o={x:first.x,y:first.sy,a:-Math.PI/2,reach:7.2,h:LIFT,box:null,busy:false};r.push(o);if(!v)continue;
-    const home=(q)=>{const u=clamp(q/150,0,1),a=SL[base+24],b=first,m=ease((u-.08)/.84);o.x=mix(a.x,b.x,m);o.y=mix(a.sy,b.sy,m);const turn=u<.08?u/.08:u>.92?(1-u)/.08:1;o.a=-Math.PI/2+ease(turn)*(b.x>a.x?1:-1)*Math.PI/2;o.busy=u>0&&u<1;};
-    const pass=t<v.p1?0:t<v.p1+v.len?1:t<v.p2?2:t<v.p2+v.len?3:4;if(pass===0)continue;if(pass===2){home(t-v.p1-v.len);continue;}if(pass===4){home(t-v.p2-v.len);continue;}
-    const u=(t-(pass===1?v.p1:v.p2))/v.CY,k=Math.min(24,Math.floor(u)),f=u-k,i=base+k,s=SL[i],q=SL[Math.max(base,i-1)],box=load(v.id,pass===3)[i];o.busy=true;
-    const m=ease((f-.08)/.14);o.x=mix(q.x,s.x,m);o.y=mix(q.sy,s.sy,m);if(k&&f<.3)o.a=-Math.PI/2+(f<.08?ease(f/.08):f<.22?1:1-ease((f-.22)/.08))*(s.x>q.x?1:-1)*Math.PI/2;
-    if(!box||f<.3)continue;const W=[s.sy-s.wy,WH+.3],G=[s.sy-s.gy,.12],[from,to]=pass===1?[W,G]:[G,W];
-    const seg=(a,b)=>ease((f-a)/(b-a));
-    if(f<.4){o.reach=mix(7.2,from[0],seg(.3,.4));}else if(f<.55){o.reach=from[0];o.h=f<.47?mix(LIFT,from[1],seg(.4,.47)):mix(from[1],LIFT,seg(.47,.55));}else if(f<.7){o.reach=mix(from[0],to[0],seg(.55,.7));}
-    else if(f<.88){o.reach=to[0];o.h=f<.79?mix(LIFT,to[1],seg(.7,.79)):mix(to[1],LIFT,seg(.79,.88));}else o.reach=mix(to[0],7.2,seg(.88,1));
-    if(f>=.47&&f<.79)o.box=box;}return r;}
-  // has slot i been dealt with yet in a pass? 0 not yet, 1 in the air, 2 done; and how many turns ago
-  const done=(p,v,i,t)=>{const u=(t-p)/v.CY-(i%25);return u<.47?0:u<.79?1:2;};
-  function ground(v,t){const r=[];if(!v||t<v.A||t>v.D)return r;for(let i=0;i<N;i++){const s=SL[i],a=done(v.p1,v,i,t),b=done(v.p2,v,i,t),ago=(t-v.p1)/v.CY-(i%25);let L=null;if(b===0){if(a===2&&ago<7)L=load(v.id,false)[i];else if(a===2&&ago>10)L=load(v.id,true)[i];}if(L)r.push({x:s.x,y:s.gy,a:0,box:L});}return r;}
-
+  const laneY=x=>-424+(x-374)*3/780,SL=[];for(let i=0;i<N;i++){const w=pose(W0-(i+.5)*PW);SL.push({x:w.x,wy:w.y,wa:w.a,gy:laneY(w.x)-3.9,sy:laneY(w.x)+1.9});}
   /* ---------- the train at a given moment. cars[0] is the locomotive; lo and hi are the ends of the train along the line ---------- */
-  function state(ms){const t=tod(ms),v=visit(ms),o={v,t,cars:[],dir:0,moving:false,speed:0,stackers:stackers(v,t),ground:ground(v,t),phase:'away'};
+  function state(ms){const t=tod(ms),v=visit(ms),o={v,t,cars:[],dir:0,moving:false,speed:0,stackers:[],ground:[],phase:'away'};
     if(!v)return o;let w1;
     const put=(k,p,i,box)=>{if(p.s<1||p.s>R.len-1)return;p.k=k;p.i=i;p.box=box;o.cars.push(p);};
     if(t<v.A){const q=t-v.A+IN.total,h=IN.at(q);o.dir=1;o.moving=true;o.speed=IN.at(q+.5)-IN.at(q-.5);o.phase='in';o.hi=h;o.lo=h-LEN;w1=h-LL;put('loco',pose(h-LL/2,R,7),0,null);}
     else if(t>v.D){const q=t-v.D,h=OUT.at(q);o.dir=-1;o.moving=true;o.speed=OUT.at(q-.5)-OUT.at(q+.5);o.phase='out';o.lo=h;o.hi=h+LEN;w1=o.hi;put('loco',pose(h+LL/2,R,7),0,null);}
     else{o.phase='terminal';w1=W0;o.lo=E0;o.hi=W0;const q=t-v.A,p=locoAt(q);o.shunt=RUN.some(r=>q>r.t0&&q<r.t0+r.d);o.locoEast=q>RUN[1].t0+100;p.s=W0;put('loco',p,0,null);}
-    for(let i=0;i<N;i++){let L=null;if(o.phase==='in')L=load(v.id,false)[i];else if(o.phase==='out')L=load(v.id,true)[i];else if(done(v.p1,v,i,t)===0)L=load(v.id,false)[i];else if(done(v.p2,v,i,t)===2)L=load(v.id,true)[i];put('wagon',pose(w1-(i+.5)*PW),i,L);}
+    for(let i=0;i<N;i++)put('wagon',pose(w1-(i+.5)*PW),i,null);
     return o;}
 
   /* ---------- level crossings: every road in the model that meets the line on the level ---------- */
@@ -97,6 +78,6 @@ const FREIGHT=(function(){
   const hm=s=>T.hm(Math.floor(((s/60)%1440+1440)%1440));
   // upcoming arrivals and departures: [seconds from now, 'arr' or 'dep', visit]
   function next(ms,n=3){const o={arr:[],dep:[]},d0=dayOf(ms),t=tod(ms);for(let k=0;k<2;k++)for(const v of day(d0+k)){if(v.A+k*86400>t&&o.arr.length<n)o.arr.push({t:hm(v.A),in:v.A+k*86400-t,v});if(v.D+k*86400>t&&o.dep.length<n)o.dep.push({t:hm(v.D),in:v.D+k*86400-t,v});}return o;}
-  return{R,at:s=>at(R,s),near,pose,dist,ramps,state,day,visit,next,crossings,fouls,XG,nearXing,hm,tod,IN,OUT,N,PW,LL,LEN,W0,E0,sA,sB,sX,sT,SL,len:R.len,TT,fitsIn,fitsOut};
+  return{R,dayOf,at:s=>at(R,s),near,pose,dist,ramps,state,day,visit,next,crossings,fouls,XG,nearXing,hm,tod,IN,OUT,N,PW,LL,LEN,W0,E0,sA,sB,sX,sT,SL,len:R.len,TT,fitsIn,fitsOut};
 })();
 if(typeof module!=='undefined')module.exports=FREIGHT;

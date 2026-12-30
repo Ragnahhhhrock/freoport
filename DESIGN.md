@@ -58,7 +58,7 @@ Home page only; both hide during a Freo Hunt. Styles are in `MGM` in `tools/3d/b
 - New items go inside an existing section, with a label of one to three words. Notes are one short line. Longer explanations, estimates and data credits go in About, Sources and credits; the credits there are licence terms, so keep them.
 
 ### View menus
-`#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle), always on show, phones included. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS` and `TOWN` in `3d/director.js`; do not add loose view buttons to the row.
+`#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle, North Fremantle, Memorials), always on show, phones included. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS`, `TOWN`, `NORTH` and `MEMORIALS` in `3d/director.js`; do not add loose view buttons to the row.
 
 `#camPlay`, the camera player, is a fixed width (full width on phones) and must never resize or move when the view changes. Captions take the space left over: one line on desktop, up to two on phones. Nothing in `#camRow` may change width when selected, so mark the active button without changing its font weight, and the sighting button sits above the player, out of the flow.
 

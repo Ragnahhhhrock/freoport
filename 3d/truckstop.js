@@ -119,6 +119,7 @@ export function makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene}){
 const WAIT=[[0,.05],[4,.08],[6,.2],[8,.27],[11,.3],[14,.27],[17,.16],[20,.1],[24,.05]],SHOP=[[0,.05],[4.5,.12],[6.5,.7],[9,.75],[12,.95],[14,.7],[17,.45],[19,.2],[24,.05]];
 const curve=(C,h)=>{for(let i=1;i<C.length;i++)if(h<=C[i][0]){const[a,p]=C[i-1],[b,q]=C[i];return p+(q-p)*(h-a)/(b-a);}return C[0][1];};
 export const inTruckArea=(x,z)=>x>484&&x<706&&z>-905&&z<-680;
+import {bayScale} from './cars.js?v=1';
 export function makeTruckPark({THREE,K,GY,scene,vehicles,small}){
   const R=rng(7719),pick=a=>a[Math.floor(R()*a.length)],O=new THREE.Object3D(),col=new THREE.Color();
   const CAB=['#f2f3f1','#f2f3f1','#f2f3f1','#c9352c','#2b5b99','#e0a82e','#30383d','#3c7a55'],FR=['#2d3338','#8b2c22','#28497a','#b5bbbe','#a8542c'],items=[]; // items: {k mesh, x,y,a,c, set, r}
@@ -131,7 +132,7 @@ export function makeTruckPark({THREE,K,GY,scene,vehicles,small}){
   // two trucks filling up, cars at the pumps, cars in the café bays
   truck({x:643.2,y:-727.6,a:-Math.PI/2},'shop',.16,false);truck({x:654.05,y:-718.6,a:Math.PI/2},'shop',.42,false);
   const cars=[[665.4,-724,1],[671.3,-724.6,1]],zs=[[-708.2,1],[-714.6,-1],[-729.4,1],[-735,-1]];for(const[z,f]of zs)for(let i=0;i<7;i++)cars.push([681+(i+.5)*2.7,z,f]);
-  cars.forEach(([x,z,f],i)=>items.push({k:pick(['sedan','hatch','suv','suv','uteR','uteT','van']),x,y:z+(R()-.5)*.3,a:f*Math.PI/2+(R()-.5)*.05,c:pick(['#e9ebea','#e9ebea','#f3f4f2','#c9cdcf','#8f979b','#3a4046','#23282c','#8c2f2b','#2d5379']),set:'shop',r:i<2?.1+i*.2:.05+R()*.95,s:.9}));
+  cars.forEach(([x,z,f],i)=>{const u=R(),k=u<.86?carType(u/.86):'van';items.push({k,x,y:z+(R()-.5)*.3,a:f*Math.PI/2+(R()-.5)*.05,c:carPaint(k,R()),set:'shop',r:i<2?.1+i*.2:.05+R()*.95,s:bayScale(k)});});
   const groups=[],add=(m,L,name)=>{m.count=0;m.castShadow=!small;m.receiveShadow=true;m.frustumCulled=false;m.name='Truck stop '+name;scene.add(m);groups.push({m,r:L.map(q=>q.r),set:L[0].set});};
   const by={};items.forEach(q=>(by[q.set+q.k]=by[q.set+q.k]||[]).push(q));
   for(const k in by){const L=by[k].sort((a,b)=>a.r-b.r),m=new THREE.InstancedMesh(vehicles[L[0].k],K.paint,L.length);L.forEach((q,i)=>{O.position.set(q.x,GY+.22,q.y);O.rotation.set(0,-q.a,0);O.scale.setScalar(q.s||1);O.updateMatrix();m.setMatrixAt(i,O.matrix);m.setColorAt(i,col.set(q.c));});add(m,L,L[0].k);}

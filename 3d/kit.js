@@ -16,7 +16,7 @@ export function makeKit(THREE,merge,GY,scene){
     .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal.xz=steerBy(objectNormal.xz);').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.xz=piv.xy+steerBy(transformed.xz-piv.xy);');};
   const steerable=m=>{m.onBeforeCompile=s=>steerVS(s);return m;},vcS=steerable(M('#ffffff',{vertexColors:true,roughness:.62}));
   // road vehicles: the colour of each vehicle goes on its white panels only, so glass, wheels, lights and chrome keep their own
-  const paint=M('#ffffff',{vertexColors:true,roughness:.5});paint.onBeforeCompile=s=>{steerVS(s);s.vertexShader=s.vertexShader.replace('#include <color_vertex>','vColor.xyz=color.xyz;\n#ifdef USE_INSTANCING_COLOR\nvColor.xyz*=mix(vec3(1.),instanceColor.xyz,step(.985,min(color.r,min(color.g,color.b))));\n#endif');};
+  const paint=M('#ffffff',{vertexColors:true,roughness:.5,shadowSide:THREE.FrontSide}); /* the shadow bias is over a metre deep here, so roofs must cast, not floors */paint.onBeforeCompile=s=>{steerVS(s);s.vertexShader=s.vertexShader.replace('#include <color_vertex>','vColor.xyz=color.xyz;\n#ifdef USE_INSTANCING_COLOR\nvColor.xyz*=mix(vec3(1.),instanceColor.xyz,step(.985,min(color.r,min(color.g,color.b))));\n#endif');};
   portLit(vc);portLit(vcS);portLit(paint);
   const lampMat=(c,i)=>{const m=M(c,{emissive:c,emissiveIntensity:0});glow.push([m,i]);return m;};
   const glass=M('#2b3b48',{roughness:.12,metalness:.35,emissive:'#ffd08a',emissiveIntensity:0});glow.push([glass,1.3]);
@@ -79,5 +79,7 @@ export function makeKit(THREE,merge,GY,scene){
     return new THREE.Mesh(new THREE.PlaneGeometry(w,h),sm);};
   // planting asked for by other files, drawn by trees.js: kind, x, z, crown radius, height, ground height (left out: the ground there)
   const planted=[],plant=(...a)=>{planted.push(a);};
-  return{portU,portLit,planted,plant,M,tex,Kit,inst,flat,glow,vc,paint,vcS,steerable,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,boxOf,cargo,sign,tint,strip,merge};
+  // cars other files want parked for good, drawn in r3d.js: type (cars.js), x, z, turn about y, paint
+  const parked=[],park=(k,x,z,a,c)=>{parked.push({k,x,z,a,c});};
+  return{parked,park,portU,portLit,planted,plant,M,tex,Kit,inst,flat,glow,vc,paint,vcS,steerable,rnd,pick,lampMat,glass,shapeOf,boxes,boxStyle,boxOf,cargo,sign,tint,strip,merge};
 }

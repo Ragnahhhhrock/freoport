@@ -11,9 +11,8 @@ export function makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offs
   const pine=(b,x,z,h)=>{const p=at(b,x,0,z);K.plant('norfolk',p.x,p.z,h*.2,h,p.y);};
   const brolly=(b,x,z,c,r=1.5)=>b.cyl(x,0,z,.04,2.4,'#d8d5cb',.04,5).cyl(x,2.1,z,r,.5,c,.05,8);
   const table=(b,x,z,c='#a9783f')=>b.box(x,.72,z,1.6,.07,.8,c).box(x,.42,z+.72,1.6,.06,.28,c).box(x,.42,z-.72,1.6,.06,.28,c).box(x,0,z,.12,.72,1.4,'#5b5f61');
-  const CAR=['#e9ebea','#e9ebea','#c9cdcf','#8f979b','#3a4046','#23282c','#8c2f2b','#2d5379','#6d7f86','#b9a98a'];
   /* cars the traffic model already parks in these lots */const PARKED=[[2174,-827],[2200,-797],[2239,-812]],free=(w,x,z)=>{const p=at(w,x,0,z);return[[-1.1,-2.3],[1.1,-2.3],[-1.1,2.3],[1.1,2.3],[0,0]].every(o=>clear(w,x+o[0],z+o[1],.1))&&PARKED.every(q=>Math.hypot(q[0]-p.x,q[1]-p.z)>5.6);};
-  const car=(b,x,z,ry)=>{const c=b.sub(x,.12,z,ry),k=pick(CAR);c.box(0,.28,0,1.78,.6,4.3,k).box(0,.86,-.2,1.6,.6,2.5,'#28323a').box(0,1.4,-.2,1.45,.07,2,k);for(const s of[-1,1])for(const e of[-1.3,1.3])c.box(s*.8,0,e,.24,.6,.6,'#1b1d1f');};
+  const car=(b,x,z,ry)=>{const p=at(b,x,0,z),q=at(b,x+Math.sin(ry),0,z+Math.cos(ry)),u=rnd(),k=carType(u);K.park(k,p.x,p.z,-Math.atan2(q.z-p.z,q.x-p.x),carPaint(k,u*37%1));};
   /* dune fence: pine posts and two wires along a line of points, with gaps where it would meet a road */
   const fence=(b,pts)=>{for(let i=0;i<pts.length-1;i++){const[p,q]=[pts[i],pts[i+1]],L=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.max(1,Math.round(L/2.6));let l=null;for(let k=0;k<=n;k++){const x=p[0]+(q[0]-p[0])*k/n,z=p[1]+(q[1]-p[1])*k/n;if(!clear(b,x,z,.4)||(x>2262&&x<2312&&z>-873&&z<-840)){l=null;continue;}b.cyl(x,0,z,.06,1.1,'#8d7a5c',.05,5);if(l)for(const y of[.5,1])b.beam([l[0],y,l[1]],[x,y,z],.03,'#a9a59a');l=[x,z];}}};
 
