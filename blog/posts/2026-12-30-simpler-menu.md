@@ -1,7 +1,7 @@
 ---
 title: The menu is now five short lines
 date: 2026-12-30
-time: 09:39
+time: 09:42
 type: update
 category: Interface
 summary: The menu had grown to more than a thousand words. It now opens to five sections, with everything else tucked inside.

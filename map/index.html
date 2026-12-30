@@ -316,6 +316,7 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
 <script src="/people.js?v=4"></script>
 <script src="/riders.js?v=4"></script>
 <script src="/cyclists.js?v=2"></script>
+<script src="/roadmarks.js?v=1"></script>
 <script src="/beach.js?v=2"></script>
 <script src="/drone.js?v=1"></script>
 <script src="/transport.js?v=4"></script>
@@ -1385,9 +1386,10 @@ function drawStirlingBridge(){
     for(let i=0;i<n;i++){const u=i*L/n,w=L/n+.15,m=u+w/2;
       box(x0+u,y0-W/2,w,W/2-.25,top(m),'#4d5053','#aeaba2',false,sof(m));
       box(x0+u,y0+.25,w,W/2-.25,top(m),'#4d5053','#aeaba2',false,sof(m));}
+    for(let i=0;i<n;i++){const u=i*L/n,w=L/n+.2;poly([[x0+u,y0-W/2+.3],[x0+u+w,y0-W/2+.3],[x0+u+w,y0+W/2-.3],[x0+u,y0+W/2-.3]],top(u+w/2)+.06,shade('#34373a',env.kT));} // one even road surface over the sections
     const ts=top(L/2);
     poly([[x0,y0-W/2+.5],[x0+L,y0-W/2+.5],[x0+L,y0-W/2+2.1],[x0,y0-W/2+2.1]].map(p=>[p[0],p[1]]),ts-.2,shade('#b8b4a6',env.kT));
-    line3(x0,y0,top(0)+.08,x0+L,y0,top(L)+.08,.5,shade('#e8e8e0',env.kT*.8));
+    deckMarks(STIR,x0,y0);
     [-1,1].forEach(s=>line3(x0,y0+s*(W/2-.2),top(0)+.9,x0+L,y0+s*(W/2-.2),top(L)+.9,.7,'#d7d4cb'));
     LIGHTS.forEach(l=>{if(l[2]!=='bridge')return;const u=((l[0]-S[0])*(N[0]-S[0])+(l[1]-S[1])*(N[1]-S[1]))/L,v=y0-(W/2-.6),z=top(u)+13;line3(x0+u,v,top(u),x0+u,v,z,.6,'#7c848a');line3(x0+u,v,z,x0+u,v+2,z+.3,.5,'#7c848a');lamp(x0+u,v+2,z,34,'warm',.8);}); // lights along the seaward side only (lights.js)
   });
@@ -1413,8 +1415,8 @@ function drawTrafficBridge(){
       poly([[x0+u,y0+W/2-4.7],[x0+u+w,y0+W/2-4.7],[x0+u+w,y0+W/2-.7],[x0+u,y0+W/2-.7]],z,shade('#c9c3b5',env.kT));
       poly([[x0+u,y0-W/2+5],[x0+u+w,y0-W/2+5],[x0+u+w,y0+W/2-5],[x0+u,y0+W/2-5]],z,shade('#34373a',env.kT));}
     const bp=[U0,0,piers[0],piers[1],L,U1];
+    deckMarks(WALY,x0,y0);
     for(let k=0;k<bp.length-1;k++){const a=bp[k],c=bp[k+1];
-      line3(x0+a,y0,top(a)+.1,x0+c,y0,top(c)+.1,.5,shade('#d8d38a',env.kT*.8));
       [-1,1].forEach(s=>line3(x0+a,y0+s*(W/2-.3),top(a)+1.2,x0+c,y0+s*(W/2-.3),top(c)+1.2,.9,'#e4e2da'));}
     [-1,1].forEach(s=>{for(let u=12;u<L-6;u+=24){lamp(x0+u,y0+s*(W/2-.5),top(u)+8,32,'warm',.7);line3(x0+u,y0+s*(W/2-.5),top(u),x0+u,y0+s*(W/2-.5),top(u)+8,.5,'#7c848a');}});
     piers.forEach(u=>{
@@ -1566,7 +1568,7 @@ function drawGroundStatic(t){
   for(let c=1;c<=5;c++){ctx.lineCap='butt';strokeL(LAYERS.road,'#2d3034',rw[c],o=>o.c===c&&!o.nw);}strokeL(LAYERS.road,'#2d3034',7,o=>o.nw);
   strokeL(RAILG,'#585148',6.5);
   if(cam.z>.55){ctx.lineCap='butt';strokeL(RAILG,'#b9b4a8',3.4,null,0);ctx.lineWidth=Math.max(.5,1.4*cam.z);strokeL(RAILG,'#585148',2.2);}
-  if(cam.z>1){const kc=shade('#d8d38a',env.kG);ctx.setLineDash([8*cam.z,10*cam.z]);strokeL(LAYERS.road,kc,.5,o=>o.c>=3&&!o.nw,1);ctx.setLineDash([]);drawCycleLanes();drawZebras();}
+  if(cam.z>1){drawRoadMarks();drawCycleLanes();drawZebras();}
   // paved setback round every building: a clear gap between structures and roads, rail and land-use edges
   // moles, groynes, piers
   LAYERS.mole.forEach(o=>{if(!inV(o,VIS))return;
@@ -2477,7 +2479,7 @@ function lanePt(e,u,li){const p=RT.nodes[e.a],o=e.lanes[li%e.lanes.length],q=[p[
 (function(){
   const nb=RT.nodes.map(()=>new Set());RT.E.forEach(e=>{nb[e.a].add(e.to);nb[e.to].add(e.a);});RT.fork=nb.map(s=>s.size>2);
   const id=new Int32Array(RT.nodes.length*0+RT.E.length).map((_,i)=>i),find=i=>{while(id[i]!==i)i=id[i]=id[id[i]];return i;};
-  const out=RT.nodes.map(()=>[]);RT.E.forEach((e,i)=>{e.n=i;e.lane=e.w!==undefined&&LAYERS.road[e.w].nw?0:clamp(RWID[e.c]*.25,1.6,4.2);e.lanes=e.one&&e.c>=4?[e.lane+.4,e.lane-3.4]:[e.lane];
+  const out=RT.nodes.map(()=>[]);RT.E.forEach((e,i)=>{e.n=i;e.lane=e.w!==undefined&&LAYERS.road[e.w].nw?0:clamp(RWID[e.c]*.25,1.6,4.2);e.lanes=e.one&&e.c>=4||e.w===undefined&&e.c===4?[e.lane+.4,e.lane-3.4]:[e.lane]; // the Walyalup Bridge, the only class 4 stretch without a road of its own (e.w), has two lanes each way
     for(const b of BRG)if(Math.abs(e.dx*b.ex+e.dy*b.ey)>.75)for(let u=0;u<=e.len&&!e.br;u+=Math.max(2,e.len/40)){const p=lanePt(e,u,0),dx=p[0]-b.g.S[0],dy=p[1]-b.g.S[1],w=dx*b.ex+dy*b.ey,s=Math.abs(-dx*b.ey+dy*b.ex);if(w>=b.u0&&w<=b.u1&&(s<=b.hw||(s<=b.hw+11&&onWater(p[0],p[1]))))e.br=b;}
     out[e.a].push(e);});
   RT.E.forEach(e=>out[e.to].forEach(f=>{if(f.to===e.a||!RT.fork[e.to])id[find(f.n)]=find(e.n);}));
@@ -2687,6 +2689,11 @@ function addRoadTraffic(add){RTV.forEach(v=>{if(v.px===undefined||!rtVis(v))retu
   if(dk)add(3,depth(dk.b.cx,dk.b.cy)+.5,()=>drawRoadVeh(v));else add(lay(v.px,v.py),depth(v.px,v.py),()=>drawRoadVeh(v));});}
 /* ================= cycling lanes and the people in them (cyclists.js) ================= */
 const CYC=makeCyclists();
+/* ================= lane markings (roadmarks.js) ================= */
+const MARKS=makeRoadMarks();
+function drawRoadMarks(){ctx.strokeStyle=shade('#e9e9e2',env.kG);ctx.lineWidth=Math.max(.5,.16*cam.z*VW.S);ctx.beginPath();for(const L of[MARKS.solid,MARKS.broken])for(const l of L){if(l[0].length>2||!l.some(p=>p[0]>VIS[0]&&p[0]<VIS[2]&&p[1]>VIS[1]&&p[1]<VIS[3]))continue;l.forEach((p,i)=>{const q=P(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});}ctx.stroke();}
+// the lines on a bridge deck, in the bridge's own frame (onAxis)
+function deckMarks(g,x0,y0){const b=BRG.find(b=>b.g===g),c=shade('#e9e9e2',env.kT);for(const L of[MARKS.solid,MARKS.broken])for(const l of L){if(l[0].length<3||rtDeckAt(l[0][0],l[0][1])?.b!==b)continue;let o=null;for(const p of l){const dx=p[0]-g.S[0],dy=p[1]-g.S[1],q=[x0+dx*b.ex+dy*b.ey,y0-dx*b.ey+dy*b.ex,p[2]+.12];if(o)line3(...o,...q,.3,c);o=q;}}}
 function drawRider(v){const x=v.px,y=v.py,k=v.g===undefined?1:v.g,m=v.t==='moto',L=v.L*k,w=(m?.5:.35)*k;withFrame(x,y,v.ang,()=>{if(env.shA>.02)shadowRect(x-L/2,y-w/2,L,w,1.6);
   for(const s of[-1,1])box(x+s*L*.34-.3*k,y-.08,.6*k,.16,.66*k,'#17191c','#111',false,0);if(m)box(x-L*.3,y-w/2,L*.62,w,.95*k,v.col,v.col,false,.4*k);
   box(x-.3*k,y-.24*k,.5*k,.48*k,1.55*k,m?v.jk:v.col,m?v.jk:v.col,false,.8*k);box(x-.05*k,y-.14*k,.28*k,.28*k,1.85*k,'#f1f2f0','#d9dbd8',false,1.55*k);
