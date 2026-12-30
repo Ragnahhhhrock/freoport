@@ -10,7 +10,7 @@ image: /blog/img/electric-cars/line-up.jpg
 
 Freoport's traffic now includes the electric cars you see around Australia. There are seven new shapes, bringing the total to eighteen kinds of car and ute.
 
-![An electric SUV driving past the port yards](/blog/img/electric-cars/model-y-style.mp4)
+![An electric SUV driving past Port Beach](/blog/img/electric-cars/on-the-road.mp4)
 
 ## What to look for
 

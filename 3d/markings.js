@@ -1,4 +1,4 @@
-import {lift} from './terrain.js?v=4';
+import {lift} from './terrain.js?v=5';
 /* Painted lines on roads, car parks, yards and the wharves. The bays, edge lines and arrows come from /markings.js (built by tools/markings/build-markings.py); the paint between the terminals' own stacks is worked out here from the blocks, aisles and lanes the simulation uses, so the two always agree.
    Every stripe is a flat quad in one mesh for each part of the port. Far away a 10 cm line is much thinner than a pixel and would break up into dots, so the shader widens it to about a pixel and fades it by the same amount. */
 const COL={w:'#e9e7dc',y:'#e3bb3c'};

@@ -1,5 +1,5 @@
 import {TREES} from './trees-data.js?v=2';
-import {lift} from './terrain.js?v=4';
+import {lift} from './terrain.js?v=5';
 /* Trees and shrubs. Where each one stands, how wide and tall it is and what kind it is come from trees-data.js (tools/trees/build-trees.py).
    Every kind is drawn as leaf cards on a trunk, from one painted sheet (atlas). Close trees get the full shape, distant ones a lighter one; set() sorts them as the camera moves.
    Trees stand on the hills by themselves (lift). Other files add their own planting with K.plant(kind, x, z, radius, height, y). Kinds: norfolk, fig, plane, peppermint, gum, teatree, palm, shrub. */
@@ -89,7 +89,7 @@ export function makeTrees({small,thin,THREE,K,GY,gy,scene}){
   const depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:tex,alphaTest:.34,side:THREE.DoubleSide});
   const TINT={norfolk:['#ffffff','#eef2e4','#dfe8da'],fig:['#ffffff','#f1f3dc'],plane:['#ffffff','#eef6d2','#f7efcf'],peppermint:['#ffffff','#eef3e0','#e0e8d2'],gum:['#ffffff','#eaf0e6','#f3eedd'],teatree:['#ffffff','#e6eadb','#f2eed8'],palm:['#ffffff','#f3f0da'],shrub:['#ffffff','#e3ecd2','#f1ead0','#dfe6dd']};
   const list=KINDS.map(()=>[]),D=new THREE.Object3D(),col=new THREE.Color();
-  const put=(k,x,z,r,h,y=gy(x,z))=>{const a=((x*12.9898+z*78.233)%1+1)%1;y+=lift(x,z);D.position.set(x,y,z);D.rotation.set(0,a*TAU,0);D.scale.set(r,h,r);D.updateMatrix();col.set(TINT[KINDS[k]][Math.floor(a*997)%TINT[KINDS[k]].length]).multiplyScalar(.9+.2*((a*31)%1));list[k].push({x,z,r,h,y,m:D.matrix.clone(),c:[col.r,col.g,col.b]});};
+  const put=(k,x,z,r,h,y=gy(x,z))=>{const a=((x*12.9898+z*78.233)%1+1)%1;const up=y-gy(x,z);y+=lift(x,z);D.position.set(x,y,z);D.rotation.set(0,a*TAU,0);D.scale.set(r,h,r);D.updateMatrix();col.set(TINT[KINDS[k]][Math.floor(a*997)%TINT[KINDS[k]].length]).multiplyScalar(.9+.2*((a*31)%1));list[k].push({x,z,r,h,y,up,m:D.matrix.clone(),c:[col.r,col.g,col.b]});};
   // thin (medium detail): the avenues of pines, figs, planes and palms stay whole; every second one of the rest is left out
   // K.replant: functions (kind, x, z) from other files that correct the kind of a tree on their own ground, or leave it out by returning null
   const V=TREES.v;for(let i=0;i<V.length;i+=5)if(thin?V[i+4]<3||V[i+4]===6||i%2:!small||V[i+4]!==7||i%2){let k=KINDS[V[i+4]];for(const f of K.replant||[])k=k&&f(k,V[i]/10,V[i+1]/10);if(k)put(KINDS.indexOf(k),V[i]/10,V[i+1]/10,V[i+2]/10,V[i+3]/10);}

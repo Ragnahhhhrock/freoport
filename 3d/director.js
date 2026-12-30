@@ -21,6 +21,7 @@ const LANDMARKS=[
   ['Fremantle War Memorial, Monument Hill',811,1403,8,40,12,80],['Submariners torpedo, Monument Hill',837.6,1374.2,1.4,8,10,60],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12],
   ['Queen Victoria Street, North Fremantle',2040,-72,3,72,20,5],['Swan Hotel, North Fremantle',1868,143,5,38,13,40],['Railway Hotel, North Fremantle',1780,-99,3,46,14,-60],['Mojos, North Fremantle',2047,-79,3,24,12,-15],['Flipside and Mrs Brown, North Fremantle',2060,-94,4,32,13,-32],['North Fremantle Town Hall',2101,-104,5,36,13,-165],
+  ['The Left Bank, East Fremantle',2206,790,4,34,14,130],['Tradewinds Hotel, East Fremantle',1946,888,4,66,20,-160],
   ['University of Notre Dame, West End',-285,690,5,290,30,20],['P&O Hotel, Notre Dame',-263,645,5,46,16,150],['Malloy Courtyard, Mouat Street',-317,705,3,42,24,48],['Tannock Hall of Education',-394,703,6,46,14,-120],['Old Court House',-384,784,3,30,11,-112],['School of Medicine, Henry Street',-240,762,6,46,20,-165],['Old banks of High Street, Notre Dame',-240,630,5,58,20,-75],['P&O Building, Phillimore Street',-246,556,5,52,12,105],
   ['Elders Wool Stores',466,612,8,120,20,-150],['Heirloom, Dalgety Wool Stores',862,590,10,120,18,180],['The Mantle, James Street',966,545,4,74,18,-175],
   ['Rous Head truck stop and Café Rous',668,-712,4,80,16],['Truck Marshalling Area, Rous Head',560,-785,2,180,22]];
@@ -43,8 +44,8 @@ const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['cannon','R
   ['wheel','Ferris wheel','Norfolk pines and Ferris wheel'],['esplanade','Esplanade Hotel',['Esplanade Hotel',-250,976,6,66,20,-105]],['norfolk','Norfolk Hotel',['Norfolk Hotel',-27,1190,4,44,20,105]],['synagogue','Old Synagogue',['Old Synagogue',13,1191,5,36,18,-165]],['fishing','Fishing Boat Harbour','Fishing Boat Harbour'],['kailis',"Kailis'","Kailis', Fishing Boat Harbour"],['creatures','Little Creatures','Little Creatures'],['cicerellos',"Cicerello's","Cicerello's Landing"],['bathers','Bathers Beach House','Bathers Beach House'],['jshed','J Shed studios','J Shed studios, Bathers Beach'],['tafe','South Metropolitan TAFE','South Metropolitan TAFE'],['arts','Arts Centre',['Fremantle Arts Centre',1045,834,7,95,20]],
   ['basilica',"St Patrick's Basilica","St Patrick's Basilica"],['stjohns',"St John's Church","St John's Church"],['scots','Scots Church','Scots Church'],['portsbuilding','Fremantle Ports building','Fremantle Ports building'],['elders','Elders Wool Stores','Elders Wool Stores'],['heirloom','Heirloom (Dalgety Wool Stores)','Heirloom, Dalgety Wool Stores'],['mantle','The Mantle','The Mantle, James Street']];
 
-// the same for North Fremantle
-const NORTH=[['northstrip','Queen Victoria Street','Queen Victoria Street, North Fremantle'],['swanhotel','Swan Hotel','Swan Hotel, North Fremantle'],['railwayhotel','Railway Hotel','Railway Hotel, North Fremantle'],['mojos','Mojos','Mojos, North Fremantle'],['flipside','Flipside and Mrs Brown','Flipside and Mrs Brown, North Fremantle'],['northhall','North Fremantle Town Hall','North Fremantle Town Hall']];
+// the same for North Fremantle, and the two hotels of East Fremantle (3d/eastfreo.js)
+const NORTH=[['northstrip','Queen Victoria Street','Queen Victoria Street, North Fremantle'],['swanhotel','Swan Hotel','Swan Hotel, North Fremantle'],['railwayhotel','Railway Hotel','Railway Hotel, North Fremantle'],['mojos','Mojos','Mojos, North Fremantle'],['flipside','Flipside and Mrs Brown','Flipside and Mrs Brown, North Fremantle'],['northhall','North Fremantle Town Hall','North Fremantle Town Hall'],['leftbank','The Left Bank','The Left Bank, East Fremantle'],['tradewinds','Tradewinds Hotel','Tradewinds Hotel, East Fremantle']];
 
 // the University of Notre Dame's buildings in the West End (3d/notredame.js)
 const CAMPUS=[['ndcampus','Whole campus','University of Notre Dame, West End'],['ndhotel','P&O Hotel','P&O Hotel, Notre Dame'],['ndcourtyard','Malloy Courtyard','Malloy Courtyard, Mouat Street'],['ndtannock','Tannock Hall','Tannock Hall of Education'],['ndcourt','Old Court House','Old Court House'],['ndmedicine','School of Medicine','School of Medicine, Henry Street'],['ndbanks','High Street banks','Old banks of High Street, Notre Dame'],['ndpando','P&O Building','P&O Building, Phillimore Street']];
@@ -68,7 +69,7 @@ const FRONTS={metropolis:['Metropolis, South Terrace',[-20.5,1016],[-19,1037],5,
   freosocial:['Freo.Social, Parry Street',[240,1153.5],[259,1160.5],6,[262,1140,3.4],[271,1141,3.4]]};
 const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORTH,...CAMPUS])LAPS[v[0]]=v[2];const CLOSE=Object.fromEntries(MEMORIALS.map(v=>[v[0],v[2]]));
 // the menus: button, heading, ids in PRESETS order (previous and next step through them in this order too)
-const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck','boat']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North Fremantle','North Fremantle hotels and shops',NORTH.map(v=>v[0])],['Notre Dame','University of Notre Dame buildings',CAMPUS.map(v=>v[0])],['Memorials','Statues and memorials',MEMORIALS.map(v=>v[0])]];
+const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck','boat']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North & East Fremantle','North and East Fremantle hotels and shops',NORTH.map(v=>v[0])],['Notre Dame','University of Notre Dame buildings',CAMPUS.map(v=>v[0])],['Memorials','Statues and memorials',MEMORIALS.map(v=>v[0])]];
 
 // permalinks: every view has an address, /#round-house, made from its button label (or SLUG, where the label says too little on its own). The id works too.
 // Links are out in the world for good: when a label changes, put the old slug and the view's id in MOVED
@@ -79,7 +80,7 @@ function wanted(hash){const h=hash.replace(/%2c/gi,',').toLowerCase(),a=/^#at=(-
   const w=(/^#([a-z0-9-]+)/.exec(h)||[])[1];if(!w)return null;const v=PRESETS.find(v=>v[0]===w||slugOf(v[0])===w);return v?v[0]:Object.hasOwn(MOVED,w)?MOVED[w]:null;}
 
 import {stroll} from './whalers.js?v=1';
-import {lift} from './terrain.js?v=4';
+import {lift} from './terrain.js?v=5';
 export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]}){
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let on=!calm,held=on?null:'harbour',key=null,ready=0;const every=15;
