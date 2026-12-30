@@ -1,7 +1,7 @@
 /* Cyclists, motorcyclists and the painted cycling lanes. Positions come from cyclists.js and the road traffic in the page; this file only draws them.
    +x is forward, y is up, metres. White parts take the colour given to each rider. Drawn 12% over, like the cars around them. No brands are shown. */
 import {lift} from './terrain.js?v=5';
-export function makeTwoWheel({THREE,K,scene,GY,pool,rollOf}){
+export function makeTwoWheel({THREE,K,scene,GY,pool,rollOf,steerOf}){
   const {Kit,tex,M}=K,E=1.12,BK='#17191c',DK='#2a2e33',CH='#c3c8cc',GL='#26323d',TY='#141618',W='#ffffff',HM='#f1f2ef',LT='#f6f3e2',RD='#b3211c';
   const torus=(k,x,y,r,t,c,z=0)=>k.add(new THREE.TorusGeometry(r,t,6,20).translate(x,y,z),c),ball=(k,x,y,z,r,c,sx=1,sy=1,sz=1)=>k.add(new THREE.SphereGeometry(r,10,7).scale(sx,sy,sz).translate(x,y,z),c);
   const done=k=>k.geo(E),hub=(k,x,y,z,r,w,c,n=14)=>k.add(new THREE.CylinderGeometry(r,r,w,n).rotateX(Math.PI/2).translate(x,y,z),c);
@@ -40,8 +40,59 @@ export function makeTwoWheel({THREE,K,scene,GY,pool,rollOf}){
     k.beam([.0,.76,0],[.42,.88,0],.2,W,.28).beam([-.02,.72,0],[-.48,.74,0],.12,BK,.3).beam([-.45,.7,0],[-1.02,.62,0],.09,W,.22).beam([.62,.7,0],[1.06,.66,0],.05,W,.17);for(const s of[-1,1])k.box(-.62,.38,s*.2,.42,.28,.13,'#3b2a20');ends(k,.64,-1.02,.86,.6);B.mCruise=done(k);J.mCruise=rider({hip:[-.28,.86],sh:[-.2,1.42],hd:[.3,1.13],kn:[.2,.72],ft:[.42,.34],lean:.03,helm:'#1b1e22'});}
   {const k=new Kit();wheel(k,-.55,.24,.13);wheel(k,.62,.24,.12);k.beam([.6,.3,0],[.42,1.02,0],.09,W,.34).beam([.46,.34,0],[-.02,.3,0],.07,DK,.36).beam([-.05,.36,0],[-.3,.62,0],.2,W,.34).beam([-.2,.62,0],[-.82,.64,0],.3,W,.32).beam([-.12,.8,0],[-.76,.82,0],.1,BK,.28).box(.62,.44,0,.36,.05,.17,W).box(.4,1,0,.14,.12,.26,W);
     for(const s of[-1,1])k.beam([.4,1.06,s*.08],[.34,1.08,s*.32],.03,BK).beam([.42,1.1,s*.14],[.38,1.24,s*.27],.018,CH).box(.37,1.21,s*.29,.03,.08,.12,BK);k.box(-.84,.84,0,.32,.28,.36,'#2b3036');ends(k,.52,-.86,.8,.62);B.mScoot=done(k);J.mScoot=rider({hip:[-.35,.92],sh:[-.28,1.46],hd:[.3,1.09],kn:[.12,.84],ft:[.2,.4],lean:.03,helm:'#dfe3e5'});}
-  const PB={},PJ={};for(const k in B){PB[k]=pool(B[k],K.paint,50);PJ[k]=pool(J[k],K.paint,50);}
-  const pools=[...Object.values(P),pTh,pSn,pCk,pSh,...Object.values(PB),...Object.values(PJ)];
+  /* ---------- Ricky's bike: a lime green 500 sports bike with black wheels, seat and side panels and a big can on the right, and Ricky in a white full-face helmet and black and lime race leathers. From photographs of the real bike (30 Dec 2026). No badges, no number on the plate. There is only one, so it can have more detail than the rest of the traffic. ---------- */
+  {const k=new Kit(),B1='#121417',ST='#8b9196';
+    // a smooth body laid along x: rows of [x, bottom, top, half width]
+    const pod=(R,c,n=16,q=.72)=>{const p=[],ix=[],pw=v=>Math.sign(v)*Math.abs(v)**q;for(const[x,a,b,w]of R)for(let i=0;i<n;i++){const t=i/n*Math.PI*2;p.push(x,(a+b)/2+pw(Math.sin(t))*(b-a)/2,pw(Math.cos(t))*w);}
+      for(let r=0;r<R.length-1;r++)for(let i=0;i<n;i++){const a=r*n+i,b=r*n+(i+1)%n;ix.push(a,b,a+n,b,b+n,a+n);}for(const[r,f]of[[0,1],[R.length-1,0]])for(let i=1;i<n-1;i++){const a=r*n;f?ix.push(a,a+i+1,a+i):ix.push(a,a+i,a+i+1);}
+      if(R[0][0]<R[R.length-1][0])for(let i=0;i<ix.length;i+=3)[ix[i+1],ix[i+2]]=[ix[i+2],ix[i+1]];
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();k.add(g,c);};
+    // a flat panel cut to an outline [x, y], on both sides of the bike; it leans in towards the bottom and tapers towards the front (toe)
+    const panel=(P,z,c,t=.03,lean=.12,toe=.17,px=.2)=>{for(const s of[-1,1]){const S=new THREE.Shape();P.forEach((q,i)=>i?S.lineTo(...q):S.moveTo(...q));const g=new THREE.ExtrudeGeometry(S,{depth:t,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:1,steps:1}).translate(0,-.6,-t/2);g.rotateX(s*lean);g.translate(-px,0,0).rotateY(s*toe);k.add(g.translate(px,.6,s*z),c);}};
+    const tube=(a,b,r0,r1,c,n=12,z=1)=>{const A=new THREE.Vector3(...a),V=new THREE.Vector3(...b),d=V.clone().sub(A),l=d.length(),g=new THREE.CylinderGeometry(r1,r0,l,n).scale(1,1,z);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()));A.add(V).multiplyScalar(.5);k.add(g.translate(A.x,A.y,A.z),c);};
+    const wh=(x,r,w,discs)=>k.roll(x,r,()=>{const t=w/2;k.add(new THREE.TorusGeometry(r-t*.62,t*.62,10,30).scale(1,1,1.6).translate(x,r,0),TY);k.add(new THREE.TorusGeometry(r*.7,.016,6,28).scale(1,1,3).translate(x,r,0),B1);hub(k,x,r,0,.045,w*.9,ST,12);
+      for(let i=0;i<5;i++)k.blur(i?5:1,.08,()=>{const a=i/5*Math.PI*2;for(const o of[-.12,.12])k.beam([x+Math.cos(a)*.04,r+Math.sin(a)*.04,0],[x+Math.cos(a+o)*r*.7,r+Math.sin(a+o)*r*.7,0],.022,'#24272b',.045);});
+      for(const s of discs){k.add(new THREE.TorusGeometry(r*.4,.022,4,26).scale(1,1,.22).translate(x,r,s*(t*.72+.012)),'#a9afb3');for(let i=0;i<5;i++)k.blur(i?5:1,.5,()=>{const a=i/5*Math.PI*2+.3;k.beam([x+Math.cos(a)*.05,r+Math.sin(a)*.05,s*t*.72],[x+Math.cos(a)*r*.38,r+Math.sin(a)*r*.38,s*t*.72],.012,DK);});}});
+    wh(-.68,.31,.15,[1]);
+    k.steer(.62,0,1,0,()=>{wh(.7,.3,.11,[-1,1]);for(const s of[-1,1]){tube([.7,.3,s*.095],[.62,.56,s*.095],.027,.027,B1);tube([.62,.56,s*.095],[.47,.97,s*.095],.021,.021,ST);k.box(.63,.33,s*.088,.05,.1,.04,'#1d2024');}
+      k.add(new THREE.TorusGeometry(.325,.05,6,16,2).rotateZ(.75).scale(1,1,1.5).translate(.7,.3,0),W);});
+    // engine, frame, swingarm, chain and radiator
+    pod([[-.27,.3,.62,.13],[-.1,.24,.68,.15],[.12,.22,.62,.15],[.26,.28,.56,.12]],'#1c1f23');for(const s of[-1,1]){hub(k,.06,.38,s*.165,.095,.05,'#202327',18);hub(k,.06,.38,s*.192,.07,.01,'#30343a',18);hub(k,-.12,.42,s*.16,.05,.04,'#2b2f34',14);k.beam([-.68,.31,s*.11],[-.22,.46,s*.1],.05,B1,.035).beam([-.22,.42,s*.13],[.4,.8,s*.12],.045,B1,.03);
+      k.beam([-.24,.4,s*.17],[-.4,.58,s*.15],.03,ST,.015).box(-.21,.34,s*.2,.07,.02,.1,ST);}
+    k.box(.36,.42,0,.05,.26,.28,'#2a2d31').beam([-.68,.36,-.1],[-.2,.5,-.1],.014,'#77736a').beam([-.68,.26,-.1],[-.2,.38,-.1],.014,'#77736a').beam([-.5,.42,0],[-.3,.74,0],.05,'#d8dcdf');
+    // exhaust, on the right
+    tube([.28,.3,.03],[-.1,.2,.1],.024,.024,ST);tube([-.1,.2,.1],[-.36,.3,.17],.028,.05,'#b9bec1');tube([-.36,.3,.17],[-.44,.34,.185],.05,.075,'#c6cacd',14);tube([-.44,.34,.185],[-.76,.52,.215],.075,.07,B1,16);tube([-.76,.52,.215],[-.82,.553,.22],.072,.052,'#c6cacd',14);tube([-.819,.553,.22],[-.835,.562,.221],.03,.03,'#0c0d0e');
+    // body: tank, nose, screen, tail and seats
+    pod([[.3,.72,.93,.09],[.2,.7,1.0,.145],[.06,.7,1.03,.16],[-.08,.7,.98,.145],[-.2,.7,.84,.09]],W);hub(k,.12,1.02,0,.001,.001,DK,3);k.cyl(.12,1.02,0,.035,.012,'#25282c');
+    pod([[.32,.76,.97,.14],[.48,.72,.99,.19],[.62,.7,.95,.18],[.74,.7,.87,.14],[.83,.72,.79,.075]],W);pod([[.36,.62,.76,.13],[.56,.6,.72,.13],[.74,.66,.72,.08]],B1);
+    pod([[.3,.95,1.12,.115],[.42,.95,1.11,.13],[.56,.93,1.04,.12],[.68,.88,.94,.075]],'#2a3138');
+    for(const s of[-1,1]){k.beam([.838,.757,s*.02],[.775,.79,s*.118],.05,LT,.032).beam([.84,.785,s*.015],[.77,.825,s*.128],.052,B1,.016);}
+    pod([[-.42,.76,.87,.12],[-.6,.8,.93,.115],[-.78,.87,.97,.085],[-.94,.94,.985,.045]],W);pod([[-.14,.74,.83,.1],[-.28,.73,.82,.135],[-.42,.74,.85,.13]],BK);pod([[-.46,.86,.93,.09],[-.6,.91,.96,.095],[-.78,.955,.99,.07]],BK);k.box(-.945,.935,0,.02,.045,.09,'#8f1512');
+    // side panels: lime lower fairing, black above it, and the lime sweep back to the tail
+    panel([[.66,.8],[.34,.8],[.12,.66],[.04,.56],[.12,.4],[.06,.27],[.3,.25],[.42,.42],[.5,.6]],.185,W);panel([[.52,.9],[.3,.88],[.04,.8],[-.2,.67],[.0,.68],[.14,.7],[.36,.8]],.185,B1);panel([[.14,.69],[-.02,.62],[-.3,.66],[-.5,.79],[-.86,.94],[-.62,.92],[-.4,.83],[-.2,.72]],.135,W,.03,.05,-.13,-.3);
+    panel([[.3,.55],[.2,.42],[.32,.4],[.38,.52]],.204,B1,.012);
+    // clip-ons, levers, mirrors
+    for(const s of[-1,1]){k.beam([.44,.97,s*.09],[.38,.955,s*.35],.03,BK).beam([.45,.96,s*.17],[.44,.94,s*.33],.012,ST).beam([.52,1.02,s*.12],[.47,1.13,s*.27],.016,BK);k.add(new THREE.SphereGeometry(.07,12,8).scale(.35,.55,1).translate(.47,1.14,s*.31),B1);k.box(.445,1.115,s*.31,.004,.05,.1,'#aebbc4');}
+    // plate arm with a blank plate, indicators and round reflectors
+    k.beam([-.72,.84,0],[-1.0,.72,0],.05,B1,.07).beam([-.99,.74,0],[-1.05,.56,0],.02,B1,.16).beam([-1.012,.72,0],[-1.066,.58,0],.012,'#e6ebf0',.18);for(const s of[-1,1]){k.beam([-.96,.75,0],[-.97,.75,s*.13],.022,B1).box(-.97,.73,s*.15,.05,.045,.05,'#d98a2a');hub(k,-.93,.66,s*.05,.035,.012,RD,14);}
+    B.mNinja=done(k);}
+  {const k=new Kit(),L='#15171a',L2='#262a2f';const tube=(a,b,r0,r1,c,z=1,n=12)=>{const A=new THREE.Vector3(...a),V=new THREE.Vector3(...b),d=V.clone().sub(A),l=d.length(),g=new THREE.CylinderGeometry(r1,r0,l,n);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()));A.add(V).multiplyScalar(.5);k.add(g.scale(1,1,z).translate(A.x,A.y,A.z),c);};
+    const mid=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),hip=[-.32,.93,0],wst=[-.23,1.1,0],sh=[.03,1.36,0];
+    // back and hump, with a lime panel across the shoulders
+    ball(k,...hip,.16,L,1.05,.85,1.15);tube(hip,wst,.15,.135,L,1.25);tube(wst,sh,.135,.15,L,1.3);ball(k,...sh,.15,L,.95,.85,1.42);ball(k,...wst,.136,L,1,1,1.25);tube(mid(wst,sh,.55),mid(wst,sh,.8),.149,.154,W,1.3);ball(k,-.08,1.42,0,.095,L2,1.5,.62,.85);
+    for(const s of[-1,1]){const S=[.05,1.35,s*.2],E1=[.17,1.09,s*.35],H1=[.37,.985,s*.29],Hp=[-.28,.9,s*.1],Kn=[.1,.79,s*.235],F=[-.2,.42,s*.19];
+      ball(k,...S,.09,W,1,1,1);tube(S,E1,.075,.06,L);tube(mid(S,E1,.3),mid(S,E1,.55),.074,.069,W);ball(k,...E1,.062,L2);tube(E1,H1,.058,.043,L);tube(mid(E1,H1,.35),mid(E1,H1,.55),.055,.052,W);ball(k,H1[0]+.015,H1[1]-.005,H1[2],.05,BK,1.1,.9,1);
+      tube(Hp,Kn,.1,.074,L);tube(mid(Hp,Kn,.5),mid(Hp,Kn,.68),.089,.084,W);ball(k,...Kn,.077,L2);k.box(.11,.755,s*.305,.07,.07,.018,'#d9dcd9');tube(Kn,F,.072,.052,L);tube(mid(Kn,F,.45),F,.066,.058,BK);tube(mid(Kn,F,.52),mid(Kn,F,.62),.068,.066,W);k.box(-.13,.355,s*.19,.26,.075,.085,BK).box(-.03,.365,s*.234,.09,.03,.006,'#d9dcd9');}
+    // white full-face helmet, dark visor right round the front
+    const h=[.15,1.6,0];tube([.06,1.42,0],[.12,1.52,0],.065,.07,L);const g=(r,p0,pl,t0,tl,c,sx,sy,sz)=>k.add(new THREE.SphereGeometry(r,20,12,p0,pl,t0,tl).scale(sx,sy,sz).rotateZ(-.12).translate(...h),c);
+    g(.145,0,Math.PI*2,0,Math.PI,HM,1.12,1.06,.92);g(.149,Math.PI-1.15,2.3,1.16,.62,'#0d1116',1.12,1.06,.92);ball(k,h[0]+.075,h[1]-.088,0,.082,HM,1.18,.72,1.12);k.box(h[0]+.166,h[1]-.1,0,.012,.018,.06,BK);for(const s of[-1,1])hub(k,h[0]+.03,h[1]+.01,s*.134,.022,.012,BK,12);
+    J.mNinja=done(k);}
+  const PB={},PJ={};for(const k in B){const n=k==='mNinja'?1:50;PB[k]=pool(B[k],K.paint,n);PJ[k]=pool(J[k],K.paint,n);}const LEAN=new WeakMap();
+  // motorcycle tyres are too narrow for the sun's shadow to reach right up to them, so a soft dark patch on the road closes the gap
+  const AX={mSport:[-.68,.7],mCruise:[-.72,.86],mScoot:[-.55,.62],mNinja:[-.68,.7]},TS=tex(64,64,(g,w)=>{g.clearRect(0,0,w,w);const r=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);r.addColorStop(0,'rgba(10,13,22,.85)');r.addColorStop(.5,'rgba(10,13,22,.6)');r.addColorStop(1,'rgba(10,13,22,0)');g.fillStyle=r;g.fillRect(0,0,w,w);});
+  const pTouch=pool(new THREE.PlaneGeometry(.95,.66).rotateX(-Math.PI/2),M('#ffffff',{map:TS,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-12,polygonOffsetUnits:-48}),102);pTouch.m.castShadow=false;pTouch.m.renderOrder=11;
+  const touch=(v,q,y,a,tilt)=>{const c=Math.cos(a),n=Math.sin(a);for(const u of AX[v.m])pTouch.put(q.x+c*u*E,y+.012+Math.sin(tilt)*u*E,q.y+n*u*E,a,null,1,1,1,tilt);};
+  const pools=[...Object.values(P),pTh,pSn,pCk,pSh,...Object.values(PB),...Object.values(PJ),pTouch];
   /* ---------- lane paint: edge line and bicycle symbol ---------- */
   const paint=o=>M('#e9e9e2',{roughness:.7,polygonOffset:true,polygonOffsetFactor:-9,polygonOffsetUnits:-36,...o});
   {const pos=[],idx=[],w=.08;for(const l of CYC.lines){if(l.length<2)continue;const b=pos.length/3;l.forEach((p,i)=>{const a=l[Math.max(0,i-1)],c=l[Math.min(l.length-1,i+1)],d=Math.hypot(c[0]-a[0],c[1]-a[1])||1,nx=-(c[1]-a[1])/d*w,ny=(c[0]-a[0])/d*w;pos.push(p[0]+nx,GY+.236,p[1]+ny,p[0]-nx,GY+.236,p[1]-ny);if(i){const q=b+i*2;idx.push(q-2,q,q-1,q-1,q,q+1);}});}
@@ -56,5 +107,7 @@ export function makeTwoWheel({THREE,K,scene,GY,pool,rollOf}){
         seg(pTh,x,y,z,a,hx,hy,kx,ky,s*.09,v.pt,k);seg(pSn,x,y,z,a,kx,ky,fx,fy,s*.1,v.m==='race'?v.sk:v.pt,k);
         pCk.put(x+(cs*BB[0]-sn*s*.07)*k,y+BB[1]*k,z+(sn*BB[0]+cs*s*.07)*k,a,null,k,k,k,t);pSh.put(x+(cs*fx-sn*s*.11)*k,y+(fy-.02)*k,z+(sn*fx+cs*s*.11)*k,a,null,k,k,k);}
       if(night&&d<far){dyn(x+cs*.7,y+1,z+sn*.7,1.5,'white',.7*g);dyn(x-cs*.4,y+.9,z-sn*.4,1,'red',.7*g);}}},
-    moto(v,q,y,a){PB[v.m].put(q.x,y,q.y,a,v.col,1,1,1,0,0,0,rollOf(v,q.x,q.y,a));PJ[v.m].put(q.x,y,q.y,a,v.jk);}};
+    // tilt: the slope of the road. Ricky leans into bends as far as his speed and the curve call for
+    moto(v,q,y,a,tilt=0){touch(v,q,y,a,tilt);if(v.ricky){const s=steerOf(v,q.x,q.y,a,1.55),l=LEAN.get(v)||0,to=Math.max(-.62,Math.min(.62,Math.atan(v.v*v.v*Math.tan(s)/1.55/9.8))),r=l+(to-l)*.09;LEAN.set(v,r);PB.mNinja.put(q.x,y,q.y,a,v.col,1,1,1,tilt,s,0,rollOf(v,q.x,q.y,a),r);PJ.mNinja.put(q.x,y,q.y,a,v.col,1,1,1,tilt,0,0,null,r);return;}
+      PB[v.m].put(q.x,y,q.y,a,v.col,1,1,1,0,0,0,rollOf(v,q.x,q.y,a));PJ[v.m].put(q.x,y,q.y,a,v.jk);}};
 }

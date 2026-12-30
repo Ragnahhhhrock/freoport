@@ -2445,12 +2445,14 @@ const RT_DEF=[0,0,700,4500,11000,25000],RT_DEFH=[0,0,.04,.07,.09,.12];
      Gates and the number of short hauls are estimates. */
   const out=new Map();RT.E.forEach(e=>{let l=out.get(e.a);if(!l)out.set(e.a,l=[]);l.push(e);});
   const stop=(x,y,o)=>{let b=null,bd=60;RT.E.forEach(e=>{const p=RT.nodes[o?e.a:e.to],d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=o?e.a:e.to;}});return b;};
-  const way=(A,B)=>{const a=stop(A[0],A[1],true),b=stop(B[0],B[1],false);if(a===null||b===null)return null;const D=new Map(),F=new Map(),Q=[];const push=(e,d,f)=>{if(e.w===undefined||d>=(D.get(e)??1e9))return;D.set(e,d);F.set(e,f);let i=Q.length;Q.push([d,e]);while(i&&Q[i-1][0]<d){Q[i]=Q[i-1];i--;}Q[i]=[d,e];};
+  const way=(A,B,any)=>{const a=stop(A[0],A[1],true),b=stop(B[0],B[1],false);if(a===null||b===null)return null;const D=new Map(),F=new Map(),Q=[];const push=(e,d,f)=>{if(e.w===undefined&&!any||d>=(D.get(e)??1e9))return;D.set(e,d);F.set(e,f);let i=Q.length;Q.push([d,e]);while(i&&Q[i-1][0]<d){Q[i]=Q[i-1];i--;}Q[i]=[d,e];};
     const cost=e=>e.len/e.sp*(e.c<3?1.6:LAYERS.road[e.w]?.one===2?.5:1);(out.get(a)||[]).forEach(e=>push(e,cost(e),null));
-    while(Q.length){const[d,e]=Q.pop();if(d>D.get(e))continue;if(e.to===b){const r=[];for(let q=e;q;q=F.get(q))r.unshift(q);return r;}(out.get(e.to)||[]).forEach(o=>{if(o.to!==e.a)push(o,d+cost(o),e);});}return null;};
+    while(Q.length){const[d,e]=Q.pop();if(d>D.get(e))continue;if(e.to===b){const r=[];for(let q=e;q;q=F.get(q))r.unshift(q);return r;}(out.get(e.to)||[]).forEach(o=>{if(o.to!==e.a)push(o,d+cost(o)+(any&&e.dx*o.dx+e.dy*o.dy<-.5?90:0),e);});}return null;};
   const GT=[[474,-498,.45],[195,-417,.25],[-60,-222,.2],[476,-889,.1]],PARK=[[-646,-225],[-989,-550]],S_OUT=[1784,2285],S_IN=[1784,2285],DAY=2050,OTHER=1180,local=375; // one way, in 12 hours
   RT.CR=[];const add=(a,b,n,name,train,gen)=>{const p=way(a,b);if(!p){console.warn('no container route',name);return;}let T=0;p.forEach(e=>{e.cq=(e.cq||0)+n;T+=e.len/(e.sp*.85);});RT.CR.push({p,n,name,train,gen,T,len:p.reduce((s,e)=>s+e.len,0)});};
   GT.forEach(g=>{for(const[n,t,o]of[[DAY/2,.29],[OTHER/2,0,1]]){add(g,S_OUT,n*g[2],'to High Street and Leach Highway',t,o);add(S_IN,g,n*g[2],'to North Quay',t,o);}PARK.forEach(q=>{add(g,q,local/2*g[2],'to Rous Head',.15);add(q,g,local/2*g[2],'to North Quay',.15);});});
+  /* Ricky's ride up and down the coast (rtRicky): from the south end of Marine Terrace through town, over Stirling Bridge, up Port Beach Road past the beaches, round the end of Curtin Avenue and home over the traffic bridge and down Mews Road. No tight turns back on himself, which cost extra in way(). One trip there and back, through these points. */
+  {const V=[[-528,1713],[1601,-582],[2515,-674],[2046,-772],[1651,-506],[1799,248],[1540,521],[-439,757],[-518,1717]];let r=[];for(let i=1;i<V.length&&r;i++){const p=way(V[i-1],V[i],true);r=p&&(!r.length||p[0].a===r[r.length-1].to)?r.concat(p):null;}if(r)RT.coast=r;else console.warn('no road for the coast ride');}
   RT.E.forEach(e=>{if(e.cq){e.q[2]-=Math.min(e.q[2]*.92,2.4*e.cq);e.q[3]-=Math.min(e.q[3]*.92,2.4*e.cq*RT_CWE);}}); // they are already inside the heavy counts
   /* Balance every junction so that the traffic turning into each road adds up to its count: turning shares start from "mostly straight on" and are
      scaled until arrivals and departures agree. Whatever cannot balance joins or leaves along the way (e.src, e.sink), as it does at side streets and car parks. */
@@ -2718,6 +2720,17 @@ function rtSpawnBox(fill){ // a truck on the port route; fill: anywhere along it
  
   if(v.sg.some(g=>(g[1]==='stop'||g[1].zeb)&&g[0]>s-v.L&&g[0]<s+v.L/2+8))return; // nor so close to a stop sign or crossing that it could not pull up
   if(!LV.start(v,s))return;LV.go(v,0,0);rtPlace(v);RTV.push(v);}
+/* Ricky on his lime green sports bike, in helmet and leathers (3d/twowheel.js, mNinja). There is always one of him: out along RT.coast and back, then off the map at the south end for a few seconds before he sets off again. He is ordinary traffic and keeps every road rule. */
+const RICKY={v:null,rest:0,seen:false,at:0};
+function rtRicky(dt){const R=RT.coast,o=RICKY;if(!R)return;if(o.v){const v=o.v;if(!v.dead)return;o.at=0;if(!v.done||v.s<v.end-9){let i=v.sn.length-1;while(i>0&&v.sn[i].c>v.s)i--;const k=v.sn[i]?R.lastIndexOf(v.sn[i].q.e,v.pi):-1;if(k>=0&&k<R.length-8)o.at=k+3;}o.v=null;o.rest=8;} // boxed in and taken off the road: he comes back a little further on
+  if((o.rest-=dt)>0)return;
+  let i=o.at,s=1.6;if(!o.seen){i=Math.floor(Math.random()*(R.length-20));s=Math.max(1.6,Math.random()*R[i].len*.9);} // the first time he is already on his way
+  const e=R[i],v=Object.assign({road:true,ln:0,k:1,wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,acc:6,B:11,plan:R,pi:i,ricky:true,...rtPath(e)},{t:'moto',m:'mNinja',L:2.5,W:1,spd:1,hv:0,col:'#c3ea2c',jk:'#17191c'});
+  if(e.hot.some(h=>h[0]<s+4&&h[1]>s-4)&&(o.at||!o.seen)){if(o.at)o.at=Math.min(o.at+1,R.length-8);return;}
+  v.limAt=q=>{LV.at(v,q);return Math.max(v.V[v.ai],0);};
+  rtSetOff(v,s);v.v=o.seen?3:e.sp*.5;if(v.sg.some(g=>g[0]>s&&g[0]<s+32))v.v=1;
+  if(v.sg.some(g=>(g[1]==='stop'||g[1].zeb)&&g[0]>s-v.L&&g[0]<s+v.L/2+8)&&(o.at||!o.seen)){if(o.at)o.at=Math.min(o.at+1,R.length-8);return;}
+  if(!LV.start(v,s)){if(o.at)o.at=Math.min(o.at+1,R.length-8);return;}LV.go(v,0,0);rtPlace(v);RTV.push(v);o.v=v;o.seen=true;}
 const rtSeen=v=>{if(cam.z<1)return false;const q=P(v.px,v.py,0);return q[0]>-40&&q[0]<W+40&&q[1]>-40&&q[1]<H+40;}; // close enough to notice
 const rtStuck=v=>{const s=new Set();let x=v;while(x&&x.v<.3&&!s.has(x)){s.add(x);x=x.by;}return x===v&&s.size>1;}; // a ring of vehicles each waiting for the next
 
@@ -2737,7 +2750,7 @@ const RT_MAX=900;let rtRush=0; // seconds left of catching up after the time of 
 function updateRoadTraffic(dt){
   if(!RT.spawn.length)return;dt=Math.min(dt,.25);
   const want=rtWant(),rush=rtRush>0;rtRush-=dt;rtTimer-=dt;
-  let nB=0;for(const v of RTV)if(v.plan)nB++;const wB=rtWantBox(),nL=RTV.length-nB;if(nB<wB&&(rush||rtTimer<=0))for(let i=0;i<(rush?3:1);i++)rtSpawnBox(rush||nB<wB*.6);
+  rtRicky(dt);let nB=0;for(const v of RTV)if(v.plan&&!v.ricky)nB++;const wB=rtWantBox(),nL=RTV.length-nB;if(nB<wB&&(rush||rtTimer<=0))for(let i=0;i<(rush?3:1);i++)rtSpawnBox(rush||nB<wB*.6);
   if(nL<want&&(rush||rtTimer<=0)){rtTimer=.04;for(let i=0;i<(rush?14:3);i++)rtSpawn(rush||nL<want*.8);}
   LV.boom(TRAINS.crossing(trMs)||FREIGHT.XG.some(g=>g.shared&&g.shut));LV.booms();
   // anything held up on a crossing by the traffic ahead is taken off the road before the train gets there
@@ -2747,7 +2760,7 @@ function updateRoadTraffic(dt){
     if((v.lq=(v.lq??v.seed*.4)-dt)<=0){v.lq=.4;rtLane(v);}
     if(LV.go(v,dt,v.slow&&v.slow.t>simT?v.slow.v:40))v.dead=true;rtPlace(v);rtTrim(v);
     if(v.v>3)v.still=0;else if(v.v<.5&&(v.still=(v.still||0)+dt)>(v.plan?240:80)&&!rtSeen(v))v.dead=true; // missed the lights for too long: takes a side street, out of sight
-    const over=v.plan?nB>wB*1.3+1:nL>want*1.08,seen=(v.wait>7||over)&&rtSeen(v);
+    const over=v.ricky?false:v.plan?nB>wB*1.3+1:nL>want*1.08,seen=(v.wait>7||over)&&rtSeen(v);
     if(v.wait>(v.plan?150:seen?60:25)||(v.wait>(v.plan?40:7)&&!seen&&rtStuck(v)))if(LV.atBooms(v))v.wait=5;else{v.dead=true;LV.gaveUp=(LV.gaveUp||0)+1;if(seen)LV.seenUp=(LV.seenUp||0)+1;} // boxed in: turn off the road, out of sight if possible
     if(over&&(rush||!seen)&&Math.random()<dt*(rush?2:1))v.dead=true;
   }

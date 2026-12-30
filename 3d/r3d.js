@@ -16,11 +16,11 @@ import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makePleasure} from './pleasure.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=6';
-import {makeTwoWheel} from './twowheel.js?v=7';
+import {makeTwoWheel} from './twowheel.js?v=8';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=3';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
-import {makeVehicleLights} from './vehiclelights.js?v=2';
-import {makeDirector} from './director.js?v=73';
+import {makeVehicleLights} from './vehiclelights.js?v=3';
+import {makeDirector} from './director.js?v=74';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=18';
@@ -113,7 +113,7 @@ async function boot(){
 
   /* ---------- moving things: pooled instances ---------- */
   const pool=(geo,mat,n)=>{let st=null;if(geo.attributes.piv){geo=geo.clone();geo.setAttribute('aSteer',st=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4));st.setUsage(THREE.DynamicDrawUsage);}const m=new THREE.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.count=0;for(let i=0;i<n;i++){m.setColorAt(i,col.set('#fff'));m.setMatrixAt(i,Z0);}scene.add(m); // empty slots have no size, so a vehicle can never show at the map origin
-    return{m,n:0,begin(){this.n=0;},put(x,y,z,a,c,sx=1,sy=1,sz=1,rz=0,s0=0,s1=0,rl=null){if(this.n>=n)return;O.position.set(x,y,z);O.rotation.set(0,-a,rz,'YZX');O.scale.set(sx,sy,sz);O.updateMatrix();m.setMatrixAt(this.n,O.matrix);if(c)m.setColorAt(this.n,col.set(c));if(st)st.setXYZW(this.n,s0,s1,rl?rl.d/sx:0,rl?rl.v/sx:0);this.n++;},mat(M){if(this.n<n)m.setMatrixAt(this.n++,M);},end(){m.count=this.n;m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;if(st)st.needsUpdate=true;}};};
+    return{m,n:0,begin(){this.n=0;},put(x,y,z,a,c,sx=1,sy=1,sz=1,rz=0,s0=0,s1=0,rl=null,rx=0){if(this.n>=n)return;O.position.set(x,y,z);O.rotation.set(rx,-a,rz,'YZX');O.scale.set(sx,sy,sz);O.updateMatrix();m.setMatrixAt(this.n,O.matrix);if(c)m.setColorAt(this.n,col.set(c));if(st)st.setXYZW(this.n,s0,s1,rl?rl.d/sx:0,rl?rl.v/sx:0);this.n++;},mat(M){if(this.n<n)m.setMatrixAt(this.n++,M);},end(){m.count=this.n;m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;if(st)st.needsUpdate=true;}};};
   /* ---------- steering: the front wheels point along the curve the vehicle is really driving ----------
      Angle = atan(wheelbase x change of heading per metre). It is signed by the way the vehicle moves, so it is right in reverse too, and it holds while the vehicle stands still. */
   const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),turn=new WeakMap();
@@ -132,7 +132,7 @@ async function boot(){
   // cars for export and import on the wharf keep one colour name as they are driven and parked, so that name also decides the type and paint
   const WHARF=[['suv','#b3161c'],['evY','#5b6268'],['uteR','#f1f3f3'],['cruiser','#f1f3f3'],['hatch','#b3161c'],['evSL','#7f93a3'],['ev3','#17191c'],['uteS','#f1f3f3'],['prado','#e9e8e1']],wharf=c=>WHARF[Math.max(0,PAL.indexOf(c))];
   const pSign=pool(new THREE.PlaneGeometry(1.5,.3).rotateY(Math.PI/2),new THREE.MeshStandardMaterial({roughness:.6,map:tex(320,64,g=>{g.fillStyle='#f6c21c';g.fillRect(0,0,320,64);g.strokeStyle=g.fillStyle='#17191b';g.lineWidth=5;g.strokeRect(4,4,312,56);g.font='700 44px Arial,Helvetica,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('ROAD TRAIN',160,35,290);})}),80);
-  const two=makeTwoWheel({THREE,K,scene,GY,pool,rollOf});
+  const two=makeTwoWheel({THREE,K,scene,GY,pool,rollOf,steerOf});
   const pB1=pool(G.busOpt,K.vcS,70),pB2=pool(G.busGas,K.vcS,30),pBF=pool(G.busArtF,K.vcS,40),pBR=pool(G.busArtR,K.vcS,40),pBD=pool(G.busLeaf,vc,640),pIn=pool(new THREE.BoxGeometry(1,1,.02),K.lampMat('#ffe9c4',.75),160),pStr=pool(G.straddle,K.vcS,30),pSsp=pool(G.strSpread,vc,30),pRop=pool(G.strRope,vc,120),pUte=pool(G.ute,K.paint,6),pLoc=pool(G.loco,K.vcS,1),pWag=pool(G.wagon,K.vcS,50),pStk=pool(G.stacker,K.vcS,2),pBom=pool(G.boom,vc,4),pSpr=pool(G.spread,vc,2);pB1.kind='busOpt';pB2.kind='busGas';pBF.kind='busArtF';pBR.kind='busArtR';
   for(const[k,p]of Object.entries({bus:pB1,'gas bus':pB2,'bendy bus front':pBF,'bendy bus rear':pBR,'straddle carrier':pStr,'yard ute':pUte,'reach stacker':pStk,'freight locomotive':pLoc,'container wagon':pWag,...two.rolling}))p.m.name=k;const pRail={};for(const c in rly.cars){pRail[c]=[pool(rly.cars[c].k,railM,10),pool(rly.cars[c].g,railG,10)];pRail[c][0].m.name='passenger car '+c;}const pWay=pool(rly.door.way,railM,60),pLeaf=pool(rly.door.leaf,railM,120),rails=[...Object.values(pRail).flat(),pWay,pLeaf];
   const parkedCars=[];
@@ -283,7 +283,7 @@ async function boot(){
     cars.forEach(c=>{const[k,p]=wharf(c.col),z=bayScale(k);TK[k].put(c.x,GY+.12,c.y,c.a,p,z,z,z,0,steerOf(c,c.x,c.y,c.a,WB[k]*z),0,rollOf(c,c.x,c.y,c.a));VL.put(k,O.matrix,c.brake);});lotSlots.forEach(s=>{if(s.car){const[k,p]=wharf(s.car),z=bayScale(k);TK[k].put(s.x+4,GY+.12,s.y+2,Math.PI,p,z,z,z);}});
     const night=env.lights>.12,far=Math.max(900,dist*1.8);
     RTV.forEach(q=>{if(q.px===undefined)return;if(q.t==='semi')return drawSemi(q);const v=roadPos(q);if(!v)return;const y=GY+v.z+.24,a=q.ang,c=Math.cos(a),n=Math.sin(a);
-      if(q.t==='moto')two.moto(q,v,y,a);else(tkFar[q.m]&&farOff(v.x,v.y)?tkFar:TK)[q.m].put(v.x,y,v.y,a,q.col,1,1,1,Math.atan((hAt(v.x+c*1.5,v.y+n*1.5,a)-hAt(v.x-c*1.5,v.y-n*1.5,a))/3),steerOf(q,q.px,q.py,a,WB[q.m]||3),0,rollOf(q,q.px,q.py,a));
+      if(q.t==='moto')two.moto(q,v,y,a,q.ricky?Math.atan((hAt(v.x+c*.8,v.y+n*.8,a)-hAt(v.x-c*.8,v.y-n*.8,a))/1.6):0);else(tkFar[q.m]&&farOff(v.x,v.y)?tkFar:TK)[q.m].put(v.x,y,v.y,a,q.col,1,1,1,Math.atan((hAt(v.x+c*1.5,v.y+n*1.5,a)-hAt(v.x-c*1.5,v.y-n*1.5,a))/3),steerOf(q,q.px,q.py,a,WB[q.m]||3),0,rollOf(q,q.px,q.py,a));
       if(night||q.brake){let dr=0;if(night&&v.z>.02){const h=hAt(v.x+Math.cos(a)*18,v.y+Math.sin(a)*18,a);dr=h?Math.atan2(h-v.z,18):0;}VL.put(q.m,O.matrix,q.brake,Math.abs(dr)<.12?dr:0);}});
     two.cyclists(night,dyn,far);drawBuses(night,far);signage.update(night,dyn);if(night)halts.lights(dyn);
     drawFreight(dt);

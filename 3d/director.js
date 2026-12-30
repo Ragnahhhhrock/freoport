@@ -58,7 +58,7 @@ const MEMORIALS=[['oconnor',"C.Y. O'Connor statue",["C.Y. O'Connor statue",-243.
   ['welcome','Welcome Walls',['Welcome Walls, WA Maritime Museum',-410,291,.8,19,22,50]],['bonscott','Bon Scott statue',['Bon Scott statue, Fishing Boat Harbour',-520.4,863.5,1.2,4,9,-79]],['fishers','Fishermen\'s memorial',["Fishermen's memorial, Fishing Boat Harbour",-550.7,878.8,1.1,5,14,-140]]];
 
 // preset views: id, button, x, y, height looked at, size to fit in the view (m), camera yaw and pitch (degrees), then size and pitch for tall phone screens if they need their own. The harbour view fits the whole port; views with only an id and a button are worked out live in hold().
-export const PRESETS=[['harbour','Whole harbour',430,120,6,0,-12.6,27],['entrance','Harbour entrance',-1044,-351,8,330,13,5,560,9],['quay','Victoria Quay',-120,335,8,250,157,11],['rail','Harbour railway',-449,957,2,34,-168,15],['anglers','Anglers on the North Mole'],
+export const PRESETS=[['harbour','Whole harbour',430,120,6,0,-12.6,27],['entrance','Harbour entrance',-1044,-351,8,330,13,5,560,9],['quay','Victoria Quay',-120,335,8,250,157,11],['rail','Harbour railway',-449,957,2,34,-168,15],['anglers','Anglers on the North Mole'],['ricky',"Ricky's coast ride"],
   ['ship','Follow ship'],['bridge',"Captain's view"],['tug','Tug orbit'],['tugdeck','Aboard the tug'],['pilot','Pilot boat orbit'],['pilotdeck','Aboard the pilot boat'],['boat','Boats and yachts'],
   ['terminal','Container terminal',600,-95,14,255,-43,17],['dock','Dockside'],['crane','Crane operator'],...[...TOWN,...NORTH,...CAMPUS,...MEMORIALS].map(v=>[v[0],v[1]])];
 // the views that keep circling one place
@@ -69,7 +69,7 @@ const FRONTS={metropolis:['Metropolis, South Terrace',[-20.5,1016],[-19,1037],5,
   freosocial:['Freo.Social, Parry Street',[240,1153.5],[259,1160.5],6,[262,1140,3.4],[271,1141,3.4]]};
 const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORTH,...CAMPUS])LAPS[v[0]]=v[2];const CLOSE=Object.fromEntries(MEMORIALS.map(v=>[v[0],v[2]]));
 // the menus: button, heading, ids in PRESETS order (previous and next step through them in this order too)
-const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck','boat']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North & East Fremantle','North and East Fremantle hotels and shops',NORTH.map(v=>v[0])],['Notre Dame','University of Notre Dame buildings',CAMPUS.map(v=>v[0])],['Memorials','Statues and memorials',MEMORIALS.map(v=>v[0])]];
+const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers','ricky']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck','boat']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North & East Fremantle','North and East Fremantle hotels and shops',NORTH.map(v=>v[0])],['Notre Dame','University of Notre Dame buildings',CAMPUS.map(v=>v[0])],['Memorials','Statues and memorials',MEMORIALS.map(v=>v[0])]];
 // menus shown as a strip of pictures to swipe through, not a list of names. Pictures are 3d/thumbs/<id>.jpg, taken by tools/thumbs.js; window.THUMBS (tools/3d/build.js) says which exist and their versions
 const STRIPS=['Town of Fremantle','Memorials'];
 
@@ -207,7 +207,8 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]})
     ()=>{const L=few(tugs.filter(k=>k.moving));if(!L.length)return null;const n=craftTurn.tug++%3;return n===1?around(L[0]):n===2?deck(L[0]):pick(L.map(k=>chase('Harbour tug',()=>({x:k.x,y:k.y,h:4,a:k.a,v:Math.hypot(k.vx,k.vy)*simSpeed}),62,10,TRAIL)));},
     ()=>pick(few(RTV.filter(v=>v.t!=='car'&&v.t!=='van'&&v.t!=='moto'&&v.v>4)).map(v=>chase(rtName(v),road(v,2,()=>RTV),v.dog?44:v.t==='semi'?35:30,13,TRAIL))),
     ()=>pick(few(CYC.V.filter(v=>v.v>3&&!v.out&&v.o.L-v.s>90)).map(v=>chase('Cyclist on '+v.o.n,road(v,1.2,()=>CYC.V),11,13,TRAIL))),
-    ()=>pick(few(RTV.filter(v=>v.t==='moto'&&v.v>4)).map(v=>chase(v.m==='mScoot'?'Scooter in traffic':'Motorcyclist',road(v,1.2,()=>RTV),13,13,TRAIL))),
+    ()=>pick(few(RTV.filter(v=>v.t==='moto'&&!v.ricky&&v.v>4)).map(v=>chase(v.m==='mScoot'?'Scooter in traffic':'Motorcyclist',road(v,1.2,()=>RTV),13,13,TRAIL))),
+    ()=>{const v=RICKY.v;return v&&v.v>4?pick([chase('Ricky riding the coast',road(v,1.1,()=>RTV),9,12,TRAIL)]):null;},
     ()=>pick(few(movers).map(m=>chase('Straddle carrier',()=>movers.includes(m)?{x:m.x,y:m.y,h:6,a:m.a,v:4}:null,40,16,TRAIL))),
     ()=>{const o=frNow,ok=()=>frNow&&frNow.moving&&frNow.v===o.v&&frNow.phase===o.phase,car=i=>()=>{if(!ok())return null;const c=frNow.cars[i];return c&&c.x>-740&&(i>0||c.k==='loco')?{x:c.x,y:c.y,h:c.h+3,a:c.a+(frNow.dir>0?0:Math.PI),v:frNow.speed}:null;};return o&&o.moving&&o.cars.length>12&&o.cars[0].k==='loco'?pick([chase('Container train '+(o.dir>0?'to North Quay':'to '+o.v.to),car(0),70,11,TRAIL)]):null;},
     ()=>{const b=pilotBoat();if(b.ph==='home')return null;const n=craftTurn.pilot++%3;return n===1?around(b):n===2?deck(b):pick([chase('Pilot boat',()=>({x:b.x,y:b.y,h:2,a:b.a,v:b.v*simSpeed}),b.len*2.6,10,TRAIL)]);},
@@ -252,6 +253,9 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]})
       return{x:c.cx,y:z-CAB[1],h:h-GY,head:Math.PI/2,a:0,e:s?(calm?-.85:E0+(e-E0)*.8):-.3};});}
   // through the Whalers Tunnel on foot, there and back (whalers.js)
   // across Cantonment Street from the Woolstores ledge, moving along with whoever is skating it (3d/skaters.js)
+  // Ricky and his motorbike, up and down the coast (rtRicky in the page). The camera swings slowly from behind one shoulder to beside him. While he turns round off the map it waits where he left
+  let rider={x:-520,y:1700,h:1.2,a:-1.2,v:0};
+  function ricky(){let ph=-.6;return{name:'Ricky riding the coast',note:'Ride along',follow:true,at:()=>{const v=RICKY.v,r=v&&!v.dead&&roadPos(v);if(r)rider={x:r.x,y:r.y,h:r.z+1.1,a:v.ang,v:(v.v||0)*simSpeed};else rider={...rider,v:0};return rider;},size:H>W?6.4:7.2,skip:4,p0:13*D,p1:13*D,k0:1,k1:1,o0:48*D,o1:48*D,spun:0,lap(dt){if(from||calm)return;ph+=dt*TAU/64;this.spun=.55*(Math.sin(ph)-Math.sin(-.6));}};}
   function ledge(){return{name:'Woolstores skate ledge',note:'Follow',at:()=>SKATE.look(),fixed:true,size:H>W?7.4:7.6,skip:12,p0:15*D,p1:15*D,k0:1,k1:1,o0:-57*D,o1:-15*D};}
   function walk(){const go=stroll(calm);return eyes({name:'Whalers Tunnel',note:'Walking through',id:'tunnel',door:()=>{const o=go(0).outside;return{x:o.x,y:o.y,h:GY+10};}},-1.1,go);}
   function dock(){const s=worker();key={s,g:s&&s.mode};const c=craneFor(s);
@@ -319,7 +323,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]})
     if(best.n===N){s.spin=calm?0:TAU/60;return s;}
     const m=(best.a+best.b)/2,w=Math.max(.02,(best.b-best.a)/2-.03),off=Math.max(-w,Math.min(w,wrap(face-m)));let ph=Math.asin(off/w);s.o0=s.o1=m+off;s.lap=dt=>{if(from||calm)return;ph+=dt*Math.min(.6,TAU/60/w);s.spun=w*Math.sin(ph)-off;};return s;}
   function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]+lift(v[2],v[3])};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
-  function hold(id){drop();const was=shot;on=false;idle=null;fly=free=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot|boat)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():id==='tunnel'?walk():id==='woolies'?ledge():FRONTS[id]?front(FRONTS[id]):CLOSE[id]?(Array.isArray(CLOSE[id])?nearby:circle)(CLOSE[id]):LAPS[id]?circle(LAPS[id]):/^(tug|pilot|boat)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=shot.ride=null;shot.hold=q;
+  function hold(id){drop();const was=shot;on=false;idle=null;fly=free=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot|boat)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():id==='tunnel'?walk():id==='woolies'?ledge():id==='ricky'?ricky():FRONTS[id]?front(FRONTS[id]):CLOSE[id]?(Array.isArray(CLOSE[id])?nearby:circle)(CLOSE[id]):LAPS[id]?circle(LAPS[id]):/^(tug|pilot|boat)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=shot.ride=null;shot.hold=q;
     if(calm){from=null;fade=1;}else{from=depart(was,1.5);fade=0;}show();}
 
   /* ---------- running order ---------- */

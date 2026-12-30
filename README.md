@@ -79,6 +79,7 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - A lane is only used on model roads of class 3 or above that are not `nw`; narrower ones have no room beside the traffic. Riders sit 0.55 m from the road edge, which keeps their booked space clear of cars, trucks and standard buses.
 - Cyclists book road space through `LV` like other vehicles, stop at lights and stop signs, and book each junction in one piece. Off-road shared paths are not modelled.
 - Motorcycles are ordinary road traffic (`t:'moto'` in `rtPick`), with `RT_MOTO` as their share of light vehicles.
+- Ricky (`RICKY`, `rtRicky()` in `map/index.html`) is one motorcyclist who is always out, on the fixed lap `RT.coast`. His bike and leathers are `mNinja` in `3d/twowheel.js`.
 - Estimated: numbers of both, hours, rain effect, speeds and painted lane width.
 
 ## Buses
