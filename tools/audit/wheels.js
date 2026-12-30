@@ -1,4 +1,4 @@
-/* Checks that the wheels of everything on the road roll with the ground.
+/* Checks that the wheels of everything on the road and the railway roll with the ground.
    node tools/audit/wheels.js [seconds=40] [hour=15.5] [detail=high]
    Steps the drawn model at 60 frames a second and compares, for every wheel drawn, how far the vehicle moved over the ground with how far its tread turned.
    slip: a wheel more than 2 cm out in one frame (sliding, or turning the wrong way). still: turning while the vehicle stands. noWheels: a type on the road with no wheel that rolls. All must be empty.
