@@ -23,11 +23,15 @@ window.LOAD=(function(){
   function mark(v){try{v?sessionStorage.setItem(MARK,v):sessionStorage.removeItem(MARK)}catch(e){}}
   function died(){try{return sessionStorage.getItem(MARK)}catch(e){return null}}
   function watch(v){function m(){mark(document.visibilityState==='visible'&&v)}m();document.addEventListener('visibilitychange',m);addEventListener('pagehide',function(){mark()});addEventListener('pageshow',m);}
+  /* While it loads, a computer is offered the lighter levels (phones start light: body.phone hides this). A press is only heard between two stages of building, so the offer goes before the last one, when it would be quicker to wait. */
+  function change(v){history.replaceState(null,'',location.pathname+(save(v)?'':'?detail='+v)+location.hash);location.reload();/* keeps the view in the address */}
+  function less(v){var i=L.indexOf(v),d=$('ldLess');if(!i)return;d.hidden=false;[].forEach.call(d.querySelectorAll('button'),function(b){var w=b.value;b.hidden=L.indexOf(w)>=i;
+    b.addEventListener('click',function(){if(dead||d.hidden)return;d.hidden=true;$('ldMsg').textContent='Switching to '+w+' detail';change(w);});});}
   var url=(/[?&]detail=(low|medium|high)\b/.exec(location.search)||[])[1],now=url||saved(),box=$('ldBox');
   var level=new Promise(function(go){
     function start(v){var was=url?null:died();
       if(was){mark();if(was==='low'){location.replace('/map/');return;}v=L[Math.max(0,L.indexOf(was)-1)];save(v);fell=true;$('ldNote').textContent='Your browser closed the port last time, most likely because it ran out of memory. This time it is loading in '+v+' detail. You can change that in the menu, under Detail.';}
-      if(!url)watch(v);now=v;(ONLY[v]||[]).forEach(function(u){if(F[u]){sum-=F[u][0];delete F[u];delete got[u];}});box.classList.remove('ask');wait();go(v);}
+      if(!url)watch(v);now=v;(ONLY[v]||[]).forEach(function(u){if(F[u]){sum-=F[u][0];delete F[u];delete got[u];}});box.classList.remove('ask');less(v);wait();go(v);}
     if(now)return start(now);
     box.classList.add('ask');var f=$('ldAsk'),pick=slider(f,guess());f.addEventListener('submit',function(e){e.preventDefault();var v=pick();save(v);start(v);});
   });
@@ -37,8 +41,8 @@ window.LOAD=(function(){
     // the same slider in the menu
     menu:function(d){d.parentNode.hidden=true;var b=d.querySelector('button'),pick=slider(d,L.indexOf(now||'high'),function(w){b.disabled=w===now;b.textContent=w===now?'Showing now':'Reload in '+w+' detail';});
       level.then(function(v){d.parentNode.hidden=false;d.querySelector('input').value=L.indexOf(v);d.querySelector('input').dispatchEvent(new Event('input'));});
-      b.addEventListener('click',function(){var v=pick();history.replaceState(null,'',location.pathname+(save(v)?'':'?detail='+v)+location.hash);location.reload();/* keeps the view in the address */});},
-    step:function(p,msg){to(p);if(msg&&!dead)$('ldMsg').textContent=msg;},
+      b.addEventListener('click',function(){change(pick());});},
+    step:function(p,msg){to(p);if(p>=94)setTimeout(function(){$('ldLess').hidden=true},10);/* after any press still waiting to be heard */if(msg&&!dead)$('ldMsg').textContent=msg;},
     // reads a data file in pieces, so the bar moves while it arrives
     read:async function(url){var r=await fetch(url);if(!r.ok)throw new Error('The harbour data did not load');var u=new URL(url).pathname,f=F[u];
       if(!r.body||!r.body.getReader||!f){var b=await r.arrayBuffer();file(u,1);return b;}

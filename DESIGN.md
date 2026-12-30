@@ -72,6 +72,8 @@ The link button (`.ln`) is the last thing in the player, at its right end. Press
 
 On a first visit `#ldAsk` shows under the name before the bar: the detail slider (three stops, level name in phosphor, one line saying what it includes) and a "Load the port" button. The choice is kept in the browser, so later visits go straight to the bar. The same slider (`.dtR`, `.dt`) is under Settings in the menu, without the description, and its button shows only when another level is picked.
 
+While the bar runs on a computer, `#ldLess` below it offers the levels lighter than the one loading (Malcolm, 30 Dec 2026): panel buttons, level name in phosphor, one muted line each, lightest first. Never on phones, and not at low.
+
 ### Visit counter
 `#visits` on the home page (`3d/visits.js`): standard panel, phosphor JetBrains Mono digits on `--fp-bg` tiles, below the instrument units. It slides in and the digits roll up from zero once the port has loaded and is drawing smoothly; no roll with reduced motion. A Visits button in `#dockT` (home page only, added when the count arrives) hides and shows it like the instrument units, and the digits roll again each time it is shown (Malcolm, 30 Dec 2026). Label it "visits", not "visitors": the count is per browser session. It never takes clicks. On the home page the Latest update panel moves below it (beside it on phones). It is not shown in the tidy phone view; Controls brings it back.
 
