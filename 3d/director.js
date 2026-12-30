@@ -40,7 +40,8 @@ const ROUTES=[
 // town landmarks in the menu: id, button, and either the name of a line in LANDMARKS or a line of its own. Each is a slow lap round the place; one with only a button has a view of its own (tunnel, woolies, and those in FRONTS)
 const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['cannon','Round House cannon','Cannon at the Round House'],['tunnel','Whalers Tunnel walk'],['townhall','Town Hall','Fremantle Town Hall'],['markets','Fremantle Markets','Fremantle Markets'],['prison','Fremantle Prison','Fremantle Prison'],['gatehouse','Prison gatehouse',['Fremantle Prison gatehouse',341,1281,5,30,12,175]],['hospital','Fremantle Hospital',['Fremantle Hospital',-15,1424,14,96,18,225]],['hospitalpark','Hospital car park',['Fremantle Hospital car park, Fothergill Street',306,1500,6,110,24,-10]],
   ['museum','Maritime Museum','WA Maritime Museum'],['ovens','HMAS Ovens','HMAS Ovens'],['wrecks','Shipwrecks Museum','WA Shipwrecks Museum'],['station','Railway Station','Fremantle station'],
-  ['strip','Cappuccino Strip','The Cappuccino Strip'],['metropolis','Metropolis'],['bellaroma','Pizza Bella Roma'],['grilld',"Grill'd"],['courthouse','Old Courthouse'],['freosocial','Freo.Social'],['mall','High Street Mall','High Street Mall'],['kings','Kings Square and FOMO','FOMO and Kings Square'],['oval','Fremantle Oval','Fremantle Oval'],
+  ['strip','Cappuccino Strip','The Cappuccino Strip'],['metropolis','Metropolis'],['bellaroma','Pizza Bella Roma'],['grilld',"Grill'd"],['courthouse','Old Courthouse'],['freosocial','Freo.Social'],['highstreet',"High Street"],['unionstores',"Union Stores Building"],['chambers',"Central Chambers"],['pearses',"Pearse's Buildings and Commercial Hotel"],['highams',"Higham's Buildings"],
+  ['mall','High Street Mall','High Street Mall'],['kings','Kings Square and FOMO','FOMO and Kings Square'],['oval','Fremantle Oval','Fremantle Oval'],
   ['wheel','Ferris wheel','Norfolk pines and Ferris wheel'],['esplanade','Esplanade Hotel',['Esplanade Hotel',-250,976,6,66,20,-105]],['norfolk','Norfolk Hotel',['Norfolk Hotel',-27,1190,4,44,20,105]],['synagogue','Old Synagogue',['Old Synagogue',13,1191,5,36,18,-165]],['fishing','Fishing Boat Harbour','Fishing Boat Harbour'],['kailis',"Kailis'","Kailis', Fishing Boat Harbour"],['creatures','Little Creatures','Little Creatures'],['cicerellos',"Cicerello's","Cicerello's Landing"],['bathers','Bathers Beach House','Bathers Beach House'],['jshed','J Shed studios','J Shed studios, Bathers Beach'],['tafe','South Metropolitan TAFE','South Metropolitan TAFE'],['arts','Arts Centre',['Fremantle Arts Centre',1045,834,7,95,20]],
   ['basilica',"St Patrick's Basilica","St Patrick's Basilica"],['stjohns',"St John's Church","St John's Church"],['scots','Scots Church','Scots Church'],['portsbuilding','Fremantle Ports building','Fremantle Ports building'],['elders','Elders Wool Stores','Elders Wool Stores'],['woolies','Woolstores skate ledge'],['heirloom','Heirloom (Dalgety Wool Stores)','Heirloom, Dalgety Wool Stores'],['mantle','The Mantle','The Mantle, James Street']];
 
@@ -66,7 +67,12 @@ export const PRESETS=[['harbour','Whole harbour',430,120,6,0,-12.6,27],['entranc
    height, and the point looked at from each end [x, y, height] */
 const FRONTS={metropolis:['Metropolis, South Terrace',[-20.5,1016],[-19,1037],5,[-3,1029,4.6],[-3,1033,4.6]],bellaroma:['Pizza Bella Roma, South Terrace',[-35.5,914.5],[-34.5,931],4.8,[-20,922,4.2],[-20,925,4.2]],
   grilld:["Grill'd, South Terrace",[-19.5,972.5],[-22.5,952.5],4.8,[-36,969.5,3.9],[-40,966.5,3.9]],courthouse:['The Old Courthouse, Henderson Street',[208.5,1042.6],[182,1046.6],5,[197,1055,2.7],[192,1056,2.7]],
-  freosocial:['Freo.Social, Parry Street',[240,1153.5],[259,1160.5],6,[262,1140,3.4],[271,1141,3.4]]};
+  freosocial:['Freo.Social, Parry Street',[240,1153.5],[259,1160.5],6,[262,1140,3.4],[271,1141,3.4]],
+  highstreet:["High Street, West End",[-186.8,673.9],[-114,715.9],5.8,[-149.1,696.6,5.2],[-76.3,738.6,5.2]],
+  unionstores:["Union Stores Building, High Street",[-177.1,673.1],[-160.6,682.6],5,[-180.4,686.8,5.2],[-170.8,692.3,5.2]],
+  chambers:["Central Chambers, High Street",[-107.7,712.9],[-96.4,719.4],5.4,[-111.1,726.7,7],[-106.7,729.2,7]],
+  pearses:["Pearse's Buildings and the Commercial Hotel, High Street",[-93.7,734.7],[-77.3,744.2],6,[-83.1,725.2,7.8],[-74.4,730.2,7.8]],
+  highams:["Higham's Buildings, Market Street corner",[13,779.9],[11.2,795],6.2,[-7.3,789,5.2],[-8.6,795.2,5.2]]};
 const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORTH,...CAMPUS])LAPS[v[0]]=v[2];const CLOSE=Object.fromEntries(MEMORIALS.map(v=>[v[0],v[2]]));
 // the menus: button, heading, ids in PRESETS order (previous and next step through them in this order too)
 const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers','ricky']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck','boat']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North & East Fremantle','North and East Fremantle hotels and shops',NORTH.map(v=>v[0])],['Notre Dame','University of Notre Dame buildings',CAMPUS.map(v=>v[0])],['Memorials','Statues and memorials',MEMORIALS.map(v=>v[0])]];
@@ -229,7 +235,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]})
 
   /* ---------- preset views ---------- */
   // the ship to follow: one on the move, else the one alongside that was closest to sailing when last asked
-  const toGo=s=>s.d.kind==='sail'?9:s.mode==='load'?.9-s.load:.26+s.load;
+  const toGo=s=>s.d.kind==='sail'?9:s.d.kind==='veh'?s.mode==='unload'?s.load-.32:0:s.mode==='load'?.9-s.load:.26+s.load;
   function target(){const m=ships.filter(sailing);return m.find(s=>s===(key&&key.s))||m[0]||(key&&ships.find(s=>s===key.s&&s.state==='work'))||ships.filter(s=>s.state==='work').sort((a,b)=>toGo(a)-toGo(b))[0]||null;}
   const stage=s=>!s?'':!under(s)?'work':s.near||s.call?'near':'way';
   function follow(){const s=target();key={s,g:stage(s)};if(!s)return still('harbour');
