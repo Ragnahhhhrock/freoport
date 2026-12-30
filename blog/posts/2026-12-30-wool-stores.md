@@ -1,7 +1,7 @@
 ---
 title: The old wool stores, Heirloom and The Mantle rise in the east end
 date: 2026-12-30
-time: 13:50
+time: 13:57
 type: feature
 category: Scenery
 summary: The Elders and Dalgety wool stores, the Heirloom apartments inside one of them, and the Sunshine Harvester Building that housed The Mantle have been rebuilt from street photos.
