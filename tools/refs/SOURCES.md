@@ -1,6 +1,6 @@
 # Reference photographs for the 3D landmarks
 
-The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from these photographs on Wikimedia Commons. Apart from three credited vehicle photographs in the blog post on container trucks (`blog/img/container-trucks/photo-*.jpg`, resized), none of the photographs are copied into this repository or shown on the site. Sizes come from OpenStreetMap footprints and published figures, not from the photos.
+The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from these photographs on Wikimedia Commons. Apart from three credited vehicle photographs in the blog post on container trucks (`blog/img/container-trucks/photo-*.jpg`, resized) and three boat photographs in the post on private boats (`blog/img/private-boats/photo-*.jpg`, resized), none of the photographs are copied into this repository or shown on the site. Sizes come from OpenStreetMap footprints and published figures, not from the photos.
 
 ## Round House (36)
 
@@ -1053,3 +1053,18 @@ Other sources:
 - Fronts: photos on streetsoffreo.com.au and Google Street View, April, June and November 2024 (45 Henry Street October 2013), viewed only, not stored
 - Plans: OpenStreetMap API, read 30 Dec 2026 (ODbL). P&O Hotel outline: relation 17256639, trimmed about 1 m at the back where it met its neighbour
 - Estimated: all heights, roof shapes, backs and side walls, and which window goes where on walls hidden by trees or parked cars
+
+## Private boats (10)
+
+The flybridge cruiser follows the one beside the container ship Phoebe, the motor yacht follows Beluga. The others gave general proportions, fittings and colours.
+
+- [Phoebe, Fremantle, 2021 (05).jpg](https://commons.wikimedia.org/wiki/File:Phoebe,_Fremantle,_2021_(05).jpg), Bahnfrend, CC BY-SA 4.0
+- [Ship entry and boats up the harbour.jpg](https://commons.wikimedia.org/wiki/File:Ship_entry_and_boats_up_the_harbour.jpg), JarrahTree, CC BY 2.5 au
+- [Beluga, Fremantle, 2021 (01).jpg](https://commons.wikimedia.org/wiki/File:Beluga,_Fremantle,_2021_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Anya, Fremantle, 2016 (01).JPG](https://commons.wikimedia.org/wiki/File:Anya,_Fremantle,_2016_(01).JPG), Bahnfrend, CC BY-SA 4.0
+- [Infinity 8, Fremantle, 2016 (01).JPG](https://commons.wikimedia.org/wiki/File:Infinity_8,_Fremantle,_2016_(01).JPG), Bahnfrend, CC BY-SA 4.0
+- [Eagle One, Fremantle, 2017 (01).jpg](https://commons.wikimedia.org/wiki/File:Eagle_One,_Fremantle,_2017_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Paradise, Fremantle, 2017 (01).jpg](https://commons.wikimedia.org/wiki/File:Paradise,_Fremantle,_2017_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [00 1633 Motor yachts in Fremantle Harbour.jpg](https://commons.wikimedia.org/wiki/File:00_1633_Motor_yachts_in_Fremantle_Harbour.jpg), W. Bulach, CC BY-SA 4.0
+- [Autumn River Sunset.jpg](https://commons.wikimedia.org/wiki/File:Autumn_River_Sunset.jpg), Jopparker, CC BY-SA 4.0
+- [Club sailing on the Swan. - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Club_sailing_on_the_Swan._-_panoramio.jpg), grumpylumixuser, CC BY 3.0

@@ -243,7 +243,7 @@ body.phone.tidy #p30 span,body.phone #p30 span{display:inline}
 <script>/* set before anything is drawn, so the controls never flash up */(function(){var q=window.PHONE=matchMedia('(max-width:600px),(max-height:480px) and (pointer:coarse)'),c=document.body.classList,f=function(){c.toggle('phone',q.matches)};c.add('tidy');f();if(q.addEventListener)q.addEventListener('change',f)})();</script>
 <canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldName" role="img" aria-label="Freo Port"><i class="st" style="--d:0s;--n:.45s"></i><i style="--d:0.45s;--n:0.13s">f</i><i style="--d:0.58s;--n:0.11s">r</i><i style="--d:0.69s;--n:0.14s">e</i><i style="--d:0.83s;--n:0.17s">o</i><i style="--d:1s;--n:0.14s"> </i><i style="--d:1.14s;--n:0.12s">p</i><i style="--d:1.26s;--n:0.15s">o</i><i style="--d:1.41s;--n:0.11s">r</i><i style="--d:1.52s">t</i></div><form id="ldAsk" class="dt"><label for="ldDetail">Detail</label><input id="ldDetail" class="dtR" type="range" min="0" max="2" step="1"><div class="dtN" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span></div><p></p><button type="submit">Load the port</button></form><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>
 <script>window.LOAD=(function(){
-  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/bus-stops.js":[34],"/personal-space.js":[5],"/bus-people.js":[5],"/signs.js":[19],"/lights.js":[1],"/port-lights.js":[1],"/port.js":[5],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[12],"/people-data.js":[80],"/cafes.js":[3],"/people.js":[11],"/riders.js":[6],"/cyclists.js":[7],"/roadmarks.js":[5],"/beach.js":[4],"/drone.js":[4],"/transport.js":[5],"/sound.js":[8],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[1],"/3d/cannon.js":[5],"/3d/deckfolk.js":[6],"/3d/dining-data.js":[4],"/3d/dining.js":[8],"/3d/director.js":[22],"/3d/drone.js":[3],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/harbourrail.js":[7],"/3d/hunt.js":[18],"/3d/jshed.js":[5],"/3d/kit.js":[5],"/3d/landmarks.js":[32],"/3d/linework.js":[3],"/3d/molefolk.js":[3],"/3d/monument.js":[12],"/3d/northfreo.js":[19],"/3d/northmole.js":[4],"/3d/notredame.js":[21],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/portbeach.js":[12],"/3d/r3d.js":[18],"/3d/railway.js":[8],"/3d/roadmarks.js":[1],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/strip.js":[12],"/3d/structures.js":[16],"/3d/tafe.js":[11],"/3d/terrain-data.js":[33],"/3d/terrain.js":[4],"/3d/towlines.js":[7],"/3d/trees-data.js":[93],"/3d/trees.js":[8],"/3d/truckstop.js":[10],"/3d/twowheel.js":[4],"/3d/vehiclelights.js":[2],"/3d/vessels.js":[20],"/3d/visits.js":[3],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/yards-data.js":[26],"/3d/yards.js":[3],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[475,1652174],"/3d/data/landmarks.bin":[73,532800]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/bus-stops.js":[34],"/personal-space.js":[5],"/bus-people.js":[5],"/signs.js":[19],"/lights.js":[1],"/port-lights.js":[1],"/port.js":[5],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/pleasure.js":[6],"/wildlife.js":[12],"/people-data.js":[80],"/cafes.js":[3],"/people.js":[11],"/riders.js":[6],"/cyclists.js":[7],"/roadmarks.js":[5],"/beach.js":[4],"/drone.js":[4],"/transport.js":[5],"/sound.js":[8],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[1],"/3d/cannon.js":[5],"/3d/deckfolk.js":[6],"/3d/dining-data.js":[4],"/3d/dining.js":[8],"/3d/director.js":[22],"/3d/drone.js":[3],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/harbourrail.js":[7],"/3d/hunt.js":[18],"/3d/jshed.js":[5],"/3d/kit.js":[5],"/3d/landmarks.js":[32],"/3d/linework.js":[3],"/3d/molefolk.js":[3],"/3d/monument.js":[12],"/3d/northfreo.js":[19],"/3d/northmole.js":[4],"/3d/notredame.js":[21],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/pleasure.js":[8],"/3d/portbeach.js":[12],"/3d/r3d.js":[18],"/3d/railway.js":[8],"/3d/roadmarks.js":[1],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/strip.js":[12],"/3d/structures.js":[16],"/3d/tafe.js":[11],"/3d/terrain-data.js":[33],"/3d/terrain.js":[4],"/3d/towlines.js":[7],"/3d/trees-data.js":[93],"/3d/trees.js":[8],"/3d/truckstop.js":[10],"/3d/twowheel.js":[4],"/3d/vehiclelights.js":[2],"/3d/vessels.js":[20],"/3d/visits.js":[3],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/yards-data.js":[26],"/3d/yards.js":[3],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[475,1652174],"/3d/data/landmarks.bin":[73,532800]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
   for(var k in F)sum+=F[k][0];
   function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
   function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
@@ -378,9 +378,10 @@ display:inline-flex;align-items:center;gap:var(--mgm-gap);box-sizing:border-box;
 <script src="/port-lights.js?v=1"></script>
 <script src="/3d/observed.js"></script>
 <script src="/port.js?v=1"></script>
-<script src="/ferries.js?v=3"></script>
+<script src="/ferries.js?v=4"></script>
 <script src="/aircraft.js?v=1"></script>
 <script src="/watercraft.js?v=1"></script>
+<script src="/pleasure.js?v=1"></script>
 <script src="/wildlife.js?v=6"></script>
 <script src="/people-data.js?v=4"></script>
 <script src="/cafes.js?v=1"></script>
@@ -837,17 +838,14 @@ const tugs=[0,1,2,3].map(i=>{const hx=185+i*38,hy=QS-9;return{x:hx,y:hy,a:Math.P
 const isSea=(x,y)=>LAYERS.water.some(w=>x>=w.x0&&x<=w.x1&&y>=w.y0&&y<=w.y1&&inPoly(x,y,w.f))||!inPoly(x,y,LAND.f);
 const onWater=(x,y)=>isSea(x,y)||(isSea(x+3,y)+isSea(x-3,y)+isSea(x,y+3)+isSea(x,y-3)>=2); // a lone land pixel in open water is polygon noise, not shore
 function railNear(r,x,y){let bi=0,bd=1e18;for(let i=0;i<r.p.length;i++){const dx=r.p[i][0]-x,dy=r.p[i][1]-y,d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i;}}return r.cum[bi];}
-/* The pilot boat lies at Victoria Quay beyond the tugs and goes out for each ship (updatePilot). The launch runs a closed loop in the basin above the last berth. */
-(function(){const m=[],x0=1290,x1=1385,y0=225,y1=345,r=30;[[x1-r,y0+r,-90],[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180]].forEach(c=>{for(let i=0;i<=6;i++){const k=(c[2]+i*15)*rad;m.push([c[0]+r*Math.cos(k),c[1]+r*Math.sin(k)]);}});m.push(m[0]);
-  boats.push({len:19.2,wid:6.1,hull:'#1d242b',pilot:true,top:60,home:[372,QS-5],x:372,y:QS-5,a:Math.PI,vx:0,vy:0,v:0,ph:'home',path:null,rel:null,s:null,climb:0},{len:12,wid:3.9,sp:18,hull:'#e0e3e5',loop:mkRoute(m,0),s:100});
-  const b=boats[1];b.v=0;const q=loopAt(b.loop,b.s);b.x=q.x;b.y=q.y;b.a=q.a;b.dx=1;})();
+/* The pilot boat lies at Victoria Quay beyond the tugs and goes out for each ship (updatePilot). Private boats passing through are in pleasure.js. */
+boats.push({len:19.2,wid:6.1,hull:'#1d242b',pilot:true,top:60,home:[372,QS-5],x:372,y:QS-5,a:Math.PI,vx:0,vy:0,v:0,ph:'home',path:null,rel:null,s:null,climb:0});
 const pilotCraft=boats[0];
-function loopAt(r,s){const w=k=>routeXY(r,((k%r.len)+r.len)%r.len),q=w(s),a=w(s-5),b=w(s+5);return{x:q[0],y:q[1],a:Math.atan2(b[1]-a[1],b[0]-a[0])};}
 /* ---- hull collision test: two rectangles at any angle, m metres of clearance ---- */
 function hullsMeet(A,B,m=0){const dx=B.x-A.x,dy=B.y-A.y,R=(A.len+B.len+A.wid+B.wid)/2+m;if(dx*dx+dy*dy>R*R)return false;
   const ca=Math.cos(A.a||0),sa=Math.sin(A.a||0),cb=Math.cos(B.a||0),sb=Math.sin(B.a||0),c=Math.abs(ca*cb+sa*sb),s=Math.abs(ca*sb-sa*cb),al=A.len/2,aw=A.wid/2,bl=B.len/2,bw=B.wid/2;
   return Math.abs(dx*ca+dy*sa)<al+bl*c+bw*s+m&&Math.abs(-dx*sa+dy*ca)<aw+bl*s+bw*c+m&&Math.abs(dx*cb+dy*sb)<bl+al*c+aw*s+m&&Math.abs(-dx*sb+dy*cb)<bw+al*s+aw*c+m;}
-function hullAt(o,q,m){for(const L of[ships,tugs,boats,anchored,ferries,CRAFT])for(const w of L)if(w!==o&&w.vis!==false&&hullsMeet(q,w,m))return w;return null;}
+function hullAt(o,q,m){for(const L of[ships,tugs,boats,anchored,ferries,CRAFT,PLEASURE.L])for(const w of L)if(w!==o&&w.vis!==false&&hullsMeet(q,w,m))return w;return null;}
 for(let i=fishBoats.length-1;i>=0;i--)if(fishBoats.some((b,j)=>j<i&&hullsMeet({x:b.x,y:b.y,a:b.a,len:b.len,wid:4},{x:fishBoats[i].x,y:fishBoats[i].y,a:fishBoats[i].a,len:fishBoats[i].len,wid:4},.5)))fishBoats.splice(i,1);
 for(let i=lotSlots.length-1;i>=0;i--)if(rectNearRoad(lotSlots[i].x,lotSlots[i].y,9,5,1))lotSlots.splice(i,1); // no parked cars on a road
 
@@ -1938,15 +1936,15 @@ const gap={};function gapFor(k,to,test){const g=gap[k]||(gap[k]={at:-9,ok:false}
 const yachtTrack=f=>f.x>-430&&f.x<-100&&(()=>{const R=berths.find(b=>b.sched).route,q=routeXY(R,railNear(R,f.x,f.y));return Math.hypot(q[0]-f.x,q[1]-f.y)<42;})();
 /* the time was changed: finish whatever was under way, so nothing is left in the path of a ferry that has just jumped along its track */
 function settle(){ships.forEach(s=>{const b=s.berth;s.call=false;s.tugs=null;s.ladder=null;s.moor=1;if(s.state==='arrive'){s.s=b.route.len;s.x=b.x;s.y=s.by===undefined?b.y:s.by;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=s.near=false;}else if(s.state==='depart'){s.dead=true;b.ship=null;b.timer=rnd(8,18);}});
-  [...tugs,pilotCraft].forEach(t=>{t.x=t.home[0];t.y=t.home[1];t.a=Math.PI;t.vx=t.vy=0;t.ph='home';t.path=t.rel=t.line=t.ln=t.legs=t.s=t.role=null;t.set=t.fast=false;if(!t.pilot)t.b=null;else{t.v=0;t.climb=0;}});}
-function updateShips(dt){
+  [...tugs,pilotCraft].forEach(t=>{t.x=t.home[0];t.y=t.home[1];t.a=Math.PI;t.vx=t.vy=0;t.ph='home';t.path=t.rel=t.line=t.ln=t.legs=t.s=t.role=null;t.set=t.fast=false;if(!t.pilot)t.b=null;else{t.v=0;t.climb=0;}});PLEASURE.stale=true;}
+function updateShips(dt){let due=false; // a ship is ready to go and waiting for the private boats in the basin: no more are let in until she has gone
   ships.forEach(s=>{
     const b=s.berth,mine=s.tugs||[],all=(ph,k)=>mine.length>0&&mine.every(t=>t.ph===ph&&t[k]),set=mine.length>0&&mine.every(t=>t.set);
     if(s.state==='arrive'){
       const swing=!b.sched;
       if(!swing){const rem=b.route.len-s.s;s.v=clamp(rem*.2,5,s.d.vmax||46);s.s=Math.min(b.route.len,s.s+s.v*dt);const q=routeAt(b.route,s.s);s.x=q.x;s.y=q.y;s.a=angLerp(s.a,q.a,Math.min(1,dt*3));s.moving=true;s.near=rem<300;}
       else if(s.s<b.sw){ // slow ahead in Gage Roads while the pilot boards; wait short of the tugs until they are on station; past the moles only once every tug is in place
-        if(!s.clear)s.clear=s.pilot&&mine.length>0&&mine.every(t=>t.ph==='wait')&&tugs.every(t=>t.s===s||t.ph==='home')&&basinClear();
+        if(!s.clear)s.clear=s.pilot&&mine.length>0&&mine.every(t=>t.ph==='wait')&&tugs.every(t=>t.s===s||t.ph==='home')&&PLEASURE.clear(40)&&basinClear();
         const fast=s.fast||(s.fast=s.clear&&mine.every(t=>t.fast)),gate=chanAt(s.clear?-1200:-1700),rem=b.sw-s.s,lim=fast||s.s>gate+60?1e9:Math.max(0,gate-s.s);
         const want=Math.min(!s.pilot?6:!fast?18:Math.min(30,seaSpeed(s.x)),Math.max(rem*.2,3),lim>2?lim*.2:0);s.v+=clamp(want-s.v,-16*dt,6*dt);s.s=Math.min(b.sw,s.s+Math.min(s.v,lim)*dt);if(b.sw-s.s<.3)s.s=b.sw;
         const q=routeAt(b.route,s.s);s.x=q.x;s.y=q.y;s.a=turnTo(s.a,rem<40?0:q.a,.3*dt);s.moving=s.v>1;s.near=rem<230;}
@@ -1956,13 +1954,13 @@ function updateShips(dt){
       if(b.route.len-s.s<.6){s.moor=0;s.stage=null;s.x=b.x;s.y=s.by===undefined?b.y:s.by;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=false;s.near=false;}
     }
     else if(s.state==='work'){
-      if(s.d.kind==='sail'){if(!leeuwinAt(vNow()).here&&maySail()&&ferriesClear(0,45,yachtTrack)){s.state='depart';s.s=0;s.v=2;s.a=(b.a||0)+Math.PI;s.moving=false;s.near=false;}}
+      if(s.d.kind==='sail'){if(!leeuwinAt(vNow()).here&&maySail()&&ferriesClear(0,45,yachtTrack)&&(PLEASURE.clear()||!(due=true))){s.state='depart';s.s=0;s.v=2;s.a=(b.a||0)+Math.PI;s.moving=false;s.near=false;}}
       else{
         if(b.side==='S'&&!s.call)s.load+=(s.mode==='unload'?-1:1)*dt*.011;
         if(s.mode==='unload'&&(s.d.kind==='cont'?s.plan&&s.plan.off===s.plan.nd:s.load<=.32))s.mode='load';
-        if(s.mode==='load'&&(s.d.kind==='cont'?PORT.done(s):s.load>=.9)&&!s.call&&maySail()&&!yachtDue()&&basinClear())s.call=true;
+        if(s.mode==='load'&&(s.d.kind==='cont'?PORT.done(s):s.load>=.9)&&!s.call&&maySail()&&!yachtDue()&&basinClear()){if(PLEASURE.clear(150))s.call=true;else due=true;}
         const tied=s.moor===undefined?1:s.moor;s.moor=s.call?set&&!s.folk?Math.max(0,tied-dt/8):tied:Math.min(1,tied+dt/11); // lines ashore one after another; let go again once the tugs are fast
-        if(s.call&&set&&!s.folk&&s.moor<=0){s.call=false;s.state='depart';s.off=false;s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
+        if(s.call&&set&&!s.folk&&s.moor<=0&&PLEASURE.clear()){s.call=false;s.state='depart';s.off=false;s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
     }
     else if(s.state==='depart'){
       const off=!b.sched&&s.s<b.outSw;
@@ -1973,6 +1971,7 @@ function updateShips(dt){
     }
     if(s.d.kind==='sail')s.sails=s.state==='work'?0:clamp((-1000-s.x)/300,0,1); // sails go up once she is clear of the entrance
   });
+  PLEASURE.wants(due);
   for(let i=ships.length-1;i>=0;i--)if(ships[i].dead){if(selected===ships[i])selectShip(null);ships.splice(i,1);}
 }
 /* ---- tugs ----
@@ -2103,14 +2102,7 @@ function updatePilot(b,dt){const x0=b.x,y0=b.y,s=b.s&&ships.includes(b.s)?b.s:nu
     else if(b.ph==='clear'){if(relLegs(b,s,dt)||b.legs.length<2&&Math.abs(b.rel.v)<4){s.ladder=null;b.rel=null;if(inb)s.pilot=true;if(inb)tugPath(b,'back',inward(b,b.x+40,0));else{b.ph='hold';}}else if(b.legs.length<3)s.ladder=null;}
   }
   b.v=Math.hypot(b.x-x0,b.y-y0)/dt;b.moving=b.v>.3;}
-/* ---- small craft: stay on their loop and stop for anything ahead ---- */
-function updateBoats(dt){
-  boats.forEach(b=>{if(b.pilot)return updatePilot(b,dt);let go=true;const L=b.v*b.v/20+b.len/2+8;
-    for(let k=2;k<=L&&go;k+=5){const q=loopAt(b.loop,b.s+k);if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},6))go=false;}
-    b.v+=clamp((go?b.sp:0)-b.v,-14*dt,6*dt);const q=loopAt(b.loop,b.s+b.v*dt);
-    if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},1)){b.v=0;return;}
-    b.s=(b.s+b.v*dt)%b.loop.len;b.x=q.x;b.y=q.y;b.a=q.a;});
-}
+function updateBoats(dt){boats.forEach(b=>updatePilot(b,dt));PLEASURE.update(dt);}
 function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);RIDERS.crowd(trMs);SPACE.step(dt);WILD.update(dt);BEACH.update(dt);DRONE.update(dt);} // small steps, so nothing jumps past anything at 8x
 let fLast=0;
 function step(dt){
@@ -2911,7 +2903,7 @@ function draw(t){
   ships.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.4,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
   anchored.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.8,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
   boats.forEach(b=>add(2,depth(b.x,b.y),rock(b,3.4,()=>withFrame(b.x,b.y,b.a,()=>drawBoat(b)))));
-  CRAFT.forEach(c=>add(2,depth(c.x,c.y),()=>drawCraft(c)));if(DRONE.o.here)add(2,depth(DRONE.o.x,DRONE.o.y),drawDrone);
+  CRAFT.forEach(c=>add(2,depth(c.x,c.y),()=>drawCraft(c)));PLEASURE.L.forEach(b=>add(2,depth(b.x,b.y),rock(b,2.4,()=>drawPleasure(b))));if(DRONE.o.here)add(2,depth(DRONE.o.x,DRONE.o.y),drawDrone);
   tugs.forEach(tg=>add(2,tugDepth(tg),rock(tg,3.4,()=>drawTugR(tg))));
   cranes.forEach(c=>add(2,Math.max(depth(c.cx,QN+8),c.b.ship?depth(c.b.ship.x,c.b.ship.y)+1:-1e9),()=>drawCrane(c)));
   cranes.forEach(c=>{if(c.pad)add(1,depth(c.cx,PADY),()=>box(c.cx-6.2,PADY-2.7,12.4,5.4,5.2,c.pad.c,c.pad.c,false));});
@@ -3127,7 +3119,7 @@ PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
 <script type="module" src="/3d/r3d.js?v=98" onerror="LOAD.fail()"></script>
-<script src="/sound.js?v=10"></script>
+<script src="/sound.js?v=11"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');

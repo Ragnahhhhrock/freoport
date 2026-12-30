@@ -61,4 +61,8 @@ module.exports={
   tafe:{slug:'tafe-campus',file:'round-the-campus',hour:14,pre:5,secs:9,setup:()=>{show(follow(()=>({x:-522,y:404,h:4}),64,[-112,-44],[25,21],9));}},
   campus:{slug:'notre-dame',file:'over-the-campus',hour:15.5,pre:5,secs:10,setup:()=>{show(follow(()=>({x:-285,y:675,h:5}),150,[165,205],[27,23],10));}}, // the University of Notre Dame's West End buildings
   pandohotel:{slug:'notre-dame',file:'round-the-hotel',hour:9.5,pre:5,secs:9,setup:()=>{show(follow(()=>({x:-262,y:648,h:5}),42,[128,172],[24,21],9));}},
+  // private boats (private-boats): put on their lane where they are wanted, then left to run
+  mastup:{slug:'private-boats',file:'raising-the-mast',hour:9.5,pre:5,secs:10,still:.55,setup:()=>{PLEASURE.L.length=0;ships.forEach(s=>{s.call=false;});const W=PLEASURE.W.out.sail,b=PLEASURE.add('out',W.spot-4,'sloop');b.col=1;until(()=>b.hold>0&&b.hold<26);simSpeed=2.5;show(follow(()=>({x:b.x,y:b.y,h:3.6,a:b.a}),15.5,[62,40],[14,12],10,0,true));}},
+  cruiserout:{slug:'private-boats',file:'cruiser-heading-out',hour:9.5,pre:5,secs:9,setup:()=>{PLEASURE.L.length=0;const W=PLEASURE.W.out.lane,b=PLEASURE.add('out',W.free+640,'fly');b.col=0;const c=PLEASURE.add('out',W.free+590,'open');c.col=1;show(follow(()=>({x:b.x,y:b.y,h:1.6,a:b.a}),15.5,[128,108],[14,13],9,0,true));}},
+  undersail:{slug:'private-boats',file:'yacht-under-sail',hour:9.5,pre:5,secs:9,setup:()=>{PLEASURE.L.length=0;const W=PLEASURE.W.out.sail,b=PLEASURE.add('out',W.free+1500,'sloopL');b.col=0;until(()=>b.set>.99,80);FILM.skip(4);show(follow(()=>({x:b.x,y:b.y,h:5.4,a:b.a}),23,[-150,-122],[14,12],9,0,true));}},
 };

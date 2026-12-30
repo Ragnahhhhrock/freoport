@@ -1,7 +1,7 @@
 ---
 title: South Metropolitan TAFE gets its sawtooth sheds, brick halls and fish mural
 date: 2026-12-30
-time: 10:22
+time: 10:29
 type: feature
 category: Scenery
 summary: The Fremantle TAFE campus is rebuilt block by block from street and aerial views, from the 2005 Maritime Centre to the green-doored sheds on Slip Street.
