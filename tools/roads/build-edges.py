@@ -4,7 +4,7 @@ Every lane, turn, truck route and bus route is driven once with the longest vehi
 the railway, water or a bus stop. Writes: the road and footpaths in 3d/data/harbour.json; road-corners.js (the rounded corners, for the map and nearRoad); 3d/kerbs-data.js (gaps in the kerbs); and moves trees that a corner reaches."""
 import bisect,json,math,os,re,sys
 from shapely.geometry import LineString,Point,Polygon,MultiPoint,box
-from shapely.ops import unary_union,nearest_points
+from shapely.ops import linemerge,nearest_points,unary_union
 from shapely.prepared import prep
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..');HP=R+'/3d/data/harbour.json'
 d=json.load(open(sys.argv[1]));H=json.load(open(HP));E=d['E'];M=.35 # M: clear road kept beside the wheels
@@ -44,7 +44,7 @@ def drive(X,Y,fns,s0,s1,st,C=None):
     core.append(LineString(list(zip(X,Y))).buffer(.9,cap_style=2,resolution=2))
     for fn in fns:
         s=s0
-        while s<=min(s1,p[2][-1]):
+        while s<=min(s1,p[2][-1]-s0): # a trip ends with the front bumper at the end of the road
             for b in fn(p,s):
                 if not CL.contains(b):continue
                 if not OK.contains(b) and not STN.contains(b.centroid):need.append(b)
@@ -74,11 +74,13 @@ put('kerb',foot,.1,3);put('road',road,.06,8)
 # ---- gaps in the kerbs: [x, y, radius] where traffic drives across the edge (bridge ends, gates, yards), over the railway and at the edge of the model; a fourth value of 1 is a ramp down to the road at a pedestrian crossing
 edge=unary_union([p.boundary for p in parts(road)]);gaps=[]
 def gap(g,r=.0,most=6):
+    if hasattr(g,'geoms'):g=linemerge([l for l in g.geoms if l.geom_type=='LineString'])
     for l in getattr(g,'geoms',[g]):
         if l.is_empty or l.length<.05:continue
         n=max(1,math.ceil(l.length/most))
         for k in range(n):q=l.interpolate((k+.5)/n,normalized=True);gaps.append([round(q.x,1),round(q.y,1),round(l.length/n/2+r,1)])
 gap(edge.intersection(unary_union(core)),.7);gap(edge.intersection(deck.buffer(1.2)),.3);gap(edge.intersection(lay('ballast').buffer(.6)),.2);gap(edge.intersection(box(-9e3,-9e3,9e3,9e3).difference(clip.buffer(-3))),.5);gap(edge.intersection(lay('pier').buffer(.5)),.3)
+for r in d['pave']:gap(edge.intersection(Polygon(pt(r[0])).buffer(0).buffer(.35)),.4,12) # car parks paved from edge to edge
 yard=MultiPoint(d['yard']).buffer(.75,resolution=1) if d['yard'] else Polygon();gap(edge.intersection(yard),.6)
 nz=0
 for x,y,c,s,h in d['zeb']:

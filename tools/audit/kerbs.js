@@ -1,8 +1,7 @@
-/* Checks that everything that drives keeps to the road and to its lane.
-   node tools/audit/lanes.js [page=/map/] [simulated seconds=900] [hour=16.5] [places to list=12]
+/* Checks that nothing that drives goes past the kerb or over the middle of the road. Which lane it is in is checked by lanes.js.
+   node tools/audit/kerbs.js [page=/map/] [simulated seconds=900] [hour=16.5] [places to list=12]
    off: part of a vehicle past the kerb line (the edge of the drawn road, 3d/data/harbour.json, or of a bridge deck). wrong: over the middle of a two-way road away from a junction.
-   Both must be 0. rightTurns: right turns off a two-lane carriageway, and how many were made from the right-hand lane (these must match).
-   changes: lane changes. rightLane: share of time that vehicles on two-lane carriageways spend in the right-hand lane. */
+   Both must be 0. */
 const open=require('../wildlife/open');
 (async()=>{const o=await open(process.argv[2]||'/map/',undefined,true),p=o.p;await p.waitForTimeout(1500);
 const r=await p.evaluate(async({S,h,N})=>{timeMode='manual';manualHour=h;simSpeed=1;const H=await(await fetch('/3d/data/harbour.json')).json(),C=10,G=new Map(),B=new Map(),key=(x,y)=>Math.floor(x/C)*20000+Math.floor(y/C);
@@ -12,7 +11,7 @@ const r=await p.evaluate(async({S,h,N})=>{timeMode='manual';manualHour=h;simSpee
  const inn=(x,y)=>{for(const q of R){if(x<q.b[0]||x>q.b[1]||y<q.b[2]||y>q.b[3])continue;let c=false;for(const f of q.r)for(let i=0,j=f.length-2;i<f.length;j=i,i+=2)if((f[i+1]>y)!==(f[j+1]>y)&&x<(f[j]-f[i])*(y-f[i+1])/(f[j+1]-f[i+1])+f[i])c=!c;if(c)return true;}return false;};
  const past=(x,y)=>{let d=9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const e of G.get(key(x+a*C,y+b*C))||[]){const dx=e[2]-e[0],dy=e[3]-e[1],t=clamp(((x-e[0])*dx+(y-e[1])*dy)/(dx*dx+dy*dy||1),0,1);d=Math.min(d,Math.hypot(x-e[0]-dx*t,y-e[1]-dy*t));}const k=Math.floor(x)*20000+Math.floor(y);let c=d>1.5?B.get(k):undefined;if(c===undefined){c=inn(x,y);if(d>1.5)B.set(k,c);}return c?0:d;};
  const deck=(x,y)=>BRG.some(b=>{const dx=x-b.g.S[0],dy=y-b.g.S[1],u=dx*b.ex+dy*b.ey,s=-dx*b.ey+dy*b.ex;return u>b.u0-34&&u<b.u1+34&&Math.abs(s)<b.hw;});
- const r={off:0,wrong:0,worst:{},samples:0,changes:0,rightTurns:[0,0],lanes:[0,0],at:{off:{},wrong:{}}},cur=new Map();const dt=.05;let T=0,n=0;
+ const r={off:0,wrong:0,worst:{},samples:0,at:{off:{},wrong:{}}},cur=new Map();const dt=.05;let T=0,n=0;
  const mark=(k,v,x,y,d)=>{r[k]++;const q=r.at[k],i=v.t+'@'+Math.round(x/12)*12+','+Math.round(y/12)*12;const z=q[i]=q[i]||[0,0];z[0]++;z[1]=Math.max(z[1],+d.toFixed(2));};
  for(;T<S;T+=dt){update(dt);n++;if(n%5)continue;
   for(const v of[...RTV,...BUSV]){if(!v.bd||v.x===undefined||inStn(v.x,v.y)||Math.hypot(v.x-RT.CX,v.y-RT.CY)>RT.R)continue;r.samples++;let D=0,X=0,Y=0;
@@ -22,7 +21,7 @@ const r=await p.evaluate(async({S,h,N})=>{timeMode='manual';manualHour=h;simSpee
    
    // over the middle line: compare with the road the vehicle is on
    let e=null,near=3;const A=LV.at(v,v.s-12),B=LV.at(v,v.s+12),bend=((B[0]-v.x)*(v.x-A[0])+(B[1]-v.y)*(v.y-A[1]))/(Math.hypot(B[0]-v.x,B[1]-v.y)*Math.hypot(v.x-A[0],v.y-A[1])||1)<.97; // turning into a side street or a car park
-   RT.laneAt(v.x,v.y,3,(q,d)=>{if(d<near&&q.e.dx*v.hx+q.e.dy*v.hy>.97){near=d;e=q;}});if(e&&e.e.lanes.length>1)r.lanes[e.li]++;if(e&&!bend&&!e.e.one&&!e.e.br&&e.u>9+v.L&&e.e.len-e.u>9+v.L){const a=RT.nodes[e.e.a],s=(v.x-a[0])*e.e.dy-(v.y-a[1])*e.e.dx;if(s-hw<-.15)mark('wrong',v,v.x,v.y,hw-s);}}}
- r.changes=RT.moved||0;r.rightTurns=RT.rights||[0,0];for(const k in r.at)r.at[k]=Object.entries(r.at[k]).sort((a,b)=>b[1][1]-a[1][1]).slice(0,N);const m=r.lanes;r.rightLane=+(m[1]/(m[0]+m[1]||1)).toFixed(3);delete r.lanes;
+   RT.laneAt(v.x,v.y,3,(q,d)=>{if(d<near&&q.e.dx*v.hx+q.e.dy*v.hy>.97){near=d;e=q;}});if(e&&!bend&&!e.e.one&&!e.e.br&&e.u>9+v.L&&e.e.len-e.u>9+v.L){const a=RT.nodes[e.e.a],s=(v.x-a[0])*e.e.dy-(v.y-a[1])*e.e.dx;if(s-hw<-.15)mark('wrong',v,v.x,v.y,hw-s);}}}
+  for(const k in r.at)r.at[k]=Object.entries(r.at[k]).sort((a,b)=>b[1][1]-a[1][1]).slice(0,N);
  return{...r,vehicles:RTV.length,buses:BUSV.length};},{S:+(process.argv[3]||900),h:+(process.argv[4]||16.5),N:+(process.argv[5]||12)});
 console.log(JSON.stringify(r));await o.close();})();
