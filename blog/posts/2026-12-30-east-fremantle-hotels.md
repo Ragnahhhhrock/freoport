@@ -1,7 +1,7 @@
 ---
 title: The Left Bank and the Tradewinds Hotel join East Fremantle
 date: 2026-12-30
-time: 13:55
+time: 14:15
 type: feature
 category: Scenery
 summary: Two East Fremantle hotels that were plain boxes are now modelled from street views and satellite pictures, with their verandahs, turret, rooftop terrace, pool and pines.

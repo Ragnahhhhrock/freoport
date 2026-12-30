@@ -25,6 +25,8 @@ module.exports={
   esplanade:{slug:'esplanade-hotel',file:'around-the-corner',crf:25,hour:15.2,pre:10,secs:10,still:.42,setup:()=>{show(follow(()=>({x:-254,y:968,h:6,a:0}),56,[-140,-66],[27,23],10));}},
   leftbank:{slug:'east-fremantle-hotels',file:'left-bank-lap',crf:26,hour:15,pre:10,secs:9,still:.35,setup:()=>{show(follow(()=>({x:2206,y:789,h:4.5,a:0}),30,[112,168],[17,14],9));}},
   tradewinds:{slug:'east-fremantle-hotels',file:'tradewinds-pass',crf:26,hour:10,pre:10,secs:9,still:.6,setup:()=>{show(follow(()=>({x:1945,y:887,h:4,a:0}),52,[118,186],[24,26],9));}},
+  norfolk:{slug:'norfolk-hotel-old-synagogue',file:'norfolk-hotel',crf:25,hour:10.2,pre:20,secs:9,still:.5,setup:()=>{show(follow(()=>({x:-26,y:1188,h:4,a:0}),23,[72,118],[17,14],9));}},
+  synagogue:{slug:'norfolk-hotel-old-synagogue',file:'old-synagogue',crf:25,hour:15.4,pre:20,secs:9,still:.4,setup:()=>{show(follow(()=>({x:13,y:1190,h:5,a:0}),21,[-138,-205],[15,17],9));}},
   swanhotel:{slug:'north-fremantle',file:'swan-hotel-lap',hour:9.2,pre:20,secs:9,still:.5,setup:()=>{show(follow(()=>({x:1868,y:143,h:4.4,a:0}),25,[48,-38],[13,13],9));}},
   // the same slow turn at each level of detail; the blog film is the three joined end to end
   detaillow:{detail:'low',slug:'detail-slider',file:'low',day:SAT,hour:16.2,pre:20,secs:3,setup:()=>{show(follow(()=>({x:-150,y:800,h:6,a:0}),330,[-30,-18],[17,17],3));}},
@@ -83,6 +85,9 @@ module.exports={
   // private boats (private-boats): put on their lane where they are wanted, then left to run
   mastup:{slug:'private-boats',file:'raising-the-mast',hour:9.5,pre:5,secs:10,still:.55,setup:()=>{PLEASURE.L.length=0;ships.forEach(s=>{s.call=false;});const W=PLEASURE.W.out.sail,b=PLEASURE.add('out',W.spot-4,'sloop');b.col=1;until(()=>b.hold>0&&b.hold<26);simSpeed=2.5;show(follow(()=>({x:b.x,y:b.y,h:3.6,a:b.a}),15.5,[62,40],[14,12],10,0,true));}},
   cruiserout:{slug:'private-boats',file:'cruiser-heading-out',hour:9.5,pre:5,secs:9,setup:()=>{PLEASURE.L.length=0;const W=PLEASURE.W.out.lane,b=PLEASURE.add('out',W.free+640,'fly');b.col=0;const c=PLEASURE.add('out',W.free+590,'open');c.col=1;show(follow(()=>({x:b.x,y:b.y,h:1.6,a:b.a}),15.5,[128,108],[14,13],9,0,true));}},
+  heirloom:{slug:'wool-stores',file:'along-beach-street',crf:28,hour:16.5,pre:5,secs:10,setup:()=>{show(follow(()=>({x:858,y:556,h:8}),62,[212,158],[17,13],10));}}, // the Dalgety Wool Stores, from the railway side
+  elders:{slug:'wool-stores',file:'round-elders',crf:28,hour:15.5,pre:5,secs:9,setup:()=>{show(follow(()=>({x:455,y:596,h:7}),82,[215,165],[22,16],9));}},
+  mantle:{slug:'wool-stores',file:'past-the-mantle',crf:28,hour:16,pre:5,secs:9,setup:()=>{show(follow(()=>({x:962,y:533,h:3}),42,[205,150],[17,13],9));}},
   undersail:{slug:'private-boats',file:'yacht-under-sail',hour:9.5,pre:5,secs:9,setup:()=>{PLEASURE.L.length=0;const W=PLEASURE.W.out.sail,b=PLEASURE.add('out',W.free+1500,'sloopL');b.col=0;until(()=>b.set>.99,80);FILM.skip(4);show(follow(()=>({x:b.x,y:b.y,h:5.4,a:b.a}),23,[-150,-122],[14,12],9,0,true));}},
   leftturn:{slug:'kerbs',file:'round-the-corner',hour:10,pre:30,secs:6,still:.5,setup:()=>{const h=(v,s)=>{const a=LV.at(v,s),b=LV.at(v,s+1);return[b[0]-a[0],b[1]-a[1]];};
       const v=until(()=>RTV.find(v=>{if(v.t!=='car'||v.v<6||v.C[v.C.length-1]<v.s+60||v.x<600||v.x>2300||v.y<500||v.sg.some(g=>g[0]>v.s&&g[0]<v.s+45))return false;let c2=false;RT.laneAt(v.x,v.y,1,w=>{if(w.e.c===2)c2=true;});const a=h(v,v.s+14),b=h(v,v.s+36),c=a[0]*b[1]-a[1]*b[0];return c2&&c<-.85;}));const q=LV.at(v,v.s+25);show(follow(()=>({x:q[0],y:q[1],h:LIFT(q[0],q[1])+.5,a:0}),19,[20,34],[40,36],7));return q;}},
