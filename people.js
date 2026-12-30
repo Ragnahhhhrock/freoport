@@ -47,7 +47,7 @@ const PEOPLE=(function(){
   /* At a painted crossing (l.zeb) drivers stop for anyone waiting, so the wait is only as long as it takes them. At traffic lights (l.sig) people wait until the traffic is held. */
   function ask(l){if(l.held)return T-l.open<5;if(l.sig&&l.sig.some(q=>!SIG.walk(q[0],q[1],Math.min(8,l.road.h*1.3+1))))return false;if(l.zeb)l.want=T;if(!l.zeb&&T<l.cool||T<l.next)return false;l.next=T+(l.zeb?.15:.4+Math.random()*.3);
     for(const o of held)if(Math.hypot(o.x-l.road.x,o.y-l.road.y)<(l.zeb?6:16))return false;
-    if(typeof LV==='undefined')return false;const a=mid(l.a,l.k),b=mid(l.b,l.m),L=Math.hypot(b[0]-a[0],b[1]-a[1]),o={v:ped,k:0,t:0,x:l.road.x,y:l.road.y,z:0,c:(b[0]-a[0])/L,s:(b[1]-a[1])/L,hl:l.road.h,hw:2.1};
+    if(typeof LV==='undefined')return false;const a=mid(l.a,l.k),b=mid(l.b,l.m),L=Math.hypot(b[0]-a[0],b[1]-a[1]),o={v:ped,k:0,t:0,x:l.road.x,y:l.road.y,z:0,c:(b[0]-a[0])/L,s:(b[1]-a[1])/L,hl:reach(l),hw:2.1};
     if(LV.taken(o,ped))return false;LV.hold(o);l.held=o;l.open=T;held.push(o);return true;}
   // is anybody really still on the road here? Somebody held up by other people can be a few steps behind the rest
   const stillOn=o=>SPACE.list.some(q=>{if(!q.on||q.l)return false;const x=q.x-o.x,y=q.y-o.y;return Math.abs(x*o.c+y*o.s)<o.hl+.2&&Math.abs(-x*o.s+y*o.c)<o.hw+.6;});
@@ -72,11 +72,20 @@ const PEOPLE=(function(){
   function member(g,i){const n=g.mem.length;if(n===1)return[g.x,g.y,g.a];
     if(g.L){const c=Math.cos(g.a),s=Math.sin(g.a),k=g.L.l.road?g.L.file:0,o=(i-(n-1)/2)*.66*(1-k),b=i*.62*k;return[g.x-s*o-c*b,g.y+c*o-s*b,g.a];} // one behind the other at the kerb, side by side once the road is theirs
     const w=Math.max(.3,width(g.w,g.s)),side=w>1.7?2:1,row=Math.floor(i/side),col=side===1?0:(i%2?1:-1)*.34/w,s=Math.max(0,Math.min(W[g.w].n-1,g.s-g.dir*row*.32)),e=edge(g.w,s),o=Math.max(.04,Math.min(.96,g.o+(n%2&&row===((n-1)>>1)?0:col)));return[e[0]+(e[2]-e[0])*o,e[1]+(e[3]-e[1])*o,g.a];}
+  const passing=(x,y)=>typeof SWEEP!=='undefined'&&SWEEP(x,y); // could a passing vehicle touch somebody here? (sweep.js)
+  /* Where each of a group would like to be. Whoever is not on the stretch of road booked for them keeps off the ground vehicles cover: a place there is swapped for the nearest clear one on the footpath, with room to stand beside the others. */
+  function places(g){const P=g.mem.map((_,i)=>member(g,i));const o=g.L&&g.L.on&&g.L.l.held,far=o&&g.L.u>Math.hypot(g.L.p[2][0]-g.L.p[1][0],g.L.p[2][1]-g.L.p[1][1])/2,w=far?g.L.w:g.w,s0=far?g.L.s:g.s;
+    const bad=P.map(p=>passing(p[0],p[1])&&!(o&&Math.abs((p[0]-o.x)*o.c+(p[1]-o.y)*o.s)<o.hl&&Math.abs(-(p[0]-o.x)*o.s+(p[1]-o.y)*o.c)<o.hw));if(!bad.includes(true))return P;const got=P.filter((_,i)=>!bad[i]);
+    return P.map((p,i)=>{if(!bad[i])return p;let b=null,bd=1e9;const see=(x,y)=>{const d=Math.hypot(x-p[0],y-p[1])+(got.some(q=>Math.hypot(q[0]-x,q[1]-y)<.62)?20:0);if(d<bd&&!passing(x,y)){bd=d;b=[x,y,p[2]];}};
+      for(const s of[0,-.2,.2,-.4,.4,-.6,.6]){const e=edge(w,Math.max(0,Math.min(W[w].n-1,s0+s)));for(let f=0;f<=1;f+=.125)see(e[0]+(e[2]-e[0])*f,e[1]+(e[3]-e[1])*f);}
+      if(!b||Math.hypot(b[0]-p[0],b[1]-p[1])>2.5)return p;got.push(b);return b;});}
+  // half the length of road to book for a crossing: from kerb to kerb, and as far as any vehicle reaches over the kerb on that line
+  const reach=l=>{if(l.R)return l.R;const a=mid(l.a,l.k),b=mid(l.b,l.m),r=l.road;l.R=r.h;for(const q of[a,b]){const d=Math.hypot(q[0]-r.x,q[1]-r.y);for(let s=r.h;s<d;s+=.2)if(passing(r.x+(q[0]-r.x)*s/d,r.y+(q[1]-r.y)*s/d))l.R=Math.max(l.R,s+.3);}return l.R;};
   // is there a cycling lane within r metres of here? Looks in a grid of 2 m cells, made the first time it is asked
   let grid=null;const byLane=(x,y,r)=>{const K=(i,j)=>i*20000+j;if(!grid){grid=new Map();for(const o of CYC.R)o.X.forEach((X,j)=>{const k=K(Math.floor(X/2),Math.floor(o.Y[j]/2));let l=grid.get(k);if(!l)grid.set(k,l=[]);l.push(X,o.Y[j]);});}
     const i=Math.floor(x/2),j=Math.floor(y/2);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=grid.get(K(i+a,j+b));if(l)for(let q=0;q<l.length;q+=2)if(Math.hypot(l[q]-x,l[q+1]-y)<r)return true;}return false;};
   /* How far to either side of a crossing people may wait: up to 1.25 m, less where that would leave someone standing in a cycling lane. Worked out once for each end of each crossing. */
-  const spread=(l,here,A,ux,uy)=>{const k=here?'ra':'rb';if(l[k])return l[k];const clear=o=>[0,1,2,3].every(i=>{const x=A[0]-uy*o-ux*i*.62,y=A[1]+ux*o-uy*i*.62;return!byLane(x,y,.8);});
+  const spread=(l,here,A,ux,uy)=>{const k=here?'ra':'rb';if(l[k])return l[k];const clear=o=>[0,1,2,3].every(i=>{const x=A[0]-uy*o-ux*i*.62,y=A[1]+ux*o-uy*i*.62;return!byLane(x,y,.8)&&!passing(x,y);});
     return l[k]=[-1,1].map(s=>{let o=0;while(o<1.25&&clear(s*(o+.05)))o+=.05;return s*o;});};
   function take(g,l){const here=l.a===g.w&&Math.abs(l.k-g.s)<1.2,A=here?mid(l.a,l.k):mid(l.b,l.m),B=here?mid(l.b,l.m):mid(l.a,l.k),d=Math.hypot(B[0]-A[0],B[1]-A[1]),px=-(B[1]-A[1])/d,py=(B[0]-A[0])/d,r=l.road?Math.max(0,1.25-(g.mem.length-1)*.31):0,S=l.road?spread(l,here,A,(B[0]-A[0])/d,(B[1]-A[1])/d):[0,0],o=rnd(Math.max(-r,S[0]),Math.min(r,S[1])),bk=l.road?rnd(0,Math.min(.9,width(g.w,here?l.k:l.m)*.4)):0,cx=(B[0]-A[0])/d,cy=(B[1]-A[1])/d;if(l.road)l.q+=g.mem.length;
     const a=[A[0]+px*o-cx*bk,A[1]+py*o-cy*bk],b=[B[0]+px*o,B[1]+py*o];g.L={l,p:[[g.x,g.y],a,b],i:0,u:0,w:here?l.b:l.a,s:here?l.m:l.k,wait:0,on:false,file:0};}
@@ -156,8 +165,8 @@ const PEOPLE=(function(){
     S.open=!!mk&&h>=mk[0]&&h<mk[1];S.day=D*dry;S.night=N*dry;S.market=S.open?(k==='fri'?90:200)*Math.min(1,D/600)*dry:0;
     const big=m&&m.f.comp==='WAFL';S.match=0;S.crowd=0;if(m){const u=m.u,e=m.end,F=big?1:.45;S.match=F*dry*(u<0?curve([[-75,20],[-25,290],[-5,240],[0,150]],u):u<e?curve([[0,150],[12,25],[e-4,25],[e,90]],u):curve([[e,320],[e+18,220],[e+35,10]],u));S.crowd=F*(1-.35*wet)*(u<0?curve([[-75,20],[-30,380],[-5,1080],[0,1200]],u):u<e?curve([[0,1200],[12,1320],[e,1320]],u):curve([[e,1300],[e+6,700],[e+20,90],[e+35,0]],u));}
     S.seat=Math.min(.94,(D/900*.95+N/470*.7)*(1-.75*wet));S.stand=Math.min(1,N/430)*(1-.5*wet);}
-  // a few footpath edges were traced right beside a cycling lane: bring those in, so nobody walking there is brushed by a rider. Done once, when the lanes are known
-  let trimmed=false;function trim(){trimmed=true;const by=(x,y)=>byLane(x,y,.85);
+  // a few footpath edges were traced right beside a cycling lane, or on a bend where cars and buses cut the corner: bring those in, so nobody walking there is brushed by a rider. Done once, when the lanes are known
+  let trimmed=false;function trim(){trimmed=true;const by=(x,y)=>byLane(x,y,.85)||passing(x,y);
     for(const w of W)for(const q of w.p)for(const[i,k]of[[0,2],[2,0]]){const x=q[i],y=q[i+1],dx=q[k]-x,dy=q[k+1]-y;let f=0;while(f<.7&&by(x+dx*f,y+dy*f))f+=.05;if(f){q[i]=x+dx*f;q[i+1]=y+dy*f;}}}
   function update(dt){if(!trimmed)trim();const ms=now();T+=dt;const jump=Math.abs(ms-lastMs)>4e5;lastMs=ms;scan-=dt;if(scan<=0||jump){scan=.5;plan(ms);}
     const want=[S.day,S.night,S.market,S.match].map(v=>v*cap),fan=matchAt(ms).live,col=fan?KIT[fan.f.away][0]:null;
@@ -167,7 +176,7 @@ const PEOPLE=(function(){
     const n=Math.max(1,Math.ceil(dt/.2)),h=dt/n;for(let i=L.length-1;i>=0;i--){let end=false;for(let k=0;k<n&&!end;k++)end=walk(L[i],h);if(end)drop(i);}
     for(const l of LK)if(l.held&&!l.n&&T-l.open>.5&&(T-l.open>60||!stillOn(l.held)))release(l);
     matchStep(dt,ms,jump);S.total=heads;
-    for(const g of L)for(let i=0;i<g.mem.length;i++){const p=g.mem[i],q=member(g,i);p.q=SPACE.want(p,q[0],q[1],q[2],p.k,0,g.L&&g.L.l.road?.5:1.5);}
+    for(const g of L){const Q=places(g);for(let i=0;i<g.mem.length;i++){const p=g.mem[i],q=Q[i];p.q=SPACE.want(p,q[0],q[1],q[2],p.k,0,g.L&&g.L.l.road?.5:1.5);}}
     for(const p of M.pl)p.q=p.off?null:SPACE.want(p,p.x,p.y,p.a,p.k,0,99,null,9);}
   return{W,byLane,FIX,KIT,PH,S,L,M,LK,mid,get T(){return T;},O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
 })();
