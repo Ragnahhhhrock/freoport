@@ -17,20 +17,22 @@ console.log(JSON.stringify(await p.evaluate(({secs,hour})=>{
   const dt=.05,was=new Map(),mv=new Map(),done={yardPut:0,yardTake:0,wharf:0,truckOn:0,truckOff:0},sum={wait:0,n:0,max:0},stood=new Map();update(dt);
   // where every box is: [holder, x, y, height of its underside]
   const all=()=>{const M=new Map();blocks.forEach(bl=>bl.S.forEach((r,i)=>r.forEach((k,s)=>k.b.forEach((o,t)=>{if(!o.length)M.set(o,['stack',rowX(bl,i),placeY(bl,s),lev(t),k]);}))));
-    trucks.forEach(t=>{if(t.loaded){const q=bedOf(t);M.set(t.bx,['truck',q.x,q.y,BED,t]);}});cranes.forEach(c=>{if(c.pad)M.set(c.pad,['wharf',c.cx,PADY,lev(0),c]);if(c.box)M.set(c.box,['crane',0,0,0,c]);});movers.forEach(m=>{if(m.box)M.set(m.box,['carrier',m.x,m.y,m.h,m]);});return M;};
+    trucks.forEach(t=>{if(t.loaded){const q=bedOf(t);M.set(t.bx,['truck',q.x,q.y,BED,t]);}});cranes.forEach(c=>{if(c.pad)M.set(c.pad,['wharf',c.cx,PADY,lev(0),c]);if(c.box)M.set(c.box,['crane',0,0,0,c]);});movers.forEach(m=>{if(m.box)M.set(m.box,['carrier',m.x,m.y,m.h,m]);});
+    RAIL.cols.forEach(q=>q.st.forEach((o,t)=>M.set(o,['siding',q.x,q.y,.12+t*2.6,q])));RAIL.cars.forEach((o,i)=>{if(o)M.set(o,['wagon',FREIGHT.SL[i].x,FREIGHT.SL[i].wy,1.44,i]);});RAIL.S.forEach(s=>{if(s.u)M.set(s.u,['stacker',s.x+Math.cos(s.a)*s.reach,s.y+Math.sin(s.a)*s.reach,s.h+.12,s]);});return M;};
+  const lifts=q=>q==='carrier'||q==='stacker'; // the machines that may take hold of a box or let it go
   const cols=new Map();blocks.forEach(bl=>bl.S.forEach((r,i)=>r.forEach((k,s)=>{const x=rowX(bl,i),key=Math.floor(x/10);if(!cols.has(key))cols.set(key,[]);cols.get(key).push([x,placeY(bl,s),k]);})));
   const masts=poles.filter(q=>q.x>0&&q.x<1400&&q.y>TL&&q.y<QN);for(const q of masts)blocks.forEach(bl=>bl.S.forEach((r,i)=>r.forEach((k,s)=>{if(Math.abs(q.x-rowX(bl,i))<1.4&&Math.abs(q.y-placeY(bl,s))<6.3)note('passed',0,'mast in stack',q.x,q.y);})));
   // two flat boxes, the second one square to the map
   const hit=(x,y,a,hl,hw,X,Y,HL,HW)=>{const c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a)),dx=X-x,dy=Y-y,u=dx*Math.cos(a)+dy*Math.sin(a),v=dy*Math.cos(a)-dx*Math.sin(a);return Math.abs(dx)<HL+hl*c+hw*s&&Math.abs(dy)<HW+hl*s+hw*c&&Math.abs(u)<hl+HL*c+HW*s&&Math.abs(v)<hw+HL*s+HW*c;};
   let old=all();const n0=[...old.values()].length;let lifts0=cranes.map(c=>c.q);
   for(let t=0;t<secs;t+=dt){update(dt);const now=all();
-    for(const[o,q]of now){const w=old.get(o);if(!w){if(q[0]!=='crane')note('lost',t,'new in '+q[0]);continue;}
+    for(const[o,q]of now){const w=old.get(o);if(!w){if(q[0]!=='crane'&&!(q[0]==='wagon'&&RAIL.cars.filter(b=>b&&b.arr).length>30))note('lost',t,'new in '+q[0]);continue;}
       if(q[0]==='crane'||w[0]==='crane'){if(q[0]!==w[0]&&q[0]!=='wharf'&&w[0]!=='wharf')note('dropped',t,w[0]+' to '+q[0]);continue;}
       const d=Math.hypot(q[1]-w[1],q[2]-w[2]),h=Math.abs(q[3]-w[3]);
-      if(q[4]!==w[4]){if(q[0]!=='carrier'&&w[0]!=='carrier')note('jump',t,w[0]+' to '+q[0]);else if(d>.35||h>.12)note('dropped',t,w[0]+' to '+q[0],+d.toFixed(2),+h.toFixed(2));
-        if(q[0]==='stack'){done.yardPut++;if(q[4].b.length>3)note('dropped',t,'four high');}else if(q[0]==='truck')done.truckOn++;else if(w[0]==='stack')done.yardTake++;else if(w[0]==='truck')done.truckOff++;else done.wharf++;}
+      if(q[4]!==w[4]){if(!lifts(q[0])&&!lifts(w[0]))note('jump',t,w[0]+' to '+q[0]);else if(d>.35||h>.12)note('dropped',t,w[0]+' to '+q[0],+d.toFixed(2),+h.toFixed(2));
+        if(q[0]==='stack'){done.yardPut++;if(q[4].b.length>3)note('dropped',t,'four high');}else if(q[0]==='truck')done.truckOn++;else if(w[0]==='stack')done.yardTake++;else if(w[0]==='truck')done.truckOff++;else if(q[0]==='siding')done.siding=(done.siding||0)+1;else if(q[0]==='wagon'||w[0]==='wagon')done.wagon=(done.wagon||0)+1;else done.wharf++;}
       else if(d>15*dt||h>2*dt)note('jump',t,q[0],+d.toFixed(2),+h.toFixed(2));}
-    for(const[o,w]of old)if(!now.has(o)&&w[0]!=='crane')note('lost',t,'gone from '+w[0]);
+    for(const[o,w]of old)if(!now.has(o)&&w[0]!=='crane'&&w[0]!=='wagon')note('lost',t,'gone from '+w[0]);
     old=now;
     movers.forEach(m=>{const near=[];for(let k=Math.floor((m.x-14)/10);k<=Math.floor((m.x+14)/10);k++)(cols.get(k)||[]).forEach(q=>{if(q[2].b.length&&Math.abs(q[1]-m.y)<14)near.push(q);});
       for(const[x,y,k]of near){const top=lev(k.b.length)-.03,low=m.box?m.h:m.h+2.59;if(low<top-.02&&hit(m.x,m.y,m.a,6.1,1.22,x,y,1.22,6.1))note('passed',t,m.box?'box':'spreader',Math.round(m.x),Math.round(m.y),+(top-low).toFixed(2));

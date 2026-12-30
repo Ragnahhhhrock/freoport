@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=4';
 import {makeKit} from './kit.js?v=9';
-import {makeStructures,setLandmarks} from './structures.js?v=39';
+import {makeStructures,setLandmarks} from './structures.js?v=45';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=10';
@@ -18,7 +18,7 @@ import {makeRoadSigns} from './roadsigns.js?v=6';
 import {makeTwoWheel} from './twowheel.js?v=5';
 import {makeRoadMarksMesh} from './roadmarks.js?v=1';
 import {makeVehicleLights} from './vehiclelights.js?v=1';
-import {makeDirector} from './director.js?v=55';
+import {makeDirector} from './director.js?v=61';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=18';
@@ -28,12 +28,13 @@ import {makeDeckFolk} from './deckfolk.js?v=4';
 import {makeTowlines} from './towlines.js?v=4';
 import {makeLinework} from './linework.js?v=2';
 import {makeMoleFolk} from './molefolk.js?v=2';
+import {makeTunnelFolk} from './whalers.js?v=1';
 import {makeBeachCars,inBeachLots} from './beachcars.js?v=1';
 import {makeTruckPark,inTruckArea} from './truckstop.js?v=2';
 import {makeFences} from './fences.js?v=3';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
-import {makeCannon} from './cannon.js?v=2';
+import {makeCannon} from './cannon.js?v=3';
 import {makeHunt} from './hunt.js?v=2';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
@@ -46,7 +47,7 @@ async function boot(){
   /* level of detail, picked on the loading screen (tools/3d/loader.js). high: everything. medium: the lighter counts phones get, and half the wild trees. low: no trees, shadows or moving sea, and a third of the parked cars.
      Files only some levels need are imported here, so the others never download them. */
   const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=5'),import('./ocean.js?v=4')];
-  const [jb,bin]=await Promise.all(['data/harbour.json?v=20','data/landmarks.bin?v=6'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const [jb,bin]=await Promise.all(['data/harbour.json?v=24','data/landmarks.bin?v=6'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   const [{makeTrees}={},{makeOcean}={}]=await Promise.all(extra);
   await say(70,'Building the port');
@@ -89,7 +90,7 @@ async function boot(){
   setLandmarks(bin);const S=makeStructures(ctxS);
   const veg=low?null:makeTrees({...ctxS,gy:S.gy,thin:lod==='medium'});
   await say(82,'Launching the ships');
-  const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS),dining=makeDining({...ctxS,crowd:ppl.crowd,lampAt:(...l)=>S.lamps.push(l)}),folk=makeFerryFolk({...ctxS,crowd:ppl.crowd}),hrl=makeHarbourRail({...ctxS,crowd:ppl.crowd,lampAt:(x,y,z,r)=>S.lamps.push([x,y,z,r,'white',.85])}),bch=makeBeach(ctxS),gun=makeCannon({...ctxS,crowd:ppl.crowd,blTop:Math.max(0,...of('bluff').map(b=>b.z))}),dkf=makeDeckFolk({...ctxS,crowd:ppl.crowd,hb:ves.hb,folk}),mof=makeMoleFolk({...ctxS,crowd:ppl.crowd,rocks:one('rocks').v,land:of('land')});
+  const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS),dining=makeDining({...ctxS,crowd:ppl.crowd,lampAt:(...l)=>S.lamps.push(l)}),folk=makeFerryFolk({...ctxS,crowd:ppl.crowd}),hrl=makeHarbourRail({...ctxS,crowd:ppl.crowd,lampAt:(x,y,z,r)=>S.lamps.push([x,y,z,r,'white',.85])}),bch=makeBeach(ctxS),gun=makeCannon({...ctxS,crowd:ppl.crowd,blTop:Math.max(0,...of('bluff').map(b=>b.z))}),dkf=makeDeckFolk({...ctxS,crowd:ppl.crowd,hb:ves.hb,folk}),mof=makeMoleFolk({...ctxS,crowd:ppl.crowd,rocks:one('rocks').v,land:of('land')}),tnf=makeTunnelFolk({...ctxS,crowd:ppl.crowd});
 
   /* ---------- container yard: every box in the simulated stacks, straddle-carrier style (up to three high, with room between the rows for a carrier's legs) ---------- */
   // the moving sea follows the live swell and wind (or the chosen weather preset); if it cannot start, the sea stays one flat colour
@@ -131,20 +132,21 @@ async function boot(){
    const farM=K.portLit(M('#ffffff',{vertexColors:true,roughness:.5,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-28}));
    P.forEach(c=>{const k=Math.floor(c.x/160)+','+Math.floor(c.z/160);by.has(k)?by.get(k).push(c):by.set(k,[c]);});by.forEach(q=>{const full=inst(G.sedan,K.paint,q),plain=inst(far,farM,q);full.visible=false;scene.add(full,plain);parkedCars.push({full,plain,x:q.reduce((a,c)=>a+c.x,0)/q.length,z:q.reduce((a,c)=>a+c.z,0)/q.length});});}
   const loose=K.boxes(420);loose.castShadow=true;for(let i=0;i<420;i++)loose.setMatrixAt(i,Z0);scene.add(loose);let ln=0;
+  const putUnit=(x,y,z,a,b)=>{if(b.b2)for(const e of[-3.07,3.07])putBox(x+Math.cos(a)*e,y,z+Math.sin(a)*e,a,e<0?b:b.b2,6.06);else putBox(x,y,z,a,b);}; // one 40 ft box, or two 20 ft ones side by side on the spreader
   const putBox=(x,y,z,a,c,L=12.19,rz=0)=>{if(ln>=420)return;O.position.set(x,y,z);O.rotation.set(0,-a,rz,'YZX');O.scale.set(L,2.59,2.44);O.updateMatrix();loose.setMatrixAt(ln,O.matrix);if(c&&c.c)K.boxStyle(loose,ln,c.L,c.c,c.w);else K.boxStyle(loose,ln,null,c||'#9a4a32');ln++;};
   const beach=makeBeachCars({THREE,K,GY,scene,vehicles:G,small}),tma=makeTruckPark({THREE,K,GY,scene,vehicles:G,small});
   makeFences({THREE,K,scene,GY});makeMarkings({THREE,K,GY,scene,low});
   /* ---------- the container train and the reach stackers at North Quay Rail Terminal (freight.js). Every box keeps its own place in the pool, so its weathering never changes ---------- */
-  const FB=210,fbox=K.boxes(FB);for(let i=0;i<FB;i++)fbox.setMatrixAt(i,Z0);scene.add(fbox);
+  const FB=250,fbox=K.boxes(FB);for(let i=0;i<FB;i++)fbox.setMatrixAt(i,Z0);scene.add(fbox);
   const stA=[0,0],stW=[0,0];function drawFreight(dt){const o=frNow;if(!o)return;const bog=(c,b)=>o.moving?[bogie(FREIGHT.at,c.s+b,c.a),bogie(FREIGHT.at,c.s-b,c.a)]:[0,0];const y0=rly.RY;for(let i=0;i<FB;i++)fbox.setMatrixAt(i,Z0);let sty=false;
     const box=(slot,x,y,z,a,rz,L,j,side)=>{const q=slot*2+j,u=L[j];O.position.set(x+Math.cos(a)*u[0],y+1.3+Math.tan(rz)*u[0],z+Math.sin(a)*u[0]);O.rotation.set(0,-a,rz,'YZX');O.scale.set(u[1],2.59,2.44);O.updateMatrix();fbox.setMatrixAt(q,O.matrix);if(fst[q]!==u[2]){fst[q]=u[2];K.boxStyle(fbox,q,null,u[2]);sty=true;}};
     for(const c of o.cars){const y=y0+c.h,cs=Math.cos(c.a),sn=Math.sin(c.a);if(c.k==='loco'){pLoc.put(c.x,y,c.y,c.a,null,1,1,1,c.p,...bog(c,6.15));
         const lead=o.dir||0;if(lead)for(const s of[-1,1]){dyn(c.x+cs*9.6*lead-sn*s*.95,y+1.75,c.y+sn*9.6*lead+cs*s*.95,4,'white',.95);}if(lead)dyn(c.x+cs*8.7*lead,y+3.85,c.y+sn*8.7*lead,7,'warm',1);}
       else{pWag.put(c.x,y,c.y,c.a,null,1,1,1,c.p,...bog(c,4.55));if(c.box)c.box.forEach((_,j)=>box(c.i,c.x,y+1.02,c.y,c.a,c.p,c.box,j));if(o.moving&&c.i===(o.dir>0?FREIGHT.N-1:0))dyn(c.x-cs*6.3*o.dir,y+1.3,c.y-sn*6.3*o.dir,2,'red',.8);}}
-    o.ground.forEach(g=>{const i=Math.max(0,FREIGHT.SL.findIndex(s=>s.x===g.x));g.box.forEach((_,j)=>box(50+i,g.x,GY+.12,g.y,g.a,0,g.box,j));});
+    o.ground.forEach(g=>g.box.forEach((_,j)=>box(g.slot,g.x,GY+.12+g.h,g.y,g.a,0,g.box,j)));
     o.stackers.forEach((s,n)=>{const c=Math.cos(s.a),q=Math.sin(s.a),yb=GY+.12;{const d=wrap(s.a-stA[n]);stA[n]=s.a;stW[n]+=((Math.abs(d)>1e-4?-Math.sign(d)*.7:0)-stW[n])*Math.min(1,(dt||.02)*4);}pStk.put(s.x,yb,s.y,s.a,null,1,1,1,0,0,stW[n]);const px=-3,ph=3.7,dx=s.reach-px,dh=s.h+2.59+.95-ph,L=Math.hypot(dx,dh),e=Math.atan2(dh,dx),X=s.x+c*px,Z=s.y+q*px;
       pBom.put(X,yb+ph,Z,s.a,null,Math.min(6.4,L),.85,.8,e);pBom.put(X,yb+ph,Z,s.a,null,L,.6,.56,e);pSpr.put(s.x+c*s.reach,yb+s.h+2.62,s.y+q*s.reach,s.a);
-      if(s.box)s.box.forEach((_,j)=>box(100+n,s.x+c*s.reach,yb+s.h,s.y+q*s.reach,s.a+Math.PI/2,0,s.box,j));if(s.busy)dyn(s.x-c*3,yb+4.3,s.y-q*3,3.4,'amber',(Math.sin(performance.now()/110+n)>0?1:.25));});
+      if(s.box)s.box.forEach((_,j)=>box(122+n,s.x+c*s.reach,yb+s.h,s.y+q*s.reach,s.a+Math.PI/2,0,s.box,j));if(s.busy)dyn(s.x-c*3,yb+4.3,s.y-q*3,3.4,'amber',(Math.sin(performance.now()/110+n)>0?1:.25));});
     fbox.instanceMatrix.needsUpdate=true;if(sty){fbox.instanceColor.needsUpdate=true;fbox.geometry.attributes.aRow.needsUpdate=true;}}
   const fst=[];
   makeRoadMarksMesh({THREE,K,GY,scene});const signage=makeRoadSigns({THREE,K,scene,GY}),halts=makeBusStops({THREE,K,scene,GY});
@@ -241,7 +243,7 @@ async function boot(){
       const Y=y0+h,cp=Math.cos(pt),sp=Math.sin(pt),at=(u,w)=>[x+c*(u*cp-w*sp),Y+u*sp+w*cp,y+n*(u*cp-w*sp)],full=v.loaded||v.load.length;
       if(k==='cab'){TK[v.m].put(x,Y,y,a,v.cab,1,1,1,pt,steerOf(v,x,y,a,WB[v.m]));VL.put(v.m,O.matrix,v.brake,pt);if(v.dog){const p=at(v.A.f-(v.m==='euro'?-.03:v.m==='bonnet'?.0:-.06),v.m==='euro'?.72:.78);pSign.put(p[0],p[1],p[2],a,null,1,1,1,pt);}}
       else{const cur=v.trl==='curtain'||v.trl==='tipSemi';TK[k==='dog'?'dog':v.trl==='side'&&!full?'sideUp':v.trl].put(x,Y,y,a,k==='dog'?v.fr2:cur?v.col:v.fr,1,1,1,pt,k==='dog'?dolly(v,x,y,a):0);if(k==='dog'||!v.dog)VL.put(k==='dog'?'dog':v.trl,O.matrix,v.brake,pt);
-        (v.loaded?[['trl',-5.15,12.19,v.bx||v.box]]:v.load).forEach(l=>{if(l[0]===k){const p=at(l[1],2.74);putBox(p[0],p[1],p[2],a,l[3],l[2],pt);}});
+        (v.loaded?v.bx&&v.bx.b2?[['trl',-2.08,6.06,v.bx.b2],['trl',-8.22,6.06,v.bx]]:[['trl',-5.15,12.19,v.bx||v.box]]:v.load).forEach(l=>{if(l[0]===k){const p=at(l[1],2.74);putBox(p[0],p[1],p[2],a,l[3],l[2],pt);}});
         if(k==='dog'){const p=at(-3.76,.45);pSign.put(p[0],p[1],p[2],a+Math.PI,null,1,1,1,-pt);}}});}
   /* ---------- copy the simulation into the scene ---------- */
   const near=(a,b,k)=>1-Math.min(1,Math.abs(a-b)/k);
@@ -261,7 +263,7 @@ async function boot(){
       if(director.aboard!==k)dyn(k.x,13,k.y,5,'white',.8);});
     tow.draw(dt,camera,live,ocean&&ocean.on?ocean.at:null);cranes.forEach((c,i)=>craneM[i].update(c,putBox));
     trucks.forEach(drawSemi);
-    movers.forEach(m=>{const a=m.a;pStr.put(m.x,GY+.1,m.y,a,null,1,1,1,0,steerOf(m,m.x,m.y,a,3.6));{const y=GY+m.h+2.6;pSsp.put(m.x,y,m.y,a);for(const u of[-2.6,2.6])for(const w of[-.8,.8])pRop.put(m.x+Math.cos(a)*u-Math.sin(a)*w,y+.4,m.y+Math.sin(a)*u+Math.cos(a)*w,a,null,1,GY+11.6-y-.4,1);}if(m.box)putBox(m.x,GY+m.h+1.3,m.y,a+(m.ba||0),m.box);dyn(m.x,GY+13,m.y,4,'amber',.9);});
+    movers.forEach(m=>{const a=m.a;pStr.put(m.x,GY+.1,m.y,a,null,1,1,1,0,steerOf(m,m.x,m.y,a,3.6));{const y=GY+m.h+2.6;pSsp.put(m.x,y,m.y,a);for(const u of[-2.6,2.6])for(const w of[-.8,.8])pRop.put(m.x+Math.cos(a)*u-Math.sin(a)*w,y+.4,m.y+Math.sin(a)*u+Math.cos(a)*w,a,null,1,GY+11.6-y-.4,1);}if(m.box)putUnit(m.x,GY+m.h+1.3,m.y,a+(m.ba||0),m.box);dyn(m.x,GY+13,m.y,4,'amber',.9);});
     utes.forEach(u=>{pUte.put(u.x,GY+.1,u.y,u.a,null,1,1,1,0,steerOf(u,u.x,u.y,u.a,3.36));dyn(u.x,GY+2.3,u.y,3.4,'amber',(Math.sin(t*9)>0?1:.25));});
     cars.forEach(c=>{pCar.put(c.x,GY+.5,c.y,c.a,c.col,1,1,1,0,steerOf(c,c.x,c.y,c.a,WB.sedan));VL.put('sedan',O.matrix,c.brake);});lotSlots.forEach(s=>{if(s.car)pCar.put(s.x+4,GY+.5,s.y+2,Math.PI,s.car);});
     const night=env.lights>.12,far=Math.max(900,dist*1.8);
@@ -278,7 +280,7 @@ async function boot(){
     gun.draw(dt,camera,director.shot,gm.uniforms.h.value);folk.draw(camera);ppl.draw(dt,camera,Math.hypot(camera.position.x+20,camera.position.y,camera.position.z-960));dining.draw(PEOPLE.now(),camera);bch.draw(camera,ocean&&ocean.on?ocean.at:null);
     PP.length=0;live.forEach((g,s)=>PP.push([s,g.root]));atAnchor.forEach(([o,s])=>PP.push([s,o]));
     boats.forEach(b=>{const a=b.a,q=ocean&&ocean.on?ocean.ride(b.x,b.y,a,b.len,b.len*.32):null,hv=b.hv=q?q.y:heave(b.x,b.y,1);if(b.pilot){pilotM.position.set(b.x,hv,b.y);pilotM.rotation.y=-a;if(ocean)afloat(pilotM,b.x,b.y,a,b.len,b.len*.32,1);if(director.aboard!==b)dyn(b.x-3.7*Math.cos(a),8.2,b.y-3.7*Math.sin(a),4,'white',.7);}});
-    dkf.draw(dt,camera,{ships:PP,ferries:ferries.map((f,i)=>[f,ferM[i].root]),tugs:tugs.map((k,i)=>[k,tugM[i]]),pilot:[boats.find(b=>b.pilot),pilotM]});mof.draw(dt,camera);ropes.draw(camera,PP);
+    dkf.draw(dt,camera,{ships:PP,ferries:ferries.map((f,i)=>[f,ferM[i].root]),tugs:tugs.map((k,i)=>[k,tugM[i]]),pilot:[boats.find(b=>b.pilot),pilotM]});mof.draw(dt,camera);tnf.draw(dt,camera);ropes.draw(camera,PP);
     {const L=[];for(const p of[pLoc,pWag]){const a=p.m.instanceMatrix.array;for(let i=0;i<p.n;i++)if(a[i*16+12]<-250)L.push([a[i*16+12],a[i*16+14]]);}hrl.people(dt,camera,L);} // the container train, where it runs past Fishing Boat Harbour
     [...tk,...two.pools,pSign,pB1,pB2,pBF,pBR,pBD,pIn,pStr,pSsp,pRop,pUte,pLoc,pWag,pStk,pBom,pSpr,...rails].forEach(p=>p.end());
     VL.end();loose.count=ln;loose.instanceMatrix.needsUpdate=true;loose.instanceColor.needsUpdate=true;loose.geometry.attributes.aRow.needsUpdate=true;
@@ -318,7 +320,7 @@ async function boot(){
   const hunt=makeHunt({THREE,K,GY,scene,camera,director,TAN}); // the game: no labels while it is on, as they would give the answers away
 
   let frameNo=0,slow=0,tacc=0;
-  window.R3D={detail:lod,trees:veg,hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,ocean,camera,scene,renderer:R,folk,tow,deck:dkf,mole:mof,
+  window.R3D={detail:lod,trees:veg,hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,ocean,camera,scene,renderer:R,folk,tow,deck:dkf,mole:mof,tunnel:tnf,
     frame(t,dt){frameNo++;director.tick(dt);updView();for(const q of parkedCars){const n=Math.hypot(camera.position.x-q.x,camera.position.y-GY,camera.position.z-q.z)<(small?230:380);q.full.visible=n;q.plain.visible=!n;}sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);hunt.tick(t,dt);shadows();
       R.info.render.frame++; // three.js uploads instance positions once per frame number, and a shadow pass uses up the next one: without this, people and vehicles are drawn one step behind after every shadow update
       R.render(scene,camera);overlay(t);

@@ -10,7 +10,7 @@ const LENS=32,TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,
 const LANDMARKS=[
   ['Fremantle Town Hall',114,878,15,52,13],['Fremantle Markets',78,1111,5,85,20],['The Cappuccino Strip',-22,985,2,62,24],["Gino's corner, Cappuccino Strip",-40,905,2,40,34],['High Street Mall',50,811,2,58,24],['FOMO and Kings Square',165,915,3,90,26],['Henderson Street Mall, Fremantle Markets',60,1067,2,58,30],['Fremantle Oval',156,1259,2,150,18],
   ['Fremantle Prison',401,1336,8,170,18],['Port Beach',1545,-722,1,110,18],['Bathers Beach',-588,642,1,110,20],
-  ['J Shed studios, Bathers Beach',-466,471,3,46,13],['South Metropolitan TAFE',-526,402,4,92,22,-62],['TAFE Maritime Centre',-541,419,4,46,14,-80],['TAFE fish mural, Slip Street',-463,374,4,34,24,140],['Round House, Arthur Head',-443,528,7,66,14],['Cannon at the Round House',-475,545,8.3,13,13,75],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
+  ['J Shed studios, Bathers Beach',-466,471,3,46,13],['South Metropolitan TAFE',-526,402,4,92,22,-62],['TAFE Maritime Centre',-541,419,4,46,14,-80],['TAFE fish mural, Slip Street',-463,374,4,34,24,140],['Round House, Arthur Head',-443,528,7,66,14],['Cannon at the Round House',-451.4,552,8.3,13,13,75],['Whalers Tunnel, Bathers Beach',-467,529,2,22,15],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
   ['WA Shipwrecks Museum',-452,697,6,75,16],['Fremantle Ports building',-275,408,20,95,10],['Fremantle station',290,508,5,140,14],
   ["St Patrick's Basilica",525,789,11,70,15],["St John's Church",187,860,8,55,18],['Scots Church',35,1145,9,46,18],
   ['Norfolk pines and Ferris wheel',-430,935,14,85,10],['Rainbow containers',1703,669,4,40,12],
@@ -36,7 +36,7 @@ const ROUTES=[
   ['Down the harbour to the sea',[1250,340],[500,340],[-400,265],360,12,-10,-50]];
 
 // town landmarks in the menu: id, button, and either the name of a line in LANDMARKS or a line of its own. Each is a slow lap round the place
-const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['cannon','Round House cannon','Cannon at the Round House'],['townhall','Town Hall','Fremantle Town Hall'],['markets','Fremantle Markets','Fremantle Markets'],['prison','Fremantle Prison','Fremantle Prison'],
+const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['cannon','Round House cannon','Cannon at the Round House'],['tunnel','Whalers Tunnel walk'],['townhall','Town Hall','Fremantle Town Hall'],['markets','Fremantle Markets','Fremantle Markets'],['prison','Fremantle Prison','Fremantle Prison'],
   ['museum','Maritime Museum','WA Maritime Museum'],['ovens','HMAS Ovens','HMAS Ovens'],['wrecks','Shipwrecks Museum','WA Shipwrecks Museum'],['station','Railway Station','Fremantle station'],
   ['strip','Cappuccino Strip','The Cappuccino Strip'],['mall','High Street Mall','High Street Mall'],['kings','Kings Square and FOMO','FOMO and Kings Square'],['oval','Fremantle Oval','Fremantle Oval'],['monument','Monument Hill War Memorial','Fremantle War Memorial, Monument Hill'],['torpedo','Submariners\' torpedo','Submariners torpedo, Monument Hill'],
   ['wheel','Ferris wheel','Norfolk pines and Ferris wheel'],['esplanade','Esplanade Hotel',['Esplanade Hotel',-250,976,6,66,20,-105]],['fishing','Fishing Boat Harbour','Fishing Boat Harbour'],['kailis',"Kailis'","Kailis', Fishing Boat Harbour"],['creatures','Little Creatures','Little Creatures'],['cicerellos',"Cicerello's","Cicerello's Landing"],['bathers','Bathers Beach House','Bathers Beach House'],['jshed','J Shed studios','J Shed studios, Bathers Beach'],['tafe','South Metropolitan TAFE','South Metropolitan TAFE'],['arts','Arts Centre',['Fremantle Arts Centre',1045,834,7,95,20]],
@@ -57,6 +57,7 @@ const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORT
 // the menus: button, heading, ids in PRESETS order (previous and next step through them in this order too)
 const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck','boat']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North Fremantle','North Fremantle hotels and shops',NORTH.map(v=>v[0])],['Notre Dame','University of Notre Dame buildings',CAMPUS.map(v=>v[0])]];
 
+import {stroll} from './whalers.js?v=1';
 import {lift} from './terrain.js?v=4';
 export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -213,7 +214,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   // a pair of eyes: gaze() gives where they are, which way is ahead, and where to look by default (radians from ahead, and up)
   function eyes(o,low,gaze){let az=null,el=0,oa=0,oe=0,free=false,lens=0;
     const s=Object.assign(o,{eye:true,fixed:true,size:0,skip:0,turn(da,de){oa+=da;oe=Math.max(low-el,Math.min(1.3-el,oe+de));free=true;},zoom(f){lens=Math.max(22,Math.min(80,s.lens()*f));},lens:()=>lens||(H>W?76:64),
-      look(dt){const g=gaze();if(!g)return null;if(az===null){az=g.a;el=g.e;}if(!free){const m=1-Math.exp(-dt/.9);az+=wrap(g.a-az)*m;el+=(g.e-el)*m;}
+      look(dt){const g=gaze(dt);if(!g)return null;if(az===null){az=g.a;el=g.e;}if(!free){const m=1-Math.exp(-dt/.9);az+=wrap(g.a-az)*m;el+=(g.e-el)*m;}
         const A=g.head+az+oa,p=Math.max(low,Math.min(1.35,el+oe)),L=o.reach||40;return{q:{x:g.x+Math.cos(A)*Math.cos(p)*L,y:g.y+Math.sin(A)*Math.cos(p)*L,h:g.h+Math.sin(p)*L},yaw:behind(A),p:-p,d:L};},at(){const k=s.look(0);return k&&k.q;}});return s;}
   const craneFor=s=>{const b=s?s.berth:berths.find(v=>v.id==='CT2');return cranes.filter(v=>v.b===b).sort((p,q)=>Math.abs(p.cx-b.x)-Math.abs(q.cx-b.x))[0];};
   // the operator's cab hangs behind the trolley and travels with it, facing the water. Eyes follow the box down through the glass floor. CAB matches the cab in vessels.js: [metres below the boom, metres behind the trolley]
@@ -221,6 +222,8 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
   function cab(){const s=worker();key={s,g:s&&s.mode};const c=craneFor(s),E0=-.62;
     return eyes({name:job(s),note:'Crane cab',crane:c,reach:16,door:()=>({x:c.cx+14,y:trolleyZ(c)-CAB[1],h:HB-CAB[0]})},-1.48,()=>{const h=HB-CAB[0],z=trolleyZ(c),drop=h-(c.sy===undefined?h-3:c.sy+2),e=-Math.atan2(drop,CAB[1]);
       return{x:c.cx,y:z-CAB[1],h:h-GY,head:Math.PI/2,a:0,e:s?(calm?-.85:E0+(e-E0)*.8):-.3};});}
+  // through the Whalers Tunnel on foot, there and back (whalers.js)
+  function walk(){const go=stroll(calm);return eyes({name:'Whalers Tunnel',note:'Walking through',id:'tunnel',door:()=>{const o=go(0).outside;return{x:o.x,y:o.y,h:GY+10};}},-1.1,go);}
   function dock(){const s=worker();key={s,g:s&&s.mode};const c=craneFor(s);
     const y=QN-5,h=1.7,A0=Math.atan2(4,-31),E0=14*D; // at the water's edge, clear of the straddle carriers' way out
     return eyes({name:job(s),note:'Dockside'},-.3,()=>{const x=c.cx+33,dx=c.cx-x,dz=c.sz-y,on=!calm&&c.sz!==undefined&&c.raise<.2;
@@ -266,7 +269,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){
     if(l[6]!==undefined)y0=l[6]*D; // or from the side it asks for
     return{name:l[0],note:'Orbit',at:()=>q,size:l[4]*1.1,skip:l[4]*.55,p0:l[5]*D,p1:l[5]*D,k0:1,k1:1,o0:y0,o1:y0,spin:calm?0:TAU/80,spun:0};}
   function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]+lift(v[2],v[3])};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
-  function hold(id){drop();const was=shot;on=false;idle=null;fly=free=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot|boat)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():LAPS[id]?circle(LAPS[id]):/^(tug|pilot|boat)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=shot.ride=null;shot.hold=q;
+  function hold(id){drop();const was=shot;on=false;idle=null;fly=free=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot|boat)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():id==='tunnel'?walk():LAPS[id]?circle(LAPS[id]):/^(tug|pilot|boat)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=shot.ride=null;shot.hold=q;
     if(calm){from=null;fade=1;}else{from=depart(was,1.5);fade=0;}show();}
 
   /* ---------- running order ---------- */
