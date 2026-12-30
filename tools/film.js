@@ -6,7 +6,7 @@ const root=path.join(__dirname,'..'),SCENES=require('./film-scenes'),test=proces
 (async()=>{const name=process.argv[2],S=SCENES[name];if(!S){console.error('Scenes: '+Object.keys(SCENES).join(', '));process.exit(1);}
 const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-const p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());
+const p=await b.newPage({viewport:S.vp||{width:960,height:540}});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());
 await p.addInitScript(({seed,day})=>{ // the page's clock: real until FILM.take(), then moved on by FILM.step()
   const raf=window.requestAnimationFrame.bind(window),pn=performance.now.bind(performance),RD=Date,off=(day?RD.parse(day):RD.now())-RD.now();let Q=[],v=null,d0=0,v0=0,id=0;
   const now=()=>v===null?pn():v,wall=()=>v===null?RD.now()+off:d0+v-v0;performance.now=now;
