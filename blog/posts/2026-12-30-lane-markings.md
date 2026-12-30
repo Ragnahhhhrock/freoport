@@ -1,7 +1,7 @@
 ---
 title: Lane markings on the bridges and every main and local road
 date: 2026-12-30
-time: 09:31
+time: 09:32
 type: feature
 category: Roads & Traffic
 summary: Centre lines, lane lines and edge lines are now painted across the road network, and both road bridges are marked with two lanes each way.

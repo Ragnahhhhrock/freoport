@@ -1,0 +1,10 @@
+# High scores for Freo Hunt. Cloudflare builds and deploys this folder by itself after every push that changes it (Workers Builds, root directory tools/freohunt-scores).
+name = "freohunt-scores"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "freohunt-scores"
+database_id = "37cb1db7-c9dd-4d2f-a77c-547afe9d432d"
