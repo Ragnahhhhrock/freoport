@@ -1,0 +1,14 @@
+/* Checks the Esplanade Hotel (3d/esplanade.js): node tools/audit/esplanade.js [low, medium or high]
+   "road": corners up to the verandah roofs that reach a road, the rail line or water; must be empty. "out": corners more than 0.3 m outside the hotel's outline below 3 m, or 1.2 m above that (the Collie Street awnings); must be empty (the pool courtyards count as inside).
+   Needs playwright (NODE_PATH=$(npm root -g)); set CHROME to a Chrome binary if it has none. */
+const{chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),root=path.join(__dirname,'../..');
+(async()=>{const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
+const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:640,height:360}});p.on('pageerror',e=>console.log('PAGEERR',e.message));
+await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.goto('http://localhost:'+srv.address().port+'/?detail='+(process.argv[2]||'high'));await p.waitForFunction(()=>window.R3D&&window.DIRECTOR&&!document.getElementById('load3d'),null,{timeout:400000,polling:1000});
+const r=await p.evaluate(async()=>{const{PLOT}=await import('/3d/esplanade.js?v=1'),road=new Set(),out=new Set();let n=0,tri=0;const g=R3D.scene.children.find(o=>o.name==='Esplanade Hotel');if(!g)return{road:['missing'],out:[]};
+  // outline with the two courtyards filled in
+  const P=[...PLOT.slice(0,9),[-133,979.5],[-198.5,969],[-206.6,961],...PLOT.slice(22)];
+  const far=(x,z)=>{let ins=false,m=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[c,d]=P[j];if(b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a)ins=!ins;const l=(c-a)**2+(d-b)**2,t=Math.max(0,Math.min(1,((x-a)*(c-a)+(z-b)*(d-b))/l));m=Math.min(m,Math.hypot(x-a-t*(c-a),z-b-t*(d-b)));}return ins?0:m;};
+  g.traverse(m=>{if(!m.isMesh)return;const a=m.geometry.attributes.position.array;tri+=a.length/9;for(let i=0;i<a.length;i+=3){n++;const k=Math.round(a[i])+','+Math.round(a[i+2])+','+a[i+1].toFixed(0);if(a[i+1]<12&&(nearRoad(a[i],a[i+2],0)||onWater(a[i],a[i+2])))road.add(k);const d=far(a[i],a[i+2]);if(d>(a[i+1]<5.2?.3:1.2))out.add(k+' by '+d.toFixed(1));}});
+  return{road:[...road].slice(0,40),out:[...out].slice(0,60),corners:n,triangles:Math.round(tri)};});
+console.log(JSON.stringify(r));await b.close();srv.close();process.exit(r.road&&(r.road.length||r.out.length)?1:0);})().catch(e=>{console.error(e);process.exit(1);});
