@@ -67,7 +67,7 @@ export function makeFreoVenues({small,THREE,K,root,put,at,light,text}){
    put(b,'Freo.Social');
    // the row of pines on the Parry Street footpath, in place of the garden trees the canopy map suggests inside the fence
    (K.replant=K.replant||[]).push((k,x,z)=>{const u=(x-O[0])*.9891-(z-O[1])*.1466,v=(x-O[0])*.1466+(z-O[1])*.9891;return u>-21&&u<41&&v>-.5&&v<42&&!(u>29&&v<30)?null:k;});
-   for(const[u,v,h]of PINES)K.plant('norfolk',...P(u,v),1.9,h);}
+   for(const[u,v,h,r]of PINES)K.plant('norfolk',...P(u,v),r,h);}
 
   /* ================= the Old Courthouse, 45 Henderson Street ================= */
   {const b=root(0,0),f=b.wall([212.9,1050.2],[172.3,1057.45]),L=f.L,ST='#dcc298',LM='#e3d9bf',TR='#f6f4ee',RF='#dde3e5',S4=(x0,x1,y0,y1,z0,z1)=>f.bx(x0,x1,y0,y1,z0,z1,ST,'lime');
@@ -106,5 +106,5 @@ export function makeFreoVenues({small,THREE,K,root,put,at,light,text}){
    put(b,'The Old Courthouse');
    function at2(w,x,z){const p=at(w,x,0,z);return[p.x,p.z];}}
 }
-/* pines on the Parry Street footpath: u, v, height */
-const PINES=[[2.6,34.2,11],[9.6,36.9,12.5],[17.4,39.2,10],[24,39.4,13],[32,40.4,12]];
+/* pines on the Parry Street footpath: u, v, height, crown radius (narrow, so no branch hangs in the traffic lane) */
+const PINES=[[2.6,33.9,11,1.35],[9.6,36.6,12.5,1.35],[17.4,38.9,10,1.4],[24,39.4,13,1.9],[32,40.4,12,1.9]];

@@ -89,9 +89,7 @@ module.exports={
     const d=document.createElement('div');d.id='filmBar';d.style.cssText='position:fixed;left:24px;top:76px;z-index:50;padding:12px 18px;background:#fff;color:#0B1218;border-radius:22px;font:500 21px "JetBrains Mono",monospace';document.body.appendChild(d);DIRECTOR.hold('harbour');},
     each:(u,i)=>{const m=n=>[...document.querySelectorAll('#camNav button')].find(b=>b.textContent===n).click();if(i===25)m('Town of Fremantle');if(i===60)m('Round House');if(i===205)document.querySelector('#camPlay .ln').click();document.getElementById('filmBar').textContent='freoport.com/'+location.hash;}}, // the address following the view, then the link button. The address bar is drawn in for the film
   // Freo.Social, the Old Courthouse and the South Terrace fronts (town-venues); v-: the menu's own views, once the camera has arrived
-  'v-metropolis':{settle:200,slug:'town-venues',file:'view-metropolis',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('metropolis');}},
-  'v-bellaroma':{settle:200,slug:'town-venues',file:'view-bellaroma',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('bellaroma');}},
-  'v-grilld':{settle:200,slug:'town-venues',file:'view-grilld',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('grilld');}},
-  'v-courthouse':{settle:200,slug:'town-venues',file:'view-courthouse',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('courthouse');}},
-  'v-freosocial':{settle:200,slug:'town-venues',file:'view-freosocial',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('freosocial');}},
+  'v-metropolis':{settle:200,slug:'town-venues',file:'along-metropolis',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('metropolis');}},
+  'v-courthouse':{settle:200,slug:'town-venues',file:'past-the-courthouse',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('courthouse');}},
+  freosocial:{slug:'town-venues',file:'past-freo-social',hour:15.5,day:SAT,pre:20,secs:9,still:.4,setup:()=>{show(follow(()=>({x:268,y:1137,h:3.5}),40,[-95,-20],[24,19],9));}},
 };
