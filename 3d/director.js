@@ -2,7 +2,7 @@
    It only moves the page's own cam {x,y,z,yaw,pitch}, plus cam.h (height of the point looked at) and cam.hk (how strongly cam.h applies).
    Any touch, scroll or control hands the camera straight back to the visitor. Model x,y are metres; heights are metres above the quay.
    To add a landmark, add a line to LANDMARKS. To add a roaming route, add a line to ROUTES.
-   The row of buttons under the port is MENUS: each opens a list of the PRESETS under it, and choosing one holds that view until the visitor moves the camera or picks another.
+   The row of buttons under the port is MENUS: each opens a list of the PRESETS under it (a strip of pictures for those in STRIPS), and choosing one holds that view until the visitor moves the camera or picks another.
    To add a view, add it to PRESETS and put its id in a menu. To add a town landmark, one line in TOWN is enough (NORTH for North Fremantle, CAMPUS for Notre Dame, MEMORIALS for a statue or memorial). */
 const LENS=32,TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
 
@@ -70,6 +70,8 @@ const FRONTS={metropolis:['Metropolis, South Terrace',[-20.5,1016],[-19,1037],5,
 const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORTH,...CAMPUS])LAPS[v[0]]=v[2];const CLOSE=Object.fromEntries(MEMORIALS.map(v=>[v[0],v[2]]));
 // the menus: button, heading, ids in PRESETS order (previous and next step through them in this order too)
 const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck','boat']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North & East Fremantle','North and East Fremantle hotels and shops',NORTH.map(v=>v[0])],['Notre Dame','University of Notre Dame buildings',CAMPUS.map(v=>v[0])],['Memorials','Statues and memorials',MEMORIALS.map(v=>v[0])]];
+// menus shown as a strip of pictures to swipe through, not a list of names. Pictures are 3d/thumbs/<id>.jpg, taken by tools/thumbs.js; window.THUMBS (tools/3d/build.js) says which exist and their versions
+const STRIPS=['Town of Fremantle','Memorials'];
 
 // permalinks: every view has an address, /#round-house, made from its button label (or SLUG, where the label says too little on its own). The id works too.
 // Links are out in the world for good: when a label changes, put the old slug and the view's id in MOVED
@@ -373,9 +375,12 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]})
     if(on||idle!==null)stop(true);else if(held)stop(false);};
   // a tap or left click moves on to the next view; a drag or a second finger takes over the camera
   let px=0,py=0,tap=0,swallow=false;cv.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;tap=e.button===0&&!ptrs.size&&!e.shiftKey&&!e.ctrlKey?performance.now():0;if(swallow){tap=0;swallow=false;}if(ptrs.size)touch();},true);
-  cv.addEventListener('pointerup',e=>{const t=tap;tap=0;if(!t||performance.now()-t>=600)return;const m=Math.hypot(e.clientX-px,e.clientY-py);if(window.HUNT&&HUNT.on){if(m<=10)HUNT.tap(e.clientX,e.clientY);return;}if(m<=5){selectShip(null);step(1);}});cv.addEventListener('pointercancel',()=>{tap=0;});
+  cv.addEventListener('pointerup',e=>{const t=tap;tap=0;if(!t||performance.now()-t>=600)return;const m=Math.hypot(e.clientX-px,e.clientY-py);if(window.HUNT&&HUNT.on){if(m<=10)HUNT.tap(e.clientX,e.clientY);return;}if(m<=5){if(open){shut();return;}selectShip(null);step(1);}});cv.addEventListener('pointercancel',()=>{tap=0;});
 cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-py)>(window.HUNT&&HUNT.on?10:5))tap=0;if(eye()&&ptrs.has(e.pointerId)){const o=ptrs.get(e.pointerId),r=shot.lens()*D/H;if(ptrs.size>1){const z=[...ptrs].find(v=>v[0]!==e.pointerId)[1];shot.zoom(Math.hypot(o.x-z.x,o.y-z.y)/Math.max(20,Math.hypot(e.clientX-z.x,e.clientY-z.y)));}else if(Math.hypot(e.clientX-px,e.clientY-py)>5)shot.turn(-(e.clientX-o.x)*r,(e.clientY-o.y)*r);return;}
     if(e.buttons&&(Math.hypot(e.clientX-px,e.clientY-py)>5))touch();},true);cv.addEventListener('wheel',e=>{if(eye())shot.zoom(Math.exp(e.deltaY*.0012));else touch();},{capture:true,passive:true});
+  // in a picture strip the arrow keys go along the pictures, and never reach the camera
+  addEventListener('keydown',e=>{const l=open&&open.film;if(!l||!l.contains(e.target)||!/^(Arrow(Left|Right)|Home|End)$/.test(e.key))return;e.preventDefault();e.stopImmediatePropagation();const B=[...l.children],i=B.indexOf(e.target);
+    const b=B[e.key==='Home'?0:e.key==='End'?B.length-1:clamp(i+(e.key==='ArrowLeft'?-1:1),0,B.length-1)];if(b){b.focus({preventScroll:true});centre(open,b);}},true);
   const KEYS={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08],q:[-.1,0],e:[.1,0],PageUp:[0,.08],PageDown:[0,-.08],'+':.88,'=':.88,'-':1.13};
   addEventListener('keydown',e=>{const k=KEYS[e.key];if(!eye()||e.target.tagName==='INPUT'||!k)return;e.preventDefault();e.stopImmediatePropagation();if(k.length)shot.turn(...k);else shot.zoom(k);},true);
   addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'&&/^(Arrow|Page|Home$|[qQeE+=-]$)/.test(e.key))touch();},true);
@@ -397,19 +402,26 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
     m.list.id='camMenu'+i;m.list.className='camList'+(ids.length>8?' many':'');m.list.hidden=true;m.list.setAttribute('role','group');m.list.setAttribute('aria-label',head);
     const h=document.createElement('div');h.className='camHead';h.appendChild(m.say=document.createElement('span')).textContent=head;m.list.appendChild(h);
     const l=m.link=document.createElement('button');l.type='button';l.className='ln';l.innerHTML=bar.querySelector('.ln').innerHTML;l.title='Copy link to this menu';l.setAttribute('aria-label',l.title);l.onclick=()=>copy(l);h.appendChild(l); // the open list can cover the player and its link button
-    
-    for(const id of ids)btn[id]=button(m.list,PRESETS.find(v=>v[0]===id)[1],()=>{shut();hold(id);m.b.focus({preventScroll:true});});
+    if(STRIPS.includes(label)){ // pictures: the strip stays open, so one place after another can be visited. Swiping never moves the camera, only choosing does
+      m.list.className='camList pics';const f=m.film=document.createElement('div');f.className='film';m.list.appendChild(f);
+      for(const id of ids){const b=btn[id]=button(f,'',()=>{m.picked=true;hold(id);}),s=document.createElement('span');s.textContent=PRESETS.find(v=>v[0]===id)[1];const v=(window.THUMBS||{})[id];
+        if(v){const g=new Image(132,82);g.alt='';g.loading='lazy';g.decoding='async';g.draggable=false;g.dataset.src='/3d/thumbs/'+id+'.jpg?v='+v;b.appendChild(g);}b.appendChild(s);}
+      f.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)||e.ctrlKey)return;e.preventDefault();f.scrollLeft+=e.deltaY*(e.deltaMode?32:1);},{passive:false});} // a mouse wheel goes along the strip
+    else for(const id of ids)btn[id]=button(m.list,PRESETS.find(v=>v[0]===id)[1],()=>{shut();hold(id);m.b.focus({preventScroll:true});});
     panel.appendChild(m.list);return m;});
-  const nav=row.parentNode,place=()=>{if(!open)return;const a=nav.getBoundingClientRect(),r=open.b.getBoundingClientRect(),w=open.list.offsetWidth;open.list.style.left=Math.max(0,Math.min(a.width-w,r.left+r.width/2-a.left-w/2))+'px';};
-  function shut(){if(!open)return;open.list.hidden=true;open.b.setAttribute('aria-expanded','false');open=null;document.body.classList.remove('cam-open');address();}
-  function unfold(m){shut();open=m;m.list.hidden=false;m.b.setAttribute('aria-expanded','true');document.body.classList.add('cam-open');place();const c=m.ids.includes(held)&&btn[held];m.list.scrollTop=c?c.offsetTop-m.list.clientHeight/2:0;address();}
+  const nav=row.parentNode,place=()=>{if(!open)return;const a=nav.getBoundingClientRect(),r=open.b.getBoundingClientRect(),w=open.list.offsetWidth;open.list.style.left=open.film?(document.documentElement.clientWidth-w)/2-a.left+'px':Math.max(0,Math.min(a.width-w,r.left+r.width/2-a.left-w/2))+'px';};
+  const centre=(m,b,jump)=>m.film.scrollTo({left:b.offsetLeft-(m.film.clientWidth-b.offsetWidth)/2,behavior:jump||calm?'auto':'smooth'});
+  function shut(){if(!open)return;open.picked=false;open.list.hidden=true;open.b.setAttribute('aria-expanded','false');open=null;document.body.classList.remove('cam-open','cam-pics');address();}
+  function unfold(m){shut();open=m;m.list.hidden=false;m.b.setAttribute('aria-expanded','true');document.body.classList.add('cam-open');const c=m.ids.includes(held)&&btn[held];
+    if(m.film){document.body.classList.add('cam-pics');row.scrollLeft=m.b.offsetLeft-(row.clientWidth-m.b.offsetWidth)/2;for(const g of m.film.querySelectorAll('img[data-src]')){g.src=g.dataset.src;delete g.dataset.src;}place();if(c)centre(m,c,true);address();return;} // nothing is downloaded until the strip is first opened, and then only the pictures near the screen
+    place();m.list.scrollTop=c?c.offsetTop-m.list.clientHeight/2:0;address();}
   addEventListener('resize',place);
-  addEventListener('pointerdown',e=>{if(!open||nav.contains(e.target))return;shut();if(e.target===cv)swallow=true;},true); // a tap on the port that closes a menu does not also change the view
+  addEventListener('pointerdown',e=>{if(!open||nav.contains(e.target)||(open.film&&e.target===cv))return;shut();if(e.target===cv)swallow=true;},true); // a tap on the port that closes a menu does not also change the view. A picture strip stays while the camera is dragged; a tap closes it (pointerup, above)
   addEventListener('keydown',e=>{if(e.key==='Escape'&&open){const b=open.b;shut();b.focus({preventScroll:true});e.stopImmediatePropagation();}},true);
   /* ---------- permalinks ---------- */
   // the address bar always holds the link to the view on screen, or to the parent menu while one is open, so a bookmark or the browser's own share button works. replaceState, so Back still leaves the page. pin: the link to a camera position the visitor copied or arrived by, until the camera moves
   let pin='',said='',hush;const TITLE=document.title,link=bar.querySelector('.ln'),live=document.getElementById('camSay');
-  function address(){if(ready<2)return;const h=open?'#'+open.slug:held?'#'+slugOf(held):pin;document.title=open?open.head+' | Freoport':held?PRESETS.find(v=>v[0]===held)[1]+' | Freoport':TITLE;
+  function address(){if(ready<2)return;const m=open&&!(open.picked&&held)?open:null,h=m?'#'+m.slug:held?'#'+slugOf(held):pin;document.title=m?m.head+' | Freoport':held?PRESETS.find(v=>v[0]===held)[1]+' | Freoport':TITLE;
     if(h!==location.hash&&(h||wanted(location.hash)))try{history.replaceState(history.state,'',location.pathname+location.search+h);}catch(e){}}
   // the camera as it stands, in the form it settles into once let go, so the link opens on the same picture
   function here(){const E=eyeOf(cam);if(E.pitch>.12)for(let i=0;i<6;i++)E.d=Math.max(8,(E.h-lifted({...camAt(E),hk:0}))/Math.sin(E.pitch));const c=camAt(E),n=(v,k)=>+v.toFixed(k);return'#at='+[n(c.x,1),n(c.y,1),n(E.d,1),n(wrap(c.yaw)/D,1),n(c.pitch/D,1)];}
@@ -426,6 +438,7 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
     by.classList.toggle('ok',ok);tell(ok?m||id?'Link copied: '+name:'Link copied: this camera position':'Could not copy. Use the address bar',m);}
 
   function show(){pin='';address();for(const id in btn){const o=held===id;btn[id].classList.toggle('on',o);btn[id].setAttribute('aria-pressed',o);}
+    if(open&&open.film&&open.ids.includes(held))centre(open,btn[held]);
     for(const m of menus)m.b.classList.toggle('on',m.ids.includes(held));
     pp.innerHTML=on?PAUSE:PLAY;pp.title=on?'Pause auto camera':'Start auto camera';pp.setAttribute('aria-label',pp.title);bar.classList.toggle('on',!!(on||held));caption();}
   function caption(){const s=(on||held)&&shot&&shot.name;cap.textContent=said?said:s?shot.note+': '+shot.name:held?PRESETS.find(v=>v[0]===held)[1]:idle!==null?'Auto camera resumes in a minute':'Auto camera paused';cap.title=cap.textContent;}
@@ -433,7 +446,7 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   if(on){begin();from=null;apply(0);} // already on the opening orbit when the loading screen lifts
 
   let was=performance.now();
-  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},slugOf,get menu(){return open&&open.slug;},get flight(){return from||(free&&free.F);},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,peak,see,LANDMARKS,ROUTES,
+  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},slugOf,get menu(){return open&&open.slug;},strips:menus.filter(m=>m.film).map(m=>m.ids),get flight(){return from||(free&&free.F);},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,peak,see,LANDMARKS,ROUTES,
     // for screenshots and checks: hold one view at a point u (0 to 1) of its run
     pose(s,u){on=true;held=null;shot=s;from=null;fade=0;t=u*every;const q=s.at(u);s.head=q.a||0;s.pitch=s.ride=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
     // step: the time the simulation has just moved on by. The camera has to use the same, or it slips against what it follows
