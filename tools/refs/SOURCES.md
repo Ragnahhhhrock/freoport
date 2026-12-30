@@ -1367,3 +1367,11 @@ Viewed only, not copied. Taken overseas: no Fremantle photographs of these model
 - [BYD Dolphin IAA 2023 1X7A0367.jpg](https://commons.wikimedia.org/wiki/File:BYD_Dolphin_IAA_2023_1X7A0367.jpg), Alexander-93, CC BY-SA 4.0
 
 Sizes: CarExpert, Carsales and CarsGuide specification pages; vehiclescore.co.uk for the Atto 3 and Dolphin. Which models to include: Australian sales, https://atlas.carexpert.com.au/make/byd and https://thedriven.io/2026/12/02/australian-electric-vehicle-sales-by-month-in-2026-by-model-and-by-brand-3/. Paint and share of traffic: estimates.
+
+## Freo.Social, the Old Courthouse, Metropolis, Pizza Bella Roma and Grill'd (30 Dec 2026)
+Viewed only; nothing is stored in the repo or shown on the site.
+- Google Street View: Parry Street November 2024, Richard Lane June 2024 (Freo.Social); Henderson Street May 2026 (Old Courthouse); South Terrace March 2025 (Metropolis, Pizza Bella Roma, Grill'd)
+- Google satellite pictures, viewed 30 Dec 2026
+- [Artillery Drill Hall, inHerit](https://inherit.dplh.wa.gov.au/Public/Inventory/Details/b3d512dd-57c7-4045-8810-49cda7289c32)
+- [Fremantle Courthouse (fmr) and Police Station Complex, Register of Heritage Places 00878](https://inherit.dplh.wa.gov.au/Admin/api/file/e49b037a-87ef-90b2-1366-63eb0d91ebcb)
+- [Dalkeith Opera House (fmr), inHerit](https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/22c8731c-c442-44d2-a6bc-1f988669142d)
