@@ -6,7 +6,7 @@ import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=4';
 import {makeKit} from './kit.js?v=11';
 import {makeSlim} from './slim.js?v=1';
-import {makeStructures,setLandmarks} from './structures.js?v=50';
+import {makeStructures,setLandmarks} from './structures.js?v=52';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=10';
@@ -20,7 +20,7 @@ import {makeTwoWheel} from './twowheel.js?v=5';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=2';
 import {makeRoadMarksMesh} from './roadmarks.js?v=1';
 import {makeVehicleLights} from './vehiclelights.js?v=2';
-import {makeDirector} from './director.js?v=66';
+import {makeDirector} from './director.js?v=67';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=18';
@@ -49,7 +49,7 @@ async function boot(){
   /* level of detail, picked on the loading screen (tools/3d/loader.js). high: everything. medium: the lighter counts phones get, and half the wild trees. low: no trees, shadows or moving sea, and a third of the parked cars.
      Files only some levels need are imported here, so the others never download them. */
   const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=6'),import('./ocean.js?v=4')];
-  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=25','data/landmarks.bin?v=6','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=26','data/landmarks.bin?v=7','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   const [{makeTrees}={},{makeOcean}={}]=await Promise.all(extra);
   await say(70,'Building the port');
@@ -341,7 +341,7 @@ async function boot(){
       // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail
       if(frameNo>40&&!document.hidden){tacc+=dt;slow+=dt>.036?1:-.5;slow=Math.max(0,slow);if(slow>70){slow=0;if(ratio>.8){ratio=Math.max(.75,ratio*.8);size();R.render(scene,camera);}else if(!low&&sun.shadow.mapSize.x>1024){sun.shadow.mapSize.setScalar(sun.shadow.mapSize.x/2);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;}}}}};
   // landmark labels and menu entries
-  one('labels').v.push(['J SHED STUDIOS',-466,471,9],['SOUTH METROPOLITAN TAFE',-520,408,14],['SWAN HOTEL',1864,142,16],['RAILWAY HOTEL',1782,-104,12],['MOJOS',2042,-82,11],['OLD COURTHOUSE',194,1062,12],['FREO.SOCIAL',272,1133,13],['METROPOLIS',0,1031,14],['NORTH FREMANTLE TOWN HALL',2106,-97,15]);
+  one('labels').v.push(['OLD SYNAGOGUE',17,1193,15],['J SHED STUDIOS',-466,471,9],['SOUTH METROPOLITAN TAFE',-520,408,14],['SWAN HOTEL',1864,142,16],['RAILWAY HOTEL',1782,-104,12],['MOJOS',2042,-82,11],['OLD COURTHOUSE',194,1062,12],['FREO.SOCIAL',272,1133,13],['METROPOLIS',0,1031,14],['NORTH FREMANTLE TOWN HALL',2106,-97,15],['ELDERS WOOL STORES',470,612,22],['HEIRLOOM (DALGETY WOOL STORES)',862,592,26],['THE MANTLE',962,540,13]);
   LMK3D.labels.push(...one('labels').v);{const list=document.getElementById('lmlist'),last=list&&list.lastChild;if(last)one('labels').v.forEach(l=>{const d=document.createElement('div');d.className='mv';const b=document.createElement('b');b.textContent=l[0].toLowerCase().replace(/(^|[\s(+&-])([a-z])/g,(m,a,c)=>a+c.toUpperCase()).replace(' Tafe',' TAFE');d.appendChild(b);d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(l[1],l[2],2.6);};list.insertBefore(d,last);});}
   updView();
   await say(94,'Opening the harbour');if(!frameNo)R3D.frame(performance.now()/1000,0);LOAD.done(); // the bar stays up until the first picture is drawn

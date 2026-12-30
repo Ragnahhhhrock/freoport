@@ -1,0 +1,18 @@
+/* Checks the Norfolk Hotel, the Old Synagogue and Beers Buildings (3d/norfolk.js): node tools/audit/norfolk.js [low, medium or high] [seconds of people=240]
+   "bad": corners below 8 m that reach a road, the rail line or water; must be empty. "walk": people who step inside a wall, shop, courtyard or garden; must be empty. "buried": people sitting at tables that a wall now covers; must be empty.
+   Needs playwright (NODE_PATH=$(npm root -g)); set CHROME to a Chrome binary if it has none. */
+const{chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),root=path.join(__dirname,'../..');
+(async()=>{const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
+const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>console.log('PAGEERR',e.message));
+await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.goto('http://localhost:'+srv.address().port+'/?detail='+(process.argv[2]||'high'),{timeout:180000});await p.waitForFunction(()=>window.R3D&&window.DIRECTOR&&!document.getElementById('load3d'),null,{timeout:400000,polling:1000});
+const r=await p.evaluate(secs=>{const bad={},walk=new Set(),buried=[];let corners=0,seen=0,near=0;
+  for(const n of['Norfolk Hotel','Old Synagogue','Beers Buildings']){const g=R3D.scene.children.filter(o=>o.name===n);if(!g.length){bad[n]=['missing'];continue;}g.forEach(o=>o.traverse(m=>{if(!m.isMesh)return;const a=m.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){corners++;if(a[i+1]<8&&(nearRoad(a[i],a[i+2],0)||onWater(a[i],a[i+2])))(bad[n]=bad[n]||new Set()).add(Math.round(a[i])+','+Math.round(a[i+2])+','+a[i+1].toFixed(0));}}));}
+  for(const k in bad)bad[k]=[...bad[k]].slice(0,30);
+  // plans of everything solid at walking height: the hotel and its courtyards, the basement railing, the shops and synagogue, the garden, the bars behind, the old wall
+  const S=[[[-18.7,1186.4],[-21.8,1181.7],[-29.5,1180.4],[-52,1177.4],[-54,1191],[-34,1194],[-37,1214],[-30,1216],[-29,1210],[-22,1211]],[[-27.9,1180.4],[-34.6,1179.4],[-34.8,1178.2],[-28.1,1179.2]],[[7.8,1183.5],[10.5,1181.6],[13.4,1182.2],[19.6,1183.3],[21.6,1182.8],[25,1182.1],[30.5,1182.2],[33.6,1183.6],[34.6,1187],[39,1187],[49,1189],[46,1205],[9,1198.2],[5,1197.6]],[[4.8,1198.6],[1.7,1216.8],[1.3,1216.7],[4.4,1198.5]]];
+  const inside=(x,y)=>S.some(P=>{let k=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,c]=P[i],[d,e]=P[j];if(c>y!==e>y&&x<(d-a)*(y-c)/(e-c)+a)k=!k;}return k;});
+  for(let i=0;i<WALKS.t.length;i++)if(inside(WALKS.t[i][0],WALKS.t[i][1]))buried.push(WALKS.t[i].slice(0,2));
+  const want=SPACE.want;SPACE.want=function(k,x,y,...a){const q=want.call(this,k,x,y,...a);if(q&&q.on&&q.x>-60&&q.x<52&&q.y>1172&&q.y<1222){near++;if(inside(q.x,q.y))walk.add(String(k)+' '+q.x.toFixed(1)+','+q.y.toFixed(1));}seen++;return q;};
+  for(let t=0;t<secs;t+=.25){updateEnv(.25);update(.25);}SPACE.want=want;
+  return{bad,walk:[...walk].slice(0,30),buried,corners,seen,near};},+(process.argv[3]||240));
+console.log(JSON.stringify(r));await b.close();srv.close();process.exit(Object.keys(r.bad).length||r.walk.length||r.buried.length?1:0);})().catch(e=>{console.error(e);process.exit(1);});
