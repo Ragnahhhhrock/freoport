@@ -1376,6 +1376,14 @@ Viewed only; nothing is stored in the repo or shown on the site.
 - [Fremantle Courthouse (fmr) and Police Station Complex, Register of Heritage Places 00878](https://inherit.dplh.wa.gov.au/Admin/api/file/e49b037a-87ef-90b2-1366-63eb0d91ebcb)
 - [Dalkeith Opera House (fmr), inHerit](https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/22c8731c-c442-44d2-a6bc-1f988669142d)
 
+## Woolstores skate ledge (`3d/skaters.js`), read 30 Dec 2026
+- West Australian Skateboarding Association, https://www.hellowasa.com.au/significance : length, four sections, metal cap, purpose. Three session sketches (Tognelli, 2024) give the breaks, the benches and the number of skaters: Saturday 5:30 to 7:30 pm seven, Wednesday 2 to 2:45 pm one, Friday 10 am to noon one.
+- State heritage inventory, place 27507: plinth about 300 mm, old concrete floor to the boundary, newer footpath beyond it.
+- Fremantle Shipping News, 1 Sept 2024 (contest photos): steel angle edge, slots in the face, painted face, dark floor with joints.
+- Google Street View, April 2024: doors, canopy, benches, pale footpath, painted wall.
+- ABC News, 17 April 2024 and 19 Oct 2025: history, and the doorway approved on appeal. Perth is OK!, 2024: shade from lunchtime.
+- Estimated: width of the ledge (0.58 m), all other numbers of people, speeds, how often tricks are missed.
+
 ## Fremantle Hospital, its car park and Fremantle Prison (30 Dec 2026)
 Viewed only; nothing is stored in the repo or shown on the site.
 - Google aerial and 3D pictures of both sites, viewed 30 Dec 2026

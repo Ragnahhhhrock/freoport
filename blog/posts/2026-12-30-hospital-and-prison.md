@@ -1,7 +1,7 @@
 ---
 title: Fremantle Hospital and Fremantle Prison, rebuilt from pictures
 date: 2026-12-30
-time: 17:50
+time: 18:02
 type: feature
 category: Scenery
 summary: The hospital, the multi-storey car park next door and the whole of Fremantle Prison have been rebuilt, block by block, from aerial and street pictures.

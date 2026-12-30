@@ -6,7 +6,7 @@ import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=5';
 import {makeKit} from './kit.js?v=13';
 import {makeSlim} from './slim.js?v=1';
-import {makeStructures,setLandmarks} from './structures.js?v=55';
+import {makeStructures,setLandmarks} from './structures.js?v=56';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=11';
@@ -20,7 +20,7 @@ import {makeTwoWheel} from './twowheel.js?v=7';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=3';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=2';
-import {makeDirector} from './director.js?v=70';
+import {makeDirector} from './director.js?v=71';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=18';
@@ -31,6 +31,7 @@ import {makeTowlines} from './towlines.js?v=4';
 import {makeLinework} from './linework.js?v=2';
 import {makeMoleFolk} from './molefolk.js?v=2';
 import {makeTunnelFolk} from './whalers.js?v=1';
+import {makeSkaters} from './skaters.js?v=1';
 import {makeBeachCars,inBeachLots} from './beachcars.js?v=4';
 import {makeTruckPark,inTruckArea} from './truckstop.js?v=5';
 import {makeFences} from './fences.js?v=3';
@@ -93,7 +94,7 @@ async function boot(){
   setLandmarks(bin,stb);const S=makeStructures(ctxS);
   const veg=low?null:makeTrees({...ctxS,gy:S.gy,thin:lod==='medium'});
   slim.textures();await say(82,'Launching the ships');
-  const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS),dining=makeDining({...ctxS,crowd:ppl.crowd,lampAt:(...l)=>S.lamps.push(l)}),folk=makeFerryFolk({...ctxS,crowd:ppl.crowd}),hrl=makeHarbourRail({...ctxS,crowd:ppl.crowd,lampAt:(x,y,z,r)=>S.lamps.push([x,y,z,r,'white',.85])}),bch=makeBeach(ctxS),gun=makeCannon({...ctxS,crowd:ppl.crowd,blTop:Math.max(0,...of('bluff').map(b=>b.z))}),dkf=makeDeckFolk({...ctxS,crowd:ppl.crowd,hb:ves.hb,folk}),mof=makeMoleFolk({...ctxS,crowd:ppl.crowd,rocks:one('rocks').v,land:of('land')}),tnf=makeTunnelFolk({...ctxS,crowd:ppl.crowd});
+  const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS),dining=makeDining({...ctxS,crowd:ppl.crowd,lampAt:(...l)=>S.lamps.push(l)}),folk=makeFerryFolk({...ctxS,crowd:ppl.crowd}),hrl=makeHarbourRail({...ctxS,crowd:ppl.crowd,lampAt:(x,y,z,r)=>S.lamps.push([x,y,z,r,'white',.85])}),bch=makeBeach(ctxS),gun=makeCannon({...ctxS,crowd:ppl.crowd,blTop:Math.max(0,...of('bluff').map(b=>b.z))}),dkf=makeDeckFolk({...ctxS,crowd:ppl.crowd,hb:ves.hb,folk}),mof=makeMoleFolk({...ctxS,crowd:ppl.crowd,rocks:one('rocks').v,land:of('land')}),tnf=makeTunnelFolk({...ctxS,crowd:ppl.crowd}),skt=makeSkaters({...ctxS,low});
 
   /* ---------- container yard: every box in the simulated stacks, straddle-carrier style (up to three high, with room between the rows for a carrier's legs) ---------- */
   // the moving sea follows the live swell and wind (or the chosen weather preset); if it cannot start, the sea stays one flat colour
@@ -294,7 +295,7 @@ async function boot(){
     gun.draw(dt,camera,director.shot,gm.uniforms.h.value);folk.draw(camera);ppl.draw(dt,camera,Math.hypot(camera.position.x+20,camera.position.y,camera.position.z-960));dining.draw(PEOPLE.now(),camera);bch.draw(camera,ocean&&ocean.on?ocean.at:null);
     PP.length=0;live.forEach((g,s)=>PP.push([s,g.root]));atAnchor.forEach(([o,s])=>PP.push([s,o]));
     boats.forEach(b=>{const a=b.a,q=ocean&&ocean.on?ocean.ride(b.x,b.y,a,b.len,b.len*.32):null,hv=b.hv=q?q.y:heave(b.x,b.y,1);if(b.pilot){pilotM.position.set(b.x,hv,b.y);pilotM.rotation.y=-a;if(ocean)afloat(pilotM,b.x,b.y,a,b.len,b.len*.32,1);if(director.aboard!==b)dyn(b.x-3.7*Math.cos(a),8.2,b.y-3.7*Math.sin(a),4,'white',.7);}});
-    dkf.draw(dt,camera,{ships:PP,ferries:ferries.map((f,i)=>[f,ferM[i].root]),tugs:tugs.map((k,i)=>[k,tugM[i]]),pilot:[boats.find(b=>b.pilot),pilotM]});mof.draw(dt,camera);tnf.draw(dt,camera);ropes.draw(camera,PP);
+    dkf.draw(dt,camera,{ships:PP,ferries:ferries.map((f,i)=>[f,ferM[i].root]),tugs:tugs.map((k,i)=>[k,tugM[i]]),pilot:[boats.find(b=>b.pilot),pilotM]});mof.draw(dt,camera);tnf.draw(dt,camera);skt.draw(dt,camera);ropes.draw(camera,PP);
     {const L=[];for(const p of[pLoc,pWag]){const a=p.m.instanceMatrix.array;for(let i=0;i<p.n;i++)if(a[i*16+12]<-250)L.push([a[i*16+12],a[i*16+14]]);}hrl.people(dt,camera,L);} // the container train, where it runs past Fishing Boat Harbour
     [...tk,...two.pools,pSign,pB1,pB2,pBF,pBR,pBD,pIn,pStr,pSsp,pRop,pUte,pLoc,pWag,pStk,pBom,pSpr,...rails].forEach(p=>p.end());
     VL.end();loose.count=ln;loose.instanceMatrix.needsUpdate=true;loose.instanceColor.needsUpdate=true;loose.geometry.attributes.aRow.needsUpdate=true;
@@ -322,7 +323,7 @@ async function boot(){
   const FAR=260,lots=[];let lotsAt=-1;const farOff=(x,z)=>Math.hypot(x-camera.position.x,z-camera.position.z)>FAR||camera.position.y>FAR+GY;
   if(G.carsFar){const kind=new Map(Object.keys(CARS).map(k=>[G[k],G.carsFar[k]])),m4=new THREE.Matrix4();scene.traverse(o=>{if(!o.isInstancedMesh||!kind.has(o.geometry))return;const at=[];for(let i=0;i<o.instanceMatrix.count;i++){o.getMatrixAt(i,m4);at.push([m4.elements[12],m4.elements[14]]);}lots.push({o,at,near:o.geometry,far:kind.get(o.geometry)});});}
   const carDetail=t=>{if(Math.abs(t-lotsAt)<.2)return;lotsAt=t;for(const l of lots)l.o.geometry=l.at.every(p=>farOff(p[0],p[1]))?l.far:l.near;};
-  const moving=()=>[fbox,...(ocean?[ocean.mesh]:[]),...ppl.meshes,...VL.meshes,...dining.meshes,...folk.meshes,dkf.mesh,mof.mesh,...hrl.meshes,...beach.meshes,...tma.meshes,...bch.meshes,...gun.meshes,air.root,wcr.root,pls.root,drn.root,wild.root,sky,glows,rainM,...tow.meshes,ropes.mesh,loose,...[...tk,...two.pools,pSign,pB1,pB2,pBF,pBR,pBD,pIn,pStr,pSsp,pRop,pUte,pLoc,pWag,pStk,pBom,pSpr,...rails].map(p=>p.m),...signs,...tugM,pilotM,...ferM.map(g=>g.root),...[...live.values()].map(g=>g.root)];
+  const moving=()=>[fbox,...(ocean?[ocean.mesh]:[]),...ppl.meshes,...VL.meshes,...dining.meshes,...folk.meshes,dkf.mesh,mof.mesh,...skt.meshes,...hrl.meshes,...beach.meshes,...tma.meshes,...bch.meshes,...gun.meshes,air.root,wcr.root,pls.root,drn.root,wild.root,sky,glows,rainM,...tow.meshes,ropes.mesh,loose,...[...tk,...two.pools,pSign,pB1,pB2,pBF,pBR,pBD,pIn,pStr,pSsp,pRop,pUte,pLoc,pWag,pStk,pBom,pSpr,...rails].map(p=>p.m),...signs,...tugM,pilotM,...ferM.map(g=>g.root),...[...live.values()].map(g=>g.root)];
   terrain.settle(scene,[...moving(),...craneM.map(c=>c.root),...atAnchor.map(q=>q[0]),yard]); // the port is built flat; this lays the town over its hills
   slim.textures();slim.pack(scene,[...moving(),...atAnchor.map(q=>q[0])]);slim.ready();
   // height of everything fixed, on a 4 m grid, read back from one drawing of the port seen from straight above (in half metres)
