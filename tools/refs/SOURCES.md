@@ -1309,3 +1309,41 @@ Pictures were only looked at; none is stored here.
 - The Left Bank, 15 Riverside Road: Google Street View, November 2024 and April 2026; Google satellite and Esri World Imagery, viewed 30 Dec 2026
 - Tradewinds Hotel, 59 Canning Highway: Google Street View, Canning Highway July and November 2024 and April 2026, Hubble Street April 2026, Sewell Street November 2024; Google satellite and Esri World Imagery, viewed 30 Dec 2026
 - History and description: inHerit, 15 Riverside Road https://inherit.dplh.wa.gov.au/Public/Inventory/Details/fe558153-35e5-4d20-8285-89d32d6d86a9 and 59 Canning Highway https://inherit.dplh.wa.gov.au/Public/Inventory/Details/22aba1c1-f7ca-4be8-adda-64da98702f7a ; Freopedia, https://freopedia.org/The_Left_Bank ; Freotopia, https://freotopia.org/hotels/plympton.html
+
+## Electric cars and the BYD ute (3d/cars.js)
+
+Viewed only, not copied. Taken overseas: no Fremantle photographs of these models were found on Wikimedia Commons.
+
+- [Tesla Model 3 'Highland' (2024) 3.jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_3_%27Highland%27_%282024%29_3.jpg), Mliu92, CC BY-SA 4.0
+- [Tesla Model 3 'Highland' (2024) 2.jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_3_%27Highland%27_%282024%29_2.jpg), Mliu92, CC BY-SA 4.0
+- [2024 Tesla Model 3 Highland Performance AWD.jpg](https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_3_Highland_Performance_AWD.jpg), Chanokchon, CC BY-SA 4.0
+- [2024 Tesla Model 3 Highland Performance AWD (Rear).jpg](https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_3_Highland_Performance_AWD_%28Rear%29.jpg), Chanokchon, CC BY-SA 4.0
+- [Tesla Model 3 Highland Dual Motor Pearl White Multi-Coat (2).jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_3_Highland_Dual_Motor_Pearl_White_Multi-Coat_%282%29.jpg), Damian B Oh, CC BY-SA 4.0
+- [Tesla Model Y Juniper Washington DC Metro Area, USA.jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Juniper_Washington_DC_Metro_Area,_USA.jpg), OWS Photography, CC BY 4.0
+- [Tesla Model Y Juniper Washington DC Metro Area, USA (1).jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Juniper_Washington_DC_Metro_Area,_USA_%281%29.jpg), OWS Photography, CC BY 4.0
+- [Tesla Model Y Dual Motor First Edition Juniper Quicksilver (8).jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Dual_Motor_First_Edition_Juniper_Quicksilver_%288%29.jpg), Damian B Oh, CC BY-SA 4.0
+- [Tesla Model Y Dual Motor First Edition Juniper Quicksilver (1).jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Dual_Motor_First_Edition_Juniper_Quicksilver_%281%29.jpg), Damian B Oh, CC BY-SA 4.0
+- [BYD Shark 6 DMO Premium Aurora White.jpg](https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_Aurora_White.jpg), Ethan Llamas, CC BY-SA 4.0
+- [BYD Shark 6 DMO AWD Deep Sea Blue.jpg](https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_AWD_Deep_Sea_Blue.jpg), Ethan Llamas, CC BY-SA 4.0
+- [BYD Shark 6 DMO Premium Cosmos Black 02.jpg](https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_Cosmos_Black_02.jpg), Ethan Llamas, CC BY-SA 4.0
+- [MIAS 2025 - BYD Shark 6 DMO AWD Premium 01.jpg](https://commons.wikimedia.org/wiki/File:MIAS_2025_-_BYD_Shark_6_DMO_AWD_Premium_01.jpg), Ethan Llamas, CC BY-SA 4.0
+- [BYD Sealion 07 EV DSC 8264.jpg](https://commons.wikimedia.org/wiki/File:BYD_Sealion_07_EV_DSC_8264.jpg), Alexander Migl, CC BY-SA 4.0
+- [BYD Sealion 7 Classic-Gala 2025 DSC 0775.jpg](https://commons.wikimedia.org/wiki/File:BYD_Sealion_7_Classic-Gala_2025_DSC_0775.jpg), Alexander-93, CC BY-SA 4.0
+- [BYD Sealion 07 EV DSC 8259.jpg](https://commons.wikimedia.org/wiki/File:BYD_Sealion_07_EV_DSC_8259.jpg), Alexander Migl, CC BY-SA 4.0
+- [BYD Sealion 07 EV DSC 8263.jpg](https://commons.wikimedia.org/wiki/File:BYD_Sealion_07_EV_DSC_8263.jpg), Alexander Migl, CC BY-SA 4.0
+- [BYD Dolphin, Village Green (Karawara, Western Australia), 2026 (01).jpg](https://commons.wikimedia.org/wiki/File:BYD_Dolphin,_Village_Green_%28Karawara,_Western_Australia%29,_2026_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Varsity Waterford, 2026 (01).jpg](https://commons.wikimedia.org/wiki/File:Varsity_Waterford,_2026_%2801%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [Varsity Waterford, 2026 (02).jpg](https://commons.wikimedia.org/wiki/File:Varsity_Waterford,_2026_%2802%29.jpg), Bahnfrend, CC BY-SA 4.0
+- [BYD Atto 3 1X7A6495.jpg](https://commons.wikimedia.org/wiki/File:BYD_Atto_3_1X7A6495.jpg), Alexander Migl, CC BY-SA 4.0
+- [BYD Atto 3 1X7A6494.jpg](https://commons.wikimedia.org/wiki/File:BYD_Atto_3_1X7A6494.jpg), Alexander Migl, CC BY-SA 4.0
+- [BYD Atto 3 Evo IMG 7851.jpg](https://commons.wikimedia.org/wiki/File:BYD_Atto_3_Evo_IMG_7851.jpg), Alexander Migl, CC BY-SA 4.0
+- [BYD Atto 3 Evo IMG 7846.jpg](https://commons.wikimedia.org/wiki/File:BYD_Atto_3_Evo_IMG_7846.jpg), Alexander Migl, CC BY-SA 4.0
+- [BYD Seal, IAA Open Space 2023, Munich (P1120203).jpg](https://commons.wikimedia.org/wiki/File:BYD_Seal,_IAA_Open_Space_2023,_Munich_%28P1120203%29.jpg), Matti Blume, CC BY-SA 4.0
+- [BYD Seal IAA 2023 1X7A0371.jpg](https://commons.wikimedia.org/wiki/File:BYD_Seal_IAA_2023_1X7A0371.jpg), Alexander-93, CC BY-SA 4.0
+- [BYD Seal, IAA Open Space 2023, Munich (P1120204).jpg](https://commons.wikimedia.org/wiki/File:BYD_Seal,_IAA_Open_Space_2023,_Munich_%28P1120204%29.jpg), Matti Blume, CC BY-SA 4.0
+- [BYD Dolphin IAA 2023 1X7A0634.jpg](https://commons.wikimedia.org/wiki/File:BYD_Dolphin_IAA_2023_1X7A0634.jpg), Alexander-93, CC BY-SA 4.0
+- [BYD Dolphin (Global version) IMG 9507.jpg](https://commons.wikimedia.org/wiki/File:BYD_Dolphin_%28Global_version%29_IMG_9507.jpg), Alexander-93, CC BY-SA 4.0
+- [BYD Dolphin IAA 2023 1X7A0365.jpg](https://commons.wikimedia.org/wiki/File:BYD_Dolphin_IAA_2023_1X7A0365.jpg), Alexander-93, CC BY-SA 4.0
+- [BYD Dolphin IAA 2023 1X7A0367.jpg](https://commons.wikimedia.org/wiki/File:BYD_Dolphin_IAA_2023_1X7A0367.jpg), Alexander-93, CC BY-SA 4.0
+
+Sizes: CarExpert, Carsales and CarsGuide specification pages; vehiclescore.co.uk for the Atto 3 and Dolphin. Which models to include: Australian sales, https://atlas.carexpert.com.au/make/byd and https://thedriven.io/2026/12/02/australian-electric-vehicle-sales-by-month-in-2026-by-model-and-by-brand-3/. Paint and share of traffic: estimates.

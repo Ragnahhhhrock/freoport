@@ -1,10 +1,13 @@
 ---
 title: The Left Bank and the Tradewinds Hotel join East Fremantle
 date: 2026-12-30
-time: TIME
+time: 13:55
 type: feature
 category: Scenery
 summary: Two East Fremantle hotels that were plain boxes are now modelled from street views and satellite pictures, with their verandahs, turret, rooftop terrace, pool and pines.
+seoTitle: Left Bank and Tradewinds Hotel, East Fremantle, in 3D
+keywords: Left Bank Fremantle, Tradewinds Hotel Fremantle, East Fremantle hotels, Plympton Hotel
+guide: guide-things-to-do
 image: /blog/img/east-fremantle-hotels/tradewinds-pass.jpg
 ---
 
@@ -45,4 +48,4 @@ The Left Bank now sits at the foot of the limestone scarp, level with Riverside 
 - The model's roads are wider than the real ones. The Tradewinds restaurant stands about 2 m back from its true line, and the Left Bank's lawn is narrower at its northern end.
 - Nobody is sitting at the tables yet.
 
-To see them, open North & East Fremantle and choose The Left Bank or Tradewinds Hotel.
+To see them, open North & East Fremantle and choose [The Left Bank](/#the-left-bank) or [Tradewinds Hotel](/#tradewinds-hotel).

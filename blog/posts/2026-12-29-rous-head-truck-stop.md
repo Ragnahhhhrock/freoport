@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: The Ampol truck stop at Rous Head, Café Rous and the Truck Marshalling Area next door are now modelled, with trucks that come and go through the day.
 image: /blog/img/rous-head-truck-stop/truck-stop.jpg
+seoTitle: Rous Head truck stop and cafe, North Fremantle
+guide: guide-fremantle-port
+keywords: Rous Head, truck marshalling area, North Fremantle
 ---
 
 If you have ever bought a coffee on the way to the North Mole, you know this corner. The model had three plain boxes and an empty car park here. Now it has the real thing.

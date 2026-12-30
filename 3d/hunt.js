@@ -117,8 +117,8 @@ const CSS=`
 .hBtn.go{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);font-weight:700}
 .hBtn.go:hover{background:#8af7c8;color:var(--fp-bg,#0B1218)}
 #hunt :is(button,input,h2):focus-visible,#huntBtn:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}#hunt h2:focus{outline:none}
-body.phone #huntBtn{left:calc(114px + env(safe-area-inset-left));right:auto;bottom:calc(36px + env(safe-area-inset-bottom));height:44px;padding:0 12px}
-body.phone:not(.tidy) #huntBtn,body.phone.menu-open #huntBtn{display:none}
+body.phone #huntBtn{left:calc(62px + env(safe-area-inset-left));right:auto;bottom:calc(36px + env(safe-area-inset-bottom));height:44px;padding:0 12px}
+body.phone.tidy #huntBtn,body.phone.menu-open #huntBtn{display:none}
 @media (min-width:601px) and (max-width:900px){body.menu-open:not(.phone) #huntBtn{right:auto;left:calc(50% + 112px)}body.menu-open:not(.phone) #hint{display:none}} /* clear of the open menu */
 @media (max-width:360px){body.phone #huntBtn{gap:0;padding:0 8px;font-size:13px}body.phone #huntBtn svg{display:none}}
 body.hunting :is(#dock,#menuBtn,#main,#scrim,#tod,#topnav,#radio,#blogBtn,#aboutBtn,#dock,#news,#visits,#camBar,#coffeeBtn,#p30,#tidyBtn,#hint,#sel,#huntBtn){display:none!important}

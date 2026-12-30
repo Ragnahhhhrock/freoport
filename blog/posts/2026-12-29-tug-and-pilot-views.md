@@ -5,6 +5,9 @@ type: feature
 category: Interface
 summary: Four new views in the 3D port. Circle a harbour tug or the pilot boat, or look out from the wheelhouse of either. The pilot boat has also been rebuilt from photographs.
 image: /blog/img/tug-and-pilot-views/tug-orbit.jpg
+seoTitle: Fremantle tugs and pilot boat: ride along in 3D
+guide: guide-fremantle-port
+keywords: Fremantle tugs, pilot boat, Fremantle Harbour
 ---
 
 There are four new buttons under the port: two views for the tugs and two for the pilot boat.

@@ -5,6 +5,9 @@ type: feature
 category: Scenery
 summary: Marcus Canning's Rainbow (the Containbow), nine painted sea containers joined into an arch, now stands beside Canning Highway on the map.
 image: /blog/img/rainbow-containers/arch.jpg
+seoTitle: Rainbow sea containers sculpture, Fremantle
+guide: guide-things-to-do
+keywords: Rainbow Fremantle, Containbow, Marcus Canning, Beach Reserve, Canning Highway
 ---
 
 Fremantle's best-known welcome sign is now in the model. The Rainbow, nicknamed the Containbow, is a public sculpture by Perth artist Marcus Canning, commissioned by the City of Fremantle in 2016. It is built from nine recycled sea containers joined into an arch.

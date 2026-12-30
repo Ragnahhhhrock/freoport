@@ -5,6 +5,9 @@ type: feature
 category: Roads & Traffic
 summary: Container semis, side loaders and road trains are rebuilt from photos taken beside the port, and they now follow the real freight route over Stirling Bridge.
 image: /blog/img/container-trucks/train.jpg
+seoTitle: Fremantle container trucks and their port freight route
+guide: guide-fremantle-port
+keywords: Fremantle trucks, Leach Highway, Stirling Bridge, Tydeman Road
 ---
 
 Every road vehicle has been rebuilt, starting with the ones that matter most to a port: the trucks that carry the containers.

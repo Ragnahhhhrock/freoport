@@ -5,6 +5,9 @@ type: feature
 category: Interface
 summary: The wind now has its own readout on the model, with a big number that leans harder as it blows and an arrow that turns with the camera.
 image: /blog/img/wind-readout/afternoon.jpg
+seoTitle: Fremantle wind speed and direction in the 3D port
+guide: guide-beaches
+keywords: Fremantle wind, wind speed, Fremantle Harbour
 ---
 
 Wind speed and direction used to sit in the menu. They now have their own spot at the top right of the model, or just under the time slider on a phone.

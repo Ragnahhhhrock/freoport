@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: A quadcopter now takes off from the sand between Port Beach and Leighton every few minutes, flown by someone standing on the beach.
 image: /blog/img/beach-drone/pilot.jpg
+seoTitle: A drone over Port Beach and Leighton, Fremantle
+guide: guide-beaches
+keywords: Port Beach, Leighton Beach, drone
 ---
 
 On a fair day there is now someone on the sand between Port Beach and Leighton with a controller in their hands, and every so often their drone goes up.

@@ -6,6 +6,9 @@ type: feature
 category: Sea
 summary: The flat sea is gone. Waves on the 3D port now follow the current swell and wind at Gage Roads, break at Port Beach and rock the ships.
 image: /blog/img/live-swell/port-beach.jpg
+seoTitle: Fremantle swell and wind, live in the 3D sea
+guide: guide-beaches
+keywords: Fremantle swell, Gage Roads, Port Beach waves
 ---
 
 The sea around the 3D port now moves. Its waves follow the swell height, period and direction for Gage Roads, checked every 15 minutes.

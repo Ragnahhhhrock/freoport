@@ -5,6 +5,9 @@ type: feature
 category: Interface
 summary: Three new views in the 3D port. See a berthing from the bridge, watch the cranes from the wharf, or circle the Maritime Museum. A tap now moves to the next view.
 image: /blog/img/captains-view/berthing.jpg
+seoTitle: Ship's bridge view into Fremantle Harbour
+guide: guide-watch-ships
+keywords: Fremantle Harbour, ship bridge view, wharf view
 ---
 
 The 3D port has three new views in the row of buttons, and a quicker way to move between them.

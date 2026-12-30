@@ -5,6 +5,9 @@ type: feature
 category: Scenery
 summary: The Fremantle Ports tower, the C.Y. O'Connor statue, the Gage Roads shed, the WA Maritime Museum and Fremantle Railway Station now have hand-built models based on reference photos.
 image: /blog/img/victoria-quay-landmarks/ports-building-statue.jpg
+seoTitle: Victoria Quay, Fremantle: landmarks in 3D
+guide: guide-maritime-museum
+keywords: Victoria Quay, WA Maritime Museum, C.Y. O'Connor statue, Gage Roads, Fremantle Station
 ---
 
 Five more Fremantle landmarks have moved from plain extruded blocks to hand-built 3D models, each drawn from reference photos of its exterior.

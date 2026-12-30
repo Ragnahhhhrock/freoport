@@ -1,0 +1,18 @@
+/* Records the path of every lane, turn, truck route and bus route, and the ground that port vehicles use where they cross a kerb line, for tools/roads/build-edges.py.
+   node tools/roads/paths.js paths.json     needs playwright (NODE_PATH=$(npm root -g)) */
+const open=require('../wildlife/open'),fs=require('fs');
+/* a vehicle that is only used to lay a path: along these roads, starting in lane ln */
+const LAY=`(plan,ln,x)=>{const e=plan[0],v={X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,plan,pi:0,L:7,W:2.2,t:'car',s:0,...rtPath(e),...x};rtGate(v,v.q[0]);rtFill(v,1e6);v.l0=e.lanes.length>1?ln:0;rtPut(v,...lanePt(e,0,v.l0),e.sp);rtRoute(v,1e6);return v;}`;
+(async()=>{const o=await open('/map/',undefined,true),p=o.p;await p.waitForTimeout(1500);
+const r=await p.evaluate(LAY=>{const lay=(0,eval)(LAY),R=q=>Math.round(q*100)/100,E=RT.E.map(e=>({a:RT.nodes[e.a].map(R),b:RT.nodes[e.to].map(R),c:e.c,w:e.w??-1,one:!!e.one,br:e.br?BRG.indexOf(e.br):-1,l:e.lanes.map(R),len:R(e.len),n0:e.a,n1:e.to,sp:e.sp,q:e.q,fw:!!e.fw,nw:e.w!==undefined&&LAYERS.road[e.w].nw||0,L:e.lanes.map((_,li)=>{const P=[],n=Math.max(1,Math.ceil(e.len/(e.br?4:20)));for(let i=0;i<=n;i++)P.push(lanePt(e,e.len*i/n,li).map(R));return P;})}));
+ const T=[];RT.E.forEach((e,i)=>{RT.adj[e.to].forEach(f=>{if(!f.on||f.to===e.a)return;for(let ln=0;ln<Math.max(e.lanes.length,f.lanes.length);ln++){let v;try{v=lay([e,f],ln);}catch(x){continue;}T.push([i,f.n,ln,v.X.map(R),v.Y.map(R)]);}});});
+ // the same through runs of short pieces, where one bend is not finished before the next begins
+ const S=[],used=(e,f)=>e.turn&&e.turn.some(t=>t&&(t.get(f.to)||0)>1e-6),go=(p)=>{const e=p[p.length-1],N=RT.adj[e.to].filter(f=>f.on&&f.to!==e.a&&used(e,f));if(p.length>2&&(e.len>=16||p.length>5||!N.length)){for(const ln of p[0].lanes.length>1?[0,1]:[0]){const v=lay(p,ln);S.push([v.X.map(R),v.Y.map(R)]);}return;}if(p.length<2||e.len<16)N.forEach(f=>go([...p,f]));};
+ RT.E.forEach(e=>{if(e.len>=10)RT.adj[e.to].forEach(f=>{if(f.on&&f.to!==e.a&&f.len<16&&used(e,f))go([e,f]);});});
+ const TR=RT.CR.flatMap(c=>[0,1].map(ln=>{const v=lay(c.p,ln,{L:25,W:2.6,A:{},t:'semi',hv:1});return[v.X.map(R),v.Y.map(R)];}));
+ return{S,TR,E,T,turnk:RT.E.map(e=>e.turn?e.turn.map(t=>t?[...t]:null):null),BRG:BRG.map(b=>({S:b.g.S,ex:b.ex,ey:b.ey,hw:b.hw,u0:b.u0,u1:b.u1,W:b.g===WALY})),bus:[...new Set(BUSDATA.runs.map(r=>r[0]))].map(i=>{const q=BUS.path?BUS.path(i):null;return q&&{X:q.X.map(R),Y:q.Y.map(R),C:q.s.map(R)};})
+  ,pave:PAVEMARKS.pave.map(r=>r.map(f=>f.map(R))),parked:xSlots.filter(q=>q.car).concat(lotSlots).map(q=>[q.x+4,q.y+2].map(R)),zeb:SIG.zebs.map(z=>[z.x,z.y,z.c,z.s,z.h].map(R)),stops:BUSSTOPS.filter(Boolean).map(s=>[...s.w.reduce((a,v,i)=>(i%2?a[a.length-1].push(v):a.push([v]),a),[]),...s.q.reduce((a,v,i)=>(i%3===0?a.push([v]):i%3===1&&a[a.length-1].push(v),a),[])]),
+  yard:(()=>{timeMode='manual';manualHour=11;simSpeed=1;const S=new Set(),add=(x,y,a,l,w)=>{for(let u=-l/2;u<=l/2;u+=.8)for(let v=-w/2;v<=w/2+.01;v+=w/4)S.add(Math.round(x+Math.cos(a)*u-Math.sin(a)*v)+','+Math.round(y+Math.sin(a)*u+Math.cos(a)*v));};
+   for(let i=0;i<60000;i++){update(.05);if(i%5)continue;trucks.forEach(v=>v.pc&&v.pc.forEach(([k,x,y,a,x0,x1])=>{const m=(x0+x1)/2;add(x+Math.cos(a)*m,y+Math.sin(a)*m,a,x1-x0,2.6);}));movers.forEach(m=>add(m.x,m.y,m.a,9,5.4));utes.forEach(m=>add(m.x,m.y,m.a||0,5,2));cars.forEach(m=>add(m.x,m.y,m.a||0,5,2));}
+   return[...S].map(k=>k.split(',').map(Number)).filter(q=>nearRoad(q[0],q[1],2));})()};},LAY);
+fs.writeFileSync(process.argv[2]||'paths.json',JSON.stringify(r));console.log(r.E.length+' lanes, '+r.T.length+' turns, '+r.bus.length+' bus routes, '+r.yard.length+' m2 of yard traffic');await o.close();})();
