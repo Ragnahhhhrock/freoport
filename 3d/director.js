@@ -35,10 +35,10 @@ const ROUTES=[
   ['Around the moles',[-1280,-830],[-1010,-330],[-540,210],380,11,-35,20],['Port Beach to Rous Head',[1500,-740],[600,-620],[-540,-480],400,15,15,55],
   ['Down the harbour to the sea',[1250,340],[500,340],[-400,265],360,12,-10,-50]];
 
-// town landmarks in the menu: id, button, and either the name of a line in LANDMARKS or a line of its own. Each is a slow lap round the place; a fourth entry 'front' makes the camera keep to the clear side in front, as it does for memorials
+// town landmarks in the menu: id, button, and either the name of a line in LANDMARKS or a line of its own. Each is a slow lap round the place; one with only a button has a view of its own (tunnel, and those in FRONTS)
 const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['cannon','Round House cannon','Cannon at the Round House'],['tunnel','Whalers Tunnel walk'],['townhall','Town Hall','Fremantle Town Hall'],['markets','Fremantle Markets','Fremantle Markets'],['prison','Fremantle Prison','Fremantle Prison'],
   ['museum','Maritime Museum','WA Maritime Museum'],['ovens','HMAS Ovens','HMAS Ovens'],['wrecks','Shipwrecks Museum','WA Shipwrecks Museum'],['station','Railway Station','Fremantle station'],
-  ['strip','Cappuccino Strip','The Cappuccino Strip'],['metropolis','Metropolis',['Metropolis, South Terrace',-4,1031,4,34,13,-140],'front'],['bellaroma','Pizza Bella Roma',['Pizza Bella Roma, South Terrace',-20,923.5,4,21,12,-140],'front'],['grilld',"Grill'd",["Grill'd, South Terrace",-38,968,4,23,13,72],'front'],['courthouse','Old Courthouse',['The Old Courthouse, Henderson Street',194,1057,3,42,20,85],'front'],['freosocial','Freo.Social',['Freo.Social, Parry Street',272,1136,3,48,19,-75],'front'],['mall','High Street Mall','High Street Mall'],['kings','Kings Square and FOMO','FOMO and Kings Square'],['oval','Fremantle Oval','Fremantle Oval'],
+  ['strip','Cappuccino Strip','The Cappuccino Strip'],['metropolis','Metropolis'],['bellaroma','Pizza Bella Roma'],['grilld',"Grill'd"],['courthouse','Old Courthouse'],['freosocial','Freo.Social'],['mall','High Street Mall','High Street Mall'],['kings','Kings Square and FOMO','FOMO and Kings Square'],['oval','Fremantle Oval','Fremantle Oval'],
   ['wheel','Ferris wheel','Norfolk pines and Ferris wheel'],['esplanade','Esplanade Hotel',['Esplanade Hotel',-250,976,6,66,20,-105]],['fishing','Fishing Boat Harbour','Fishing Boat Harbour'],['kailis',"Kailis'","Kailis', Fishing Boat Harbour"],['creatures','Little Creatures','Little Creatures'],['cicerellos',"Cicerello's","Cicerello's Landing"],['bathers','Bathers Beach House','Bathers Beach House'],['jshed','J Shed studios','J Shed studios, Bathers Beach'],['tafe','South Metropolitan TAFE','South Metropolitan TAFE'],['arts','Arts Centre',['Fremantle Arts Centre',1045,834,7,95,20]],
   ['basilica',"St Patrick's Basilica","St Patrick's Basilica"],['stjohns',"St John's Church","St John's Church"],['scots','Scots Church','Scots Church'],['portsbuilding','Fremantle Ports building','Fremantle Ports building']];
 
@@ -60,15 +60,28 @@ export const PRESETS=[['harbour','Whole harbour',430,120,6,0,-12.6,27],['entranc
   ['ship','Follow ship'],['bridge',"Captain's view"],['tug','Tug orbit'],['tugdeck','Aboard the tug'],['pilot','Pilot boat orbit'],['pilotdeck','Aboard the pilot boat'],['boat','Boats and yachts'],
   ['terminal','Container terminal',600,-95,14,255,-43,17],['dock','Dockside'],['crane','Crane operator'],...[...TOWN,...NORTH,...CAMPUS,...MEMORIALS].map(v=>[v[0],v[1]])];
 // the views that keep circling one place
-const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORTH,...CAMPUS])LAPS[v[0]]=v[2];const CLOSE=Object.fromEntries([...MEMORIALS,...TOWN.filter(v=>v[3])].map(v=>[v[0],v[2]]));
+/* buildings in narrow streets, seen from across the road, where a lap would only show the roofs opposite. The camera drifts to and fro between two points above the traffic: name, from [x, y], to [x, y],
+   height, and the point looked at from each end [x, y, height] */
+const FRONTS={metropolis:['Metropolis, South Terrace',[-20.5,1016],[-19,1037],5,[-3,1029,4.6],[-3,1033,4.6]],bellaroma:['Pizza Bella Roma, South Terrace',[-35.5,914.5],[-34.5,931],4.8,[-20,922,4.2],[-20,925,4.2]],
+  grilld:["Grill'd, South Terrace",[-19.5,972.5],[-22.5,952.5],4.8,[-36,969.5,3.9],[-40,966.5,3.9]],courthouse:['The Old Courthouse, Henderson Street',[208.5,1042.6],[182,1046.6],5,[197,1055,2.7],[192,1056,2.7]],
+  freosocial:['Freo.Social, Parry Street',[240,1153.5],[259,1160.5],6,[262,1140,3.4],[271,1141,3.4]]};
+const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORTH,...CAMPUS])LAPS[v[0]]=v[2];const CLOSE=Object.fromEntries(MEMORIALS.map(v=>[v[0],v[2]]));
 // the menus: button, heading, ids in PRESETS order (previous and next step through them in this order too)
 const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck','boat']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North Fremantle','North Fremantle hotels and shops',NORTH.map(v=>v[0])],['Notre Dame','University of Notre Dame buildings',CAMPUS.map(v=>v[0])],['Memorials','Statues and memorials',MEMORIALS.map(v=>v[0])]];
+
+// permalinks: every view has an address, /#round-house, made from its button label (or SLUG, where the label says too little on its own). The id works too.
+// Links are out in the world for good: when a label changes, put the old slug and the view's id in MOVED
+const SLUG={ndcampus:'notre-dame-campus',ndbanks:'high-street-banks-notre-dame',northstrip:'queen-victoria-street-north-fremantle'},MOVED={};
+export const slugOf=id=>SLUG[id]||PRESETS.find(v=>v[0]===id)[1].toLowerCase().replace(/['.\u2019]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+// what an address asks for: a view id, five numbers for a camera position (#at=x,y,distance,yaw,pitch, angles in degrees), or null if it is not one of ours
+function wanted(hash){const h=hash.replace(/%2c/gi,',').toLowerCase(),a=/^#at=(-?[\d.]+(?:,-?[\d.]+){4})/.exec(h);if(a){const n=a[1].split(',').map(parseFloat);return n.every(isFinite)?n:null;}
+  const w=(/^#([a-z0-9-]+)/.exec(h)||[])[1];if(!w)return null;const v=PRESETS.find(v=>v[0]===w||slugOf(v[0])===w);return v?v[0]:Object.hasOwn(MOVED,w)?MOVED[w]:null;}
 
 import {stroll} from './whalers.js?v=1';
 import {lift} from './terrain.js?v=4';
 export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]}){
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let on=!calm,held=on?null:'harbour',key=null;const every=15;
+  let on=!calm,held=on?null:'harbour',key=null,ready=0;const every=15;
   let shot=null,t=0,turn=0,idle=null,from=null,free=null,fade=0,first=true,last=[],H0=null,mine=false,up=null;
 
   /* ---------- what stands in the way: a height grid of everything fixed, read once from above ---------- */
@@ -270,6 +283,9 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]})
   function boatNow(){const L=PLEASURE.L,k=key&&L.includes(key.s)?key.s:null;if(k)return k;const mid=b=>Math.abs(b.x+300)+(b.hold>0?-2500:0)-(b.sail?250:0)+(b.v<.3&&!(b.hold>0)?500:0);return L.filter(b=>b.x>-2300&&b.x<2600).sort((p,q)=>mid(p)-mid(q))[0]||null;}
   function boat(){const b=boatNow();if(!b)return null;key={s:b};return around(b,cam.yaw);}
   function craft(id){if(id==='boat'){const s=boat();if(s)return s;key=null;return{...still('entrance'),name:'no private boats out just now',note:'Harbour entrance'};}const v=id[0]==='t'?tugNow():pilotBoat();key={s:v};return id.endsWith('deck')?deck(v):around(v,cam.yaw);}
+  // to and fro across the road from a building, in just under a minute
+  function front(l){const[name,A,B,h,P,Q]=l;let ph=0;return eyes({name,note:'From across the street'},-1.1,(dt=0)=>{if(dt&&!calm&&!from)ph+=Math.min(.1,dt)*TAU/56;const u=.5-.5*Math.cos(ph+.5),m=(a,b)=>a+(b-a)*u,x=m(A[0],B[0]),y=m(A[1],B[1]),dx=m(P[0],Q[0])-x,dy=m(P[1],Q[1])-y;
+      return{x,y,h:h+lift(x,y),head:Math.atan2(dy,dx),a:0,e:Math.atan2(m(P[2],Q[2])-h,Math.hypot(dx,dy))};});}
   // round and round one place, a lap every 80 seconds
   function circle(name){const l=Array.isArray(name)?name:LANDMARKS.find(v=>v[0]===name),q={x:l[1],y:l[2],h:l[3]+lift(l[1],l[2])},p=l[5]*D,d=fit(l[4]*1.1);
     let y0=cam.yaw,c0=9;for(let i=0;i<24;i++){const a=cam.yaw+(i%2?1:-1)*Math.ceil(i/2)*15*D,c=see(q,a,p,d,l[4]*.55)-p+Math.ceil(i/2)*.012;if(c<c0){c0=c;y0=a;}} // start from the nearest side with a clear, low view
@@ -293,7 +309,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]})
     if(best.n===N){s.spin=calm?0:TAU/60;return s;}
     const m=(best.a+best.b)/2,w=Math.max(.02,(best.b-best.a)/2-.03),off=Math.max(-w,Math.min(w,wrap(face-m)));let ph=Math.asin(off/w);s.o0=s.o1=m+off;s.lap=dt=>{if(from||calm)return;ph+=dt*Math.min(.6,TAU/60/w);s.spun=w*Math.sin(ph)-off;};return s;}
   function still(id){const v=PRESETS.find(p=>p[0]===id),tall=v[8]&&H>W,p=(tall?v[9]:v[7])*D,q={x:v[2],y:v[3],h:v[4]+lift(v[2],v[3])};return{at:()=>q,size:tall?v[8]:v[5],wide:!v[5],skip:0,fixed:true,p0:p,p1:p,k0:1,k1:1,o0:v[6]*D,o1:v[6]*D};}
-  function hold(id){drop();const was=shot;on=false;idle=null;fly=free=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot|boat)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():id==='tunnel'?walk():CLOSE[id]?(Array.isArray(CLOSE[id])?nearby:circle)(CLOSE[id]):LAPS[id]?circle(LAPS[id]):/^(tug|pilot|boat)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=shot.ride=null;shot.hold=q;
+  function hold(id){drop();const was=shot;on=false;idle=null;fly=free=null;held=id;key=/^(ship|dock|crane|bridge|tug|pilot|boat)/.test(id)?key:null;shot=id==='ship'?follow():id==='bridge'?bridge():id==='dock'?dock():id==='crane'?cab():id==='tunnel'?walk():FRONTS[id]?front(FRONTS[id]):CLOSE[id]?(Array.isArray(CLOSE[id])?nearby:circle)(CLOSE[id]):LAPS[id]?circle(LAPS[id]):/^(tug|pilot|boat)/.test(id)?craft(id):still(id);t=0;const q=shot.at(0);shot.head=q.a||0;shot.pitch=shot.ride=null;shot.hold=q;
     if(calm){from=null;fade=1;}else{from=depart(was,1.5);fade=0;}show();}
 
   /* ---------- running order ---------- */
@@ -345,7 +361,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]})
     // the page's own record of the flight: following a bus, train or animal moves its x1 and y1 along, and clearing it calls the flight off
     fly={x0:cam.x,y0:cam.y,z0:cam.z,w0:cam.yaw,p0:cam.pitch,x1:x,y1:y,z1:c.z,w1:c.yaw,p1:c.pitch,get t(){return 0;},set t(v){}};free={F:depart(was,1.5),to:c,fly};};window.fit=()=>{if(!mine)stop(false);fitRaw();};
   const eye=()=>held&&shot&&shot.eye; // on the wharf the visitor turns their head instead of moving the camera
-  const touch=()=>{if(free){free=fly=null;level();}if(eye())return;if(on&&shot&&shot.id){key={s:shot.aboard};hold(shot.id);return;} // on board during the tour: stay there and look around
+  const touch=()=>{if(pin){pin='';address();}if(free){free=fly=null;level();}if(eye())return;if(on&&shot&&shot.id){key={s:shot.aboard};hold(shot.id);return;} // on board during the tour: stay there and look around
     if(on||idle!==null)stop(true);else if(held)stop(false);};
   // a tap or left click moves on to the next view; a drag or a second finger takes over the camera
   let px=0,py=0,tap=0,swallow=false;cv.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;tap=e.button===0&&!ptrs.size&&!e.shiftKey&&!e.ctrlKey?performance.now():0;if(swallow){tap=0;swallow=false;}if(ptrs.size)touch();},true);
@@ -380,20 +396,36 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   addEventListener('resize',place);
   addEventListener('pointerdown',e=>{if(!open||nav.contains(e.target))return;shut();if(e.target===cv)swallow=true;},true); // a tap on the port that closes a menu does not also change the view
   addEventListener('keydown',e=>{if(e.key==='Escape'&&open){const b=open.b;shut();b.focus({preventScroll:true});e.stopImmediatePropagation();}},true);
-  function show(){for(const id in btn){const o=held===id;btn[id].classList.toggle('on',o);btn[id].setAttribute('aria-pressed',o);}
+  /* ---------- permalinks ---------- */
+  // the address bar always holds the link to the view on screen, so a bookmark or the browser's own share button works. replaceState, so Back still leaves the page. pin: the link to a camera position the visitor copied or arrived by, until the camera moves
+  let pin='',said='',hush;const TITLE=document.title,link=bar.querySelector('.ln'),live=document.getElementById('camSay');
+  function address(){if(ready<2)return;const h=held?'#'+slugOf(held):pin;document.title=held?PRESETS.find(v=>v[0]===held)[1]+' | Freoport':TITLE;
+    if(h!==location.hash&&(h||wanted(location.hash)))try{history.replaceState(history.state,'',location.pathname+location.search+h);}catch(e){}}
+  // the camera as it stands, in the form it settles into once let go, so the link opens on the same picture
+  function here(){const E=eyeOf(cam);if(E.pitch>.12)for(let i=0;i<6;i++)E.d=Math.max(8,(E.h-lifted({...camAt(E),hk:0}))/Math.sin(E.pitch));const c=camAt(E),n=(v,k)=>+v.toFixed(k);return'#at='+[n(c.x,1),n(c.y,1),n(E.d,1),n(wrap(c.yaw)/D,1),n(c.pitch/D,1)];}
+  function visit(w){if(typeof w==='string')return hold(w);const[x,y,d,yaw,p]=w;stop(false);fly=null;
+    Object.assign(cam,{x:clamp(x,-6000,6000),y:clamp(y,-6000,6000),z:clamp(H/(2*TAN*S0*Math.max(8,d)),.14,26),yaw:wrap(yaw*D),pitch:clamp(p,2.5,88)*D,hk:0,fov:0});fade=1;pin=here();address();}
+  addEventListener('hashchange',()=>{const w=wanted(location.hash);if(w&&ready>1&&!(window.HUNT&&HUNT.on)){shut();visit(w);}});
+  const tell=s=>{said=live.textContent=s;clearTimeout(hush);hush=setTimeout(()=>{said=live.textContent='';link.classList.remove('ok');caption();},2400);caption();};
+  link.onclick=async()=>{const id=held||(on&&shot&&shot.id),h=id?'#'+slugOf(id):here(),url=location.origin+location.pathname+h,name=id?PRESETS.find(v=>v[0]===id)[1]:'Fremantle Port';if(!id&&!on){pin=h;address();}
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:name+' | Freoport',url});return;}catch(e){if(e.name==='AbortError')return;} // phones: the share sheet, which has Copy in it
+    let ok=false;try{await navigator.clipboard.writeText(url);ok=true;}catch(e){const i=document.createElement('input');i.value=url;document.body.appendChild(i);i.select();try{ok=document.execCommand('copy');}catch(x){}i.remove();link.focus({preventScroll:true});}
+    link.classList.toggle('ok',ok);tell(ok?id?'Link copied: '+name:'Link copied: this camera position':'Could not copy. Use the address bar');};
+
+  function show(){pin='';address();for(const id in btn){const o=held===id;btn[id].classList.toggle('on',o);btn[id].setAttribute('aria-pressed',o);}
     for(const m of menus)m.b.classList.toggle('on',m.ids.includes(held));
-    pp.innerHTML=on?PAUSE:PLAY;pp.title=on?'Pause auto camera':'Start auto camera';pp.setAttribute('aria-label',pp.title);bar.classList.toggle('on',!!(on||held));
-    const s=(on||held)&&shot&&shot.name;cap.textContent=s?shot.note+': '+shot.name:held?PRESETS.find(v=>v[0]===held)[1]:idle!==null?'Auto camera resumes in a minute':'Auto camera paused';cap.title=cap.textContent;}
+    pp.innerHTML=on?PAUSE:PLAY;pp.title=on?'Pause auto camera':'Start auto camera';pp.setAttribute('aria-label',pp.title);bar.classList.toggle('on',!!(on||held));caption();}
+  function caption(){const s=(on||held)&&shot&&shot.name;cap.textContent=said?said:s?shot.note+': '+shot.name:held?PRESETS.find(v=>v[0]===held)[1]:idle!==null?'Auto camera resumes in a minute':'Auto camera paused';cap.title=cap.textContent;}
   show();
   if(on){begin();from=null;apply(0);} // already on the opening orbit when the loading screen lifts
 
-  let was=performance.now(),ready=0;
-  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},get flight(){return from||(free&&free.F);},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,peak,see,LANDMARKS,ROUTES,
+  let was=performance.now();
+  return{get on(){return on;},get shot(){return shot;},get fade(){return fade;},get t(){return t;},get held(){return held;},slugOf,get flight(){return from||(free&&free.F);},get aboard(){return held==='bridge'&&key?key.s:(shot&&shot.aboard)||null;},hold,start,stop,top,peak,see,LANDMARKS,ROUTES,
     // for screenshots and checks: hold one view at a point u (0 to 1) of its run
     pose(s,u){on=true;held=null;shot=s;from=null;fade=0;t=u*every;const q=s.at(u);s.head=q.a||0;s.pitch=s.ride=null;s.hold=q;show();},make:{roam,ship,land,vehicle,orbit,VEH},
     // step: the time the simulation has just moved on by. The camera has to use the same, or it slips against what it follows
     get close(){return !!(shot&&(on||held)&&shot.follow&&!shot.path&&shot.size<120);},
-    tick(step){const now=performance.now(),dt=step===undefined?Math.min(.25,(now-was)/1000):step;was=now;if(ready<2){if(++ready===2)H0=heights();return;}
+    tick(step){const now=performance.now(),dt=step===undefined?Math.min(.25,(now-was)/1000):step;was=now;if(ready<2){if(++ready===2){H0=heights();const w=wanted(location.hash);if(w){visit(w);if(held){from=null;fade=1;apply(0);}}else address();}return;}
       if(held){if(!shot||(held==='ship'||held==='bridge')&&(target()!==key.s||stage(key.s)!==key.g))hold(held);if((held==='tug'||held==='tugdeck')&&tugNow()!==key.s)hold(held);if(held==='boat'&&boatNow()!==(key&&key.s||null))hold(held);if(held==='dock'||held==='crane'){const s=worker();if(s!==key.s)hold(held);else if(s&&s.mode!==key.g){key.g=s.mode;shot.name=job(s);show();}}apply(dt);fade=Math.max(0,fade-dt/.45);return;}
       if(!on&&free&&fly!==free.fly){free=null;level();}
       if(!on&&free){free.to.x=fly.x1;free.to.y=fly.y1;const w=along(free.F,free.to,{},dt);put(w||free.to);if(!w)free=fly=null;fade=Math.max(0,fade-dt/.45);return;}

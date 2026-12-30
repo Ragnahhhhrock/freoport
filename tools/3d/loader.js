@@ -37,7 +37,7 @@ window.LOAD=(function(){
     // the same slider in the menu
     menu:function(d){d.parentNode.hidden=true;var b=d.querySelector('button'),pick=slider(d,L.indexOf(now||'high'),function(w){b.disabled=w===now;b.textContent=w===now?'Showing now':'Reload in '+w+' detail';});
       level.then(function(v){d.parentNode.hidden=false;d.querySelector('input').value=L.indexOf(v);d.querySelector('input').dispatchEvent(new Event('input'));});
-      b.addEventListener('click',function(){var v=pick();location.href=save(v)?location.pathname:location.pathname+'?detail='+v;});},
+      b.addEventListener('click',function(){var v=pick();history.replaceState(null,'',location.pathname+(save(v)?'':'?detail='+v)+location.hash);location.reload();/* keeps the view in the address */});},
     step:function(p,msg){to(p);if(msg&&!dead)$('ldMsg').textContent=msg;},
     // reads a data file in pieces, so the bar moves while it arrives
     read:async function(url){var r=await fetch(url);if(!r.ok)throw new Error('The harbour data did not load');var u=new URL(url).pathname,f=F[u];

@@ -16,7 +16,7 @@ await p.addInitScript(({seed,day})=>{ // the page's clock: real until FILM.take(
   let s=seed;const rnd=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};Math.random=rnd;
   window.FILM={take(){d0=wall();v0=v=pn();},step(dt){v+=dt*1e3;run();},skip(secs){for(let t=0;t<secs;t+=.1){v+=100;updateEnv(.1);update(.1);}}};
 },{seed:S.seed||7,day:S.day});
-await p.goto('http://localhost:'+srv.address().port+'/?detail='+(S.detail||'high'));while(!await p.evaluate(()=>!!window.R3D&&!document.getElementById('load3d')&&!!window.DIRECTOR&&DIRECTOR.top(640,-150)>0))await new Promise(r=>setTimeout(r,1000));
+await p.goto('http://localhost:'+srv.address().port+'/?detail='+(S.detail||'high'),{timeout:180000});while(!await p.evaluate(()=>!!window.R3D&&!document.getElementById('load3d')&&!!window.DIRECTOR&&DIRECTOR.top(640,-150)>0))await new Promise(r=>setTimeout(r,1000));
 const T=()=>((Date.now()-t1)/1e3).toFixed(0)+' s',t1=Date.now();console.log(name,await p.evaluate(({hour,wx,pre,setup,settle})=>{FILM.take();const R=R3D.renderer,draw=R.render;R.render=function(...a){if(!FILM.blind)draw.apply(this,a);};FILM.blind=true;DIRECTOR.stop(false);wxMode=wx;if(hour!==null)setTime(hour);window.fly=null;FILM.skip(pre);
   // follow: a camera held on a moving thing. at() gives {x,y,h,a}; size is the metres that fill the picture; yaw and pitch in degrees, from and to
   window.follow=(at,size,yaw,pitch,secs,skip=0,behind=false)=>{const D=Math.PI/180;return{name:'',note:'',opening:true,at:()=>at(),size,skip,fixed:!behind,follow:behind,p0:pitch[0]*D,p1:pitch[1]*D,k0:1,k1:1,o0:yaw[0]*D,o1:(yaw[0]+(yaw[1]-yaw[0])*15/secs)*D};};
