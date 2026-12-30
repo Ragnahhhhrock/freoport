@@ -25,7 +25,6 @@ export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain
   flat(of('road'),GY+.2,wet(M('#4a4d51'),.92),7);
   if(!low)flat(of('sleep'),GY+.24,M('#6d6054',{roughness:1}),8);
   flat(of('rails'),GY+.3,M('#a59e94',{roughness:.35,metalness:.7}),9);
-  {const L=one('dash').v,g=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),mt=M('#e9e6d8',{polygonOffset:true,polygonOffsetFactor:-12,polygonOffsetUnits:-36});const m=inst(g,mt,L.map(q=>({x:(q[0]+q[2])/2,y:GY+.24,z:(q[1]+q[3])/2,a:-Math.atan2(q[3]-q[1],q[2]-q[0]),sx:Math.hypot(q[2]-q[0],q[3]-q[1]),sz:.16})),false);m.renderOrder=10;add(m);}
 
   /* ---------- quays: concrete cope, timber fenders, bollards, crane rails, straddle lanes ---------- */
   {const k=new Kit(),inW=(x,z)=>onWater(x,z);
@@ -165,8 +164,7 @@ export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain
        for(const u of p){const q=at(u,e*(W-1.15),0);k.box(q[0],-4,q[2],11,5.2,8,'#b4b0a5',ry);k.box(q[0],1.2,q[2],5.2,top(u)-2.6-1.2,3.4,'#d8d4c8',ry);
          const ty=36,b0=top(u)+1,vv=e*(W-1.15);for(const[du,wd,y1]of[[-.95,.75,ty],[.95,.75,ty],[0,1.2,ty-2.2]]){const c=at(u+du,vv,0);k.box(c[0],b0-1.6,c[2],wd,y1-b0+1.6,du?1.5:1.05,du?'#dcd9ce':'#b3b0a5',ry);}k.box(q[0],b0-1.6,q[2],3.4,2.4,2.3,'#d3d0c4',ry);k.box(q[0],ty-2.9,q[2],2.7,.5,1.5,'#cfccc1',ry);lamp(q[0],ty+.5,q[2],4,'red',.9);
          for(let i=0;i<8;i++)for(const s of[-1,1]){const du=u+s*(11+i*5.1);if(du<3||du>L-3)continue;const f=at(u+s*.8,e*(W-1.15),18.5+i*2.1),t=at(du,e*(W-1.15),top(du)+1.1);k.beam(f,t,.2,'#f7f7f3');const a2=[t[0]+(f[0]-t[0])*.09,t[1]+(f[1]-t[1])*.09,t[2]+(f[2]-t[2])*.09];k.beam(t,a2,.62,'#eceeed');}}
-       for(let u=10;u<L;u+=26){const q=at(u,e*(W-5),0);k.beam([q[0],top(u),q[2]],[q[0],top(u)+9,q[2]],.16,'#8a9298');lamp(q[0],top(u)+9,q[2],6);}}
-     for(let u=4;u<L-4;u+=8){const a=at(u,0,top(u)+.08),b=at(u+3,0,top(u+3)+.08);k.beam(a,b,.16,'#ecead9',.04);}});
+       for(let u=10;u<L;u+=26){const q=at(u,e*(W-5),0);k.beam([q[0],top(u),q[2]],[q[0],top(u)+9,q[2]],.16,'#8a9298');lamp(q[0],top(u)+9,q[2],6);}}});
    // Stirling Bridge (1974): seven spans on paired columns, twin box beams that get shallower to the north
    run(STIR,(at,L,ry)=>{const sof=u=>GY+lp(12.5,7.5,u/L),dep=u=>lp(3.4,1.8,u/L),top=u=>sof(u)+dep(u),us=[];for(let u=0;u<L;u+=8)us.push(u);us.push(L);const W=STIR.W/2;
      strip(at,us,-W,W,top,'#4a4d51');for(const e of[-1,1]){k.skin(us.map(u=>at(u,e*W,top(u)+.9)),us.map(u=>at(u,e*W,top(u)-.45)),'#d6d2c5');strip(at,us,e*W,e*(W-.35),u=>top(u)+.9,'#e2dfd3');strip(at,us,e*W,e*(W-2.6),u=>top(u)-.45,'#a7a397');const c=e*4.8;for(const s of[-1,1])k.skin(us.map(u=>at(u,c+s*3,top(u)-.45)),us.map(u=>at(u,c+s*2.2,sof(u))),'#bfbbae');strip(at,us,c-2.2,c+2.2,sof,'#a39f93');
