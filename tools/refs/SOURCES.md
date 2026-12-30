@@ -1,6 +1,6 @@
 # Reference photographs for the 3D landmarks
 
-The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from these photographs on Wikimedia Commons. Apart from three credited vehicle photographs in the blog post on container trucks (`blog/img/container-trucks/photo-*.jpg`, resized), none of the photographs are copied into this repository or shown on the site. Sizes come from OpenStreetMap footprints and published figures, not from the photos.
+The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from these photographs on Wikimedia Commons. Apart from three credited vehicle photographs in the blog post on container trucks (`blog/img/container-trucks/photo-*.jpg`, resized) and three boat photographs in the post on private boats (`blog/img/private-boats/photo-*.jpg`, resized), none of the photographs are copied into this repository or shown on the site. Sizes come from OpenStreetMap footprints and published figures, not from the photos.
 
 ## Round House (36)
 
@@ -708,7 +708,7 @@ The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from t
 - [Hotel Fremantle, May 2026 01.jpg](https://commons.wikimedia.org/wiki/File:Hotel_Fremantle,_May_2026_01.jpg), Calistemon, CC BY-SA 4.0
 - [Hotel Fremantle, May 2026 02.jpg](https://commons.wikimedia.org/wiki/File:Hotel_Fremantle,_May_2026_02.jpg), Calistemon, CC BY-SA 4.0
 
-## Esplanade Hotel (16)
+## Esplanade Hotel (28)
 
 - [AUS Perth, Fremantle, Esplanade Hotel 001.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_001.jpg), -wuppertaler, CC BY 4.0
 - [AUS Perth, Fremantle, Esplanade Hotel 002.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_002.jpg), -wuppertaler, CC BY 4.0
@@ -726,6 +726,22 @@ The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from t
 - [Sofa at Esplanade Hotel Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Sofa_at_Esplanade_Hotel_Fremantle.jpg), Orderinchaos, CC BY-SA 4.0
 - [WMAU Perth Wikimania bid 2020 151118 gnangarra-12.jpg](https://commons.wikimedia.org/wiki/File:WMAU_Perth_Wikimania_bid_2020_151118_gnangarra-12.jpg), Gnangarra, CC BY 2.5 au
 - [WTF Marlene Oostryck Esplanade Hotel, new section.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Esplanade_Hotel,_new_section.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+
+- [AUS Perth, Fremantle, Esplanade Hotel 003.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_003.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 005.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_005.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 008.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_008.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 010.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_010.jpg), -wuppertaler, CC BY 4.0
+- [AUS Perth, Fremantle, Esplanade Hotel 013.jpg](https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Esplanade_Hotel_013.jpg), -wuppertaler, CC BY 4.0
+- [Ball and Chain sign at the Esplanade.jpg](https://commons.wikimedia.org/wiki/File:Ball_and_Chain_sign_at_the_Esplanade.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Freo lumpers bench plaque.jpg](https://commons.wikimedia.org/wiki/File:Freo_lumpers_bench_plaque.jpg), Sam Wilson  (taken with Sony RX100 mk.V), CC BY-SA 4.0
+- [Furniture at Esplanade Hotel Fremantle.jpg](https://commons.wikimedia.org/wiki/File:Furniture_at_Esplanade_Hotel_Fremantle.jpg), Orderinchaos, CC BY-SA 4.0
+- [WMAU Perth Wikimania bid 2020 151118 gnangarra-11.jpg](https://commons.wikimedia.org/wiki/File:WMAU_Perth_Wikimania_bid_2020_151118_gnangarra-11.jpg), Gnangarra, CC BY 2.5 au
+- [WTF Marlene Oostryck Esplanade Hotel front fo cafe.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Esplanade_Hotel_front_fo_cafe.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Esplanade Hotel sign.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Esplanade_Hotel_sign.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- [WTF Marlene Oostryck Esplanade Hotel, old section.jpg](https://commons.wikimedia.org/wiki/File:WTF_Marlene_Oostryck_Esplanade_Hotel,_old_section.jpg), Marlene Oostryck (Wiki Takes Fremantle participant), CC BY 3.0
+- Rebuilt 30 Dec 2026 (`3d/esplanade.js`). Outline: OpenStreetMap. Roof plan, lookout, dormers, atrium and pools: Google satellite pictures (imagery credited to Airbus, Maxar and Vexcel). Fronts: Google Street View, Marine Terrace and Essex Street (April 2024), Collie Street (April and November 2024). Viewed only, not stored
+- History: Heritage Council of Western Australia, Register of Heritage Places 0947; https://en.wikipedia.org/wiki/Esplanade_Hotel_(Fremantle)
+- Heights are estimates. The blocks behind the fronts and the garden pool are simplified, and the mural panel on Collie Street is left plain
 
 ## Fremantle Post Office (12)
 
@@ -1038,6 +1054,44 @@ Other sources:
 - Proclamation Tree, Moreton Bay fig: inHerit, corner of Adelaide and Parry Streets
 - Register of Significant Trees, City of Fremantle Local Planning Policy 2.23, March 2025
 - Look of each kind and kinds by street: Google Street View, 2018 to 2026, viewed only, not stored
+
+## South Metropolitan TAFE, Fremantle campus (3d/tafe.js)
+
+- Plans: OpenStreetMap footprints, checked against Google Maps aerial and 3D views, 30 Dec 2026
+- Fronts, colours, doors and windows: Google Street View, Fleet Street (Nov 2024) and Slip Street (Apr 2024), viewed only, not stored
+- Maritime Centre: Architecture Australia, Nov 2006, https://architectureau.com/articles/colorbond-steel-award/ (photograph viewed only)
+- Opening: WA Government media statement, 16 Nov 2005
+- Estimated: all heights, walls hidden from the street, rooftop aerials, number and colour of parked cars
+
+## University of Notre Dame Australia, West End campus (3d/notredame.js)
+
+- Which buildings are the university's, their numbers and addresses: https://www.streetsoffreo.com.au/notre-dame and https://freotopia.org/notredame/ (a 2020 campus map and a 2001 tour guide, so uses may have changed)
+- Fronts: photos on streetsoffreo.com.au and Google Street View, April, June and November 2024 (45 Henry Street October 2013), viewed only, not stored
+- Plans: OpenStreetMap API, read 30 Dec 2026 (ODbL). P&O Hotel outline: relation 17256639, trimmed about 1 m at the back where it met its neighbour
+- Estimated: all heights, roof shapes, backs and side walls, and which window goes where on walls hidden by trees or parked cars
+
+## Private boats (10)
+
+The flybridge cruiser follows the one beside the container ship Phoebe, the motor yacht follows Beluga. The others gave general proportions, fittings and colours.
+
+- [Phoebe, Fremantle, 2021 (05).jpg](https://commons.wikimedia.org/wiki/File:Phoebe,_Fremantle,_2021_(05).jpg), Bahnfrend, CC BY-SA 4.0
+- [Ship entry and boats up the harbour.jpg](https://commons.wikimedia.org/wiki/File:Ship_entry_and_boats_up_the_harbour.jpg), JarrahTree, CC BY 2.5 au
+- [Beluga, Fremantle, 2021 (01).jpg](https://commons.wikimedia.org/wiki/File:Beluga,_Fremantle,_2021_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Anya, Fremantle, 2016 (01).JPG](https://commons.wikimedia.org/wiki/File:Anya,_Fremantle,_2016_(01).JPG), Bahnfrend, CC BY-SA 4.0
+- [Infinity 8, Fremantle, 2016 (01).JPG](https://commons.wikimedia.org/wiki/File:Infinity_8,_Fremantle,_2016_(01).JPG), Bahnfrend, CC BY-SA 4.0
+- [Eagle One, Fremantle, 2017 (01).jpg](https://commons.wikimedia.org/wiki/File:Eagle_One,_Fremantle,_2017_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Paradise, Fremantle, 2017 (01).jpg](https://commons.wikimedia.org/wiki/File:Paradise,_Fremantle,_2017_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [00 1633 Motor yachts in Fremantle Harbour.jpg](https://commons.wikimedia.org/wiki/File:00_1633_Motor_yachts_in_Fremantle_Harbour.jpg), W. Bulach, CC BY-SA 4.0
+- [Autumn River Sunset.jpg](https://commons.wikimedia.org/wiki/File:Autumn_River_Sunset.jpg), Jopparker, CC BY-SA 4.0
+- [Club sailing on the Swan. - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Club_sailing_on_the_Swan._-_panoramio.jpg), grumpylumixuser, CC BY 3.0
+
+## Whalers Tunnel (`3d/whalers.js`)
+
+Looked at for shape and colour only. Not copied into the repository or shown on the site.
+
+- [Places I Love: Whalers Tunnel Fremantle](https://fremantleshippingnews.com.au/2022/03/12/places-i-love-whalers-tunnel-fremantle/), Jean Hudson, Fremantle Shipping News, 12 March 2022: 14 photographs of both entrances, the inside and the steel canopy
+- [Whalers Tunnel](https://freotopia.org/buildings/whalerstunnel.html), Freotopia: photographs from 1892 to 1978, and the City of Fremantle information sheet of February 1990 with the 1844 survey dimensions
+- Line of the tunnel, cliffs and paths: OpenStreetMap contributors, ODbL (way 50063847 and those listed in `tools/3d/arthur-head.py`)
 
 ## Cars and utes (3d/cars.js)
 

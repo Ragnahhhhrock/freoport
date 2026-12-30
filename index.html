@@ -48,30 +48,29 @@ canvas:active{cursor:grabbing}
 .card{position:absolute;left:10px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.4;width:244px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
 #main{top:54px;max-height:calc(100% - 104px);overflow:auto;z-index:20}
 #scrim{display:none;position:fixed;inset:0;z-index:15;background:rgba(10,20,30,.45);-webkit-tap-highlight-color:transparent}
-#menuClose{display:none}
 #main.hide{display:none}
 #menuBtn{position:fixed;left:10px;top:10px;z-index:30;height:34px;padding:0 16px;border:0;border-radius:999px;background:rgba(29,43,56,.92);color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
 #menuBtn:hover{background:#2c4256}
 #menuBtn[aria-expanded=true]{background:#2f7fc1}
-#main h1{font-size:13px;margin:0 0 4px}
-#main p{margin:0 0 6px}
+#main p{margin:4px 0 8px}#main p a{color:inherit}#main>details:first-child{border-top:0}.set{margin-top:6px;color:var(--fp-muted,#9DB0BF)}.src:empty,#mtch:empty{display:none}
 details{border-top:1px solid #e6e8ea;padding:5px 0}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between}
 summary::after{content:"\203A";color:#888}
-details[open] summary::after{content:"\2304"}
+details[open]>summary::after{content:"\2304"}
 .row{display:flex;justify-content:space-between;gap:6px;padding:2px 0}
 .mv{cursor:pointer;padding:3px 0;border-bottom:1px dotted #dde}
+.mv[hidden]{display:none!important}
 .mv:hover{background:#f2f5f7}
 .fr{display:grid;grid-template-columns:46px 4px 1fr;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--fp-line,#24323E)}.fr b{font-family:'JetBrains Mono',monospace}.fr i{width:4px;height:26px}.fr i.rx{background:#d3222a}.fr i.sl{background:#2f9bdc}.fr small{display:block;font-size:11px;color:var(--fp-muted,#9DB0BF)}.fh{margin-top:10px;padding-bottom:4px;font-weight:700;display:flex;justify-content:space-between}.fh em{font-style:normal;font-weight:400;color:var(--fp-muted,#9DB0BF)}
 .mv b{font-size:11px}
 /* public transport menu (transport.js) */
-.sub{margin-left:8px}.sub em{font-style:normal;color:var(--fp-muted,#9DB0BF)}#ptMenu h3{margin:8px 0 2px;font-size:12px;font-weight:700}
+.sub{margin-left:12px}#ptMenu h3{margin:8px 0 2px;font-size:12px;font-weight:700}
 .pt{display:grid;grid-template-columns:44px 1fr;gap:8px;width:100%;margin:0;padding:5px 6px;border:0;border-top:1px solid var(--fp-line,#24323E);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .pt b{font-family:var(--fp-mono,monospace)}.pt i{display:block;font-style:normal}.pt small{display:block;font-size:11px;color:var(--fp-muted,#9DB0BF)}
 .pt:hover{background:var(--fp-panel-hi,#1B2A36)}.pt[aria-pressed=true]{background:var(--fp-panel-hi,#1B2A36);box-shadow:inset 0 0 0 1px var(--fp-phosphor,#5CF2B0)}.pt[aria-pressed=true] :is(b,small){color:var(--fp-phosphor,#5CF2B0)}
 .ptm{padding:6px;border:0;background:transparent;color:var(--fp-phosphor,#5CF2B0);font:inherit;text-decoration:underline;cursor:pointer}
 .pt:focus-visible,.ptm:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:-2px}
-#ptDir{display:grid;grid-template-columns:1fr 1.2fr}#ptDir button{padding:5px 0;white-space:nowrap}#sel{z-index:4}
+#sel{z-index:4}
 @media (min-width:601px){body.menu-open #sel{left:264px;top:54px;bottom:auto}}
 .mv span{display:block;color:#667;font-size:10.5px}
 .btns{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
@@ -99,10 +98,8 @@ button,a,summary,.mv{touch-action:manipulation}
 #topnav{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:30;display:flex;gap:8px}
 #topnav a{position:static;height:44px;padding:0 16px;font-size:15px}
 #menuBtn{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));height:44px;padding:0 20px;font-size:15px}
-#main{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(64px + env(safe-area-inset-top));bottom:calc(10px + env(safe-area-inset-bottom));width:min(400px,calc(100% - 20px));max-height:none;padding:12px 14px;font-size:14px;background:rgba(18,28,37,.98);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#main h1{font-size:16px}
+#main{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(64px + env(safe-area-inset-top));bottom:auto;width:min(400px,calc(100% - 20px));max-height:calc(100% - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:12px 14px;font-size:14px;background:rgba(18,28,37,.98);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 body.menu-open #scrim{display:block}
-#menuClose{display:flex;align-items:center;justify-content:center;position:sticky;top:0;float:right;width:44px;height:44px;margin:-6px -8px 4px 8px;font-size:20px;line-height:1;cursor:pointer;z-index:2}
 summary{min-height:44px;align-items:center;font-weight:600;font-size:14px}
 summary::after{font-size:24px;padding-left:12px}
 details{padding:0}
@@ -110,13 +107,8 @@ details{padding:0}
 .btns button{min-height:44px;padding:0 16px;font-size:14px}
 .mv{min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:4px 0}
 .mv b{font-size:13px}
-.pt{min-height:48px;align-items:center;grid-template-columns:52px 1fr}.pt small{font-size:12px}#ptMenu h3{font-size:13px}.ptm{min-height:44px}#ptDir button{padding:0 4px}
+.pt{min-height:48px;align-items:center;grid-template-columns:52px 1fr}.pt small{font-size:12px}#ptMenu h3{font-size:13px}.ptm{min-height:44px}
 .mv span{font-size:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
-.stats .wide{grid-column:1/-1}
-.stats .row{flex-direction:column;gap:0;padding:4px 0}
-.stats .row span{color:var(--fp-muted);font-size:12px}
-.stats .row b{font-size:14px}
 .src{font-size:12px}
 input[type=range]{height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--fp-line,#24323E)}
@@ -166,23 +158,39 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 @media (min-width:1101px) and (max-width:1240px){#todSlider{width:96px}}
 @media (max-width:640px) and (min-width:601px){#todSlider{width:110px}}
 @media (max-width:600px){#tod{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(62px + env(safe-area-inset-top));height:48px;padding-left:12px;gap:10px}#todSlider{height:46px}#todSlider::-webkit-slider-thumb{width:22px;height:32px;margin-top:-12px}#todSlider::-moz-range-thumb{width:18px;height:28px}#todNow{width:92px;font-size:16px}#todNow small{font-size:11px}}
-/* wind readout: large light figure straight on the water, no panel; the slant follows the wind speed (DESIGN.md, "Wind readout") */
-#wind{position:fixed;right:20px;top:64px;z-index:2;display:flex;align-items:center;gap:16px;color:#fff;font:400 15px/1.35 Geologica,var(--fp-font,system-ui,sans-serif);text-shadow:0 0 3px rgba(5,13,32,.75),0 1px 14px rgba(5,13,32,.6);pointer-events:none}
-#wind svg{flex:none;width:84px;height:84px;overflow:visible;filter:drop-shadow(0 0 3px rgba(5,13,32,.7))}
-#windN{min-width:1.1em;text-align:right;font-size:104px;font-weight:250;line-height:.8;letter-spacing:-.05em;padding-right:.06em;font-variant-numeric:tabular-nums;transition:font-variation-settings .6s}
-#windT{width:168px}#windT span{display:block}#windU{font-size:18px}
-@media (max-width:600px){#wind{left:calc(16px + env(safe-area-inset-left));right:auto;top:calc(122px + env(safe-area-inset-top));gap:12px;font-size:13px}#wind svg{width:56px;height:56px}#windN{font-size:68px}#windU{font-size:15px}#windT{width:150px}}
-@media (max-height:480px){#wind svg{width:52px;height:52px}#windN{font-size:60px}}
-@media (prefers-reduced-motion:reduce){#windN{transition:none}}
-/* latest update: title of the newest blog post, under the wind readout; filled in by tools/build-blog.js */
-#news{position:fixed;right:12px;top:164px;z-index:2;display:block;width:264px;padding:8px 12px 10px;background:rgba(18,28,37,.94);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);color:var(--fp-ink-strong,#fff);font:500 14px/1.35 var(--fp-font,system-ui,sans-serif);text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+/* instrument units: wind, and swell and tide. Two buttons switch them on and off; what sits below follows the height in --dk (DESIGN.md, "Instrument units") */
+#dock{position:fixed;right:12px;top:54px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#dockT{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:264px}
+#dockT button{display:flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 8px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 1px 6px rgba(0,0,0,.35));font:500 12px var(--fp-mono,monospace);white-space:nowrap;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+#dockT i{flex:none;box-sizing:border-box;width:8px;height:8px;border:1.5px solid currentColor}#dockT [aria-pressed=true] i{background:currentColor}
+#dockT button:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}
+#dockT [aria-pressed=true],#dockT [aria-pressed=true]:hover{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218)}
+#dockT button:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
+#dockU{display:flex;flex-direction:column;gap:8px}#dockU:not(:has(>:not([hidden]))){display:none}
+.unit{box-sizing:border-box;width:264px;padding:8px 12px 10px;background:var(--fp-panel,#121C25);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));color:var(--fp-ink,#D6E2EA);font:500 12px/1.45 var(--fp-mono,monospace);font-variant-numeric:tabular-nums}
+.unit[hidden]{display:none}
+.unit .uh{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;color:var(--fp-phosphor,#5CF2B0);font-size:11px;white-space:nowrap}
+.unit .us::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:currentColor;vertical-align:1px}.unit .us.off{color:var(--fp-amber,#FFB547)}
+.unit .ub{display:flex;align-items:center;gap:12px}.unit .ub>div{min-width:0}
+.unit .dial{flex:none;width:72px;height:72px;overflow:visible}
+.unit .v{display:block;color:var(--fp-ink-strong,#fff);font-size:32px;line-height:1.1;white-space:nowrap}.unit .v small{margin-left:5px;color:var(--fp-muted,#9DB0BF);font-size:12px}
+.unit .l{display:block;white-space:nowrap}.unit .m{color:var(--fp-muted,#9DB0BF)}
+#sea .dial{width:56px;height:56px}#sea .v{font-size:24px}
+#sea .td{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;margin-top:6px;padding-top:6px;border-top:1px solid var(--fp-line,#24323E)}#sea .td .v{font-size:18px}#sea .td svg{display:block;width:100%;height:36px}#sea .td .m{grid-column:1/-1}
+/* shorter screens: the units sit side by side */
+@media (min-width:861px) and (max-height:899px){#dockU{flex-direction:row;align-items:flex-start}}
+@media (min-width:601px) and (max-height:620px){#dockU{flex-direction:row;align-items:flex-start}.unit{width:206px;padding:6px 10px 8px}.unit .dial,#sea .dial{width:48px;height:48px}.unit .v,#sea .v{font-size:22px}.unit .ub{gap:8px}}
+@media (max-width:600px){#dock{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(118px + env(safe-area-inset-top));align-items:stretch}#dockT{width:auto}#dockT button{height:44px;font-size:13px}#dockU{flex-direction:row;align-items:flex-start}.unit{flex:1 1 0;width:auto;min-width:0;padding:6px 8px 8px}.unit .dial,#sea .dial{width:44px;height:44px}.unit .v,#sea .v{font-size:22px}.unit .ub{gap:8px}#sea .td{column-gap:8px}#sea .td .v{font-size:15px}#sea .td svg{height:30px}.unit .l{font-size:11.5px}}
+@media (max-height:480px){#dock{gap:6px}#sea .td :is(svg,.m),#windW{display:none}#sea .td{margin-top:4px;padding-top:4px}#sea .td>div{display:flex;align-items:baseline;gap:8px}#sea .td .v{font-size:14px}}
+/* latest update: title of the newest blog post, under the instrument units; filled in by tools/build-blog.js */
+#news{position:fixed;right:12px;top:calc(62px + var(--dk,42px));z-index:2;display:block;width:264px;padding:8px 12px 10px;background:rgba(18,28,37,.94);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);color:var(--fp-ink-strong,#fff);font:500 14px/1.35 var(--fp-font,system-ui,sans-serif);text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35)}
 #news small{display:block;margin-bottom:2px;color:var(--fp-phosphor,#5CF2B0);font:500 11px/1.5 var(--fp-mono,monospace)}
 #news:hover{background:var(--fp-panel-hi,#1B2A36)}#news:hover span{text-decoration:underline}
 #news:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
-@media (max-width:600px){#news{left:calc(10px + env(safe-area-inset-left));right:auto;top:calc(206px + env(safe-area-inset-top));width:min(264px,calc(100% - 20px));padding:6px 10px 8px;font-size:13px}}
+@media (max-width:600px){#news{left:calc(10px + env(safe-area-inset-left));right:auto;top:calc(126px + var(--dk,52px) + env(safe-area-inset-top));width:min(264px,calc(100% - 20px));padding:6px 10px 8px;font-size:13px}}
 /* the newest post's picture: beside the title where room is short, across the top of the panel on taller screens */
 #news.th{display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto 1fr;column-gap:10px;box-sizing:border-box;width:290px;padding:8px}#news.th img{grid-row:1/3;align-self:start;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--fp-radius,2px);background:var(--fp-bg,#0B1218)}
-@media (min-width:601px) and (min-height:761px){#news.th{display:block;width:264px;padding:0 0 10px;overflow:hidden}#news.th img{margin-bottom:8px;border-radius:0}#news.th :is(small,span){margin-left:12px;margin-right:12px}#news.th span{display:block}}
+@media (min-width:601px) and (min-height:821px){#news.th{display:block;width:264px;padding:0 0 10px;overflow:hidden}#news.th img{margin-bottom:8px;border-radius:0}#news.th :is(small,span){margin-left:12px;margin-right:12px}#news.th span{display:block}}
 @media (max-width:600px){#news.th{width:min(290px,calc(100% - 20px))}body.visits #news.th{width:auto;grid-template-columns:52px 1fr;column-gap:8px;padding:6px}body.visits #news.th img{height:100%;aspect-ratio:auto}}
 @media (max-width:389px){body.visits #news.th{grid-template-columns:38px 1fr}}@media (max-width:374px){body.visits #news.th{display:block}body.visits #news.th img{display:none}}
 @media (max-height:480px){#news,#news.th{display:none}}
@@ -192,7 +200,7 @@ body.phone #tidyBtn{position:fixed;right:calc(10px + env(safe-area-inset-right))
 #tidyBtn:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
 body.phone #foot .lg{display:none}body.phone #foot .sm{display:inline}
 body.phone #ctl{bottom:calc(92px + env(safe-area-inset-bottom))}
-body.phone.tidy :is(#tod,#blogBtn,#wind,#news,#ctl){display:none}
+body.phone.tidy :is(#tod,#blogBtn,#dock,#news,#ctl){display:none}
 body.phone.tidy #radio{right:calc(12px + env(safe-area-inset-right))}
 body.phone.tidy #coffeeBtn{left:calc(10px + env(safe-area-inset-left));transform:none;bottom:calc(36px + env(safe-area-inset-bottom));box-sizing:border-box;width:44px;height:44px;padding:0;justify-content:center;font-size:18px}
 body.phone.tidy #coffeeBtn :is(span,b),body.phone.tidy #p30 span{display:none}
@@ -207,22 +215,35 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 #load3d{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#0B1218;color:#D6E2EA;font:500 15px "Space Grotesk",system-ui,sans-serif;padding:24px;text-align:center;transition:opacity .35s}
 #load3d.done{opacity:0;pointer-events:none}
 #load3d a{color:#5CF2B0}
-#ldBox{width:min(340px,100%);text-align:left}#ldName{margin:0 0 28px;color:#fff;font:700 min(56px,13.5vw)/1.15 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em;white-space:pre}#ldName i{position:relative;font-style:normal;animation:ldType .01s linear var(--d) both}#ldName i::after{content:"_";position:absolute;left:100%;top:0;line-height:inherit;color:#5CF2B0;opacity:0;animation:ldCur var(--n) linear var(--d)}#ldName i:last-child::after{opacity:1;animation:ldBlink 1s linear var(--d) infinite}@keyframes ldType{from{opacity:0}to{opacity:1}}@keyframes ldCur{from,to{opacity:1}}@keyframes ldBlink{0%,55%{opacity:1}56%,99%{opacity:0}100%{opacity:1}}#ldTop{display:flex;justify-content:space-between;gap:16px;margin-bottom:10px}#ldPc{color:#5CF2B0;font:500 14px/1.4 "JetBrains Mono",ui-monospace,monospace}#ldBar{height:8px;padding:1px;background:#121C25;border:1px solid #24323E;border-radius:2px;overflow:hidden}#ldFill{height:100%;background:#5CF2B0;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s ease-out;will-change:transform}#ldBox:not(.ask) #ldAsk,#ldBox.ask>:is(#ldTop,#ldBar,#ldNote){display:none}.dt label{display:block;color:#fff;font:500 15px/1.4 var(--fp-font,system-ui,sans-serif)}.dtR{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}.dtR::-webkit-slider-runnable-track{height:8px;border-radius:2px;background:#24323E}.dtR::-moz-range-track{height:8px;border-radius:2px;background:#24323E}.dtR::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:32px;margin-top:-12px;border-radius:2px;background:#5CF2B0;border:2px solid #0B1218}.dtR::-moz-range-thumb{width:18px;height:28px;border-radius:2px;background:#5CF2B0;border:2px solid #0B1218}.dtR:focus-visible,.dt button:focus-visible{outline:2px solid #5CF2B0;outline-offset:2px}.dtN{display:grid;grid-template-columns:1fr 1fr 1fr;color:#9DB0BF;font:400 13px/1.4 var(--fp-mono,monospace);cursor:pointer}.dtN span:nth-child(2){text-align:center}.dtN span:nth-child(3){text-align:right}.dtN .on{color:#5CF2B0}.dt p{margin:12px 0 16px;min-height:4.5em;color:#9DB0BF;font-size:13px;line-height:1.5}.dt button{display:block;width:100%;height:44px;border:0;border-radius:2px;background:#5CF2B0;color:#0B1218;font:700 15px var(--fp-font,system-ui,sans-serif);cursor:pointer}.dt button:hover{background:#fff}#dtMenu label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#dtMenu p{margin:8px 0;min-height:4.5em;font-size:12px}#dtMenu .dtN{font-size:12px}#dtMenu button{height:36px;font-size:13px}#dtMenu button:disabled{background:transparent;border:1px solid #24323E;color:#9DB0BF;cursor:default}#ldNote{margin:10px 0 0;min-height:3em;color:#9DB0BF;font-size:13px;line-height:1.5}@media (prefers-reduced-motion:reduce){#load3d,#ldFill{transition:none}#ldName i,#ldName i::after,#ldName i:last-child::after{animation:none}}
+#ldBox{width:min(340px,100%);text-align:left}#ldName{margin:0 0 28px;color:#fff;font:700 min(56px,13.5vw)/1.15 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em;white-space:pre}#ldName i{position:relative;font-style:normal;animation:ldType .01s linear var(--d) both}#ldName i::after{content:"_";position:absolute;left:100%;top:0;line-height:inherit;color:#5CF2B0;opacity:0;animation:ldCur var(--n) linear var(--d)}#ldName i:last-child::after{opacity:1;animation:ldBlink 1s linear var(--d) infinite}@keyframes ldType{from{opacity:0}to{opacity:1}}@keyframes ldCur{from,to{opacity:1}}@keyframes ldBlink{0%,55%{opacity:1}56%,99%{opacity:0}100%{opacity:1}}#ldTop{display:flex;justify-content:space-between;gap:16px;margin-bottom:10px}#ldPc{color:#5CF2B0;font:500 14px/1.4 "JetBrains Mono",ui-monospace,monospace}#ldBar{height:8px;padding:1px;background:#121C25;border:1px solid #24323E;border-radius:2px;overflow:hidden}#ldFill{height:100%;background:#5CF2B0;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s ease-out;will-change:transform}#ldBox:not(.ask) #ldAsk,#ldBox.ask>:is(#ldTop,#ldBar,#ldNote){display:none}.dt label{display:block;color:#fff;font:500 15px/1.4 var(--fp-font,system-ui,sans-serif)}.dtR{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}.dtR::-webkit-slider-runnable-track{height:8px;border-radius:2px;background:#24323E}.dtR::-moz-range-track{height:8px;border-radius:2px;background:#24323E}.dtR::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:32px;margin-top:-12px;border-radius:2px;background:#5CF2B0;border:2px solid #0B1218}.dtR::-moz-range-thumb{width:18px;height:28px;border-radius:2px;background:#5CF2B0;border:2px solid #0B1218}.dtR:focus-visible,.dt button:focus-visible{outline:2px solid #5CF2B0;outline-offset:2px}.dtN{display:grid;grid-template-columns:1fr 1fr 1fr;color:#9DB0BF;font:400 13px/1.4 var(--fp-mono,monospace);cursor:pointer}.dtN span:nth-child(2){text-align:center}.dtN span:nth-child(3){text-align:right}.dtN .on{color:#5CF2B0}.dt p{margin:12px 0 16px;min-height:4.5em;color:#9DB0BF;font-size:13px;line-height:1.5}.dt button{display:block;width:100%;height:44px;border:0;border-radius:2px;background:#5CF2B0;color:#0B1218;font:700 15px var(--fp-font,system-ui,sans-serif);cursor:pointer}.dt button:hover{background:#fff}#dtMenu label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#dtMenu p{display:none}#dtMenu .dtN{margin-bottom:8px}#dtMenu .dtN{font-size:12px}#dtMenu button{height:36px;font-size:13px}#dtMenu button:disabled{display:none}#ldNote{margin:10px 0 0;min-height:3em;color:#9DB0BF;font-size:13px;line-height:1.5}@media (prefers-reduced-motion:reduce){#load3d,#ldFill{transition:none}#ldName i,#ldName i::after,#ldName i:last-child::after{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"/3d/vendor/three.module.min.js"}}</script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:slnt,wght@-12..0,200..500&display=swap">
 <link rel="stylesheet" href="/freoport.css?v=6">
 <script defer src="https://sea.marcusholmes.me/s.js" data-t="w9s9ebas"></script>
+<style>#malBadge{--mgm-bg:var(--fp-panel,#121C25);--mgm-ink:var(--fp-ink-strong,#fff);--mgm-accent:var(--fp-phosphor,#5CF2B0);--mgm-border:1px solid var(--fp-phosphor,#5CF2B0);--mgm-radius:var(--fp-radius,2px);--mgm-photo-radius:var(--fp-radius,2px);--mgm-photo-border:0;--mgm-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));--mgm-height:34px;--mgm-font:600 13px/1 var(--fp-mono,monospace);--mgm-hover-bg:var(--fp-panel-hi,#1B2A36);--mgm-focus:var(--fp-phosphor,#5CF2B0);position:fixed;z-index:40;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);padding-right:14px}
+@media (max-width:1720px){#malBadge{left:104px;transform:none}}
+@media (max-width:780px),(min-width:901px) and (max-width:974px){body:not(.phone) #malBadge{width:34px;padding:3px}body:not(.phone) #malBadge span{display:none}}
+body.phone #malBadge{--mgm-height:44px;left:calc(10px + env(safe-area-inset-left));top:auto;transform:none;bottom:calc(178px + env(safe-area-inset-bottom))}
+@media (max-width:600px){body.phone #malBadge{bottom:calc(244px + env(safe-area-inset-bottom))}}
+body.phone.tidy #malBadge{left:calc(62px + env(safe-area-inset-left));bottom:calc(36px + env(safe-area-inset-bottom));width:44px;padding:3px}
+body.phone.tidy #malBadge span,body.phone.menu-open #malBadge,body.hunting #malBadge{display:none}
+#foot{padding-right:260px}
+body #p30,body.phone.tidy #p30{left:auto;right:calc(12px + env(safe-area-inset-right));top:auto;transform:none;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;box-sizing:border-box;width:auto;height:40px;min-height:0;padding:0 14px 0 5px;border-width:2px;box-shadow:none;justify-content:flex-start}
+body.phone.tidy #p30 span,body.phone #p30 span{display:inline}
+@media (min-width:901px){body:not(.phone) #hint{bottom:58px}}
+@media (max-width:900px){#foot{padding-right:190px}body #p30,body.phone.tidy #p30{height:28px;bottom:calc(3px + env(safe-area-inset-bottom));gap:5px;padding:0 8px 0 3px;font-size:10.5px}#p30 img{width:20px;height:20px}}
+@media (max-width:389px){#foot{padding-right:44px}body #p30,body.phone.tidy #p30{width:28px;padding:0;justify-content:center}body.phone #p30 span,body.phone.tidy #p30 span{display:none}}
+@media (max-width:600px) and (max-height:780px){body.phone:not(.tidy) #malBadge{left:calc(212px + env(safe-area-inset-left));bottom:calc(36px + env(safe-area-inset-bottom));width:44px;padding:3px}body.phone:not(.tidy) #malBadge span{display:none}}</style>
 </head>
 <body>
 <script>/* set before anything is drawn, so the controls never flash up */(function(){var q=window.PHONE=matchMedia('(max-width:600px),(max-height:480px) and (pointer:coarse)'),c=document.body.classList,f=function(){c.toggle('phone',q.matches)};c.add('tidy');f();if(q.addEventListener)q.addEventListener('change',f)})();</script>
 <canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldName" role="img" aria-label="Freo Port"><i class="st" style="--d:0s;--n:.45s"></i><i style="--d:0.45s;--n:0.13s">f</i><i style="--d:0.58s;--n:0.11s">r</i><i style="--d:0.69s;--n:0.14s">e</i><i style="--d:0.83s;--n:0.17s">o</i><i style="--d:1s;--n:0.14s"> </i><i style="--d:1.14s;--n:0.12s">p</i><i style="--d:1.26s;--n:0.15s">o</i><i style="--d:1.41s;--n:0.11s">r</i><i style="--d:1.52s">t</i></div><form id="ldAsk" class="dt"><label for="ldDetail">Detail</label><input id="ldDetail" class="dtR" type="range" min="0" max="2" step="1"><div class="dtN" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span></div><p></p><button type="submit">Load the port</button></form><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>
 <script>window.LOAD=(function(){
-  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/bus-stops.js":[34],"/personal-space.js":[5],"/bus-people.js":[5],"/signs.js":[19],"/lights.js":[1],"/port-lights.js":[1],"/port.js":[5],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[12],"/people-data.js":[81],"/cafes.js":[3],"/people.js":[11],"/riders.js":[6],"/cyclists.js":[7],"/beach.js":[4],"/drone.js":[4],"/transport.js":[5],"/sound.js":[8],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[1],"/3d/cannon.js":[5],"/3d/cars.js":[11],"/3d/deckfolk.js":[6],"/3d/dining-data.js":[4],"/3d/dining.js":[8],"/3d/director.js":[21],"/3d/drone.js":[3],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/harbourrail.js":[7],"/3d/hunt.js":[17],"/3d/jshed.js":[5],"/3d/kit.js":[5],"/3d/landmarks.js":[32],"/3d/linework.js":[3],"/3d/molefolk.js":[3],"/3d/monument.js":[12],"/3d/northfreo.js":[19],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/portbeach.js":[12],"/3d/r3d.js":[19],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/strip.js":[12],"/3d/structures.js":[16],"/3d/terrain-data.js":[33],"/3d/terrain.js":[4],"/3d/towlines.js":[7],"/3d/trees-data.js":[93],"/3d/trees.js":[8],"/3d/truckstop.js":[10],"/3d/twowheel.js":[4],"/3d/vehiclelights.js":[2],"/3d/vessels.js":[20],"/3d/visits.js":[2],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/yards-data.js":[26],"/3d/yards.js":[3],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[521,1775614],"/3d/data/landmarks.bin":[76,558720]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[5],"/buses.js":[42],"/bus-stops.js":[34],"/personal-space.js":[5],"/bus-people.js":[5],"/signs.js":[19],"/lights.js":[1],"/port-lights.js":[1],"/markings.js":[87],"/port.js":[6],"/rail.js":[5],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/pleasure.js":[6],"/wildlife.js":[12],"/people-data.js":[80],"/cafes.js":[3],"/people.js":[12],"/riders.js":[6],"/cyclists.js":[7],"/roadmarks.js":[5],"/beach.js":[4],"/drone.js":[4],"/transport.js":[5],"/sound.js":[8],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[1],"/3d/cannon.js":[5],"/3d/cars.js":[11],"/3d/deckfolk.js":[6],"/3d/dining-data.js":[4],"/3d/dining.js":[8],"/3d/director.js":[22],"/3d/drone.js":[3],"/3d/esplanade.js":[12],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/harbourrail.js":[7],"/3d/hunt.js":[18],"/3d/jshed.js":[5],"/3d/kit.js":[5],"/3d/landmarks.js":[31],"/3d/linework.js":[3],"/3d/markings.js":[3],"/3d/molefolk.js":[3],"/3d/monument.js":[12],"/3d/northfreo.js":[19],"/3d/northmole.js":[4],"/3d/notredame.js":[21],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/pleasure.js":[8],"/3d/portbeach.js":[12],"/3d/r3d.js":[20],"/3d/railway.js":[8],"/3d/roadmarks.js":[1],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/strip.js":[12],"/3d/structures.js":[15],"/3d/tafe.js":[11],"/3d/terrain-data.js":[33],"/3d/terrain.js":[4],"/3d/towlines.js":[7],"/3d/trees-data.js":[93],"/3d/trees.js":[8],"/3d/truckstop.js":[10],"/3d/twowheel.js":[4],"/3d/vehiclelights.js":[2],"/3d/vessels.js":[20],"/3d/visits.js":[3],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/whalers.js":[12],"/3d/wildlife.js":[6],"/3d/yards-data.js":[26],"/3d/yards.js":[3],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[476,1657521],"/3d/data/landmarks.bin":[73,532800]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
   for(var k in F)sum+=F[k][0];
   function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
   function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
@@ -267,104 +288,87 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 })();</script>
 <div id="camBar" role="group" aria-label="Camera views"><div id="camPlay" role="group" aria-label="Camera player"><button class="pv" type="button" aria-label="Previous view" title="Previous view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M14 2 6 8l8 6zM2 2h2.5v12H2z"/></svg></button><button class="go" type="button"></button><button class="nx" type="button" aria-label="Next view" title="Next view"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 2l8 6-8 6zM11.5 2H14v12h-2.5z"/></svg></button><span id="camCap"></span></div><div id="camNav"><div id="camMenu"></div><div id="camRow"></div></div></div>
 
-<button id="menuBtn" aria-controls="main" aria-expanded="true" aria-label="Toggle menu">&#9776; Menu</button>
+<button id="menuBtn" aria-controls="main" aria-expanded="false" aria-label="Toggle menu">&#9776; Menu</button>
 <div id="tod" role="group" aria-label="Time of day"><svg viewBox="0 0 16 16" fill="none" stroke="#FFD27A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="#FFD27A"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg><input id="todSlider" type="range" min="5" max="29" step="any" value="12" aria-label="Time of day, from day to night"><svg viewBox="0 0 16 16" fill="#B9CBEA" aria-hidden="true"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z"/></svg><button id="todNow" type="button"><span id="todT">--:--</span><small id="todS">live</small></button></div>
 <div id="topnav"><div id="radio"><button id="sfxBtn" type="button" aria-pressed="false" aria-label="Turn port sounds on" title="Port sounds off (N)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6v4H4l3.5 3V3L4 6z" fill="currentColor" stroke-linejoin="round"/><path class="wv" d="M10 5.8a3 3 0 0 1 0 4.4M12 3.6a6 6 0 0 1 0 8.8"/><path class="of" d="m10.5 6 4 4M14.5 6l-4 4"/></svg><span id="sfxLabel">port sounds</span></button><button id="radioPlay" type="button" aria-pressed="false" aria-label="Play Freo Port Radio" title="Play music (M)"><svg class="pl" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg><svg class="pa" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span id="radioLabel">freo port radio</span></button><audio id="radioAudio" src="/audio/harbour-lights.mp3" loop preload="none"></audio></div><a id="blogBtn" href="/blog/">Blog</a></div>
 <a id="coffeeBtn" href="https://donate.stripe.com/5kQ28j521aWh7t66ewaAw0g" target="_blank" rel="noopener" aria-label="Buy me a coffee, $5, opens Stripe checkout">&#9749; <span>Buy me a coffee</span> <b>$5</b></a>
-<div id="wind" role="group" aria-label="Wind"><svg viewBox="0 0 84 84" fill="none" stroke="#fff" aria-hidden="true"><circle cx="42" cy="42" r="33" stroke-width="1" opacity=".75"/><g id="windNorth"><path d="M42 5v8" stroke-width="2"/></g><text id="windNL" text-anchor="middle" fill="#fff" stroke="none" font-size="12" font-weight="500">N</text><g id="windArrow"><path d="M42 66V20M32 31l10-12 10 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span id="windN">-</span><div id="windT"><span id="windU">km/h from the</span><span id="windD"></span><span id="windS"></span><span id="windG"></span></div></div>
+<div id="dock"><div id="dockT" role="group" aria-label="Instrument units"><button type="button" data-u="wind" aria-controls="wind" aria-pressed="true"><i aria-hidden="true"></i>Wind</button><button type="button" data-u="sea" aria-controls="sea" aria-pressed="true"><i aria-hidden="true"></i>Swell / tide</button></div><div id="dockU">
+<div id="wind" class="unit" role="group" aria-label="Wind"><div class="uh"><span>Wind</span><span class="us" id="windS">-</span></div><div class="ub"><svg class="dial" viewBox="0 0 72 72" fill="none" aria-hidden="true"><circle cx="36" cy="36" r="25" fill="#0B1218" stroke="#24323E" stroke-width="1.5"/><g id="windNorth" stroke="#9DB0BF" stroke-width="1.5"><circle cx="36" cy="36" r="22.5" stroke-width="3" stroke-dasharray="1 10.781" stroke-dashoffset=".5"/><path d="M36 9v8" stroke="#fff" stroke-width="2"/></g><text id="windNL" text-anchor="middle" fill="#D6E2EA" font-family="JetBrains Mono,monospace" font-size="10" font-weight="500">N</text><path id="windArrow" d="M36 53V21M28.5 29.5 36 20l7.5 9.5" stroke="#5CF2B0" stroke-width="3"/></svg><div><span class="v"><span id="windN">-</span><small>km/h</small></span><span class="l" id="windD"></span><span class="l m" id="windG"></span><span class="l m" id="windW"></span></div></div></div>
+<div id="sea" class="unit" role="group" aria-label="Swell and tide"><div class="uh"><span>Swell</span><span class="us" id="swS">-</span></div><div class="ub"><svg class="dial" viewBox="0 0 72 72" fill="none" aria-hidden="true"><circle cx="36" cy="36" r="25" fill="#0B1218" stroke="#24323E" stroke-width="1.5"/><g id="swNorth" stroke="#9DB0BF" stroke-width="1.5"><circle cx="36" cy="36" r="22.5" stroke-width="3" stroke-dasharray="1 10.781" stroke-dashoffset=".5"/><path d="M36 9v8" stroke="#fff" stroke-width="2"/></g><text id="swNL" text-anchor="middle" fill="#D6E2EA" font-family="JetBrains Mono,monospace" font-size="10" font-weight="500">N</text><path id="swArrow" d="M36 53V21M28.5 29.5 36 20l7.5 9.5" stroke="#4CC9F0" stroke-width="3"/></svg><div><span class="v"><span id="swN">-</span><small>m</small></span><span class="l" id="swD"></span><span class="l m" id="swP"></span></div></div><div class="td"><div><span class="l" id="tdL" style="color:var(--fp-phosphor,#5CF2B0);font-size:11px">Tide</span><span class="v"><span id="tdN">-</span><small>m</small></span><span class="l" id="tdR"></span></div><svg id="tdSvg" viewBox="0 0 240 50" preserveAspectRatio="none" aria-hidden="true"></svg><span class="l m" id="tdH"></span></div></div>
+</div></div>
+<script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
+new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
 <!-- news:start --><a id="news" class="th" href="/blog/cars-and-utes-now-look-like-the-ones-on-fremantles-roads/"><img src="/blog/img/thumbs/fremantle-cars.jpg?v=6d2ffb4744" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Cars and utes now look like the ones on Fremantle's roads</span></a><!-- news:end -->
 <div id="scrim"></div>
-<div class="card" id="main">
-  <button id="menuClose" aria-label="Close menu">&#10005;</button>
-  <h1>Tiny Fremantle</h1>
-  <p>A small, simulated model of Fremantle's Inner Harbour. <span class="tag">Proof of concept</span></p>
-  <details data-mc open><summary>How it works</summary><p style="margin-top:5px">Ships follow sample Voyager movements; cranes, stacks and trucks are simulated. Rottnest ferries keep to their published timetable. Starting berths and crane positions are set from the Fremantle Ports harbourcam (29 Dec 2026, 07:10 AWST). Road traffic is typical, not live: daily volumes and truck shares are based on Main Roads WA counts, and the hour-by-hour pattern is an estimate. All trucks keep to the port freight route: Tydeman Road, Stirling Bridge, High Street and Leach Highway. The <a href="/map/" style="color:inherit">original map view</a> is still available.</p></details>
-  <div class="stats">
-  <div class="row"><span>Perth time</span><b id="clock">--:--</b></div>
-  <div class="row"><span>Sky</span><b id="wxDesc">-</b></div>
-  <div class="row wide"><span>Temp / wind</span><b><span id="wArrow" style="display:inline-block;margin-right:3px">&#8593;</span><span id="wxNums">-</span></b></div>
-  <div class="row"><span>Sun</span><b id="sunInfo">-</b></div>
-  <div class="row"><span>Ships alongside</span><b id="sShips">0</b></div>
-  <div class="row"><span>Containers moved</span><b id="sBox">0</b></div>
-  <div class="row"><span>Trucks on site</span><b id="sTrucks">0</b></div>
-  <div class="row"><span>Vehicles on roads</span><b id="sRoad">0</b></div>
-  <div class="row"><span>Road traffic</span><b id="sRoadDay">Typical weekday</b></div>
-  <div class="row"><span>Cyclists in the bike lanes</span><b id="sCyc">0</b></div>
-  <div class="row"><span>Buses running</span><b id="sBus">0</b></div>
-  <div class="row"><span>Waiting at bus stops</span><b id="sWait">0</b></div>
-  </div>
-  <details open data-mc id="ptMenu"><summary>Public transport</summary>
-    <div class="btns" id="ptDir" role="group" aria-label="Direction"><button type="button" data-d="in" class="on" aria-pressed="true">Into Fremantle</button><button type="button" data-d="out" aria-pressed="false">Leaving Fremantle</button></div>
-    <div class="src">Pick one and the camera follows it.</div>
-    <details open class="sub"><summary><span>Trains <em id="ptTn"></em></span></summary>
-      <div class="ptg" id="ptTgo"></div><h3 id="ptTh">Next to arrive</h3><div class="ptg" id="ptTnx"></div><button type="button" class="ptm" id="ptTmore" aria-expanded="false" hidden>Show more trains</button>
-      <div class="btns"><button id="trFre">Fremantle</button><button id="trNF">North Fremantle</button></div>
-      <div class="row"><span>Passengers, Fremantle</span><b id="trPF">0</b></div><div class="row"><span>North Fremantle</span><b id="trPN">0</b></div>
-      <div class="src"><span id="ptDay"></span> Scheduled times from the Transperth timetable of 1 Nov 2026, not live running. Train lengths are estimated. Passenger numbers are based on 2013-14 station totals, spread over the day by estimate.</div></details>
-    <details open data-mc class="sub"><summary><span>Buses <em id="ptBn"></em></span></summary>
-      <div class="ptg" id="ptBgo"></div><h3 id="ptBh">Next to arrive</h3><div class="ptg" id="ptBnx"></div><button type="button" class="ptm" id="ptBmore" aria-expanded="false" hidden>Show more buses</button>
-      <div class="src">Timetabled, not live tracking. Buses here can run late when the model's traffic holds them up. How many people wait at each stop is an estimate. Routes, stops and times: Public Transport Authority of WA. This data is available free of charge from <a href="https://www.transperth.wa.gov.au/About/Spatial-Data-Access" target="_blank" rel="noopener" style="color:inherit">www.transperth.wa.gov.au</a>.</div></details>
+<div class="card hide" id="main">
+  <details name="menu"><summary>Transport</summary>
+    <div id="ptMenu">
+    <details name="menu-t" class="sub"><summary>Trains</summary>
+      <div class="btns ptDir" role="group" aria-label="Train direction"><button type="button" data-d="in" class="on" aria-pressed="true">To Freo</button><button type="button" data-d="out" aria-pressed="false">From Freo</button></div>
+      <div class="ptg" id="ptTgo"></div><h3 id="ptTh">Next to arrive</h3><div class="ptg" id="ptTnx"></div><button type="button" class="ptm" id="ptTmore" aria-expanded="false" hidden>More trains</button></details>
+    <details name="menu-t" class="sub"><summary>Buses</summary>
+      <div class="btns ptDir" role="group" aria-label="Bus direction"><button type="button" data-d="in" class="on" aria-pressed="true">To Freo</button><button type="button" data-d="out" aria-pressed="false">From Freo</button></div>
+      <div class="ptg" id="ptBgo"></div><h3 id="ptBh">Next to arrive</h3><div class="ptg" id="ptBnx"></div><button type="button" class="ptm" id="ptBmore" aria-expanded="false" hidden>More buses</button></details>
+    </div>
+    <details name="menu-t" class="sub"><summary>Rottnest ferries</summary>
+      <div id="fBoard" aria-live="off"></div>
+      <div class="btns" id="fGo"><button data-f="dep">Watch departure</button><button data-f="arr">Watch arrival</button></div></details>
+    <details name="menu-t" class="sub"><summary>Freight train</summary><div id="frBoard"></div>
+      <div class="btns"><button id="frGo">Find it</button><button id="frSee">Watch arrival</button></div></details>
+    <div class="src">Not live. Some freight times are estimated.</div>
   </details>
-  <details open data-mc id="orgMenu"><summary>Port organiser</summary><div id="orgBoard"></div>
-    <div class="src">Every container has a number and one place at a time, and each move is planned before it starts. Yard positions read block, row, bay, tier; ship slots read bay, row, tier. Numbers and plans are made up for the model.</div></details>
-  <details open data-mc><summary>Port freight train</summary><div id="frBoard"></div>
-    <div class="btns" style="margin-top:5px"><button id="frGo">Find the freight train</button><button id="frSee">Watch the next one arrive</button></div>
-    <div class="src" id="frNow"></div><div class="src">Not live. Five return trips a day are published, as were the first and last times (2022). The times between are estimated. Watching the next one moves the time of day.</div></details>
-  <details open data-mc><summary>People and match days</summary>
-    <div class="row"><span>On foot in town</span><b id="pplN">0</b></div>
-    <div class="row"><span>Fremantle Markets</span><b id="pplM">-</b></div>
-    <div class="row"><span>At Port Beach</span><b id="pplPB">0</b></div>
-    <div class="row"><span>At Bathers Beach</span><b id="pplBB">0</b></div>
-    <div class="btns" id="pplGo" style="margin-top:5px"><button data-v="-22,985,14,2.3,24">Cappuccino Strip</button><button data-v="-543,940,17,1.08,30">Little Creatures</button><button data-v="-556,843,18,-1.75,24">Cicerello's</button><button data-v="50,811,17,-2.88,30">High Street Mall</button><button data-v="185,932,14,.89,30">FOMO</button><button data-v="60,1067,16,.9,30">Markets mall</button><button data-v="156,1259,4.4,.6,24">Fremantle Oval</button><button data-v="1545,-725,12,2.6,22">Port Beach</button><button data-v="-590,640,10,-1.75,24">Bathers Beach</button></div>
-    <div id="mtch" style="margin-top:6px"></div>
-    <div class="btns" style="margin-top:5px"><button id="mtchBtn">Preview a match day</button></div>
-    <div class="src">Crowd sizes and busy times are estimates, not counts. Fixtures: WA Football, read 29 Dec 2026. The play is made up, so no scores are shown.</div></details>
-  <details open data-mc><summary>Birds and marine life</summary>
+  <details name="menu"><summary>Ships and cargo</summary>
+    <details name="menu-s" class="sub"><summary>Ships</summary><div id="mvlist"></div></details>
+    <details name="menu-s" class="sub"><summary>Leeuwin II voyages</summary><div id="lwsched"></div></details>
+    <details name="menu-s" class="sub" id="orgMenu"><summary>Container moves</summary><div id="orgBoard"></div></details>
+    <div class="src">Sample ships, simulated cargo.</div>
+  </details>
+  <details name="menu"><summary>Things to see</summary>
+    <div class="btns" id="pplGo"><button data-v="1545,-725,12,2.6,22">Port Beach</button><button data-v="-590,640,10,-1.75,24">Bathers Beach</button></div>
     <div class="btns" id="wildGo"><button data-k="birds">Seabirds</button><button data-k="dolphin">Dolphins</button><button data-k="sealion">Sea lions</button></div>
-    <div class="src">Local species, invented movements. Not live sightings. Humpbacks really pass from about June to November; here one turns up now and then all year.</div></details>
-  <details open data-mc><summary>Time of day</summary>
-    <input type="range" id="tSlider" min="5" max="29" step="any" value="12" aria-label="Time of day">
-    <div class="btns"><button id="tLive" class="on">Live (Perth)</button><button id="tDawn">Dawn</button><button id="tNoon">Noon</button><button id="tDusk">Dusk</button><button id="tNight">Night</button></div>
+    <div class="btns"><button id="mtchBtn">Preview match day</button></div><div id="mtch"></div>
   </details>
-  <details open data-mc><summary>Rottnest ferries</summary>
-    <div class="btns" id="fGo"><button data-f="land">Ferry landing</button><button data-f="north">Northport</button><button data-f="dep">Watch next departure</button><button data-f="arr">Watch next arrival</button></div>
-    <div id="fBoard" style="margin-top:6px" aria-live="off"></div>
-  </details>
-  <details open data-mc><summary>Weather</summary>
+  <details name="menu"><summary>Settings</summary>
+    <div class="set">Weather</div>
     <div class="btns" id="wxBtns"><button data-w="live" class="on">Live</button><button data-w="clear">Clear</button><button data-w="cloudy">Cloudy</button><button data-w="rain">Rain</button><button data-w="storm">Storm</button><button data-w="fog">Fog</button></div>
     <div class="src" id="wxSrc"></div>
-  </details>
-  <details open data-mc><summary>Sea state</summary>
-    <div class="row"><span>Swell</span><b id="seaSwell">-</b></div>
-    <div class="row"><span>Wind sea</span><b id="seaWind">-</b></div>
-    <div class="row"><span>Tide</span><b id="seaTide">-</b></div>
-    <div class="row"><span>Next high / low</span><b id="seaNext">-</b></div>
-    <div class="row"><span>Water temp</span><b id="seaTemp">-</b></div>
-    <svg id="tideSvg" viewBox="0 0 240 50" width="100%" height="50" role="img" aria-label="Tide height, 6 hours past to 18 hours ahead" style="display:block;margin-top:4px"></svg>
-    <div class="src" id="seaSrc"></div>
-  </details>
-  <details open data-mc><summary>Detail</summary><div id="dtMenu" class="dt"><label for="dtRange">Detail</label><input id="dtRange" class="dtR" type="range" min="0" max="2" step="1"><div class="dtN" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span></div><p></p><button type="button"></button></div><script>LOAD.menu(document.getElementById('dtMenu'))</script></details>
-  <details><summary>Speed</summary>
+    <div><div class="set">Detail</div><div id="dtMenu" class="dt"><label for="dtRange">Detail</label><input id="dtRange" class="dtR" type="range" min="0" max="2" step="1"><div class="dtN" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span></div><p></p><button type="button"></button></div><script>LOAD.menu(document.getElementById('dtMenu'))</script></div>
+    <div class="set">Speed</div>
     <div class="btns" id="spdBtns"><button data-s="1" class="on">1x</button><button data-s="3">3x</button><button data-s="8">8x</button></div>
   </details>
-  <details open data-mc><summary>Landmarks (tap to fly)</summary><div id="lmlist" style="margin-top:4px"></div></details>
-  <details><summary>Movements (sample, 3 Dec)</summary><div id="mvlist" style="margin-top:4px"></div></details>
-  <details><summary>STS Leeuwin II schedule</summary><div id="lwsched" style="margin-top:4px"></div></details>
-  <details><summary>About</summary>
-    <p style="margin-top:5px">Illustrative simulation, not for navigation. Bus positions come from the timetable, not live tracking. Not affiliated with Fremantle Ports or the Public Transport Authority.</p>
-    <p>Look and feel inspired by tinysfo.com. Coastline, quays, roads, rail and buildings are drawn to scale (1 unit = 1 m) from OpenStreetMap data (&copy; OpenStreetMap contributors, ODbL); building heights are estimates. On the 3D home page the hills are adapted from <a href="https://catalogue.data.wa.gov.au/dataset/dpird-2-metre-contours" style="color:inherit">2 metre contours (DPIRD-072)</a>, Department of Primary Industries and Regional Development WA, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>, smoothed and levelled in places. Both mole lighthouses are 1900s cast-iron towers: North Mole red (occulting), South Mole green (fixed). Gage Roads Brewery occupies A Shed on Victoria Quay; HMAS Ovens sits on the slipway beside the WA Maritime Museum. Ship names and details come from the public Fremantle Ports Voyager daily movements page (sample only). Weather, wind, swell and tide come from Open-Meteo (weather and marine models, not a tide gauge) when this page can reach it; ship heave is exaggerated so it shows at this scale. Road volumes are adapted from the <a href="https://catalogue.data.wa.gov.au/dataset/mrwa-traffic-digest" style="color:inherit">Main Roads WA Traffic Digest</a> (<a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>), survey years 2021/22 to 2026/27. The Commissioner of Main Roads is the creator and owner of that data, which is supplied without warranty. Rottnest ferry times come from the Rottnest Express and SeaLink timetables; boat allocation, berths and harbour tracks are assumed. Not affiliated with either operator.</p>
+  <details name="menu"><summary>About</summary>
+    <p>A simulated model of the Port of Fremantle. Not live, and not for navigation. Not affiliated with Fremantle Ports, the Public Transport Authority, the ferry operators or the University of Notre Dame. There is also a <a href="/map/">flat map view</a>.</p>
+    <details class="sub"><summary>Sources and credits</summary>
+      <p><b>Estimates.</b> Cranes, trucks, containers, crowds, passenger numbers and train lengths are simulated or estimated. Road traffic is typical for the hour, and only some freight train times are published. Tide is a sea level model, not a gauge.</p>
+      <p><b>Map.</b> &copy; OpenStreetMap contributors, ODbL. Building heights are estimated. Hills on the 3D page are adapted from <a href="https://catalogue.data.wa.gov.au/dataset/dpird-2-metre-contours">2 metre contours (DPIRD-072)</a>, Department of Primary Industries and Regional Development WA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, smoothed and levelled in places.</p>
+      <p><b>Traffic.</b> Adapted from the <a href="https://catalogue.data.wa.gov.au/dataset/mrwa-traffic-digest">Main Roads WA Traffic Digest</a>, 2021/22 to 2026/27, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The Commissioner of Main Roads is the creator and owner of that data, which is supplied without warranty.</p>
+      <p><b>Trains and buses.</b> Routes, stops and times: Public Transport Authority of WA. This data is available free of charge from <a href="https://www.transperth.wa.gov.au/About/Spatial-Data-Access" target="_blank" rel="noopener">www.transperth.wa.gov.au</a>.</p>
+      <p><b>Ferries.</b> Rottnest Express and SeaLink timetables, read 29 Dec 2026. Boats and berths are assumed.</p>
+      <p><b>Ships.</b> Sample from the Fremantle Ports Voyager movements page. Leeuwin II dates from sailleeuwin.com, read 5 Dec 2026; sailing times are assumed.</p>
+      <p><b>Weather and sea.</b> Open-Meteo. <b>Football.</b> WA Football fixtures. <b>Look.</b> Inspired by tinysfo.com.</p>
+    </details>
   </details>
 </div>
 
+<style>
+.mal-badge{--mgm-bg:#FF5B2E;--mgm-ink:#111;--mgm-accent:var(--mgm-ink);--mgm-border:2px solid #111;--mgm-radius:999px;--mgm-photo-radius:999px;--mgm-photo-border:2px solid #111;--mgm-shadow:3px 3px 0 #111;--mgm-height:44px;--mgm-gap:8px;--mgm-font:700 17px/1 'Space Grotesk',system-ui,sans-serif;--mgm-hover-bg:var(--mgm-bg);--mgm-hover-ink:var(--mgm-ink);--mgm-focus:#2B4CFF;
+display:inline-flex;align-items:center;gap:var(--mgm-gap);box-sizing:border-box;height:var(--mgm-height);padding:3px 18px 3px 3px;background:var(--mgm-bg);color:var(--mgm-ink);border:var(--mgm-border);border-radius:var(--mgm-radius);box-shadow:var(--mgm-shadow);font:var(--mgm-font);text-decoration:none;white-space:nowrap}
+.mal-badge img{display:block;box-sizing:border-box;height:100%;width:auto;aspect-ratio:1;object-fit:cover;border:var(--mgm-photo-border);border-radius:var(--mgm-photo-radius)}
+.mal-badge b{font:inherit;color:var(--mgm-accent)}
+.mal-badge:hover{background:var(--mgm-hover-bg);color:var(--mgm-hover-ink)}
+.mal-badge:focus-visible{outline:2px solid var(--mgm-focus);outline-offset:2px}
+</style>
+<a class="mal-badge" id="malBadge" target="_blank" rel="noopener" href="https://malgordon.com" aria-label="Mal Gordon Made"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCABsAGwDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABgIDBAUHAQAI/8QAOxAAAQMDAgMGAgcHBQEAAAAAAQIDBAAFERIhBjFBBxMiUWFxgZEUMkKxwdHwFSMzUmKCoSQ0NTZj8f/EABoBAAEFAQAAAAAAAAAAAAAAAAEAAgMEBQb/xAAmEQACAgEEAgIBBQAAAAAAAAAAAQIDEQQSITETQTJRcSJCYYGh/9oADAMBAAIRAxEAPwDZrv2i3qfqbgBNuZO2UeJw/wBx5fAUIOvPSHlPSHVuuK3K1qKifiaaSKcSN96jCeA3p1IryU0sYSConAAySelAJ4lCEKUtQSlIySTgAUO3DjCyQW3la3JCmkk4aTkKx5H32zVTepLE2UqJCubjigdPiWCnJ3wD1+PwoGmsd4tI0lK16mHc/ZXj8edV52tcIsV1J8sP2+LZ0goaZhs9654gpWdCU4yeuTjf39Ks7bepE1WXmW0MgAlQCkkA9d8/Kg6wFCmW++Vq0jKx/SDpJHz++r+3TksFxxs6G0HmRkgaRlQ9dsD1VUXll9k3hj9BZgKSVIOpI5kA7flTRFD6r9GflsoD30dYOEoSs/L8z1NX7LofZ7wcwcKBGCDViuzdwV7K9nIgg07Fly4LwfhyXY7o5LbUUn/FcIFNqFTEId2ftNuUTS1eGEzmuriMIcH4H/FHsTjThmZGS+m7sM55ofVoWk+oNYIqkYNHICUByp0AUkb04kUAixyqNcblFtcFcqWsJSBgA9alAVm3GstyfczBaXhtHgyOnmf15VHOe1ZH1wc5YQHEyr5NWiElTENtz+JyzjliimPwtPmM6hI1atJyrckpOQaVaWGW0oYaSEtowAK0mzx0FAxgYFZMrHk6SrTRUeQLs/BFxS8G5A/cknCs42JyRWixeHbWyzpVGBJGDmrRltKUDf4eVTWG0r2+Zpm5sl8cY9GecQcBolrTcLK79EnM+JCT/Dd/pUOmfMcqbsBNwU6wWPodwZ8LjLnhJPPTnkfQ1pbsXSk6cY8xVLKtXeT27nDSUzWeYTzcT5e46VNVNplTU0qUcooVoW0otuIKVJOCDzFNneiO9sIetzFxwkPag2tSRgLGNjjoRyod6VrReVk59rDwNqFI2FOkZpJFEBISCKcHOuBPlSwKAjq1Bplbh5JSVfIZrJpa1FferOXX8uKPudq1aZ/xskde6X9xrDLpxHbILyDNlJaUpJDaNJKlAcyAKq6hSaSRd0bipNyYWW1IAGOZNaFYiQgEEH361itq4qcdGqHZ58ps8lIZAz7ZUM0Swe0mHapCEXa23CAMfXcjkpHxTkCs51y+jfhqK/s2pai1HK+mOYqTCU+7gIGB5Gh+08W2K92lSYdxjyUhsqyhwEUOTe161sXFy22WI/dpCFaVCE0XQn3I2HxNJQeR8ppLJrOheghZHvURCSxcEOA4AOM1mTHaNf3SnVwfdwlRPiQhB29iverZntQ4aU65Eur0i1zGgNbUyMtspzyzscVIoSfKRUlbDqTC7ixDce3stNjCXHNYA6fo0HYq3uF8hX23RH4L4fS2pbayARhQxtv6EVVYrVh8TnrPkxBFc05pZGK5Txg8DTopsClikIh3e5RLTa3Zc3UWRhGlAyVE7YFfPV7tcj9qQ5bc1aI7z6YshDYKQ4ytQOFb7jUE7HzrX+01tbvBelCSf9U1nHlk0AKjplwVRnFFIWnTqTzSRuFD1BAPwqlda4zx6NXTaaM6t/t5HIjN6WHP2MwGlJ+q4pIKlK9jtTtwa4igWhqVd3CuYonvPqgNjAwRjzOdqs7Nelw/BcLNKefA/i28pcQ4fPSogp9t/c1C4kvdzmxlsxbLJiZH+6uASlLfqEAkqPkNhVZS9YRedH7sv8Ahwj2dSOMuJ7/dbbMTBXHWURWEo/dyJARuFbjSnUcZHIn0rTbDbFM9nPDqoJMcPRkofSgBKm3Qoh0KP82sKHwpfZRGRaoK40fWQDkkjKlKJ3JPmSc0ayIlz4elTZlotrV2tk5wyJFpU4GnWXz9d5lRBBC8ZUg48WSCMmnTtc8pjq9KqlGSXOOQYsdg47RDlqm3FbrZH7htwpWgjI2IIyNs8vP0pmZwTKuvHdit06S8ymTCkvzkMqOFNtqb0JJ6pK1cj60Xwr3e5TPdR+CrqyonAS+6w2kf3az91EdptlwZly75e3WDcZDKIzbEdRU3FYSSrQFEArUpSipSsAbAAYGSFNp7uvwRS06+PfPsHYfD6bCw5Gbkd8hxZeGrAUBgDl5Z6+tOEb1aTmAqWmaQCr6O41ny8afx++q01c083OLyZutpjVNbfaz/AKxBGRTdPGkEelWSiOilikClikIp+K4pl8I3FtKNa0td4keqSFfhWUQz4dJPLlW4KSlxtTbiQpCwUqB6g86yC7QEWq+yYbalFltQ0ajvg+dUdVDqRq6G3C8f85CXhtKCMlIyeVQOOisSGVp0qSz4ig8iaftT6oYW5/KkkD2FCl0vbcietU93Rvnuz9oeg61mrOToHYlFIJezy63SHIK34yAhahl1OQkD861CIuVeGZKJFwYKFq1xw213am8csnJz03rK7XdG+4aYS1JOFJUhSWVaQAOVGDFxDcJTzUabHXknWYyiPTlTnn6EoyS3NB5ZpchbBZmN6Xm/Cr1qa+pWhRzzoV4Tv7V875CFhwtbBwHOaIn5QSpDOQXFZz6Uk8ohm+clTKSr6AHlr1FStAx06n7hVZip058rcLCcd02olOOvrUPG9a1ENsDm9Xb5LMr1wINexSjgUmpyodFL3pIpWaQjoJrPuO4Sm7gzcG0EhxGkn1FaBmqriKE3PsEptafEhtTiD5EDNMsjui0S1T2TTMuiXpMeUgrIUNWnQeuf/tT5DEaTITNQwO8UBsRvj8qzy6PKhPtvqWooQQrA8+VHHCEhF5kutKdKyHAhLecHAAyfidqydmejeV23hh1w+tvuUNpKUAnljIHp+vKjxiW6LY669p0gacJSBkUJgx7chppCQkPkkEp2HIfnRVbkx51oEkkFCSpKhnn+sU3a28FqVqUdzYKMXKHZbhJlx2UtR31JVqHnv8quY9waul0ZdjuJDYySAcn3PyoB4jmsd5IisOgB7OkFOQCDzH31d8GxJMa1KkPJ0peASg43IFGqpuSiVbtQlByCZata1K8zmm6Vyrh3ra6OcbzyJxmu4r1dxRAcrnWu14UAnRQtMuLd54pi2GK73kdKHHHSk7LWEnSM9QDg+/tVRxPfriZT1ubcSywDg92MKUPImofBn/dYp/8AJ37hSfQl2Z5erY4+HEAaHmyUFB80nkfiK9wdcHuHro67cW1hp1JCT/KT+udHXaXBj2/juK/FSUG4xy8+n7JWFadQHQkYz7VTsNoWrQtIUnyIzWS24SwdF41dBTXGS+l3/wCmBpcRZU8gg9yr7QxzB89+VEtt4ndi2pLCG3lOOHBShPwobtFviuSm9TXWtIt1vhxgCywhJVzON6G/DyM8Daw2BsHgy5XW/JuFxV3MQkq0A+MgnkegrVYsSJLtNziRA33ttLC8J5pCwoafkkGojyyxBdW3sUpJFSuyxtMjsuv96e8c2dcJBecPUNEIbA9AE/5NS6b9VoNXBQ07/opFJIJB6UnFXNzYbDy1AYOTyqqIrTaOfEgda9SulcpCP//Z" alt=""><span>Mal Gordon <b>Made</b></span></a>
 <a id="p30" aria-label="Part of 30 Products 30 Days" href="https://30products30days.com/?ref=badge" target="_blank" rel="noopener"><img src="https://30products30days.com/brand/logos/launch-badge.svg" alt="" width="28" height="28"><span>Part of 30 Products 30 Days</span></a>
 <button id="tidyBtn" type="button" aria-expanded="false"></button>
 <div class="card" id="sel"></div>
 <div id="hint">Click: next view &middot; drag: move &middot; right-drag or Shift-drag: orbit<br>Scroll: zoom &middot; arrows, Q/E, Page Up/Down, +/&minus;: keyboard</div>
-<div id="foot"><span class="lg">Illustrative simulation: ship</span><span class="sm">Ship</span> movements are simulated, not live. Not for navigation. <span class="lg">Bus positions come from the timetable, not live tracking. Not affiliated with Fremantle Ports or the Public Transport Authority. </span>Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>.</div>
+<div id="foot"><span class="lg">Illustrative simulation: ship</span><span class="sm">Ship</span> movements are simulated, not live. Not for navigation. <span class="lg">Bus positions come from the timetable, not live tracking. Not affiliated with Fremantle Ports or the Public Transport Authority. </span></div>
 
 <script src="/geo.js"></script>
 <script src="/trains.js?v=4"></script>
-<script src="/freight.js?v=3"></script>
+<script src="/freight.js?v=4"></script>
 <script src="/buses.js"></script>
 <script src="/bus-stops.js"></script>
 <script src="/personal-space.js?v=1"></script>
@@ -372,32 +376,34 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script src="/signs.js?v=2"></script>
 <script src="/lights.js?v=2"></script>
 <script src="/port-lights.js?v=1"></script>
+<script src="/markings.js?v=1"></script>
 <script src="/3d/observed.js"></script>
-<script src="/port.js?v=1"></script>
-<script src="/ferries.js?v=3"></script>
+<script src="/port.js?v=2"></script>
+<script src="/rail.js?v=1"></script>
+<script src="/ferries.js?v=4"></script>
 <script src="/aircraft.js?v=1"></script>
 <script src="/watercraft.js?v=1"></script>
+<script src="/pleasure.js?v=1"></script>
 <script src="/wildlife.js?v=6"></script>
-<script src="/people-data.js?v=3"></script>
+<script src="/people-data.js?v=4"></script>
 <script src="/cafes.js?v=1"></script>
 <script src="/people.js?v=4"></script>
 <script src="/riders.js?v=4"></script>
 <script src="/cyclists.js?v=2"></script>
+<script src="/roadmarks.js?v=1"></script>
 <script src="/beach.js?v=2"></script>
 <script src="/drone.js?v=1"></script>
-<script src="/transport.js?v=3"></script>
+<script src="/transport.js?v=4"></script>
 <script>
-(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('main'),sc=document.getElementById('scrim'),x=document.getElementById('menuClose'),k='freoportMenu',mq=matchMedia('(max-width:600px)'),open;
+(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('main'),sc=document.getElementById('scrim'),k='freoportMenu',mq=matchMedia('(max-width:600px)'),open;
 function stored(){try{return localStorage.getItem(k)}catch(e){return null}}
 function set(o,save){open=o;m.classList.toggle('hide',!o);document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.innerHTML=o?'&#10005; Close':'&#9776; Menu';if(save&&!mq.matches)try{localStorage.setItem(k,o?'1':'0')}catch(e){}}
 b.addEventListener('click',function(){set(!open,true)});
 sc.addEventListener('click',function(){set(false)});
-x.addEventListener('click',function(){set(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&open)set(false)});
 window.freoportCloseMenu=function(){if(mq.matches&&open)set(false)};
-if(mq.addEventListener)mq.addEventListener('change',function(e){set(PHONE.matches?false:stored()!=='0')});
-set(PHONE.matches?false:stored()!=='0');
-document.querySelectorAll('details[data-mc]').forEach(function(d){d.open=!PHONE.matches});
+if(mq.addEventListener)mq.addEventListener('change',function(e){set(!PHONE.matches&&stored()==='1')});
+set(!PHONE.matches&&stored()==='1');
 var tb=document.getElementById('tidyBtn'),I='<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="',tidy=function(o){document.body.classList.toggle('tidy',o);tb.setAttribute('aria-expanded',!o);tb.innerHTML=I+(o?'M1.5 4.5h7M12.5 4.5h2M1.5 11.5h2M7.5 11.5h7"/><circle cx="10.5" cy="4.5" r="2"/><circle cx="5.5" cy="11.5" r="2"/></svg>Controls':'M3 3l10 10M13 3 3 13"/></svg>Hide')};
 tb.addEventListener('click',function(){tidy(!document.body.classList.contains('tidy'))});tidy(true);
 var h=document.getElementById('hint');
@@ -556,17 +562,8 @@ function tideAt(date){
   return{h:fn(ms),rate:fn(ms+36e5)-fn(ms),hi:null,lo:null,live:false};
 }
 function updateWxSrc(){
-  updateSeaSrc();
-  const el=$('wxSrc');
-  if(wxMode!=='live')el.textContent='Manual weather preset (not live).';
-  else if(wxStatus==='live')el.textContent='Live: Open-Meteo, updated '+liveWx.stamp+'.';
-  else el.textContent='Sample reading from '+SAMPLE.stamp+'. Live feed is unavailable in this view; it works when the page is hosted where outside requests are allowed.';
-}
-function updateSeaSrc(){
-  const el=$('seaSrc');if(!el)return;
-  if(wxMode!=='live')el.textContent='Sea state follows the weather preset; tide is still '+(liveSea?'from the live marine model.':'a simple model.');
-  else if(seaStatus==='live')el.textContent='Live: Open-Meteo marine model for Gage Roads, updated '+liveSea.stamp+'. Tide is the model sea level, not the Fremantle gauge.';
-  else el.textContent='Sample sea state from '+SAMPLE_SEA.stamp+'; tide is a simple model. Live feed is unavailable in this view.';
+  const el=$('wxSrc'),src=wxMode!=='live'?'Preset, not live.':wxStatus==='live'?'Open-Meteo, '+liveWx.stamp+'.':'Sample from '+SAMPLE.stamp+'. Live feed unavailable.';
+  el.textContent=describeSky()+', '+Math.round(env.temp)+'°C. '+src;
 }
 function pickTarget(){return wxMode==='live'?(liveWx||SAMPLE):PRESETS[wxMode];}
 function pickSea(){return wxMode==='live'?(liveSea||SAMPLE_SEA):PRESETS[wxMode];}
@@ -821,8 +818,8 @@ for(let x=100;x<=1150;x+=70)poles.push({x,y:QS+6,z:22,r:50,type:'warm'});
 for(let i=poles.length-1;i>=0;i--)if(inBld(poles[i].x,poles[i].y))poles.splice(i,1);
 const lotSlots=[];for(let r=0;r<5;r++)for(let c=0;c<8;c++)lotSlots.push({x:850+c*20,y:376+r*15,car:Math.random()<.55?PAL[Math.floor(Math.random()*PAL.length)]:null,busy:false});
 const xSlots=[];
-(function(){const R=mk(77);let n=0;LAYERS.lot.forEach(L=>{const a=Math.abs(polyArea(L.f));if(a<260||L.x1<-1200||L.x0>2300||L.y0>1700||L.y1<-1100||n>2600)return;
-  for(let x=L.x0+5;x<L.x1-8;x+=13)for(let y=L.y0+5;y<L.y1-8;y+=15)if(inPoly(x+4,y+2,L.f)&&inPoly(x,y,L.f)&&inPoly(x+9,y+5,L.f)&&!rectInBld(x,y,9,5,2)&&!rectNearRoad(x,y,9,5,1)&&!inWorks(x+4,y+2)){xSlots.push({x,y,car:R()<.6?PAL[Math.floor(R()*PAL.length)]:null});n++;}});})();
+// parked cars stand in the painted bays of the car parks (markings.js); a is the way a car points
+(function(){const R=mk(77);PAVEMARKS.bays().forEach(([x,y,a])=>{if(x<-1200||x>2300||y>1700||inWorks(x,y)||(x>480&&x<712&&y>-920&&y<-676))return;const full=R()<.34,flip=R()<.3;xSlots.push({x:x-4,y:y-2,a:a+(flip?Math.PI:0),car:full?PAL[Math.floor(R()*PAL.length)]:null});});})();
 const fishBoats=[];
 (function(){const R=mk(9);GEO.pier.forEach(p=>{if(!/^[A-G] Pier$/.test(p[0]))return;const f=p[1],n=f.length/2;let bi=0,bj=0,bd=0;
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(f[2*i]-f[2*j],f[2*i+1]-f[2*j+1]);if(d>bd){bd=d;bi=i;bj=j;}}
@@ -843,17 +840,14 @@ const tugs=[0,1,2,3].map(i=>{const hx=185+i*38,hy=QS-9;return{x:hx,y:hy,a:Math.P
 const isSea=(x,y)=>LAYERS.water.some(w=>x>=w.x0&&x<=w.x1&&y>=w.y0&&y<=w.y1&&inPoly(x,y,w.f))||!inPoly(x,y,LAND.f);
 const onWater=(x,y)=>isSea(x,y)||(isSea(x+3,y)+isSea(x-3,y)+isSea(x,y+3)+isSea(x,y-3)>=2); // a lone land pixel in open water is polygon noise, not shore
 function railNear(r,x,y){let bi=0,bd=1e18;for(let i=0;i<r.p.length;i++){const dx=r.p[i][0]-x,dy=r.p[i][1]-y,d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i;}}return r.cum[bi];}
-/* The pilot boat lies at Victoria Quay beyond the tugs and goes out for each ship (updatePilot). The launch runs a closed loop in the basin above the last berth. */
-(function(){const m=[],x0=1290,x1=1385,y0=225,y1=345,r=30;[[x1-r,y0+r,-90],[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180]].forEach(c=>{for(let i=0;i<=6;i++){const k=(c[2]+i*15)*rad;m.push([c[0]+r*Math.cos(k),c[1]+r*Math.sin(k)]);}});m.push(m[0]);
-  boats.push({len:19.2,wid:6.1,hull:'#1d242b',pilot:true,top:60,home:[372,QS-5],x:372,y:QS-5,a:Math.PI,vx:0,vy:0,v:0,ph:'home',path:null,rel:null,s:null,climb:0},{len:12,wid:3.9,sp:18,hull:'#e0e3e5',loop:mkRoute(m,0),s:100});
-  const b=boats[1];b.v=0;const q=loopAt(b.loop,b.s);b.x=q.x;b.y=q.y;b.a=q.a;b.dx=1;})();
+/* The pilot boat lies at Victoria Quay beyond the tugs and goes out for each ship (updatePilot). Private boats passing through are in pleasure.js. */
+boats.push({len:19.2,wid:6.1,hull:'#1d242b',pilot:true,top:60,home:[372,QS-5],x:372,y:QS-5,a:Math.PI,vx:0,vy:0,v:0,ph:'home',path:null,rel:null,s:null,climb:0});
 const pilotCraft=boats[0];
-function loopAt(r,s){const w=k=>routeXY(r,((k%r.len)+r.len)%r.len),q=w(s),a=w(s-5),b=w(s+5);return{x:q[0],y:q[1],a:Math.atan2(b[1]-a[1],b[0]-a[0])};}
 /* ---- hull collision test: two rectangles at any angle, m metres of clearance ---- */
 function hullsMeet(A,B,m=0){const dx=B.x-A.x,dy=B.y-A.y,R=(A.len+B.len+A.wid+B.wid)/2+m;if(dx*dx+dy*dy>R*R)return false;
   const ca=Math.cos(A.a||0),sa=Math.sin(A.a||0),cb=Math.cos(B.a||0),sb=Math.sin(B.a||0),c=Math.abs(ca*cb+sa*sb),s=Math.abs(ca*sb-sa*cb),al=A.len/2,aw=A.wid/2,bl=B.len/2,bw=B.wid/2;
   return Math.abs(dx*ca+dy*sa)<al+bl*c+bw*s+m&&Math.abs(-dx*sa+dy*ca)<aw+bl*s+bw*c+m&&Math.abs(dx*cb+dy*sb)<bl+al*c+aw*s+m&&Math.abs(-dx*sb+dy*cb)<bw+al*s+aw*c+m;}
-function hullAt(o,q,m){for(const L of[ships,tugs,boats,anchored,ferries,CRAFT])for(const w of L)if(w!==o&&w.vis!==false&&hullsMeet(q,w,m))return w;return null;}
+function hullAt(o,q,m){for(const L of[ships,tugs,boats,anchored,ferries,CRAFT,PLEASURE.L])for(const w of L)if(w!==o&&w.vis!==false&&hullsMeet(q,w,m))return w;return null;}
 for(let i=fishBoats.length-1;i>=0;i--)if(fishBoats.some((b,j)=>j<i&&hullsMeet({x:b.x,y:b.y,a:b.a,len:b.len,wid:4},{x:fishBoats[i].x,y:fishBoats[i].y,a:fishBoats[i].a,len:fishBoats[i].len,wid:4},.5)))fishBoats.splice(i,1);
 for(let i=lotSlots.length-1;i>=0;i--)if(rectNearRoad(lotSlots[i].x,lotSlots[i].y,9,5,1))lotSlots.splice(i,1); // no parked cars on a road
 
@@ -1130,8 +1124,8 @@ const MT=3.4,ZT=MT/YTH; // the map view draws heights in the yard a little talle
 /* one column of the yard at a time, so a carrier over a row is drawn between its neighbours */
 function drawCol(q){const n=q.st.length;if(!n)return;const L=12.19,x=q.x-1.22,y=q.y-L/2,hi=cam.z>.2;if(env.shA>.02&&hi)shadowRect(x,y,2.44,L,n*MT);
   if(!hi){const c=q.st[n-1];box(x,y,2.44,L,n*MT,c.tp,c.c,false);return;}
-  q.st.forEach((c,t)=>{const z=t*MT;if(q.tw){box(x,y,2.44,6.02,z+MT-.25,c.tp,c.c,false,z);box(x,y+6.17,2.44,6.02,z+MT-.25,c.b2.tp,c.b2.c,false,z);}else box(x,y,2.44,L,z+MT-.25,c.tp,c.c,false,z);
-    if(cam.z>1.5&&c.L.n&&!q.tw){const f=visWalls().find(f=>f==='E'||f==='W');if(f)boxMark(wall(f,x,y,2.44,L,.5,L-.5,z+.7,z+MT-.8),c.L,wallK(f));}});}
+  q.st.forEach((c,t)=>{const z=t*MT;if(c.b2){box(x,y,2.44,6.02,z+MT-.25,c.tp,c.c,false,z);box(x,y+6.17,2.44,6.02,z+MT-.25,c.b2.tp,c.b2.c,false,z);}else box(x,y,2.44,L,z+MT-.25,c.tp,c.c,false,z);
+    if(cam.z>1.5&&c.L.n&&!c.b2){const f=visWalls().find(f=>f==='E'||f==='W');if(f)boxMark(wall(f,x,y,2.44,L,.5,L-.5,z+.7,z+MT-.8),c.L,wallK(f));}});}
 /* ---- buildings ---- */
 function drawRoof(b,zh,rh,roofCol){
   const x=b.x,y=b.y,w=b.w,h=b.h,v=faces(),alongX=w>=h;
@@ -1463,9 +1457,10 @@ function drawStirlingBridge(){
     for(let i=0;i<n;i++){const u=i*L/n,w=L/n+.15,m=u+w/2;
       box(x0+u,y0-W/2,w,W/2-.25,top(m),'#4d5053','#aeaba2',false,sof(m));
       box(x0+u,y0+.25,w,W/2-.25,top(m),'#4d5053','#aeaba2',false,sof(m));}
+    for(let i=0;i<n;i++){const u=i*L/n,w=L/n+.2;poly([[x0+u,y0-W/2+.3],[x0+u+w,y0-W/2+.3],[x0+u+w,y0+W/2-.3],[x0+u,y0+W/2-.3]],top(u+w/2)+.06,shade('#34373a',env.kT));} // one even road surface over the sections
     const ts=top(L/2);
     poly([[x0,y0-W/2+.5],[x0+L,y0-W/2+.5],[x0+L,y0-W/2+2.1],[x0,y0-W/2+2.1]].map(p=>[p[0],p[1]]),ts-.2,shade('#b8b4a6',env.kT));
-    line3(x0,y0,top(0)+.08,x0+L,y0,top(L)+.08,.5,shade('#e8e8e0',env.kT*.8));
+    deckMarks(STIR,x0,y0);
     [-1,1].forEach(s=>line3(x0,y0+s*(W/2-.2),top(0)+.9,x0+L,y0+s*(W/2-.2),top(L)+.9,.7,'#d7d4cb'));
     LIGHTS.forEach(l=>{if(l[2]!=='bridge')return;const u=((l[0]-S[0])*(N[0]-S[0])+(l[1]-S[1])*(N[1]-S[1]))/L,v=y0-(W/2-.6),z=top(u)+13;line3(x0+u,v,top(u),x0+u,v,z,.6,'#7c848a');line3(x0+u,v,z,x0+u,v+2,z+.3,.5,'#7c848a');lamp(x0+u,v+2,z,34,'warm',.8);}); // lights along the seaward side only (lights.js)
   });
@@ -1491,8 +1486,8 @@ function drawTrafficBridge(){
       poly([[x0+u,y0+W/2-4.7],[x0+u+w,y0+W/2-4.7],[x0+u+w,y0+W/2-.7],[x0+u,y0+W/2-.7]],z,shade('#c9c3b5',env.kT));
       poly([[x0+u,y0-W/2+5],[x0+u+w,y0-W/2+5],[x0+u+w,y0+W/2-5],[x0+u,y0+W/2-5]],z,shade('#34373a',env.kT));}
     const bp=[U0,0,piers[0],piers[1],L,U1];
+    deckMarks(WALY,x0,y0);
     for(let k=0;k<bp.length-1;k++){const a=bp[k],c=bp[k+1];
-      line3(x0+a,y0,top(a)+.1,x0+c,y0,top(c)+.1,.5,shade('#d8d38a',env.kT*.8));
       [-1,1].forEach(s=>line3(x0+a,y0+s*(W/2-.3),top(a)+1.2,x0+c,y0+s*(W/2-.3),top(c)+1.2,.9,'#e4e2da'));}
     [-1,1].forEach(s=>{for(let u=12;u<L-6;u+=24){lamp(x0+u,y0+s*(W/2-.5),top(u)+8,32,'warm',.7);line3(x0+u,y0+s*(W/2-.5),top(u),x0+u,y0+s*(W/2-.5),top(u)+8,.5,'#7c848a');}});
     piers.forEach(u=>{
@@ -1644,14 +1639,15 @@ function drawGroundStatic(t){
   for(let c=1;c<=5;c++){ctx.lineCap='butt';strokeL(LAYERS.road,'#2d3034',rw[c],o=>o.c===c&&!o.nw);}strokeL(LAYERS.road,'#2d3034',7,o=>o.nw);
   strokeL(RAILG,'#585148',6.5);
   if(cam.z>.55){ctx.lineCap='butt';strokeL(RAILG,'#b9b4a8',3.4,null,0);ctx.lineWidth=Math.max(.5,1.4*cam.z);strokeL(RAILG,'#585148',2.2);}
-  if(cam.z>1){const kc=shade('#d8d38a',env.kG);ctx.setLineDash([8*cam.z,10*cam.z]);strokeL(LAYERS.road,kc,.5,o=>o.c>=3&&!o.nw,1);ctx.setLineDash([]);drawCycleLanes();drawZebras();}
+  if(cam.z>1){drawRoadMarks();drawCycleLanes();drawZebras();}
   // paved setback round every building: a clear gap between structures and roads, rail and land-use edges
   // moles, groynes, piers
   LAYERS.mole.forEach(o=>{if(!inV(o,VIS))return;
     if(o.closed){ctx.fillStyle=gcol('#9d9b92');ctx.beginPath();pth(o.f,true);ctx.fill();ctx.setLineDash([3.2*cam.z,2.2*cam.z]);ctx.strokeStyle=gcol('#7b7973');ctx.lineWidth=Math.max(1.2,5*cam.z);ctx.beginPath();pth(o.f,true);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle=gcol('#a6a49c');ctx.lineWidth=Math.max(.8,2*cam.z);ctx.beginPath();pth(o.f,true);ctx.stroke();}
     else{ctx.strokeStyle=gcol('#8a8882');ctx.lineWidth=Math.max(1,5*cam.z);ctx.beginPath();pth(o.f,false);ctx.stroke();}});
   LAYERS.pier.forEach(o=>{if(!inV(o,VIS))return;if(o.closed){ctx.fillStyle=gcol('#8a846f');ctx.beginPath();pth(o.f,true);ctx.fill();}else{ctx.strokeStyle=gcol('#7d6f55');ctx.lineWidth=Math.max(1,3*cam.z);ctx.beginPath();pth(o.f,false);ctx.stroke();}});
-  if(cam.z>.4)xSlots.forEach(s=>{if(s.car&&s.x>VIS[0]&&s.x<VIS[2]&&s.y>VIS[1]&&s.y<VIS[3])box(s.x,s.y,8,4,3,s.car,s.car,false);});
+  if(cam.z>.7)drawPaveMarks();
+  if(cam.z>.4)xSlots.forEach(s=>{if(!s.car||s.x<VIS[0]||s.x>VIS[2]||s.y<VIS[1]||s.y>VIS[3])return;const c=Math.cos(s.a),q=Math.sin(s.a),X=s.x+4,Y=s.y+2,R=(l,w,z)=>[[l,w],[l,-w],[-l,-w],[-l,w]].map(([u,v])=>[X+u*c-v*q,Y+u*q+v*c,z]);polyP(R(2.3,.95,.3),shade('#23272a',env.kG));polyP(R(2.3,.95,1),shade(s.car,env.kT));if(cam.z>1.4)polyP(R(1.2,.8,1.6),shade(s.car,env.kT*.86));});
   // wet sheen on hard standing
   if(env.rain>.1){ctx.fillStyle='rgba(150,180,210,'+(.07*env.rain).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
 }
@@ -1885,11 +1881,11 @@ function drawStacker(s){withFrame(s.x,s.y,s.a,()=>{const x=s.x,y=s.y;box(x-4,y-1
 function addFreight(add){const o=frNow;if(!o)return;const bk=depth((RAILB.S[0]+RAILB.N[0])/2,(RAILB.S[1]+RAILB.N[1])/2),seen=c=>!(c.x<VIS[0]-20||c.x>VIS[2]+20||c.y<VIS[1]-20||c.y>VIS[3]+20);
   o.cars.forEach(c=>{if(!seen(c))return;const br=c.x>RAILB.S[0]-4&&c.x<RAILB.N[0]+4&&c.y>250&&c.y<480;add(br?3:lay(c.x,c.y),br?bk+.5+depth(c.x,c.y)*1e-4:depth(c.x,c.y),()=>drawFreightCar(c));
     if(c.k==='loco')add(3,1e8,()=>{const d=o.dir?o.dir*10:0;if(d)lamp(c.x+Math.cos(c.a)*d*(Math.cos(c.a-FREIGHT.pose(c.s).a)<0?-1:1),c.y+Math.sin(c.a)*d,RZ(c.h)+3,18,'warm',1);});});
-  o.ground.forEach(g=>{if(seen(g))add(1,depth(g.x,g.y),()=>g.box.forEach(b=>box(g.x+b[0]-b[1]/2,g.y-1.22,b[1],2.44,2.6,b[2],b[2],false,0)));});
+  o.ground.forEach(g=>{if(seen(g))add(1,depth(g.x,g.y)+g.h*1e-4,()=>g.box.forEach(b=>box(g.x+b[0]-b[1]/2,g.y-1.22,b[1],2.44,g.h+2.6,b[2],b[2],false,g.h)));});
   o.stackers.forEach(s=>{if(seen(s))add(1,depth(s.x,s.y),()=>drawStacker(s));});}
 const frWhere=o=>{if(o.phase==='away')return'No freight train at the port right now.';const v=o.v;if(o.phase==='terminal')return'At North Quay Rail Terminal, leaves '+FREIGHT.hm(v.D)+' for '+v.to+'.';const s=o.dir>0?o.hi:o.lo;return(o.phase==='in'?'Loaded for the port, due at North Quay '+FREIGHT.hm(v.A):'On the way to '+v.to)+': '+(s<1500?'on the coast south of the Round House':s<2300?'passing the Round House':s<3300?'at Victoria Quay':s<3800?'on the river bridge':s<4900?'at North Fremantle':'at North Quay')+'.';};
 function renderFreight(){if(!frNow)return;const n=FREIGHT.next(trMs,2),mn=v=>{const m=Math.ceil(v/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');};
-  $('frBoard').innerHTML=[['Next in','arr'],['Next out','dep']].map(([h,k])=>'<div class="row"><span>'+h+'</span><b>'+(n[k][0]?n[k][0].t+' ('+mn(n[k][0].in)+')':'-')+'</b></div>').join('');$('frNow').textContent=frWhere(frNow);}
+  $('frBoard').innerHTML='<div class="src">'+frWhere(frNow)+'</div>'+[['Next in','arr'],['Next out','dep']].map(([h,k])=>'<div class="row"><span>'+h+'</span><b>'+(n[k][0]?n[k][0].t+' ('+mn(n[k][0].in)+')':'-')+'</b></div>').join('');}
 /* Transperth Fremantle Line: positions come from the timetable in trains.js. Live mode follows the real clock at real speed; a set time of day runs on from that time. */
 let trCache=null,trMs=0;
 // the clock was changed and a train is now on a crossing: anything standing on it is taken off the road
@@ -1916,7 +1912,7 @@ function rampItems(L,it){[...TRAINS.ramps(),...FREIGHT.ramps()].forEach(S=>{for(
     ['q','w'].forEach(k=>line3(a[k][0],a[k][1],RZ(a.h)+.1,b[k][0],b[k][1],RZ(b.h)+.1,1.5,shade('#b9b4a8',env.kT)));}]);}});}
 function labelTrain(q){const c=q.cars[Math.floor(q.cars.length/2)],p=P(c.x,c.y,c.h+9),tx=q.out&&!q.stop||q.m.eout&&q.stop?'NOT IN SERVICE':q.dir==='in'&&!q.stop?'FREMANTLE '+TRAINS.hm(q.m.arr):'PERTH '+TRAINS.hm(q.m.dep);
   ctx.font='bold '+Math.max(9,10*Math.min(1.2,cam.z))+'px system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(12,60,40,.9)';ctx.strokeText(tx,p[0],p[1]);ctx.fillStyle=PT.is('T',q)?'#ffd166':'#d9f5e6';ctx.fillText(tx,p[0],p[1]);}
-function renderTrains(){if(!trCache)return;const r=RIDERS.at(trMs).filter(o=>!o.in),f=r.filter(o=>o.at==='F').length;$('trPF').textContent=f;$('trPN').textContent=r.length-f;PT.render();}
+function renderTrains(){if(!trCache)return;PT.render();}
 
 /* ================= simulation ================= */
 let last=performance.now(),simT=0,statT=0,rain=[],ripples=[],cloudBlobs=[];
@@ -1943,15 +1939,15 @@ const gap={};function gapFor(k,to,test){const g=gap[k]||(gap[k]={at:-9,ok:false}
 const yachtTrack=f=>f.x>-430&&f.x<-100&&(()=>{const R=berths.find(b=>b.sched).route,q=routeXY(R,railNear(R,f.x,f.y));return Math.hypot(q[0]-f.x,q[1]-f.y)<42;})();
 /* the time was changed: finish whatever was under way, so nothing is left in the path of a ferry that has just jumped along its track */
 function settle(){ships.forEach(s=>{const b=s.berth;s.call=false;s.tugs=null;s.ladder=null;s.moor=1;if(s.state==='arrive'){s.s=b.route.len;s.x=b.x;s.y=s.by===undefined?b.y:s.by;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=s.near=false;}else if(s.state==='depart'){s.dead=true;b.ship=null;b.timer=rnd(8,18);}});
-  [...tugs,pilotCraft].forEach(t=>{t.x=t.home[0];t.y=t.home[1];t.a=Math.PI;t.vx=t.vy=0;t.ph='home';t.path=t.rel=t.line=t.ln=t.legs=t.s=t.role=null;t.set=t.fast=false;if(!t.pilot)t.b=null;else{t.v=0;t.climb=0;}});}
-function updateShips(dt){
+  [...tugs,pilotCraft].forEach(t=>{t.x=t.home[0];t.y=t.home[1];t.a=Math.PI;t.vx=t.vy=0;t.ph='home';t.path=t.rel=t.line=t.ln=t.legs=t.s=t.role=null;t.set=t.fast=false;if(!t.pilot)t.b=null;else{t.v=0;t.climb=0;}});PLEASURE.stale=true;}
+function updateShips(dt){let due=false; // a ship is ready to go and waiting for the private boats in the basin: no more are let in until she has gone
   ships.forEach(s=>{
     const b=s.berth,mine=s.tugs||[],all=(ph,k)=>mine.length>0&&mine.every(t=>t.ph===ph&&t[k]),set=mine.length>0&&mine.every(t=>t.set);
     if(s.state==='arrive'){
       const swing=!b.sched;
       if(!swing){const rem=b.route.len-s.s;s.v=clamp(rem*.2,5,s.d.vmax||46);s.s=Math.min(b.route.len,s.s+s.v*dt);const q=routeAt(b.route,s.s);s.x=q.x;s.y=q.y;s.a=angLerp(s.a,q.a,Math.min(1,dt*3));s.moving=true;s.near=rem<300;}
       else if(s.s<b.sw){ // slow ahead in Gage Roads while the pilot boards; wait short of the tugs until they are on station; past the moles only once every tug is in place
-        if(!s.clear)s.clear=s.pilot&&mine.length>0&&mine.every(t=>t.ph==='wait')&&tugs.every(t=>t.s===s||t.ph==='home')&&basinClear();
+        if(!s.clear)s.clear=s.pilot&&mine.length>0&&mine.every(t=>t.ph==='wait')&&tugs.every(t=>t.s===s||t.ph==='home')&&PLEASURE.clear(40)&&basinClear();
         const fast=s.fast||(s.fast=s.clear&&mine.every(t=>t.fast)),gate=chanAt(s.clear?-1200:-1700),rem=b.sw-s.s,lim=fast||s.s>gate+60?1e9:Math.max(0,gate-s.s);
         const want=Math.min(!s.pilot?6:!fast?18:Math.min(30,seaSpeed(s.x)),Math.max(rem*.2,3),lim>2?lim*.2:0);s.v+=clamp(want-s.v,-16*dt,6*dt);s.s=Math.min(b.sw,s.s+Math.min(s.v,lim)*dt);if(b.sw-s.s<.3)s.s=b.sw;
         const q=routeAt(b.route,s.s);s.x=q.x;s.y=q.y;s.a=turnTo(s.a,rem<40?0:q.a,.3*dt);s.moving=s.v>1;s.near=rem<230;}
@@ -1961,13 +1957,13 @@ function updateShips(dt){
       if(b.route.len-s.s<.6){s.moor=0;s.stage=null;s.x=b.x;s.y=s.by===undefined?b.y:s.by;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=false;s.near=false;}
     }
     else if(s.state==='work'){
-      if(s.d.kind==='sail'){if(!leeuwinAt(vNow()).here&&maySail()&&ferriesClear(0,45,yachtTrack)){s.state='depart';s.s=0;s.v=2;s.a=(b.a||0)+Math.PI;s.moving=false;s.near=false;}}
+      if(s.d.kind==='sail'){if(!leeuwinAt(vNow()).here&&maySail()&&ferriesClear(0,45,yachtTrack)&&(PLEASURE.clear()||!(due=true))){s.state='depart';s.s=0;s.v=2;s.a=(b.a||0)+Math.PI;s.moving=false;s.near=false;}}
       else{
         if(b.side==='S'&&!s.call)s.load+=(s.mode==='unload'?-1:1)*dt*.011;
         if(s.mode==='unload'&&(s.d.kind==='cont'?s.plan&&s.plan.off===s.plan.nd:s.load<=.32))s.mode='load';
-        if(s.mode==='load'&&(s.d.kind==='cont'?PORT.done(s):s.load>=.9)&&!s.call&&maySail()&&!yachtDue()&&basinClear())s.call=true;
+        if(s.mode==='load'&&(s.d.kind==='cont'?PORT.done(s):s.load>=.9)&&!s.call&&maySail()&&!yachtDue()&&basinClear()){if(PLEASURE.clear(150))s.call=true;else due=true;}
         const tied=s.moor===undefined?1:s.moor;s.moor=s.call?set&&!s.folk?Math.max(0,tied-dt/8):tied:Math.min(1,tied+dt/11); // lines ashore one after another; let go again once the tugs are fast
-        if(s.call&&set&&!s.folk&&s.moor<=0){s.call=false;s.state='depart';s.off=false;s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
+        if(s.call&&set&&!s.folk&&s.moor<=0&&PLEASURE.clear()){s.call=false;s.state='depart';s.off=false;s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
     }
     else if(s.state==='depart'){
       const off=!b.sched&&s.s<b.outSw;
@@ -1978,6 +1974,7 @@ function updateShips(dt){
     }
     if(s.d.kind==='sail')s.sails=s.state==='work'?0:clamp((-1000-s.x)/300,0,1); // sails go up once she is clear of the entrance
   });
+  PLEASURE.wants(due);
   for(let i=ships.length-1;i>=0;i--)if(ships[i].dead){if(selected===ships[i])selectShip(null);ships.splice(i,1);}
 }
 /* ---- tugs ----
@@ -2108,18 +2105,11 @@ function updatePilot(b,dt){const x0=b.x,y0=b.y,s=b.s&&ships.includes(b.s)?b.s:nu
     else if(b.ph==='clear'){if(relLegs(b,s,dt)||b.legs.length<2&&Math.abs(b.rel.v)<4){s.ladder=null;b.rel=null;if(inb)s.pilot=true;if(inb)tugPath(b,'back',inward(b,b.x+40,0));else{b.ph='hold';}}else if(b.legs.length<3)s.ladder=null;}
   }
   b.v=Math.hypot(b.x-x0,b.y-y0)/dt;b.moving=b.v>.3;}
-/* ---- small craft: stay on their loop and stop for anything ahead ---- */
-function updateBoats(dt){
-  boats.forEach(b=>{if(b.pilot)return updatePilot(b,dt);let go=true;const L=b.v*b.v/20+b.len/2+8;
-    for(let k=2;k<=L&&go;k+=5){const q=loopAt(b.loop,b.s+k);if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},6))go=false;}
-    b.v+=clamp((go?b.sp:0)-b.v,-14*dt,6*dt);const q=loopAt(b.loop,b.s+b.v*dt);
-    if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},1)){b.v=0;return;}
-    b.s=(b.s+b.v*dt)%b.loop.len;b.x=q.x;b.y=q.y;b.a=q.a;});
-}
+function updateBoats(dt){boats.forEach(b=>updatePilot(b,dt));PLEASURE.update(dt);}
 function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);RIDERS.crowd(trMs);SPACE.step(dt);WILD.update(dt);BEACH.update(dt);DRONE.update(dt);} // small steps, so nothing jumps past anything at 8x
 let fLast=0;
 function step(dt){
-  simT+=dt;trainStep();{const f=ferryNow();if(Math.abs(f-fLast-dt*1e3)>4e3){settle();clearXings();}fLast=f;}
+  simT+=dt;trainStep();RAIL.step(dt);{const f=ferryNow();if(Math.abs(f-fLast-dt*1e3)>4e3){settle();clearXings();}fLast=f;}
   berths.forEach(b=>{if(b.sched)return;if(!b.ship){b.timer-=dt;if(b.timer<=0&&(chanBusy()||pilotCraft.ph!=='home'||yachtDue()||!spawnShip(b,false)))b.timer=chanBusy()?1:6;}});
   // STS Leeuwin II follows the published schedule: sail out when a voyage or day sail starts, come back alongside when it ends
   berths.filter(b=>b.sched).forEach(b=>{if(!b.ship&&leeuwinAt(vNow()).here&&!chanBusy()&&pilotCraft.ph==='home'&&!tugsOut()&&ferriesClear(55,120,yachtTrack))spawnLeeuwin(b,false);});
@@ -2310,7 +2300,7 @@ function strTo(m,x,y,t,then){
 function strStage(m){const c=m.c,xi=c.cx-34;if(!strGo(m,[[m.ax,m.y],...strHop(m.ax,xi,false),[xi,PADY],[padX(c),PADY]],()=>{m.at='stage';}))return false;c.stage=m;m.old=m.ax;m.oldT=m.over;m.over=null;m.oldS=QN-42-m.y;m.ax=null;m.at='go';return true;}
 const strIdle=m=>!m.box&&!m.job&&!m.op;
 const toLand=c=>working(c)&&(c.di<c.dis.length||c.box&&c.mode==='unload'||c.pad&&c.padIn);
-const truckWaits=c=>trucks.some(k=>k.need&&!k.serve&&k.term===PORT.term(c.b)&&simT-k.since>120);
+const truckWaits=c=>trucks.some(k=>k.need&&!k.serve&&!k.loop.rail&&k.term===PORT.term(c.b)&&simT-k.since>120);
 // the next box to load, if this crane has finished landing. The carrier before must be on its way first, so the boxes arrive in the order of the list
 function strLoad(m){const c=m.c;if(m.land||!working(c)||toLand(c)||c.li>=c.lod.length||c.li&&!c.lod[c.li-1].go||truckWaits(c))return false;m.job=c.lod[c.li++];m.do='L';return true;}
 const strDrop=m=>{const b=m.box;b.a=m.a+(m.ba||0);m.box=null;m.job=m.do=null;return b;};
@@ -2346,7 +2336,7 @@ function strThink(m){const c=m.c,act=working(c),still=Math.abs(m.x-padX(c))<.5,l
   if(m.shoo||m.over)strRest(m);
 }
 /* Carriers for the yard trucks: the nearest free one in the same terminal. One that is next in line for a working crane is only taken once a truck has waited a while. */
-function strServe(){for(const k of trucks){if(!k.need||k.serve)continue;let b=null,d=1e9;for(const m of movers){if(!strIdle(m)||PORT.term(m.c.b)!==k.term)continue;const busy=!m.land&&toLand(m.c);
+function strServe(){for(const k of trucks){if(!k.need||k.serve||k.loop.rail)continue;let b=null,d=1e9;for(const m of movers){if(!strIdle(m)||PORT.term(m.c.b)!==k.term)continue;const busy=!m.land&&toLand(m.c);
       if(m.at==='stage'?busy||m.c.pad||m.c.padV||Math.abs(m.x-padX(m.c))>.5:m.at!=='row')continue;const e=Math.abs(m.x-k.ax)+(m.land?-40:working(m.c)?busy?160:60:0);if(busy&&simT-k.since<45)continue;if(e<d){d=e;b=m;}}
     if(b){k.serve=b;b.job=k.job;b.do=k.need;}}}
 const hoist=(m,h,dt)=>{m.h+=clamp(h-m.h,-1.9*dt,(m.box?1.5:2.2)*dt);return Math.abs(h-m.h)<.004;}; // metres a second
@@ -2375,13 +2365,16 @@ const TL_IN=TL-3.5,TL_OUT=TL+3.5,XL=QN-49; // a 10 m corner on this line keeps a
 const LOOPS=(()=>{const L=[];berths.filter(b=>b.side==='N').forEach(b=>{const A=[...new Set(blocks.filter(q=>q.b===b).map(q=>q.x+42))].sort((p,q)=>p-q).filter(x=>!segInBld(x,TL,x,XL,4));
   for(let i=0;i<A.length-1;i++)if(A[i+1]-A[i]<50){L.push({b,down:A[i],up:A[i+1],term:PORT.term(b)});i++;}});return L;})();
 PORT.cols.forEach(q=>{if(LOOPS.some(l=>Math.abs(q.x-l.down)<7||Math.abs(q.x-l.up)<7))q.ok=false;}); // rows right beside a truck aisle hold long-stay boxes: a carrier there would be in the way of a turning truck
-const loopPts=l=>[[l.down,TL_IN],[l.down,XL],[l.up,XL],[l.up,TL_OUT],[l.up-60,TL_OUT]];
+const loopPts=(l,lane=TL_IN)=>[[l.down,lane],[l.down,XL],[l.up,XL],[l.up,TL_OUT],[l.up-60,TL_OUT]];
 // ground the yard trucks sweep: light poles standing in it are left out, here and in 3d/structures.js
-const truckWay=(x,y,m=2.6)=>(x>10&&x<66&&Math.abs(y-TL)<17)||(x>GX-10&&x<1290&&y>TL_IN-m&&y<TL_OUT+m)||LOOPS.some(l=>y>TL&&y<XL+m&&(Math.abs(x-l.down)<m||Math.abs(x-l.up)<m||(y<TL_OUT+16&&(Math.abs(x-l.down)<m+7||Math.abs(x-l.up)<m+7))||(y>XL-m&&x>l.down&&x<l.up)));
+const truckWay=(x,y,m=2.6)=>(x>10&&x<66&&Math.abs(y-TL)<17)||(x>GX-10&&x<1290&&y>TL_IN-m&&y<TL_OUT+m)||LOOPS.some(l=>y>TL&&y<XL+m&&(Math.abs(x-l.down)<m||Math.abs(x-l.up)<m||(y<TL_OUT+16&&(Math.abs(x-l.down)<m+7||Math.abs(x-l.up)<m+7))||(y>XL-m&&x>l.down&&x<l.up)))||RAIL.way(x,y,m);
 for(let i=poles.length-1;i>=0;i--)if(truckWay(poles[i].x,poles[i].y))poles.splice(i,1);
 const yardArrows=()=>LOOPS.flatMap(l=>[TL+66,TL+138,XL-9].flatMap(y=>[[l.down,y,1],[l.up,y,-1]])).filter(q=>!nearRoad(q[0],q[1],4)); // [x, y, 1 towards the wharf or -1 away from it]
 const TLOOP=[[62,TL_OUT],[50,TL+13],[26,TL+13],[26,TL-13],[50,TL-13],[62,TL_IN]];
-function truckRun(t,from){const l=t.loaded?t.job.b:t.job.a;t.loop=l;t.ax=l.down;t.term=l.term;t.locked=false;t.state='in';lvPath(t,[...from,...loopPts(l)],10);
+// to the rail terminal: always forwards too, and straight past any truck lane queue. It stops with its trailer in line with the column of boxes it is for
+function railRun(t,from,l,lane){t.loop=l;t.ax=null;t.term=l.term;t.locked=true;t.state='in';lvPath(t,[...from,[l.down,lane],...l.pts.slice(1)],10);const n=l.pts.length,K=t.cor.slice(-(n-1)),q=(t.loaded?t.job.to:t.job.from).q,z=K[3];
+  t.c=[K[0],K[0],K[n-2],K[n-2]];t.turn=K[0][0];t.H=[[K[0][0]-4,K[0][1]+4],[K[n-3][0]-4,K[n-2][1]+4]];const y0=LV.at(t,z[1]);t.stopS=z[1]+q.x-y0[0]+5.15-t.A.kp;t.end=t.stopS;}
+function truckRun(t,from,lane=TL_IN){const l=t.loaded?t.job.b:t.job.a;if(l.rail)return railRun(t,from,l,lane);t.loop=l;t.ax=l.down;t.term=l.term;t.locked=false;t.state='in';lvPath(t,[...from,...loopPts(l,lane)],10);
   const c=t.c=t.cor.slice(-4);t.stopS=c[1][0]-12;t.turn=c[0][0];t.H=[[c[0][0]-4,c[0][1]+4],[c[3][0]-4,c[3][1]+4]];t.end=t.stopS;} // it stands at the wharf end of the first aisle, straight and clear of the corner
 const truckJob=t=>PORT.haul(t,LOOPS);
 /* A fixed set of trucks, never made or removed. */
@@ -2390,12 +2383,15 @@ function startTrucks(){
     t.limAt=s=>t.cor.some(q=>s>q[0]-3&&s<q[1]+3)?5:s>t.c[0][0]-40&&s<t.c[3][1]?7:YARD.truck;t.job=truckJob(t);if(!t.job)continue;
     for(let k=0;k<30;k++){truckRun(t,[[GX,TL_IN]]);if(LV.start(t,rnd(20,Math.max(24,t.turn-30)))){LV.go(t,0,0);trucks.push(t);break;}}}}
 // may this truck have both aisles of its loop? Not while another vehicle has one, nor before a truck that is waiting on the lane in front of it, as that would shut both in
-const loopFree=t=>{let ok=true;for(const x of[t.loop.down,t.loop.up]){const h=rowBusy(x,t);if(h){ok=false;if(h.at==='row'&&strIdle(h))h.shoo=true;}}
+const aislesFree=(t,l)=>{let ok=true;for(const x of[l.down,l.up]){const h=rowBusy(x,t);if(h){ok=false;if(h.at==='row'&&strIdle(h))h.shoo=true;}}return ok;};
+const loopFree=t=>{const ok=aislesFree(t,t.loop);
   return ok&&!trucks.some(k=>k!==t&&k.state==='in'&&!k.locked&&k.x>t.x&&k.x<t.loop.down+26&&Math.abs(k.y-TL_IN)<3);};
 function updTruck(t,dt){
   const c=t.c;
   if(t.state==='idle'){if((t.job=truckJob(t)))truckNext(t);return;} // nothing worth moving just now
-  if(t.state==='stop'){if(t.need||movers.some(m=>m.over===t||m.oldT===t))return;t.state='out';t.end=t.len-20;t.retry=0;} // drive on once the carrier is clear
+  if(t.state==='stop'){if(t.need||t.under||movers.some(m=>m.over===t||m.oldT===t))return;
+    if(t.loop.rail&&!t.loaded){const j=PORT.railHaul(t,LOOPS,t.x);if(j&&Math.abs(j.from.q.x-bedOf(t).x)<60&&j.from.q.g===(t.job&&t.job.to.q.rail?t.job.to.q.g:j.from.q.g)){t.job=j;t.need='TL';t.since=simT;return;}if(j)PORT.cancel(j);t.job=null;}
+    t.state='out';t.end=t.len-20;t.retry=0;} // drive on once the carrier is clear
   if(t.state==='in'&&!t.locked){ // the pair of aisles is taken before turning in; until then the truck waits on the lane
     if(t.s>c[0][0]-90&&loopFree(t)){aisles.set(t.loop.down,t);aisles.set(t.loop.up,t);t.locked=true;t.end=t.stopS;t.retry=0;}
     else if(t.s<=c[0][0]-20)t.end=Math.max(t.s+.2,Math.floor(c[0][0]/2-10)*2);
@@ -2404,10 +2400,13 @@ function updTruck(t,dt){
   const end=LV.go(t,dt,t.sp);
   if(t.state==='out'&&t.locked&&t.s-t.L/2>c[3][1]+2){t.locked=false;for(const x of[t.loop.down,t.loop.up])if(aisles.get(x)===t)aisles.delete(x);} // out on the lane: hand the aisles back
   if(!end)return;
-  if(t.state==='in'){if(!t.locked)return;t.state='stop';const q=t.pc.find(p=>p[0]==='trl');t.by2=q[2]-Math.sin(q[3])*5.15;t.need=t.loaded?'TU':'TL';t.since=simT;t.trip=(t.trip||0)+1;count++;}
+  if(t.state==='in'){if(!t.locked)return;if(t.loop.rail&&!t.job){t.state='out';t.end=t.len-20;return;}t.state='stop';const q=t.pc.find(p=>p[0]==='trl');t.by2=q[2]-Math.sin(q[3])*5.15;t.need=t.loaded?'TU':'TL';t.since=simT;t.trip=(t.trip||0)+1;count++;}
   else{if(!t.loaded){t.job=truckJob(t);if(!t.job){t.state='idle';return;}}truckNext(t);}
 }
-function truckNext(t){const v=t.v,x=t.loop.up;LV.free(t);truckRun(t,[[x-20,TL_OUT],...TLOOP]);LV.start(t,20,true);t.v=v;}
+/* The next leg. From the south lane a truck can turn straight into anything further west, so it only goes round the turning area when it has to.
+   It must have the aisles of its loop before it sets off that way: waiting for them on the south lane would shut in the truck that is using them. */
+function truckNext(t){const v=t.v,x=t.loop.up,l=t.loaded?t.job.b:t.job.a,short=l.down<x-80&&(l.rail||aislesFree(t,l));LV.free(t);truckRun(t,short?[[x-20,TL_OUT]]:[[x-20,TL_OUT],...TLOOP],short?TL_OUT:TL_IN);
+  if(short&&!l.rail){aisles.set(l.down,t);aisles.set(l.up,t);t.locked=true;t.retry=0;}LV.start(t,20,true);t.v=v;}
 /* cars on and off the vehicle carrier: in by the aisle east of a bay, out by the aisle west of it, one direction at a time */
 function updateQuayCars(dt){
   const E=berths.find(q=>q.id==='E'),S=E.ship,ly=QS+5.5;carTimer-=dt;
@@ -2562,7 +2561,7 @@ function lanePt(e,u,li){const p=RT.nodes[e.a],o=e.lanes[li%e.lanes.length],q=[p[
 (function(){
   const nb=RT.nodes.map(()=>new Set());RT.E.forEach(e=>{nb[e.a].add(e.to);nb[e.to].add(e.a);});RT.fork=nb.map(s=>s.size>2);
   const id=new Int32Array(RT.nodes.length*0+RT.E.length).map((_,i)=>i),find=i=>{while(id[i]!==i)i=id[i]=id[id[i]];return i;};
-  const out=RT.nodes.map(()=>[]);RT.E.forEach((e,i)=>{e.n=i;e.lane=e.w!==undefined&&LAYERS.road[e.w].nw?0:clamp(RWID[e.c]*.25,1.6,4.2);e.lanes=e.one&&e.c>=4?[e.lane+.4,e.lane-3.4]:[e.lane];
+  const out=RT.nodes.map(()=>[]);RT.E.forEach((e,i)=>{e.n=i;e.lane=e.w!==undefined&&LAYERS.road[e.w].nw?0:clamp(RWID[e.c]*.25,1.6,4.2);e.lanes=e.one&&e.c>=4||e.w===undefined&&e.c===4?[e.lane+.4,e.lane-3.4]:[e.lane]; // the Walyalup Bridge, the only class 4 stretch without a road of its own (e.w), has two lanes each way
     for(const b of BRG)if(Math.abs(e.dx*b.ex+e.dy*b.ey)>.75)for(let u=0;u<=e.len&&!e.br;u+=Math.max(2,e.len/40)){const p=lanePt(e,u,0),dx=p[0]-b.g.S[0],dy=p[1]-b.g.S[1],w=dx*b.ex+dy*b.ey,s=Math.abs(-dx*b.ey+dy*b.ex);if(w>=b.u0&&w<=b.u1&&(s<=b.hw||(s<=b.hw+11&&onWater(p[0],p[1]))))e.br=b;}
     out[e.a].push(e);});
   RT.E.forEach(e=>out[e.to].forEach(f=>{if(f.to===e.a||!RT.fork[e.to])id[find(f.n)]=find(e.n);}));
@@ -2657,6 +2656,9 @@ const DIRS=[
 DIRS.forEach(d=>{const l=Math.hypot(...d.to),tx=d.to[0]/l,ty=d.to[1]/l;let b=null,bd=45;RT.E.forEach(e=>{if(e.c<3||e.dx*tx+e.dy*ty<.7)return;const a=RT.nodes[e.a],u=clamp((d.at[0]-a[0])*e.dx+(d.at[1]-a[1])*e.dy,0,e.len),D=Math.hypot(a[0]+u*e.dx-d.at[0],a[1]+u*e.dy-d.at[1])-e.c*3;if(D<bd){bd=D;b=[e,u];}});
   if(!b)return;const e=b[0],p=lanePt(e,b[1],0);d.w=d.finger?3:4.6;for(const k of[0,-8,8,-16,16,-25,25,-36,36,-48]){const q=SIG.verge(p[0]+e.dx*k,p[1]+e.dy*k,e.dx,e.dy,1,d.w,15);if(q&&!SIG.posts.some(o=>Math.hypot(o.x-q[0]-e.dy*d.w/2,o.y-q[1]+e.dx*d.w/2)<d.w/2+1.2)){Object.assign(d,{x:q[0]+e.dy*d.w/2,y:q[1]-e.dx*d.w/2,dx:e.dx,dy:e.dy});break;}}});
 /* map view: lights and signs as small markers once zoomed in */
+/* painted lines (markings.js): car parks, yards and roads */
+let MK2=null;
+function drawPaveMarks(){MK2=MK2||PAVEMARKS.stripes();const k={w:shade('#e6e4da',env.kG),y:shade('#dcb53e',env.kG)};ctx.lineCap='butt';ctx.lineWidth=Math.max(.45,.14*cam.z*VW.S);for(const c of['w','y']){ctx.strokeStyle=k[c];ctx.beginPath();for(const s of MK2){if(s[5]!==c||s[0]<VIS[0]||s[0]>VIS[2]||s[1]<VIS[1]||s[1]>VIS[3])continue;const a=P(s[0],s[1]),b=P(s[2],s[3]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}ctx.stroke();}}
 function drawZebras(){if(cam.z<1.1)return;ctx.fillStyle=shade('#e9e9e2',env.kG);SIG.zebs.forEach(z=>{if(z.x<VIS[0]||z.x>VIS[2]||z.y<VIS[1]||z.y>VIS[3])return;const X=(z.dx)*1.8,Y=(z.dy)*1.8,a=-z.dy*.3,b=z.dx*.3;ctx.beginPath();z.bars.forEach(q=>{[[X+a,Y+b],[X-a,Y-b],[-X-a,-Y-b],[-X+a,-Y+b]].forEach((c,i)=>{const p=P(q[0]+c[0],q[1]+c[1]);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.closePath();});ctx.fill();});}
 function drawSigns(){if(cam.z<1.1)return;const r=Math.min(5,1.6*cam.z);for(const p of SIG.posts){if(p.x<VIS[0]||p.x>VIS[2]||p.y<VIS[1]||p.y>VIS[3]||rtHidden(p.x,p.y,3))continue;const a=P(p.x,p.y,0),b=P(p.x,p.y,p.t==='sig'?4.2:2.8);ctx.strokeStyle='#d9a21b';ctx.lineWidth=Math.max(1,.12*cam.z*4);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
     if(p.t==='sig'){ctx.fillStyle='#15181a';ctx.fillRect(b[0]-r*.8,b[1]-r*1.7,r*1.6,r*3.4);const s=SIG.state(p.S,p.g);ctx.fillStyle=s===2?'#35e06f':s===1?'#ffb02e':'#ff3b2a';ctx.beginPath();ctx.arc(b[0],b[1]+(s===2?1:s===1?0:-1)*r*.95,r*.6,0,7);ctx.fill();}
@@ -2772,6 +2774,11 @@ function addRoadTraffic(add){RTV.forEach(v=>{if(v.px===undefined||!rtVis(v))retu
   if(dk)add(3,depth(dk.b.cx,dk.b.cy)+.5,()=>drawRoadVeh(v));else add(lay(v.px,v.py),depth(v.px,v.py),()=>drawRoadVeh(v));});}
 /* ================= cycling lanes and the people in them (cyclists.js) ================= */
 const CYC=makeCyclists();
+/* ================= lane markings (roadmarks.js) ================= */
+const MARKS=makeRoadMarks();
+function drawRoadMarks(){ctx.strokeStyle=shade('#e9e9e2',env.kG);ctx.lineWidth=Math.max(.5,.16*cam.z*VW.S);ctx.beginPath();for(const L of[MARKS.solid,MARKS.broken])for(const l of L){if(l[0].length>2||!l.some(p=>p[0]>VIS[0]&&p[0]<VIS[2]&&p[1]>VIS[1]&&p[1]<VIS[3]))continue;l.forEach((p,i)=>{const q=P(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});}ctx.stroke();}
+// the lines on a bridge deck, in the bridge's own frame (onAxis)
+function deckMarks(g,x0,y0){const b=BRG.find(b=>b.g===g),c=shade('#e9e9e2',env.kT);for(const L of[MARKS.solid,MARKS.broken])for(const l of L){if(l[0].length<3||rtDeckAt(l[0][0],l[0][1])?.b!==b)continue;let o=null;for(const p of l){const dx=p[0]-g.S[0],dy=p[1]-g.S[1],q=[x0+dx*b.ex+dy*b.ey,y0-dx*b.ey+dy*b.ex,p[2]+.12];if(o)line3(...o,...q,.3,c);o=q;}}}
 function drawRider(v){const x=v.px,y=v.py,k=v.g===undefined?1:v.g,m=v.t==='moto',L=v.L*k,w=(m?.5:.35)*k;withFrame(x,y,v.ang,()=>{if(env.shA>.02)shadowRect(x-L/2,y-w/2,L,w,1.6);
   for(const s of[-1,1])box(x+s*L*.34-.3*k,y-.08,.6*k,.16,.66*k,'#17191c','#111',false,0);if(m)box(x-L*.3,y-w/2,L*.62,w,.95*k,v.col,v.col,false,.4*k);
   box(x-.3*k,y-.24*k,.5*k,.48*k,1.55*k,m?v.jk:v.col,m?v.jk:v.col,false,.8*k);box(x-.05*k,y-.14*k,.28*k,.28*k,1.85*k,'#f1f2f0','#d9dbd8',false,1.55*k);
@@ -2918,7 +2925,7 @@ function draw(t){
   ships.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.4,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
   anchored.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.8,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
   boats.forEach(b=>add(2,depth(b.x,b.y),rock(b,3.4,()=>withFrame(b.x,b.y,b.a,()=>drawBoat(b)))));
-  CRAFT.forEach(c=>add(2,depth(c.x,c.y),()=>drawCraft(c)));if(DRONE.o.here)add(2,depth(DRONE.o.x,DRONE.o.y),drawDrone);
+  CRAFT.forEach(c=>add(2,depth(c.x,c.y),()=>drawCraft(c)));PLEASURE.L.forEach(b=>add(2,depth(b.x,b.y),rock(b,2.4,()=>drawPleasure(b))));if(DRONE.o.here)add(2,depth(DRONE.o.x,DRONE.o.y),drawDrone);
   tugs.forEach(tg=>add(2,tugDepth(tg),rock(tg,3.4,()=>drawTugR(tg))));
   cranes.forEach(c=>add(2,Math.max(depth(c.cx,QN+8),c.b.ship?depth(c.b.ship.x,c.b.ship.y)+1:-1e9),()=>drawCrane(c)));
   cranes.forEach(c=>{if(c.pad)add(1,depth(c.cx,PADY),()=>box(c.cx-6.2,PADY-2.7,12.4,5.4,5.2,c.pad.c,c.pad.c,false));});
@@ -2993,14 +3000,15 @@ function frame(now){
 }
 
 /* ================= UI ================= */
-/* wind readout. The arrow points the way the air is moving across the model as it is seen now, so it turns with the camera; the N tick turns with it. */
-const DIRW=['north','north-north-east','north-east','east-north-east','east','east-south-east','south-east','south-south-east','south','south-south-west','south-west','west-south-west','west','west-north-west','north-west','north-north-west'];
+/* instrument units. The arrows point the way the air or the swell is moving across the model as it is seen now, so they turn with the camera; the N ticks turn with it. */
 const viewDeg=v=>Math.atan2(v[0]*VW.c-v[1]*VW.s,-(v[0]*VW.s+v[1]*VW.c))/rad;
-let windKey='';
+const dialKey={};
 function windView(){
-  const a=viewDeg(toward(env.windDir)),n=viewDeg(toward(180)),k=a.toFixed(1)+'|'+n.toFixed(1);if(k===windKey)return;windKey=k;
-  $('windArrow').setAttribute('transform','rotate('+a.toFixed(1)+' 42 42)');$('windNorth').setAttribute('transform','rotate('+n.toFixed(1)+' 42 42)');
-  $('windNL').setAttribute('x',(42+46*Math.sin(n*rad)).toFixed(1));$('windNL').setAttribute('y',(46-46*Math.cos(n*rad)).toFixed(1));
+  const n=viewDeg(toward(180));
+  for(const[id,dir]of[['wind',env.windDir],['sw',env.swDir]]){
+    const a=viewDeg(toward(dir)),k=a.toFixed(1)+'|'+n.toFixed(1);if(k===dialKey[id])continue;dialKey[id]=k;
+    $(id+'Arrow').setAttribute('transform','rotate('+a.toFixed(1)+' 36 36)');$(id+'North').setAttribute('transform','rotate('+n.toFixed(1)+' 36 36)');
+    $(id+'NL').setAttribute('x',(36+31.5*Math.sin(n*rad)).toFixed(1));$(id+'NL').setAttribute('y',(39.5-31.5*Math.cos(n*rad)).toFixed(1));}
 }
 /* the Fremantle Doctor is the south-westerly sea breeze of a dry afternoon; the name shows only when the live wind fits */
 function windName(w){
@@ -3009,40 +3017,30 @@ function windName(w){
   if(w>=20&&d>=180&&d<=260&&h>=11&&h<20&&env.rain<.15&&wxMode==='live'&&liveWx)return'The Doctor is in';
   return w<20?'Light breeze':'Fresh breeze';
 }
-function windStats(){
-  const w=Math.round(env.wind),set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t;};
-  set('windN',''+w);$('windN').style.fontVariationSettings="'slnt' -"+Math.min(12,env.wind*.32).toFixed(1);
-  set('windD',DIRW[CMP.indexOf(compass(env.windDir))]);
-const live=wxMode==='live';
-  set('windS',live&&!liveWx?'Sample, not live':windName(w)+(live?'':' (preset)'));
-  set('windG','Gusts '+Math.round(Math.max(env.gust,env.wind))+(live&&liveWx&&timeMode!=='live'?', wind now':''));
+function unitStats(){
+  const set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t;},from=d=>'from '+compass(d)+' '+String(Math.round(((d%360)+360)%360)%360).padStart(3,'0')+'\u00b0';
+  // the time slider moves the tide but not the wind or swell, which are always the current reading
+  const src=(id,ok)=>{const live=wxMode==='live',s=!live?'preset':!ok?'sample':timeMode==='live'?'live':'live now';set(id,s);$(id).classList.toggle('off',!live||!ok);};
+  src('windS',!!liveWx);set('windN',''+Math.round(env.wind));set('windD',from(env.windDir));set('windG','gusts '+Math.round(Math.max(env.gust,env.wind)));set('windW',windName(Math.round(env.wind)));
+  src('swS',!!liveSea);set('swN',env.swH.toFixed(1));set('swD',from(env.swDir));set('swP','every '+Math.round(env.swT)+' s');
+  const hm=ms=>new Date(ms).toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'2-digit',minute:'2-digit',hour12:false});
+  set('tdL','Tide'+(timeMode==='live'?'':' at '+hm(simDate().getTime())));set('tdN',(env.tide<0?'\u2212':'+')+Math.abs(env.tide).toFixed(2));set('tdR',env.tideRate>.012?'\u2191 rising':env.tideRate<-.012?'\u2193 falling':'slack');
+  const nx=[['high',env.tideHi],['low',env.tideLo]].filter(x=>x[1]).sort((a,b)=>a[1].t-b[1].t);set('tdH',env.tideLive&&nx.length?nx.map(x=>x[0]+' '+hm(x[1].t)).join(' \u00b7 '):'estimated tide');
 }
 function stats(){
   const d=simDate();renderTrains();renderFreight();if($('orgMenu').open)$('orgBoard').innerHTML=PORT.board();
-  $('clock').textContent=d.toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'2-digit',minute:'2-digit',hour12:false})+(timeMode==='live'?' (live)':' (set)');
-  $('wxDesc').textContent=describeSky();
-  $('wxNums').textContent=Math.round(env.temp)+'°C / '+compass(env.windDir)+' '+Math.round(env.wind)+' km/h (gusts '+Math.round(Math.max(env.gust,env.wind))+')';
-  windStats();
-  $('wArrow').style.transform='rotate('+Math.round(env.windDir+180)+'deg)';
-  $('seaSwell').textContent=env.swH.toFixed(1)+' m, '+Math.round(env.swT)+' s, from '+compass(env.swDir);
-  $('seaWind').textContent=env.wwH.toFixed(1)+' m, from '+compass(env.wwDir);
-  $('seaTide').textContent=(env.tide>=0?'+':'')+env.tide.toFixed(2)+' m '+(env.tideRate>.012?'rising':env.tideRate<-.012?'falling':'slack')+(env.tideLive?'':' (est.)');
-  {const hm=o=>o?new Date(o.t).toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'2-digit',minute:'2-digit',hour12:false})+' '+(o.h>=0?'+':'')+o.h.toFixed(2):'-';
-   $('seaNext').textContent=env.tideLive?(env.tideHi&&env.tideLo&&env.tideHi.t<env.tideLo.t?'H '+hm(env.tideHi)+' · L '+hm(env.tideLo):'L '+hm(env.tideLo)+' · H '+hm(env.tideHi)):'-';}
-  $('seaTemp').textContent=env.sst.toFixed(1)+'°C';
-  drawTideChart();
-  const el=env.sunEl;$('sunInfo').textContent=(el>0?Math.round(el)+'° up':'below horizon')+(el>-1&&el<12?' (golden hour)':'');
-  $('sShips').textContent=ships.filter(s=>s.state==='work').length;$('sBox').textContent=count;$('sTrucks').textContent=trucks.length;$('sRoad').textContent=RTV.length;$('sRoadDay').textContent=rtWeekend()?'Typical weekend':'Typical weekday';$('sBus').textContent=BUSV.length;$('sCyc').textContent=CYC.V.length;$('sWait').textContent=BUSPAX.waiting;
+  updateWxSrc();unitStats();drawTideChart();
+  document.querySelectorAll('#mvlist .mv').forEach(m=>{m.hidden=!ships.some(s=>s.d.name===m.dataset.n);}); // only ships that are here to look at
   if(selected)showSel();
 }
 function drawTideChart(){
-  const S=liveSea,svg=$('tideSvg');if(!S||!svg)return;const now=simDate().getTime(),key=S.stamp+'|'+Math.floor(now/6e5);if(key===tideChartKey)return;tideChartKey=key;
+  const now=simDate().getTime(),key=(liveSea?liveSea.stamp:'est')+'|'+Math.floor(now/6e5);if(key===tideChartKey)return;tideChartKey=key;
   const t0=now-6*36e5,t1=now+18*36e5,pts=[];let mn=1e9,mx=-1e9;
-  for(let i=0;i<S.tideT.length;i++){const t=S.tideT[i];if(t<t0-36e5||t>t1+36e5)continue;pts.push([t,S.tideH[i]]);mn=Math.min(mn,S.tideH[i]);mx=Math.max(mx,S.tideH[i]);}
-  if(pts.length<3)return;const pad=Math.max(.05,(mx-mn)*.15);mn-=pad;mx+=pad;
-  const X=t=>4+(t-t0)/(t1-t0)*232,Y=h=>46-(h-mn)/(mx-mn)*42;
-  const d=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' '),nx=X(now),ny=Y(tideAt(new Date(now)).h);
-  svg.innerHTML='<line x1="4" x2="236" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="#9ab" stroke-opacity=".4" stroke-dasharray="3 3"/><path d="'+d+'" fill="none" stroke="#6fb8c8" stroke-width="1.6"/><line x1="'+nx.toFixed(1)+'" x2="'+nx.toFixed(1)+'" y1="2" y2="48" stroke="#e8c36a" stroke-opacity=".7"/><circle cx="'+nx.toFixed(1)+'" cy="'+ny.toFixed(1)+'" r="3" fill="#e8c36a"/>';
+  for(let t=t0;t<=t1;t+=18e5){const h=tideAt(new Date(t)).h;pts.push([t,h]);mn=Math.min(mn,h);mx=Math.max(mx,h);}
+  const pad=Math.max(.05,(mx-mn)*.15);mn-=pad;mx+=pad;
+  const X=t=>4+(t-t0)/(t1-t0)*232,Y=h=>46-(h-mn)/(mx-mn)*42,nx=X(now).toFixed(1),zero=mn<0&&mx>0?'<path d="M4 '+Y(0).toFixed(1)+'H236" stroke="#9DB0BF" stroke-opacity=".45" stroke-dasharray="3 3"/>':'';
+  const g='<g fill="none" stroke-width="1.6">'+zero+'<path d="M'+pts.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')+'" stroke="#4CC9F0"/><path d="M'+nx+' 2V48" stroke="#5CF2B0"/></g>';
+  $('tdSvg').innerHTML=g.replace(/<path /g,'<path vector-effect="non-scaling-stroke" ');
 }
 function showSel(){
   const s=selected,el=$('sel');el.style.display='block';if(s.bus||s.isPT){PT.show(el,s);return;}
@@ -3056,23 +3054,22 @@ function renderLw(){
   const now=vNow(),L=leeuwinAt(now);
   document.querySelectorAll('.mv[data-n="LEEUWIN II"] span').forEach(e=>e.innerHTML='Sail training ship &middot; '+lwNow());
   const el=$('lwsched');if(!el)return;
-  el.innerHTML=SCHED.map(v=>{const act=L.state==='voyage'&&L.v===v,past=v.b<now&&!act;
-    return '<div class="mv" style="'+(past?'opacity:.45;':'')+(act?'border-color:#7fd1ae;':'')+'"><b>'+SRANGE(v)+'</b><span>'+v.n+' &middot; '+(v.f===v.t?v.f:v.f+' &rarr; '+v.t)+(act?' &middot; now':'')+'</span></div>';}).join('')+
-    '<div style="color:#778;margin-top:4px">Source: sailleeuwin.com, read 5 Dec 2026. Dates and ports are published; sailing times are assumed (voyages 09:00 out, 15:00 back; day sails 09:30-12:30 and 13:30-16:30).</div>';
+  el.innerHTML=SCHED.filter(v=>v.b>=now||L.state==='voyage'&&L.v===v).slice(0,6).map(v=>{const act=L.state==='voyage'&&L.v===v;
+    return '<div class="mv" style="'+(act?'border-color:#7fd1ae;':'')+'"><b>'+SRANGE(v)+'</b><span>'+v.n+' &middot; '+(v.f===v.t?v.f:v.f+' &rarr; '+v.t)+(act?' &middot; now':'')+'</span></div>';}).join('')+
+    '';
 }
 $('mvlist').innerHTML=VOY.map(v=>'<div class="mv" data-n="'+v.name+'"><b>'+v.name+'</b><span>'+v.type+' &middot; '+v.last+' &rarr; '+v.next+'</span></div>').join('');
 renderLw();setInterval(renderLw,5000);
-$('mvlist').addEventListener('click',e=>{const m=e.target.closest('.mv');if(!m)return;const s=ships.find(x=>x.d.name===m.dataset.n);if(s){selectShip(s);cam.x=s.x;cam.y=s.y;window.freoportCloseMenu&&freoportCloseMenu();}});
+$('mvlist').addEventListener('click',e=>{const m=e.target.closest('.mv');if(!m)return;const s=ships.find(x=>x.d.name===m.dataset.n);if(s){fly=null;selectShip(s);cam.x=s.x;cam.y=s.y;window.freoportCloseMenu&&freoportCloseMenu();}});
 /* Rottnest ferry board: published departures and arrivals at the two Fremantle terminals */
-function renderFerries(){const t=ferryNow(),b=ferryBoard(t,5),day=ferryDay(serviceDay(t)),row=e=>'<div class="fr"><b>'+fhm(e.t)+'</b><i class="'+(e.op===REX?'rx':'sl')+'"></i><span>'+(e.op===REX?'Rottnest Express':'SeaLink')+'<small>'+(e.dep?'from ':'at ')+TERM[e.l]+'</small></span></div>',
+function renderFerries(){const t=ferryNow(),b=ferryBoard(t,3),day=ferryDay(serviceDay(t)),row=e=>'<div class="fr"><b>'+fhm(e.t)+'</b><i class="'+(e.op===REX?'rx':'sl')+'"></i><span>'+(e.op===REX?'Rottnest Express':'SeaLink')+'<small>'+(e.dep?'from ':'at ')+TERM[e.l]+'</small></span></div>',
     est=[REX,SLK].filter(o=>day.est[o]);
-  const h='<div class="fh">To Rottnest <em>board time '+fhm(t)+'</em></div>'+b.dep.map(row).join('')+'<div class="fh">From Rottnest</div>'+b.arr.map(row).join('')+
-    '<div style="color:#778;margin-top:6px">Times from the operators\' timetables, read 29 Dec 2026. Not live: check with the operator before you travel.'+(est.length?' '+est.join(' and ')+' times for this date are not loaded, so the nearest loaded pattern is shown.':'')+'</div>';
+  const h='<div class="fh">To Rottnest</div>'+b.dep.map(row).join('')+'<div class="fh">From Rottnest</div>'+b.arr.map(row).join('')+
+    '<div class="src">Check with the operator before you travel.'+(est.length?' '+est.join(' and ')+' times for this date are not loaded, so the nearest loaded pattern is shown.':'')+'</div>';
   if(h!==renderFerries.h){renderFerries.h=h;$('fBoard').innerHTML=h;}
   if(selected&&selected.ferry){if(!selected.vis&&selected.now===null&&selected.wasVis)selectShip(null);else showSel();if(selected)selected.wasVis=selected.vis;}}
 updateFerries();renderFerries();setInterval(renderFerries,1000);
 $('fGo').addEventListener('click',e=>{const k=e.target.dataset.f;if(!k)return;window.freoportCloseMenu&&freoportCloseMenu();const TH=window.R3D!==undefined||document.getElementById('ov'),go=l=>TH?(l==='N'?flyTo(-845,-575,7*(H>W?.7:1),2.1,16*rad):flyTo(-62,328,6.2*(H>W?.7:1),2.75,14*rad)):flyTo(l==='N'?-850:-70,l==='N'?-570:330,3);
-  if(k==='land'||k==='north')return go(k==='north'?'N':'B');
   const t=ferryNow(),lead=k==='dep'?3*6e4:3.2*6e4,ev=ferryDay(serviceDay(t)).events.concat(ferryDay(serviceDay(t)+1).events).find(x=>x.dep===(k==='dep')&&x.t-lead>t+15e3);
   if(ev){setTime(perthHour(ev.t-lead));go(ev.l);}});
 function setBtn(group,fn){group.querySelectorAll('button').forEach(b=>b.onclick=()=>{group.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fn(b);});}
@@ -3080,26 +3077,24 @@ setBtn($('spdBtns'),b=>{simSpeed=+b.dataset.s;});
 setBtn($('wxBtns'),b=>{wxMode=b.dataset.w;updateWxSrc();});
 const hhmm=d=>d.toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 function showTime(){const live=timeMode==='live',now=new Date(),h=live?dayHour(perthHour(now.getTime())):manualHour,tx=hhmm(simDate()),put=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
-  ['todSlider','tSlider'].forEach(id=>{const e=$(id);if(Math.abs(e.value-h)>.001)e.value=h;e.setAttribute('aria-valuetext',tx+(live?', live Perth time':''));});
-  put('todT',tx);put('todS',live?'Perth now':'now '+hhmm(now));$('tLive').classList.toggle('on',live);
+  {const e=$('todSlider');if(Math.abs(e.value-h)>.001)e.value=h;e.setAttribute('aria-valuetext',tx+(live?', live Perth time':''));}
+  put('todT',tx);put('todS',live?'Perth now':'now '+hhmm(now));
   const lb=live?'Showing the current time in Perth, '+tx:'Showing '+tx+'. Return to the current time in Perth, '+hhmm(now);if($('todNow').title!==lb){$('todNow').title=lb;$('todNow').setAttribute('aria-label',lb);}}
 function setTime(h){timeMode='manual';manualHour=clamp(dayHour(h),5,29);rtRush=3;showTime();}
 function goLive(){if(PEOPLE.preview){PEOPLE.preview=null;renderMatch();}if(timeMode!=='live')rtRush=3;timeMode='live';showTime();}
-$('tSlider').oninput=$('todSlider').oninput=e=>setTime(+e.target.value);
-$('tLive').onclick=$('todNow').onclick=goLive;
+$('todSlider').oninput=e=>setTime(+e.target.value);
+$('todNow').onclick=goLive;
 /* slider track shows today's real sky: blue by day, orange at sunrise and sunset, navy at night */
 {const d0=Math.floor((Date.now()/36e5+3)/24)*24-8,st=[];for(let i=0;i<=96;i++){const el=sunPos(new Date((d0+5+i/4)*36e5)).el;let c=mixRGB([22,34,66],[88,164,226],smooth(-6,8,el));c=mixRGB(c,[240,150,84],smooth(-7,0,el)*(1-smooth(2,10,el)));st.push('rgb('+c.map(Math.round).join(',')+') '+(i/.96).toFixed(1)+'%');}
  $('todSlider').style.setProperty('--tod','linear-gradient(90deg,'+st.join(',')+')');}
 /* match days at Fremantle Oval: what is on, what is next, and a preview of the next one at any time of year */
 function renderMatch(){const p=PEOPLE,q=p.matchAt(p.now()),m=q.live,vs=f=>'South Fremantle v '+f.away+' ('+f.comp+')',row=(a,b)=>'<div class="row"><span>'+a+'</span><b style="text-align:right">'+b+'</b></div>';
-  let h='';if(m)h+=row(p.preview?'Preview':'On now',vs(m.f)+'<br>'+(typeof m.ph==='number'?'Quarter '+m.ph:m.ph)+(p.preview?', '+p.when(m.f):''));else if(p.preview)h+=row('Preview',vs(p.preview)+'<br>'+p.when(p.preview));if(q.next&&!p.preview)h+=row('Next at the oval',vs(q.next)+'<br>'+p.when(q.next));if(!q.next&&!m&&!p.preview)h+=row('Fremantle Oval','No more fixtures loaded');
-  if(h!==renderMatch.h){renderMatch.h=h;$('mtch').innerHTML=h;}$('mtchBtn').textContent=p.preview?'End the preview':'Preview a match day';$('mtchBtn').classList.toggle('on',!!p.preview);
-  $('pplN').textContent=p.heads;$('pplPB').textContent=BEACH.S.port;$('pplBB').textContent=BEACH.S.bathers;$('pplM').textContent=p.S.open?'Open':'Closed';}
+  let h='';if(m)h+=row(p.preview?'Preview':'On now',vs(m.f)+'<br>'+(typeof m.ph==='number'?'Quarter '+m.ph:m.ph)+(p.preview?', '+p.when(m.f):''));else if(p.preview)h+=row('Preview',vs(p.preview)+'<br>'+p.when(p.preview));
+  if(h!==renderMatch.h){renderMatch.h=h;$('mtch').innerHTML=h;}$('mtchBtn').textContent=p.preview?'End match day':'Preview match day';$('mtchBtn').classList.toggle('on',!!p.preview);}
 $('mtchBtn').onclick=()=>{const p=PEOPLE;if(p.preview){goLive();return;}const f=p.FIX.find(f=>f.comp==='WAFL'&&f.t>Date.now()+288e5)||p.FIX[p.FIX.length-1];p.preview=f;setTime((f.t/36e5%24)+8/60);renderMatch();window.freoportCloseMenu&&freoportCloseMenu();window.R3D?flyTo(156,1259,4.4*(H>W?.6:1),.6,24*rad):flyTo(156,1259,2);};
 $('wildGo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;window.freoportCloseMenu&&freoportCloseMenu();WILD.go(b.dataset.k);});
 $('pplGo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;window.freoportCloseMenu&&freoportCloseMenu();const v=b.dataset.v.split(',').map(Number),k=H>W?.7:1;window.R3D?flyTo(v[0],v[1],v[2]*k,v[3],v[4]*rad):flyTo(v[0],v[1],Math.min(3.6,v[2]*.45)*k);});
 showTime();setInterval(showTime,1000);setInterval(renderMatch,1000);
-$('tDawn').onclick=()=>setTime(5.5);$('tNoon').onclick=()=>setTime(12);$('tDusk').onclick=()=>setTime(18.75);$('tNight').onclick=()=>setTime(22);
 /* view controls */
 let dragMode='pan';
 function zoomAt(f,mx=W/2,my=H/2){updView();const w=unP(mx,my);cam.z=clamp(cam.z*f,.14,26);updView();const w2=unP(mx,my);cam.x+=w[0]-w2[0];cam.y+=w[1]-w2[1];}
@@ -3136,17 +3131,17 @@ function endPtr(e){
 }
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 const LM=[['North Mole Lighthouse (red, 1906)',-1280,-845,1.7],['South Mole Lighthouse (green, 1903)',-972,-145,1.9],['Port Beach',1600,-680,1.8],['Leighton Beach',2330,-850,1.6],['Bathers Beach',-578,650,2.4],['WA Maritime Museum + HMAS Ovens',-500,252,1.8],['A Shed, Gage Roads Brewery',LK('Gage Roads Brew Co',[-343,290])[0],LK('Gage Roads Brew Co',[-343,290])[1],2],['B to E Sheds, Victoria Quay',-40,380,1.4],['E Shed Markets',-126,421,2],['Round House, Arthur Head',-443,528,2.4],['Fremantle Ports building',-275,408,2],['Passenger terminal, Victoria Quay',670,376,1.3],['North Quay container terminal',650,-190,.8],['North Quay Rail Terminal',800,-432,1.5],["O'Connor Landing, Rottnest ferries",-90,335,2.6],['Northport ferry terminal',-870,-560,2.4],['Rous Head',-560,-500,.8],['Challenger Harbour',-900,860,1.2],['Fremantle station and trains',250,512,1.6],['North Fremantle station',2459,-605,1.6],['Fremantle Town Hall',115,874,1.6],['Fremantle Markets',78,1111,1.5],['Whole port',420,40,0]];
-{const go=(x,y,z)=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(x,y,z);};const st=(x,y,z,yaw,p)=>{window.freoportCloseMenu&&freoportCloseMenu();window.R3D?flyTo(x,y,z*(H>W?.6:1),yaw,p*rad):flyTo(x,y,2.6);};$('trFre').onclick=()=>st(262,516,22,-.61,14);$('trNF').onclick=()=>st(2445,-598,28,3.32,20);
+{const go=(x,y,z)=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(x,y,z);};
  $('frGo').onclick=()=>{const c=frNow&&frNow.cars[0];c?go(c.x,c.y,2.2):go(800,-430,1.5);};
  // set the clock to just before the next daytime train reaches the river bridge, and look there
  $('frSee').onclick=()=>{const n=FREIGHT.next(trMs,6).arr.find(q=>{const h=(q.v.A/3600)%24;return h>5.5;})||FREIGHT.next(trMs,1).arr[0];setTime((n.v.A-FREIGHT.IN.total+FREIGHT.fitsIn.a+14)/3600%24);go(1575,374,1.5);};}
-LM.forEach(l=>{const d=document.createElement('div');d.className='mv';d.innerHTML='<b>'+l[0]+'</b>';d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();if(l[3]===0){fit();return;}flyTo(l[1],l[2],l[3]);};$('lmlist').appendChild(d);});
+if($('lmlist'))LM.forEach(l=>{const d=document.createElement('div');d.className='mv';d.innerHTML='<b>'+l[0]+'</b>';d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();if(l[3]===0){fit();return;}flyTo(l[1],l[2],l[3]);};$('lmlist').appendChild(d);});
 updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInterval(fetchSea,900000);
 PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=97" onerror="LOAD.fail()"></script>
-<script src="/sound.js?v=10"></script>
+<script type="module" src="/3d/r3d.js?v=112" onerror="LOAD.fail()"></script>
+<script src="/sound.js?v=11"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');
@@ -3180,6 +3175,6 @@ PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
   }).catch(function(){});
 })();
 </script>
-<script src="/3d/visits.js?v=1"></script>
+<script src="/3d/visits.js?v=3"></script>
 </body>
 </html>
