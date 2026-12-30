@@ -1,7 +1,7 @@
 ---
 title: Wind, swell and tide become switchable instruments
 date: 2026-12-30
-time: 08:50
+time: 08:43
 type: feature
 category: Interface
 summary: The wind readout now matches the rest of the control room, swell and tide have a display of their own, and each one can be switched on or off.
