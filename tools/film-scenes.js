@@ -80,4 +80,10 @@ module.exports={
   mastup:{slug:'private-boats',file:'raising-the-mast',hour:9.5,pre:5,secs:10,still:.55,setup:()=>{PLEASURE.L.length=0;ships.forEach(s=>{s.call=false;});const W=PLEASURE.W.out.sail,b=PLEASURE.add('out',W.spot-4,'sloop');b.col=1;until(()=>b.hold>0&&b.hold<26);simSpeed=2.5;show(follow(()=>({x:b.x,y:b.y,h:3.6,a:b.a}),15.5,[62,40],[14,12],10,0,true));}},
   cruiserout:{slug:'private-boats',file:'cruiser-heading-out',hour:9.5,pre:5,secs:9,setup:()=>{PLEASURE.L.length=0;const W=PLEASURE.W.out.lane,b=PLEASURE.add('out',W.free+640,'fly');b.col=0;const c=PLEASURE.add('out',W.free+590,'open');c.col=1;show(follow(()=>({x:b.x,y:b.y,h:1.6,a:b.a}),15.5,[128,108],[14,13],9,0,true));}},
   undersail:{slug:'private-boats',file:'yacht-under-sail',hour:9.5,pre:5,secs:9,setup:()=>{PLEASURE.L.length=0;const W=PLEASURE.W.out.sail,b=PLEASURE.add('out',W.free+1500,'sloopL');b.col=0;until(()=>b.set>.99,80);FILM.skip(4);show(follow(()=>({x:b.x,y:b.y,h:5.4,a:b.a}),23,[-150,-122],[14,12],9,0,true));}},
+  // Freo.Social, the Old Courthouse and the South Terrace fronts (town-venues); v-: the menu's own views, once the camera has arrived
+  'v-metropolis':{settle:200,slug:'town-venues',file:'view-metropolis',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('metropolis');}},
+  'v-bellaroma':{settle:200,slug:'town-venues',file:'view-bellaroma',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('bellaroma');}},
+  'v-grilld':{settle:200,slug:'town-venues',file:'view-grilld',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('grilld');}},
+  'v-courthouse':{settle:200,slug:'town-venues',file:'view-courthouse',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('courthouse');}},
+  'v-freosocial':{settle:200,slug:'town-venues',file:'view-freosocial',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('freosocial');}},
 };
