@@ -1,7 +1,7 @@
 ---
 title: Freo.Social, the Old Courthouse and three South Terrace fronts, rebuilt
 date: 2026-12-30
-time: 14:05
+time: 15:12
 type: feature
 category: Scenery
 summary: Freo.Social and the Old Courthouse are now full models, and Metropolis, Pizza Bella Roma and Grill'd have been rebuilt in detail on South Terrace.
