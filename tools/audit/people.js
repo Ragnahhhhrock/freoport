@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'../..');
 // name, hour, day, camera x and y, 1 for a match-day preview
 const PLACES=[['cappuccino strip',12.8,'2026-12-26',-31,981],['fremantle station',17.3,'2026-12-30',290,515],['north fremantle station',17.3,'2026-12-30',2459,-605],['rottnest ferries',9.2,'2026-12-29',-80,345],['northport ferries',9.2,'2026-12-29',-870,-560],['fishing boat harbour',12.8,'2026-12-26',-540,900],
- ['oval on match day',14.5,'2026-12-26',156,1259,1],['moles',17,'2026-12-29',-1100,-500],['cruise ship and crews',10,'2026-12-29',676,330],['friday night',22,'2027-01-01',-31,981]];
+ ['oval on match day',14.5,'2026-12-26',156,1259,1],['moles',17,'2026-12-29',-1100,-500],['whalers tunnel',11,'2026-12-29',-440,537],['cruise ship and crews',10,'2026-12-29',676,330],['friday night',22,'2027-01-01',-31,981]];
 (async()=>{const secs=+(process.argv[2]||240),only=process.argv[3];const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}
  r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});let bad=0;

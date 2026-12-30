@@ -6,13 +6,14 @@ import {makePortBeach} from './portbeach.js?v=3';
 import {makeNorthMole} from './northmole.js?v=1';
 import {makeStrip,STRIP_PLOTS} from './strip.js?v=1';
 import {makeTruckStop} from './truckstop.js?v=2';
+import {makeWhalers} from './whalers.js?v=1';
 import {makeFishHarbour,HARBOUR_REPLACED} from './fishharbour.js?v=2';
 import {makeJShed} from './jshed.js?v=1';
 import {makeNorthFreo} from './northfreo.js?v=1';
 import {makeMonument} from './monument.js?v=1';
-import {makeGunDeck,MAST} from './cannon.js?v=2';
+import {makeGunDeck,MAST} from './cannon.js?v=3';
 export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],...HARBOUR_REPLACED];
-export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){
+export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks,of}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
   const root=(x,z,a=0,y=GY)=>new B({},new THREE.Matrix4().makeRotationY(-a).setPosition(x,y,z));
@@ -49,16 +50,11 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
    for(let i=0;i<6;i++)e.bx(-2.1-i*.16,2.1+i*.16,-.9,-.15*i,0,.9+i*.55,'#d6cba9');
    for(const s of[-1,1]){const q=e.sub(s*2.35,0,.1,-Math.PI/2+s*.2);q.ext([[0,-.9],[4.3,-.9],[4.3,-.1],[.4,1.1],[0,1.1]],-.25,.5,Ld,'lime');}
    light(e,0,3,1.2,6);
-   // Whalers Tunnel portal at the foot of the bluff, on the line of High Street, with a stair either side
-   {const p=root(-443+Math.cos(30*D2)*32,528+Math.sin(30*D2)*32,30*D2-Math.PI/2),T=blTop;
-    const s=new THREE.Shape();[[-3.6,0],[-3.6,4.7],[-2.2,5.6],[2.2,5.6],[3.6,4.7],[3.6,0],[1.75,0]].forEach((q,i)=>i?s.lineTo(q[0],q[1]):s.moveTo(q[0],q[1]));s.lineTo(1.75,1.9);s.absarc(0,1.9,1.75,0,Math.PI,false);s.lineTo(-1.75,0);s.lineTo(-3.6,0);
-    p.ext(s,-1.4,2.4,L,'lime').bx(-1.75,1.75,0,3.6,-1.3,-1.1,'#1d1a17').beam([-3.7,4.8,-.2],[-2.2,5.75,-.2],2.6,Lt,.2).beam([3.7,4.8,-.2],[2.2,5.75,-.2],2.6,Lt,.2).bx(-2.3,2.3,5.65,5.85,-1.5,1.1,Lt);
-    for(let i=-4;i<=4;i++)p.bx(i*.36-.03,i*.36+.03,0,1.9+Math.sqrt(Math.max(0,3.06-(i*.36)**2)),-.35,-.3,'#2a2b2c');
-    for(const q of[-1,1]){p.ext(q>0?[[3.6,0],[9.6,0],[9.6,.7],[3.6,4.7]]:[[-3.6,0],[-3.6,4.7],[-9.6,.7],[-9.6,0]],-1,.55,L,'lime').beam([q*3.6,4.75,-.72],[q*9.7,.75,-.72],.75,Lt,.18);for(let i=0;i<9;i++)p.bx(Math.min(q*(3.6+i*.62),q*(4.22+i*.62)),Math.max(q*(3.6+i*.62),q*(4.22+i*.62)),0,4.1-i*.44,-2.6,-1,'#cbbd98');p.bx(q*9.9-.45,q*9.9+.45,0,1.5,-1.3,-.3,L,'lime').bx(q*9.9-.55,q*9.9+.55,1.5,1.7,-1.4,-.2,Lt);}
-    light(p,0,2.6,.6,5);put(p,'Whalers Tunnel');}
+   // the tunnel underneath, its two entrances and the cliffs
+   makeWhalers({THREE,K,GY,root,put,light,blTop,small,of});
    // signal station mast with its yard and gaff, and the line the time ball runs on. The ball itself, the gun and its smoke are in cannon.js
    {const m=root(MAST.x,MAST.z,0,GY+blTop),w='#f3f4f2';m.cyl(0,0,0,.24,17,w,.1,10).beam([-4.6,10.8,0],[4.6,10.8,0],.15,w).beam([0,12.5,0],[-2.8,15.2,0],.09,w).rod([-2.1,.1,0],[-2.1,10.8,0],.03,'#333').cyl(0,10.3,0,.5,.12,'#26292b');
-    for(const[x,z]of[[-6,-3.4],[-6,3.4],[4.4,-3.6],[4.4,3.8]])m.rod([x,.3,z],[0,12.4,0],.022,'#c9cdd0',4);for(const s of[-4.5,4.5])m.rod([s,10.8,0],[0,13.8,0],.02,'#c9cdd0',4);put(m,'Signal mast');}
+    for(const[x,z]of[[-4.8,-3.4],[-4.8,3.4],[4.4,-3.6],[4.4,3.8]])m.rod([x,.3,z],[0,12.4,0],.022,'#c9cdd0',4);for(const s of[-4.5,4.5])m.rod([s,10.8,0],[0,13.8,0],.02,'#c9cdd0',4);put(m,'Signal mast');}
    makeGunDeck({THREE,root,put,GY,blTop});
    put(b,'Round House');}
 

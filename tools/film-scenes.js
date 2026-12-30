@@ -3,6 +3,8 @@
    In the page: until(test) runs the port on until something turns up. follow(at, metres to fill the picture, [yaw from, to], [pitch from, to], secs, skip, behind) holds a camera on a moving thing; with behind, yaw is measured from straight behind it. */
 const SAT='2026-12-26T12:00:00+08:00';
 module.exports={
+  tunnelwalk:{slug:'whalers-tunnel',file:'walking-through',hour:10.5,day:SAT,pre:60,secs:10,settle:170,still:.22,setup:()=>{window.STROLL=.0001;DIRECTOR.hold('tunnel');},each:(u,i)=>{if(!i)window.STROLL=4.7;}}, // nearly five times walking pace, from the moment the flight in is over
+  tunnelbeach:{slug:'whalers-tunnel',file:'beach-entrance',hour:15,day:SAT,pre:90,secs:8,setup:()=>{show(follow(()=>({x:-464.5,y:529.3,h:2.6,a:0}),22,[-168,-112],[13,10],8,14));}},
   northstrip:{slug:'north-fremantle',file:'along-queen-victoria-street',hour:9.2,pre:20,secs:10,still:.45,crf:26,setup:()=>{let i=0;const N=300;show(follow(()=>{const u=Math.min(1,i++/N),k=u*u*(3-2*u);return{x:2014+40*k,y:-54-36*k,h:3,a:0};},25,[-12,-4],[13,13],10));}},
   swanhotel:{slug:'north-fremantle',file:'swan-hotel-lap',hour:9.2,pre:20,secs:9,still:.5,setup:()=>{show(follow(()=>({x:1868,y:143,h:4.4,a:0}),25,[48,-38],[13,13],9));}},
   // the same slow turn at each level of detail; the blog film is the three joined end to end
