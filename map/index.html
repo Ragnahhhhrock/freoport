@@ -239,7 +239,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 d.querySelectorAll('#dockT button').forEach(function(b){var u=b.dataset.u,f=function(){document.getElementById(u).hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})});
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/wind-swell-and-tide-become-switchable-instruments/"><img src="/blog/img/thumbs/instrument-units.jpg?v=d9b8627270" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Wind, swell and tide become switchable instruments</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/the-mal-gordon-made-badge-now-matches-the-control-room/"><img src="/blog/img/thumbs/badges-swap.jpg?v=e9fc55d589" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>The Mal Gordon Made badge now matches the control room</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card" id="main">
   <button id="menuClose" aria-label="Close menu">&#10005;</button>
