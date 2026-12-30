@@ -1038,3 +1038,11 @@ Other sources:
 - Proclamation Tree, Moreton Bay fig: inHerit, corner of Adelaide and Parry Streets
 - Register of Significant Trees, City of Fremantle Local Planning Policy 2.23, March 2025
 - Look of each kind and kinds by street: Google Street View, 2018 to 2026, viewed only, not stored
+
+## South Metropolitan TAFE, Fremantle campus (3d/tafe.js)
+
+- Plans: OpenStreetMap footprints, checked against Google Maps aerial and 3D views, 30 Dec 2026
+- Fronts, colours, doors and windows: Google Street View, Fleet Street (Nov 2024) and Slip Street (Apr 2024), viewed only, not stored
+- Maritime Centre: Architecture Australia, Nov 2006, https://architectureau.com/articles/colorbond-steel-award/ (photograph viewed only)
+- Opening: WA Government media statement, 16 Nov 2005
+- Estimated: all heights, walls hidden from the street, rooftop aerials, number and colour of parked cars
