@@ -1375,3 +1375,12 @@ Viewed only; nothing is stored in the repo or shown on the site.
 - [Artillery Drill Hall, inHerit](https://inherit.dplh.wa.gov.au/Public/Inventory/Details/b3d512dd-57c7-4045-8810-49cda7289c32)
 - [Fremantle Courthouse (fmr) and Police Station Complex, Register of Heritage Places 00878](https://inherit.dplh.wa.gov.au/Admin/api/file/e49b037a-87ef-90b2-1366-63eb0d91ebcb)
 - [Dalkeith Opera House (fmr), inHerit](https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/22c8731c-c442-44d2-a6bc-1f988669142d)
+
+## Fremantle Hospital, its car park and Fremantle Prison (30 Dec 2026)
+Viewed only; nothing is stored in the repo or shown on the site.
+- Google aerial and 3D pictures of both sites, viewed 30 Dec 2026
+- Google Street View: South Terrace and Alma Street November 2024 (hospital); Hampton Road April 2026, Fothergill Street June 2024 and Attfield Street April 2024 (car park, prison wall); Fairbairn Street June 2024 (gatehouse)
+- [Ron Doig Block, inHerit](https://inherit.dplh.wa.gov.au/Public/Inventory/PrintSingleRecord/b789a5d4-75e5-4044-bf78-5608b64a446e)
+- [The Knowle, City of Fremantle History Centre](https://history.fremantle.wa.gov.au/nodes/view/52143)
+- [Fremantle Prison, WA Government](https://www.wa.gov.au/government/document-collections/fremantle-prison)
+- [Architecture of Fremantle Prison, Wikipedia](https://en.wikipedia.org/wiki/Architecture_of_Fremantle_Prison)

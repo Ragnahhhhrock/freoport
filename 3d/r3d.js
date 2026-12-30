@@ -6,7 +6,7 @@ import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=5';
 import {makeKit} from './kit.js?v=12';
 import {makeSlim} from './slim.js?v=1';
-import {makeStructures,setLandmarks} from './structures.js?v=54';
+import {makeStructures,setLandmarks} from './structures.js?v=55';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=10';
@@ -20,7 +20,7 @@ import {makeTwoWheel} from './twowheel.js?v=6';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=3';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=2';
-import {makeDirector} from './director.js?v=68';
+import {makeDirector} from './director.js?v=69';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=18';
@@ -37,7 +37,7 @@ import {makeFences} from './fences.js?v=3';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
 import {makeCannon} from './cannon.js?v=3';
-import {makeHunt} from './hunt.js?v=4';
+import {makeHunt} from './hunt.js?v=5';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // moves the loading bar (tools/3d/loader.js) and lets the browser paint it
@@ -141,8 +141,8 @@ async function boot(){
    const far=new Kit().box(0,.32,0,4.9,.56,1.86,'#ffffff').box(-.25,.88,0,2.7,.4,1.6,'#27313a').box(-.3,1.28,0,1.9,.1,1.5,'#ffffff').box(0,.02,0,3.9,.34,1.7,'#1b1d20').geo();
    // paving and paint are drawn with a depth offset that grows with distance and would cover a car from far away, so the plain ones have a little more
    const farM=K.portLit(M('#ffffff',{vertexColors:true,roughness:.5,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-28})),by=new Map();
-   (low?L.filter((c,i)=>i%3===0):L).concat(K.parked.map(c=>({y:GY+.12,...c}))).forEach(c=>{const k=Math.floor(c.x/160)+','+Math.floor(c.z/160);by.has(k)?by.get(k).push(c):by.set(k,[c]);});
-   by.forEach(q=>{const kinds={};q.forEach(c=>{const s=bayScale(c.k);(kinds[c.k]=kinds[c.k]||[]).push({...c,sx:s,sy:s,sz:s});});const full=Object.keys(kinds).map(k=>inst(G[k],K.paint,kinds[k])),plain=inst(far,farM,q);full.forEach(m=>m.visible=false);scene.add(...full,plain);parkedCars.push({full,plain,x:q.reduce((a,c)=>a+c.x,0)/q.length,z:q.reduce((a,c)=>a+c.z,0)/q.length});});}
+   (low?L.filter((c,i)=>i%3===0):L).concat(K.parked.map(c=>({y:GY+.12,...c}))).forEach(c=>{const k=Math.floor(c.x/160)+','+Math.floor(c.z/160)+(c.fix?'f':'');by.has(k)?by.get(k).push(c):by.set(k,[c]);});
+   by.forEach(q=>{const kinds={};q.forEach(c=>{const s=bayScale(c.k);(kinds[c.k]=kinds[c.k]||[]).push({...c,sx:s,sy:s,sz:s});});const full=Object.keys(kinds).map(k=>inst(G[k],K.paint,kinds[k])),plain=inst(far,farM,q);full.forEach(m=>m.visible=false);if(q[0].fix)for(const m of[...full,plain])m.userData.fixed=true; /* on a roof: already at its true height */scene.add(...full,plain);parkedCars.push({full,plain,x:q.reduce((a,c)=>a+c.x,0)/q.length,z:q.reduce((a,c)=>a+c.z,0)/q.length});});}
   const loose=K.boxes(420);loose.castShadow=true;for(let i=0;i<420;i++)loose.setMatrixAt(i,Z0);scene.add(loose);let ln=0;
   const putUnit=(x,y,z,a,b)=>{if(b.b2)for(const e of[-3.07,3.07])putBox(x+Math.cos(a)*e,y,z+Math.sin(a)*e,a,e<0?b:b.b2,6.06);else putBox(x,y,z,a,b);}; // one 40 ft box, or two 20 ft ones side by side on the spreader
   const putBox=(x,y,z,a,c,L=12.19,rz=0)=>{if(ln>=420)return;O.position.set(x,y,z);O.rotation.set(0,-a,rz,'YZX');O.scale.set(L,2.59,2.44);O.updateMatrix();loose.setMatrixAt(ln,O.matrix);if(c&&c.c)K.boxStyle(loose,ln,c.L,c.c,c.w);else K.boxStyle(loose,ln,null,c||'#9a4a32');ln++;};
@@ -348,7 +348,7 @@ async function boot(){
       // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail
       if(frameNo>40&&!document.hidden){tacc+=dt;slow+=dt>.036?1:-.5;slow=Math.max(0,slow);if(slow>70){slow=0;if(ratio>.8){ratio=Math.max(.75,ratio*.8);size();R.render(scene,camera);}else if(!low&&sun.shadow.mapSize.x>1024){sun.shadow.mapSize.setScalar(sun.shadow.mapSize.x/2);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;}}}}};
   // landmark labels and menu entries
-  one('labels').v.push(['OLD SYNAGOGUE',17,1193,15],['J SHED STUDIOS',-466,471,9],['SOUTH METROPOLITAN TAFE',-520,408,14],['SWAN HOTEL',1864,142,16],['RAILWAY HOTEL',1782,-104,12],['MOJOS',2042,-82,11],['THE LEFT BANK',2208,789,14],['TRADEWINDS HOTEL',1938,888,16],['OLD COURTHOUSE',194,1062,12],['FREO.SOCIAL',272,1133,13],['METROPOLIS',0,1031,14],['NORTH FREMANTLE TOWN HALL',2106,-97,15],['ELDERS WOOL STORES',470,612,22],['HEIRLOOM (DALGETY WOOL STORES)',862,592,26],['THE MANTLE',962,540,13]);
+  one('labels').v.push(['OLD SYNAGOGUE',17,1193,15],['J SHED STUDIOS',-466,471,9],['SOUTH METROPOLITAN TAFE',-520,408,14],['SWAN HOTEL',1864,142,16],['RAILWAY HOTEL',1782,-104,12],['MOJOS',2042,-82,11],['THE LEFT BANK',2208,789,14],['TRADEWINDS HOTEL',1938,888,16],['OLD COURTHOUSE',194,1062,12],['FREO.SOCIAL',272,1133,13],['METROPOLIS',0,1031,14],['NORTH FREMANTLE TOWN HALL',2106,-97,15],['ELDERS WOOL STORES',470,612,22],['HEIRLOOM (DALGETY WOOL STORES)',862,592,26],['THE MANTLE',962,540,13],['FREMANTLE HOSPITAL',-20,1420,42],['HOSPITAL CAR PARK',307,1500,14]);
   LMK3D.labels.push(...one('labels').v);{const list=document.getElementById('lmlist'),last=list&&list.lastChild;if(last)one('labels').v.forEach(l=>{const d=document.createElement('div');d.className='mv';const b=document.createElement('b');b.textContent=l[0].toLowerCase().replace(/(^|[\s(+&-])([a-z])/g,(m,a,c)=>a+c.toUpperCase()).replace(' Tafe',' TAFE');d.appendChild(b);d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(l[1],l[2],2.6);};list.insertBefore(d,last);});}
   updView();
   await say(94,'Opening the harbour');if(!frameNo)R3D.frame(performance.now()/1000,0);LOAD.done(); // the bar stays up until the first picture is drawn

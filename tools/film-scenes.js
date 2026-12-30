@@ -102,4 +102,8 @@ module.exports={
   'v-courthouse':{settle:200,slug:'town-venues',file:'past-the-courthouse',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('courthouse');}},
   freosocial:{slug:'town-venues',file:'past-freo-social',hour:15.5,day:SAT,pre:20,secs:9,still:.4,setup:()=>{show(follow(()=>({x:268,y:1137,h:3.5}),40,[-98,-52],[24,18],9));}},
   lettingin:{slug:'letting-in',file:'moving-over',hour:16.5,pre:60,secs:9,still:.5,setup:()=>{const v=until(()=>RTV.find(v=>v.t==='car'&&v.v>4&&v.x>700&&v.x<2400&&v.y>-300&&v.y<1900&&(z=>z&&z.why==='R'&&z.b===1&&z.c0>v.s+4&&z.c0<v.s+28)(v.ls.find(z=>!z.step&&z.c0>v.s))));show(follow(()=>{const r=R3D_ROADPOS(v);return{x:r.x,y:r.y,h:r.z+1,a:v.ang};},19,[172,186],[31,28],9,0,true));return[v.x,v.y];}},
+  // Fremantle Hospital, the car park next door and Fremantle Prison (hospital-and-prison)
+  hospital:{slug:'hospital-and-prison',file:'round-the-hospital',hour:15.5,day:SAT,pre:20,secs:9,setup:()=>{show(follow(()=>({x:-20,y:1422,h:14}),82,[222,168],[14,20],9));}},
+  hospitalpark:{slug:'hospital-and-prison',file:'over-the-car-park',hour:14,day:SAT,pre:20,secs:8,setup:()=>{show(follow(()=>({x:306,y:1500,h:7}),82,[-16,34],[24,28],8));}},
+  prison:{slug:'hospital-and-prison',file:'into-the-prison',hour:15.5,day:SAT,pre:20,secs:9,setup:()=>{show(follow(()=>({x:380,y:1318,h:9}),84,[200,160],[19,30],9));}},
 };

@@ -17,10 +17,12 @@ import {makeNotreDame,CAMPUS_REPLACED} from './notredame.js?v=1';
 import {makeNorfolk,NORFOLK_REPLACED} from './norfolk.js?v=1';
 import {makeWoolStores,WOOL_REPLACED} from './woolstores.js?v=1';
 import {makeFreoVenues,VENUES_REPLACED} from './freovenues.js?v=3';
+import {makePrison,PRISON_REPLACED} from './prison.js?v=1';
+import {makeHospital,HOSPITAL_REPLACED} from './hospital.js?v=1';
 import {makeMonument} from './monument.js?v=2';
 import {makeStatues} from './statues.js?v=1';
 import {makeGunDeck,MAST} from './cannon.js?v=3';
-export const REPLACED=[...STRIP_PLOTS,...NORFOLK_REPLACED,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],[2210,793],[1945,905],...HARBOUR_REPLACED,...CAMPUS_REPLACED,...TAFE_REPLACED,...WOOL_REPLACED,...VENUES_REPLACED];
+export const REPLACED=[...STRIP_PLOTS,...NORFOLK_REPLACED,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],[2210,793],[1945,905],...HARBOUR_REPLACED,...CAMPUS_REPLACED,...TAFE_REPLACED,...WOOL_REPLACED,...VENUES_REPLACED,...PRISON_REPLACED,...HOSPITAL_REPLACED];
 export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks,of}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
@@ -202,37 +204,10 @@ export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTo
     const n=root(19.6,1094,-.098);n.s=b.s;n.hip(-12.5,12.5,-11,14,H,3.8,'#d7dddd',{ov:-.2,k:.8});}
    put(b,'Fremantle Markets');}
 
-  /* ---------- Fremantle Prison, 1850s ---------- */
-  {const L='#d8ccac',L2='#ece2c6',IR='#a7b0b2',IRD='#3b2621',b=root(0,0),Q0=[349,1387],Q1=[453,1285],cb=[415,1350],H=12.6;
-   const w=W(b,Q0,Q1,cb),LL=w.L,D=16.6;
-   // four tiers of cells, 145 m long
-   w.bx(0,LL,0,H,-D,0,L,'lime').bx(-.12,LL+.12,0,.5,-D-.12,.12,L2).hip(0,LL,-D,0,H,4.3,IR,{ov:.45,fascia:IRD}).bx(6,LL-6,H+3.9,H+4.7,-D/2-1.6,-D/2+1.6,'#aeb6b8').gable(6,LL-6,-D/2-1.6,-D/2+1.6,H+4.7,.8,'#b9c0c2',{ov:.25,wall:'#aeb6b8'});
-   const cx=LL/2;for(let r=0;r<4;r++)for(let i=0;i<40;i++){const x=2.2+i*(LL-4.4)/39,y=1.7+r*2.95;for(const[f,z]of[[1,0],[-1,-D]]){if(f>0&&Math.abs(x-cx)<7.6)continue;w.bx(x-.55,x+.55,y,y+.62,z-.04,z+.04*f+(f<0?-.0:0),'#2a2a2b').bx(x-.68,x+.68,y-.16,y,Math.min(z,z+.1*f),Math.max(z,z+.1*f),L2).bx(x-.65,x+.65,y+.62,y+.78,Math.min(z,z+.05*f),Math.max(z,z+.05*f),L2);if(f>0)for(const e of[-.28,0,.28])w.bx(x+e-.025,x+e+.025,y,y+.62,.03,.07,'#8b5b4a');}}
-   for(let x=12;x<LL;x+=20)if(Math.abs(x-cx)>9)w.rod([x,0,.12],[x,H,.12],.08,'#5c3128',6);
-   // the projecting chapel wing with its pediment
-   {const c=w.sub(cx,0,0),h=7,P=16.8;c.bx(-h,h,0,H,0,P,L,'lime').bx(-h-.12,h+.12,0,.5,0,P+.12,L2).bx(-h-.1,h+.1,4.75,5,0,P+.1,L2).sub(0,0,P/2,Math.PI/2).gable(-P/2,P/2+7,-h,h,H,4.1,IR,{ov:.35,end:.35,fascia:IRD});
-    c.ext([[-h,H],[h,H],[0,H+4.05]],P-.35,.4,L,'lime').beam([-h-.5,H,P+.1],[0,H+4.35,P+.1],.7,L2,.3).beam([h+.5,H,P+.1],[0,H+4.35,P+.1],.7,L2,.3).bx(-h-.5,h+.5,H-.25,H+.1,P-.2,P+.5,L2);
-    const f=c.sub(0,0,P),gz={s:L2,sw:.18,f:'#4b3430',bars:[2,5]};for(const x of[-4.2,0,4.2])f.open(x,6.3,1.35,3.5,'round',gz);for(const x of[-4.2,4.2])f.open(x,1.5,1.35,2,'seg',{...gz,bars:[2,3]});f.open(0,.05,1.5,3.1,'seg',{s:L2,sw:.18,g:'#6a211c',sill:0});for(const s of[-1,1])for(let k=0;k<20;k++)f.bx(s*h-.45+(k%2?.12*s:0),s*h+.45+(k%2?.12*s:0),k*.63,k*.63+.6,-.3,.06,L2);
-    for(const s of[-1,1]){const g=c.sub(s*h,0,s>0?P:0,s*Math.PI/2);for(let i=0;i<4;i++){const x=(s>0?0:0)+2.2+i*4.1;g.open(x,6.3,1.35,3.5,'round',gz).open(x,1.4,1.35,2,'seg',{...gz,bars:[2,3]});}for(const x of[4.2,12.6])g.rod([x,0,.14],[x,H,.14],.09,'#5c3128',6);}
-    for(const z of[4.5,11.5])for(const s of[-1,1]){c.bx(s*3.4-.75,s*3.4+.75,H+1.4,H+2.7,z-.4,z+.4,L2);for(const e of[-.35,.35])c.cyl(s*3.4+e,H+2.7,z,.2,1.3,'#7b3f2c',.16,8);}c.bx(-1.1,1.1,H+3.6,H+5.4,-3,-.8,'#c9cfd0').sub(0,H+5.4,-1.9).pyr(0,0,0,3.2,1.1,IR,'corr');}
-   // rear association wings
-   const cells=(p,h,o={})=>{b.prism(p,0,h,o.c||L,o.m||'lime').prism(p,h-.3,h,L2,'plain',.12).prism(offset(p,-.4),h-.05,h+.02,'#a3a9a9');p.forEach((q,i)=>{const e=edge(b,p,i);if(e.L<5)return;for(let y=1.5;y<h-1.4;y+=2.9)for(let x=2;x<e.L-1.4;x+=o.g||3.4)e.bx(x-.5,x+.5,y,y+.75,-.03,.05,'#2a2a2b').bx(x-.62,x+.62,y-.15,y,0,.1,L2);});};
-   const rect=(o,h,r,c)=>{const g=b.sub(o[0],0,o[1],-o[2]);g.hip(-o[3]/2,o[3]/2,-o[4]/2,o[4]/2,h,r,c||IR,{ov:.35,fascia:IRD});};
-   const ang=-44.4*D2;
-   cells([[453,1285],[455,1307],[478,1330],[488,1320]],7);rect([471.5,1311.5,45*D2,37,13.6],7,2.6);cells([[365,1404],[360,1408],[384,1433],[396,1422],[367,1393]],7);rect([378,1413,45*D2,34,15.5],7,2.6);
-   // New Division, women's prison, workshops and hospital
-   cells([[501,1257],[476,1283],[497,1304],[487,1314],[458,1284],[493,1249]],9.6);rect([478,1267,ang,46,12],9.6,2.6);rect([478.5,1299.5,45*D2,38,13],9.6,2.6);
-   cells([[426,1247],[441,1231],[435,1225],[446,1212],[460,1226],[434.7,1253.2]],6.2,{g:3});rect([444,1232,ang,38,12.5],6.2,3);
-   cells([[374,1272],[409,1237],[422,1249],[386,1284]],6.4,{c:'#a45a45',m:'brick'});rect([398,1260.5,ang,49,17],6.4,3,'#9aa4a7');cells([[432,1433],[420,1445],[424,1448],[371,1501],[356,1486],[389,1454],[394,1452],[422,1424]],5.4,{g:4});rect([394,1462.5,ang,84,13],5.4,2.6);
-   cells([[552,1311],[543,1320],[539,1315],[526,1328],[530,1332],[521,1341],[503,1322],[513,1312],[518,1318],[529,1308],[524,1303],[534,1292]],7.6);rect([528,1317,ang,24,11],7.6,2.4);rect([537.5,1306.5,45*D2,26,12],7.6,2.6);rect([516.5,1326.5,45*D2,26,12.5],7.6,2.6);
-   cells([[346,1276],[355,1267],[359,1271],[357,1273],[361,1277],[354,1283]],4.4);cells([[343,1289],[337,1283],[334,1283],[332,1285],[334,1289],[326,1297],[339,1309],[347,1300],[340,1293]],4.4);
-   // gatehouse: twin limestone towers with the Dutch-gabled clock between them, over the entry
-   {const u=[.7,.714],g=b.sub(345.6,0,1281.8,-Math.atan2(-.7,.714)),fr=g,Dg=6.4;for(const s of[-1,1]){fr.bx(s*5.6-3.1,s*5.6+3.1,0,8.6,-Dg/2,Dg/2,L,'lime').bx(s*5.6-3.2,s*5.6+3.2,4.6,4.85,-Dg/2-.1,Dg/2+.1,L2);fr.sub(s*5.6,8.6,0).pyr(0,0,0,6.5,1.7,IR,'corr');for(const x of[2.35,8.85])fr.bx(s*x-.18,s*x+.18,8.4,10.2,-Dg/2,Dg/2,L,'lime');fr.bx(s*8.6-.5,s*8.6+.5,8.6,11.6,-2.4,-1.4,'#a9694f','brick');for(const e of[-.3,.3])fr.cyl(s*8.6,11.6,-1.9+e,.18,1,'#5b4438',.15,8);
-       for(const r of[0,Math.PI]){const q=fr.sub(0,0,0,r).sub(s*5.6,0,Dg/2);q.open(0,5.5,1.15,1.7,'rect',{s:L2,bars:[2,3],f:'#f1efe6'}).open(0,1.2,.8,1.4,'rect',{s:L2,bars:[2,1],f:'#444'});}}
-     const G=new THREE.Shape();G.moveTo(-2.5,3.9);G.lineTo(2.5,3.9);G.lineTo(2.5,8.4);G.quadraticCurveTo(1.6,8.6,1.35,9.8);G.absarc(0,9.8,1.35,0,Math.PI,false);G.quadraticCurveTo(-1.6,8.6,-2.5,8.4);G.lineTo(-2.5,3.9);fr.ext(G,-1.6,3.2,'#e4dfd0');
-     for(const r of[0,Math.PI]){const q=fr.sub(0,0,0,r).sub(0,0,1.6);q.put(new THREE.TorusGeometry(.92,.16,8,26).translate(0,9.7,0),L2).put(new THREE.CylinderGeometry(.85,.85,.08,26).rotateX(Math.PI/2).translate(0,9.7,.03),'#1f2427').put(new THREE.RingGeometry(.58,.78,26).translate(0,9.7,.09),'#e8e8e0').beam([0,9.7,.1],[-.1,10.3,.1],.06,'#f4f4ec').beam([0,9.7,.1],[-.4,9.6,.1],.07,'#f4f4ec').open(0,5.7,.95,1.2,'rect',{s:'#fff',sw:.1,bars:[1,2]});const A=new THREE.Shape();A.moveTo(-2.5,3.9);A.lineTo(-2.5,2.9);A.quadraticCurveTo(0,4.6,2.5,2.9);A.lineTo(2.5,3.9);q.ext(A,-.6,.6,'#a4553f','brick');for(let i=-6;i<=6;i++)q.bx(i*.38-.03,i*.38+.03,0,3.6-Math.abs(i)*.09,-.35,-.29,'#24272a');q.bx(-2.5,2.5,1.4,1.5,-.36,-.28,'#24272a');}
-     light(fr,0,3,2.6,6);light(fr,0,9.7,2.2,4);}
-   put(b,'Fremantle Prison');}
+  /* ---------- Fremantle Prison, inside its walls and along The Terrace ---------- */
+  makePrison({small,THREE,K,root,put,light,text});
+  /* ---------- Fremantle Hospital and the car park next door ---------- */
+  makeHospital({small,low,THREE,K,GY,root,put,at,light,text});
 
   /* ---------- St John the Evangelist, 1882: steep nave with a rose window over an arcade of lancets, gabled porch, transepts and a stone fleche; no tower ---------- */
   {const b=root(183.2,851.5,0),S='#d5c9ac',C='#eae0c6',RF='#6c7279',g=b.sub(0,0,0,8.5*D2);// local -z is the west front on the square
@@ -442,15 +417,11 @@ export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTo
    {const t=b.sub(-312,0,324);t.cyl(0,2.4,0,1.9,1.6,'#e0b071',1.9,24).cyl(0,4,0,1.9,1.5,'#2f6fa8',1.9,24).cyl(0,5.5,0,1.9,.7,'#e9eef0',1.9,24).cyl(0,6.2,0,1.9,.9,'#2a5f94',1.9,24).cyl(0,7.1,0,1.9,.8,'#f2b23e',1.9,24).cyl(0,7.9,0,1.9,.9,'#e0703a',1.9,24).cyl(0,8.8,0,1.95,.8,'#c7cdcf',.5,24).cyl(0,1,0,.4,1.4,'#c3a06a',1.85,20);for(const s of[-1,1])for(const u of[-1,1])t.bx(s*1.4-.09,s*1.4+.09,0,2.6,u*1.4-.09,u*1.4+.09,'#a4adb1');for(let i=0;i<1;i++)t.cyl(-3.4,.8,0,1,5.2,'#c3cacd',1,18,'metal').cyl(-3.4,6,0,1,.5,'#d3d9db',.3,18,'metal');}
    put(b,'A Shed');}
 
-  /* ---------- prison perimeter wall: surveyed line (OSM), broken where a road or a building already stands ---------- */
+  /* ---------- Arts Centre walls: surveyed line (OSM), broken where a road or a building already stands. The prison's are in prison.js ---------- */
   {const b=root(0,0),run=(pts,h,t,c='#d5c8a6')=>{const S=[];for(let i=0;i<pts.length-1;i++){const[a,z]=[pts[i],pts[i+1]],l=Math.hypot(z[0]-a[0],z[1]-a[1]),n=Math.max(1,Math.round(l/1.5));let s=null;const ok=q=>!nearRoad(q[0],q[1],t/2+.45)&&!onWater(q[0],q[1]);for(let k=0;k<=n;k++){const at0=[a[0]+(z[0]-a[0])*k/n,a[1]+(z[1]-a[1])*k/n],g=ok(at0);if(g&&!s)s=at0;if(s&&(!g||k===n)){const e=g?at0:[a[0]+(z[0]-a[0])*(k-1)/n,a[1]+(z[1]-a[1])*(k-1)/n];if(Math.hypot(e[0]-s[0],e[1]-s[1])>1)S.push([s,e]);s=null;}}}
      for(const[p,q]of S){const w=b.wall(p,q);w.bx(-t/2,w.L+t/2,0,h,-t/2,t/2,c,'lime').bx(-t/2-.08,w.L+t/2+.08,h,h+.22,-t/2-.1,t/2+.1,'#e6dcc0');}};
-   run([[321,1319],[253.1,1384.1],[252.3,1384.6],[264.4,1396.5],[282,1414.6],[299.2,1432],[338.9,1474.6],[343.9,1479.6],[368.8,1503.9],[561.8,1313],[493,1243.9],[443.2,1193.9],[427.8,1209.4],[414.8,1222.4],[407.2,1230.1],[382.5,1254.9]],4.8,.9);
-   for(const p of[[[487.7,1320.1],[494,1328.2],[485.3,1336.5],[454.2,1366.5],[426.8,1392.8],[395.8,1422.1]],[[426.8,1392.8],[398.1,1363]],[[404.9,1413.8],[376,1384.6]],[[411.5,1407.4],[382.7,1378]],[[491.3,1242.2],[455.5,1278.3],[407.2,1230.1]],[[424.8,1336.8],[454.2,1366.5]],[[443.5,1318.5],[472.9,1348.4]],[[414.8,1222.4],[407.9,1215.6],[398.3,1225.8]]])run(p,4.2,.6);
-   // guard towers at the two far corners
-   for(const[x,z]of[[561.8,1313],[368.8,1503.9]])if(!nearRoad(x,z,2.6))b.bx(x-1.5,x+1.5,0,6.6,z-1.5,z+1.5,'#d5c8a6','lime').bx(x-1.7,x+1.7,6.6,8.8,z-1.7,z+1.7,'#e9ebe6').bx(x-1.72,x+1.72,7.4,8.5,z-1.72,z+1.72,'#3a4750','glass').sub(x,8.8,z).pyr(0,0,0,4.4,1.1,'#a7b0b2','corr');
    const o=[[1043.9,799.8],[982,903.1]];run(o,1.5,.5);run([[1043.9,799.8],[1105.7,836.2],[1130.5,850.8],[1152.3,863.7],[1185.9,883.5]],1.8,.5);
-   put(b,'Prison and Arts Centre walls');}
+   put(b,'Arts Centre walls');}
 makeStrip({small,THREE,K,GY,root,put,at,light,text,scene,verandah,parapet,ped});
 makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offset});
 makeFishHarbour({small,THREE,K,GY,root,put,at,light,text,flag,offset,W,anim});

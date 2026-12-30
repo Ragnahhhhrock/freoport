@@ -152,7 +152,7 @@ body.hunting :is(#dock,#menuBtn,#main,#scrim,#tod,#topnav,#radio,#blogBtn,#about
 export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
   const F=figures({THREE,K,GY,scene}),by=id=>TARGETS.find(t=>t.id===id),D=Math.PI/180,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
   // two places are read off the models themselves, so they follow if those move
-  Object.assign(by('giraffes'),{x:-493.5,y:471.5});Object.assign(by('gatehouse'),{x:345.6,y:1281.8});
+  Object.assign(by('giraffes'),{x:-493.5,y:471.5});Object.assign(by('gatehouse'),{x:341,y:1281.5});
   document.head.appendChild(Object.assign(document.createElement('style'),{textContent:CSS}));
   const btn=Object.assign(document.createElement('button'),{id:'huntBtn',type:'button',className:'hBtn',innerHTML:'<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>Freo Hunt'});
   const ui=document.createElement('div');ui.id='hunt';
