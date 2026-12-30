@@ -43,10 +43,29 @@ sub('ang:Math.atan2(b.y-a.y,b.x-a.x)};drag=null;','ang:Math.atan2(b.y-a.y,b.x-a.
 sub('rotate(da);pinch={d,ang};','rotate(da);const my=(a.y+b.y)/2;tilt((pinch.my-my)*.003);pinch={d,ang,my};');
 // labels: reuse the live model's own label code on the overlay canvas
 {const a=t.indexOf('  ships.forEach(s=>labelShip(s));'),b=t.indexOf('  // rain ripples on water');if(a<0||b<a)throw new Error('label block');const code=t.slice(a,b).replace('ships.forEach(s=>labelShip(s));','ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});');sub('let fly=null;\n','window.R3D_LABELS=function(){\n'+code+'};\nlet fly=null;\n');}
-sub('/* Visitor counter: one hit','/* Visitor counter (large block: 3d/visits.js): one hit');sub('</body>','<script src="/3d/visits.js?v=2"></script>\n</body>');
-// the "Mal Gordon Made" badge takes the place of the text credit in the home page footer. Snippet copied as is from assets/logos/mal-gordon-badge.html in the malgordon repo; only its size is set here
-sub('Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>.</div>',fs.readFileSync(root+'/tools/brand/mal-gordon-badge.html','utf8').trim()+'</div>');
-sub('</head>','<style>body.hunting #foot a{display:none!important}#foot{padding-right:220px}#foot a{position:absolute;right:0;bottom:0}#foot a:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px;border-radius:999px}@media (min-width:901px){body:not(.phone) #hint{bottom:62px}}@media (max-width:900px){#foot{padding-right:145px}#foot a{bottom:-6px}#foot a svg{width:133px;height:30px}}</style>\n</head>');
+sub('/* Visitor counter: one hit','/* Visitor counter (large block: 3d/visits.js): one hit');sub('</body>','<script src="/3d/visits.js?v=3"></script>\n</body>');
+// home page only: the "Mal Gordon Made" badge sits at the top where the 30 Products 30 Days badge is on /map/, and that badge moves to the right of the footer. The snippet is
+// assets/logos/mal-gordon-badge-themed.html from the malgordon repo, copied as is; MGM below gives it the Control Room look (DESIGN.md, "Badges")
+{const badge=fs.readFileSync(root+'/tools/brand/mal-gordon-badge.html','utf8').trim().replace('<a class="mal-badge"','<a class="mal-badge" id="malBadge" target="_blank" rel="noopener"');
+sub('Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>.</div>','</div>');
+sub('<a id="p30"',badge+'\n<a id="p30"');
+const MGM=`
+#malBadge{--mgm-bg:var(--fp-panel,#121C25);--mgm-ink:var(--fp-ink-strong,#fff);--mgm-accent:var(--fp-phosphor,#5CF2B0);--mgm-border:1px solid var(--fp-phosphor,#5CF2B0);--mgm-radius:var(--fp-radius,2px);--mgm-photo-radius:var(--fp-radius,2px);--mgm-photo-border:0;--mgm-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));--mgm-height:34px;--mgm-font:600 13px/1 var(--fp-mono,monospace);--mgm-hover-bg:var(--fp-panel-hi,#1B2A36);--mgm-focus:var(--fp-phosphor,#5CF2B0);position:fixed;z-index:40;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);padding-right:14px}
+@media (max-width:1720px){#malBadge{left:104px;transform:none}}
+@media (max-width:780px),(min-width:901px) and (max-width:974px){body:not(.phone) #malBadge{width:34px;padding:3px}body:not(.phone) #malBadge span{display:none}}
+body.phone #malBadge{--mgm-height:44px;left:calc(10px + env(safe-area-inset-left));top:auto;transform:none;bottom:calc(178px + env(safe-area-inset-bottom))}
+@media (max-width:600px){body.phone #malBadge{bottom:calc(244px + env(safe-area-inset-bottom))}}
+body.phone.tidy #malBadge{left:calc(62px + env(safe-area-inset-left));bottom:calc(36px + env(safe-area-inset-bottom));width:44px;padding:3px}
+body.phone.tidy #malBadge span,body.phone.menu-open #malBadge,body.hunting #malBadge{display:none}
+#foot{padding-right:260px}
+body #p30,body.phone.tidy #p30{left:auto;right:calc(12px + env(safe-area-inset-right));top:auto;transform:none;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;box-sizing:border-box;width:auto;height:40px;min-height:0;padding:0 14px 0 5px;border-width:2px;box-shadow:none;justify-content:flex-start}
+body.phone.tidy #p30 span,body.phone #p30 span{display:inline}
+@media (min-width:901px){body:not(.phone) #hint{bottom:58px}}
+@media (max-width:900px){#foot{padding-right:190px}body #p30,body.phone.tidy #p30{height:28px;bottom:calc(3px + env(safe-area-inset-bottom));gap:5px;padding:0 8px 0 3px;font-size:10.5px}#p30 img{width:20px;height:20px}}
+@media (max-width:389px){#foot{padding-right:44px}body #p30,body.phone.tidy #p30{width:28px;padding:0;justify-content:center}body.phone #p30 span,body.phone.tidy #p30 span{display:none}}
+@media (max-width:600px) and (max-height:780px){body.phone:not(.tidy) #malBadge{left:calc(212px + env(safe-area-inset-left));bottom:calc(36px + env(safe-area-inset-bottom));width:44px;padding:3px}body.phone:not(.tidy) #malBadge span{display:none}}
+`;
+sub('</head>','<style>'+MGM.trim()+'</style>\n</head>');}
 t=t.replace('<!DOCTYPE html>','<!DOCTYPE html>\n<!-- Generated by tools/3d/build.js from /map/index.html. Edit that file or 3d/*.js, not this one. -->');
 fs.writeFileSync(root+'/index.html',t);
 console.log('index.html',t.length);
