@@ -104,4 +104,5 @@ module.exports={
   'v-courthouse':{settle:200,slug:'town-venues',file:'past-the-courthouse',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('courthouse');}},
   freosocial:{slug:'town-venues',file:'past-freo-social',hour:15.5,day:SAT,pre:20,secs:9,still:.4,setup:()=>{show(follow(()=>({x:268,y:1137,h:3.5}),40,[-98,-52],[24,18],9));}},
   lettingin:{slug:'letting-in',file:'moving-over',hour:16.5,pre:60,secs:9,still:.5,setup:()=>{const v=until(()=>RTV.find(v=>v.t==='car'&&v.v>4&&v.x>700&&v.x<2400&&v.y>-300&&v.y<1900&&(z=>z&&z.why==='R'&&z.b===1&&z.c0>v.s+4&&z.c0<v.s+28)(v.ls.find(z=>!z.step&&z.c0>v.s))));show(follow(()=>{const r=R3D_ROADPOS(v);return{x:r.x,y:r.y,h:r.z+1,a:v.ang};},19,[172,186],[31,28],9,0,true));return[v.x,v.y];}},
+  bikewheels:{view:{width:960,height:540},slug:'bicycle-wheels',hour:16.5,pre:15,secs:6,setup:()=>{const v=until(()=>CYC.V.find(v=>v.g>.99&&v.v>4&&v.m==='race'));show(follow(()=>({x:v.px,y:v.py,h:LIFT(v.px,v.py)+1,a:v.ang}),3.2,[-90,-78],[9,8],6,0,true));return[v.px,v.py];}},
 };

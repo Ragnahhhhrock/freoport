@@ -16,7 +16,7 @@ import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makePleasure} from './pleasure.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=6';
-import {makeTwoWheel} from './twowheel.js?v=6';
+import {makeTwoWheel} from './twowheel.js?v=7';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=3';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=2';
@@ -119,8 +119,8 @@ async function boot(){
   const steerOf=(o,x,y,a,wb,max=.62)=>{let q=turn.get(o);if(!q){turn.set(o,q={x,y,a,s:0});return 0;}const d=(x-q.x)*Math.cos(a)+(y-q.y)*Math.sin(a),n=Math.abs(d);
     if(Math.hypot(x-q.x,y-q.y)>25){q.s=0;q.x=x;q.y=y;q.a=a;}else if(n>.2){const w=Math.max(-max,Math.min(max,Math.atan(wb*wrap(a-q.a)/d)));q.s+=(w-q.s)*Math.min(1,n/1.4);q.x=x;q.y=y;q.a=a;}return q.s;};
   /* ---------- rolling: how far each vehicle has gone, signed by the way it faces, so its wheels turn with the ground and stop when it stops. `k` tells the parts of one vehicle apart (a tractor and its trailers) ---------- */
-  const gone=new WeakMap(),rollOf=(o,x,y,a,k=0)=>{let m=gone.get(o);if(!m)gone.set(o,m={});const q=m[k];if(!q)return m[k]={x,y,d:0,v:0};const dx=x-q.x,dy=y-q.y;q.x=x;q.y=y;if(dx*dx+dy*dy>625)return q; // moved by the clock, not driven
-    const s=dx*Math.cos(a)+dy*Math.sin(a);q.d+=s;q.v+=(s-q.v)*.35;if(Math.abs(q.d)>2e4)q.d-=Math.sign(q.d)*2e4;return q;};
+  const gone=new WeakMap(),rollOf=(o,x,y,a,k=0,sc=1)=>{let m=gone.get(o);if(!m)gone.set(o,m={});const q=m[k];if(!q)return m[k]={x,y,d:0,v:0};const dx=x-q.x,dy=y-q.y;q.x=x;q.y=y;if(dx*dx+dy*dy>625)return q; // moved by the clock, not driven
+    const s=(dx*Math.cos(a)+dy*Math.sin(a))/sc;/* sc: a size that changes on the way, as cyclists fade in and out */q.d+=s;q.v+=(s-q.v)*.35;if(Math.abs(q.d)>2e4)q.d-=Math.sign(q.d)*2e4;return q;};
   // the same for trains, from their place on the track (s, metres along R); e = -1 for a car drawn facing the other way
   const rollRail=(o,k,s,R,e=1)=>{let m=gone.get(o);if(!m)gone.set(o,m={});const q=m[k];if(!q)return m[k]={s,R,d:0,v:0};const g=q.R===R&&Math.abs(s-q.s)<25?(s-q.s)*e:0;q.s=s;q.R=R;q.d+=g;q.v+=(g-q.v)*.35;if(Math.abs(q.d)>2e4)q.d-=Math.sign(q.d)*2e4;return q;},frK={};
   // bogies follow the rails: heading of the track under a bogie, less the heading of the car
