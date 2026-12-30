@@ -2,14 +2,14 @@
    everything else is scaled off the photos. Each model sits in its own frame, in metres, on its real plot. */
 import {makeBuilder} from './builder.js?v=1';
 /* plain footprints that these models stand in for, by plan centre */
-import {makePortBeach} from './portbeach.js?v=3';
-import {makeNorthMole} from './northmole.js?v=1';
+import {makePortBeach} from './portbeach.js?v=4';
+import {makeNorthMole} from './northmole.js?v=2';
 import {makeStrip,STRIP_PLOTS} from './strip.js?v=1';
 import {makeTruckStop} from './truckstop.js?v=2';
 import {makeWhalers} from './whalers.js?v=1';
 import {makeFishHarbour,HARBOUR_REPLACED} from './fishharbour.js?v=2';
 import {makeJShed} from './jshed.js?v=1';
-import {makeTafe,TAFE_REPLACED} from './tafe.js?v=1';
+import {makeTafe,TAFE_REPLACED} from './tafe.js?v=2';
 import {makeNorthFreo} from './northfreo.js?v=1';
 import {makeEsplanade} from './esplanade.js?v=1';
 import {makeNotreDame,CAMPUS_REPLACED} from './notredame.js?v=1';

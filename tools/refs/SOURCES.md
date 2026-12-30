@@ -1092,3 +1092,186 @@ Looked at for shape and colour only. Not copied into the repository or shown on 
 - [Places I Love: Whalers Tunnel Fremantle](https://fremantleshippingnews.com.au/2022/03/12/places-i-love-whalers-tunnel-fremantle/), Jean Hudson, Fremantle Shipping News, 12 March 2022: 14 photographs of both entrances, the inside and the steel canopy
 - [Whalers Tunnel](https://freotopia.org/buildings/whalerstunnel.html), Freotopia: photographs from 1892 to 1978, and the City of Fremantle information sheet of February 1990 with the 1844 survey dimensions
 - Line of the tunnel, cliffs and paths: OpenStreetMap contributors, ODbL (way 50063847 and those listed in `tools/3d/arthur-head.py`)
+
+## Cars and utes (3d/cars.js)
+
+All photographed in Fremantle, viewed only, not copied. Found on Wikimedia Commons with the search "Photographed in Fremantle". One contributor took nearly all of them, mostly in 2017 and 2018, and favours newer cars, so older cars are under-counted.
+
+Shapes were worked from these, with published sizes for each model:
+
+- [2004-2006 Toyota Camry (MCV36R) Azura V6 sedan (2018-02-21) 01.jpg](https://commons.wikimedia.org/wiki/File:2004-2006_Toyota_Camry_%28MCV36R%29_Azura_V6_sedan_%282018-02-21%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2004-2006 Toyota Camry (MCV36R) Azura V6 sedan (2018-02-21) 02.jpg](https://commons.wikimedia.org/wiki/File:2004-2006_Toyota_Camry_%28MCV36R%29_Azura_V6_sedan_%282018-02-21%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2007-2009 TRD Aurion (GSV40R) 3500SL sedan (2018-08-13) 02.jpg](https://commons.wikimedia.org/wiki/File:2007-2009_TRD_Aurion_%28GSV40R%29_3500SL_sedan_%282018-08-13%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2014 Holden Ute (VF MY14) SV6 utility (2018-10-01) 01.jpg](https://commons.wikimedia.org/wiki/File:2014_Holden_Ute_%28VF_MY14%29_SV6_utility_%282018-10-01%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2014 Holden Ute (VF MY14) SV6 utility (2018-10-01) 02.jpg](https://commons.wikimedia.org/wiki/File:2014_Holden_Ute_%28VF_MY14%29_SV6_utility_%282018-10-01%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015 Holden Ute (VF MY15) Omega utility, Western Australia Police (2017-11-18).jpg](https://commons.wikimedia.org/wiki/File:2015_Holden_Ute_%28VF_MY15%29_Omega_utility,_Western_Australia_Police_%282017-11-18%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015 Toyota HiLux (KUN26R MY14) SR 4-door utility, Western Australia Police (2017-11-18).jpg](https://commons.wikimedia.org/wiki/File:2015_Toyota_HiLux_%28KUN26R_MY14%29_SR_4-door_utility,_Western_Australia_Police_%282017-11-18%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015-2017 Toyota Corolla (ZRE182R) ZR hatchback (2018-09-17) 01.jpg](https://commons.wikimedia.org/wiki/File:2015-2017_Toyota_Corolla_%28ZRE182R%29_ZR_hatchback_%282018-09-17%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015-2017 Toyota Corolla (ZRE182R) ZR hatchback (2018-09-17) 02.jpg](https://commons.wikimedia.org/wiki/File:2015-2017_Toyota_Corolla_%28ZRE182R%29_ZR_hatchback_%282018-09-17%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015-2018 Ford Ranger (PX) XLT 4WD 4-door utility (2018-07-19) 01.jpg](https://commons.wikimedia.org/wiki/File:2015-2018_Ford_Ranger_%28PX%29_XLT_4WD_4-door_utility_%282018-07-19%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015-2018 Ford Ranger (PX) XLT 4WD 4-door utility (2018-07-19) 02.jpg](https://commons.wikimedia.org/wiki/File:2015-2018_Ford_Ranger_%28PX%29_XLT_4WD_4-door_utility_%282018-07-19%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015-2018 Toyota Aurion (GSV50R) AT-X sedan (2018-08-27) 01.jpg](https://commons.wikimedia.org/wiki/File:2015-2018_Toyota_Aurion_%28GSV50R%29_AT-X_sedan_%282018-08-27%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015-2018 Toyota Aurion (GSV50R) AT-X sedan (2018-08-27) 02.jpg](https://commons.wikimedia.org/wiki/File:2015-2018_Toyota_Aurion_%28GSV50R%29_AT-X_sedan_%282018-08-27%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Ford Falcon (FG X) XR8 Sprint sedan (2018-09-28) 02.jpg](https://commons.wikimedia.org/wiki/File:2016_Ford_Falcon_%28FG_X%29_XR8_Sprint_sedan_%282018-09-28%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Holden Ute (VF II MY16) utility (2018-02-20) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Holden_Ute_%28VF_II_MY16%29_utility_%282018-02-20%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Holden Ute (VF II MY16) utility (2018-02-20) 02.jpg](https://commons.wikimedia.org/wiki/File:2016_Holden_Ute_%28VF_II_MY16%29_utility_%282018-02-20%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Holden Ute (VF II MY16) utility, Western Australia Police (2018-08-06).jpg](https://commons.wikimedia.org/wiki/File:2016_Holden_Ute_%28VF_II_MY16%29_utility,_Western_Australia_Police_%282018-08-06%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Toyota Aurion (GSV50R) AT-X sedan (2018-02-20) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Toyota_Aurion_%28GSV50R%29_AT-X_sedan_%282018-02-20%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Toyota Aurion (GSV50R) AT-X sedan (2018-02-20) 02.jpg](https://commons.wikimedia.org/wiki/File:2016_Toyota_Aurion_%28GSV50R%29_AT-X_sedan_%282018-02-20%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Toyota HiLux (GGN120R) SR 4-door utility (2018-06-12) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Toyota_HiLux_%28GGN120R%29_SR_4-door_utility_%282018-06-12%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Toyota HiLux (GGN120R) SR 4-door utility (2018-06-12) 02.jpg](https://commons.wikimedia.org/wiki/File:2016_Toyota_HiLux_%28GGN120R%29_SR_4-door_utility_%282018-06-12%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Toyota HiLux (GUN136R) SR5 4-door utility (2018-09-03) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Toyota_HiLux_%28GUN136R%29_SR5_4-door_utility_%282018-09-03%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Toyota HiLux (GUN136R) SR5 4-door utility (2018-09-03) 02.jpg](https://commons.wikimedia.org/wiki/File:2016_Toyota_HiLux_%28GUN136R%29_SR5_4-door_utility_%282018-09-03%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Toyota RAV4 (ASA44R MY16) GX wagon (2017-01-15) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Toyota_RAV4_%28ASA44R_MY16%29_GX_wagon_%282017-01-15%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Toyota RAV4 (ASA44R MY16) GX wagon (2017-01-15) 02.jpg](https://commons.wikimedia.org/wiki/File:2016_Toyota_RAV4_%28ASA44R_MY16%29_GX_wagon_%282017-01-15%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Toyota RAV4 (ZSA42R) GX 2WD wagon (2018-08-27) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Toyota_RAV4_%28ZSA42R%29_GX_2WD_wagon_%282018-08-27%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016-2018 Toyota Land Cruiser (VDJ200R) VX wagon (2018-09-03) 01.jpg](https://commons.wikimedia.org/wiki/File:2016-2018_Toyota_Land_Cruiser_%28VDJ200R%29_VX_wagon_%282018-09-03%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016-2018 Toyota Land Cruiser (VDJ200R) VX wagon (2018-09-03) 02.jpg](https://commons.wikimedia.org/wiki/File:2016-2018_Toyota_Land_Cruiser_%28VDJ200R%29_VX_wagon_%282018-09-03%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Holden Commodore (VF II MY17) SV6 sedan, Western Australia Police (2018-09-28).jpg](https://commons.wikimedia.org/wiki/File:2017_Holden_Commodore_%28VF_II_MY17%29_SV6_sedan,_Western_Australia_Police_%282018-09-28%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Mazda CX-5 (KF) Maxx 2WD wagon (2018-11-02) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Mazda_CX-5_%28KF%29_Maxx_2WD_wagon_%282018-11-02%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Mazda CX-5 (KF) Maxx 2WD wagon (2018-11-02) 02.jpg](https://commons.wikimedia.org/wiki/File:2017_Mazda_CX-5_%28KF%29_Maxx_2WD_wagon_%282018-11-02%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Mazda3 (BN) Neo hatchback (2017-11-18) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Mazda3_%28BN%29_Neo_hatchback_%282017-11-18%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Mazda3 (BN) Neo hatchback (2017-11-18) 02.jpg](https://commons.wikimedia.org/wiki/File:2017_Mazda3_%28BN%29_Neo_hatchback_%282017-11-18%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Mitsubishi Triton (MQ MY18) GLS Double Cab 4x4 utility (2018-08-27) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Mitsubishi_Triton_%28MQ_MY18%29_GLS_Double_Cab_4x4_utility_%282018-08-27%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Mitsubishi Triton (MQ MY18) GLS Double Cab 4x4 utility (2018-08-27) 02.jpg](https://commons.wikimedia.org/wiki/File:2017_Mitsubishi_Triton_%28MQ_MY18%29_GLS_Double_Cab_4x4_utility_%282018-08-27%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota Camry (ASV70R) SX sedan (2018-11-02) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_Camry_%28ASV70R%29_SX_sedan_%282018-11-02%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota Camry (ASV70R) SX sedan (2018-11-02) 02.jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_Camry_%28ASV70R%29_SX_sedan_%282018-11-02%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota HiLux (GUN126R) SR 4-door utility, Western Australia Police (2018-08-06).jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_HiLux_%28GUN126R%29_SR_4-door_utility,_Western_Australia_Police_%282018-08-06%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota Land Cruiser (VDJ200R) GX wagon (2018-10-01) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_Land_Cruiser_%28VDJ200R%29_GX_wagon_%282018-10-01%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota Land Cruiser (VDJ200R) GX wagon (2018-10-01) 02.jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_Land_Cruiser_%28VDJ200R%29_GX_wagon_%282018-10-01%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota Land Cruiser (VDJ200R) VX wagon (2018-02-21) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_Land_Cruiser_%28VDJ200R%29_VX_wagon_%282018-02-21%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota Land Cruiser (VDJ200R) VX wagon (2018-02-21) 02.jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_Land_Cruiser_%28VDJ200R%29_VX_wagon_%282018-02-21%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Ford Ranger (PX) XLT 4WD 4-door utility (2018-10-22) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Ford_Ranger_%28PX%29_XLT_4WD_4-door_utility_%282018-10-22%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Ford Ranger (PX) XLT 4WD 4-door utility (2018-10-22) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Ford_Ranger_%28PX%29_XLT_4WD_4-door_utility_%282018-10-22%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Holden Commodore (ZB MY18) LT sedan (2018-08-06) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Holden_Commodore_%28ZB_MY18%29_LT_sedan_%282018-08-06%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Subaru Outback (BS9 MY18) 2.5i station wagon (2018-08-13) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Subaru_Outback_%28BS9_MY18%29_2.5i_station_wagon_%282018-08-13%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Subaru Outback (BS9 MY18) 2.5i station wagon (2018-08-13) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Subaru_Outback_%28BS9_MY18%29_2.5i_station_wagon_%282018-08-13%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Subaru Outback (BS9 MY18) 2.5i station wagon (2018-10-30) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Subaru_Outback_%28BS9_MY18%29_2.5i_station_wagon_%282018-10-30%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Subaru Outback (BS9 MY18) 2.5i station wagon (2018-10-30) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Subaru_Outback_%28BS9_MY18%29_2.5i_station_wagon_%282018-10-30%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Camry (AXHV71R) Ascent Sport Hybrid sedan (2018-08-13) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_%28AXHV71R%29_Ascent_Sport_Hybrid_sedan_%282018-08-13%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Corolla (MZEA12R) Ascent Sport hatchback (2018-10-01) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Corolla_%28MZEA12R%29_Ascent_Sport_hatchback_%282018-10-01%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Corolla (MZEA12R) Ascent Sport hatchback (2018-10-01) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Corolla_%28MZEA12R%29_Ascent_Sport_hatchback_%282018-10-01%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Corolla (MZEA12R) Ascent Sport hatchback (2018-10-01) 03.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Corolla_%28MZEA12R%29_Ascent_Sport_hatchback_%282018-10-01%29_03.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Land Cruiser (VDJ200R) GXL 4x4 wagon (2018-11-29) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_%28VDJ200R%29_GXL_4x4_wagon_%282018-11-29%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Land Cruiser (VDJ200R) GXL 4x4 wagon (2018-11-29) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_%28VDJ200R%29_GXL_4x4_wagon_%282018-11-29%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Land Cruiser (VDJ200R) VX wagon (2018-09-03) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_%28VDJ200R%29_VX_wagon_%282018-09-03%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Land Cruiser (VDJ200R) VX wagon (2018-09-03) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_%28VDJ200R%29_VX_wagon_%282018-09-03%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Land Cruiser Prado (GDJ150R) GXL wagon (2018-08-06) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_Prado_%28GDJ150R%29_GXL_wagon_%282018-08-06%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Land Cruiser Prado (GDJ150R) GXL wagon (2018-08-06) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_Prado_%28GDJ150R%29_GXL_wagon_%282018-08-06%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Land Cruiser Prado (GDJ150R) VX 4WD wagon (2018-06-05) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_Prado_%28GDJ150R%29_VX_4WD_wagon_%282018-06-05%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Land Cruiser Prado (GDJ150R) VX 4WD wagon (2018-06-05) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_Prado_%28GDJ150R%29_VX_4WD_wagon_%282018-06-05%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Land Cruiser Prado (GDJ150R) VX 4WD wagon (2018-07-19) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_Prado_%28GDJ150R%29_VX_4WD_wagon_%282018-07-19%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Land Cruiser Prado (GDJ150R) VX 4WD wagon (2018-07-19) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_Prado_%28GDJ150R%29_VX_4WD_wagon_%282018-07-19%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+
+Paint colours were counted by eye from 138 different cars: those above (police cars left out) and these:
+
+- [1991-1994 Subaru Liberty (BC7) GX 4WD sedan (2018-11-02) 01.jpg](https://commons.wikimedia.org/wiki/File:1991-1994_Subaru_Liberty_%28BC7%29_GX_4WD_sedan_%282018-11-02%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [1992-1995 Audi 80 (8C) 2.0 E sedan (2018-08-06) 01.jpg](https://commons.wikimedia.org/wiki/File:1992-1995_Audi_80_%288C%29_2.0_E_sedan_%282018-08-06%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [1997-2000 Toyota Vienta (MCV20R) VXi sedan (2018-11-02) 01.jpg](https://commons.wikimedia.org/wiki/File:1997-2000_Toyota_Vienta_%28MCV20R%29_VXi_sedan_%282018-11-02%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2001-2003 Nissan X-Trail (T30) ST wagon (2018-08-31) 01.jpg](https://commons.wikimedia.org/wiki/File:2001-2003_Nissan_X-Trail_%28T30%29_ST_wagon_%282018-08-31%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2006 Honda Accord V6L sedan (2018-11-02).jpg](https://commons.wikimedia.org/wiki/File:2006_Honda_Accord_V6L_sedan_%282018-11-02%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2007 Holden Astra (AH MY07.5) CD 3-door hatchback (2018-10-30) 02.jpg](https://commons.wikimedia.org/wiki/File:2007_Holden_Astra_%28AH_MY07.5%29_CD_3-door_hatchback_%282018-10-30%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2007-2009 Nissan Maxima (J31 MY06) Ti sedan (2018-10-30) 01.jpg](https://commons.wikimedia.org/wiki/File:2007-2009_Nissan_Maxima_%28J31_MY06%29_Ti_sedan_%282018-10-30%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2008-2012 BMW X6 (E71) xDrive35d wagon (2018-09-03) 01.jpg](https://commons.wikimedia.org/wiki/File:2008-2012_BMW_X6_%28E71%29_xDrive35d_wagon_%282018-09-03%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2009-2013 Geely MK GL hatchback (2018-07-19) 01.jpg](https://commons.wikimedia.org/wiki/File:2009-2013_Geely_MK_GL_hatchback_%282018-07-19%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2010 Holden Barina Spark (MJ MY11) CDX hatchback (2018-04-24).jpg](https://commons.wikimedia.org/wiki/File:2010_Holden_Barina_Spark_%28MJ_MY11%29_CDX_hatchback_%282018-04-24%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2010 Holden Captiva 7 (CG MY10) LX AWD wagon (2018-10-29).jpg](https://commons.wikimedia.org/wiki/File:2010_Holden_Captiva_7_%28CG_MY10%29_LX_AWD_wagon_%282018-10-29%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2011 Holden Captiva 5 (CG II MY11) wagon (2018-10-01).jpg](https://commons.wikimedia.org/wiki/File:2011_Holden_Captiva_5_%28CG_II_MY11%29_wagon_%282018-10-01%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2011 Volvo S40 T5 sedan (2018-10-01) 01.jpg](https://commons.wikimedia.org/wiki/File:2011_Volvo_S40_T5_sedan_%282018-10-01%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2011-2015 Holden Cruze (JH) CD station wagon (2018-07-30).jpg](https://commons.wikimedia.org/wiki/File:2011-2015_Holden_Cruze_%28JH%29_CD_station_wagon_%282018-07-30%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2011-2015 Holden Cruze (JH) CD station wagon (2018-10-22).jpg](https://commons.wikimedia.org/wiki/File:2011-2015_Holden_Cruze_%28JH%29_CD_station_wagon_%282018-10-22%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2012 Hyundai Veloster (FS2) hatchback (2018-10-01).jpg](https://commons.wikimedia.org/wiki/File:2012_Hyundai_Veloster_%28FS2%29_hatchback_%282018-10-01%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2013 Audi A7 (4G) 3.0 TDI S line quattro sedan (2017-01-15) 03.jpg](https://commons.wikimedia.org/wiki/File:2013_Audi_A7_%284G%29_3.0_TDI_S_line_quattro_sedan_%282017-01-15%29_03.jpg), EurovisionNim, CC BY-SA 4.0
+- [2013 Chrysler 300 (LX MY13) Limited sedan (2018-07-30) 01.jpg](https://commons.wikimedia.org/wiki/File:2013_Chrysler_300_%28LX_MY13%29_Limited_sedan_%282018-07-30%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2013 Nissan Pulsar (B17) ST sedan (2017-11-18) 01.jpg](https://commons.wikimedia.org/wiki/File:2013_Nissan_Pulsar_%28B17%29_ST_sedan_%282017-11-18%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2013 Subaru Outback (BR9 MY14) 2.0D station wagon (2018-10-12) 01.jpg](https://commons.wikimedia.org/wiki/File:2013_Subaru_Outback_%28BR9_MY14%29_2.0D_station_wagon_%282018-10-12%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2013 Toyota Prius (ZVW30R) Hybrid liftback (2018-06-06) 01.jpg](https://commons.wikimedia.org/wiki/File:2013_Toyota_Prius_%28ZVW30R%29_Hybrid_liftback_%282018-06-06%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2013-2015 Nissan Altima (L33) ST sedan (2018-11-29) 01.jpg](https://commons.wikimedia.org/wiki/File:2013-2015_Nissan_Altima_%28L33%29_ST_sedan_%282018-11-29%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2013-2015 Volkswagen Golf (5G) 110TDI Highline (R-Line) 5-door hatchback (2018-10-29) 01.jpg](https://commons.wikimedia.org/wiki/File:2013-2015_Volkswagen_Golf_%285G%29_110TDI_Highline_%28R-Line%29_5-door_hatchback_%282018-10-29%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2013-2017 Isuzu MU-X LS-U 4x2 wagon (2018-10-01) 02.jpg](https://commons.wikimedia.org/wiki/File:2013-2017_Isuzu_MU-X_LS-U_4x2_wagon_%282018-10-01%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2014 Skoda Octavia (5E MY14) vRS 162TSI station wagon (2018-10-01) 01.jpg](https://commons.wikimedia.org/wiki/File:2014_Skoda_Octavia_%285E_MY14%29_vRS_162TSI_station_wagon_%282018-10-01%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2014 Toyota Corolla (ZRE182R) Ascent hatchback (2015-02-17).jpg](https://commons.wikimedia.org/wiki/File:2014_Toyota_Corolla_%28ZRE182R%29_Ascent_hatchback_%282015-02-17%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2014 Volvo V40 (MY14) Cross Country T5 Luxury hatchback (2018-08-06) 02.jpg](https://commons.wikimedia.org/wiki/File:2014_Volvo_V40_%28MY14%29_Cross_Country_T5_Luxury_hatchback_%282018-08-06%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2014-2015 Hyundai Elantra (MD3) Active sedan (2018-04-12).jpg](https://commons.wikimedia.org/wiki/File:2014-2015_Hyundai_Elantra_%28MD3%29_Active_sedan_%282018-04-12%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015 Fiat 500 Pop hatchback (2018-09-03) 02.jpg](https://commons.wikimedia.org/wiki/File:2015_Fiat_500_Pop_hatchback_%282018-09-03%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015 Ford Mondeo (MD) Ambiente station wagon (2018-10-15) 01.jpg](https://commons.wikimedia.org/wiki/File:2015_Ford_Mondeo_%28MD%29_Ambiente_station_wagon_%282018-10-15%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015 Jeep Cherokee (KL) Longitude wagon.jpg](https://commons.wikimedia.org/wiki/File:2015_Jeep_Cherokee_%28KL%29_Longitude_wagon.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015 Mazda2 (DJ) Genki hatchback (2018-08-27) 01.jpg](https://commons.wikimedia.org/wiki/File:2015_Mazda2_%28DJ%29_Genki_hatchback_%282018-08-27%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015 Mercedes-Benz C 250 (W 205) sedan (2017-07-15) 01.jpg](https://commons.wikimedia.org/wiki/File:2015_Mercedes-Benz_C_250_%28W_205%29_sedan_%282017-07-15%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015 Skoda Fabia (NP MY16) 81TSI station wagon (2018-10-19) 01.jpg](https://commons.wikimedia.org/wiki/File:2015_Skoda_Fabia_%28NP_MY16%29_81TSI_station_wagon_%282018-10-19%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015 Toyota Corolla (ZRE182R) Ascent Sport hatchback (2018-07-19) 01.jpg](https://commons.wikimedia.org/wiki/File:2015_Toyota_Corolla_%28ZRE182R%29_Ascent_Sport_hatchback_%282018-07-19%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015-2017 BMW X1 (F48) xDrive25i wagon (2017-11-18) 01.jpg](https://commons.wikimedia.org/wiki/File:2015-2017_BMW_X1_%28F48%29_xDrive25i_wagon_%282017-11-18%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2015-2017 Subaru Outback (BS9) 2.5i Premium station wagon (2018-02-22) 01.jpg](https://commons.wikimedia.org/wiki/File:2015-2017_Subaru_Outback_%28BS9%29_2.5i_Premium_station_wagon_%282018-02-22%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Audi A6 (4G MY17) 3.0 TDI Biturbo sedan (2018-10-29) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Audi_A6_%284G_MY17%29_3.0_TDI_Biturbo_sedan_%282018-10-29%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 BMW 318i (F30 LCI) Sports Line sedan (2018-11-02) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_BMW_318i_%28F30_LCI%29_Sports_Line_sedan_%282018-11-02%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 BMW M3 (F80) sedan (2017-11-18) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_BMW_M3_%28F80%29_sedan_%282017-11-18%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Holden Caprice (WN II) V sedan (2017-11-18) 02.jpg](https://commons.wikimedia.org/wiki/File:2016_Holden_Caprice_%28WN_II%29_V_sedan_%282017-11-18%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Honda Civic VTi sedan (2017-11-18) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Honda_Civic_VTi_sedan_%282017-11-18%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Honda Jazz (GK5 MY16) VTi hatchback (2018-09-17) 02.jpg](https://commons.wikimedia.org/wiki/File:2016_Honda_Jazz_%28GK5_MY16%29_VTi_hatchback_%282018-09-17%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Hyundai Tucson (TL) Active 2WD wagon (2017-07-15) 02.jpg](https://commons.wikimedia.org/wiki/File:2016_Hyundai_Tucson_%28TL%29_Active_2WD_wagon_%282017-07-15%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Kia Sorento (UM MY17) Si V6 AWD wagon (2017-11-18) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Kia_Sorento_%28UM_MY17%29_Si_V6_AWD_wagon_%282017-11-18%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Kia Sportage (QL MY17) Platinum wagon (2017-07-15) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Kia_Sportage_%28QL_MY17%29_Platinum_wagon_%282017-07-15%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Mazda2 (DJ) Maxx hatchback (2018-08-27) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Mazda2_%28DJ%29_Maxx_hatchback_%282018-08-27%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Mazda2 (DJ) Neo hatchback (2017-07-15) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Mazda2_%28DJ%29_Neo_hatchback_%282017-07-15%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Mazda2 (DL) Maxx sedan (2017-11-18).jpg](https://commons.wikimedia.org/wiki/File:2016_Mazda2_%28DL%29_Maxx_sedan_%282017-11-18%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Mercedes-Benz C 300 (C 205) coupe (2018-04-17) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Mercedes-Benz_C_300_%28C_205%29_coupe_%282018-04-17%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Nissan Pulsar (B17 Series 2) ST sedan (2018-10-19) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Nissan_Pulsar_%28B17_Series_2%29_ST_sedan_%282018-10-19%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Subaru Outback (BS9) 2.5i Premium station wagon (2018-07-30).jpg](https://commons.wikimedia.org/wiki/File:2016_Subaru_Outback_%28BS9%29_2.5i_Premium_station_wagon_%282018-07-30%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Toyota Corolla (ZRE182R) Ascent Sport hatchback (2017-11-18) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Toyota_Corolla_%28ZRE182R%29_Ascent_Sport_hatchback_%282017-11-18%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016 Toyota Corolla (ZRE182R) Ascent hatchback (2017-07-15) 01.jpg](https://commons.wikimedia.org/wiki/File:2016_Toyota_Corolla_%28ZRE182R%29_Ascent_hatchback_%282017-07-15%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2016-2017 Toyota Corolla (ZRE182R) Ascent hatchback (2018-08-27) 01.jpg](https://commons.wikimedia.org/wiki/File:2016-2017_Toyota_Corolla_%28ZRE182R%29_Ascent_hatchback_%282018-08-27%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Alfa Romeo Giulietta (940 Series 3) Super hatchback (2018-10-19) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Alfa_Romeo_Giulietta_%28940_Series_3%29_Super_hatchback_%282018-10-19%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Audi A3 (8V) 1.4 TFSI Attraction sedan (2018-08-31) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Audi_A3_%288V%29_1.4_TFSI_Attraction_sedan_%282018-08-31%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Audi A4 (8W) sport quattro sedan (2018-10-19) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Audi_A4_%288W%29_sport_quattro_sedan_%282018-10-19%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Audi S3 (8V MY17) quattro sedan (2018-10-01) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Audi_S3_%288V_MY17%29_quattro_sedan_%282018-10-01%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 BMW M3 (F80) sedan (2018-08-31) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_BMW_M3_%28F80%29_sedan_%282018-08-31%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Ford Focus (LZ) Trend sedan (2018-03-23).jpg](https://commons.wikimedia.org/wiki/File:2017_Ford_Focus_%28LZ%29_Trend_sedan_%282018-03-23%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Ford Mondeo (MD) Ambiente station wagon (2018-03-07) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Ford_Mondeo_%28MD%29_Ambiente_station_wagon_%282018-03-07%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Ford Mondeo (MD) Trend station wagon (2018-09-17) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Ford_Mondeo_%28MD%29_Trend_station_wagon_%282018-09-17%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Holden Astra (BK) R hatchback (2018-07-19) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Holden_Astra_%28BK%29_R_hatchback_%282018-07-19%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Holden Trax (TJ MY17) LS wagon (2017-11-18).jpg](https://commons.wikimedia.org/wiki/File:2017_Holden_Trax_%28TJ_MY17%29_LS_wagon_%282017-11-18%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Honda Civic VTi sedan (2018-08-06) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Honda_Civic_VTi_sedan_%282018-08-06%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Honda Civic VTi-S sedan (2018-08-27) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Honda_Civic_VTi-S_sedan_%282018-08-27%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Honda Civic VTi-S sedan (2018-10-29) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Honda_Civic_VTi-S_sedan_%282018-10-29%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Hyundai Accent (RB6 MY18) Sport hatchback (2018-06-06) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Hyundai_Accent_%28RB6_MY18%29_Sport_hatchback_%282018-06-06%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Hyundai i40 (VF4 Series II) Active 2.0 station wagon (2018-09-17) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Hyundai_i40_%28VF4_Series_II%29_Active_2.0_station_wagon_%282018-09-17%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Mercedes-Benz C 43 AMG (S 205) station wagon (2018-08-06) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Mercedes-Benz_C_43_AMG_%28S_205%29_station_wagon_%282018-08-06%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Mercedes-Benz GLC 250 (X 253) 4MATIC wagon (2018-08-27) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Mercedes-Benz_GLC_250_%28X_253%29_4MATIC_wagon_%282018-08-27%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Mini Countryman (F60) Cooper hatchback (2018-02-21) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Mini_Countryman_%28F60%29_Cooper_hatchback_%282018-02-21%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Nissan LEAF (ZE0 MY17) hatchback (2018-11-02) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Nissan_LEAF_%28ZE0_MY17%29_hatchback_%282018-11-02%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Skoda Superb (NP) 140TDI station wagon (2018-04-13) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Skoda_Superb_%28NP%29_140TDI_station_wagon_%282018-04-13%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Subaru Forester (MY17) wagon (2017-11-18) 02.jpg](https://commons.wikimedia.org/wiki/File:2017_Subaru_Forester_%28MY17%29_wagon_%282017-11-18%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Subaru Impreza (GK7) 2.0i sedan (2018-10-22).jpg](https://commons.wikimedia.org/wiki/File:2017_Subaru_Impreza_%28GK7%29_2.0i_sedan_%282018-10-22%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Subaru Impreza (GT7) 2.0i-S hatchback (2018-08-06) 02.jpg](https://commons.wikimedia.org/wiki/File:2017_Subaru_Impreza_%28GT7%29_2.0i-S_hatchback_%282018-08-06%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Suzuki SX4 S-Cross (JY) Turbo wagon (2018-03-22) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Suzuki_SX4_S-Cross_%28JY%29_Turbo_wagon_%282018-03-22%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota C-HR (NGX10R) Koba 2WD hatchback (2018-08-06) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_C-HR_%28NGX10R%29_Koba_2WD_hatchback_%282018-08-06%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota Corolla (ZRE182R) Ascent hatchback (2018-08-06) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_Corolla_%28ZRE182R%29_Ascent_hatchback_%282018-08-06%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota Corolla (ZRE182R) Ascent hatchback (2018-08-20).jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_Corolla_%28ZRE182R%29_Ascent_hatchback_%282018-08-20%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota Corolla (ZRE182R) Ascent hatchback (2018-11-02).jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_Corolla_%28ZRE182R%29_Ascent_hatchback_%282018-11-02%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota Kluger (GSU55R) GX wagon (2017-11-18) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_Kluger_%28GSU55R%29_GX_wagon_%282017-11-18%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Toyota Kluger (GSU55R) GX wagon (2018-09-17) 01.jpg](https://commons.wikimedia.org/wiki/File:2017_Toyota_Kluger_%28GSU55R%29_GX_wagon_%282018-09-17%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2017 Volkswagen Polo (6R MY17) 66TSI Trendline 5-door hatchback (2017-07-15) 02.jpg](https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Polo_%286R_MY17%29_66TSI_Trendline_5-door_hatchback_%282017-07-15%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Alfa Romeo Stelvio AWD wagon (2018-11-26).jpg](https://commons.wikimedia.org/wiki/File:2018_Alfa_Romeo_Stelvio_AWD_wagon_%282018-11-26%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Holden Equinox (EQ) LS wagon (2018-11-29) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Holden_Equinox_%28EQ%29_LS_wagon_%282018-11-29%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Honda CR-V (RW MY18) +Sport 2WD wagon (2018-10-22) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Honda_CR-V_%28RW_MY18%29_%2BSport_2WD_wagon_%282018-10-22%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Mercedes-Benz E 300 (W 213) sedan (2018-11-02) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_E_300_%28W_213%29_sedan_%282018-11-02%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Mercedes-Benz X 250 d (470) Power utility (2018-09-17).jpg](https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_X_250_d_%28470%29_Power_utility_%282018-09-17%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Mini Clubman (F54) Cooper station wagon (2018-10-19) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Mini_Clubman_%28F54%29_Cooper_station_wagon_%282018-10-19%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Mitsubishi Outlander (ZL) ES 4WD wagon (2018-11-29) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Mitsubishi_Outlander_%28ZL%29_ES_4WD_wagon_%282018-11-29%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Nissan Qashqai (J11) ST wagon (2018-11-02).jpg](https://commons.wikimedia.org/wiki/File:2018_Nissan_Qashqai_%28J11%29_ST_wagon_%282018-11-02%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Skoda Octavia (5E MY18.5) 110TSI station wagon (2018-08-27) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Skoda_Octavia_%285E_MY18.5%29_110TSI_station_wagon_%282018-08-27%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Skoda Octavia (5E MY18.5) 110TSI station wagon (2018-11-02).jpg](https://commons.wikimedia.org/wiki/File:2018_Skoda_Octavia_%285E_MY18.5%29_110TSI_station_wagon_%282018-11-02%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Subaru Levorg (MY18) 2.0 GT-S AWD station wagon (2018-10-22) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Subaru_Levorg_%28MY18%29_2.0_GT-S_AWD_station_wagon_%282018-10-22%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Subaru WRX (VAF MY18) STI sedan (2018-11-29) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Subaru_WRX_%28VAF_MY18%29_STI_sedan_%282018-11-29%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Subaru XV (G5X) 2.0i-S wagon (2018-09-17) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Subaru_XV_%28G5X%29_2.0i-S_wagon_%282018-09-17%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Corolla (MZEA12R) Ascent Sport hatchback (2018-09-03) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Corolla_%28MZEA12R%29_Ascent_Sport_hatchback_%282018-09-03%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Corolla (MZEA12R) Ascent Sport hatchback (2018-11-02) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Corolla_%28MZEA12R%29_Ascent_Sport_hatchback_%282018-11-02%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Corolla (ZRE172R) Ascent sedan (2018-08-27).jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Corolla_%28ZRE172R%29_Ascent_sedan_%282018-08-27%29.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Corolla (ZRE172R) Ascent sedan (2018-11-02) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Corolla_%28ZRE172R%29_Ascent_sedan_%282018-11-02%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Corolla (ZWE186R) Hybrid hatchback (2018-10-22) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Corolla_%28ZWE186R%29_Hybrid_hatchback_%282018-10-22%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Toyota Corolla (ZWE211R) ZR hybrid hatchback (2018-10-30) 01.jpg](https://commons.wikimedia.org/wiki/File:2018_Toyota_Corolla_%28ZWE211R%29_ZR_hybrid_hatchback_%282018-10-30%29_01.jpg), EurovisionNim, CC BY-SA 4.0
+- [2018 Volvo XC40 T5 R-Design AWD wagon (2018-07-19) 02.jpg](https://commons.wikimedia.org/wiki/File:2018_Volvo_XC40_T5_R-Design_AWD_wagon_%282018-07-19%29_02.jpg), EurovisionNim, CC BY-SA 4.0
+- [Yellow 2019 Hyundai Accent Sport hatchback – Fremantle 10.09.20 front.jpg](https://commons.wikimedia.org/wiki/File:Yellow_2019_Hyundai_Accent_Sport_hatchback_%E2%80%93_Fremantle_10.09.20_front.jpg), EurovisionNim, CC BY-SA 4.0
+- [Yellow 2019 Hyundai Accent Sport hatchback – Fremantle 10.09.20 rear.jpg](https://commons.wikimedia.org/wiki/File:Yellow_2019_Hyundai_Accent_Sport_hatchback_%E2%80%93_Fremantle_10.09.20_rear.jpg), EurovisionNim, CC BY-SA 4.0
+
+Sales used to weight the types (an estimate): https://www.carexpert.com.au/car-news/australias-best-selling-vehicles-in-2025-by-state-and-territory
