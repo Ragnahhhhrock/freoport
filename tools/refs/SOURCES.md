@@ -1054,3 +1054,10 @@ Other sources:
 - Proclamation Tree, Moreton Bay fig: inHerit, corner of Adelaide and Parry Streets
 - Register of Significant Trees, City of Fremantle Local Planning Policy 2.23, March 2025
 - Look of each kind and kinds by street: Google Street View, 2018 to 2026, viewed only, not stored
+
+## University of Notre Dame Australia, West End campus (3d/notredame.js)
+
+- Which buildings are the university's, their numbers and addresses: https://www.streetsoffreo.com.au/notre-dame and https://freotopia.org/notredame/ (a 2020 campus map and a 2001 tour guide, so uses may have changed)
+- Fronts: photos on streetsoffreo.com.au and Google Street View, April, June and November 2024 (45 Henry Street October 2013), viewed only, not stored
+- Plans: OpenStreetMap API, read 30 Dec 2026 (ODbL). P&O Hotel outline: relation 17256639, trimmed about 1 m at the back where it met its neighbour
+- Estimated: all heights, roof shapes, backs and side walls, and which window goes where on walls hidden by trees or parked cars
