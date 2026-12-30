@@ -32,7 +32,7 @@ Header + nav, post card (16:9 screenshot at left, stacked above the text on phon
 ### Instrument units
 `#dock` on the model, top right (below the time slider on phones), holds the Wind unit (`#wind`) and the Swell / tide unit (`#sea`). Malcolm, 30 Dec 2026: they follow Control Room like everything else; the earlier white "Doctor" readout is gone.
 - Standard panel, JetBrains Mono: phosphor label at left, source at right, white figures, muted detail. A square dial shows direction: phosphor arrow for wind, cyan for swell.
-- Two buttons (`#dockT`) switch the units on and off: filled phosphor with a solid square when on, outlined with an empty square when off. They never move or change size. The choice is kept in the browser (`freoportUnits`); both start on.
+- Buttons in `#dockT` (Wind, Swell / tide and, on the home page, Visits) switch the units on and off: filled phosphor with a solid square when on, outlined with an empty square when off. They never move or change size. The choice is kept in the browser (`freoportUnits`); both start on.
 - The arrows point the way the air or swell is moving across the model as seen, so they and the N ticks turn with the camera.
 - Always say when a figure is a sample or a preset (amber). Tide is a sea level model, not the Fremantle gauge, and reads "estimated tide" when the feed is missing. The time slider moves the tide, not the wind or swell.
 - "The Doctor is in" shows only for a live, dry, 20 to 39 km/h wind from the south to west between 11:00 and 20:00.
@@ -62,7 +62,7 @@ The badge sits at the right of the home page footer (`#foot a`) in place of a te
 On a first visit `#ldAsk` shows under the name before the bar: the detail slider (three stops, level name in phosphor, one line saying what it includes) and a "Load the port" button. The choice is kept in the browser, so later visits go straight to the bar. The same slider (`.dtR`, `.dt`) is under Detail in the menu.
 
 ### Visit counter
-`#visits` on the home page (`3d/visits.js`): standard panel, phosphor JetBrains Mono digits on `--fp-bg` tiles, below the instrument units. It slides in and the digits roll once, after the port has loaded; no roll with reduced motion. Label it "visits", not "visitors": the count is per browser session. It never takes clicks. On the home page the Latest update panel moves below it (beside it on phones). In the tidy phone view it shows for about 8 seconds on page load, then clears; Controls brings it back.
+`#visits` on the home page (`3d/visits.js`): standard panel, phosphor JetBrains Mono digits on `--fp-bg` tiles, below the instrument units. It slides in and the digits roll up from zero once the port has loaded and is drawing smoothly; no roll with reduced motion. A Visits button in `#dockT` (home page only, added when the count arrives) hides and shows it like the instrument units, and the digits roll again each time it is shown (Malcolm, 30 Dec 2026). Label it "visits", not "visitors": the count is per browser session. It never takes clicks. On the home page the Latest update panel moves below it (beside it on phones). In the tidy phone view it shows for about 8 seconds on page load, then clears; Controls brings it back.
 
 ## Rules
 - Phosphor is the only primary action colour. Amber is for alerts.
