@@ -96,5 +96,5 @@ module.exports={
   // Freo.Social, the Old Courthouse and the South Terrace fronts (town-venues); v-: the menu's own views, once the camera has arrived
   'v-metropolis':{settle:200,slug:'town-venues',file:'along-metropolis',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('metropolis');}},
   'v-courthouse':{settle:200,slug:'town-venues',file:'past-the-courthouse',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('courthouse');}},
-  freosocial:{slug:'town-venues',file:'past-freo-social',hour:15.5,day:SAT,pre:20,secs:9,still:.4,setup:()=>{show(follow(()=>({x:268,y:1137,h:3.5}),40,[-95,-20],[24,19],9));}},
+  freosocial:{slug:'town-venues',file:'past-freo-social',hour:15.5,day:SAT,pre:20,secs:9,still:.4,setup:()=>{show(follow(()=>({x:268,y:1137,h:3.5}),40,[-98,-52],[24,18],9));}},
 };
