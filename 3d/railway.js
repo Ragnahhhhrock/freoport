@@ -3,7 +3,6 @@
    Paths, heights and timetable are in /trains.js. */
 export function makeRailway({THREE,K,GY,scene,lampAt}){
   const {Kit,M,vc,sign,glass}=K,RY=GY+.3,TR=TRAINS;
-  const wheel=(k,x,z)=>k.add(new THREE.CylinderGeometry(.42,.42,.14,14).rotateX(Math.PI/2).translate(x,.42,z),'#2a2624');
   /* ---------- cars: x is along the car with the cab at +x, y = 0 is the top of the rail ---------- */
   function car(o){
     const k=new Kit(),g=new Kit(),B=o.t==='B',W=B?1.455:1.445,x0=-11.85,x1=o.cab?10.35:11.85,steel='#c6cbcc',rib='#a7adaf',green=B?'#2f8f6c':'#1f7455',roof=B?'#4e5659':'#a9afb0';
@@ -23,7 +22,7 @@ export function makeRailway({THREE,K,GY,scene,lampAt}){
       k.box(8.6,1.45,s*(W+.02),1.1,.09,.02,green);}                                                                // operator's name strip
     // underframe, bogies on 17 m centres with 2.5 m wheelbase
     for(const[x,l,c]of[[-3.6,3,'#4a4f52'],[0,3.2,'#3c4144'],[3.6,2.6,'#515658']])k.box(x,.38,0,l,.56,2.3,c);
-    for(const b of[-8.5,8.5])k.steer(b,0,b>0?1:0,b>0?0:1,()=>{k.box(b,.42,0,3.2,.34,1.9,'#3a3532');for(const s of[-1,1]){k.box(b,.5,s*.98,3.4,.26,.16,'#4b433e').cyl(b,.6,s*.9,.26,.3,'#24282a');for(const e of[-1.25,1.25])wheel(k,b+e,s*.6);}});
+    for(const b of[-8.5,8.5])k.steer(b,0,b>0?1:0,b>0?0:1,()=>{k.box(b,.42,0,3.2,.34,1.9,'#3a3532');for(const s of[-1,1]){k.box(b,.5,s*.98,3.4,.26,.16,'#4b433e').cyl(b,.6,s*.9,.26,.3,'#24282a');for(const e of[-1.25,1.25]){k.railWheel(b+e,s*.6,.42,.14,1.09);k.box(b+e,.26,s*.99,.36,.28,.15,'#5b524c');};}});
     // roof: air conditioners, and the pantograph on motor cars that carry one
     for(const x of B?[-4.2,4.2]:[-6.4,5.4]){k.box(x,3.62,0,3.5,.3,1.7,B?'#6b7376':'#8f9698').box(x,3.92,0,2.6,.05,1.2,'#454c4f');}
     if(o.panto){const x=B?-9.2:-1.2;k.box(x,3.66,0,2.2,.12,1.5,'#5b6265');for(const s of[-1,1])for(const e of[-.8,.8])k.cyl(x+e,3.76,s*.6,.07,.24,'#7a4a34',.05,8);
