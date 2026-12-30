@@ -4,7 +4,7 @@
 const open=require('../wildlife/open');
 (async()=>{const{p,close}=await open('/',{width:500,height:400});await p.waitForFunction(()=>window.DIRECTOR&&DIRECTOR.top(640,-150)>0,null,{timeout:300000});
 const r=await p.evaluate(({secs,hour})=>{window.requestAnimationFrame=()=>0;timeMode='manual';manualHour=hour;const bad={},add=(k,v)=>{const b=bad[k]=bad[k]||{n:0,at:[]};b.n++;if(b.at.length<4)b.at.push(v);},seen={},rn=Math.round;let fly=0,tot=0,whales=0,sharks=0,W=null,S=null,surf=0;const runs=new Map(),RUN=o=>{let r=runs.get(o);if(!r){runs.set(o,r={k:o.name,o,x0:o.x,y0:o.y,len:0,near:1e9,far:0,px:o.x,py:o.y,t:o.t});return;}const d=Math.hypot(o.x-r.px,o.y-r.py);if(o.t>r.t&&d<.05)add('coast stopped',[rn(o.x),rn(o.y)]);r.len+=d;const n=Math.hypot(o.x-r.x0,o.y-r.y0);if(n<r.net-1)add('coast turned',[rn(o.x),rn(o.y)]);r.net=Math.max(r.net||0,n);r.px=o.x;r.py=o.y;r.t=o.t;r.near=Math.min(r.near,o.shore.d);r.far=Math.max(r.far,o.shore.d);};
-  const all=()=>[...ships,...anchored,...tugs,...boats,...ferries.filter(f=>f.vis),...CRAFT.filter(c=>c.vis!==false)];
+  const all=()=>[...ships,...anchored,...tugs,...boats,...ferries.filter(f=>f.vis),...CRAFT.filter(c=>c.vis!==false),...PLEASURE.L];
   for(let t=0;t<secs;t+=.1){updateEnv(.1);update(.1);const B=WILD.birds.filter(b=>!WILD.gone(b)),H=all();if(WILD.whale)RUN(WILD.whale);if(WILD.shark)RUN(WILD.shark);if(WILD.whale&&WILD.whale!==W){W=WILD.whale;whales++;}if(WILD.shark&&WILD.shark!==S){S=WILD.shark;sharks++;}
     B.forEach((b,i)=>{tot++;if(!isFinite(b.x+b.y+b.z+b.bank+b.pitch))add('nan',b.f.id);if(b.st==='sit')return;fly++;const d=Math.hypot(b.x-b.seat[0],b.y-b.seat[1]),h=DIRECTOR.top(b.x,b.y)-2.2;
       if(d>7&&b.z<h-.3&&b.z>-2.2)add('fixed '+b.f.id+' '+b.st,[rn(b.x),rn(b.y),+b.z.toFixed(1),h]);
