@@ -121,7 +121,7 @@ body.phone #huntBtn{left:calc(114px + env(safe-area-inset-left));right:auto;bott
 body.phone:not(.tidy) #huntBtn,body.phone.menu-open #huntBtn{display:none}
 @media (min-width:601px) and (max-width:900px){body.menu-open:not(.phone) #huntBtn{right:auto;left:calc(50% + 112px)}body.menu-open:not(.phone) #hint{display:none}} /* clear of the open menu */
 @media (max-width:360px){body.phone #huntBtn{gap:0;padding:0 8px;font-size:13px}body.phone #huntBtn svg{display:none}}
-body.hunting :is(#menuBtn,#main,#scrim,#tod,#topnav,#radio,#blogBtn,#aboutBtn,#wind,#news,#visits,#camBar,#coffeeBtn,#p30,#tidyBtn,#hint,#sel,#huntBtn){display:none!important}
+body.hunting :is(#menuBtn,#main,#scrim,#tod,#topnav,#radio,#blogBtn,#aboutBtn,#dock,#news,#visits,#camBar,#coffeeBtn,#p30,#tidyBtn,#hint,#sel,#huntBtn){display:none!important}
 #hunt{position:fixed;inset:0;z-index:60;pointer-events:none;color:var(--fp-ink,#D6E2EA);font:400 15px/1.45 var(--fp-font,system-ui,sans-serif)}
 #hunt [hidden]{display:none!important}
 #hunt .hCard{box-sizing:border-box;pointer-events:auto;background:var(--fp-panel,#121C25);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45))}
