@@ -231,7 +231,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/every-yard-wharf-and-car-park-now-has-its-painted-lines/"><img src="/blog/img/thumbs/markings.jpg?v=1079c393c1" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Every yard, wharf and car park now has its painted lines</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/yachts-cruisers-and-fishing-boats-now-pass-through-the-harbour/"><img src="/blog/img/thumbs/private-boats.jpg?v=f6452d4d55" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Yachts, cruisers and fishing boats now pass through the harbour</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
   <details name="menu"><summary>Transport</summary>
@@ -270,7 +270,7 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
     <div class="btns" id="spdBtns"><button data-s="1" class="on">1x</button><button data-s="3">3x</button><button data-s="8">8x</button></div>
   </details>
   <details name="menu"><summary>About</summary>
-    <p>A simulated model of the Port of Fremantle. Not live, and not for navigation. Not affiliated with Fremantle Ports, the Public Transport Authority or the ferry operators. There is also a <a href="/">3D version</a>.</p>
+    <p>A simulated model of the Port of Fremantle. Not live, and not for navigation. Not affiliated with Fremantle Ports, the Public Transport Authority, the ferry operators or the University of Notre Dame. There is also a <a href="/">3D version</a>.</p>
     <details class="sub"><summary>Sources and credits</summary>
       <p><b>Estimates.</b> Cranes, trucks, containers, crowds, passenger numbers and train lengths are simulated or estimated. Road traffic is typical for the hour, and only some freight train times are published. Tide is a sea level model, not a gauge.</p>
       <p><b>Map.</b> &copy; OpenStreetMap contributors, ODbL. Building heights are estimated. Hills on the 3D page are adapted from <a href="https://catalogue.data.wa.gov.au/dataset/dpird-2-metre-contours">2 metre contours (DPIRD-072)</a>, Department of Primary Industries and Regional Development WA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, smoothed and levelled in places.</p>
@@ -308,11 +308,12 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
 <script src="/markings.js?v=1"></script>
 <script src="/observed.js"></script>
 <script src="/port.js?v=1"></script>
-<script src="/ferries.js?v=3"></script>
+<script src="/ferries.js?v=4"></script>
 <script src="/aircraft.js?v=1"></script>
 <script src="/watercraft.js?v=1"></script>
+<script src="/pleasure.js?v=1"></script>
 <script src="/wildlife.js?v=6"></script>
-<script src="/people-data.js?v=3"></script>
+<script src="/people-data.js?v=4"></script>
 <script src="/cafes.js?v=1"></script>
 <script src="/people.js?v=4"></script>
 <script src="/riders.js?v=4"></script>
@@ -767,17 +768,14 @@ const tugs=[0,1,2,3].map(i=>{const hx=185+i*38,hy=QS-9;return{x:hx,y:hy,a:Math.P
 const isSea=(x,y)=>LAYERS.water.some(w=>x>=w.x0&&x<=w.x1&&y>=w.y0&&y<=w.y1&&inPoly(x,y,w.f))||!inPoly(x,y,LAND.f);
 const onWater=(x,y)=>isSea(x,y)||(isSea(x+3,y)+isSea(x-3,y)+isSea(x,y+3)+isSea(x,y-3)>=2); // a lone land pixel in open water is polygon noise, not shore
 function railNear(r,x,y){let bi=0,bd=1e18;for(let i=0;i<r.p.length;i++){const dx=r.p[i][0]-x,dy=r.p[i][1]-y,d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i;}}return r.cum[bi];}
-/* The pilot boat lies at Victoria Quay beyond the tugs and goes out for each ship (updatePilot). The launch runs a closed loop in the basin above the last berth. */
-(function(){const m=[],x0=1290,x1=1385,y0=225,y1=345,r=30;[[x1-r,y0+r,-90],[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180]].forEach(c=>{for(let i=0;i<=6;i++){const k=(c[2]+i*15)*rad;m.push([c[0]+r*Math.cos(k),c[1]+r*Math.sin(k)]);}});m.push(m[0]);
-  boats.push({len:19.2,wid:6.1,hull:'#1d242b',pilot:true,top:60,home:[372,QS-5],x:372,y:QS-5,a:Math.PI,vx:0,vy:0,v:0,ph:'home',path:null,rel:null,s:null,climb:0},{len:12,wid:3.9,sp:18,hull:'#e0e3e5',loop:mkRoute(m,0),s:100});
-  const b=boats[1];b.v=0;const q=loopAt(b.loop,b.s);b.x=q.x;b.y=q.y;b.a=q.a;b.dx=1;})();
+/* The pilot boat lies at Victoria Quay beyond the tugs and goes out for each ship (updatePilot). Private boats passing through are in pleasure.js. */
+boats.push({len:19.2,wid:6.1,hull:'#1d242b',pilot:true,top:60,home:[372,QS-5],x:372,y:QS-5,a:Math.PI,vx:0,vy:0,v:0,ph:'home',path:null,rel:null,s:null,climb:0});
 const pilotCraft=boats[0];
-function loopAt(r,s){const w=k=>routeXY(r,((k%r.len)+r.len)%r.len),q=w(s),a=w(s-5),b=w(s+5);return{x:q[0],y:q[1],a:Math.atan2(b[1]-a[1],b[0]-a[0])};}
 /* ---- hull collision test: two rectangles at any angle, m metres of clearance ---- */
 function hullsMeet(A,B,m=0){const dx=B.x-A.x,dy=B.y-A.y,R=(A.len+B.len+A.wid+B.wid)/2+m;if(dx*dx+dy*dy>R*R)return false;
   const ca=Math.cos(A.a||0),sa=Math.sin(A.a||0),cb=Math.cos(B.a||0),sb=Math.sin(B.a||0),c=Math.abs(ca*cb+sa*sb),s=Math.abs(ca*sb-sa*cb),al=A.len/2,aw=A.wid/2,bl=B.len/2,bw=B.wid/2;
   return Math.abs(dx*ca+dy*sa)<al+bl*c+bw*s+m&&Math.abs(-dx*sa+dy*ca)<aw+bl*s+bw*c+m&&Math.abs(dx*cb+dy*sb)<bl+al*c+aw*s+m&&Math.abs(-dx*sb+dy*cb)<bw+al*s+aw*c+m;}
-function hullAt(o,q,m){for(const L of[ships,tugs,boats,anchored,ferries,CRAFT])for(const w of L)if(w!==o&&w.vis!==false&&hullsMeet(q,w,m))return w;return null;}
+function hullAt(o,q,m){for(const L of[ships,tugs,boats,anchored,ferries,CRAFT,PLEASURE.L])for(const w of L)if(w!==o&&w.vis!==false&&hullsMeet(q,w,m))return w;return null;}
 for(let i=fishBoats.length-1;i>=0;i--)if(fishBoats.some((b,j)=>j<i&&hullsMeet({x:b.x,y:b.y,a:b.a,len:b.len,wid:4},{x:fishBoats[i].x,y:fishBoats[i].y,a:fishBoats[i].a,len:fishBoats[i].len,wid:4},.5)))fishBoats.splice(i,1);
 for(let i=lotSlots.length-1;i>=0;i--)if(rectNearRoad(lotSlots[i].x,lotSlots[i].y,9,5,1))lotSlots.splice(i,1); // no parked cars on a road
 
@@ -1869,15 +1867,15 @@ const gap={};function gapFor(k,to,test){const g=gap[k]||(gap[k]={at:-9,ok:false}
 const yachtTrack=f=>f.x>-430&&f.x<-100&&(()=>{const R=berths.find(b=>b.sched).route,q=routeXY(R,railNear(R,f.x,f.y));return Math.hypot(q[0]-f.x,q[1]-f.y)<42;})();
 /* the time was changed: finish whatever was under way, so nothing is left in the path of a ferry that has just jumped along its track */
 function settle(){ships.forEach(s=>{const b=s.berth;s.call=false;s.tugs=null;s.ladder=null;s.moor=1;if(s.state==='arrive'){s.s=b.route.len;s.x=b.x;s.y=s.by===undefined?b.y:s.by;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=s.near=false;}else if(s.state==='depart'){s.dead=true;b.ship=null;b.timer=rnd(8,18);}});
-  [...tugs,pilotCraft].forEach(t=>{t.x=t.home[0];t.y=t.home[1];t.a=Math.PI;t.vx=t.vy=0;t.ph='home';t.path=t.rel=t.line=t.ln=t.legs=t.s=t.role=null;t.set=t.fast=false;if(!t.pilot)t.b=null;else{t.v=0;t.climb=0;}});}
-function updateShips(dt){
+  [...tugs,pilotCraft].forEach(t=>{t.x=t.home[0];t.y=t.home[1];t.a=Math.PI;t.vx=t.vy=0;t.ph='home';t.path=t.rel=t.line=t.ln=t.legs=t.s=t.role=null;t.set=t.fast=false;if(!t.pilot)t.b=null;else{t.v=0;t.climb=0;}});PLEASURE.stale=true;}
+function updateShips(dt){let due=false; // a ship is ready to go and waiting for the private boats in the basin: no more are let in until she has gone
   ships.forEach(s=>{
     const b=s.berth,mine=s.tugs||[],all=(ph,k)=>mine.length>0&&mine.every(t=>t.ph===ph&&t[k]),set=mine.length>0&&mine.every(t=>t.set);
     if(s.state==='arrive'){
       const swing=!b.sched;
       if(!swing){const rem=b.route.len-s.s;s.v=clamp(rem*.2,5,s.d.vmax||46);s.s=Math.min(b.route.len,s.s+s.v*dt);const q=routeAt(b.route,s.s);s.x=q.x;s.y=q.y;s.a=angLerp(s.a,q.a,Math.min(1,dt*3));s.moving=true;s.near=rem<300;}
       else if(s.s<b.sw){ // slow ahead in Gage Roads while the pilot boards; wait short of the tugs until they are on station; past the moles only once every tug is in place
-        if(!s.clear)s.clear=s.pilot&&mine.length>0&&mine.every(t=>t.ph==='wait')&&tugs.every(t=>t.s===s||t.ph==='home')&&basinClear();
+        if(!s.clear)s.clear=s.pilot&&mine.length>0&&mine.every(t=>t.ph==='wait')&&tugs.every(t=>t.s===s||t.ph==='home')&&PLEASURE.clear(40)&&basinClear();
         const fast=s.fast||(s.fast=s.clear&&mine.every(t=>t.fast)),gate=chanAt(s.clear?-1200:-1700),rem=b.sw-s.s,lim=fast||s.s>gate+60?1e9:Math.max(0,gate-s.s);
         const want=Math.min(!s.pilot?6:!fast?18:Math.min(30,seaSpeed(s.x)),Math.max(rem*.2,3),lim>2?lim*.2:0);s.v+=clamp(want-s.v,-16*dt,6*dt);s.s=Math.min(b.sw,s.s+Math.min(s.v,lim)*dt);if(b.sw-s.s<.3)s.s=b.sw;
         const q=routeAt(b.route,s.s);s.x=q.x;s.y=q.y;s.a=turnTo(s.a,rem<40?0:q.a,.3*dt);s.moving=s.v>1;s.near=rem<230;}
@@ -1887,13 +1885,13 @@ function updateShips(dt){
       if(b.route.len-s.s<.6){s.moor=0;s.stage=null;s.x=b.x;s.y=s.by===undefined?b.y:s.by;s.a=b.a||0;s.state='work';s.mode='unload';s.moving=false;s.near=false;}
     }
     else if(s.state==='work'){
-      if(s.d.kind==='sail'){if(!leeuwinAt(vNow()).here&&maySail()&&ferriesClear(0,45,yachtTrack)){s.state='depart';s.s=0;s.v=2;s.a=(b.a||0)+Math.PI;s.moving=false;s.near=false;}}
+      if(s.d.kind==='sail'){if(!leeuwinAt(vNow()).here&&maySail()&&ferriesClear(0,45,yachtTrack)&&(PLEASURE.clear()||!(due=true))){s.state='depart';s.s=0;s.v=2;s.a=(b.a||0)+Math.PI;s.moving=false;s.near=false;}}
       else{
         if(b.side==='S'&&!s.call)s.load+=(s.mode==='unload'?-1:1)*dt*.011;
         if(s.mode==='unload'&&(s.d.kind==='cont'?s.plan&&s.plan.off===s.plan.nd:s.load<=.32))s.mode='load';
-        if(s.mode==='load'&&(s.d.kind==='cont'?PORT.done(s):s.load>=.9)&&!s.call&&maySail()&&!yachtDue()&&basinClear())s.call=true;
+        if(s.mode==='load'&&(s.d.kind==='cont'?PORT.done(s):s.load>=.9)&&!s.call&&maySail()&&!yachtDue()&&basinClear()){if(PLEASURE.clear(150))s.call=true;else due=true;}
         const tied=s.moor===undefined?1:s.moor;s.moor=s.call?set&&!s.folk?Math.max(0,tied-dt/8):tied:Math.min(1,tied+dt/11); // lines ashore one after another; let go again once the tugs are fast
-        if(s.call&&set&&!s.folk&&s.moor<=0){s.call=false;s.state='depart';s.off=false;s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
+        if(s.call&&set&&!s.folk&&s.moor<=0&&PLEASURE.clear()){s.call=false;s.state='depart';s.off=false;s.s=0;s.v=1;s.a=b.a;s.moving=false;s.near=true;}}
     }
     else if(s.state==='depart'){
       const off=!b.sched&&s.s<b.outSw;
@@ -1904,6 +1902,7 @@ function updateShips(dt){
     }
     if(s.d.kind==='sail')s.sails=s.state==='work'?0:clamp((-1000-s.x)/300,0,1); // sails go up once she is clear of the entrance
   });
+  PLEASURE.wants(due);
   for(let i=ships.length-1;i>=0;i--)if(ships[i].dead){if(selected===ships[i])selectShip(null);ships.splice(i,1);}
 }
 /* ---- tugs ----
@@ -2034,14 +2033,7 @@ function updatePilot(b,dt){const x0=b.x,y0=b.y,s=b.s&&ships.includes(b.s)?b.s:nu
     else if(b.ph==='clear'){if(relLegs(b,s,dt)||b.legs.length<2&&Math.abs(b.rel.v)<4){s.ladder=null;b.rel=null;if(inb)s.pilot=true;if(inb)tugPath(b,'back',inward(b,b.x+40,0));else{b.ph='hold';}}else if(b.legs.length<3)s.ladder=null;}
   }
   b.v=Math.hypot(b.x-x0,b.y-y0)/dt;b.moving=b.v>.3;}
-/* ---- small craft: stay on their loop and stop for anything ahead ---- */
-function updateBoats(dt){
-  boats.forEach(b=>{if(b.pilot)return updatePilot(b,dt);let go=true;const L=b.v*b.v/20+b.len/2+8;
-    for(let k=2;k<=L&&go;k+=5){const q=loopAt(b.loop,b.s+k);if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},6))go=false;}
-    b.v+=clamp((go?b.sp:0)-b.v,-14*dt,6*dt);const q=loopAt(b.loop,b.s+b.v*dt);
-    if(hullAt(b,{x:q.x,y:q.y,a:q.a,len:b.len,wid:b.wid},1)){b.v=0;return;}
-    b.s=(b.s+b.v*dt)%b.loop.len;b.x=q.x;b.y=q.y;b.a=q.a;});
-}
+function updateBoats(dt){boats.forEach(b=>updatePilot(b,dt));PLEASURE.update(dt);}
 function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);RIDERS.crowd(trMs);SPACE.step(dt);WILD.update(dt);BEACH.update(dt);DRONE.update(dt);} // small steps, so nothing jumps past anything at 8x
 let fLast=0;
 function step(dt){
@@ -2845,7 +2837,7 @@ function draw(t){
   ships.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.4,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
   anchored.forEach(s=>add(2,depth(s.x,s.y),rock(s,2.8,()=>withFrame(s.x,s.y,s.a||0,()=>drawShip(s)))));
   boats.forEach(b=>add(2,depth(b.x,b.y),rock(b,3.4,()=>withFrame(b.x,b.y,b.a,()=>drawBoat(b)))));
-  CRAFT.forEach(c=>add(2,depth(c.x,c.y),()=>drawCraft(c)));if(DRONE.o.here)add(2,depth(DRONE.o.x,DRONE.o.y),drawDrone);
+  CRAFT.forEach(c=>add(2,depth(c.x,c.y),()=>drawCraft(c)));PLEASURE.L.forEach(b=>add(2,depth(b.x,b.y),rock(b,2.4,()=>drawPleasure(b))));if(DRONE.o.here)add(2,depth(DRONE.o.x,DRONE.o.y),drawDrone);
   tugs.forEach(tg=>add(2,tugDepth(tg),rock(tg,3.4,()=>drawTugR(tg))));
   cranes.forEach(c=>add(2,Math.max(depth(c.cx,QN+8),c.b.ship?depth(c.b.ship.x,c.b.ship.y)+1:-1e9),()=>drawCrane(c)));
   cranes.forEach(c=>{if(c.pad)add(1,depth(c.cx,PADY),()=>box(c.cx-6.2,PADY-2.7,12.4,5.4,5.2,c.pad.c,c.pad.c,false));});
@@ -3058,7 +3050,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script src="/landmarks.js"></script>
-<script src="/sound.js?v=10"></script>
+<script src="/sound.js?v=11"></script>
 <script>
 (function(){
   var a=document.getElementById('radioAudio'),pl=document.getElementById('radioPlay');
