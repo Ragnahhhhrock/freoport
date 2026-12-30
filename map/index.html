@@ -230,7 +230,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/the-left-bank-and-the-tradewinds-hotel-join-east-fremantle/"><img src="/blog/img/thumbs/east-fremantle-hotels.jpg?v=56398b89ce" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>The Left Bank and the Tradewinds Hotel join East Fremantle</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/drivers-let-each-other-in-before-a-right-turn/"><img src="/blog/img/thumbs/letting-people-in.jpg?v=f31c9f8691" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Drivers let each other in before a right turn</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
   <details name="menu"><summary>Transport</summary>
