@@ -3,7 +3,7 @@
    Shaped from photographs; the figures are sculpted by tools/statues/sculpt.py into data/statues.bin. Sources, and what is measured and what is judged by eye: tools/refs/SOURCES.md, "Statues and memorials".
    SPOTS holds each one's place (x, z) and the way it faces, as the angle of its front from +z towards +x. Views are the MEMORIALS list in director.js.
    Recent sculptures are not copied: they are still their artists' work. */
-import {lift} from './terrain.js?v=4';
+import {lift} from './terrain.js?v=5';
 export const SPOTS={oconnor:[-243.3,409.6,1.045],explorers:[-381.7,841,-2.2],soldier:[2071.9,-67.3,-.872],marmion:[582,735.6,-1.5],tom:[142.2,835.9,-2.3],taylor:[128.2,604.6,2.4],macdonald:[-330.7,907,.6],forrest:[1689.3,615.2,-2.6]};
 // the Welcome Walls in front of the WA Maritime Museum, surveyed in OSM: from, to
 const WALLS=[[-407,282,-403.05,284],[-413.1,283.6,-403.9,288.3],[-413.7,288.1,-404.4,292.8],[-412.9,293.5,-403.7,298.2],[-419.2,295,-410.1,299.6],[-424.9,245.5,-427.2,249.9],[-419.4,248.1,-422.5,254.4],[-414.4,250.5,-417,255.5],[-408.5,253.3,-410.8,257.7],[-428.9,254.3,-432.4,261.1],[-423.7,257,-427.2,263.8],[-418.4,259.6,-421.9,266.5],[-413,262.3,-416.5,269.2]];
