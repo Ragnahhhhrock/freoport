@@ -16,6 +16,7 @@ module.exports={
       const q=P(150,1262,2.4);if(s<2.9)at(l(470,300,e(.7,2.7)),l(290,130,e(.7,2.7)),l(1.3,1,e(.3,.7)),e(.1,.5)*(1-e(2.7,2.9)));else if(s<4.7)at(330,190,1,0);else if(s<5.35)at(l(420,q[0],e(4.7,5.1)),l(300,q[1],e(4.7,5.1)),1,e(4.7,4.85));
       if(s>=5.35){if(!HOW.done){HOW.done=1;HOW.q=q;HUNT.tap(q[0],q[1]);}at(HOW.q[0],HOW.q[1],1+2*e(5.35,5.8),1-e(5.35,5.8));}}},
   northstrip:{slug:'north-fremantle',file:'along-queen-victoria-street',hour:9.2,pre:20,secs:10,still:.45,crf:26,setup:()=>{let i=0;const N=300;show(follow(()=>{const u=Math.min(1,i++/N),k=u*u*(3-2*u);return{x:2014+40*k,y:-54-36*k,h:3,a:0};},25,[-12,-4],[13,13],10));}},
+  esplanade:{slug:'esplanade-hotel',file:'around-the-corner',crf:25,hour:15.2,pre:10,secs:10,still:.42,setup:()=>{show(follow(()=>({x:-254,y:968,h:6,a:0}),56,[-140,-66],[27,23],10));}},
   swanhotel:{slug:'north-fremantle',file:'swan-hotel-lap',hour:9.2,pre:20,secs:9,still:.5,setup:()=>{show(follow(()=>({x:1868,y:143,h:4.4,a:0}),25,[48,-38],[13,13],9));}},
   // the same slow turn at each level of detail; the blog film is the three joined end to end
   detaillow:{detail:'low',slug:'detail-slider',file:'low',day:SAT,hour:16.2,pre:20,secs:3,setup:()=>{show(follow(()=>({x:-150,y:800,h:6,a:0}),330,[-30,-18],[17,17],3));}},
