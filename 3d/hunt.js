@@ -117,10 +117,8 @@ const CSS=`
 .hBtn.go{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);font-weight:700}
 .hBtn.go:hover{background:#8af7c8;color:var(--fp-bg,#0B1218)}
 #hunt :is(button,input,h2):focus-visible,#huntBtn:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}#hunt h2:focus{outline:none}
-body.phone #huntBtn{left:calc(62px + env(safe-area-inset-left));right:auto;bottom:calc(36px + env(safe-area-inset-bottom));height:44px;padding:0 12px}
-body.phone.tidy #huntBtn,body.phone.menu-open #huntBtn{display:none}
+body.phone #huntBtn{display:none} /* on phones it is in the menu, Things to see (#menuHunt) */
 @media (min-width:601px) and (max-width:900px){body.menu-open:not(.phone) #huntBtn{right:auto;left:calc(50% + 112px)}body.menu-open:not(.phone) #hint{display:none}} /* clear of the open menu */
-@media (max-width:360px){body.phone #huntBtn{gap:0;padding:0 8px;font-size:13px}body.phone #huntBtn svg{display:none}}
 body.hunting :is(#dock,#menuBtn,#main,#scrim,#tod,#topnav,#radio,#blogBtn,#aboutBtn,#dock,#news,#visits,#camBar,#coffeeBtn,#p30,#tidyBtn,#hint,#sel,#huntBtn){display:none!important}
 #hunt{position:fixed;inset:0;z-index:60;pointer-events:none;color:var(--fp-ink,#D6E2EA);font:400 15px/1.45 var(--fp-font,system-ui,sans-serif)}
 #hunt [hidden]{display:none!important}
@@ -186,7 +184,7 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
     catch(x){if(f.isConnected){b.disabled=false;msg.textContent=why(x);}}});
   // keep the keyboard inside an open dialog; Escape closes it
   addEventListener('keydown',e=>{if(wrapEl.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape'){leave();return;}if(e.key!=='Tab')return;const f=[...dlg.querySelectorAll('button,input')].filter(x=>!x.disabled),a=document.activeElement;if(e.shiftKey?a===f[0]||!f.includes(a):a===f[f.length-1]){e.preventDefault();f[e.shiftKey?f.length-1:0].focus();}},true);
-  btn.onclick=intro;
+  btn.onclick=intro;$('menuHunt').onclick=()=>{window.freoportCloseMenu();intro();};
 
   /* ---------- a round ---------- */
   const shuffle=a=>{for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]];}return a;};

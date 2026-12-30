@@ -20,7 +20,7 @@ import {makeTwoWheel} from './twowheel.js?v=7';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=3';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=2';
-import {makeDirector} from './director.js?v=72';
+import {makeDirector} from './director.js?v=73';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=18';
@@ -38,7 +38,7 @@ import {makeFences} from './fences.js?v=3';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
 import {makeCannon} from './cannon.js?v=3';
-import {makeHunt} from './hunt.js?v=5';
+import {makeHunt} from './hunt.js?v=6';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // moves the loading bar (tools/3d/loader.js) and lets the browser paint it

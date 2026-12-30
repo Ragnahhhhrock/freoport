@@ -89,7 +89,6 @@ input[type=range]{width:100%;margin:4px 0 0}
 #coffeeBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);font:600 13px var(--fp-mono,monospace);text-decoration:none;white-space:nowrap;box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));-webkit-tap-highlight-color:transparent}
 #coffeeBtn:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}
 #coffeeBtn b{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);padding:1px 6px;border-radius:var(--fp-radius,2px);font-weight:700}
-@media (max-width:600px){#coffeeBtn{left:calc(10px + env(safe-area-inset-left));transform:none;height:44px;bottom:calc(36px + env(safe-area-inset-bottom));font-size:13px;padding:0 12px}}
 #foot{position:absolute;left:10px;bottom:8px;right:10px;font-size:10.5px;color:#dfe5ea;text-shadow:0 1px 2px #000;pointer-events:none}
 #foot a{color:#7fd8ff;pointer-events:auto;text-decoration:underline}
 @media (max-width:600px){
@@ -179,32 +178,28 @@ body #hint{bottom:calc(266px + env(safe-area-inset-bottom));font-size:12px;trans
 /* shorter screens: the units sit side by side */
 @media (min-width:861px) and (max-height:899px){#dockU{flex-direction:row;align-items:flex-start}}
 @media (min-width:601px) and (max-height:620px){#dockU{flex-direction:row;align-items:flex-start}.unit{width:206px;padding:6px 10px 8px}.unit .dial,#sea .dial{width:48px;height:48px}.unit .v,#sea .v{font-size:22px}.unit .ub{gap:8px}}
-@media (max-width:600px){#dock{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(118px + env(safe-area-inset-top));align-items:stretch}#dockT{width:auto}#dockT button{height:44px;font-size:13px}#dockU{flex-direction:row;align-items:flex-start}.unit{flex:1 1 0;width:auto;min-width:0;padding:6px 8px 8px}.unit .dial,#sea .dial{width:44px;height:44px}.unit .v,#sea .v{font-size:22px}.unit .ub{gap:8px}#sea .td{column-gap:8px}#sea .td .v{font-size:15px}#sea .td svg{height:30px}.unit .l{font-size:11.5px}}
 @media (max-height:480px){#dock{gap:6px}#sea .td :is(svg,.m),#windW{display:none}#sea .td{margin-top:4px;padding-top:4px}#sea .td>div{display:flex;align-items:baseline;gap:8px}#sea .td .v{font-size:14px}}
 /* latest update: title of the newest blog post, under the instrument units; filled in by tools/build-blog.js */
 #news{position:fixed;right:12px;top:calc(62px + var(--dk,42px));z-index:2;display:block;width:264px;padding:8px 12px 10px;background:rgba(18,28,37,.94);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);color:var(--fp-ink-strong,#fff);font:500 14px/1.35 var(--fp-font,system-ui,sans-serif);text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.35)}
 #news small{display:block;margin-bottom:2px;color:var(--fp-phosphor,#5CF2B0);font:500 11px/1.5 var(--fp-mono,monospace)}
 #news:hover{background:var(--fp-panel-hi,#1B2A36)}#news:hover span{text-decoration:underline}
 #news:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
-@media (max-width:600px){#news{left:calc(10px + env(safe-area-inset-left));right:auto;top:calc(126px + var(--dk,52px) + env(safe-area-inset-top));width:min(264px,calc(100% - 20px));padding:6px 10px 8px;font-size:13px}}
 /* the newest post's picture: beside the title where room is short, across the top of the panel on taller screens */
 #news.th{display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto 1fr;column-gap:10px;box-sizing:border-box;width:290px;padding:8px}#news.th img{grid-row:1/3;align-self:start;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--fp-radius,2px);background:var(--fp-bg,#0B1218)}
 @media (min-width:601px) and (min-height:821px){#news.th{display:block;width:264px;padding:0 0 10px;overflow:hidden}#news.th img{margin-bottom:8px;border-radius:0}#news.th :is(small,span){margin-left:12px;margin-right:12px}#news.th span{display:block}}
-@media (max-width:600px){#news.th{width:min(290px,calc(100% - 20px))}body.visits #news.th{width:auto;grid-template-columns:52px 1fr;column-gap:8px;padding:6px}body.visits #news.th img{height:100%;aspect-ratio:auto}}
-@media (max-width:389px){body.visits #news.th{grid-template-columns:38px 1fr}}@media (max-width:374px){body.visits #news.th{display:block}body.visits #news.th img{display:none}}
 @media (max-height:480px){#news,#news.th{display:none}}
-/* phones start tidy: only Menu, the sound button and Controls over the port; Controls shows the rest (DESIGN.md, "Phone view"). The radio button stays while the radio is playing, so it can be stopped */
+/* phones start tidy: only Menu, the sound button and Controls over the port; Controls adds the time slider, camera player and view menus, and nothing else (DESIGN.md, "Phone view"). The radio button stays while the radio is playing, so it can be stopped */
 #tidyBtn,#foot .sm{display:none}
 body.phone #tidyBtn{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(36px + env(safe-area-inset-bottom));z-index:5;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));font:600 14px var(--fp-font,system-ui,sans-serif);cursor:pointer;touch-action:manipulation}
 #tidyBtn:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
 body.phone #foot .lg{display:none}body.phone #foot .sm{display:inline}
 body.phone #ctl{bottom:calc(92px + env(safe-area-inset-bottom))}
-body.phone.tidy :is(#tod,#blogBtn,#dock,#news,#ctl,#coffeeBtn,#p30,#radioPlay[aria-pressed=false]){display:none}
+body.phone.tidy :is(#tod,#ctl),body.phone :is(#blogBtn,#dock,#news,#coffeeBtn,#p30,#radioPlay[aria-pressed=false]){display:none}
+/* what a phone leaves off the port altogether is in the menu instead */
+body:not(.phone) .ph,body:has(#radioPlay[aria-pressed=true]) #menuRadio{display:none}#main .lk a{display:inline-block;margin-right:18px;line-height:44px}
+/* on its side: close the gap Blog leaves */@media (min-width:601px){body.phone #tod{right:calc(12px + env(safe-area-inset-right))}body.phone:not(.tidy) #radio{right:calc(322px + env(safe-area-inset-right))}}@media (min-width:601px) and (max-width:640px){body.phone:not(.tidy) #radio{right:calc(282px + env(safe-area-inset-right))}}
 body.phone.tidy #radio{right:calc(12px + env(safe-area-inset-right))}
-body.phone #coffeeBtn{left:calc(10px + env(safe-area-inset-left));transform:none;bottom:calc(36px + env(safe-area-inset-bottom));box-sizing:border-box;width:44px;height:44px;padding:0;justify-content:center;font-size:18px}
-body.phone #coffeeBtn :is(span,b){display:none}
-body.phone.menu-open :is(#p30,#coffeeBtn,#tidyBtn),body.phone:not(.tidy) #hint{display:none}
-@media (max-width:380px){body.phone #p30 span{display:none}}
+body.phone.menu-open #tidyBtn,body.phone:not(.tidy) #hint{display:none}
 body.phone.tidy #sel{width:calc(100% - 20px);bottom:calc(92px + env(safe-area-inset-bottom))}
 body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 </style>
@@ -230,7 +225,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/the-flat-map-view-is-now-just-a-backup/"><img src="/blog/img/thumbs/map-view-backup.jpg?v=f353e89cdb" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>The flat map view is now just a backup</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/phone-controls-now-show-only-the-essentials/"><img src="/blog/img/thumbs/simpler-phone-controls.jpg?v=aca6f45260" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Phone controls now show only the essentials</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
   <details name="menu"><summary>Transport</summary>
@@ -256,6 +251,7 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
     <div class="src">Sample ships, simulated cargo.</div>
   </details>
   <details name="menu"><summary>Things to see</summary>
+    <div class="btns ph"><button type="button" id="menuRadio">Play radio</button></div>
     <div class="btns" id="pplGo"><button data-v="1545,-725,12,2.6,22">Port Beach</button><button data-v="-590,640,10,-1.75,24">Bathers Beach</button></div>
     <div class="btns" id="wildGo"><button data-k="birds">Seabirds</button><button data-k="dolphin">Dolphins</button><button data-k="sealion">Sea lions</button></div>
     <div class="btns"><button id="mtchBtn">Preview match day</button></div><div id="mtch"></div>
@@ -264,11 +260,13 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
   <details name="menu"><summary>Settings</summary>
     <div class="set">Weather</div>
     <div class="btns" id="wxBtns"><button data-w="live" class="on">Live</button><button data-w="clear">Clear</button><button data-w="cloudy">Cloudy</button><button data-w="rain">Rain</button><button data-w="storm">Storm</button><button data-w="fog">Fog</button></div>
+    <div class="ph" id="wxNow"></div>
     <div class="src" id="wxSrc"></div>
     <div class="set">Speed</div>
     <div class="btns" id="spdBtns"><button data-s="1" class="on">1x</button><button data-s="3">3x</button><button data-s="8">8x</button></div>
   </details>
   <details name="menu"><summary>About</summary>
+    <div class="lk ph"><a href="/blog/">Blog</a><a href="https://donate.stripe.com/5kQ28j521aWh7t66ewaAw0g" target="_blank" rel="noopener">Buy me a coffee</a><a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a><a href="https://30products30days.com/?ref=badge" target="_blank" rel="noopener">30 Products 30 Days</a></div>
     <p>A simulated model of the Port of Fremantle. Not live, and not for navigation. Not affiliated with Fremantle Ports, the Public Transport Authority, the ferry operators or the University of Notre Dame. There is also a <a href="/">3D version</a>.</p>
     <details class="sub"><summary>Sources and credits</summary>
       <p><b>Estimates.</b> Cranes, trucks, containers, crowds, passenger numbers and train lengths are simulated or estimated. Road traffic is typical for the hour, and only some freight train times are published. Tide is a sea level model, not a gauge.</p>
@@ -331,11 +329,12 @@ function set(o,save){open=o;m.classList.toggle('hide',!o);document.body.classLis
 b.addEventListener('click',function(){set(!open,true)});
 sc.addEventListener('click',function(){set(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&open)set(false)});
-window.freoportCloseMenu=function(){if(mq.matches&&open)set(false)};
+window.freoportCloseMenu=function(){if(PHONE.matches&&open)set(false)};
 if(mq.addEventListener)mq.addEventListener('change',function(e){set(!PHONE.matches&&stored()==='1')});
 set(!PHONE.matches&&stored()==='1');
 var tb=document.getElementById('tidyBtn'),I='<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="',tidy=function(o){document.body.classList.toggle('tidy',o);tb.setAttribute('aria-expanded',!o);tb.innerHTML=I+(o?'M1.5 4.5h7M12.5 4.5h2M1.5 11.5h2M7.5 11.5h7"/><circle cx="10.5" cy="4.5" r="2"/><circle cx="5.5" cy="11.5" r="2"/></svg>Controls':'M3 3l10 10M13 3 3 13"/></svg>Hide')};
 tb.addEventListener('click',function(){tidy(!document.body.classList.contains('tidy'))});tidy(true);
+document.getElementById('menuRadio').addEventListener('click',function(){document.getElementById('radioPlay').click();set(false)});
 var h=document.getElementById('hint');
 if(matchMedia('(pointer:coarse)').matches&&h){h.innerHTML='One finger: <span id="hintMode">pan</span><br>Pinch: zoom &middot; twist: rotate';
 var fade=function(){h.classList.add('gone')};setTimeout(fade,12000);document.getElementById('c').addEventListener('pointerdown',fade,{once:true});}
@@ -3041,6 +3040,7 @@ function unitStats(){
   const hm=ms=>new Date(ms).toLocaleTimeString('en-AU',{timeZone:'Australia/Perth',hour:'2-digit',minute:'2-digit',hour12:false});
   set('tdL','Tide'+(timeMode==='live'?'':' at '+hm(simDate().getTime())));set('tdN',(env.tide<0?'\u2212':'+')+Math.abs(env.tide).toFixed(2));set('tdR',env.tideRate>.012?'\u2191 rising':env.tideRate<-.012?'\u2193 falling':'slack');
   const nx=[['high',env.tideHi],['low',env.tideLo]].filter(x=>x[1]).sort((a,b)=>a[1].t-b[1].t);set('tdH',env.tideLive&&nx.length?nx.map(x=>x[0]+' '+hm(x[1].t)).join(' \u00b7 '):'estimated tide');
+  set('wxNow','Wind '+$('windN').textContent+' km/h '+compass(env.windDir)+', swell '+$('swN').textContent+' m, tide '+$('tdN').textContent+' m'); // phones: the units are not over the port
 }
 function stats(){
   const d=simDate();renderTrains();renderFreight();if($('orgMenu').open)$('orgBoard').innerHTML=PORT.board();
