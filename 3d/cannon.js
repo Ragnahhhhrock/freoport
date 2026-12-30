@@ -3,7 +3,7 @@
    It also fires a few seconds after the camera arrives (the "Round House cannon" view, or the tour), whatever the hour. No scheduled shots in heavy rain.
    Everything follows q, the seconds since the shot (negative before it), so the picture depends only on the clock: ball up, ball down with the shot, smoke away on the live wind, visitors in and out.
    The Round House guides say the gun has no recoil (City of Fremantle), so the carriage stays still. Sizes, deck layout and crowd are estimates. To test: CANNON.call() in the console; the sound is in sound.js. */
-export const DECK={x:-477,z:546,a:Math.PI+.25},MAST={x:-458,z:541};   // plan position on the clear turf of the bluff; a is the way the gun points, out to sea
+export const DECK={x:-453.4,z:553,a:Math.PI+.25},MAST={x:-453.6,z:539.8};   // plan position on the clear turf of the bluff; a is the way the gun points, out to sea
 const AXIS=1.13,GX=2.2,EL=.12,FWD=1.18,UP=9.3,DOWN=1.05,BALL=-2.1;     // height of the barrel, place of the trunnions, elevation, trunnions to muzzle; time ball raised and lowered
 
 /* fixed parts, called from landmarks.js with its own building tools */
@@ -56,7 +56,7 @@ export function makeCannon({THREE,K,GY,scene,small,crowd,blTop}){
   let lens=800;
 
   /* ---------- a guide, the honorary gunner and up to eleven visitors, who walk over from the Round House and back ---------- */
-  const WAY=[[-436,544],[-447,549],[-460,550]],VN=small?7:11,who=[],R=Math.random;Math.random=rnd;
+  const WAY=[[-428,545],[-433,551],[-440,555]],VN=small?7:11,who=[],R=Math.random;Math.random=rnd;
   try{const spot=[[.35,1.15,-.35],[.3,-1.35,.3]];for(let i=0;i<VN;i++)spot.push([-2.3-(i%2)*.95-rnd()*.2,-2.9+(i>>1)*1.12+(i%2)*.5,0]);
     spot.forEach(([x,z,t],i)=>{const p=PEOPLE.look(false);if(i<2){p.sh=i?'#e9ecee':'#1f2c4a';p.pt='#23262b';p.tr=null;}const e=plan(x,z),off=(rnd()-.5)*1.3,L=[...WAY.map(w=>[w[0],w[1]+off]),e],s=[0];for(let j=1;j<L.length;j++)s.push(s[j-1]+Math.hypot(L[j][0]-L[j-1][0],L[j][1]-L[j-1][1]));
       who.push({p,L,s,a:DECK.a+t,x,on:x>-4.5,arr:(i<2?-34:-14)-i*1.35,dep:(i<2?34:17)+i*1.35,cheer:i>1&&rnd()<.45,g:0});});}finally{Math.random=R;}
