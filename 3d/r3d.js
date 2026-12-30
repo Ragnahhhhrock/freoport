@@ -7,6 +7,7 @@ import {makeTerrain,lift} from './terrain.js?v=4';
 import {makeKit} from './kit.js?v=9';
 import {makeStructures,setLandmarks} from './structures.js?v=32';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
+import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=10';
 import {makeVessels,trolleyZ} from './vessels.js?v=24';
 import {makeHarbourRail} from './harbourrail.js?v=2';
@@ -120,11 +121,15 @@ async function boot(){
   const two=makeTwoWheel({THREE,K,scene,GY,pool});
   const pB1=pool(G.busOpt,K.vcS,70),pB2=pool(G.busGas,K.vcS,30),pBF=pool(G.busArtF,K.vcS,40),pBR=pool(G.busArtR,K.vcS,40),pBD=pool(G.busLeaf,vc,640),pIn=pool(new THREE.BoxGeometry(1,1,.02),K.lampMat('#ffe9c4',.75),160),pStr=pool(G.straddle,K.vcS,30),pSsp=pool(G.strSpread,vc,30),pRop=pool(G.strRope,vc,120),pUte=pool(G.ute,K.vcS,6),pLoc=pool(G.loco,K.vcS,1),pWag=pool(G.wagon,K.vcS,50),pStk=pool(G.stacker,K.vcS,2),pBom=pool(G.boom,vc,4),pSpr=pool(G.spread,vc,2),pBoat=pool(G.launch,vc,12);pB1.kind='busOpt';pB2.kind='busGas';pBF.kind='busArtF';pBR.kind='busArtR';
   const pRail={};for(const c in rly.cars)pRail[c]=[pool(rly.cars[c].k,railM,10),pool(rly.cars[c].g,railG,10)];const pWay=pool(rly.door.way,railM,60),pLeaf=pool(rly.door.leaf,railM,120),rails=[...Object.values(pRail).flat(),pWay,pLeaf];
-  {const C=['#e9ecee','#c9ced2','#2d3338','#8b1f22','#28497a','#dfe2e4','#7d8488','#f0f1f1'],L=one('newcars').v.filter(([x,z])=>!inWorks(x,z)).map(([x,z],i)=>({x,y:GY+.12,z,a:Math.PI/2,c:C[Math.floor(rnd()*rnd()*8)]})).concat(xSlots.filter(s=>s.car&&!inBeachLots(s.x+4,s.y+2)).map(s=>({x:s.x+4,y:GY+.12,z:s.y+2,a:0,c:pick(C)})).filter(s=>!inTruckArea(s.x,s.z)));const P=low?L.filter((c,i)=>i%3===0):L;if(P.length)scene.add(inst(G.sedan,K.paint,P));}
+  const parkedCars=[];
+  {const C=['#e9ecee','#c9ced2','#2d3338','#8b1f22','#28497a','#dfe2e4','#7d8488','#f0f1f1'],L=one('newcars').v.filter(([x,z])=>!inWorks(x,z)).map(([x,z],i)=>({x,y:GY+.12,z,a:Math.PI/2,c:C[Math.floor(rnd()*rnd()*8)]})).concat(xSlots.filter(s=>s.car&&!inBeachLots(s.x+4,s.y+2)).map(s=>({x:s.x+4,y:GY+.17,z:s.y+2,a:-s.a,c:pick(C)})).filter(s=>!inTruckArea(s.x,s.z)));const P=low?L.filter((c,i)=>i%3===0):L,by=new Map();
+   // in patches of 160 m: the full car when the camera is near, a plain shape of the same size and colour further off
+   const far=new Kit().box(0,.32,0,4.9,.56,1.86,'#ffffff').box(-.25,.88,0,2.7,.4,1.6,'#27313a').box(-.3,1.28,0,1.9,.1,1.5,'#ffffff').box(0,.02,0,3.9,.34,1.7,'#1b1d20').geo();
+   P.forEach(c=>{const k=Math.floor(c.x/160)+','+Math.floor(c.z/160);by.has(k)?by.get(k).push(c):by.set(k,[c]);});by.forEach(q=>{const full=inst(G.sedan,K.paint,q),plain=inst(far,K.paint,q);full.visible=false;scene.add(full,plain);parkedCars.push({full,plain,x:q.reduce((a,c)=>a+c.x,0)/q.length,z:q.reduce((a,c)=>a+c.z,0)/q.length});});}
   const loose=K.boxes(420);loose.castShadow=true;for(let i=0;i<420;i++)loose.setMatrixAt(i,Z0);scene.add(loose);let ln=0;
   const putBox=(x,y,z,a,c,L=12.19,rz=0)=>{if(ln>=420)return;O.position.set(x,y,z);O.rotation.set(0,-a,rz,'YZX');O.scale.set(L,2.59,2.44);O.updateMatrix();loose.setMatrixAt(ln,O.matrix);if(c&&c.c)K.boxStyle(loose,ln,c.L,c.c,c.w);else K.boxStyle(loose,ln,null,c||'#9a4a32');ln++;};
   const beach=makeBeachCars({THREE,K,GY,scene,vehicles:G,small}),tma=makeTruckPark({THREE,K,GY,scene,vehicles:G,small});
-  makeFences({THREE,K,scene,GY});
+  makeFences({THREE,K,scene,GY});makeMarkings({THREE,K,GY,scene,low});
   /* ---------- the container train and the reach stackers at North Quay Rail Terminal (freight.js). Every box keeps its own place in the pool, so its weathering never changes ---------- */
   const FB=210,fbox=K.boxes(FB);for(let i=0;i<FB;i++)fbox.setMatrixAt(i,Z0);scene.add(fbox);
   const stA=[0,0],stW=[0,0];function drawFreight(dt){const o=frNow;if(!o)return;const bog=(c,b)=>o.moving?[bogie(FREIGHT.at,c.s+b,c.a),bogie(FREIGHT.at,c.s-b,c.a)]:[0,0];const y0=rly.RY;for(let i=0;i<FB;i++)fbox.setMatrixAt(i,Z0);let sty=false;
@@ -310,7 +315,7 @@ async function boot(){
 
   let frameNo=0,slow=0,tacc=0;
   window.R3D={detail:lod,trees:veg,hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,ocean,camera,scene,renderer:R,folk,tow,deck:dkf,mole:mof,
-    frame(t,dt){frameNo++;director.tick(dt);updView();sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);hunt.tick(t,dt);shadows();
+    frame(t,dt){frameNo++;director.tick(dt);updView();for(const q of parkedCars){const n=Math.hypot(camera.position.x-q.x,camera.position.y-GY,camera.position.z-q.z)<(small?230:380);q.full.visible=n;q.plain.visible=!n;}sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);hunt.tick(t,dt);shadows();
       R.info.render.frame++; // three.js uploads instance positions once per frame number, and a shadow pass uses up the next one: without this, people and vehicles are drawn one step behind after every shadow update
       R.render(scene,camera);overlay(t);
       // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail
