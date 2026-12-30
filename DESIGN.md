@@ -62,6 +62,8 @@ Home page only; both hide during a Freo Hunt. Styles are in `MGM` in `tools/3d/b
 
 `#camPlay`, the camera player, is a fixed width (full width on phones) and must never resize or move when the view changes. Captions take the space left over: one line on desktop, up to two on phones. Nothing in `#camRow` may change width when selected, so mark the active button without changing its font weight, and the sighting button sits above the player, out of the flow.
 
+The link button (`.ln`) is the last thing in the player, at its right end. Pressed, the chain turns to a tick and the caption reads "Link copied" for about two seconds; nothing moves or changes size.
+
 ### Freo Hunt
 `#huntBtn` sits beside the coffee button on desktop and beside the coffee icon on phones, where it shows only while Controls is open. It is a game, not a view, so it stays out of the menu row. While a hunt is on, `body.hunting` hides every other control and all labels. The game uses the standard panel and ghost button, with one filled phosphor button per state. The clock turns amber for the last 10 seconds, and always shows the number too. Clues are read out by screen readers; Enter taps the ring in the middle of the view for keyboard players. Styles are in `3d/hunt.js`. The start screen is a short silent film, three steps, and Start game beside High scores. The high score table marks the player's own new row in phosphor and bold.
 
