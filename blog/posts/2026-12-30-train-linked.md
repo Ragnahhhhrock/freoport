@@ -27,14 +27,15 @@ Boxes beside the track used to change by themselves: the ones just landed vanish
 
 ## The trucks' new route
 
-Yard trucks leave the truck lane by the port road, drive along beside the stackers and come back through the east gate. They always go forwards. Six stacks of boxes were taken out of the model to give them room.
+Yard trucks leave the truck lane by the port road, drive along beside the stackers and come back through the east gate. They always go forwards. Between jobs they now turn straight into the next aisle when it is on their way, rather than always going round the far end of the port. Six stacks of boxes were taken out of the model to give them room.
 
 ## Follow it
 
-Open the menu and choose **Port organiser**. It shows how many boxes are on the train, how many are beside the track, and where each moving box is going.
+Open the menu, then **Ships**, then **Container moves**. It shows how many boxes are on the train, how many are beside the track, and where each moving box is going.
 
 ## Good to know
 
 - Each train now has 36 loaded wagons out of 50. That comes from published figures: about 240,000 TEU by rail in 2025-26 and about five trains a day each way. A TEU is one 20 ft container.
 - Which wagons are loaded, the columns beside the track, the truck route and the stackers' speeds are estimates.
+- In the shortest gap between trains, about 32 of the 36 boxes were ready in our test.
 - Road trucks at the terminal gates still carry their own loads.
