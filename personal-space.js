@@ -37,6 +37,7 @@ const SPACE=(function(){
     if(!q)A.set(who,q={x,y,a,mv:0,ph:Math.random()*TAU,s:0,on:false,lag:9,vx:0,vy:0,px:x,py:y,tx:x,ty:y,hx:x,hy:y,C:[],sp:0,stuck:0,hold:0,out:false,seen:0,l:0,c:0,r:R,z:0,off,top,k,wa:a});
     q.tx=x;q.ty=y;q.wa=a===a?a:q.wa;q.z=z;q.k=k;q.r=R*k;q.off=off;q.top=top;q.l=layerOf(on);q.seen=F;return q;}
      // q.no, if set: a function that says whether a point is off limits, for something that moves, such as a bus at a stop. Somebody already inside may still move towards their place, such as the door
+     // q.sk, if set: a skateboarder (3d/skaters.js), who looks ahead for others and brakes in good time, so holds a line that only just clears them
   const N=[];
   function around(q,x,y,m){N.length=0;const i0=ix(x-m),i1=ix(x+m),j0=ix(y-m),j1=ix(y+m);for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const k=key(q.l,i,j);for(const M of[cells,still]){const c=M.get(k);if(c)for(const o of c)if(o!==q&&o.l===q.l&&Math.abs(o.z-q.z)<1.7&&Math.abs(o.x-x)<m+.6&&Math.abs(o.y-y)<m+.6)N.push(o);}}return N;}
   const clear=(q,x,y)=>{for(const o of N){const dx=o.x-x,dy=o.y-y,r=q.r+o.r+GAPX;if(dx*dx+dy*dy<r*r)return false;}return true;};
@@ -56,7 +57,7 @@ const SPACE=(function(){
     if(D>1e-4){const cap=q.top||Math.max(q.sp,.9)+Math.min(.9,Math.max(0,lag-.12)),v=Math.min(cap,(C.length?D:d)/h);gx/=d||1;gy/=d||1;const wx=gx*v,wy=gy*v;
       around(q,q.x,q.y,2.7);const ok=(a,b)=>lag<.12||q.l||q.off>9||may(q.x+a*h,q.y+b*h,exact(q.hx,q.hy)|exact(q.x,q.y),q);
       q.hold-=h;if(q.hold>0&&D>.3&&clear(q,q.x+q.vx*h,q.y+q.vy*h)&&ok(q.vx,q.vy)){vx=q.vx;vy=q.vy;} // keep to the last decision for a moment
-      else if(!N.length||(meet(q,wx,wy)>=HOR*.8&&clear(q,q.x+wx*h,q.y+wy*h)&&ok(wx,wy))){vx=wx;vy=wy;}
+      else if(!N.length||((q.sk||meet(q,wx,wy)>=HOR*.8)&&clear(q,q.x+wx*h,q.y+wy*h)&&ok(wx,wy))){vx=wx;vy=wy;}
       else{const u=Math.min(cap,Math.max(q.sp,D/.4)),sx=q.hx-q.px,sy=q.hy-q.py,ux=C.length?g[0]-q.px:sx,uy=C.length?g[1]-q.py:sy,ul=Math.hypot(ux,uy),nx=ul>.05?-uy/ul:-gy,ny=ul>.05?ux/ul:gx,here=(q.x-q.px)*nx+(q.y-q.py)*ny,own=q.l||q.off>9?0:exact(q.hx,q.hy)|exact(q.x,q.y);
         let best=v/cap*1.25+Math.min(2,q.stuck*.5);
         for(const f of[1,.6,.3])for(let i=0;i<TURN.length;i++){const a=TURN[i],c=Math.cos(a),s=Math.sin(a),px=(gx*c-gy*s)*u*f,py=(gx*s+gy*c)*u*f,X=q.x+px*h,Y=q.y+py*h;

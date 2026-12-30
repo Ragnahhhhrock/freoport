@@ -4,6 +4,7 @@
    F(left, right) is a wall frame as seen from the street: x runs left to right, y up, z out over the footpath. Walls stand inside the plots, so piers and cornices stay within them.
    The ground is nearly level under the wool stores but climbs behind The Mantle, so everything here is fixed: walls start at quay level and the hill meets them.
    WOOL_REPLACED lists the plain footprints these stand in for. Check: node tools/audit/woolstores.js */
+import {makeLedge,BREAKS} from './skaters.js?v=1';
 export const WOOL_REPLACED=[[470,615],[860,590],[915,550],[964,540],[965,570]];
 export function makeWoolStores({small,THREE,root,put,light,text,offset}){
   const BR='#c4705a',BR2='#b5644f',WH='#ebe8df',CREAM='#d8cfb8',MAR='#5f2a2b',GL='#33434e',DK='#23272a',IRON='#4b4648';
@@ -56,9 +57,11 @@ export function makeWoolStores({small,THREE,root,put,light,text,offset}){
     const c=f.L/2;f.bx(c-2.2,c+2.2,5.1,14.4,0,.22,'#b9b3a4').bx(c-1.7,c+1.7,5.5,14,.22,.26,'#a7aba6','corr');for(const y of[7.4,9.1,10.9,12.4])f.bx(c-1.7,c+1.7,y,y+.16,.26,.36,DK);}
    // Cantonment Street: tall ground floor under a rusty canopy
    {const f=F([420.5,658.3],[522.2,640.5]),L=f.L,w=5.95,x1=8*w;old(f,0,8,w,[[7.7,2.5,1]]);
-    const n=9,v=(L-x1)/n;for(let i=0;i<n;i++)for(const s of[-1,1]){const x=x1+(i+.5)*v+s*v*.23;board(f,x,6.9,2,1.7);f.bx(x-1.15,x+1.15,3.7,4.7,0,.08,DARK,'corr');}for(let i=1;i<n;i+=1)pipe(f,x1+i*v,10,'#4e4a44',.12);
-    for(let i=0;i<8;i++){const x=(i+.5)*w;f.bx(x-1.2,x+1.2,3.7,4.7,0,.08,DARK,'corr');if(i===1||i===5)f.bx(x-1.7,x+1.7,0,4.9,0,.12,'#31353a').bx(x-1.5,x+1.5,.1,4.7,.12,.15,'#5c5f62','corr');}
-    f.bx(0,L,0,.45,0,.5,'#8a857b');bills(f,.6,L-.6,.45,.3); // the low ledge the skateboarders fought for
+    const n=9,v=(L-x1)/n;for(let i=0;i<n;i++)for(const s of[-1,1]){const x=x1+(i+.5)*v+s*v*.23;board(f,x,6.9,2,1.7);f.bx(x-1.15,x+1.15,3.7,4.7,0,.08,DARK,'corr');}for(let i=1;i<n;i+=1){let x=x1+i*v;for(const[p,q]of BREAKS)if(x>p-.3&&x<q+.3)x=x-p<q-x?p-.4:q+.4;pipe(f,x,10,'#4e4a44',.12);} // clear of the doorways
+    for(let i=0;i<8;i++){const x=(i+.5)*w;f.bx(x-1.2,x+1.2,3.7,4.7,0,.08,DARK,'corr');if(i===1||i===4)f.bx(x-1.7,x+1.7,0,4.9,0,.12,'#31353a').bx(x-1.5,x+1.5,.1,4.7,.12,.15,'#5c5f62','corr');}
+    for(let i=0;i<8;i++)if(i!==1&&i!==4&&i!==6)bills(f,i*w+.7,(i+1)*w-.7,.9,.02);bills(f,x1+.5,L-.6,.9,.02);makeLedge(f,small); // the ledge the skateboarders fought for (skaters.js)
+    // the old entrance, with its curved pediment
+    {const x=6.5*w,k=['#26304a','#3b4760'];f.bx(x-1.75,x+1.75,.49,3.1,.02,.12,'#191c22').bx(x-1.95,x+1.95,3.1,3.42,0,.3,CREAM);f.ext(Array.from({length:13},(_,i)=>{const a=Math.PI*(1-i/12);return[x+Math.cos(a)*1.25,3.42+Math.sin(a)*.5];}),0,.22,CREAM);for(const[a,c]of[[-1.55,-.95],[-.8,.45],[.6,1.5]])f.bx(x+a,x+c,.95,2.85,.12,.16,k[0]).bx(x+a+.1,x+c-.1,1.4,2.75,.16,.18,'#3c4247');}
     let d=2.6;for(;d>.7;d-=.2){let ok=true;for(let i=0;i<=40&&ok;i++){const p=new THREE.Vector3(L*i/40,0,d+.1).applyMatrix4(f.m);ok=!nearRoad(p.x,p.z,.3);}if(ok)break;}
     if(d>.7){f.bx(-.1,L-1.5,5.2,5.32,0,d,'#8e7f76','corr').bx(-.15,L-1.4,5.05,5.45,d,d+.09,'#c3b9a8');for(let x=1;x<L-1.5;x+=w)f.beam([x,4.2,.1],[x,5.15,d-.2],.09,'#7a3f2c',.14);}
     for(const x of[12,36,60,84])light(f,x,4.7,1.2,7);}
