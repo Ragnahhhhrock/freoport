@@ -5,6 +5,9 @@ type: feature
 category: Port Operations
 summary: Fremantle's tall ship is now in the model: a three-masted barquentine alongside B Berth at Victoria Quay that sails out and returns on the voyage dates published by Leeuwin Ocean Adventure.
 image: /blog/img/sts-leeuwin-ii/under-sail.jpg
+seoTitle: STS Leeuwin II: Fremantle's tall ship in 3D
+guide: guide-watch-ships
+keywords: STS Leeuwin II, tall ship Fremantle, Victoria Quay, Leeuwin Ocean Adventure
 ---
 
 STS Leeuwin II, Australia's largest sail training ship, is alongside at her home berth in Fremantle, so she is now in the model too.

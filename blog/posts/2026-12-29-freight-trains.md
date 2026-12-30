@@ -6,6 +6,9 @@ type: feature
 category: Port Operations
 summary: A 50-wagon container train now follows the real freight line up the coast, over the river bridge and into North Quay Rail Terminal, where it is unloaded and loaded again.
 image: /blog/img/2026-12-29-freight-trains/bridge.jpg
+seoTitle: Fremantle container trains and North Quay Rail Terminal
+guide: guide-fremantle-port
+keywords: Fremantle freight train, North Quay Rail Terminal, container rail
 ---
 
 Fremantle does have a freight railway to the port, and it is busy: a record 26.4 per cent of the Inner Harbour's containers went by rail in 2025-26. The model used to show a short train that appeared inside the terminal and vanished again. It now runs the whole line.

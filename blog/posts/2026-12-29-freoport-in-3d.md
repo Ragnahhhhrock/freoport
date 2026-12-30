@@ -5,6 +5,9 @@ type: feature
 category: Scenery
 summary: A full 3D version of the port is open, with rebuilt ships, cranes, bridges and landmarks, real shadows and a free camera.
 image: /blog/img/freoport-in-3d/cranes.jpg
+seoTitle: Fremantle Port in 3D: explore the harbour
+guide: guide-fremantle-port
+keywords: Fremantle Port 3D model, Fremantle Harbour, Freoport
 ---
 
 There is now a full 3D version of the port on the [home page](https://freoport.com/). It runs the same simulation as the map view, with the same weather, clock, ship schedule and radio, but you can fly down to the wharf and look up at the cranes.

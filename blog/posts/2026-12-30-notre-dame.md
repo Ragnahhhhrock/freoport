@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: More than 30 of the university's old warehouses, banks and hotels have been rebuilt from street photos, including the P&O Hotel, which the model was missing altogether.
 image: /blog/img/notre-dame/round-the-hotel.jpg
+seoTitle: University of Notre Dame Fremantle campus in 3D
+guide: guide-things-to-do
+keywords: Notre Dame Fremantle, West End Fremantle, heritage buildings
 ---
 
 The University of Notre Dame Australia has no walled campus in Fremantle. It lives in the West End, in old warehouses, banks and hotels scattered along Mouat, Henry, High, Croke and Phillimore Streets. Until now nearly all of them were plain boxes in the model. They have been rebuilt from street photos.

@@ -5,6 +5,9 @@ type: feature
 category: Roads & Traffic
 summary: Twenty-one real bus routes now run through the model on their published streets, stops and times, with buses modelled on the ones that work them.
 image: /blog/img/timetabled-buses/canning-highway.jpg
+seoTitle: Fremantle bus routes on the Transperth timetable
+guide: guide-things-to-do
+keywords: Fremantle buses, Transperth, Fremantle bus routes
 ---
 
 The model used to scatter a few generic buses at random. They are gone. Every bus you see now is a real timetabled trip, on its real route, at its real time.

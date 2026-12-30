@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 summary: The one o'clock gun at the Round House now fires, with a flash, a boom, drifting smoke and the time ball dropping on the signal mast.
 image: /blog/img/round-house-cannon/gun.jpg
+seoTitle: Round House cannon, Fremantle: the 1pm gun in 3D
+guide: guide-round-house
+keywords: Round House Fremantle, one o'clock gun, time ball, Arthur Head
 ---
 
 The Round House has a cannon that is fired at 1 pm. The model had a small one that never went off. It has been rebuilt, and now it does.

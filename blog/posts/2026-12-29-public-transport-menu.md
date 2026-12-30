@@ -6,6 +6,9 @@ type: feature
 category: Interface
 image: /blog/img/public-transport-menu/train-bridge.jpg
 summary: A new Public transport menu lists every train and bus heading into or leaving Fremantle. Pick one and the camera follows it.
+seoTitle: Fremantle trains and buses: follow one in 3D
+guide: guide-things-to-do
+keywords: Fremantle public transport, Transperth, Fremantle Line
 ---
 Trains and buses used to sit in separate parts of the menu, and finding one only took you to where it was at that moment. They now share one **Public transport** menu, and the camera stays with the one you choose.
 

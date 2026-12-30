@@ -6,6 +6,9 @@ type: feature
 category: Scenery
 image: /blog/img/mole-ship-watchers/watching.jpg
 summary: People now sit on the rocks by both mole lighthouses, and more walk out to watch when a ship is arriving or leaving.
+seoTitle: Ship watching from Fremantle's North and South Moles
+guide: guide-watch-ships
+keywords: ship watching Fremantle, North Mole, South Mole
 ---
 The rocks by the lighthouses are a good place to watch ships come and go. Now people do.
 

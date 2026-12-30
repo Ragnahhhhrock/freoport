@@ -5,6 +5,9 @@ type: fix
 category: Roads & Traffic
 summary: The new bridge no longer floats between the banks. Both ends ramp down to ground level and meet the roads, as the real bridge does.
 image: /blog/img/walyalup-bridge-joins-the-roads/ramps.jpg
+seoTitle: Walyalup Bridge, Fremantle, joins the 3D roads
+guide: guide-walyalup-bridge
+keywords: Walyalup Bridge, Fremantle Traffic Bridge, Queen Victoria Street
 ---
 
 The Walyalup Bridge used to stop dead at each bank, with its deck standing about seven metres in the air and no road leading to it. The real bridge is part of the road network, so the model now matches.

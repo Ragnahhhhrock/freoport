@@ -5,6 +5,9 @@ type: feature
 category: Roads & Traffic
 summary: Traffic on each road now matches Main Roads WA vehicle counts, with the right share of trucks on the port roads and different weekdays and weekends.
 image: /blog/img/real-road-counts/tydeman-road.jpg
+seoTitle: Fremantle traffic counts and how the model uses them
+guide: guide-walyalup-bridge
+keywords: Fremantle traffic, Main Roads WA, Stirling Highway traffic
 ---
 
 Until now every road in the model shared one made-up traffic level. Traffic is now based on vehicle counts published by Main Roads Western Australia.

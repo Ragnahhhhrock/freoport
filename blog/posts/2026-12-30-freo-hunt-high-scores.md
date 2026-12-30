@@ -6,6 +6,9 @@ type: feature
 category: Interface
 summary: Freo Hunt now has a shared high score table, and the start screen is just a short film of how to play, three steps and a Start game button.
 image: /blog/img/freo-hunt/high-scores.jpg
+seoTitle: Freo Hunt high scores: the Fremantle landmark game
+guide: guide-things-to-do
+keywords: Fremantle game, Freo Hunt, high scores
 ---
 
 You can now see how your hunt compares with everyone else's.

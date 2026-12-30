@@ -16,7 +16,7 @@ A port operations console: near-black ground, phosphor and cyan signals, monospa
 | `--fp-cyan` | #4CC9F0 | Secondary signal (berthed, footer links) |
 | `--fp-amber` | #FFB547 | Alerts and tags only |
 
-Blog category colours live in `CATS` in `tools/build-blog.js`, one unique colour each: Scenery #7ED957, Sea #4DA3FF, Port Operations #FF8A4C, Roads & Traffic #B794FF, Interface #FF7EB6, Changelog #F2DC4E ("All" is #D6E2EA). They are bright so that dark text (`--fp-bg`) sits on them. The build stops if two categories share a colour.
+Blog category colours live in `CATS` in `tools/build-blog.js`, one unique colour each: Scenery #7ED957, Sea #4DA3FF, Port Operations #FF8A4C, Roads & Traffic #B794FF, Interface #FF7EB6, Changelog #F2DC4E, Fremantle Guides #38E0D0 ("All" is #D6E2EA). They are bright so that dark text (`--fp-bg`) sits on them. The build stops if two categories share a colour.
 
 ## Type
 - Space Grotesk (400, 500, 700): headings and text. Page body 16px/1.6; model panels 12px.

@@ -5,6 +5,9 @@ type: feature
 category: Scenery
 summary: The Arts Centre, Post Office, Esplanade Hotel, four pubs, Cicerello's, Little Creatures and A Shed have been rebuilt from reference photos.
 image: /blog/img/more-fremantle-landmarks/national.jpg
+seoTitle: Fremantle Arts Centre, pubs and Post Office in 3D
+guide: guide-things-to-do
+keywords: Fremantle Arts Centre, Sail and Anchor, National Hotel, Fremantle landmarks
 ---
 
 This second batch covers the buildings left out of the first landmark rebuild. Each was modelled from photographs on its mapped footprint.

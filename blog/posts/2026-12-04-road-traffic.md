@@ -5,6 +5,9 @@ type: feature
 category: Roads & Traffic
 summary: Cars, vans, buses and trucks now drive the streets of Fremantle and North Fremantle, over the bridges and past the port gates, with headlights after dark.
 image: /blog/img/road-traffic/day.jpg
+seoTitle: Traffic around Fremantle Port in the model
+guide: guide-walyalup-bridge
+keywords: Fremantle traffic, port roads, North Fremantle
 ---
 
 The port no longer sits in a ghost town. Hundreds of vehicles now drive the real road network around the Inner Harbour.
