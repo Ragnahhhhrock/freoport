@@ -1301,3 +1301,11 @@ Paint colours were counted by eye from 138 different cars: those above (police c
 - [Yellow 2019 Hyundai Accent Sport hatchback – Fremantle 10.09.20 rear.jpg](https://commons.wikimedia.org/wiki/File:Yellow_2019_Hyundai_Accent_Sport_hatchback_%E2%80%93_Fremantle_10.09.20_rear.jpg), EurovisionNim, CC BY-SA 4.0
 
 Sales used to weight the types (an estimate): https://www.carexpert.com.au/car-news/australias-best-selling-vehicles-in-2025-by-state-and-territory
+
+## East Fremantle hotels (30 Dec 2026)
+
+Pictures were only looked at; none is stored here.
+
+- The Left Bank, 15 Riverside Road: Google Street View, November 2024 and April 2026; Google satellite and Esri World Imagery, viewed 30 Dec 2026
+- Tradewinds Hotel, 59 Canning Highway: Google Street View, Canning Highway July and November 2024 and April 2026, Hubble Street April 2026, Sewell Street November 2024; Google satellite and Esri World Imagery, viewed 30 Dec 2026
+- History and description: inHerit, 15 Riverside Road https://inherit.dplh.wa.gov.au/Public/Inventory/Details/fe558153-35e5-4d20-8285-89d32d6d86a9 and 59 Canning Highway https://inherit.dplh.wa.gov.au/Public/Inventory/Details/22aba1c1-f7ca-4be8-adda-64da98702f7a ; Freopedia, https://freopedia.org/The_Left_Bank ; Freotopia, https://freotopia.org/hotels/plympton.html

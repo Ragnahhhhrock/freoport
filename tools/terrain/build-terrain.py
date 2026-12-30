@@ -81,6 +81,7 @@ prison=MultiPoint([(385,1230),(445,1225),(505,1290),(540,1330),(430,1475),(385,1
 SUMMIT=Point(817,1403).buffer(37);plots+=[SUMMIT]   # Monument Hill: the memorial with its drive and the torpedo
 bin=open(os.path.join(root,'3d/data/landmarks.bin'),'rb').read();c=np.frombuffer(bin,np.float32,len(bin)//20*3).reshape(-1,3,3).mean(1)[:,:2];c=np.unique(np.round(c/4)*4,axis=0)   # the older landmark models
 u=MultiPoint(c).buffer(5);plots+=[g.convex_hull for g in(u.geoms if hasattr(u,'geoms') else [u]) if g.area<9000]
+LEFT=Polygon([(2197,792),(2215,777),(2227,793),(2203,813),(2191,797),(2186,790),(2212,776)]).convex_hull;plots+=[LEFT]   # the Left Bank and its lawn: at the foot of the scarp, level with Riverside Road
 near=unary_union([p.buffer(9,join_style=2) for p in plots])
 N=T[::STEP//F,::STEP//F][:NY,:NX].copy();nx,ny=np.meshgrid(X0+np.arange(NX)*STEP,Y0+np.arange(NY)*STEP)
 groups=[near] if near.geom_type=='Polygon' else list(near.geoms)
@@ -88,7 +89,7 @@ want=np.zeros_like(N);wt=np.zeros_like(N)
 for g in groups:
     q=contains_xy(g,gx,gy);v=T[q]
     if v.max()-v.min()<.25:continue
-    h=float(np.percentile(v,85 if g.contains(Point(817,1403)) else 30));dd=distance_transform_edt(~contains_xy(g.buffer(STEP*1.42),nx,ny))*STEP;w=np.clip(1-dd/75,0,1);w=w*w*(3-2*w)
+    h=float(np.percentile(v,85 if g.contains(Point(817,1403)) else 30));lb=g.contains(Point(2207,790));h=.6 if lb else h;dd=distance_transform_edt(~contains_xy(g.buffer(STEP*1.42),nx,ny))*STEP;w=np.clip(1-dd/(38 if lb or g.contains(Point(1945,905)) else 75),0,1);w=w*w*(3-2*w)
     want+=np.where(dd==0,1e6,w)*h;wt+=np.where(dd==0,1e6,w);print('level plot at %d,%d: %.1f m (ground there runs %.1f to %.1f)'%(g.centroid.x,g.centroid.y,h,v.min(),v.max()))
 f1=np.clip(wt,0,1);N=np.where(wt>0,N*(1-f1)+want/np.maximum(wt,1e-9)*f1,N)
 N=np.minimum(N,np.where((nx>EX)|(ny>EY),99,.5*np.maximum(0,d[::STEP//F,::STEP//F][:NY,:NX]-22)));wn=contains_xy(land.buffer(.5),nx,ny);N=np.where((nx<=EX)&(ny<=EY)&~wn,0,N)

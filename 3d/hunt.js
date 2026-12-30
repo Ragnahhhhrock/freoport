@@ -2,7 +2,7 @@
    TARGETS holds everything to find. To add a landmark, add a line there. To add a citizen, add a line and a make() of the same id in figures().
    Each target: id, kind ('place' or 'person'), name, seconds allowed (touch screens get a fifth more), x, y, top (height of its highest point, m), r (how far round the middle a tap counts, m), three clues from vague to exact, and a fact shown afterwards.
    Citizens are drawn only while a hunt is on. Their places are made up, stand clear of roads, rail, buildings and every walking route, and were checked with tools/audit/hunt.js, which also plays every target. Never give a real home or workplace in a clue. */
-import {lift} from './terrain.js?v=1';
+import {lift} from './terrain.js?v=5';
 export const TARGETS=[
   {id:'wheel',kind:'place',name:'The Ferris wheel',t:50,x:-430.4,y:935.3,top:36,r:15,clues:['It stands above the trees and goes round and round.','Look in the big green park between the town and Fishing Boat Harbour.','It is at the railway edge of Esplanade Reserve.'],fact:'The wheel turns beside the Norfolk pines on Esplanade Reserve.'},
   {id:'roundhouse',kind:'place',name:'The Round House',t:45,x:-443,y:528,top:10,r:16,clues:['An old gaol with twelve sides.','Look at the sea end of High Street.','It sits on the rocky point above Bathers Beach.'],fact:'It opened in 1831 and is the oldest public building still standing in Western Australia.'},
