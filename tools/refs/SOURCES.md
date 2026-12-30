@@ -1,6 +1,6 @@
 # Reference photographs for the 3D landmarks
 
-The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from these photographs on Wikimedia Commons. Apart from three credited vehicle photographs in the blog post on container trucks (`blog/img/container-trucks/photo-*.jpg`, resized), none of the photographs are copied into this repository or shown on the site. Sizes come from OpenStreetMap footprints and published figures, not from the photos.
+The models in `3d/landmarks.js` and `3d/structures.js` were shaped by eye from these photographs on Wikimedia Commons. Apart from three credited vehicle photographs in the blog post on container trucks (`blog/img/container-trucks/photo-*.jpg`, resized) and three boat photographs in the post on private boats (`blog/img/private-boats/photo-*.jpg`, resized), none of the photographs are copied into this repository or shown on the site. Sizes come from OpenStreetMap footprints and published figures, not from the photos.
 
 ## Round House (36)
 
@@ -1038,3 +1038,33 @@ Other sources:
 - Proclamation Tree, Moreton Bay fig: inHerit, corner of Adelaide and Parry Streets
 - Register of Significant Trees, City of Fremantle Local Planning Policy 2.23, March 2025
 - Look of each kind and kinds by street: Google Street View, 2018 to 2026, viewed only, not stored
+
+## South Metropolitan TAFE, Fremantle campus (3d/tafe.js)
+
+- Plans: OpenStreetMap footprints, checked against Google Maps aerial and 3D views, 30 Dec 2026
+- Fronts, colours, doors and windows: Google Street View, Fleet Street (Nov 2024) and Slip Street (Apr 2024), viewed only, not stored
+- Maritime Centre: Architecture Australia, Nov 2006, https://architectureau.com/articles/colorbond-steel-award/ (photograph viewed only)
+- Opening: WA Government media statement, 16 Nov 2005
+- Estimated: all heights, walls hidden from the street, rooftop aerials, number and colour of parked cars
+
+## University of Notre Dame Australia, West End campus (3d/notredame.js)
+
+- Which buildings are the university's, their numbers and addresses: https://www.streetsoffreo.com.au/notre-dame and https://freotopia.org/notredame/ (a 2020 campus map and a 2001 tour guide, so uses may have changed)
+- Fronts: photos on streetsoffreo.com.au and Google Street View, April, June and November 2024 (45 Henry Street October 2013), viewed only, not stored
+- Plans: OpenStreetMap API, read 30 Dec 2026 (ODbL). P&O Hotel outline: relation 17256639, trimmed about 1 m at the back where it met its neighbour
+- Estimated: all heights, roof shapes, backs and side walls, and which window goes where on walls hidden by trees or parked cars
+
+## Private boats (10)
+
+The flybridge cruiser follows the one beside the container ship Phoebe, the motor yacht follows Beluga. The others gave general proportions, fittings and colours.
+
+- [Phoebe, Fremantle, 2021 (05).jpg](https://commons.wikimedia.org/wiki/File:Phoebe,_Fremantle,_2021_(05).jpg), Bahnfrend, CC BY-SA 4.0
+- [Ship entry and boats up the harbour.jpg](https://commons.wikimedia.org/wiki/File:Ship_entry_and_boats_up_the_harbour.jpg), JarrahTree, CC BY 2.5 au
+- [Beluga, Fremantle, 2021 (01).jpg](https://commons.wikimedia.org/wiki/File:Beluga,_Fremantle,_2021_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Anya, Fremantle, 2016 (01).JPG](https://commons.wikimedia.org/wiki/File:Anya,_Fremantle,_2016_(01).JPG), Bahnfrend, CC BY-SA 4.0
+- [Infinity 8, Fremantle, 2016 (01).JPG](https://commons.wikimedia.org/wiki/File:Infinity_8,_Fremantle,_2016_(01).JPG), Bahnfrend, CC BY-SA 4.0
+- [Eagle One, Fremantle, 2017 (01).jpg](https://commons.wikimedia.org/wiki/File:Eagle_One,_Fremantle,_2017_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [Paradise, Fremantle, 2017 (01).jpg](https://commons.wikimedia.org/wiki/File:Paradise,_Fremantle,_2017_(01).jpg), Bahnfrend, CC BY-SA 4.0
+- [00 1633 Motor yachts in Fremantle Harbour.jpg](https://commons.wikimedia.org/wiki/File:00_1633_Motor_yachts_in_Fremantle_Harbour.jpg), W. Bulach, CC BY-SA 4.0
+- [Autumn River Sunset.jpg](https://commons.wikimedia.org/wiki/File:Autumn_River_Sunset.jpg), Jopparker, CC BY-SA 4.0
+- [Club sailing on the Swan. - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Club_sailing_on_the_Swan._-_panoramio.jpg), grumpylumixuser, CC BY 3.0
