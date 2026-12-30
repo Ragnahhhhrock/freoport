@@ -119,7 +119,7 @@ export function makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene}){
 const WAIT=[[0,.05],[4,.08],[6,.2],[8,.27],[11,.3],[14,.27],[17,.16],[20,.1],[24,.05]],SHOP=[[0,.05],[4.5,.12],[6.5,.7],[9,.75],[12,.95],[14,.7],[17,.45],[19,.2],[24,.05]];
 const curve=(C,h)=>{for(let i=1;i<C.length;i++)if(h<=C[i][0]){const[a,p]=C[i-1],[b,q]=C[i];return p+(q-p)*(h-a)/(b-a);}return C[0][1];};
 export const inTruckArea=(x,z)=>x>484&&x<706&&z>-905&&z<-680;
-import {bayScale} from './cars.js?v=1';
+import {bayScale} from './cars.js?v=2';
 export function makeTruckPark({THREE,K,GY,scene,vehicles,small}){
   const R=rng(7719),pick=a=>a[Math.floor(R()*a.length)],O=new THREE.Object3D(),col=new THREE.Color();
   const CAB=['#f2f3f1','#f2f3f1','#f2f3f1','#c9352c','#2b5b99','#e0a82e','#30383d','#3c7a55'],FR=['#2d3338','#8b2c22','#28497a','#b5bbbe','#a8542c'],items=[]; // items: {k mesh, x,y,a,c, set, r}
