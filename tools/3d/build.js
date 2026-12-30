@@ -41,7 +41,7 @@ sub('ang:Math.atan2(b.y-a.y,b.x-a.x)};drag=null;','ang:Math.atan2(b.y-a.y,b.x-a.
 sub('rotate(da);pinch={d,ang};','rotate(da);const my=(a.y+b.y)/2;tilt((pinch.my-my)*.003);pinch={d,ang,my};');
 // labels: reuse the live model's own label code on the overlay canvas
 {const a=t.indexOf('  ships.forEach(s=>labelShip(s));'),b=t.indexOf('  // rain ripples on water');if(a<0||b<a)throw new Error('label block');const code=t.slice(a,b).replace('ships.forEach(s=>labelShip(s));','ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});');sub('let fly=null;\n','window.R3D_LABELS=function(){\n'+code+'};\nlet fly=null;\n');}
-sub('/* Visitor counter: one hit','/* Visitor counter (large block: 3d/visits.js): one hit');sub('</body>','<script src="/3d/visits.js?v=2"></script>\n</body>');
+sub('/* Visitor counter: one hit','/* Visitor counter (large block: 3d/visits.js): one hit');sub('</body>','<script src="/3d/visits.js?v=3"></script>\n</body>');
 // home page only: the "Mal Gordon Made" badge sits at the top where the 30 Products 30 Days badge is on /map/, and that badge moves to the right of the footer. The snippet is
 // assets/logos/mal-gordon-badge-themed.html from the malgordon repo, copied as is; MGM below gives it the Control Room look (DESIGN.md, "Badges")
 {const badge=fs.readFileSync(root+'/tools/brand/mal-gordon-badge.html','utf8').trim().replace('<a class="mal-badge"','<a class="mal-badge" id="malBadge" target="_blank" rel="noopener"');
