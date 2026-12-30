@@ -6,7 +6,7 @@ import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=5';
 import {makeKit} from './kit.js?v=13';
 import {makeSlim} from './slim.js?v=1';
-import {makeStructures,setLandmarks} from './structures.js?v=56';
+import {makeStructures,setLandmarks} from './structures.js?v=57';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=11';
@@ -20,7 +20,7 @@ import {makeTwoWheel} from './twowheel.js?v=7';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=3';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=2';
-import {makeDirector} from './director.js?v=73';
+import {makeDirector} from './director.js?v=74';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=18';
@@ -129,8 +129,8 @@ async function boot(){
   const WB={...Object.fromEntries(Object.entries(CARS).map(([k,c])=>[k,c.wb*CAR_SCALE])),van:3.66,rCurtain:5.7,rTipper:5.85,rBin:5.85,rCrane:5.85,euro:3.95,euroBar:3.95,cabover:4.05,bonnet:5.2};
   const G=ves.vehicles,railM=K.steerable(M('#fff',{vertexColors:true,roughness:.5,metalness:.15,side:THREE.DoubleSide})),railG=K.glass;
   const TK={};for(const[k,n]of Object.entries({euro:70,euroBar:60,cabover:30,bonnet:50,skel:90,flat:40,side:40,sideUp:20,dog:40,curtain:40,tipSemi:30,rCurtain:60,rTipper:50,rBin:30,rCrane:30,suv:280,hatch:260,sedan:220,sedanB:150,estate:160,cruiser:160,prado:170,uteR:200,uteF:140,uteT:110,uteH:90,uteS:90,evY:110,ev3:100,evSL:80,evAt:80,evSe:60,evDo:60,van:120}))TK[k]=pool(G[k],K.paint,n);for(const k in TK)TK[k].m.name=k;const tk=Object.values(TK),tkFar={};if(G.carsFar)for(const k in CARS)tkFar[k]=pool(G.carsFar[k],K.paint,Math.round(TK[k].m.instanceMatrix.count*.9));for(const k in tkFar)tkFar[k].m.name=k+' far';tk.push(...Object.values(tkFar)); // tkFar: the simpler bodies phones and lower detail always have, for traffic far from the camera
-  // cars for export and import on the wharf keep one colour name as they are driven and parked, so that name also decides the type and paint
-  const WHARF=[['suv','#b3161c'],['evY','#5b6268'],['uteR','#f1f3f3'],['cruiser','#f1f3f3'],['hatch','#b3161c'],['evSL','#7f93a3'],['ev3','#17191c'],['uteS','#f1f3f3'],['prado','#e9e8e1']],wharf=c=>WHARF[Math.max(0,PAL.indexOf(c))];
+  // new cars on the wharf (NEWCAR in map/index.html) keep one colour name as they are driven and parked, so that name also decides the type and paint
+  const wharf=c=>NEWCAR[Math.max(0,PAL.indexOf(c))];
   const pSign=pool(new THREE.PlaneGeometry(1.5,.3).rotateY(Math.PI/2),new THREE.MeshStandardMaterial({roughness:.6,map:tex(320,64,g=>{g.fillStyle='#f6c21c';g.fillRect(0,0,320,64);g.strokeStyle=g.fillStyle='#17191b';g.lineWidth=5;g.strokeRect(4,4,312,56);g.font='700 44px Arial,Helvetica,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('ROAD TRAIN',160,35,290);})}),80);
   const two=makeTwoWheel({THREE,K,scene,GY,pool,rollOf});
   const pB1=pool(G.busOpt,K.vcS,70),pB2=pool(G.busGas,K.vcS,30),pBF=pool(G.busArtF,K.vcS,40),pBR=pool(G.busArtR,K.vcS,40),pBD=pool(G.busLeaf,vc,640),pIn=pool(new THREE.BoxGeometry(1,1,.02),K.lampMat('#ffe9c4',.75),160),pStr=pool(G.straddle,K.vcS,30),pSsp=pool(G.strSpread,vc,30),pRop=pool(G.strRope,vc,120),pUte=pool(G.ute,K.paint,6),pLoc=pool(G.loco,K.vcS,1),pWag=pool(G.wagon,K.vcS,50),pStk=pool(G.stacker,K.vcS,2),pBom=pool(G.boom,vc,4),pSpr=pool(G.spread,vc,2);pB1.kind='busOpt';pB2.kind='busGas';pBF.kind='busArtF';pBR.kind='busArtR';
@@ -282,8 +282,8 @@ async function boot(){
     utes.forEach(u=>{pUte.put(u.x,GY+.1,u.y,u.a,'#f2c230',.88,.88,.88,0,steerOf(u,u.x,u.y,u.a,3.04),0,rollOf(u,u.x,u.y,u.a));dyn(u.x,GY+2.3,u.y,3.4,'amber',(Math.sin(t*9)>0?1:.25));});
     cars.forEach(c=>{const[k,p]=wharf(c.col),z=bayScale(k);TK[k].put(c.x,GY+.12,c.y,c.a,p,z,z,z,0,steerOf(c,c.x,c.y,c.a,WB[k]*z),0,rollOf(c,c.x,c.y,c.a));VL.put(k,O.matrix,c.brake);});lotSlots.forEach(s=>{if(s.car){const[k,p]=wharf(s.car),z=bayScale(k);TK[k].put(s.x+4,GY+.12,s.y+2,Math.PI,p,z,z,z);}});
     const night=env.lights>.12,far=Math.max(900,dist*1.8);
-    RTV.forEach(q=>{if(q.px===undefined)return;if(q.t==='semi')return drawSemi(q);const v=roadPos(q);if(!v)return;const y=GY+v.z+.24,a=q.ang,c=Math.cos(a),n=Math.sin(a);
-      if(q.t==='moto')two.moto(q,v,y,a);else(tkFar[q.m]&&farOff(v.x,v.y)?tkFar:TK)[q.m].put(v.x,y,v.y,a,q.col,1,1,1,Math.atan((hAt(v.x+c*1.5,v.y+n*1.5,a)-hAt(v.x-c*1.5,v.y-n*1.5,a))/3),steerOf(q,q.px,q.py,a,WB[q.m]||3),0,rollOf(q,q.px,q.py,a));
+    RTV.forEach(q=>{if(q.px===undefined)return;if(q.t==='semi')return drawSemi(q);const v=roadPos(q);if(!v)return;const f=q.s<q.yl?Math.max(0,1-(q.yl-q.s)/24):1,sc=f<1?bayScale(q.m)*(1-f)+f:1; /* f: a new car leaving the compound goes from the size and height of a parked car to those of traffic on the way to the gate */const y=GY+v.z+.12+.12*f,a=q.ang,c=Math.cos(a),n=Math.sin(a);
+      if(q.t==='moto')two.moto(q,v,y,a);else{let rl=rollOf(q,q.px,q.py,a,0,sc);if(sc!==1)rl={d:rl.d*sc,v:rl.v*sc};(tkFar[q.m]&&farOff(v.x,v.y)?tkFar:TK)[q.m].put(v.x,y,v.y,a,q.col,sc,sc,sc,Math.atan((hAt(v.x+c*1.5,v.y+n*1.5,a)-hAt(v.x-c*1.5,v.y-n*1.5,a))/3),steerOf(q,q.px,q.py,a,WB[q.m]||3),0,rl);}
       if(night||q.brake){let dr=0;if(night&&v.z>.02){const h=hAt(v.x+Math.cos(a)*18,v.y+Math.sin(a)*18,a);dr=h?Math.atan2(h-v.z,18):0;}VL.put(q.m,O.matrix,q.brake,Math.abs(dr)<.12?dr:0);}});
     two.cyclists(night,dyn,far);drawBuses(night,far);signage.update(night,dyn);if(night)halts.lights(dyn);
     drawFreight(dt);

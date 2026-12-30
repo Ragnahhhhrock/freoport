@@ -228,7 +228,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]})
 
   /* ---------- preset views ---------- */
   // the ship to follow: one on the move, else the one alongside that was closest to sailing when last asked
-  const toGo=s=>s.d.kind==='sail'?9:s.mode==='load'?.9-s.load:.26+s.load;
+  const toGo=s=>s.d.kind==='sail'?9:s.d.kind==='veh'?s.mode==='unload'?s.load-.32:0:s.mode==='load'?.9-s.load:.26+s.load;
   function target(){const m=ships.filter(sailing);return m.find(s=>s===(key&&key.s))||m[0]||(key&&ships.find(s=>s===key.s&&s.state==='work'))||ships.filter(s=>s.state==='work').sort((a,b)=>toGo(a)-toGo(b))[0]||null;}
   const stage=s=>!s?'':!under(s)?'work':s.near||s.call?'near':'way';
   function follow(){const s=target();key={s,g:stage(s)};if(!s)return still('harbour');
