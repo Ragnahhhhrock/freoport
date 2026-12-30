@@ -41,11 +41,25 @@ const PEOPLE=(function(){
   const mid=(w,k)=>{const q=W[w].p[k];return[(q[0]+q[2])/2,(q[1]+q[3])/2];};
   const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 
+  /* ---------- the freight line: a few footpaths and road crossings go over the track where a street crosses it on the level. Nobody steps on to it once the crossing has shut (about 40 seconds before a train), and anybody still on it walks straight off. ---------- */
+  const TRK=4,XR=[]; // metres each side of the centre line that must be clear; the level crossings, each with the track through it
+  const gateAt=(x,y)=>{for(const r of XR)if(Math.abs(x-r.g.x)<r.r&&Math.abs(y-r.g.y)<r.r){let d=1e9;for(const p of r.p)d=Math.min(d,Math.hypot(p[0]-x,p[1]-y));if(d<TRK)return r.g;}return null;};
+  function tracks(){if(typeof FREIGHT==='undefined')return;for(const g of FREIGHT.XG){const p=[],m=g.w/2+14;for(let u=-m-4;u<=m+4;u+=.5){const q=FREIGHT.pose(g.s+u);p.push([q.x,q.y]);}XR.push({g,p,r:m});}
+    W.forEach((w,i)=>{for(let k=0;k<w.n&&!w.rail;k++)for(const f of[0,.5]){const e=edge(i,k+f);if([0,.5,1].some(u=>gateAt(e[0]+(e[2]-e[0])*u,e[1]+(e[3]-e[1])*u)))w.rail=true;}});
+    // a join over the track is watched like the footpaths if it is at a level crossing, and taken out if it is anywhere else
+    const line=[];for(let u=0;u<FREIGHT.len;u+=1){const q=FREIGHT.pose(u);line.push([q.x,q.y]);}
+    for(const l of LK){const a=mid(l.a,l.k),b=mid(l.b,l.m),n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*2)||1;let over=false;for(let i=0;i<=n;i++){const x=a[0]+(b[0]-a[0])*i/n,y=a[1]+(b[1]-a[1])*i/n;l.gate=l.gate||gateAt(x,y);if(!over&&x<200&&line.some(p=>Math.abs(p[0]-x)<.8&&Math.abs(p[1]-y)<.8))over=true;}
+      if(over&&!l.gate)for(const w of[l.a,l.b])for(const[k,M]of W[w].at)W[w].at.set(k,M.filter(o=>o!==l));}}
+  const spot=(g,s)=>{const e=edge(g.w,s);return[e[0]+(e[2]-e[0])*g.o,e[1]+(e[3]-e[1])*g.o];};
+  // what the line asks of a group on a footpath: 'wait' at the edge, 'off' if they are on it, or nothing
+  function railRule(g){const here=gateAt(g.x,g.y);if(here){if(!here.shut)return'on';if(!g.L){const n=W[g.w].n-1;for(let k=.25;k<=n;k+=.25)for(const d of[g.dir,-g.dir]){const s=g.s+d*k;if(s<0||s>n)continue;if(!gateAt(...spot(g,s))){g.dir=d;return'off';}}}return'off';}
+    if(g.L)return'';for(const d of[.4,.9,1.4]){const s=g.s+g.dir*d/3;if(s<0||s>W[g.w].n-1)break;const q=gateAt(...spot(g,s));if(q)return q.shut?'wait':'';}return'';}
+
   /* ---------- crossing a road: people wait for a gap, then book the crossing in the same way vehicles book road space, so traffic gives way until they are over ---------- */
   const held=[];let T=0;
   const ped={v:0,s:0,wait:0,cl:[],zn:[],C:[0],L:3,W:3,boom:true,ped:true};
   /* At a painted crossing (l.zeb) drivers stop for anyone waiting, so the wait is only as long as it takes them. At traffic lights (l.sig) people wait until the traffic is held. */
-  function ask(l){if(l.held)return T-l.open<5;if(l.sig&&l.sig.some(q=>!SIG.walk(q[0],q[1],Math.min(8,l.road.h*1.3+1))))return false;if(l.zeb)l.want=T;if(!l.zeb&&T<l.cool||T<l.next)return false;l.next=T+(l.zeb?.15:.4+Math.random()*.3);
+  function ask(l){if(l.gate&&l.gate.shut)return false;if(l.held)return T-l.open<5;if(l.sig&&l.sig.some(q=>!SIG.walk(q[0],q[1],Math.min(8,l.road.h*1.3+1))))return false;if(l.zeb)l.want=T;if(!l.zeb&&T<l.cool||T<l.next)return false;l.next=T+(l.zeb?.15:.4+Math.random()*.3);
     for(const o of held)if(Math.hypot(o.x-l.road.x,o.y-l.road.y)<(l.zeb?6:16))return false;
     if(typeof LV==='undefined')return false;const a=mid(l.a,l.k),b=mid(l.b,l.m),L=Math.hypot(b[0]-a[0],b[1]-a[1]),o={v:ped,k:0,t:0,x:l.road.x,y:l.road.y,z:0,c:(b[0]-a[0])/L,s:(b[1]-a[1])/L,hl:l.road.h,hw:2.1};
     if(LV.taken(o,ped))return false;LV.hold(o);l.held=o;l.open=T;held.push(o);return true;}
@@ -62,7 +76,7 @@ const PEOPLE=(function(){
   const lane=(g)=>{const lf=(W[g.w].left?1:0)===(g.dir>0?1:0);return lf?rnd(.56,.9):rnd(.1,.44);}; // keep left
   function spawn(ch,fan){const c=cum[ch],r=Math.random()*c[c.length-1];let lo=0,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<r)lo=m+1;else hi=m;}
     const q=Math.random(),size=q<.42?1:q<.82?2:q<.93?3:4,g={ch,w:ref[lo*2],s:ref[lo*2+1]+Math.random()*.9,dir:Math.random()<.5?1:-1,o:.5,to:0,v:rnd(1,1.5)*(size>1?.9:1),life:rnd(50,210),age:0,g:0,mem:[],x:0,y:0,a:0,mv:1,stop:0,L:null,seen:-1};
-    g.s=Math.min(g.s,W[g.w].n-1);g.o=g.to=lane(g);const kids=size>2&&ch===0&&Math.random()<.6;for(let i=0;i<size;i++){const p=look(ch===1,ch===3?fan:null);if(kids&&i>1)p.k=rnd(.6,.78);p.ph=Math.random()*6;p.slot=-1;g.mem.push(p);}
+    g.s=Math.min(g.s,W[g.w].n-1);g.o=g.to=lane(g);if(W[g.w].rail&&gateAt(...spot(g,g.s)))return spawn(ch,fan);const kids=size>2&&ch===0&&Math.random()<.6;for(let i=0;i<size;i++){const p=look(ch===1,ch===3?fan:null);if(kids&&i>1)p.k=rnd(.6,.78);p.ph=Math.random()*6;p.slot=-1;g.mem.push(p);}
     cnt[ch]+=size;heads+=size;L.push(g);place(g,0);return g;}
   function place(g,dt){let x,y,tx,ty;
     if(g.L){const l=g.L,p=l.p[l.i],q=l.p[l.i+1],d=Math.hypot(q[0]-p[0],q[1]-p[1])||.01;tx=(q[0]-p[0])/d;ty=(q[1]-p[1])/d;x=p[0]+tx*l.u;y=p[1]+ty*l.u;}
@@ -87,7 +101,9 @@ const PEOPLE=(function(){
   function packed(g,d){const e=edge(g.w,g.s+d*1.1),x=(e[0]+e[2])/2,y=(e[1]+e[3])/2;let n=0;for(const i of[-2,0,2])for(const j of[-2,0,2]){const c=cells.get(key(x+i,y+j));if(c)for(const o of c)if(o!==g&&Math.hypot(o.x-x,o.y-y)<2)n+=o.mem.length;}return n>=8;}
   function walk(g,dt){
     g.age+=dt;g.g+=((g.age>g.life&&!g.L?-1:1))*dt/.7;if(g.g>1)g.g=1;if(g.g<=0&&g.age>.1)return true;
-    let v=g.v;
+    let v=g.v,line=W[g.w].rail||g.L&&g.L.l.gate?railRule(g):'';
+    if(line==='off'){const q=gateAt(g.x,g.y);if(q.on)return true;g.stop=0;v=1.55;if(g.L&&!g.L.on){if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));line=railRule(g);}} // q.on: the clock was moved and the train is suddenly here
+    if(line==='wait'){g.mv=0;return false;}if(line&&g.stop>0)g.stop=0;
     // somebody in the group has been held up by other people: the rest wait, and if it goes on they turn back or give up on crossing
     let lag=0;for(const p of g.mem)if(p.q)lag=Math.max(lag,p.q.on?p.q.lag:g.age<2?2:0);if(lag>.9){g.jam=(g.jam||0)+dt;if(g.jam>5&&!(g.L&&g.L.on)){g.jam=0;if(g.L){if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.o=.5;}g.dir=-g.dir;g.to=lane(g);place(g,0);}if(g.jam<(g.L&&g.L.on?22:9)||!g.L){g.mv=0;return false;}}else{g.jam=0;if(lag>.4)v*=.6;}
     // somebody who has stepped aside carries on from there, and drifts back to the left later, rather than pushing back into the people coming the other way
@@ -102,9 +118,9 @@ const PEOPLE=(function(){
       if(l.u>=d){if(l.i===0){l.i=1;l.u=0;}else{l.l.n--;g.L=null;g.w=l.w;g.s=l.s;g.dir=g.s<1?1:g.s>W[g.w].n-2?-1:Math.random()<.5?1:-1;g.o=.5;g.to=lane(g);g.seen=l.s;}}
       place(g,dt);return false;}
     const w=W[g.w],k0=Math.round(g.s);g.s+=g.dir*v*dt/3;g.mv=v;g.o+=(g.to-g.o)*Math.min(1,dt*.5);const k=Math.round(g.s);
-    if(g.s<=0||g.s>=w.n-1){g.s=Math.max(0,Math.min(w.n-1,g.s));const e=g.s<1?0:w.n-1,o=(w.at.get(e)||[]).filter(l=>l.q<4);if(o.length&&Math.random()<.85){g.s=e;place(g,dt);take(g,pick(o));}else{g.dir=-g.dir;g.to=lane(g);}}
-    else if(k!==k0&&k!==g.seen&&packed(g,(g.dir>0?1:-1))){g.seen=k;g.dir=-g.dir;g.to=lane(g);} // too many people ahead: turn back rather than push in
-    else if(k!==k0&&k!==g.seen){g.seen=k;const o=(w.at.get(k)||[]).filter(l=>l.q<4);if(o.length&&Math.random()<.13){place(g,dt);take(g,pick(o));}else if(Math.random()<.006)g.stop=rnd(3,14);}
+    if(g.s<=0||g.s>=w.n-1){g.s=Math.max(0,Math.min(w.n-1,g.s));const e=g.s<1?0:w.n-1,o=(w.at.get(e)||[]).filter(l=>l.q<4);if(o.length&&line!=='off'&&Math.random()<.85){g.s=e;place(g,dt);take(g,pick(o));}else{g.dir=-g.dir;g.to=lane(g);}}
+    else if(!line&&k!==k0&&k!==g.seen&&packed(g,(g.dir>0?1:-1))){g.seen=k;g.dir=-g.dir;g.to=lane(g);} // too many people ahead: turn back rather than push in
+    else if(!line&&k!==k0&&k!==g.seen){g.seen=k;const o=(w.at.get(k)||[]).filter(l=>l.q<4);if(o.length&&Math.random()<.13){place(g,dt);take(g,pick(o));}else if(Math.random()<.006)g.stop=rnd(3,14);}
     place(g,dt);return false;}
 
   /* ---------- the match ---------- */
@@ -157,7 +173,7 @@ const PEOPLE=(function(){
     const big=m&&m.f.comp==='WAFL';S.match=0;S.crowd=0;if(m){const u=m.u,e=m.end,F=big?1:.45;S.match=F*dry*(u<0?curve([[-75,20],[-25,290],[-5,240],[0,150]],u):u<e?curve([[0,150],[12,25],[e-4,25],[e,90]],u):curve([[e,320],[e+18,220],[e+35,10]],u));S.crowd=F*(1-.35*wet)*(u<0?curve([[-75,20],[-30,380],[-5,1080],[0,1200]],u):u<e?curve([[0,1200],[12,1320],[e,1320]],u):curve([[e,1300],[e+6,700],[e+20,90],[e+35,0]],u));}
     S.seat=Math.min(.94,(D/900*.95+N/470*.7)*(1-.75*wet));S.stand=Math.min(1,N/430)*(1-.5*wet);}
   // a few footpath edges were traced right beside a cycling lane: bring those in, so nobody walking there is brushed by a rider. Done once, when the lanes are known
-  let trimmed=false;function trim(){trimmed=true;const by=(x,y)=>byLane(x,y,.85);
+  let trimmed=false;function trim(){trimmed=true;tracks();const by=(x,y)=>byLane(x,y,.85);
     for(const w of W)for(const q of w.p)for(const[i,k]of[[0,2],[2,0]]){const x=q[i],y=q[i+1],dx=q[k]-x,dy=q[k+1]-y;let f=0;while(f<.7&&by(x+dx*f,y+dy*f))f+=.05;if(f){q[i]=x+dx*f;q[i+1]=y+dy*f;}}}
   function update(dt){if(!trimmed)trim();const ms=now();T+=dt;const jump=Math.abs(ms-lastMs)>4e5;lastMs=ms;scan-=dt;if(scan<=0||jump){scan=.5;plan(ms);}
     const want=[S.day,S.night,S.market,S.match].map(v=>v*cap),fan=matchAt(ms).live,col=fan?KIT[fan.f.away][0]:null;
@@ -169,6 +185,6 @@ const PEOPLE=(function(){
     matchStep(dt,ms,jump);S.total=heads;
     for(const g of L)for(let i=0;i<g.mem.length;i++){const p=g.mem[i],q=member(g,i);p.q=SPACE.want(p,q[0],q[1],q[2],p.k,0,g.L&&g.L.l.road?.5:1.5);}
     for(const p of M.pl)p.q=p.off?null:SPACE.want(p,p.x,p.y,p.a,p.k,0,99,null,9);}
-  return{W,byLane,FIX,KIT,PH,S,L,M,LK,mid,get T(){return T;},O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
+  return{W,byLane,gateAt,railRule,FIX,KIT,PH,S,L,M,LK,mid,get T(){return T;},O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
 })();
 if(typeof module!=='undefined')module.exports=PEOPLE;
