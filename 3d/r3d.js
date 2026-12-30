@@ -6,18 +6,18 @@ import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=4';
 import {makeKit} from './kit.js?v=11';
 import {makeSlim} from './slim.js?v=1';
-import {makeStructures,setLandmarks} from './structures.js?v=48';
+import {makeStructures,setLandmarks} from './structures.js?v=49';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=10';
-import {makeVessels,trolleyZ} from './vessels.js?v=25';
+import {makeVessels,trolleyZ} from './vessels.js?v=26';
 import {makeHarbourRail} from './harbourrail.js?v=2';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makePleasure} from './pleasure.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=6';
 import {makeTwoWheel} from './twowheel.js?v=5';
-import {CARS,CAR_SCALE,bayScale} from './cars.js?v=1';
+import {CARS,CAR_SCALE,bayScale} from './cars.js?v=2';
 import {makeRoadMarksMesh} from './roadmarks.js?v=1';
 import {makeVehicleLights} from './vehiclelights.js?v=2';
 import {makeDirector} from './director.js?v=64';
@@ -31,8 +31,8 @@ import {makeTowlines} from './towlines.js?v=4';
 import {makeLinework} from './linework.js?v=2';
 import {makeMoleFolk} from './molefolk.js?v=2';
 import {makeTunnelFolk} from './whalers.js?v=1';
-import {makeBeachCars,inBeachLots} from './beachcars.js?v=2';
-import {makeTruckPark,inTruckArea} from './truckstop.js?v=3';
+import {makeBeachCars,inBeachLots} from './beachcars.js?v=3';
+import {makeTruckPark,inTruckArea} from './truckstop.js?v=4';
 import {makeFences} from './fences.js?v=3';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
@@ -48,8 +48,8 @@ async function boot(){
   if(!has3D()){location.replace('/map/');return new Promise(()=>{});}
   /* level of detail, picked on the loading screen (tools/3d/loader.js). high: everything. medium: the lighter counts phones get, and half the wild trees. low: no trees, shadows or moving sea, and a third of the parked cars.
      Files only some levels need are imported here, so the others never download them. */
-  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=5'),import('./ocean.js?v=4')];
-  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=25','data/landmarks.bin?v=7','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=6'),import('./ocean.js?v=4')];
+  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=26','data/landmarks.bin?v=7','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   const [{makeTrees}={},{makeOcean}={}]=await Promise.all(extra);
   await say(70,'Building the port');
@@ -122,17 +122,17 @@ async function boot(){
   const bogie=(at,s,a)=>{const p=at(s-2.5),q=at(s+2.5);return Math.hypot(q[0]-p[0],q[1]-p[1])<4?0:Math.max(-.12,Math.min(.12,wrap(Math.atan2(q[1]-p[1],q[0]-p[0])-a)));}; // 0 past the end of the track; limited where the drawn track has a kink
   const WB={...Object.fromEntries(Object.entries(CARS).map(([k,c])=>[k,c.wb*CAR_SCALE])),van:3.66,rCurtain:5.7,rTipper:5.85,rBin:5.85,rCrane:5.85,euro:3.95,euroBar:3.95,cabover:4.05,bonnet:5.2};
   const G=ves.vehicles,railM=K.steerable(M('#fff',{vertexColors:true,roughness:.5,metalness:.15,side:THREE.DoubleSide})),railG=K.glass;
-  const TK={};for(const[k,n]of Object.entries({euro:70,euroBar:60,cabover:30,bonnet:50,skel:90,flat:40,side:40,sideUp:20,dog:40,curtain:40,tipSemi:30,rCurtain:60,rTipper:50,rBin:30,rCrane:30,suv:280,hatch:260,sedan:220,sedanB:150,estate:160,cruiser:160,prado:170,uteR:200,uteF:140,uteT:110,uteH:90,van:120}))TK[k]=pool(G[k],K.paint,n);const tk=Object.values(TK),tkFar={};if(G.carsFar)for(const k in CARS)tkFar[k]=pool(G.carsFar[k],K.paint,Math.round(TK[k].m.instanceMatrix.count*.9));tk.push(...Object.values(tkFar)); // tkFar: the simpler bodies phones and lower detail always have, for traffic far from the camera
+  const TK={};for(const[k,n]of Object.entries({euro:70,euroBar:60,cabover:30,bonnet:50,skel:90,flat:40,side:40,sideUp:20,dog:40,curtain:40,tipSemi:30,rCurtain:60,rTipper:50,rBin:30,rCrane:30,suv:280,hatch:260,sedan:220,sedanB:150,estate:160,cruiser:160,prado:170,uteR:200,uteF:140,uteT:110,uteH:90,uteS:90,evY:110,ev3:100,evSL:80,evAt:80,evSe:60,evDo:60,van:120}))TK[k]=pool(G[k],K.paint,n);const tk=Object.values(TK),tkFar={};if(G.carsFar)for(const k in CARS)tkFar[k]=pool(G.carsFar[k],K.paint,Math.round(TK[k].m.instanceMatrix.count*.9));tk.push(...Object.values(tkFar)); // tkFar: the simpler bodies phones and lower detail always have, for traffic far from the camera
   // cars for export and import on the wharf keep one colour name as they are driven and parked, so that name also decides the type and paint
-  const WHARF=[['suv','#b3161c'],['suv','#1f5fae'],['uteR','#f1f3f3'],['cruiser','#f1f3f3'],['hatch','#b3161c'],['suv','#a3aaaf'],['sedan','#17191c'],['uteF','#b9bfc3'],['prado','#e9e8e1']],wharf=c=>WHARF[Math.max(0,PAL.indexOf(c))];
+  const WHARF=[['suv','#b3161c'],['evY','#5b6268'],['uteR','#f1f3f3'],['cruiser','#f1f3f3'],['hatch','#b3161c'],['evSL','#7f93a3'],['ev3','#17191c'],['uteS','#f1f3f3'],['prado','#e9e8e1']],wharf=c=>WHARF[Math.max(0,PAL.indexOf(c))];
   const pSign=pool(new THREE.PlaneGeometry(1.5,.3).rotateY(Math.PI/2),new THREE.MeshStandardMaterial({roughness:.6,map:tex(320,64,g=>{g.fillStyle='#f6c21c';g.fillRect(0,0,320,64);g.strokeStyle=g.fillStyle='#17191b';g.lineWidth=5;g.strokeRect(4,4,312,56);g.font='700 44px Arial,Helvetica,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('ROAD TRAIN',160,35,290);})}),80);
   const two=makeTwoWheel({THREE,K,scene,GY,pool});
   const pB1=pool(G.busOpt,K.vcS,70),pB2=pool(G.busGas,K.vcS,30),pBF=pool(G.busArtF,K.vcS,40),pBR=pool(G.busArtR,K.vcS,40),pBD=pool(G.busLeaf,vc,640),pIn=pool(new THREE.BoxGeometry(1,1,.02),K.lampMat('#ffe9c4',.75),160),pStr=pool(G.straddle,K.vcS,30),pSsp=pool(G.strSpread,vc,30),pRop=pool(G.strRope,vc,120),pUte=pool(G.ute,K.paint,6),pLoc=pool(G.loco,K.vcS,1),pWag=pool(G.wagon,K.vcS,50),pStk=pool(G.stacker,K.vcS,2),pBom=pool(G.boom,vc,4),pSpr=pool(G.spread,vc,2);pB1.kind='busOpt';pB2.kind='busGas';pBF.kind='busArtF';pBR.kind='busArtR';
   const pRail={};for(const c in rly.cars)pRail[c]=[pool(rly.cars[c].k,railM,10),pool(rly.cars[c].g,railG,10)];const pWay=pool(rly.door.way,railM,60),pLeaf=pool(rly.door.leaf,railM,120),rails=[...Object.values(pRail).flat(),pWay,pLeaf];
   const parkedCars=[];
   // everything parked for good: new cars in the wharf compounds, the general car parks, and those other files asked for with K.park()
-  {const IMP=['suv','suv','hatch','cruiser','uteR','uteF','prado','sedan'],IC=['#f1f3f3','#f1f3f3','#b9bfc3','#6a7177','#17191c','#b3161c','#1f5fae','#e9e8e1'];let sd=77;const R=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-   const NC=one('newcars').v.filter(([x,z])=>!inWorks(x,z)).map(([x,z])=>{rnd();rnd();return{x,y:GY+.12,z,a:Math.PI/2,k:IMP[Math.floor((R()*.35+Math.abs(Math.sin(Math.round(z)))*.65)*8)],c:IC[Math.floor(R()*8)]};}),L=NC
+  {const IMP=['suv','evY','hatch','cruiser','uteR','uteS','evSL','uteF','prado','ev3','evAt','sedan'],IC=['#f1f3f3','#f1f3f3','#b9bfc3','#6a7177','#17191c','#b3161c','#1f5fae','#e9e8e1'];let sd=77;const R=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+   const NC=one('newcars').v.filter(([x,z])=>!inWorks(x,z)).map(([x,z])=>{rnd();rnd();return{x,y:GY+.12,z,a:Math.PI/2,k:IMP[Math.floor((R()*.35+Math.abs(Math.sin(Math.round(z)))*.65)*IMP.length)],c:IC[Math.floor(R()*8)]};}),L=NC
      .concat(xSlots.filter(s=>s.car&&!inBeachLots(s.x+4,s.y+2)).map(s=>{rnd();const k=carType(R());return{x:s.x+4,z:s.y+2,a:-s.a,y:GY+.17,k,c:carPaint(k,R())};}).filter(s=>!inTruckArea(s.x,s.z)&&!NC.some(n=>Math.abs(n.x-s.x)<4.4&&Math.abs(n.z-s.z)<4.4))); // not on top of the new cars
    // in patches of 160 m: the full cars when the camera is near, a plain shape of the same size and colour further off
    const far=new Kit().box(0,.32,0,4.9,.56,1.86,'#ffffff').box(-.25,.88,0,2.7,.4,1.6,'#27313a').box(-.3,1.28,0,1.9,.1,1.5,'#ffffff').box(0,.02,0,3.9,.34,1.7,'#1b1d20').geo();

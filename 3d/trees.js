@@ -1,4 +1,4 @@
-import {TREES} from './trees-data.js?v=1';
+import {TREES} from './trees-data.js?v=2';
 import {lift} from './terrain.js?v=4';
 /* Trees and shrubs. Where each one stands, how wide and tall it is and what kind it is come from trees-data.js (tools/trees/build-trees.py).
    Every kind is drawn as leaf cards on a trunk, from one painted sheet (atlas). Close trees get the full shape, distant ones a lighter one; set() sorts them as the camera moves.

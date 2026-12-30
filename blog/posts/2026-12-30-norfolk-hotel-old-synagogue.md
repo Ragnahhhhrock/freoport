@@ -1,7 +1,7 @@
 ---
 title: The Norfolk Hotel and the Old Synagogue, corner to corner
 date: 2026-12-30
-time: 13:08
+time: 13:40
 type: feature
 category: Scenery
 summary: The two corners where South Terrace meets Norfolk and Parry Streets are now modelled from photos, with the hotel's limestone courtyards and the 1902 synagogue behind its 1920s shops.

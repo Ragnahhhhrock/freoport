@@ -4,6 +4,7 @@ import {makeLandmarks,REPLACED} from './landmarks.js?v=27';
 import {makeYards} from './yards.js?v=1';
 import {lift} from './terrain.js?v=4';
 import {makeStreetLights} from './streetlights.js?v=1';
+import {makeKerbs} from './kerbs.js?v=1';
 import {notchLand,makeFerryPort} from './ferryport.js?v=2';
 export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain}){
   const {M,tex,Kit,inst,flat,glow,vc,rnd,pick,lampMat,glass,shapeOf,sign}=K,lamps=[],wetMats=[],anim=[];
@@ -20,9 +21,10 @@ export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain
   flat(of('sand'),GY+.07,M('#dccb9f',{roughness:1}),2);
   flat(of('park'),GY+.09,M('#fff',{map:noise('#74904f','#5d7a3c',7000,40),roughness:1}),3);
   flat(of('lot'),GY+.11,wet(M('#6a6d70'),.95),4);
-  if(!low)flat(of('kerb'),GY+.16,wet(M('#b9b4a6'),.95),5);
+  if(!low)flat(of('kerb'),GY+.16,wet(M('#a9a497'),.95),5);
   flat(of('ballast'),GY+.18,M('#8d8273',{roughness:1}),6);
   flat(of('road'),GY+.2,wet(M('#4a4d51'),.92),7);
+  makeKerbs({THREE,GY,add,rings:of('road').flatMap(o=>o.r.map((f,i)=>[f,i>0])),mat:wet(M('#fff',{vertexColors:true,roughness:.85}),.85),low});
   if(!low)flat(of('sleep'),GY+.24,M('#6d6054',{roughness:1}),8);
   flat(of('rails'),GY+.3,M('#a59e94',{roughness:.35,metalness:.7}),9);
 
