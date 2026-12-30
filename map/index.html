@@ -305,6 +305,7 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
 <script src="/signs.js?v=2"></script>
 <script src="/lights.js?v=2"></script>
 <script src="/port-lights.js?v=1"></script>
+<script src="/markings.js?v=1"></script>
 <script src="/observed.js"></script>
 <script src="/port.js?v=1"></script>
 <script src="/ferries.js?v=4"></script>
@@ -745,8 +746,8 @@ for(let x=100;x<=1150;x+=70)poles.push({x,y:QS+6,z:22,r:50,type:'warm'});
 for(let i=poles.length-1;i>=0;i--)if(inBld(poles[i].x,poles[i].y))poles.splice(i,1);
 const lotSlots=[];for(let r=0;r<5;r++)for(let c=0;c<8;c++)lotSlots.push({x:850+c*20,y:376+r*15,car:Math.random()<.55?PAL[Math.floor(Math.random()*PAL.length)]:null,busy:false});
 const xSlots=[];
-(function(){const R=mk(77);let n=0;LAYERS.lot.forEach(L=>{const a=Math.abs(polyArea(L.f));if(a<260||L.x1<-1200||L.x0>2300||L.y0>1700||L.y1<-1100||n>2600)return;
-  for(let x=L.x0+5;x<L.x1-8;x+=13)for(let y=L.y0+5;y<L.y1-8;y+=15)if(inPoly(x+4,y+2,L.f)&&inPoly(x,y,L.f)&&inPoly(x+9,y+5,L.f)&&!rectInBld(x,y,9,5,2)&&!rectNearRoad(x,y,9,5,1)&&!inWorks(x+4,y+2)){xSlots.push({x,y,car:R()<.6?PAL[Math.floor(R()*PAL.length)]:null});n++;}});})();
+// parked cars stand in the painted bays of the car parks (markings.js); a is the way a car points
+(function(){const R=mk(77);PAVEMARKS.bays().forEach(([x,y,a])=>{if(x<-1200||x>2300||y>1700||inWorks(x,y)||(x>480&&x<712&&y>-920&&y<-676))return;const full=R()<.34,flip=R()<.3;xSlots.push({x:x-4,y:y-2,a:a+(flip?Math.PI:0),car:full?PAL[Math.floor(R()*PAL.length)]:null});});})();
 const fishBoats=[];
 (function(){const R=mk(9);GEO.pier.forEach(p=>{if(!/^[A-G] Pier$/.test(p[0]))return;const f=p[1],n=f.length/2;let bi=0,bj=0,bd=0;
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(f[2*i]-f[2*j],f[2*i+1]-f[2*j+1]);if(d>bd){bd=d;bi=i;bj=j;}}
@@ -1573,7 +1574,8 @@ function drawGroundStatic(t){
     if(o.closed){ctx.fillStyle=gcol('#9d9b92');ctx.beginPath();pth(o.f,true);ctx.fill();ctx.setLineDash([3.2*cam.z,2.2*cam.z]);ctx.strokeStyle=gcol('#7b7973');ctx.lineWidth=Math.max(1.2,5*cam.z);ctx.beginPath();pth(o.f,true);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle=gcol('#a6a49c');ctx.lineWidth=Math.max(.8,2*cam.z);ctx.beginPath();pth(o.f,true);ctx.stroke();}
     else{ctx.strokeStyle=gcol('#8a8882');ctx.lineWidth=Math.max(1,5*cam.z);ctx.beginPath();pth(o.f,false);ctx.stroke();}});
   LAYERS.pier.forEach(o=>{if(!inV(o,VIS))return;if(o.closed){ctx.fillStyle=gcol('#8a846f');ctx.beginPath();pth(o.f,true);ctx.fill();}else{ctx.strokeStyle=gcol('#7d6f55');ctx.lineWidth=Math.max(1,3*cam.z);ctx.beginPath();pth(o.f,false);ctx.stroke();}});
-  if(cam.z>.4)xSlots.forEach(s=>{if(s.car&&s.x>VIS[0]&&s.x<VIS[2]&&s.y>VIS[1]&&s.y<VIS[3])box(s.x,s.y,8,4,3,s.car,s.car,false);});
+  if(cam.z>.7)drawPaveMarks();
+  if(cam.z>.4)xSlots.forEach(s=>{if(!s.car||s.x<VIS[0]||s.x>VIS[2]||s.y<VIS[1]||s.y>VIS[3])return;const c=Math.cos(s.a),q=Math.sin(s.a),X=s.x+4,Y=s.y+2,R=(l,w,z)=>[[l,w],[l,-w],[-l,-w],[-l,w]].map(([u,v])=>[X+u*c-v*q,Y+u*q+v*c,z]);polyP(R(2.3,.95,.3),shade('#23272a',env.kG));polyP(R(2.3,.95,1),shade(s.car,env.kT));if(cam.z>1.4)polyP(R(1.2,.8,1.6),shade(s.car,env.kT*.86));});
   // wet sheen on hard standing
   if(env.rain>.1){ctx.fillStyle='rgba(150,180,210,'+(.07*env.rain).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
 }
@@ -2566,6 +2568,9 @@ const DIRS=[
 DIRS.forEach(d=>{const l=Math.hypot(...d.to),tx=d.to[0]/l,ty=d.to[1]/l;let b=null,bd=45;RT.E.forEach(e=>{if(e.c<3||e.dx*tx+e.dy*ty<.7)return;const a=RT.nodes[e.a],u=clamp((d.at[0]-a[0])*e.dx+(d.at[1]-a[1])*e.dy,0,e.len),D=Math.hypot(a[0]+u*e.dx-d.at[0],a[1]+u*e.dy-d.at[1])-e.c*3;if(D<bd){bd=D;b=[e,u];}});
   if(!b)return;const e=b[0],p=lanePt(e,b[1],0);d.w=d.finger?3:4.6;for(const k of[0,-8,8,-16,16,-25,25,-36,36,-48]){const q=SIG.verge(p[0]+e.dx*k,p[1]+e.dy*k,e.dx,e.dy,1,d.w,15);if(q&&!SIG.posts.some(o=>Math.hypot(o.x-q[0]-e.dy*d.w/2,o.y-q[1]+e.dx*d.w/2)<d.w/2+1.2)){Object.assign(d,{x:q[0]+e.dy*d.w/2,y:q[1]-e.dx*d.w/2,dx:e.dx,dy:e.dy});break;}}});
 /* map view: lights and signs as small markers once zoomed in */
+/* painted lines (markings.js): car parks, yards and roads */
+let MK2=null;
+function drawPaveMarks(){MK2=MK2||PAVEMARKS.stripes();const k={w:shade('#e6e4da',env.kG),y:shade('#dcb53e',env.kG)};ctx.lineCap='butt';ctx.lineWidth=Math.max(.45,.14*cam.z*VW.S);for(const c of['w','y']){ctx.strokeStyle=k[c];ctx.beginPath();for(const s of MK2){if(s[5]!==c||s[0]<VIS[0]||s[0]>VIS[2]||s[1]<VIS[1]||s[1]>VIS[3])continue;const a=P(s[0],s[1]),b=P(s[2],s[3]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}ctx.stroke();}}
 function drawZebras(){if(cam.z<1.1)return;ctx.fillStyle=shade('#e9e9e2',env.kG);SIG.zebs.forEach(z=>{if(z.x<VIS[0]||z.x>VIS[2]||z.y<VIS[1]||z.y>VIS[3])return;const X=(z.dx)*1.8,Y=(z.dy)*1.8,a=-z.dy*.3,b=z.dx*.3;ctx.beginPath();z.bars.forEach(q=>{[[X+a,Y+b],[X-a,Y-b],[-X-a,-Y-b],[-X+a,-Y+b]].forEach((c,i)=>{const p=P(q[0]+c[0],q[1]+c[1]);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.closePath();});ctx.fill();});}
 function drawSigns(){if(cam.z<1.1)return;const r=Math.min(5,1.6*cam.z);for(const p of SIG.posts){if(p.x<VIS[0]||p.x>VIS[2]||p.y<VIS[1]||p.y>VIS[3]||rtHidden(p.x,p.y,3))continue;const a=P(p.x,p.y,0),b=P(p.x,p.y,p.t==='sig'?4.2:2.8);ctx.strokeStyle='#d9a21b';ctx.lineWidth=Math.max(1,.12*cam.z*4);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
     if(p.t==='sig'){ctx.fillStyle='#15181a';ctx.fillRect(b[0]-r*.8,b[1]-r*1.7,r*1.6,r*3.4);const s=SIG.state(p.S,p.g);ctx.fillStyle=s===2?'#35e06f':s===1?'#ffb02e':'#ff3b2a';ctx.beginPath();ctx.arc(b[0],b[1]+(s===2?1:s===1?0:-1)*r*.95,r*.6,0,7);ctx.fill();}

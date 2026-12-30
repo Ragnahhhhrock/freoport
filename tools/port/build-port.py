@@ -34,7 +34,7 @@ aisles=unary_union([box(x+w+.2,TL,x+w+7.8,QN-26) for x,y,w,h in B]+[box(16,TL-6.
 stk=box(366,-433,1166,-409.5)                                                    # reach stackers and their row of boxes beside the train (freight.js)
 f=open(R+'/3d/fences-data.js').read();FN=[json.loads(f[f.index('FENCES=')+7:f.index(';\n',f.index('FENCES='))]),json.loads(f[f.index('GATES=')+6:f.index(';\n',f.index('GATES='))])]
 fence=unary_union([LineString(list(zip(p[::2],p[1::2]))) for L in FN for _,p in L])
-tanks=unary_union([Point(x,z).buffer(r) for x,z,r,h in V('tanks')]);trees=unary_union([Point(t[0],t[1]).buffer(1.2) for t in V('trees')]+[Point(t[0],t[1]).buffer(1.2) for t in V('pines')]);stop=box(484,-905,706,-680);cars=unary_union([box(x-3.4,y-1.6,x+3.4,y+1.6) for x,y in occ['parked']])
+tanks=unary_union([Point(x,z).buffer(r) for x,z,r,h in V('tanks')]);trees=unary_union([Point(t[0],t[1]).buffer(1.2) for t in V('trees')]+[Point(t[0],t[1]).buffer(1.2) for t in V('pines')]);stop=box(484,-905,706,-680);cars=unary_union([Point(x,y).buffer(2.6) for x,y in occ['parked']])
 base=unary_union([kerb.buffer(.6),rail.buffer(1.4),bld.buffer(.6),fence.buffer(1.3),used.buffer(1),way,aisles,stk,tanks.buffer(1),trees,stop,cars.buffer(.4)]).union(AREA.difference(land.buffer(-3)))
 def cells(q):
     x0,y0,x1,y1,ax,n,*r=q;L=12.3 if (r[0] if r else 12)==12 else 6.15;deg=r[1] if len(r)>1 else 0;auto=len(r)>2
