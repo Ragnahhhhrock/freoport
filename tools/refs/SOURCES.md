@@ -1302,6 +1302,26 @@ Paint colours were counted by eye from 138 different cars: those above (police c
 
 Sales used to weight the types (an estimate): https://www.carexpert.com.au/car-news/australias-best-selling-vehicles-in-2025-by-state-and-territory
 
+## Norfolk Hotel and Old Synagogue (viewed 30 Dec 2026)
+
+- [Fremantle Synagogue South Tce.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Synagogue_South_Tce.jpg), Hughesdarren, CC BY-SA 4.0
+- [Fremantle Synagogue South Tce Parry St.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_Synagogue_South_Tce_Parry_St.jpg), Hughesdarren, CC BY-SA 4.0
+- [Fremantle synagogue 1925.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_synagogue_1925.jpg), Mirror, 28 February 1925, public domain
+- [Old Synagogue from north.jpg](https://commons.wikimedia.org/wiki/File:Old_Synagogue_from_north.jpg), author and licence on the file page
+- [Fremantle synagogue building from the south.jpg](https://commons.wikimedia.org/wiki/File:Fremantle_synagogue_building_from_the_south.jpg), author and licence on the file page
+- [Old Synagogue beer garden.jpg](https://commons.wikimedia.org/wiki/File:Old_Synagogue_beer_garden.jpg), author and licence on the file page
+- [Norfolk Hotel, Fremantle, 2022, 02.jpg](https://commons.wikimedia.org/wiki/File:Norfolk_Hotel%2C_Fremantle%2C_2022%2C_02.jpg), author and licence on the file page
+- [Norfolk Hotel, Fremantle, 2022, 03.jpg](https://commons.wikimedia.org/wiki/File:Norfolk_Hotel%2C_Fremantle%2C_2022%2C_03.jpg), author and licence on the file page
+- [Norfolk Hotel, Fremantle, 2022, 04.jpg](https://commons.wikimedia.org/wiki/File:Norfolk_Hotel%2C_Fremantle%2C_2022%2C_04.jpg), author and licence on the file page
+- [Norfolk Hotel, Fremantle, 2022, 10.jpg](https://commons.wikimedia.org/wiki/File:Norfolk_Hotel%2C_Fremantle%2C_2022%2C_10.jpg), author and licence on the file page
+- [Norfolk Hotel, Fremantle, July 2023 01.jpg](https://commons.wikimedia.org/wiki/File:Norfolk_Hotel%2C_Fremantle%2C_July_2023_01.jpg), author and licence on the file page
+- [Norfolk Hotel, Fremantle, July 2023 02.jpg](https://commons.wikimedia.org/wiki/File:Norfolk_Hotel%2C_Fremantle%2C_July_2023_02.jpg), author and licence on the file page
+- [Entrance to the Norfolk Hotel, Fremantle, July 2023.jpg](https://commons.wikimedia.org/wiki/File:Entrance_to_the_Norfolk_Hotel%2C_Fremantle%2C_July_2023.jpg), author and licence on the file page
+- [Norfolk Hotel and basement entrance.jpg](https://commons.wikimedia.org/wiki/File:Norfolk_Hotel_and_basement_entrance.jpg), author and licence on the file page
+- [Norfolk pub's tree being felled, January 2023.jpg](https://commons.wikimedia.org/wiki/File:Norfolk_pub%27s_tree_being_felled%2C_January_2023.jpg), author and licence on the file page
+
+Also Google Street View (April and November 2024; the back of the synagogue August 2015), Google satellite pictures, and inHerit places 1010 (synagogue) and 1004 (Oddfellows Hotel).
+
 ## Electric cars and the BYD ute (3d/cars.js)
 
 Viewed only, not copied. Taken overseas: no Fremantle photographs of these models were found on Wikimedia Commons.
