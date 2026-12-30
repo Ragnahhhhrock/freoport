@@ -31,7 +31,7 @@ Yard trucks leave the truck lane by the port road, drive along beside the stacke
 
 ## Follow it
 
-Open the menu, then **Ships**, then **Container moves**. It shows how many boxes are on the train, how many are beside the track, and where each moving box is going.
+Open the menu, then **Ships and cargo**, then **Container moves**. It shows how many boxes are on the train, how many are beside the track, and where each moving box is going.
 
 ## Good to know
 
