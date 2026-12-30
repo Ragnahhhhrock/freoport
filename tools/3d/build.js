@@ -25,7 +25,7 @@ sub('    <div class="set">Speed</div>','    <div><div class="set">Detail</div><d
 sub('  <details name="menu"><summary>Landmarks</summary><div id="lmlist"></div></details>\n','');
 sub("const cv=document.getElementById('c');let ctx=cv.getContext('2d');","const cv=document.getElementById('c'),ov=document.getElementById('ov');let ctx=ov.getContext('2d');");
 sub("cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';}","ov.width=W*DPR;ov.height=H*DPR;for(const e of[cv,ov]){e.style.width=W+'px';e.style.height=H+'px';}if(window.R3D)R3D.size();}");
-sub('<script src="/geo.js"></script>','<script src="/geo.js"></script>');sub('<script src="/observed.js"></script>','<script src="/3d/observed.js"></script>');sub('<script src="/landmarks.js"></script>','<script>const LMK3D={labels:[]};</script>\n<script type="module" src="/3d/r3d.js?v=113" onerror="LOAD.fail()"></script>');
+sub('<script src="/geo.js"></script>','<script src="/geo.js"></script>');sub('<script src="/observed.js"></script>','<script src="/3d/observed.js"></script>');sub('<script src="/landmarks.js"></script>','<script>const LMK3D={labels:[]};</script>\n<script type="module" src="/3d/r3d.js?v=115" onerror="LOAD.fail()"></script>');
 sub('updateEnv(dt);update(dt);draw(now/1000);','updateEnv(dt);update(dt);if(window.R3D)R3D.frame(now/1000,dt);');
 // crane positions and colours follow the Victoria Quay harbourcam (29 Dec 2026): white at the seaward terminal, one with a striped boom, red and yellow upriver
 sub("[-60,0,60].forEach(o=>cranes.push({b,cx:b.x+o,liv:(b.id==='CT3'||b.id==='CT4')?'wht':'org'","({CT1:[-30],CT2:[-66,0,58],CT3:[-80,64],CT4:[-66,0,62]})[b.id].forEach(o=>cranes.push({b,cx:b.x+o,liv:b.id==='CT1'||b.id==='CT2'?'wht':b.id==='CT3'&&o<0?'str':'org'");
@@ -44,13 +44,13 @@ sub('rotate(da);pinch={d,ang};','rotate(da);const my=(a.y+b.y)/2;tilt((pinch.my-
 // labels: reuse the live model's own label code on the overlay canvas
 {const a=t.indexOf('  ships.forEach(s=>labelShip(s));'),b=t.indexOf('  // rain ripples on water');if(a<0||b<a)throw new Error('label block');const code=t.slice(a,b).replace('ships.forEach(s=>labelShip(s));','ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});');sub('let fly=null;\n','window.R3D_LABELS=function(){\n'+code+'};\nlet fly=null;\n');}
 sub('/* Visitor counter: one hit','/* Visitor counter (large block: 3d/visits.js): one hit');sub('</body>','<script src="/3d/visits.js?v=3"></script>\n</body>');
-// home page only: the "Mal Gordon Made" badge sits at the top where the 30 Products 30 Days badge is on /map/, and that badge moves to the right of the footer. The snippet is
+// home page only: the "Mal Gordon" badge sits at the top where the 30 Products 30 Days badge is on /map/, and that badge moves to the right of the footer. The snippet is
 // assets/logos/mal-gordon-badge-themed.html from the malgordon repo, copied as is; MGM below gives it the Control Room look (DESIGN.md, "Badges")
 {const badge=fs.readFileSync(root+'/tools/brand/mal-gordon-badge.html','utf8').trim().replace('<a class="mal-badge"','<a class="mal-badge" id="malBadge" target="_blank" rel="noopener"');
 sub('Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>.</div>','</div>');
 sub('<a id="p30"',badge+'\n<a id="p30"');
 const MGM=`
-#malBadge{--mgm-bg:var(--fp-panel,#121C25);--mgm-ink:var(--fp-ink-strong,#fff);--mgm-accent:var(--fp-phosphor,#5CF2B0);--mgm-border:1px solid var(--fp-phosphor,#5CF2B0);--mgm-radius:var(--fp-radius,2px);--mgm-photo-radius:var(--fp-radius,2px);--mgm-photo-border:0;--mgm-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));--mgm-height:34px;--mgm-font:600 13px/1 var(--fp-mono,monospace);--mgm-hover-bg:var(--fp-panel-hi,#1B2A36);--mgm-focus:var(--fp-phosphor,#5CF2B0);position:fixed;z-index:40;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);padding-right:14px}
+#malBadge{--mgm-bg:var(--fp-panel,#121C25);--mgm-ink:var(--fp-phosphor,#5CF2B0);--mgm-border:1px solid var(--fp-phosphor,#5CF2B0);--mgm-radius:var(--fp-radius,2px);--mgm-photo-radius:var(--fp-radius,2px);--mgm-photo-border:0;--mgm-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));--mgm-height:34px;--mgm-font:600 13px/1 var(--fp-mono,monospace);--mgm-hover-bg:var(--fp-panel-hi,#1B2A36);--mgm-focus:var(--fp-phosphor,#5CF2B0);position:fixed;z-index:40;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);padding-right:14px}
 @media (max-width:1720px){#malBadge{left:104px;transform:none}}
 @media (max-width:780px),(min-width:901px) and (max-width:974px){body:not(.phone) #malBadge{width:34px;padding:3px}body:not(.phone) #malBadge span{display:none}}
 body.phone #malBadge{--mgm-height:44px;left:calc(10px + env(safe-area-inset-left));top:auto;transform:none;bottom:calc(178px + env(safe-area-inset-bottom))}

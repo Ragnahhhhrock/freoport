@@ -1,7 +1,7 @@
 ---
 title: People no longer get brushed by passing cars
 date: 2026-12-30
-time: 12:21
+time: 12:22
 type: fix
 category: Roads & Traffic
 summary: About once in half an hour, a car clipped somebody standing at the edge of a footpath. People now keep off all the ground that vehicles cover, corners included.

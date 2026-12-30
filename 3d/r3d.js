@@ -4,7 +4,8 @@
 import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=4';
-import {makeKit} from './kit.js?v=10';
+import {makeKit} from './kit.js?v=11';
+import {makeSlim} from './slim.js?v=1';
 import {makeStructures,setLandmarks} from './structures.js?v=47';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
@@ -64,8 +65,9 @@ async function boot(){
   const sun=new THREE.DirectionalLight('#fff',3);sun.castShadow=!low;sun.shadow.mapSize.setScalar(small?2048:4096);sun.shadow.bias=-.0003;
   const hemi=new THREE.HemisphereLight('#fff','#777',1);scene.add(sun,sun.target,hemi);scene.fog=new THREE.Fog('#bcd',2500,9000);
 
-  const K=makeKit(THREE,mergeGeometries,GY,scene),{M,tex,Kit,inst,flat,glow,vc,rnd,pick}=K;
+  const K=makeKit(THREE,mergeGeometries,GY,scene,small),{M,tex,Kit,inst,flat,glow,vc,rnd,pick}=K;
   K.portU.map.value=portLightMap(THREE);K.portU.box.value.set(...LIGHTBOX);
+  const slim=makeSlim({THREE,K,R,keep:!small||/[?&]detail=/.test(location.search)}); // phones and lower detail only; the tools need every shape
   const terrain=makeTerrain({THREE,GY}),ctxS={small,low,THREE,K,GY,HB,rec,of,one,scene,V3,terrain};
 
   /* ---------- sky ---------- */
@@ -90,7 +92,7 @@ async function boot(){
   /* ---------- fixed world ---------- */
   setLandmarks(bin,stb);const S=makeStructures(ctxS);
   const veg=low?null:makeTrees({...ctxS,gy:S.gy,thin:lod==='medium'});
-  await say(82,'Launching the ships');
+  slim.textures();await say(82,'Launching the ships');
   const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS),dining=makeDining({...ctxS,crowd:ppl.crowd,lampAt:(...l)=>S.lamps.push(l)}),folk=makeFerryFolk({...ctxS,crowd:ppl.crowd}),hrl=makeHarbourRail({...ctxS,crowd:ppl.crowd,lampAt:(x,y,z,r)=>S.lamps.push([x,y,z,r,'white',.85])}),bch=makeBeach(ctxS),gun=makeCannon({...ctxS,crowd:ppl.crowd,blTop:Math.max(0,...of('bluff').map(b=>b.z))}),dkf=makeDeckFolk({...ctxS,crowd:ppl.crowd,hb:ves.hb,folk}),mof=makeMoleFolk({...ctxS,crowd:ppl.crowd,rocks:one('rocks').v,land:of('land')}),tnf=makeTunnelFolk({...ctxS,crowd:ppl.crowd});
 
   /* ---------- container yard: every box in the simulated stacks, straddle-carrier style (up to three high, with room between the rows for a carrier's legs) ---------- */
@@ -99,7 +101,7 @@ async function boot(){
   const seaT0=performance.now(),seaNow=()=>{if(wxMode==='live'&&!liveSea&&performance.now()-seaT0<8500)return null; // give the live feed a moment before using the sample reading
     const s=pickSea(),wH=Math.max(s.wwH,Math.min(.35,env.wind*.006));return{H:s.swH,T:s.swT,dir:s.swDir,H2:s.sw2H||0,T2:s.sw2T||12,dir2:s.sw2Dir||s.swDir,wH,wT:s.wwT||Math.min(8,Math.max(1.6,3.9*Math.sqrt(wH))),wDir:s.wwDir,wind:env.wind};};
   const afloat=(o,x,y,a,len,wid,k)=>{if(!ocean||!ocean.on){o.position.y=seaHeave(x,y,drawT,k,true);o.rotation.x=o.rotation.z=0;return;}const q=ocean.ride(x,y,a,len,wid);o.rotation.order='YZX';o.position.y=q.y;o.rotation.z=q.p;o.rotation.x=q.r;};let drawT=0;const atAnchor=[];
-  await say(87,'Stacking the containers');
+  slim.textures();await say(87,'Stacking the containers');
   const seaMat=S.seaMat,O=new THREE.Object3D(),Z0=new THREE.Matrix4().makeScale(0,0,0),col=new THREE.Color();
   /* The port organiser (port.js) says which box is in which position; this draws it there. Boxes stand end-on to the wharf. A position holds one 40 ft box, or two 20 ft ones. */
   const NP=PORT.cols.length*PORT.TIERS,yard=K.boxes(Math.max(1,NP*2)),yid=new Map(PORT.cols.map((q,i)=>[q,i*PORT.TIERS]));let shadowDirty=true;
@@ -161,7 +163,7 @@ async function boot(){
   const tow=makeTowlines({THREE,K,scene,small,crowd:ppl.crowd,hb:ves.hb,tugM});
   const ropes=makeLinework({THREE,K,GY,scene,small});
   const air=makeAircraft(ctxS),wcr=makeWatercraft(ctxS),pls=makePleasure(ctxS),drn=makeDrone(ctxS),wild=makeWildlife({...ctxS,lift:ocean?(x,y)=>ocean.on?ocean.at(x,y):0:null});
-  await say(90,'Raising the cranes');
+  slim.textures();await say(90,'Raising the cranes');
   const craneM=cranes.map(c=>{const g=ves.crane(c);scene.add(g.root);return g;});
   const ferM=ferries.map(f=>{const g=ves.ferry(f);g.root.visible=false;scene.add(g.root);return g;});
   anchored.forEach((s,i)=>{const g=ves.ship(s);g.root.position.set(s.x,0,s.y);g.root.rotation.y=-s.a;scene.add(g.root);atAnchor.push([g.root,s]);});
@@ -313,6 +315,7 @@ async function boot(){
   const carDetail=t=>{if(Math.abs(t-lotsAt)<.2)return;lotsAt=t;for(const l of lots)l.o.geometry=l.at.every(p=>farOff(p[0],p[1]))?l.far:l.near;};
   const moving=()=>[fbox,...(ocean?[ocean.mesh]:[]),...ppl.meshes,...VL.meshes,...dining.meshes,...folk.meshes,dkf.mesh,mof.mesh,...hrl.meshes,...beach.meshes,...tma.meshes,...bch.meshes,...gun.meshes,air.root,wcr.root,pls.root,drn.root,wild.root,sky,glows,rainM,...tow.meshes,ropes.mesh,loose,...[...tk,...two.pools,pSign,pB1,pB2,pBF,pBR,pBD,pIn,pStr,pSsp,pRop,pUte,pLoc,pWag,pStk,pBom,pSpr,...rails].map(p=>p.m),...signs,...tugM,pilotM,...ferM.map(g=>g.root),...[...live.values()].map(g=>g.root)];
   terrain.settle(scene,[...moving(),...craneM.map(c=>c.root),...atAnchor.map(q=>q[0]),yard]); // the port is built flat; this lays the town over its hills
+  slim.textures();slim.pack(scene,[...moving(),...atAnchor.map(q=>q[0])]);slim.ready();
   // height of everything fixed, on a 4 m grid, read back from one drawing of the port seen from straight above (in half metres)
   function heights(){const x0=-1900,y0=-1500,c=4,nx=1200,ny=820,rt=new THREE.WebGLRenderTarget(nx,ny),o=new THREE.OrthographicCamera(-nx*c/2,nx*c/2,ny*c/2,-ny*c/2,1,900),px=new Uint8Array(nx*ny*4),h=new Float32Array(nx*ny);
     o.position.set(x0+nx*c/2,500,y0+ny*c/2);o.up.set(0,0,-1);o.lookAt(o.position.x,0,o.position.z);o.updateMatrixWorld();
@@ -332,7 +335,7 @@ async function boot(){
 
   let frameNo=0,slow=0,tacc=0;
   window.R3D={detail:lod,trees:veg,hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,ocean,camera,scene,renderer:R,folk,tow,deck:dkf,mole:mof,tunnel:tnf,
-    frame(t,dt){frameNo++;director.tick(dt);updView();for(const q of parkedCars){const n=Math.hypot(camera.position.x-q.x,camera.position.y-GY,camera.position.z-q.z)<(small?230:380);q.full.forEach(m=>m.visible=n);q.plain.visible=!n;}sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);hunt.tick(t,dt);shadows();
+    frame(t,dt){frameNo++;if(K.drawn.length)slim.textures();if(frameNo===5)slim.release(); /* after heights() has read the shapes */director.tick(dt);updView();for(const q of parkedCars){const n=Math.hypot(camera.position.x-q.x,camera.position.y-GY,camera.position.z-q.z)<(small?230:380);q.full.forEach(m=>m.visible=n);q.plain.visible=!n;}sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);hunt.tick(t,dt);shadows();
       R.info.render.frame++; // three.js uploads instance positions once per frame number, and a shadow pass uses up the next one: without this, people and vehicles are drawn one step behind after every shadow update
       R.render(scene,camera);overlay(t);
       // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail
