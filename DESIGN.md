@@ -32,7 +32,7 @@ Header + nav, post card (16:9 screenshot at left, stacked above the text on phon
 ### Instrument units
 `#dock` on the model, top right (below the time slider on phones), holds the Wind unit (`#wind`) and the Swell / tide unit (`#sea`). Malcolm, 30 Dec 2026: they follow Control Room like everything else; the earlier white "Doctor" readout is gone.
 - Standard panel, JetBrains Mono: phosphor label at left, source at right, white figures, muted detail. A square dial shows direction: phosphor arrow for wind, cyan for swell.
-- Two buttons (`#dockT`) switch the units on and off: filled phosphor with a solid square when on, outlined with an empty square when off. They never move or change size. The choice is kept in the browser (`freoportUnits`); both start on.
+- Buttons in `#dockT` (Wind, Swell / tide and, on the home page, Visits) switch the units on and off: filled phosphor with a solid square when on, outlined with an empty square when off. They never move or change size. The choice is kept in the browser (`freoportUnits`); both start on.
 - The arrows point the way the air or swell is moving across the model as seen, so they and the N ticks turn with the camera.
 - Always say when a figure is a sample or a preset (amber). Tide is a sea level model, not the Fremantle gauge, and reads "estimated tide" when the feed is missing. The time slider moves the tide, not the wind or swell.
 - "The Doctor is in" shows only for a live, dry, 20 to 39 km/h wind from the south to west between 11:00 and 20:00.
@@ -43,10 +43,19 @@ Header + nav, post card (16:9 screenshot at left, stacked above the text on phon
 `#news` on the model: a small panel under the instrument units with the newest post's card thumbnail, a phosphor mono label and the post's title, linked to the post. The picture runs across the top of the panel on screens at least 821px tall and 601px wide, and sits beside the title on smaller ones; beside the visit counter it is left out under 375px wide. `tools/build-blog.js` writes the block. Hidden on screens under 480px tall, where there is no room.
 
 ### Phone view
-On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the sound and radio buttons, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and 30 Products icons, and a short footer show. Controls reveals the time slider, Blog, the instrument units, latest update and the camera player. Every menu section starts closed. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
+On phones (600px wide or less, or a touch screen 480px tall or less) the model starts with `body.tidy`: only Menu, the sound and radio buttons, the row of view menus, the Controls button (`#tidyBtn`, bottom right), the coffee and Mal Gordon Made icons, and a short footer with the 30 Products badge show. Controls reveals the time slider, Blog, the instrument units, latest update and the camera player. Anything new placed over the model must be added to the `body.phone.tidy` hide list in `map/index.html`.
 
-### Mal Gordon Made badge
-The badge sits at the right of the home page footer (`#foot a`) in place of a text credit: 208 x 47 on desktop, 133 x 30 at 900px wide or less, where it fits under the bottom buttons. The snippet is `tools/brand/mal-gordon-badge.html`, copied as is from the malgordon repo; do not change its text, colours or link. Home page only. It hides during a Freo Hunt.
+### Badges
+Home page only; both hide during a Freo Hunt. Styles are in `MGM` in `tools/3d/build.js`.
+- **Mal Gordon Made** (`#malBadge`): at the top, beside Menu (centred on screens over 1720px wide). It follows Control Room (Malcolm, 30 Dec 2026): standard panel, 1px phosphor border, 2px corners, square photo, JetBrains Mono, "Made" in phosphor, 34px high like the controls beside it. Where the top row is short of room (under 781px, and 901 to 974px wide) it is the photo alone. On phones it is a 44px photo button in the tidy view and on short screens; otherwise Controls shows it in full above the camera player. The snippet is `tools/brand/mal-gordon-badge.html`, copied as is from `assets/logos/mal-gordon-badge-themed.html` in the malgordon repo; restyle it only through its `--mgm-*` properties, and do not change its photo, words or link.
+- **30 Products 30 Days** (`#p30`): at the right of the footer, in its own colours: 40px high on desktop, 28px at 900px wide or less, icon only under 390px. `/map/` still has it at the top.
+
+### Menu
+`#main`, behind the Menu button, holds five closed sections: Transport, Ships and cargo, Things to see, Settings, About (the map view adds Landmarks). Malcolm, 30 Dec 2026: show only what is absolutely necessary.
+- It starts closed on every screen, and opens again on desktop only if the visitor left it open. One section, and one sub-section inside it, is open at a time (`name` on `<details>`).
+- Nothing sits above the sections: no intro, no live counts.
+- Never repeat what is already on screen: time is the slider, wind, swell and tide are the instrument units, places are the view menus.
+- New items go inside an existing section, with a label of one to three words. Notes are one short line. Longer explanations, estimates and data credits go in About, Sources and credits; the credits there are licence terms, so keep them.
 
 ### View menus
 `#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle), always on show, phones included. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS` and `TOWN` in `3d/director.js`; do not add loose view buttons to the row.
@@ -54,15 +63,15 @@ The badge sits at the right of the home page footer (`#foot a`) in place of a te
 `#camPlay`, the camera player, is a fixed width (full width on phones) and must never resize or move when the view changes. Captions take the space left over: one line on desktop, up to two on phones. Nothing in `#camRow` may change width when selected, so mark the active button without changing its font weight, and the sighting button sits above the player, out of the flow.
 
 ### Freo Hunt
-`#huntBtn` sits beside the coffee button on desktop and beside the small icons on phones; on phones it hides while Controls is open. It is a game, not a view, so it stays out of the menu row. While a hunt is on, `body.hunting` hides every other control and all labels. The game uses the standard panel and ghost button, with one filled phosphor button per state. The clock turns amber for the last 10 seconds, and always shows the number too. Clues are read out by screen readers; Enter taps the ring in the middle of the view for keyboard players. Styles are in `3d/hunt.js`.
+`#huntBtn` sits beside the coffee button on desktop and beside the small icons on phones; on phones it hides while Controls is open. It is a game, not a view, so it stays out of the menu row. While a hunt is on, `body.hunting` hides every other control and all labels. The game uses the standard panel and ghost button, with one filled phosphor button per state. The clock turns amber for the last 10 seconds, and always shows the number too. Clues are read out by screen readers; Enter taps the ring in the middle of the view for keyboard players. Styles are in `3d/hunt.js`. The start screen is a short silent film, three steps, and Start game beside High scores. The high score table marks the player's own new row in phosphor and bold.
 
 ### Loading screen
 `#ldName` above the loading bar types out "freo port" one letter at a time, led by the phosphor underscore, which then blinks until the port is ready. Letters and timings are in `typed` in `tools/3d/build.js`. Only opacity is animated, so it stays smooth while the page is busy. With reduced motion the name is simply there.
 
-On a first visit `#ldAsk` shows under the name before the bar: the detail slider (three stops, level name in phosphor, one line saying what it includes) and a "Load the port" button. The choice is kept in the browser, so later visits go straight to the bar. The same slider (`.dtR`, `.dt`) is under Detail in the menu.
+On a first visit `#ldAsk` shows under the name before the bar: the detail slider (three stops, level name in phosphor, one line saying what it includes) and a "Load the port" button. The choice is kept in the browser, so later visits go straight to the bar. The same slider (`.dtR`, `.dt`) is under Settings in the menu, without the description, and its button shows only when another level is picked.
 
 ### Visit counter
-`#visits` on the home page (`3d/visits.js`): standard panel, phosphor JetBrains Mono digits on `--fp-bg` tiles, below the instrument units. It slides in and the digits roll once, after the port has loaded; no roll with reduced motion. Label it "visits", not "visitors": the count is per browser session. It never takes clicks. On the home page the Latest update panel moves below it (beside it on phones). In the tidy phone view it shows for about 8 seconds on page load, then clears; Controls brings it back.
+`#visits` on the home page (`3d/visits.js`): standard panel, phosphor JetBrains Mono digits on `--fp-bg` tiles, below the instrument units. It slides in and the digits roll up from zero once the port has loaded and is drawing smoothly; no roll with reduced motion. A Visits button in `#dockT` (home page only, added when the count arrives) hides and shows it like the instrument units, and the digits roll again each time it is shown (Malcolm, 30 Dec 2026). Label it "visits", not "visitors": the count is per browser session. It never takes clicks. On the home page the Latest update panel moves below it (beside it on phones). In the tidy phone view it shows for about 8 seconds on page load, then clears; Controls brings it back.
 
 ## Rules
 - Phosphor is the only primary action colour. Amber is for alerts.

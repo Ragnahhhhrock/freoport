@@ -31,6 +31,7 @@ export function makeNotreDame({small,THREE,K,root,put,at,light,text,verandah,par
   // an arcade standing in front of a dark recess
   const arcade=(f,xs,y,w,h,s,o={})=>xs.forEach(x=>{f.open(x,y,w,h,'round',{s,sw:.26,sd:.2,g:o.g||'#3b3836',sill:0,key:1});if(o.rail)f.bx(x-w/2,x+w/2,y+.85,y+.97,.06,.2,s),Array.from({length:Math.round(w/.26)},(_,i)=>f.bx(x-w/2+(i+.5)*.26-.05,x-w/2+(i+.5)*.26+.05,y,y+.85,.08,.17,s));});
   const plate=(f,x,y=1.7)=>f.bx(x-.3,x+.3,y,y+.32,0,.05,'#d9c58f');
+  const posts=[],post=(f,x,z)=>{const q=at(f,x,0,z);posts.push([q.x,q.z,.42]);},walk=(w,x0,x1,o)=>{const d=verandah(w,x0,x1,[4.55],7.9,o),n=Math.max(1,Math.round((x1-x0)/o.bay));for(let i=0;i<=n;i++)post(w,x0+i*(x1-x0)/n,d-.12);}; // people step round the posts
   const done=n=>{put(b,n);b=root(0,0);};
 
   /* ================= Mouat Street, west side ================= */
@@ -84,7 +85,7 @@ export function makeNotreDame({small,THREE,K,root,put,at,light,text,verandah,par
    for(const[w,X,T]of[[h,[3.4,9.2,16,21.5].map(x=>x*Lh/24.5),[12.6*Lh/24.5]],[f,[14.6],[3.6]]]){for(const x of X){st(w,x,1.3,2.6);w.open(x,.1,1.3,2.35,'round',{s:C,sw:.3,g:D,gm:'glass',sill:0,key:1});w.bx(x-.55,x+.55,.1,2.2,.08,.13,D);}for(const x of T)wins(w,[x-1.55,x,x+1.55],1.35,1,1.6,'round',{s:C,sw:.26,f:D,bars:[1,1]});}
    wins(h,[6.3,18.8].map(x=>x*Lh/24.5),1.35,1.4,1.5,'round',{s:C,sw:.26,f:D,bars:[1,1]});door(f,7.6,1.1,2.4,D,{s:C});wins(f,[17.6,20,22.4],1.5,1,2,'rect',{s:C,sw:.02,f:D});wins(f,[Lf-6,Lf-3.9,Lf-1.8],1.5,.95,2,'rect',{s:C,sw:.02,f:D});wins(f,[Lf-6,Lf-2.4],5.2,.95,1.9,'rect',{s:C,sw:.02,f:D});st(q,q.L/2,1.4,2.6);q.open(q.L/2,.1,1.4,2.7,'rect',{s:C,sw:.14,g:D,sill:0,hood:'ped'});
    for(const[w,n,x0,x1]of[[h,8,0,Lh],[f,7,0,Lf-8]])wins(w,spread(x1-x0,n,.6).map(x=>x+x0),4.75,1,2.2,'rect',{s:C,f:D,bars:[1,2],sill:0});q.open(q.L/2,4.75,1.2,2.2,'rect',{s:C,g:D,sill:0});
-   const j=V.d*Math.tan(Math.PI/8);verandah(h,0,Lh+j,[4.55],7.9,V);verandah(q,-j,q.L+j,[4.55],7.9,V);verandah(f,-j,Lf-8.2,[4.55],7.9,V);text(q,'P & O',q.L/2,H+1.72,.08,2.2,.6,'#e8d9b4');
+   const j=V.d*Math.tan(Math.PI/8);walk(h,0,Lh+j,V);walk(q,-j,q.L+j,V);walk(f,-j,Lf-8.2,V);text(q,'P & O',q.L/2,H+1.72,.08,2.2,.6,'#e8d9b4');
    for(const[x,z]of[[-262,652],[-250,658],[-268,662]])b.bx(x-.5,x+.5,H+.9,H+3.3,z-.4,z+.4,'#8d4434','brick').bx(x-.6,x+.6,H+3.1,H+3.3,z-.5,z+.5,C);done('ND5 P&O Hotel');}
 
   /* ND6, Student Recreation Hall, 26 Mouat Street: a low-gabled brick warehouse with three arches and a painted ribbon */
@@ -100,7 +101,7 @@ export function makeNotreDame({small,THREE,K,root,put,at,light,text,verandah,par
   {const S='#8e362d',C='#dccdab',M='#5a231d',P=[[-301,753],[-297,748],[-300,746],[-286,720],[-305,708],[-324,740]],f=F([-305,708],[-324,740]),L=f.L,H=8.7;mass(P,H,S,'plain',{par:.75,cap:C});cornice(f,0,L,H-.15,C,{d:.42,dent:.7});band(f,0,L,5.05,.26,C,.16);const n=9,X=spread(L,n);wins(f,X,5.95,1.05,1.7,'rect',{s:C,sw:.2,sill:0,f:'#3a2622'});
    for(const x of X)f.bx(x-.72,x+.72,5.72,5.95,0,.2,C);const m=L/2;f.bx(m-2.6,m+2.6,H+.75,H+1.1,-.4,.1,C).put(new THREE.CylinderGeometry(2.2,2.2,.45,24,1,false,-D90,Math.PI).rotateX(-D90).translate(m,H+1.05,-.18),C);for(const x of[.3,L*.25,L*.75,L-.3])f.bx(x-.3,x+.3,H-.1,H+1.25,-.4,.14,C);
    for(let i=0;i<n;i++){const x0=i*L/n,x1=(i+1)*L/n;f.bx(x0,x0+.45,0,3.5,0,.16,S).bx(x0-.02,x0+.47,0,.7,0,.2,C).bx(x0-.02,x0+.47,3.05,3.3,0,.22,C);if(i===4){glaze(f,x0+.5,x1-.05,.05,3.3,4,DK,{r:[2.4]});}else{f.bx(x0+.45,x1,0,.6,0,.1,C);glaze(f,x0+.5,x1-.05,.6,3.3,3,M,{r:[2.5]});bars(f,x0+.5,x1-.05,.6,2.5,.16);}}
-   const d=1.35,pr=[[0,4.9],[.45,4.72],[.9,4.42],[1.2,4.1],[d,3.75]];f.mesh(pr.map(([z,y])=>[0,L*.25,L*.5,L*.75,L].map(x=>[x,y,z])),'#ded3b6','corr').bx(0,L,3.45,3.75,d-.08,d,M);for(let i=0;i<=n;i++){const x=Math.min(L-.08,Math.max(.08,i*L/n));f.bx(x-.07,x+.07,0,3.5,d-.17,d-.03,M).beam([x,3,d-.1],[x+(i<n?.45:-.45),3.45,d-.1],.07,M);}
+   const d=1.35,pr=[[0,4.9],[.45,4.72],[.9,4.42],[1.2,4.1],[d,3.75]];f.mesh(pr.map(([z,y])=>[0,L*.25,L*.5,L*.75,L].map(x=>[x,y,z])),'#ded3b6','corr').bx(0,L,3.45,3.75,d-.08,d,M);for(let i=0;i<=n;i++){const x=Math.min(L-.08,Math.max(.08,i*L/n));post(f,x,d-.1);f.bx(x-.07,x+.07,0,3.5,d-.17,d-.03,M).beam([x,3,d-.1],[x+(i<n?.45:-.45),3.45,d-.1],.07,M);}
    const e=F([-324,740],[-301,753]);wins(e,spread(e.L,6,1.5),6,1,1.5,'seg',{s:C});for(const x of[4,18,30])light(f,x,3.1,.8,5);done('ND7 Student Centre');}
 
   /* ND8, Holy Spirit Chapel, corner of Mouat and Croke Streets: long low rendered walls with high windows. Beside it on Croke Street, the ochre gabled store (ND9 and ND11) */
@@ -227,4 +228,5 @@ export function makeNotreDame({small,THREE,K,root,put,at,light,text,verandah,par
    const e=F([-89,648].map((v,i)=>v+(Q[i]-P[i])*0),a),w=e.L;cornice(e,0,w,6.9,W1,{d:.55,dent:.6});parapet(e,0,5.2,7.1,W1);parapet(e,w-5.2,w,7.1,W1);ped(e,w/2,7.5,1.9,W1,-.3,.5);e.bx(w/2-4.2,w/2+4.2,7,7.5,-.35,.22,W1);pil(e,[.5,7.2,15.3,w-.5],.8,0,6.4,'#e9e1cd',.24);band(e,0,w,2.4,.24,'#e9e1cd',.2);wins(e,[2.6,5.1,17.4,19.9],3,1.15,1.8,'round',{s:'#e9e1cd',sw:.24,f:'#8d8a80'});e.open(w/2,3,3.6,1.2,'round',{s:'#e9e1cd',sw:.4,sd:.2,bars:[3,0],f:'#e9e1cd',sill:0});e.bx(w/2-1.8,w/2+1.8,.05,2.3,.01,.06,'#2b2724');
    const f=F(c,Q),L=f.L,k=L/18.3;pil(f,[.45,6*k,12.3*k,L-.45],.75,0,4.3,C,.22);for(const x of[.45,6*k,12.3*k,L-.45])for(let y=.5;y<4;y+=.5)f.bx(Math.max(0,x-.38),Math.min(L,x+.38),y,y+.05,.22,.235,'#c4b28e');band(f,0,L,4.2,.45,C,.34);band(f,0,L,6.8,.14,C,.1);cornice(f,0,L,8.2,C,{d:.5,dent:.7});f.bx(0,L,8.4,9.1,-.4,.02,S).bx(0,L,9.1,9.25,-.46,.14,C);ped(f,9.1*k,9.25,1.15,C,-.35,.45,'#cbb78f');
    f.open(9.1*k,.05,3.4,2.5,'seg',{s:C,sw:.34,sd:.2,g:'#1e1c1b',sill:0});door(f,3.2*k,1.7,2.4,W1,{k:'seg',s:C,sw:.3});door(f,13.7*k,.95,2.4,W1,{k:'seg',s:C});f.open(15.9*k,1.3,1.1,1.6,'seg',{s:C,sw:.2,f:W1});for(const[x,ww]of[[3.2,1.1],[9.1,2.3],[15.2,1.1]])f.open(x*k,5.2,ww,1.5,'seg',{s:C,sw:.26,f:W1,bars:[ww>2?2:0,1],key:1});light(f,9.1*k,3.4,.9,6);light(e,w/2,2.7,.9,5);done('ND48 Pakenham Street');}
+  SPACE.posts(posts);
 }
