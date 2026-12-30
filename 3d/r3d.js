@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=4';
 import {makeKit} from './kit.js?v=9';
-import {makeStructures,setLandmarks} from './structures.js?v=32';
+import {makeStructures,setLandmarks} from './structures.js?v=33';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeRailway} from './railway.js?v=10';
 import {makeVessels,trolleyZ} from './vessels.js?v=24';
@@ -15,7 +15,7 @@ import {makeWatercraft} from './watercraft.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=6';
 import {makeTwoWheel} from './twowheel.js?v=5';
 import {makeVehicleLights} from './vehiclelights.js?v=1';
-import {makeDirector} from './director.js?v=48';
+import {makeDirector} from './director.js?v=49';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=18';
@@ -31,7 +31,7 @@ import {makeFences} from './fences.js?v=3';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
 import {makeCannon} from './cannon.js?v=2';
-import {makeHunt} from './hunt.js?v=1';
+import {makeHunt} from './hunt.js?v=2';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // moves the loading bar (tools/3d/loader.js) and lets the browser paint it
@@ -43,7 +43,7 @@ async function boot(){
   /* level of detail, picked on the loading screen (tools/3d/loader.js). high: everything. medium: the lighter counts phones get, and half the wild trees. low: no trees, shadows or moving sea, and a third of the parked cars.
      Files only some levels need are imported here, so the others never download them. */
   const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=5'),import('./ocean.js?v=4')];
-  const [jb,bin]=await Promise.all(['data/harbour.json?v=18','data/landmarks.bin?v=5'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=18','data/landmarks.bin?v=5','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   const [{makeTrees}={},{makeOcean}={}]=await Promise.all(extra);
   await say(70,'Building the port');
@@ -83,7 +83,7 @@ async function boot(){
   const pm=new THREE.PMREMGenerator(R);let envRT=null,envKey='';
 
   /* ---------- fixed world ---------- */
-  setLandmarks(bin);const S=makeStructures(ctxS);
+  setLandmarks(bin,stb);const S=makeStructures(ctxS);
   const veg=low?null:makeTrees({...ctxS,gy:S.gy,thin:lod==='medium'});
   await say(82,'Launching the ships');
   const ves=makeVessels(ctxS),rly=makeRailway({THREE,K,GY,scene,lampAt:(...l)=>S.lamps.push(l)}),ppl=makePeople(ctxS),dining=makeDining({...ctxS,crowd:ppl.crowd,lampAt:(...l)=>S.lamps.push(l)}),folk=makeFerryFolk({...ctxS,crowd:ppl.crowd}),hrl=makeHarbourRail({...ctxS,crowd:ppl.crowd,lampAt:(x,y,z,r)=>S.lamps.push([x,y,z,r,'white',.85])}),bch=makeBeach(ctxS),gun=makeCannon({...ctxS,crowd:ppl.crowd,blTop:Math.max(0,...of('bluff').map(b=>b.z))}),dkf=makeDeckFolk({...ctxS,crowd:ppl.crowd,hb:ves.hb,folk}),mof=makeMoleFolk({...ctxS,crowd:ppl.crowd,rocks:one('rocks').v,land:of('land')});
@@ -305,7 +305,7 @@ async function boot(){
         for(let q=0;q<P.count;q++){v.fromBufferAttribute(P,q).applyMatrix4(M);if(v.y<16)continue;const i=Math.floor((v.x-x0)/c),j=Math.floor((v.z-y0)/c);if(i>=0&&j>=0&&i<nx&&j<ny&&v.y>peak[j*nx+i])peak[j*nx+i]=v.y;}}});
     hide.forEach(q=>q[0].visible=q[1]);rt.dispose();m.dispose();shadowDirty=true;
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)h[j*nx+i]=px[((ny-1-j)*nx+i)*4]/2;return{x0,y0,c,nx,ny,h,peak};}
-  const director=window.DIRECTOR=makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk});
+  const director=window.DIRECTOR=makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees:veg?veg.list:[]});
   const hunt=makeHunt({THREE,K,GY,scene,camera,director,TAN}); // the game: no labels while it is on, as they would give the answers away
 
   let frameNo=0,slow=0,tacc=0;

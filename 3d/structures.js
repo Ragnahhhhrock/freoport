@@ -1,5 +1,5 @@
 import {GANG} from './deckfolk.js?v=3';
-import {makeLandmarks,REPLACED} from './landmarks.js?v=16';
+import {makeLandmarks,REPLACED} from './landmarks.js?v=17';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and rocks. Trees are in trees.js. */
 import {makeYards} from './yards.js?v=1';
 import {lift} from './terrain.js?v=4';
@@ -204,7 +204,7 @@ export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain
    for(let i=0;i<12;i++){const a=i/12*6.283;lamp(w.x+Math.cos(w.a)*Math.cos(a)*w.R,GY+w.zc+Math.sin(a)*w.R,w.y+Math.sin(w.a)*Math.cos(a)*w.R,3.4,['warm','red','white','green'][i%4],.9);}
    anim.push(t=>{const s=t*.05;rot.rotation.z=s;cs.forEach((m,i)=>{const a=s+i/N*6.283;m.position.set(Math.cos(a)*w.R,w.zc+Math.sin(a)*w.R,0);});});}
 
-  makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks:one('rocks').v});
+  makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks:one('rocks').v});
 
   /* coastal scrub on the ledges of Arthur Head, clear of the tunnel portal */
   {const B=of('bluff').sort((a,b)=>a.z-b.z);B.forEach((o,i)=>{if(!i)return;const f=o.r[0],n=f.length/2,y=GY+B[i-1].z;for(let j=0;j<n;j++){const k=(j+1)%n,x0=f[2*j],z0=f[2*j+1],dx=f[2*k]-x0,dz=f[2*k+1]-z0,l=Math.hypot(dx,dz);for(let u=0;u<l;u+=2.2){const x=x0+dx*u/l,z=z0+dz*u/l,a=(x+443)*.866+(z-528)*.5,c=-(x+443)*.5+(z-528)*.866;if(rnd()<.3||(a>18&&Math.abs(c)<10.5))continue;const r=.8+rnd()*.9;K.plant('shrub',x,z,r*1.1,r*1.3,y-.1+(rnd()<.4?(B[i].z-B[i-1].z)*.8:0));}}});
@@ -226,4 +226,5 @@ export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain
   return{seaMat,wetMats,lamps,gy,pool:makePool,update(t,env){anim.forEach(f=>f(t));}};
 }
 let makePool=null,landmarks=null;
-export const setLandmarks=b=>{landmarks=b;};
+let statues;
+export const setLandmarks=(b,s)=>{landmarks=b;statues=s;};

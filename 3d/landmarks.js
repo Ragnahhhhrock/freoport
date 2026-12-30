@@ -8,11 +8,12 @@ import {makeStrip,STRIP_PLOTS} from './strip.js?v=1';
 import {makeTruckStop} from './truckstop.js?v=2';
 import {makeFishHarbour,HARBOUR_REPLACED} from './fishharbour.js?v=2';
 import {makeJShed} from './jshed.js?v=1';
-import {makeNorthFreo} from './northfreo.js?v=1';
-import {makeMonument} from './monument.js?v=1';
+import {makeNorthFreo} from './northfreo.js?v=2';
+import {makeMonument} from './monument.js?v=2';
+import {makeStatues} from './statues.js?v=1';
 import {makeGunDeck,MAST} from './cannon.js?v=2';
 export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],...HARBOUR_REPLACED];
-export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){
+export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
   const root=(x,z,a=0,y=GY)=>new B({},new THREE.Matrix4().makeRotationY(-a).setPosition(x,y,z));
@@ -331,14 +332,6 @@ export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks
    {const e=W(b,pt(29,.6),pt(41,1.4),[150,905]);text(e,'WALYALUP CIVIC CENTRE',e.L/2,5.1,.3,7,.6,'#33383a');}
    for(const[x,z]of[[125,905],[150,912],[185,911]])lamp(x,GY+4,z,8);put(b,'Walyalup Civic Centre');}
 
-  /* ---------- C.Y. O'Connor statue, 1911: tall tapered granite pedestal with a bronze medallion and the engineer in frock coat, arms folded ---------- */
-  {const b=root(-247.1,416.9,2.097+Math.PI),G='#cfcabb',Z='#4c6a5b';b.bx(-3.6,3.6,0,.12,-3.6,3.6,'#7d8f5a').bx(-2,2,.02,.35,-2,2,'#b9b2a0').bx(-1.5,1.5,.35,.75,-1.5,1.5,G).bx(-1.2,1.2,.75,1.5,-1.2,1.2,G,'conc');
-   b.put(new THREE.CylinderGeometry(.72*1.414,.98*1.414,3.7,4,1).rotateY(Math.PI/4).translate(0,3.35,0),G,'conc').bx(-.95,.95,5.2,5.45,-.95,.95,G).bx(-.85,.85,5.45,5.65,-.85,.85,'#dcd7c9');
-   for(let i=0;i<4;i++){const q=b.sub(0,0,0,i*Math.PI/2);q.put(new THREE.TorusGeometry(.42,.07,6,20).translate(0,3.1,.95),Z).put(new THREE.CylinderGeometry(.4,.4,.05,20).rotateX(Math.PI/2).translate(0,3.1,.92),'#6d8a7a').bx(-.6,.6,.85,1.4,1.2,1.25,Z);}
-   const y=5.65;for(const s of[-1,1])b.rod([s*.16,y,0],[s*.15,y+1.05,0],.13,Z,8).bx(s*.17-.1,s*.17+.1,y,y+.1,-.12,.28,Z);b.lathe(0,y+.7,0,[[.36,0],[.34,.35],[.27,.75],[.33,1.15],[.3,1.35],[.1,1.45]],Z,12).ball(0,y+2.4,0,.2,Z,1.2,12).ball(0,y+2.24,.1,.13,Z,1,8);for(const s of[-1,1])b.rod([s*.33,y+1.95,0],[s*.38,y+1.5,.14],.1,Z,8).rod([s*.38,y+1.5,.14],[-s*.16,y+1.62,.33],.085,Z,8);
-   for(let i=0;i<16;i++){const k=i%4,s=Math.floor(i/4),p=[-3.4+k*1.7,-3.4],r=s*Math.PI/2,x=p[0]*Math.cos(r)-p[1]*Math.sin(r),z=p[0]*Math.sin(r)+p[1]*Math.cos(r);b.cyl(x,.1,z,.12,.8,'#f2f2ec',.1,8).ball(x,.95,z,.14,'#f2f2ec',1,8);}
-   for(const s of[-1,1])for(let i=0;i<3;i++)b.ball(s*2.8,.35,-2+i*2,.75,i%2?'#55733f':'#4a6838',.7,8);put(b,"C.Y. O'Connor statue");}
-
   /* ---------- WA Maritime Museum: seaward zinc wall with its barred oval opening, the concrete stair on the wharf side and the glazed band of the low hall ---------- */
   {const b=root(0,0),q=W(b,[-496,263],[-515,208],[-485,232]),L=q.L,rev=Math.hypot(at(q,0,0,0).x+496,at(q,0,0,0).z-263)>5,u=s=>rev?L*(1-s):L*s,w=new B(b.s,q.m.clone().multiply(new THREE.Matrix4().makeRotationX(-.155)));
    const sh=new THREE.Shape();sh.moveTo(u(1.05),9.6);sh.bezierCurveTo(u(.9),17.5,u(.74),26.5,u(.5),29.8);sh.bezierCurveTo(u(.34),31.4,u(.14),28,u(0),21.5);sh.lineTo(u(0),4.6);sh.lineTo(u(1.05),9.3);const ho=new THREE.Path();ho.absellipse(u(.79),14.4,3.1,4.6,0,TAU,true);sh.holes.push(ho);w.ext(sh,-.35,.4,'#8f999f','corr',28);
@@ -469,5 +462,6 @@ makeNorthMole({THREE,K,GY,scene,rocks,root,put,anim});
 makeNorthFreo({small,THREE,K,root,put,at,light,text,fig});
 makeJShed({THREE,K,GY,root,put,light,text});
 makeMonument({small,THREE,K,GY,scene,root,put,light,text,mats});
+makeStatues({small,low,THREE,K,GY,scene,root,put,light,text,data:statues});
 makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene});
 }

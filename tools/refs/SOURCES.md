@@ -1026,7 +1026,8 @@ Other sources:
 - Sizes, stone, reliefs, wreaths, gates and planting: Register of Heritage Places, Monument Hill & War Memorials, place 3956, https://inherit.dplh.wa.gov.au/Admin/api/file/7bc5180f-4e0b-4e9a-3718-d09d83e9eddc
 - Plan, paths and palms: OpenStreetMap API, read 29 Dec 2026 (ODbL). Podium, torpedo, periscope paving and groves checked against Esri World Imagery
 - Torpedo size: US Mark 14 as published on Wikipedia, 6.25 m by 533 mm. The type is assumed
-- Estimated: heights of the piers, rail, plinths and periscope; tree sizes; pines and groves placed by eye. Plates carry no real wording except the one on the west face. Which square memorial beside the drive is which was not confirmed
+- Estimated: heights of the piers, rail, plinths and periscope; tree sizes; pines and groves placed by eye. Plates carry no real wording except the one on the west face.
+- Which small memorial is which, their order round the podium, materials and shapes: the same register entry, read 30 Dec 2026. Looks: photographs by Diane Watson and others at https://monumentaustralia.org (records 60485, 60499, 60510), viewed only
 
 ## Trees and foliage (3d/trees.js, tools/trees)
 
@@ -1038,3 +1039,29 @@ Other sources:
 - Proclamation Tree, Moreton Bay fig: inHerit, corner of Adelaide and Parry Streets
 - Register of Significant Trees, City of Fremantle Local Planning Policy 2.23, March 2025
 - Look of each kind and kinds by street: Google Street View, 2018 to 2026, viewed only, not stored
+
+## Statues and memorials (3d/statues.js, tools/statues/sculpt.py)
+
+Photographs viewed 30 Dec 2026, not stored or shown:
+- C.Y. O'Connor: CY OConnor Statue Fremantle crop.jpg (Nachoman-au, CC BY-SA 3.0), C.Y. O'Connor statue.jpg and C.Y. O'Conner statue - panoramio.jpg on Wikimedia Commons; Monument Australia record 60478 (dolphins, reliefs, wreath)
+- Explorers' Monument: Explorers' Monument, Fremantle, January 2021 01 and 02; Explorers' Monument.JPG; Explorers' monument (bust).JPG on Wikimedia Commons; Monument Australia record 60482
+- North Fremantle War Memorial: Nth feo gnangarra-10 to 14, Gnangarra, on Wikimedia Commons
+- Marmion Memorial: William Marmion memorial.JPG and William Marmion memorial detail.JPG on Wikimedia Commons; Monument Australia record 60497
+- Taylor fountain: Taylor Memorial Drinking Fountain and Horse Trough, Fremantle (four photographs), Water trough top and plaque.jpg, Fremantle memorial horse trough.jpg on Wikimedia Commons
+- John Forrest memorial: John Forrest memorial.jpg and the two 1947 centenary photographs on Wikimedia Commons
+- Tom Edwards fountain: https://wapublicartadvocates.squarespace.com/inventory/cyoconnormemorial-jfm6b and Monument Australia record 60515
+- Hector MacDonald fountain: Monument Australia record 60498
+- Welcome Walls: Fremantle Welcome Walls 01 and 02 on Wikimedia Commons; Monument Australia record 60518
+
+Published facts used:
+- Positions: OpenStreetMap API, read 30 Dec 2026 (ODbL); Tom Edwards from Atlas Obscura
+- O'Connor: statue 10 ft 6 in, https://freotopia.org/people/oconnorstatue.html ; pedestal cut down by a metre in 1974, https://history.fremantle.wa.gov.au/nodes/view/16172 ; four bronze dolphins, inHerit place 853
+- Explorers' Monument: about 6 m, https://en.wikipedia.org/wiki/Explorers%27_Monument_(Western_Australia)
+- North Fremantle: about 6 m, granite with an Italian marble infantryman resting on arms reversed, facing south, inHerit place 1039. The rifle was reported broken in April 2025, https://www.fremantle.wa.gov.au/?p=6128 ; whether it has been repaired was not found
+- Marmion: 1902, Porcelli and Reilly, Monument Australia record 60497
+
+Judged by eye: every size not listed above, the way the Explorers' Monument, Taylor fountain, MacDonald fountain and Forrest stone face, and all faces and folds.
+Moved to fit: Marmion about 4 m, Tom Edwards about 2.5 m and Taylor about 2 m from the mapped spot, clear of trees and walking routes.
+
+Not modelled, because they are recent works still in copyright: John Curtin (2005), Sir Hughie Edwards (2002), Pietro Porcelli (1993), John Gerovich, the migrant children (2004), Southern Crossing, Vasco da Gama (1997) and Coast Guard (2010). Bon Scott (2008) and the fishermen (2004) keep the simple figures the model already had.
+Not modelled, not there: the Australian Sailor statue. OpenStreetMap maps it on Victoria Quay (2022), but the City of Rockingham planned to install it at Naval Memorial Park in 2024.
