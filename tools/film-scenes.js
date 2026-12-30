@@ -3,6 +3,16 @@
    In the page: until(test) runs the port on until something turns up. follow(at, metres to fill the picture, [yaw from, to], [pitch from, to], secs, skip, behind) holds a camera on a moving thing; with behind, yaw is measured from straight behind it. */
 const SAT='2026-12-26T12:00:00+08:00';
 module.exports={
+  // the film on the Freo Hunt start screen: a finger drags, zooms and taps. It films the page, so the clue panel shows
+  hunthow:{page:true,view:{width:640,height:360},scale:1.5,slug:'freo-hunt',file:'how-to-play',day:'2026-12-30T12:00:00+08:00',hour:14,pre:10,secs:10,still:.93,crf:25,setup:()=>{
+      HUNT.begin(['kerr']);for(let i=0;i<400&&HUNT.phase!=='play';i++)FILM.step(1/30);
+      const f=document.createElement('div'),c=document.createElement('div');f.style.cssText='position:fixed;z-index:99;left:0;top:0;width:34px;height:34px;margin:-17px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.6);box-sizing:border-box';
+      c.style.cssText='position:fixed;z-index:99;left:50%;bottom:26px;transform:translateX(-50%);padding:5px 16px;background:#5CF2B0;color:#0B1218;border-radius:2px;font:700 20px "Space Grotesk",system-ui,sans-serif';document.body.append(f,c);window.HOW={f,c,a:{...cam}};document.getElementById('foot').style.display='none';},
+    each:(u,i)=>{const{f,c,a}=HOW,s=u*10,e=(p,q)=>{const k=Math.max(0,Math.min(1,(s-p)/(q-p)));return k*k*(3-2*k);},l=(m,n,k)=>m+(n-m)*k,at=(x,y,z=1,o=1)=>{f.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';f.style.opacity=o;};
+      c.style.display=s<5.6?'block':'none';c.textContent=s<2.9?'Drag to search':s<4.7?'Zoom in':'Tap to find';
+      if(s<5.35){const k=e(.7,2.7),z=e(3,4.7);const g=Math.PI/4+a.yaw+.3;cam.x=l(a.x,150-Math.cos(g)*7,k);cam.y=l(a.y,1262+Math.sin(g)*7,k);cam.z=a.z*Math.pow(2.2,k)*Math.pow(9/(a.z*2.2),z);cam.yaw=a.yaw+.3*z;cam.pitch=l(a.pitch,.42,z);}
+      const q=P(150,1262,2.4);if(s<2.9)at(l(470,300,e(.7,2.7)),l(290,130,e(.7,2.7)),l(1.3,1,e(.3,.7)),e(.1,.5)*(1-e(2.7,2.9)));else if(s<4.7)at(330,190,1,0);else if(s<5.35)at(l(420,q[0],e(4.7,5.1)),l(300,q[1],e(4.7,5.1)),1,e(4.7,4.85));
+      if(s>=5.35){if(!HOW.done){HOW.done=1;HOW.q=q;HUNT.tap(q[0],q[1]);}at(HOW.q[0],HOW.q[1],1+2*e(5.35,5.8),1-e(5.35,5.8));}}},
   northstrip:{slug:'north-fremantle',file:'along-queen-victoria-street',hour:9.2,pre:20,secs:10,still:.45,crf:26,setup:()=>{let i=0;const N=300;show(follow(()=>{const u=Math.min(1,i++/N),k=u*u*(3-2*u);return{x:2014+40*k,y:-54-36*k,h:3,a:0};},25,[-12,-4],[13,13],10));}},
   swanhotel:{slug:'north-fremantle',file:'swan-hotel-lap',hour:9.2,pre:20,secs:9,still:.5,setup:()=>{show(follow(()=>({x:1868,y:143,h:4.4,a:0}),25,[48,-38],[13,13],9));}},
   // the same slow turn at each level of detail; the blog film is the three joined end to end

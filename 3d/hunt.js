@@ -128,11 +128,12 @@ body.hunting :is(#menuBtn,#main,#scrim,#tod,#topnav,#radio,#blogBtn,#aboutBtn,#w
 #hunt h2{margin:0;color:var(--fp-ink-strong,#fff);font:700 24px/1.2 var(--fp-font,system-ui,sans-serif)}
 #hunt p{margin:8px 0 0}
 #hWrap{position:absolute;inset:0;display:flex;padding:16px;overflow:auto;background:rgba(11,18,24,.55);pointer-events:auto}
-#hDlg{width:min(480px,100%);margin:auto;padding:24px}
-#hDlg fieldset{margin:16px 0 0;padding:0;border:0}#hDlg legend{padding:0 0 6px;color:var(--fp-muted,#9DB0BF);font-size:14px}
-#hDlg .opt{display:flex;flex-wrap:wrap;gap:6px}#hDlg .opt label{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);cursor:pointer;text-align:center}
-#hDlg .opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-#hDlg .opt label:has(:checked){border-color:var(--fp-phosphor,#5CF2B0);color:var(--fp-phosphor,#5CF2B0);background:var(--fp-panel-hi,#1B2A36);font-weight:700}#hDlg .opt label:has(:focus-visible){outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
+#hDlg{position:relative;width:min(480px,100%);margin:auto;padding:24px}
+#hDlg .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;color:var(--fp-muted,#9DB0BF);font-size:20px;cursor:pointer}#hDlg .x:hover{color:var(--fp-ink-strong,#fff)}
+#hDlg video{display:block;width:100%;aspect-ratio:16/9;margin:16px 0 0;background:var(--fp-bg,#0B1218);border-radius:var(--fp-radius,2px)}
+#hDlg .how{list-style:decimal;padding-left:22px}#hDlg .how li{display:list-item;padding:2px 0;border:0}
+#hDlg form{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#hDlg form label{flex:1 0 100%}#hDlg input{box-sizing:border-box;flex:1 1 140px;min-width:0;height:44px;padding:0 12px;border:1px solid var(--fp-muted,#9DB0BF);border-radius:var(--fp-radius,2px);background:var(--fp-bg,#0B1218);color:var(--fp-ink-strong,#fff);font:500 16px var(--fp-font,system-ui,sans-serif)}#hDlg form .hBtn{height:44px;padding:0 18px}
+#hDlg table{width:100%;margin-top:12px;border-collapse:collapse}#hDlg .only caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#hDlg caption{padding-bottom:4px;text-align:left;color:var(--fp-muted,#9DB0BF);font-size:14px}#hDlg td{padding:5px 0;border-top:1px solid var(--fp-line,#24323E)}#hDlg td:first-child{width:36px;color:var(--fp-muted,#9DB0BF)}#hDlg td:last-child{text-align:right}#hDlg td:not(:nth-child(2)){font-family:var(--fp-mono,monospace)}#hDlg .you td{color:var(--fp-phosphor,#5CF2B0);font-weight:700}
 #hDlg .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#hDlg .act .hBtn{height:44px;padding:0 18px}#hDlg .act .go{flex:1}
 #hunt .sm{color:var(--fp-muted,#9DB0BF);font-size:13px}
 #hDlg ol{list-style:none;margin:16px 0 0;padding:0}#hDlg li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--fp-line,#24323E)}#hDlg li b,#hTot{font-family:var(--fp-mono,monospace);font-weight:500;white-space:nowrap}#hDlg li b.ok{color:var(--fp-phosphor,#5CF2B0)}#hDlg li b.no{color:var(--fp-muted,#9DB0BF)}#hTot{color:var(--fp-phosphor,#5CF2B0);font-size:40px;line-height:1.2}
@@ -146,7 +147,7 @@ body.hunting :is(#menuBtn,#main,#scrim,#tod,#topnav,#radio,#blogBtn,#aboutBtn,#w
 #hArrow{position:absolute;left:50%;top:50%;width:0;height:0}#hArrow svg{position:absolute;left:-22px;top:-22px;width:44px;height:44px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
 #hAim{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border:2px solid var(--fp-phosphor,#5CF2B0);border-radius:50%;box-sizing:border-box;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
 @media (max-width:360px){#hAct .hBtn{padding:0 8px;font-size:13px}#hAct{gap:6px}#hDlg .act .hBtn{padding:0 14px}}@media (max-width:600px){#hAct .hBtn{height:44px}#hDlg{padding:18px}}
-@media (max-height:480px){#hHud{left:calc(10px + env(safe-area-inset-left));transform:none;width:min(310px,45%);padding:8px 12px}#hAct .hBtn{padding:0 9px;font-size:13px}#hClues li:not(:last-child){display:none}#hMsg{left:70%}#hDlg{padding:16px}#hTop h2{font-size:17px}}`;
+@media (max-height:480px){#hHud{left:calc(10px + env(safe-area-inset-left));transform:none;width:min(310px,45%);padding:8px 12px}#hAct .hBtn{padding:0 9px;font-size:13px}#hClues li:not(:last-child){display:none}#hMsg{left:70%}#hDlg{padding:16px}#hDlg:has(video){width:min(720px,100%)}#hDlg video{float:left;width:48%;margin:8px 16px 0 0}#hDlg .how{overflow:hidden;margin-top:8px}#hDlg:has(video) .act{margin-top:10px}#hTop h2{font-size:17px}}`;
 
 export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
   const F=figures({THREE,K,GY,scene}),by=id=>TARGETS.find(t=>t.id===id),D=Math.PI/180,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -160,33 +161,42 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
     '<div id="hMsg" class="hCard" role="status" hidden></div><div id="hArrow" aria-hidden="true" hidden><svg viewBox="0 0 44 44" fill="#5CF2B0" stroke="#0B1218" stroke-width="2" stroke-linejoin="round"><path d="M22 4 38 34 22 27 6 34z"/></svg></div><div id="hAim" aria-hidden="true" hidden></div>';
   document.body.append(btn,ui);const $=id=>document.getElementById(id),wrapEl=$('hWrap'),dlg=$('hDlg'),hud=$('hHud');
   const store={get(){try{return JSON.parse(localStorage.getItem('freoHunt'))||{};}catch(e){return{};}},set(v){try{localStorage.setItem('freoHunt',JSON.stringify({...store.get(),...v}));}catch(e){}}};
-  const KINDS=[['both','A mix'],['place','Landmarks'],['person','Famous citizens']],PACE=[['1','Standard'],['2','Relaxed, double time']];
 
-  let on=false,phase='',list=[],i=0,cur=null,left=0,limit=1,shown=0,results=[],kind='both',pace=1,was=null,msgT=0,ready=0;
+  let on=false,phase='',list=[],i=0,cur=null,left=0,limit=1,shown=0,results=[],was=null,msgT=0,ready=0;
   const say=(m,ms=2600)=>{const e=$('hMsg');e.textContent=m;e.hidden=!m;msgT=m?ms/1000:0;const r=hud.getBoundingClientRect();e.style.top=(innerHeight<=480?r.top:r.bottom+8)+'px';};
 
   /* ---------- dialogs ---------- */
   let back=null;const open=html=>{dlg.innerHTML=html;wrapEl.hidden=false;const f=dlg.querySelector('h2');f.tabIndex=-1;f.focus({preventScroll:true});},shut=()=>{wrapEl.hidden=true;};
-  const radios=(n,L,v)=>'<div class="opt">'+L.map(([k,t])=>'<label><input type="radio" name="'+n+'" value="'+k+'"'+(k===String(v)?' checked':'')+'>'+t+'</label>').join('')+'</div>';
-  function intro(){if(on)return;window.freoportCloseMenu&&freoportCloseMenu();back=document.activeElement;const s=store.get(),b=s.best&&s.best[(s.kind||'both')];
-    open('<h2 id="hTitle">Freo Hunt</h2><p>Find '+ROUND+' things in the port before the clock runs out. Drag to move, zoom in, then tap what you find. Clues arrive as you search.</p>'+
-      '<fieldset><legend>What to look for</legend>'+radios('hk',KINDS,s.kind||'both')+'</fieldset><fieldset><legend>Clock</legend>'+radios('hp',PACE,s.pace||1)+'</fieldset>'+
-      '<p class="sm">A wrong tap costs '+MISS+' seconds. The citizens are cartoon tributes in made-up spots, and none of them is connected with this site.'+(b?' Your best score is '+b+'.':'')+'</p><div class="act"><button type="button" class="hBtn go" data-go>Start the hunt</button><button type="button" class="hBtn" data-close>Not now</button></div>');}
-  dlg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('close'in b.dataset){leave();return;}if('menu'in b.dataset){leave();intro();return;}
-    const v=n=>(dlg.querySelector('[name='+n+']:checked')||{}).value;if(v('hk')){kind=v('hk');pace=+v('hp');store.set({kind,pace});}shut();begin();});
+  const X='<button type="button" class="x" data-do="close" aria-label="Close">&#10005;</button>',esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+  function intro(){if(on)return;window.freoportCloseMenu&&freoportCloseMenu();back=document.activeElement;
+    open('<h2 id="hTitle">Freo Hunt</h2>'+X+'<video src="/blog/img/freo-hunt/how-to-play.mp4" poster="/blog/img/freo-hunt/how-to-play.jpg" muted loop playsinline '+(calm?'controls':'autoplay')+' aria-label="A hunt being played: drag to search, zoom in, then tap Sam Kerr on Fremantle Oval"></video>'+
+      '<ol class="how"><li>Read the clue and drag to search the port.</li><li>Zoom in for a closer look.</li><li>Tap what you find before the clock runs out.</li></ol><p class="sm">There are '+ROUND+' things to find. Faster finds score more, and a wrong tap costs '+MISS+' seconds.</p>'+
+      '<div class="act"><button type="button" class="hBtn go" data-do="start">Start game</button><button type="button" class="hBtn" data-do="scores">High scores</button></div>');const v=dlg.querySelector('video');v.muted=true;if(!calm)v.play().catch(()=>{v.controls=true;});} // where a phone will not start it by itself, show the play button
+  dlg.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const k=b.dataset.do;if(k==='close')leave();else if(k==='start'){shut();begin();}else if(k==='back')intro();else if(k==='scores')board();});
+
+  /* ---------- high scores, kept by the Worker in tools/freohunt-scores. The game plays on without them if it cannot be reached ---------- */
+  const API=location.hostname==='localhost'&&new URLSearchParams(location.search).get('scores')||'https://freohunt-scores.malgordonperth.workers.dev/api';let token=null;
+  const ask=async(path,body)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(API+path,body===undefined?{signal:c.signal}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:c.signal}),j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error),{told:true});return j;}finally{clearTimeout(t);}};
+  const why=e=>e.told?e.message:'High scores can’t be reached just now.';
+  const table=L=>L.length?'<table><caption>High scores</caption><tbody>'+L.map((s,k)=>'<tr'+(s.you?' class="you"':'')+'><td>'+(k+1)+'</td><td>'+esc(s.name)+'</td><td>'+s.score+'</td></tr>').join('')+'</tbody></table>':'<p>No scores yet. Yours could be the first.</p>';
+  const fill=async()=>{const e=$('hBoard');try{const j=await ask('/scores');if(e.isConnected&&!e.dataset.mine)e.innerHTML=table(j.scores);}catch(x){if(e.isConnected&&!e.dataset.mine)e.textContent=why(x);}};
+  function board(){open('<h2 id="hTitle">High scores</h2>'+X+'<div id="hBoard" class="only" aria-live="polite">Loading…</div><div class="act"><button type="button" class="hBtn go" data-do="start">Start game</button><button type="button" class="hBtn" data-do="back">How to play</button></div>');fill();}
+  dlg.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),n=f.elements.name.value.trim(),msg=$('hSay');if(!n){msg.textContent='Type a name first.';f.elements.name.focus();return;}
+    b.disabled=true;msg.textContent='Saving…';try{const j=await ask('/scores',{token,name:n,score:total(),found:results.filter(r=>r.pts).length});store.set({name:n});token=null;if(!f.isConnected)return;const o=$('hBoard');o.dataset.mine=1;o.innerHTML=table(j.scores);f.remove();msg.textContent='Saved. You are number '+j.rank+'.';dlg.querySelector('[data-do=start]').focus({preventScroll:true});}
+    catch(x){if(f.isConnected){b.disabled=false;msg.textContent=why(x);}}});
   // keep the keyboard inside an open dialog; Escape closes it
-  addEventListener('keydown',e=>{if(wrapEl.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape'){leave();return;}if(e.key!=='Tab')return;const f=[...dlg.querySelectorAll('button,input')].filter(x=>x.type!=='radio'||x.checked),a=document.activeElement;if(e.shiftKey?a===f[0]||!f.includes(a):a===f[f.length-1]){e.preventDefault();f[e.shiftKey?f.length-1:0].focus();}},true);
+  addEventListener('keydown',e=>{if(wrapEl.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape'){leave();return;}if(e.key!=='Tab')return;const f=[...dlg.querySelectorAll('button,input')].filter(x=>!x.disabled),a=document.activeElement;if(e.shiftKey?a===f[0]||!f.includes(a):a===f[f.length-1]){e.preventDefault();f[e.shiftKey?f.length-1:0].focus();}},true);
   btn.onclick=intro;
 
   /* ---------- a round ---------- */
   const shuffle=a=>{for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]];}return a;};
   function choose(){const old=store.get().last||[],match=PEOPLE.matchAt(PEOPLE.now()).live,ok=k=>{const L=shuffle(TARGETS.filter(t=>t.kind===k&&!(t.id==='kerr'&&match)));return[...L.filter(t=>!old.includes(t.id)),...L.filter(t=>old.includes(t.id))];}; // things not in the last round come first
-    const n=kind==='both'?[3,2]:kind==='place'?[ROUND,0]:[0,ROUND],L=[...ok('place').slice(0,n[0]),...ok('person').slice(0,n[1])].sort((a,b)=>a.t-b.t);store.set({last:L.map(t=>t.id)});return L;}
-  function begin(ids){if(!was){was={auto:director.on,time:timeMode,hour:manualHour,wx:wxMode};
+    const n=[3,2],L=[...ok('place').slice(0,n[0]),...ok('person').slice(0,n[1])].sort((a,b)=>a.t-b.t);store.set({last:L.map(t=>t.id)});return L;}
+  function begin(ids){token=null;if(!ids)ask('/start',{}).then(j=>{token=j.token;},()=>{});if(!was){was={auto:director.on,time:timeMode,hour:manualHour,wx:wxMode};
       if(env.day<.75||env.dusk>.5)setTime(14);if(env.fog>.15||env.rain>.2)weather('clear');} // no one can search in the dark or in fog
     director.stop(false);selectShip(null);on=true;document.body.classList.add('hunting');list=ids?ids.map(by):choose();results=[];i=0;F.show(true);if(match())F.all.kerr.g.visible=false;hud.hidden=false;next();}
   const match=()=>PEOPLE.matchAt(PEOPLE.now()).live,weather=w=>{const b=document.querySelector('#wxBtns [data-w="'+w+'"]');if(b)b.click();};
-  function next(){cur=list[i];limit=Math.round(cur.t*pace*(ptrCoarse?1.2:1));left=limit;shown=0;phase='ready';ready=0;$('hNo').textContent='Find '+(i+1)+' of '+list.length;$('hName').textContent=cur.name;$('hClues').innerHTML='';hud.classList.remove('low');$('hNext').hidden=true;$('hSkip').hidden=$('hHint').hidden=false;$('hArrow').hidden=$('hAim').hidden=true;say('');clock();wide();$('hName').focus({preventScroll:true});clue();}
+  function next(){cur=list[i];limit=Math.round(cur.t*(ptrCoarse?1.2:1));left=limit;shown=0;phase='ready';ready=0;$('hNo').textContent='Find '+(i+1)+' of '+list.length;$('hName').textContent=cur.name;$('hClues').innerHTML='';hud.classList.remove('low');$('hNext').hidden=true;$('hSkip').hidden=$('hHint').hidden=false;$('hArrow').hidden=$('hAim').hidden=true;say('');clock();wide();$('hName').focus({preventScroll:true});clue();}
   function clue(){const li=document.createElement('li');li.textContent=cur.clues[shown++];$('hClues').appendChild(li);$('hHint').disabled=false;$('hHint').hidden=shown>=cur.clues.length;$('hHint').textContent='Clue now (−'+HINT+' s)';}
   const clock=()=>{const s=Math.max(0,Math.ceil(left));if($('hSec').textContent!==s+'s')$('hSec').textContent=s+'s';$('hBar').firstChild.style.transform='scaleX('+Math.max(0,left/limit).toFixed(4)+')';hud.classList.toggle('low',left<=10&&phase==='play');};
 
@@ -196,7 +206,7 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
   function closeUp(t){ // from: the side to look from (radians, x towards y), where the clearest side is not the best one
     const o=F.all[t.id],big=o?3.4:Math.max(t.top*1.25,t.r*2.2,t.len||0),r=hud.getBoundingClientRect(),cover=hud.hidden||r.width<W*.5&&r.left<20?0:Math.min(.6,r.bottom/H),d=big/2/TAN/Math.min(1-cover,W/H)*1.4,h=o?1:t.top*.5,p0=(o?14:16)*D;let b=null;
     for(let k=0;k<24;k++){const a=k*15*D,p=director.see({x:t.x,y:t.y,h:h+lift(t.x,t.y)},a,p0,d,o?5:Math.max(5,t.r*1.2)),f=Math.PI/4+a,face=Math.atan2(Math.cos(f),Math.sin(f)),front=o?Math.cos(-o.g.rotation.y+.65-face):t.from===undefined?0:3*Math.cos(t.from-face),s=(p-p0)*2-front*.6;if(!b||s<b[0])b=[s,a,p];}
-    const f=Math.PI/4+b[1],past=d*Math.max(.04,Math.min(.6,(cover*TAN-(t.top*.5/d-.065)*.9)/Math.sin(b[2])));go(t.x-Math.sin(f)*past,t.y-Math.cos(f)*past,H/(2*TAN*1.2247*(d+past*Math.cos(b[2]))),b[1],b[2]);} // looking past it puts it lower in the picture, clear of the panel
+    const f=Math.PI/4+b[1],past=d*Math.max(.04,Math.min(.6,(cover*TAN-(t.top*.5/d-.065)*.9)/Math.sin(b[2])));const side=!hud.hidden&&!cover?d*TAN*Math.min(1.2,r.right/H):0;go(t.x-Math.sin(f)*past-Math.cos(f)*side,t.y-Math.cos(f)*past+Math.sin(f)*side,H/(2*TAN*1.2247*(d+past*Math.cos(b[2]))),b[1],b[2]);} // looking past it puts it lower in the picture, or to one side where the panel is at the side, clear of the panel
 
   /* ---------- a tap: is it the target, can it be seen, and is the view close enough to tell? ---------- */
   const tall=t=>F.all[t.id]?t.top*F.size(F.all[t.id],camera):t.top,wideOf=t=>F.all[t.id]?t.r*Math.max(1,F.size(F.all[t.id],camera)*.6):t.r;
@@ -216,8 +226,11 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
   function lost(why){phase='show';results.push({t:cur,pts:0});reveal(why,0);}
   function reveal(head,pts){say('');$('hArrow').hidden=$('hAim').hidden=true;hud.classList.remove('low');$('hNo').textContent=head+(pts?', '+pts+' points':'');$('hClues').innerHTML='';const li=document.createElement('li');li.textContent=(pts?'':'Here '+(['kerr','lee'].includes(cur.id)?'she is':cur.kind==='person'?'he is':['giraffes','fishermen'].includes(cur.id)?'they are':'it is')+'. ')+cur.fact;$('hClues').appendChild(li);
     $('hHint').hidden=$('hSkip').hidden=true;$('hNext').hidden=false;$('hNext').textContent=i+1<list.length?'Next':'See your score';closeUp(cur);$('hNext').focus({preventScroll:true});}
-  function finish(){phase='end';hud.hidden=true;say('');$('hArrow').hidden=$('hAim').hidden=true;const n=results.filter(r=>r.pts).length,sum=results.reduce((a,r)=>a+r.pts,0),b=store.get().best||{},rec=sum>(b[kind]||0);if(rec)store.set({best:{...b,[kind]:sum}});wide();
-    open('<h2 id="hTitle">'+(n===list.length?'You found them all':n?'You found '+n+' of '+list.length:'They got away this time')+'</h2><div id="hTot">'+sum+' points</div><p class="sm">'+(rec?'That is your best score yet.':b[kind]?'Your best is '+b[kind]+'.':'Each find is worth 100 points, plus up to 100 for speed.')+'</p><ol>'+results.map(r=>'<li><span>'+r.t.name+'</span>'+(r.pts?'<b class="ok">'+Math.max(1,Math.round(r.sec))+' s, '+r.pts+'</b>':'<b class="no">not found</b>')+'</li>').join('')+'</ol><div class="act"><button type="button" class="hBtn go" data-go>Play again</button><button type="button" class="hBtn" data-menu>Change</button><button type="button" class="hBtn" data-close>Done</button></div>');}
+  const total=()=>results.reduce((a,r)=>a+r.pts,0);
+  function finish(){phase='end';hud.hidden=true;say('');$('hArrow').hidden=$('hAim').hidden=true;const n=results.filter(r=>r.pts).length,sum=total();wide();
+    open('<h2 id="hTitle">'+(n===list.length?'You found them all':n?'You found '+n+' of '+list.length:'They got away this time')+'</h2>'+X+'<div id="hTot">'+sum+' points</div>'+
+      (sum&&token?'<form><label for="hWho">Your name for the high scores</label><input id="hWho" name="name" maxlength="12" autocomplete="nickname" value="'+esc(store.get().name||'')+'"><button class="hBtn">Save score</button></form>':'')+'<p id="hSay" class="sm" role="status"></p><div id="hBoard">Loading high scores…</div>'+
+      '<div class="act"><button type="button" class="hBtn go" data-do="start">Play again</button></div><p class="sm">The citizens are cartoon tributes in made-up spots. None of them is connected with this site.</p>');fill();}
   function leave(){shut();hud.hidden=true;say('');$('hArrow').hidden=$('hAim').hidden=true;F.show(false);const w=was;was=null;on=false;phase='';cur=null;document.body.classList.remove('hunting');
     if(w){if(w.wx!==wxMode)weather(w.wx);if(w.time!==timeMode||w.hour!==manualHour){if(w.time==='live')goLive();else setTime(w.hour);}if(w.auto)director.start();}(back&&back.isConnected&&back.offsetParent?back:btn).focus({preventScroll:true});}
   $('hNext').onclick=()=>{if(phase!=='show')return;i++;if(i<list.length)next();else finish();};

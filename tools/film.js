@@ -6,7 +6,7 @@ const root=path.join(__dirname,'..'),SCENES=require('./film-scenes'),test=proces
 (async()=>{const name=process.argv[2],S=SCENES[name];if(!S){console.error('Scenes: '+Object.keys(SCENES).join(', '));process.exit(1);}
 const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-const p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());
+const p=await b.newPage({viewport:S.view||{width:960,height:540},deviceScaleFactor:S.scale||1});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());
 await p.addInitScript(({seed,day})=>{ // the page's clock: real until FILM.take(), then moved on by FILM.step()
   const raf=window.requestAnimationFrame.bind(window),pn=performance.now.bind(performance),RD=Date,off=(day?RD.parse(day):RD.now())-RD.now();let Q=[],v=null,d0=0,v0=0,id=0;
   const now=()=>v===null?pn():v,wall=()=>v===null?RD.now()+off:d0+v-v0;performance.now=now;
@@ -24,7 +24,9 @@ const dir='/tmp/film/'+name;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirS
 console.log('ready',T());const N=Math.round(S.secs*FPS),every=test?Math.ceil(N/6):1;let k=0;const t0=Date.now();
 for(let i=0;i<N;i++){const grab=i%every===0;
   const d=await p.evaluate(({i,grab,each,N})=>{if(each)(0,eval)('('+each+')')(i/N,i);FILM.blind=!grab;FILM.step(1/30);return grab?R3D.renderer.domElement.toDataURL('image/jpeg',.95):null;},{i,grab,N,each:S.each&&S.each.toString()});
-  if(d)fs.writeFileSync(dir+'/'+String(k++).padStart(4,'0')+'.jpg',Buffer.from(d.split(',')[1],'base64'));}
+  // page: true films the whole page, panels included, not just the port
+  if(d&&S.page)await p.screenshot({path:dir+'/'+String(k++).padStart(4,'0')+'.jpg',type:'jpeg',quality:95});
+  else if(d)fs.writeFileSync(dir+'/'+String(k++).padStart(4,'0')+'.jpg',Buffer.from(d.split(',')[1],'base64'));}
 console.log(name,'frames',k,((Date.now()-t0)/N).toFixed(0)+' ms each');await b.close();srv.close();
 if(test){execFileSync('python3',['-c',"import sys,glob;from PIL import Image\nF=sorted(glob.glob(sys.argv[1]+'/*.jpg'))[:6];S=Image.new('RGB',(1920,720))\nfor i,f in enumerate(F):S.paste(Image.open(f).resize((640,360)),(i%3*640,i//3*360))\nS.save(sys.argv[1]+'.jpg')",dir]);return;}
 const out=path.join(root,'blog/img',S.slug,(S.file||'in-motion'));fs.mkdirSync(path.dirname(out),{recursive:true});
