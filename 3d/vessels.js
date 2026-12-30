@@ -253,6 +253,5 @@ export function makeVessels({THREE,K,GY,HB,V3}){
    for(const s of[-1,1]){wheel(k,2.6,s*1.62,.86,.62);wheel(k,2.6,s*.98,.86,.5);k.steer(-2.6,s*1.35,0,1,()=>wheel(k,-2.6,s*1.35,.8,.55));k.box(2.6,1.75,s*1.3,2.1,.1,1.4,'#e8b63a');}V.stacker=k.geo();}
   {const g=new THREE.BoxGeometry(1,1,1);g.translate(.5,0,0);const k=new Kit();k.add(g,'#d9541e');V.boom=k.geo();}
   {const k=new Kit(),c='#e8b63a';k.box(0,.2,0,.9,.35,3.4,c).box(0,.55,0,.6,.5,.6,'#3a4144');for(const s of[-1,1]){k.box(0,.12,s*3.6,.4,.28,4.8,c).box(0,.02,s*5.92,2.34,.32,.3,c);for(const e of[-1.1,1.1])k.box(e,-.1,s*5.92,.14,.2,.16,'#3a4144');}V.spread=k.geo();}
-  {const k=new Kit(),h=hull(k,13,4.2,1.5,{col:'#ffffff',boot:'#2b4a68',deck:'#d8dcdc',sheer:.7,bulb:0,rake:1.2,full:.5});k.box(-.4,1.4,0,4.8,1.6,2.8,'#f4f6f6').box(-.2,2,0,4.6,.75,2.86,'#26333d').box(-.5,3,0,5.2,.14,3.1,'#ffffff').beam([-1,3.1,0],[-1,5,0],.1,'#dfe3e4');V.launch=k.geo();}
   return{ferry,ship,tug,HULL,pilot,crane,vehicles:V,hb};
 }

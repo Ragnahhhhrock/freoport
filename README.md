@@ -213,6 +213,13 @@ No two moving things may overlap, in either view.
 - Published: under 120 m, 30 m from people and never over them, in sight, daylight only, not in cloud or fog, and land when a helicopter is near ([CASA](https://www.casa.gov.au/sites/default/files/2021-07/know-your-drone-flying-for-fun.pdf), [CASA](https://www.casa.gov.au/node/566)).
 - Estimated: that anyone flies here, places, tracks, heights, speeds, timing and the wind limit. Local council rules were not checked. It is drawn 1.25 times real size beside the pilot, and up to about 9 times when high and far away.
 
+## Private boats
+
+- `pleasure.js` (shared by both views) moves cruisers, motor yachts, trailer boats and sailing yachts between the river and the sea. `3d/pleasure.js` builds their bodies. The map view draws its own simple shapes.
+- Published: 8 knots at most, keep to the right of the channel, keep clear of ships ([Fremantle Ports](https://www.fremantleports.com.au/the-port/port-safety/recreational-boat-users)). Yachts lower their masts for the bridges and raise them in the harbour ([MySailing](https://www.mysailing.com.au/?p=22105)).
+- Estimated: numbers, times, tracks, waiting places, where masts are worked, sizes, colours, speeds outside the moles.
+- Check: `node tools/audit/pleasure.js`.
+
 ## Surf rescue craft and jet skis
 
 - `watercraft.js` (shared by both views) moves the surf club's inflatable rescue boat (IRB) and rescue jet ski, and private jet skis. `3d/watercraft.js` builds their bodies. The map view draws its own simple shapes.

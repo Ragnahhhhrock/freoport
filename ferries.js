@@ -55,7 +55,7 @@ function berthPose(id,v){const b=FBERTH[id];if(b.t==='B'){const w=wharfAt(b.x),o
 /* the fenced B Shed works, where the wharf deck is stripped back: nothing may park or stand there */
 function inWorks(x,y){const w=wharfAt(-113),dx=x+113,dy=y-w.y,u=dx*Math.cos(w.b)+dy*Math.sin(w.b),v=-dx*Math.sin(w.b)+dy*Math.cos(w.b);return u>-44&&u<43&&v>-2&&v<24;}
 /* ---------- tracks and speeds: 9 knots inside the moles, slower near a berth, 24 knots outside ---------- */
-const F_RIV=[[2900,250],[2700,400],[2500,500],[2350,565],[2200,620],[2087,641],[1900,600],[1800,530],[1722,492],[1664,453],[1630,422],[1600,402],[1566,381],[1515,300],[1440,205]];
+const F_RIV=[[2900,250],[2700,400],[2500,500],[2350,565],[2200,620],[2087,641],[1900,600],[1800,530],[1722,492],[1664,453],[1630,424],[1602,402],[1572,371],[1516,297],[1440,205]];
 /* Ferries keep out of the ship channel: Victoria Quay boats run along its south side, Northport boats along its north side. fLane gives points beside the channel line, o metres to the south (north if negative). */
 const fLane=(xs,o)=>xs.map(x=>{const R=berths[3].route;let a=0,b=R.p.length-1;while(b-a>1){const m=(a+b)>>1;if(R.p[m][0]<=x)a=m;else b=m;}const q=routeAt(R,R.cum[a]);return[q.x-Math.sin(q.a)*o,q.y+Math.cos(q.a)*o];});
 const FX=[-300,-420,-540,-660,-790,-900,-1000,-1100,-1300],FSX=[-1600,-1900,-2250];

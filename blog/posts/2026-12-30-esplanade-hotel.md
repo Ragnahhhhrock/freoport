@@ -1,7 +1,7 @@
 ---
 title: The Esplanade Hotel rebuilt, from its domed turret to the pool
 date: 2026-12-30
-time: 10:19
+time: 10:37
 type: feature
 category: Scenery
 summary: The Esplanade Hotel has been modelled again from about 40 photos and street views, with its old curved corner, four-storey wings, gabled porch, atrium and pool courtyard.
