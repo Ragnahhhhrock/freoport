@@ -222,7 +222,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script>/* set before anything is drawn, so the controls never flash up */(function(){var q=window.PHONE=matchMedia('(max-width:600px),(max-height:480px) and (pointer:coarse)'),c=document.body.classList,f=function(){c.toggle('phone',q.matches)};c.add('tidy');f();if(q.addEventListener)q.addEventListener('change',f)})();</script>
 <canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldName" role="img" aria-label="Freo Port"><i class="st" style="--d:0s;--n:.45s"></i><i style="--d:0.45s;--n:0.13s">f</i><i style="--d:0.58s;--n:0.11s">r</i><i style="--d:0.69s;--n:0.14s">e</i><i style="--d:0.83s;--n:0.17s">o</i><i style="--d:1s;--n:0.14s"> </i><i style="--d:1.14s;--n:0.12s">p</i><i style="--d:1.26s;--n:0.15s">o</i><i style="--d:1.41s;--n:0.11s">r</i><i style="--d:1.52s">t</i></div><form id="ldAsk" class="dt"><label for="ldDetail">Detail</label><input id="ldDetail" class="dtR" type="range" min="0" max="2" step="1"><div class="dtN" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span></div><p></p><button type="submit">Load the port</button></form><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p></div></div>
 <script>window.LOAD=(function(){
-  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[6],"/buses.js":[42],"/bus-stops.js":[34],"/personal-space.js":[5],"/bus-people.js":[5],"/signs.js":[19],"/lights.js":[1],"/port-lights.js":[1],"/port.js":[5],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[12],"/people-data.js":[81],"/cafes.js":[3],"/people.js":[11],"/riders.js":[6],"/cyclists.js":[7],"/beach.js":[4],"/drone.js":[4],"/transport.js":[5],"/sound.js":[8],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[1],"/3d/cannon.js":[5],"/3d/deckfolk.js":[6],"/3d/dining-data.js":[4],"/3d/dining.js":[8],"/3d/director.js":[21],"/3d/drone.js":[3],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/harbourrail.js":[7],"/3d/hunt.js":[17],"/3d/jshed.js":[5],"/3d/kit.js":[5],"/3d/landmarks.js":[32],"/3d/linework.js":[3],"/3d/molefolk.js":[3],"/3d/monument.js":[12],"/3d/northfreo.js":[19],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/portbeach.js":[12],"/3d/r3d.js":[18],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/strip.js":[12],"/3d/structures.js":[16],"/3d/terrain-data.js":[33],"/3d/terrain.js":[4],"/3d/towlines.js":[7],"/3d/trees-data.js":[93],"/3d/trees.js":[8],"/3d/truckstop.js":[10],"/3d/twowheel.js":[4],"/3d/vehiclelights.js":[2],"/3d/vessels.js":[20],"/3d/visits.js":[2],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/yards-data.js":[26],"/3d/yards.js":[3],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[521,1775614],"/3d/data/landmarks.bin":[76,558720]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  var F={"/geo.js":[143],"/trains.js":[5],"/freight.js":[5],"/buses.js":[42],"/bus-stops.js":[34],"/personal-space.js":[5],"/bus-people.js":[5],"/signs.js":[19],"/lights.js":[1],"/port-lights.js":[1],"/port.js":[6],"/rail.js":[5],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/wildlife.js":[12],"/people-data.js":[81],"/cafes.js":[3],"/people.js":[11],"/riders.js":[6],"/cyclists.js":[7],"/beach.js":[4],"/drone.js":[4],"/transport.js":[5],"/sound.js":[8],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[1],"/3d/cannon.js":[5],"/3d/deckfolk.js":[6],"/3d/dining-data.js":[4],"/3d/dining.js":[8],"/3d/director.js":[21],"/3d/drone.js":[3],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/harbourrail.js":[7],"/3d/hunt.js":[17],"/3d/jshed.js":[5],"/3d/kit.js":[5],"/3d/landmarks.js":[32],"/3d/linework.js":[3],"/3d/molefolk.js":[3],"/3d/monument.js":[12],"/3d/northfreo.js":[19],"/3d/northmole.js":[4],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/portbeach.js":[12],"/3d/r3d.js":[18],"/3d/railway.js":[8],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/streetlights.js":[2],"/3d/strip.js":[12],"/3d/structures.js":[16],"/3d/terrain-data.js":[33],"/3d/terrain.js":[4],"/3d/towlines.js":[7],"/3d/trees-data.js":[93],"/3d/trees.js":[8],"/3d/truckstop.js":[10],"/3d/twowheel.js":[4],"/3d/vehiclelights.js":[2],"/3d/vessels.js":[20],"/3d/visits.js":[2],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/wildlife.js":[6],"/3d/yards-data.js":[26],"/3d/yards.js":[3],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[521,1775614],"/3d/data/landmarks.bin":[76,558720]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
   for(var k in F)sum+=F[k][0];
   function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
   function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
@@ -364,7 +364,7 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 
 <script src="/geo.js"></script>
 <script src="/trains.js?v=4"></script>
-<script src="/freight.js?v=3"></script>
+<script src="/freight.js?v=4"></script>
 <script src="/buses.js"></script>
 <script src="/bus-stops.js"></script>
 <script src="/personal-space.js?v=1"></script>
@@ -373,7 +373,8 @@ body.menu-open #p30,body.menu-open #coffeeBtn{z-index:3}
 <script src="/lights.js?v=2"></script>
 <script src="/port-lights.js?v=1"></script>
 <script src="/3d/observed.js"></script>
-<script src="/port.js?v=1"></script>
+<script src="/port.js?v=2"></script>
+<script src="/rail.js?v=1"></script>
 <script src="/ferries.js?v=3"></script>
 <script src="/aircraft.js?v=1"></script>
 <script src="/watercraft.js?v=1"></script>
@@ -1130,8 +1131,8 @@ const MT=3.4,ZT=MT/YTH; // the map view draws heights in the yard a little talle
 /* one column of the yard at a time, so a carrier over a row is drawn between its neighbours */
 function drawCol(q){const n=q.st.length;if(!n)return;const L=12.19,x=q.x-1.22,y=q.y-L/2,hi=cam.z>.2;if(env.shA>.02&&hi)shadowRect(x,y,2.44,L,n*MT);
   if(!hi){const c=q.st[n-1];box(x,y,2.44,L,n*MT,c.tp,c.c,false);return;}
-  q.st.forEach((c,t)=>{const z=t*MT;if(q.tw){box(x,y,2.44,6.02,z+MT-.25,c.tp,c.c,false,z);box(x,y+6.17,2.44,6.02,z+MT-.25,c.b2.tp,c.b2.c,false,z);}else box(x,y,2.44,L,z+MT-.25,c.tp,c.c,false,z);
-    if(cam.z>1.5&&c.L.n&&!q.tw){const f=visWalls().find(f=>f==='E'||f==='W');if(f)boxMark(wall(f,x,y,2.44,L,.5,L-.5,z+.7,z+MT-.8),c.L,wallK(f));}});}
+  q.st.forEach((c,t)=>{const z=t*MT;if(c.b2){box(x,y,2.44,6.02,z+MT-.25,c.tp,c.c,false,z);box(x,y+6.17,2.44,6.02,z+MT-.25,c.b2.tp,c.b2.c,false,z);}else box(x,y,2.44,L,z+MT-.25,c.tp,c.c,false,z);
+    if(cam.z>1.5&&c.L.n&&!c.b2){const f=visWalls().find(f=>f==='E'||f==='W');if(f)boxMark(wall(f,x,y,2.44,L,.5,L-.5,z+.7,z+MT-.8),c.L,wallK(f));}});}
 /* ---- buildings ---- */
 function drawRoof(b,zh,rh,roofCol){
   const x=b.x,y=b.y,w=b.w,h=b.h,v=faces(),alongX=w>=h;
@@ -1885,7 +1886,7 @@ function drawStacker(s){withFrame(s.x,s.y,s.a,()=>{const x=s.x,y=s.y;box(x-4,y-1
 function addFreight(add){const o=frNow;if(!o)return;const bk=depth((RAILB.S[0]+RAILB.N[0])/2,(RAILB.S[1]+RAILB.N[1])/2),seen=c=>!(c.x<VIS[0]-20||c.x>VIS[2]+20||c.y<VIS[1]-20||c.y>VIS[3]+20);
   o.cars.forEach(c=>{if(!seen(c))return;const br=c.x>RAILB.S[0]-4&&c.x<RAILB.N[0]+4&&c.y>250&&c.y<480;add(br?3:lay(c.x,c.y),br?bk+.5+depth(c.x,c.y)*1e-4:depth(c.x,c.y),()=>drawFreightCar(c));
     if(c.k==='loco')add(3,1e8,()=>{const d=o.dir?o.dir*10:0;if(d)lamp(c.x+Math.cos(c.a)*d*(Math.cos(c.a-FREIGHT.pose(c.s).a)<0?-1:1),c.y+Math.sin(c.a)*d,RZ(c.h)+3,18,'warm',1);});});
-  o.ground.forEach(g=>{if(seen(g))add(1,depth(g.x,g.y),()=>g.box.forEach(b=>box(g.x+b[0]-b[1]/2,g.y-1.22,b[1],2.44,2.6,b[2],b[2],false,0)));});
+  o.ground.forEach(g=>{if(seen(g))add(1,depth(g.x,g.y)+g.h*1e-4,()=>g.box.forEach(b=>box(g.x+b[0]-b[1]/2,g.y-1.22,b[1],2.44,g.h+2.6,b[2],b[2],false,g.h)));});
   o.stackers.forEach(s=>{if(seen(s))add(1,depth(s.x,s.y),()=>drawStacker(s));});}
 const frWhere=o=>{if(o.phase==='away')return'No freight train at the port right now.';const v=o.v;if(o.phase==='terminal')return'At North Quay Rail Terminal, leaves '+FREIGHT.hm(v.D)+' for '+v.to+'.';const s=o.dir>0?o.hi:o.lo;return(o.phase==='in'?'Loaded for the port, due at North Quay '+FREIGHT.hm(v.A):'On the way to '+v.to)+': '+(s<1500?'on the coast south of the Round House':s<2300?'passing the Round House':s<3300?'at Victoria Quay':s<3800?'on the river bridge':s<4900?'at North Fremantle':'at North Quay')+'.';};
 function renderFreight(){if(!frNow)return;const n=FREIGHT.next(trMs,2),mn=v=>{const m=Math.ceil(v/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');};
@@ -2119,7 +2120,7 @@ function updateBoats(dt){
 function update(dt){dt*=simSpeed;const n=Math.max(1,Math.ceil(dt/.1));for(let i=0;i<n;i++)step(dt/n);PEOPLE.update(dt);RIDERS.crowd(trMs);SPACE.step(dt);WILD.update(dt);BEACH.update(dt);DRONE.update(dt);} // small steps, so nothing jumps past anything at 8x
 let fLast=0;
 function step(dt){
-  simT+=dt;trainStep();{const f=ferryNow();if(Math.abs(f-fLast-dt*1e3)>4e3){settle();clearXings();}fLast=f;}
+  simT+=dt;trainStep();RAIL.step(dt);{const f=ferryNow();if(Math.abs(f-fLast-dt*1e3)>4e3){settle();clearXings();}fLast=f;}
   berths.forEach(b=>{if(b.sched)return;if(!b.ship){b.timer-=dt;if(b.timer<=0&&(chanBusy()||pilotCraft.ph!=='home'||yachtDue()||!spawnShip(b,false)))b.timer=chanBusy()?1:6;}});
   // STS Leeuwin II follows the published schedule: sail out when a voyage or day sail starts, come back alongside when it ends
   berths.filter(b=>b.sched).forEach(b=>{if(!b.ship&&leeuwinAt(vNow()).here&&!chanBusy()&&pilotCraft.ph==='home'&&!tugsOut()&&ferriesClear(55,120,yachtTrack))spawnLeeuwin(b,false);});
@@ -2310,7 +2311,7 @@ function strTo(m,x,y,t,then){
 function strStage(m){const c=m.c,xi=c.cx-34;if(!strGo(m,[[m.ax,m.y],...strHop(m.ax,xi,false),[xi,PADY],[padX(c),PADY]],()=>{m.at='stage';}))return false;c.stage=m;m.old=m.ax;m.oldT=m.over;m.over=null;m.oldS=QN-42-m.y;m.ax=null;m.at='go';return true;}
 const strIdle=m=>!m.box&&!m.job&&!m.op;
 const toLand=c=>working(c)&&(c.di<c.dis.length||c.box&&c.mode==='unload'||c.pad&&c.padIn);
-const truckWaits=c=>trucks.some(k=>k.need&&!k.serve&&k.term===PORT.term(c.b)&&simT-k.since>120);
+const truckWaits=c=>trucks.some(k=>k.need&&!k.serve&&!k.loop.rail&&k.term===PORT.term(c.b)&&simT-k.since>120);
 // the next box to load, if this crane has finished landing. The carrier before must be on its way first, so the boxes arrive in the order of the list
 function strLoad(m){const c=m.c;if(m.land||!working(c)||toLand(c)||c.li>=c.lod.length||c.li&&!c.lod[c.li-1].go||truckWaits(c))return false;m.job=c.lod[c.li++];m.do='L';return true;}
 const strDrop=m=>{const b=m.box;b.a=m.a+(m.ba||0);m.box=null;m.job=m.do=null;return b;};
@@ -2346,7 +2347,7 @@ function strThink(m){const c=m.c,act=working(c),still=Math.abs(m.x-padX(c))<.5,l
   if(m.shoo||m.over)strRest(m);
 }
 /* Carriers for the yard trucks: the nearest free one in the same terminal. One that is next in line for a working crane is only taken once a truck has waited a while. */
-function strServe(){for(const k of trucks){if(!k.need||k.serve)continue;let b=null,d=1e9;for(const m of movers){if(!strIdle(m)||PORT.term(m.c.b)!==k.term)continue;const busy=!m.land&&toLand(m.c);
+function strServe(){for(const k of trucks){if(!k.need||k.serve||k.loop.rail)continue;let b=null,d=1e9;for(const m of movers){if(!strIdle(m)||PORT.term(m.c.b)!==k.term)continue;const busy=!m.land&&toLand(m.c);
       if(m.at==='stage'?busy||m.c.pad||m.c.padV||Math.abs(m.x-padX(m.c))>.5:m.at!=='row')continue;const e=Math.abs(m.x-k.ax)+(m.land?-40:working(m.c)?busy?160:60:0);if(busy&&simT-k.since<45)continue;if(e<d){d=e;b=m;}}
     if(b){k.serve=b;b.job=k.job;b.do=k.need;}}}
 const hoist=(m,h,dt)=>{m.h+=clamp(h-m.h,-1.9*dt,(m.box?1.5:2.2)*dt);return Math.abs(h-m.h)<.004;}; // metres a second
@@ -2375,13 +2376,16 @@ const TL_IN=TL-3.5,TL_OUT=TL+3.5,XL=QN-49; // a 10 m corner on this line keeps a
 const LOOPS=(()=>{const L=[];berths.filter(b=>b.side==='N').forEach(b=>{const A=[...new Set(blocks.filter(q=>q.b===b).map(q=>q.x+42))].sort((p,q)=>p-q).filter(x=>!segInBld(x,TL,x,XL,4));
   for(let i=0;i<A.length-1;i++)if(A[i+1]-A[i]<50){L.push({b,down:A[i],up:A[i+1],term:PORT.term(b)});i++;}});return L;})();
 PORT.cols.forEach(q=>{if(LOOPS.some(l=>Math.abs(q.x-l.down)<7||Math.abs(q.x-l.up)<7))q.ok=false;}); // rows right beside a truck aisle hold long-stay boxes: a carrier there would be in the way of a turning truck
-const loopPts=l=>[[l.down,TL_IN],[l.down,XL],[l.up,XL],[l.up,TL_OUT],[l.up-60,TL_OUT]];
+const loopPts=(l,lane=TL_IN)=>[[l.down,lane],[l.down,XL],[l.up,XL],[l.up,TL_OUT],[l.up-60,TL_OUT]];
 // ground the yard trucks sweep: light poles standing in it are left out, here and in 3d/structures.js
-const truckWay=(x,y,m=2.6)=>(x>10&&x<66&&Math.abs(y-TL)<17)||(x>GX-10&&x<1290&&y>TL_IN-m&&y<TL_OUT+m)||LOOPS.some(l=>y>TL&&y<XL+m&&(Math.abs(x-l.down)<m||Math.abs(x-l.up)<m||(y<TL_OUT+16&&(Math.abs(x-l.down)<m+7||Math.abs(x-l.up)<m+7))||(y>XL-m&&x>l.down&&x<l.up)));
+const truckWay=(x,y,m=2.6)=>(x>10&&x<66&&Math.abs(y-TL)<17)||(x>GX-10&&x<1290&&y>TL_IN-m&&y<TL_OUT+m)||LOOPS.some(l=>y>TL&&y<XL+m&&(Math.abs(x-l.down)<m||Math.abs(x-l.up)<m||(y<TL_OUT+16&&(Math.abs(x-l.down)<m+7||Math.abs(x-l.up)<m+7))||(y>XL-m&&x>l.down&&x<l.up)))||RAIL.way(x,y,m);
 for(let i=poles.length-1;i>=0;i--)if(truckWay(poles[i].x,poles[i].y))poles.splice(i,1);
 const yardArrows=()=>LOOPS.flatMap(l=>[TL+66,TL+138,XL-9].flatMap(y=>[[l.down,y,1],[l.up,y,-1]])).filter(q=>!nearRoad(q[0],q[1],4)); // [x, y, 1 towards the wharf or -1 away from it]
 const TLOOP=[[62,TL_OUT],[50,TL+13],[26,TL+13],[26,TL-13],[50,TL-13],[62,TL_IN]];
-function truckRun(t,from){const l=t.loaded?t.job.b:t.job.a;t.loop=l;t.ax=l.down;t.term=l.term;t.locked=false;t.state='in';lvPath(t,[...from,...loopPts(l)],10);
+// to the rail terminal: always forwards too, and straight past any truck lane queue. It stops with its trailer in line with the column of boxes it is for
+function railRun(t,from,l,lane){t.loop=l;t.ax=null;t.term=l.term;t.locked=true;t.state='in';lvPath(t,[...from,[l.down,lane],...l.pts.slice(1)],10);const n=l.pts.length,K=t.cor.slice(-(n-1)),q=(t.loaded?t.job.to:t.job.from).q,z=K[3];
+  t.c=[K[0],K[0],K[n-2],K[n-2]];t.turn=K[0][0];t.H=[[K[0][0]-4,K[0][1]+4],[K[n-3][0]-4,K[n-2][1]+4]];const y0=LV.at(t,z[1]);t.stopS=z[1]+q.x-y0[0]+5.15-t.A.kp;t.end=t.stopS;}
+function truckRun(t,from,lane=TL_IN){const l=t.loaded?t.job.b:t.job.a;if(l.rail)return railRun(t,from,l,lane);t.loop=l;t.ax=l.down;t.term=l.term;t.locked=false;t.state='in';lvPath(t,[...from,...loopPts(l,lane)],10);
   const c=t.c=t.cor.slice(-4);t.stopS=c[1][0]-12;t.turn=c[0][0];t.H=[[c[0][0]-4,c[0][1]+4],[c[3][0]-4,c[3][1]+4]];t.end=t.stopS;} // it stands at the wharf end of the first aisle, straight and clear of the corner
 const truckJob=t=>PORT.haul(t,LOOPS);
 /* A fixed set of trucks, never made or removed. */
@@ -2390,12 +2394,15 @@ function startTrucks(){
     t.limAt=s=>t.cor.some(q=>s>q[0]-3&&s<q[1]+3)?5:s>t.c[0][0]-40&&s<t.c[3][1]?7:YARD.truck;t.job=truckJob(t);if(!t.job)continue;
     for(let k=0;k<30;k++){truckRun(t,[[GX,TL_IN]]);if(LV.start(t,rnd(20,Math.max(24,t.turn-30)))){LV.go(t,0,0);trucks.push(t);break;}}}}
 // may this truck have both aisles of its loop? Not while another vehicle has one, nor before a truck that is waiting on the lane in front of it, as that would shut both in
-const loopFree=t=>{let ok=true;for(const x of[t.loop.down,t.loop.up]){const h=rowBusy(x,t);if(h){ok=false;if(h.at==='row'&&strIdle(h))h.shoo=true;}}
+const aislesFree=(t,l)=>{let ok=true;for(const x of[l.down,l.up]){const h=rowBusy(x,t);if(h){ok=false;if(h.at==='row'&&strIdle(h))h.shoo=true;}}return ok;};
+const loopFree=t=>{const ok=aislesFree(t,t.loop);
   return ok&&!trucks.some(k=>k!==t&&k.state==='in'&&!k.locked&&k.x>t.x&&k.x<t.loop.down+26&&Math.abs(k.y-TL_IN)<3);};
 function updTruck(t,dt){
   const c=t.c;
   if(t.state==='idle'){if((t.job=truckJob(t)))truckNext(t);return;} // nothing worth moving just now
-  if(t.state==='stop'){if(t.need||movers.some(m=>m.over===t||m.oldT===t))return;t.state='out';t.end=t.len-20;t.retry=0;} // drive on once the carrier is clear
+  if(t.state==='stop'){if(t.need||t.under||movers.some(m=>m.over===t||m.oldT===t))return;
+    if(t.loop.rail&&!t.loaded){const j=PORT.railHaul(t,LOOPS,t.x);if(j&&Math.abs(j.from.q.x-bedOf(t).x)<60&&j.from.q.g===(t.job&&t.job.to.q.rail?t.job.to.q.g:j.from.q.g)){t.job=j;t.need='TL';t.since=simT;return;}if(j)PORT.cancel(j);t.job=null;}
+    t.state='out';t.end=t.len-20;t.retry=0;} // drive on once the carrier is clear
   if(t.state==='in'&&!t.locked){ // the pair of aisles is taken before turning in; until then the truck waits on the lane
     if(t.s>c[0][0]-90&&loopFree(t)){aisles.set(t.loop.down,t);aisles.set(t.loop.up,t);t.locked=true;t.end=t.stopS;t.retry=0;}
     else if(t.s<=c[0][0]-20)t.end=Math.max(t.s+.2,Math.floor(c[0][0]/2-10)*2);
@@ -2404,10 +2411,13 @@ function updTruck(t,dt){
   const end=LV.go(t,dt,t.sp);
   if(t.state==='out'&&t.locked&&t.s-t.L/2>c[3][1]+2){t.locked=false;for(const x of[t.loop.down,t.loop.up])if(aisles.get(x)===t)aisles.delete(x);} // out on the lane: hand the aisles back
   if(!end)return;
-  if(t.state==='in'){if(!t.locked)return;t.state='stop';const q=t.pc.find(p=>p[0]==='trl');t.by2=q[2]-Math.sin(q[3])*5.15;t.need=t.loaded?'TU':'TL';t.since=simT;t.trip=(t.trip||0)+1;count++;}
+  if(t.state==='in'){if(!t.locked)return;if(t.loop.rail&&!t.job){t.state='out';t.end=t.len-20;return;}t.state='stop';const q=t.pc.find(p=>p[0]==='trl');t.by2=q[2]-Math.sin(q[3])*5.15;t.need=t.loaded?'TU':'TL';t.since=simT;t.trip=(t.trip||0)+1;count++;}
   else{if(!t.loaded){t.job=truckJob(t);if(!t.job){t.state='idle';return;}}truckNext(t);}
 }
-function truckNext(t){const v=t.v,x=t.loop.up;LV.free(t);truckRun(t,[[x-20,TL_OUT],...TLOOP]);LV.start(t,20,true);t.v=v;}
+/* The next leg. From the south lane a truck can turn straight into anything further west, so it only goes round the turning area when it has to.
+   It must have the aisles of its loop before it sets off that way: waiting for them on the south lane would shut in the truck that is using them. */
+function truckNext(t){const v=t.v,x=t.loop.up,l=t.loaded?t.job.b:t.job.a,short=l.down<x-80&&(l.rail||aislesFree(t,l));LV.free(t);truckRun(t,short?[[x-20,TL_OUT]]:[[x-20,TL_OUT],...TLOOP],short?TL_OUT:TL_IN);
+  if(short&&!l.rail){aisles.set(l.down,t);aisles.set(l.up,t);t.locked=true;t.retry=0;}LV.start(t,20,true);t.v=v;}
 /* cars on and off the vehicle carrier: in by the aisle east of a bay, out by the aisle west of it, one direction at a time */
 function updateQuayCars(dt){
   const E=berths.find(q=>q.id==='E'),S=E.ship,ly=QS+5.5;carTimer-=dt;
@@ -3138,7 +3148,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};</script>
-<script type="module" src="/3d/r3d.js?v=96" onerror="LOAD.fail()"></script>
+<script type="module" src="/3d/r3d.js?v=97" onerror="LOAD.fail()"></script>
 <script src="/sound.js?v=10"></script>
 <script>
 (function(){
