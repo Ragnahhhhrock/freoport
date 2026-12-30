@@ -44,13 +44,13 @@ sub('rotate(da);pinch={d,ang};','rotate(da);const my=(a.y+b.y)/2;tilt((pinch.my-
 // labels: reuse the live model's own label code on the overlay canvas
 {const a=t.indexOf('  ships.forEach(s=>labelShip(s));'),b=t.indexOf('  // rain ripples on water');if(a<0||b<a)throw new Error('label block');const code=t.slice(a,b).replace('ships.forEach(s=>labelShip(s));','ships.forEach(s=>{if(!window.DIRECTOR||DIRECTOR.aboard!==s)labelShip(s);});');sub('let fly=null;\n','window.R3D_LABELS=function(){\n'+code+'};\nlet fly=null;\n');}
 sub('/* Visitor counter: one hit','/* Visitor counter (large block: 3d/visits.js): one hit');sub('</body>','<script src="/3d/visits.js?v=3"></script>\n</body>');
-// home page only: the "Mal Gordon Made" badge sits at the top where the 30 Products 30 Days badge is on /map/, and that badge moves to the right of the footer. The snippet is
+// home page only: the "Mal Gordon" badge sits at the top where the 30 Products 30 Days badge is on /map/, and that badge moves to the right of the footer. The snippet is
 // assets/logos/mal-gordon-badge-themed.html from the malgordon repo, copied as is; MGM below gives it the Control Room look (DESIGN.md, "Badges")
 {const badge=fs.readFileSync(root+'/tools/brand/mal-gordon-badge.html','utf8').trim().replace('<a class="mal-badge"','<a class="mal-badge" id="malBadge" target="_blank" rel="noopener"');
 sub('Made by <a href="https://malgordon.com" target="_blank" rel="noopener">Mal Gordon</a>.</div>','</div>');
 sub('<a id="p30"',badge+'\n<a id="p30"');
 const MGM=`
-#malBadge{--mgm-bg:var(--fp-panel,#121C25);--mgm-ink:var(--fp-ink-strong,#fff);--mgm-accent:var(--fp-phosphor,#5CF2B0);--mgm-border:1px solid var(--fp-phosphor,#5CF2B0);--mgm-radius:var(--fp-radius,2px);--mgm-photo-radius:var(--fp-radius,2px);--mgm-photo-border:0;--mgm-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));--mgm-height:34px;--mgm-font:600 13px/1 var(--fp-mono,monospace);--mgm-hover-bg:var(--fp-panel-hi,#1B2A36);--mgm-focus:var(--fp-phosphor,#5CF2B0);position:fixed;z-index:40;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);padding-right:14px}
+#malBadge{--mgm-bg:var(--fp-panel,#121C25);--mgm-ink:var(--fp-phosphor,#5CF2B0);--mgm-border:1px solid var(--fp-phosphor,#5CF2B0);--mgm-radius:var(--fp-radius,2px);--mgm-photo-radius:var(--fp-radius,2px);--mgm-photo-border:0;--mgm-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));--mgm-height:34px;--mgm-font:600 13px/1 var(--fp-mono,monospace);--mgm-hover-bg:var(--fp-panel-hi,#1B2A36);--mgm-focus:var(--fp-phosphor,#5CF2B0);position:fixed;z-index:40;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);padding-right:14px}
 @media (max-width:1720px){#malBadge{left:104px;transform:none}}
 @media (max-width:780px),(min-width:901px) and (max-width:974px){body:not(.phone) #malBadge{width:34px;padding:3px}body:not(.phone) #malBadge span{display:none}}
 body.phone #malBadge{--mgm-height:44px;left:calc(10px + env(safe-area-inset-left));top:auto;transform:none;bottom:calc(178px + env(safe-area-inset-bottom))}
