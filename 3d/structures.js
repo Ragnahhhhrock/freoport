@@ -1,5 +1,5 @@
 import {GANG} from './deckfolk.js?v=3';
-import {makeLandmarks,REPLACED} from './landmarks.js?v=34';
+import {makeLandmarks,REPLACED} from './landmarks.js?v=35';
 /* Everything that does not move: water, land, streets, 3,500 buildings, the photo-based landmarks, quays, bridges, lighthouses and rocks. Trees are in trees.js. */
 import {makeYards} from './yards.js?v=1';
 import {lift} from './terrain.js?v=5';

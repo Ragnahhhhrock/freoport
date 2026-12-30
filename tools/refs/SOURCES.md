@@ -1392,3 +1392,8 @@ Viewed only; nothing is stored in the repo or shown on the site.
 - [The Knowle, City of Fremantle History Centre](https://history.fremantle.wa.gov.au/nodes/view/52143)
 - [Fremantle Prison, WA Government](https://www.wa.gov.au/government/document-collections/fremantle-prison)
 - [Architecture of Fremantle Prison, Wikipedia](https://en.wikipedia.org/wiki/Architecture_of_Fremantle_Prison)
+
+## High Street, Henry Street to Market Street (`3d/highstreet.js`, 30 Dec 2026)
+- Plots: OpenStreetMap. Shop names: OpenStreetMap, read 30 Dec 2026 (check dates 2024 to Dec 2026)
+- Fronts, window positions and heights: Google Street View, April and June 2024 (82 to 86 High Street also March 2015; Higham's Buildings also March 2025), viewed only, not stored
+- Dates: Wikipedia (Union Stores Building, Central Chambers); inHerit (Higham's Buildings); City of Fremantle Local History Centre (Pearse's Buildings, Commercial Hotel)

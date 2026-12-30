@@ -106,6 +106,9 @@ module.exports={
   menulink:{ui:true,slug:'menu-links',file:'copy-a-menu-link',crf:27,hour:9.5,pre:5,secs:9,still:.62,settle:75,setup:()=>{document.body.classList.contains('menu-open')&&document.getElementById('menuBtn').click();Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{}}});const st=window.setTimeout;window.setTimeout=(f,t,...a)=>t===2400?0:st(f,t,...a);
     const d=document.createElement('div');d.id='filmBar';d.style.cssText='position:fixed;left:24px;top:76px;z-index:50;padding:12px 18px;background:#fff;color:#0B1218;border-radius:22px;font:500 21px "JetBrains Mono",monospace';document.body.appendChild(d);DIRECTOR.hold('harbour');},
     each:(u,i)=>{const m=n=>[...document.querySelectorAll('#camRow .par')].find(b=>b.textContent===n).click();if(i===30)m('Cranes');if(i===85)m('Memorials');if(i===150)document.querySelector('.camList:not([hidden]) .ln').click();document.getElementById('filmBar').textContent='freoport.com/'+location.hash;}}, // the address following the menu, then the menu's own link button
+  // High Street from Henry Street to Market Street (high-street)
+  'v-highstreet':{settle:260,slug:'high-street',file:'along-high-street',hour:15.5,day:SAT,pre:30,secs:9,still:.3,setup:()=>{DIRECTOR.hold('highstreet');}},
+  'v-unionstores':{settle:260,slug:'high-street',file:'union-stores',hour:15.5,day:SAT,pre:30,secs:9,still:.4,setup:()=>{DIRECTOR.hold('unionstores');}},
   // Freo.Social, the Old Courthouse and the South Terrace fronts (town-venues); v-: the menu's own views, once the camera has arrived
   'v-metropolis':{settle:200,slug:'town-venues',file:'along-metropolis',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('metropolis');}},
   'v-courthouse':{settle:200,slug:'town-venues',file:'past-the-courthouse',hour:15,day:SAT,pre:20,secs:9,setup:()=>{DIRECTOR.hold('courthouse');}},
