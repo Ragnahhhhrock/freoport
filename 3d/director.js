@@ -3,7 +3,7 @@
    Any touch, scroll or control hands the camera straight back to the visitor. Model x,y are metres; heights are metres above the quay.
    To add a landmark, add a line to LANDMARKS. To add a roaming route, add a line to ROUTES.
    The row of buttons under the port is MENUS: each opens a list of the PRESETS under it, and choosing one holds that view until the visitor moves the camera or picks another.
-   To add a view, add it to PRESETS and put its id in a menu. To add a town landmark, one line in TOWN is enough (NORTH for North Fremantle). */
+   To add a view, add it to PRESETS and put its id in a menu. To add a town landmark, one line in TOWN is enough (NORTH for North Fremantle, CAMPUS for Notre Dame). */
 const LENS=32,TAU=Math.PI*2,S0=1.2247,wrap=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI,mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
 
 // name, x, y, height looked at, size to fit in the view (m), lowest pitch (degrees), and if it matters the yaw its own view starts from (degrees)
@@ -21,6 +21,7 @@ const LANDMARKS=[
   ['Fremantle War Memorial, Monument Hill',811,1403,8,40,12,80],['Submariners torpedo, Monument Hill',837.6,1374.2,1.4,8,10,60],
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12],
   ['Queen Victoria Street, North Fremantle',2040,-72,3,72,20,5],['Swan Hotel, North Fremantle',1868,143,5,38,13,40],['Railway Hotel, North Fremantle',1780,-99,3,46,14,-60],['Mojos, North Fremantle',2047,-79,3,24,12,-15],['Flipside and Mrs Brown, North Fremantle',2060,-94,4,32,13,-32],['North Fremantle Town Hall',2101,-104,5,36,13,-165],
+  ['University of Notre Dame, West End',-285,690,5,290,30,20],['P&O Hotel, Notre Dame',-263,645,5,46,16,150],['Malloy Courtyard, Mouat Street',-317,705,3,42,24,48],['Tannock Hall of Education',-394,703,6,46,14,-120],['Old Court House',-384,784,3,30,11,-112],['School of Medicine, Henry Street',-240,762,6,46,20,-165],['Old banks of High Street, Notre Dame',-240,630,5,58,20,-75],['P&O Building, Phillimore Street',-246,556,5,52,12,105],
   ['Rous Head truck stop and Café Rous',668,-712,4,80,16],['Truck Marshalling Area, Rous Head',560,-785,2,180,22]];
 
 // the first view on every page load, a slow steady orbit of the Inner Harbour: x, y, height looked at, size to fit in the view (m), the same for tall phone screens, pitch, starting yaw and degrees turned in one view
@@ -44,14 +45,17 @@ const TOWN=[['roundhouse','Round House','Round House, Arthur Head'],['cannon','R
 // the same for North Fremantle
 const NORTH=[['northstrip','Queen Victoria Street','Queen Victoria Street, North Fremantle'],['swanhotel','Swan Hotel','Swan Hotel, North Fremantle'],['railwayhotel','Railway Hotel','Railway Hotel, North Fremantle'],['mojos','Mojos','Mojos, North Fremantle'],['flipside','Flipside and Mrs Brown','Flipside and Mrs Brown, North Fremantle'],['northhall','North Fremantle Town Hall','North Fremantle Town Hall']];
 
+// the University of Notre Dame's buildings in the West End (3d/notredame.js)
+const CAMPUS=[['ndcampus','Whole campus','University of Notre Dame, West End'],['ndhotel','P&O Hotel','P&O Hotel, Notre Dame'],['ndcourtyard','Malloy Courtyard','Malloy Courtyard, Mouat Street'],['ndtannock','Tannock Hall','Tannock Hall of Education'],['ndcourt','Old Court House','Old Court House'],['ndmedicine','School of Medicine','School of Medicine, Henry Street'],['ndbanks','High Street banks','Old banks of High Street, Notre Dame'],['ndpando','P&O Building','P&O Building, Phillimore Street']];
+
 // preset views: id, button, x, y, height looked at, size to fit in the view (m), camera yaw and pitch (degrees), then size and pitch for tall phone screens if they need their own. The harbour view fits the whole port; views with only an id and a button are worked out live in hold().
 export const PRESETS=[['harbour','Whole harbour',430,120,6,0,-12.6,27],['entrance','Harbour entrance',-1044,-351,8,330,13,5,560,9],['quay','Victoria Quay',-120,335,8,250,157,11],['rail','Harbour railway',-449,957,2,34,-168,15],['anglers','Anglers on the North Mole'],
   ['ship','Follow ship'],['bridge',"Captain's view"],['tug','Tug orbit'],['tugdeck','Aboard the tug'],['pilot','Pilot boat orbit'],['pilotdeck','Aboard the pilot boat'],
-  ['terminal','Container terminal',600,-95,14,255,-43,17],['dock','Dockside'],['crane','Crane operator'],...[...TOWN,...NORTH].map(v=>[v[0],v[1]])];
+  ['terminal','Container terminal',600,-95,14,255,-43,17],['dock','Dockside'],['crane','Crane operator'],...[...TOWN,...NORTH,...CAMPUS].map(v=>[v[0],v[1]])];
 // the views that keep circling one place
-const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORTH])LAPS[v[0]]=v[2];
+const LAPS={anglers:'Fishing off the North Mole'};for(const v of[...TOWN,...NORTH,...CAMPUS])LAPS[v[0]]=v[2];
 // the menus: button, heading, ids in PRESETS order (previous and next step through them in this order too)
-const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North Fremantle','North Fremantle hotels and shops',NORTH.map(v=>v[0])]];
+const MENUS=[['Harbour','Harbour views',['harbour','entrance','quay','rail','anglers']],['Ships','Ships and boats',['ship','bridge','tug','tugdeck','pilot','pilotdeck']],['Cranes','Container terminal and cranes',['terminal','dock','crane']],['Town of Fremantle','Town of Fremantle landmarks',TOWN.map(v=>v[0])],['North Fremantle','North Fremantle hotels and shops',NORTH.map(v=>v[0])],['Notre Dame','University of Notre Dame buildings',CAMPUS.map(v=>v[0])]];
 
 import {lift} from './terrain.js?v=4';
 export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk}){

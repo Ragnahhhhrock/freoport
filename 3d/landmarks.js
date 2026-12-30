@@ -9,9 +9,10 @@ import {makeTruckStop} from './truckstop.js?v=2';
 import {makeFishHarbour,HARBOUR_REPLACED} from './fishharbour.js?v=2';
 import {makeJShed} from './jshed.js?v=1';
 import {makeNorthFreo} from './northfreo.js?v=1';
+import {makeNotreDame,CAMPUS_REPLACED} from './notredame.js?v=1';
 import {makeMonument} from './monument.js?v=1';
 import {makeGunDeck,MAST} from './cannon.js?v=2';
-export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],...HARBOUR_REPLACED];
+export const REPLACED=[...STRIP_PLOTS,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],...HARBOUR_REPLACED,...CAMPUS_REPLACED];
 export function makeLandmarks({small,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
@@ -467,6 +468,8 @@ makePortBeach({small,THREE,K,GY,root,put,at,light,text,flag,offset});
 makeFishHarbour({small,THREE,K,GY,root,put,at,light,text,flag,offset,W,anim});
 makeNorthMole({THREE,K,GY,scene,rocks,root,put,anim});
 makeNorthFreo({small,THREE,K,root,put,at,light,text,fig});
+  /* ---------- University of Notre Dame Australia, West End ---------- */
+  makeNotreDame({small,THREE,K,root,put,at,light,text,verandah,parapet,ped,nip,offset});
 makeJShed({THREE,K,GY,root,put,light,text});
 makeMonument({small,THREE,K,GY,scene,root,put,light,text,mats});
 makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene});
