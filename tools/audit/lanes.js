@@ -11,7 +11,7 @@ const r=await p.evaluate(({S,h})=>{timeMode='manual';manualHour=h;simSpeed=1;con
  for(let n=0,T=0;T<S;T+=dt,n++){update(dt);if(n%10)continue;for(const v of[...RTV,...BUSV]){if(v.x===undefined||v.dead)continue;const w=was.get(v)||{};was.set(v,w);
   const hot=v.H.some(z=>z[0]-9<v.s+v.L/2&&z[1]+9>v.s-v.L/2),ch=v.ls&&v.ls.some(z=>!z.step&&z.c0<v.s+v.L/2&&z.c1>v.s-v.L/2);
   if(v.ls)for(const z of v.ls)if(!z.step&&!seen.has(z)&&z.c0<v.s){seen.add(z);r.changes[z.why]=(r.changes[z.why]||0)+1;}
-  if(!hot&&!ch&&!(v.bus&&inStn(v.px,v.py))){let a=99,b=99,E=null;const m=LV.at(v,v.s),m2=LV.at(v,v.s+.6),ml=Math.hypot(m2[0]-m[0],m2[1]-m[1])||1;RT.laneAt(m[0],m[1],7,(q,d)=>{const k=(q.e.dx*(m2[0]-m[0])+q.e.dy*(m2[1]-m[1]))/ml,l=Math.abs((q.x-m[0])*q.e.dy-(q.y-m[1])*q.e.dx);if(k>.85){if(l<a&&d<l+1.6){a=l;E=q.e;}}else if(k<-.85&&d<l+1.6)b=Math.min(b,l);});
+  if(!hot&&!ch&&!PARKING.off(v)&&!(v.bus&&inStn(v.px,v.py))){let a=99,b=99,E=null;const m=LV.at(v,v.s),m2=LV.at(v,v.s+.6),ml=Math.hypot(m2[0]-m[0],m2[1]-m[1])||1;RT.laneAt(m[0],m[1],7,(q,d)=>{const k=(q.e.dx*(m2[0]-m[0])+q.e.dy*(m2[1]-m[1]))/ml,l=Math.abs((q.x-m[0])*q.e.dy-(q.y-m[1])*q.e.dx);if(k>.85){if(l<a&&d<l+1.6){a=l;E=q.e;}}else if(k<-.85&&d<l+1.6)b=Math.min(b,l);});
    if(E&&!v.rl){r.samples++;if(a>1&&!(v.bus&&v.path.shift?.some(z=>z[0]<v.s+8&&z[1]>v.s-8)))note('off',v,[+a.toFixed(1),E.c]);if(b<a)note('wrongSide',v,[+a.toFixed(1),+b.toFixed(1)]);}}
   if(v.sn){const q=edge(v),l=two(q.e)?rtLn(v,v.s):0;if(two(q.e)){nT++;if(l>.5)share++;}
    if(w.q&&w.q!==q){const i=v.q.indexOf(w.q),c=v.sn.find(z=>z.q===q).c-28;let b=null;for(const z of v.es)if(z[0]<=c)b=z[1]; // the lane it was in 28 m before the turn

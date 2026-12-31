@@ -1,6 +1,7 @@
 /* Draws the people from people.js: walkers, café tables and who is at them, the crowd outside the pubs, and Fremantle Oval with its markings, posts, players and spectators.
    Everyone shares one small body. The legs and arms swing in the vertex shader, so a walking person costs no more than a parked one. */
 import {lift} from './terrain.js?v=5';
+import {inCar} from './parking.js?v=1';
 export function makePeople({THREE,K,GY,scene,small}){
   const {vc,inst,M}=K,V=PEOPLE,Y=GY+.17,CAP=small?900:2600,STILL=small?1100:2700,O=V.O;V.cap=small?.55:1;
   /* ---------- body: facing +x, 1.72 m tall. part: 0 shirt, 1 trousers, 2 skin, 3 hair, 4 stripe. limb: +-1 leg, +-2 arm ---------- */
@@ -15,9 +16,10 @@ export function makePeople({THREE,K,GY,scene,small}){
     vec2 rt(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(p.x*c-p.y*s,p.x*s+p.y*c);}`).replace('#include <begin_vertex>',`vec3 transformed=position;
     vB=part<.5?vec3(-1.):part<1.5?cP:part<2.5?cS:part<3.5?cH:cT;float L=abs(limb),sd=sign(limb);
     if(L>.5&&L<1.5){vec2 q=transformed.xy;if(an.z>.5){if(q.y<.459)q=vec2(.44+q.x,q.y+.42);else q=vec2(0.,.88)+vec2(.88-q.y,q.x);}
+      else if(an.z>.01){float b=an.z*3.14159;/* sitting down, or getting up: thighs swing forward, shins stay upright, feet on the ground */if(q.y<.459)q=vec2(.44*sin(b),.9-.44*cos(b))+vec2(q.x,q.y-.46);else q=vec2(0.,.9)+rt(q-vec2(0.,.9),b);}
       else{float w=an.x+(sd>0.?0.:3.14159);if(q.y<.459)q=vec2(0.,.46)+rt(q-vec2(0.,.46),-an.y*1.3*max(0.,cos(w)));q=vec2(0.,.9)+rt(q-vec2(0.,.9),sin(w)*an.y);}transformed.xy=q;}
     else if(L>1.5){float w=an.x+(sd>0.?3.14159:0.);vec2 q=transformed.xy-vec2(0.,1.4);float a=an.z>.5?.75+max(0.,sd)*an.y:an.z<-1.5?(sd>0.?2.55+.35*sin(an.x):.08):an.z<-.5?2.7:an.z<-.2?1.45:an.z<-.1?1.22+.42*sin(w):sin(w)*an.y*.85;transformed.xy=vec2(0.,1.4)+rt(q,a);}
-    if(an.z>.5)transformed.y-=.42;`);
+    if(an.z>.5)transformed.y-=.42;else if(an.z>.01)transformed.y-=.44*(1.-cos(an.z*3.14159));`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;').replace('#include <color_fragment>','#include <color_fragment>\nif(vB.x>-.5)diffuseColor.rgb=vB;');};
   const col=new THREE.Color(),OB=new THREE.Object3D(),Z=new THREE.Matrix4().makeScale(0,0,0);
   /* Diners: the same person with something in the right hand. Seated, the elbows bend; an.y says what is held (0 nothing, 1 cup, 2 glass, 3 fork, 4 food) and the hand goes up to the mouth now and then. */
@@ -97,6 +99,8 @@ export function makePeople({THREE,K,GY,scene,small}){
       const put=(p,y,k,sit=0)=>{if(!slot(p))return;const q=p.q;if(!q||!q.on){go.m.setMatrixAt(p.slot,Z);return;}go.pose(p.slot,q.x,y,q.y,q.a,p.k*k*q.s,q.ph,Math.min(.85,q.mv*.36),sit&&q.lag<.15?1:0);}; // where they are comes from personal-space.js
       for(const g of V.L){const k=g.g*(2-g.g);for(const p of g.mem)put(p,Y+(g.L&&g.L.i===1&&g.L.l.road?.06:0),k);}
       for(const p of BUSPAX.L)put(p,Y+(p.st==='on'||p.st==='off'||p.st==='step'?.03+.4*(p.up||0):0),p.g*(2-p.g),p.sit);
+      // to and from parked cars, and getting in and out of them (parking.js)
+      for(const s of PARKING.S)for(const p of s.grp){if(!p.io||p.gone){if(p.gone){if(p.slot>=0)go.m.setMatrixAt(p.slot,Z);}else put(p,Y,1);continue;}if(!slot(p))continue;const e=inCar(s,p);go.pose(p.slot,e[0],Y+e[2],e[1],e[3],p.k,0,0,e[4]);}
       for(const p of V.M.pl)put(p,GY+.1,p.off?0:1);
       ball.visible=!!V.M.ball;if(V.M.ball){ball.position.set(V.M.ball[0],GY+.1+V.M.ball[2]+lift(V.M.ball[0],V.M.ball[1]),V.M.ball[1]);ball.rotation.z+=dt*9;}
       go.m.count=top;go.dirty(fresh);fresh=false;uT.value=(uT.value+dt)%5040;waiters();if((was+=dt)>.5){was=0;still();cafes();}},

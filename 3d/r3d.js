@@ -10,20 +10,20 @@ import {makeStructures,setLandmarks} from './structures.js?v=59';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=11';
-import {makeVessels,trolleyZ} from './vessels.js?v=28';
+import {makeVessels,trolleyZ} from './vessels.js?v=29';
 import {makeHarbourRail} from './harbourrail.js?v=2';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makePleasure} from './pleasure.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=6';
 import {makeTwoWheel} from './twowheel.js?v=8';
-import {CARS,CAR_SCALE,bayScale} from './cars.js?v=3';
+import {CARS,CAR_SCALE,bayScale} from './cars.js?v=4';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=3';
-import {makeDirector} from './director.js?v=77';
+import {makeDirector} from './director.js?v=78';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
-import {makePeople} from './people.js?v=18';
+import {makePeople} from './people.js?v=19';
 import {makeDining} from './dining.js?v=10';
 import {makeFerryFolk} from './ferryfolk.js?v=3';
 import {makeDeckFolk} from './deckfolk.js?v=4';
@@ -32,12 +32,13 @@ import {makeLinework} from './linework.js?v=2';
 import {makeMoleFolk} from './molefolk.js?v=2';
 import {makeTunnelFolk} from './whalers.js?v=1';
 import {makeSkaters} from './skaters.js?v=1';
-import {makeBeachCars,inBeachLots} from './beachcars.js?v=4';
-import {makeTruckPark,inTruckArea} from './truckstop.js?v=5';
+import {makeBeachCars,inBeachLots} from './beachcars.js?v=5';
+import {makeTruckPark,inTruckArea} from './truckstop.js?v=6';
 import {makeFences} from './fences.js?v=3';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
 import {makeCannon} from './cannon.js?v=3';
+import {makeParking} from './parking.js?v=1';
 import {makeHunt} from './hunt.js?v=6';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
@@ -139,7 +140,7 @@ async function boot(){
   // everything parked for good: new cars in the wharf compounds, the general car parks, and those other files asked for with K.park()
   {const IMP=['suv','evY','hatch','cruiser','uteR','uteS','evSL','uteF','prado','ev3','evAt','sedan'],IC=['#f1f3f3','#f1f3f3','#b9bfc3','#6a7177','#17191c','#b3161c','#1f5fae','#e9e8e1'];let sd=77;const R=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
    const NC=one('newcars').v.filter(([x,z])=>!inWorks(x,z)).map(([x,z])=>{rnd();rnd();return{x,y:GY+.12,z,a:Math.PI/2,k:IMP[Math.floor((R()*.35+Math.abs(Math.sin(Math.round(z)))*.65)*IMP.length)],c:IC[Math.floor(R()*8)]};}),L=NC
-     .concat(xSlots.filter(s=>s.car&&!inBeachLots(s.x+4,s.y+2)).map(s=>{rnd();const k=carType(R());return{x:s.x+4,z:s.y+2,a:-s.a,y:GY+.17,k,c:carPaint(k,R())};}).filter(s=>!inTruckArea(s.x,s.z)&&!NC.some(n=>Math.abs(n.x-s.x)<4.4&&Math.abs(n.z-s.z)<4.4))); // not on top of the new cars
+     .concat(xSlots.filter(s=>(s.car||s.own)&&!inBeachLots(s.x+4,s.y+2)).map(s=>{rnd();const k=carType(R());return{x:s.x+4,z:s.y+2,a:-s.a,y:GY+.17,k,c:carPaint(k,R()),own:s.own};}).filter(s=>!s.own&&!inTruckArea(s.x,s.z)&&!NC.some(n=>Math.abs(n.x-s.x)<4.4&&Math.abs(n.z-s.z)<4.4))); // not on top of the new cars
    // in patches of 160 m: the full cars when the camera is near, a plain shape of the same size and colour further off
    const far=new Kit().box(0,.32,0,4.9,.56,1.86,'#ffffff').box(-.25,.88,0,2.7,.4,1.6,'#27313a').box(-.3,1.28,0,1.9,.1,1.5,'#ffffff').box(0,.02,0,3.9,.34,1.7,'#1b1d20').geo();
    // paving and paint are drawn with a depth offset that grows with distance and would cover a car from far away, so the plain ones have a little more
@@ -183,6 +184,7 @@ async function boot(){
     fragmentShader:'varying vec3 c;uniform float k;void main(){float r=length(gl_PointCoord-.5)*2.;float a=pow(max(0.,1.-r),2.6)+smoothstep(.22,.0,r)*.9;gl_FragColor=vec4(c*a*k,a);}'});
   const glows=new THREE.Points(gg,gm);glows.frustumCulled=false;glows.renderOrder=5;scene.add(glows);let gn=0;
   const dyn=(x,y,z,r,t,a=1)=>{if(gn<dynMax)setG(stat.length+gn++,x,y,z,r,t,a);};
+  const pkg=makeParking({THREE,K,scene,doors:G.carDoors,small});
   const VL=makeVehicleLights({THREE,K,scene,small,dyn,cars:G.carLamps});
   const RN=1500,rp=new Float32Array(RN*6),rs=[];for(let i=0;i<RN;i++)rs.push([Math.random()-.5,Math.random(),Math.random()-.5,.8+Math.random()*.5]);
   const rainM=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(rp,3)),new THREE.LineBasicMaterial({color:'#cfdce8',transparent:true,opacity:.35,depthWrite:false}));rainM.frustumCulled=false;scene.add(rainM);
@@ -282,9 +284,14 @@ async function boot(){
     utes.forEach(u=>{pUte.put(u.x,GY+.1,u.y,u.a,'#f2c230',.88,.88,.88,0,steerOf(u,u.x,u.y,u.a,3.04),0,rollOf(u,u.x,u.y,u.a));dyn(u.x,GY+2.3,u.y,3.4,'amber',(Math.sin(t*9)>0?1:.25));});
     cars.forEach(c=>{const[k,p]=wharf(c.col),z=bayScale(k);TK[k].put(c.x,GY+.12,c.y,c.a,p,z,z,z,0,steerOf(c,c.x,c.y,c.a,WB[k]*z),0,rollOf(c,c.x,c.y,c.a));VL.put(k,O.matrix,c.brake);});lotSlots.forEach(s=>{if(s.car){const[k,p]=wharf(s.car),z=bayScale(k);TK[k].put(s.x+4,GY+.12,s.y+2,Math.PI,p,z,z,z);}});
     const night=env.lights>.12,far=Math.max(900,dist*1.8);
-    RTV.forEach(q=>{if(q.px===undefined)return;if(q.t==='semi')return drawSemi(q);const v=roadPos(q);if(!v)return;const f=q.s<q.yl?Math.max(0,1-(q.yl-q.s)/24):1,sc=f<1?bayScale(q.m)*(1-f)+f:1; /* f: a new car leaving the compound goes from the size and height of a parked car to those of traffic on the way to the gate */const y=GY+v.z+.12+.12*f,a=q.ang,c=Math.cos(a),n=Math.sin(a);
+    RTV.forEach(q=>{if(q.px===undefined)return;if(q.t==='semi')return drawSemi(q);const v=roadPos(q);if(!v)return;const f=q.pk||q.rl!==undefined||q.at?PARKING.size(q):q.s<q.yl?Math.max(0,1-(q.yl-q.s)/24):1,sc=q.t==='truck'?1:f<1?bayScale(q.m)*(1-f)+f:1; /* f: a new car leaving the compound goes from the size and height of a parked car to those of traffic on the way to the gate */const y=GY+v.z+.12+.12*f+(q.pk||q.rl!==undefined?.05*(1-f):0),a=q.ang,c=Math.cos(a),n=Math.sin(a);
       if(q.t==='moto')two.moto(q,v,y,a,q.ricky?Math.atan((hAt(v.x+c*.8,v.y+n*.8,a)-hAt(v.x-c*.8,v.y-n*.8,a))/1.6):0);else{let rl=rollOf(q,q.px,q.py,a,0,sc);if(sc!==1)rl={d:rl.d*sc,v:rl.v*sc};(tkFar[q.m]&&farOff(v.x,v.y)?tkFar:TK)[q.m].put(v.x,y,v.y,a,q.col,sc,sc,sc,Math.atan((hAt(v.x+c*1.5,v.y+n*1.5,a)-hAt(v.x-c*1.5,v.y-n*1.5,a))/3),steerOf(q,q.px,q.py,a,WB[q.m]||3),0,rl);}
       if(night||q.brake){let dr=0;if(night&&v.z>.02){const h=hAt(v.x+Math.cos(a)*18,v.y+Math.sin(a)*18,a);dr=h?Math.atan2(h-v.z,18):0;}VL.put(q.m,O.matrix,q.brake,Math.abs(dr)<.12?dr:0);}});
+    /* cars and trucks in the bays parking.js looks after: lights only while the engine runs, and doors that open */
+    pkg.begin();for(const s of PARKING.S){const q=s.v;if(!q||s.st==='coming'||s.st==='go')continue;const v=roadPos(q);if(!v)continue;const tr=q.t==='truck',f=PARKING.size(q),sc=tr?1:bayScale(q.m)*(1-f)+f,a=q.ang,c=Math.cos(a),n=Math.sin(a);let rl=rollOf(q,q.px,q.py,a,0,sc);if(sc!==1)rl={d:rl.d*sc,v:rl.v*sc};
+      (tkFar[q.m]&&farOff(v.x,v.y)?tkFar:TK)[q.m].put(v.x,GY+v.z+(tr?.24:.17+.07*f),v.y,a,q.col,sc,sc,sc,Math.atan((hAt(v.x+c*1.5,v.y+n*1.5,a)-hAt(v.x-c*1.5,v.y-n*1.5,a))/3),steerOf(q,q.px,q.py,a,WB[q.m]||3),0,rl);
+      if(q.on&&(night||q.brake))VL.put(q.m,O.matrix,q.brake,0);if(s.dr.some(d=>d>.001))pkg.doors(q,O.matrix,s.dr);if(s.st==='rev'&&night)for(const e of[-.6,.6])dyn(v.x-c*2.45*sc-n*e,GY+v.z+.95,v.y-n*2.45*sc+c*e,1.6,'white',.7);}
+    pkg.end();
     two.cyclists(night,dyn,far);drawBuses(night,far);signage.update(night,dyn);if(night)halts.lights(dyn);
     drawFreight(dt);
     pTrains().forEach(q=>{const n=q.cars.length;q.cars.forEach(c=>{const[b,flip]=rly.shape(q.f[0],c.i,c.n),a=flip?c.a+Math.PI:c.a,y=rly.RY+c.h,tr=u=>TRAINS.at(q.R,u),bf=bogie(tr,c.s+8.5,c.a),br=bogie(tr,c.s-8.5,c.a),rl=rollRail(q.m,c.i,c.s,q.R,flip?-1:1);for(const p of pRail[b])p.put(c.x,y,c.y,a,null,1,1,1,flip?-c.p:c.p,flip?br:bf,flip?bf:br,rl);
@@ -292,7 +299,7 @@ async function boot(){
     RIDERS.doors(trMs).forEach(d=>{const a=d.s>0?d.a:d.a+Math.PI,c=Math.cos(a),n=Math.sin(a),y=rly.RY;const out=.977+.023*ease(Math.min(1,d.q/.25)),sl=ease(Math.max(0,(d.q-.15)/.85));pWay.put(d.x,y,d.y,a,null,1,1,out);if(night)inner(0,2.31,1.516,1.2,.62);for(const e of[-1,1]){const u=e*(.375+.765*sl);pLeaf.put(d.x+c*u,y,d.y+n*u,a,null,1,1,out);} // the leaves come out from the side of the car, then slide
       });ppl.riders(trMs,camera);
     rly.crossing(g=>g?g.shut:TRAINS.crossing(trMs)||FREIGHT.XG.some(q=>q.shared&&q.shut),dt,t,dyn);air.sync(t,dt,dyn);drn.sync(t,dt,camera);wild.sync(t,camera,gm.uniforms.h.value);wcr.sync(t,dyn,ocean&&ocean.on?ocean:null);pls.sync(t,dyn,ocean&&ocean.on?ocean:null);
-    gun.draw(dt,camera,director.shot,gm.uniforms.h.value);folk.draw(camera);ppl.draw(dt,camera,Math.hypot(camera.position.x+20,camera.position.y,camera.position.z-960));dining.draw(PEOPLE.now(),camera);bch.draw(camera,ocean&&ocean.on?ocean.at:null);
+    gun.draw(dt,camera,director.shot,gm.uniforms.h.value);folk.draw(camera);ppl.draw(dt,camera,Math.min(Math.hypot(camera.position.x+20,camera.position.y,camera.position.z-960),600+Math.hypot(camera.position.x-600,camera.position.y,camera.position.z+770)))/* the town, or the truck drivers at Rous Head */;dining.draw(PEOPLE.now(),camera);bch.draw(camera,ocean&&ocean.on?ocean.at:null);
     PP.length=0;live.forEach((g,s)=>PP.push([s,g.root]));atAnchor.forEach(([o,s])=>PP.push([s,o]));
     boats.forEach(b=>{const a=b.a,q=ocean&&ocean.on?ocean.ride(b.x,b.y,a,b.len,b.len*.32):null,hv=b.hv=q?q.y:heave(b.x,b.y,1);if(b.pilot){pilotM.position.set(b.x,hv,b.y);pilotM.rotation.y=-a;if(ocean)afloat(pilotM,b.x,b.y,a,b.len,b.len*.32,1);if(director.aboard!==b)dyn(b.x-3.7*Math.cos(a),8.2,b.y-3.7*Math.sin(a),4,'white',.7);}});
     dkf.draw(dt,camera,{ships:PP,ferries:ferries.map((f,i)=>[f,ferM[i].root]),tugs:tugs.map((k,i)=>[k,tugM[i]]),pilot:[boats.find(b=>b.pilot),pilotM]});mof.draw(dt,camera);tnf.draw(dt,camera);skt.draw(dt,camera);ropes.draw(camera,PP);

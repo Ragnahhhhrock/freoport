@@ -10,6 +10,7 @@ export const CARS={sedan:{L:4.88,W:1.84,wb:2.82},sedanB:{L:4.95,W:1.9,wb:2.91},h
 export const bayScale=k=>Math.min(.9,5.15/((CARS[k]||{L:5.24}).L*CAR_SCALE));
 
 export function makeCars({THREE,Kit,lite=false}){
+  const doors={}; // doors[type](0 front or 1 back, side): the door and the way in, for 3d/parking.js
   const W='#ffffff',GL='#1c262e',BK='#14171a',PL='#24282b',CH='#d3d8db',SV='#a9afb4',LT='#f3f2e6',RD='#a81a17',DK='#1d2124',LN='#3c4247',V={},lamps={};
   const lerp=(a,b,t)=>a+(b-a)*t,at=(T,x)=>{if(x<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(x<=T[i][0]){const[a,p]=T[i-1],[b,q]=T[i];return b===a?q:lerp(p,q,(x-a)/(b-a));}return T[T.length-1][1];};
   /* a smooth band between two rows of points, facing away from the middle of the car */
@@ -86,6 +87,12 @@ export function makeCars({THREE,Kit,lite=false}){
     const mid=(e,q)=>{const z=(q.lo[0][0]+q.lo[1][0]+q.up[0][0]+q.up[1][0])/4,y=(q.lo[0][1]+q.lo[1][1]+q.up[0][1]+q.up[1][1])/4,p=press(e,z,y,0),h=(q.up[0][1]+q.up[1][1]-q.lo[0][1]-q.lo[1][1])/2;return[p[0]+e*.01,y-h/2,Math.abs(p[2]),h,Math.min(.4,Math.abs(q.lo[1][0]-q.lo[0][0]))];};
     lamps[o.id]={s:CAR_SCALE,f:mid(1,L),r:o.tl||mid(-1,T),b:o.stop};
     V[o.id]=k.geo(CAR_SCALE);
+    // a door that opens: the car's own side between two door lines, with its window. Made only when asked for
+    if(!o.id.startsWith('ute')||o.doors.length>1)doors[o.id]=(rear,s)=>{const f=o.doors[rear?0:1],b=o.doors[rear?2:0],pn=o.panes[rear?1:0];if(!f||!b||!pn||rear&&(o.id==='uteH'||o.id==='uteT'))return null;
+      const n=7,m=6,ya=o.sill+.1,yz=yb-.02,leaf=new Kit(),hole=new Kit(),row=(j,l,dx=0,dz=0)=>Array.from({length:n+1},(_,i)=>{const h=j/m,y0=ya+(yz-ya)*h,x=lerp(b[0]+b[1]*h,f[0]+f[1]*h,i/n),y=Math.max(y0,arch(x)+.02),z=Z(x,Math.min(y,yb-.035));return[x-dx,Math.min(y,yz+.01),s*((z>0?z:hb)+l)-dz];});
+      const hx=f[0]+f[1]*.5,hz=s*H,skin=(k_,l,c,dx,dz)=>{let a=row(0,l,dx,dz);for(let j=1;j<=m;j++){const e=row(j,l,dx,dz);k_.skin(a,e,c);a=e;}},win=(k_,l,c,g,dx,dz)=>{const cx=pn.reduce((q,p)=>q+p[0],0)/pn.length,cy=pn.reduce((q,p)=>q+p[1],0)/pn.length;k_.face(pn.map(p=>{const x=cx+(p[0]-cx)*g,y=cy+(p[1]-cy)*g;return[x-dx,y,s*(cz(y)+l)-dz];}),c);};
+      skin(leaf,.01,W,hx,hz);skin(leaf,-.06,'#3b4045',hx,hz);win(leaf,.012,BK,1.1,hx,hz);win(leaf,.022,GL,1,hx,hz);win(leaf,-.03,'#26313a',1.08,hx,hz);
+      skin(hole,.014,'#0d1012',0,0);win(hole,.02,'#0d1012',1.12,0,0);return{leaf:leaf.geo(CAR_SCALE),hole:hole.geo(CAR_SCALE),x:hx*CAR_SCALE,z:hz*CAR_SCALE};};
   }
 
   /* ---------- Mid-size sedan, after the Toyota Camry and Aurion: long roof, high boot, wide lower grille ---------- */
@@ -265,5 +272,5 @@ export function makeCars({THREE,Kit,lite=false}){
   build(trade);
   // the terminal's own: with an amber beacon
   build({...trade,id:'ute',x:q=>{trade.x(q);q.k.box(.05,1.79,0,.18,.1,1.05,'#ff9d1e');}});
-  return{V,lamps};
+  return{V,lamps,doors};
 }

@@ -1,7 +1,7 @@
 /* Road vehicles, shaped from photographs taken on Port Beach Road and Canning Highway (listed in tools/refs/SOURCES.md). No operator names or logos are drawn.
    +x is forward, y is up, metres. White parts take the colour given to each vehicle. Tractors and semi-trailers are built around the kingpin (x = 0) so they bend there; the dog trailer is built around the middle of its container.
    Trucks are true size. Cars and rigid trucks are drawn 12% over, like the buses, so they read from above. */
-import {makeCars} from './cars.js?v=3';
+import {makeCars} from './cars.js?v=4';
 export function makeRoadVehicles({THREE,Kit,lite=false}){
   const V={},E=1.12,W='#ffffff',CH='#c9ced2',DK='#23282c',TY='#15181a',GL='#1f2a33',RD='#b3211c',AM='#ff9d1e',LT='#f6f3e2';
   const scaled=(k,s=E)=>k.geo(s);
@@ -94,7 +94,7 @@ export function makeRoadVehicles({THREE,Kit,lite=false}){
   const lights=(k,xf,xr,y,w,yr=y)=>{for(const s of[-1,1])k.box(xf,y,s*(w/2-.24),.07,.13,.36,LT).box(xr,yr,s*(w/2-.2),.06,.17,.32,RD);k.box(xf+.02,y-.24,0,.05,.2,.9,'#262c31').box(xf+.045,y-.3,0,.02,.1,.36,'#e6ecf2').box(xr-.03,yr-.18,0,.02,.1,.36,'#e6ecf2');};
   const sills=(k,L,w)=>{k.box(0,.2,0,L-.5,.16,w-.06,DK);};
   const wing=(k,x,y,w)=>{for(const s of[-1,1])k.box(x,y,s*(w/2+.06),.16,.12,.14,W);};
-  {const c=makeCars({THREE,Kit,lite});Object.assign(V,c.V);V.carLamps=c.lamps;V.carsFar=lite?null:makeCars({THREE,Kit,lite:true}).V;} // sedans, hatches, wagons, four-wheel drives and utes: cars.js
+  {const c=makeCars({THREE,Kit,lite});Object.assign(V,c.V);V.carLamps=c.lamps;V.carDoors=c.doors;V.carsFar=lite?null:makeCars({THREE,Kit,lite:true}).V;} // sedans, hatches, wagons, four-wheel drives and utes: cars.js
   {const k=new Kit();prism(k,[[-2.6,.36],[2.55,.36],[2.62,.72],[2.42,1.12],[1.72,1.98],[1.5,2.04],[-2.6,2.04]],1.9,W,1.74);sills(k,5.2,1.9);k.face([[2.44,1.14,-.82],[2.44,1.14,.82],[1.78,1.94,.76],[1.78,1.94,-.76]],GL).box(-2.6,1.2,0,.04,.62,1.4,GL);
     for(const s of[-1,1]){k.face([[1.05,1.16,s*.935],[2.2,1.16,s*.935],[1.62,1.86,s*.895],[1.05,1.86,s*.895]],GL);k.box(-.2,1.12,s*.93,2,.03,.03,'#b7bdc1');for(const x of[1.72,-1.55]){cylZ(k,x,.37,s*.84,.41,.2,'#101315',10);cw(k,x,s*.86,.34);}}lights(k,2.58,-2.62,.72,1.9,.95);wing(k,1.95,1.2,1.86);V.van=scaled(k);}
   return V;

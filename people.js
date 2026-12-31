@@ -105,6 +105,13 @@ const PEOPLE=(function(){
     const a=[A[0]+px*o-cx*bk,A[1]+py*o-cy*bk],b=[B[0]+px*o,B[1]+py*o];g.L={l,p:[[g.x,g.y],a,b],i:0,u:0,w:here?l.b:l.a,s:here?l.m:l.k,wait:0,on:false,file:0};}
   function drop(i){const g=L[i];if(g.L){if(g.L.on)g.L.l.n--;else if(g.L.l.road)g.L.l.q-=g.mem.length;}cnt[g.ch]-=g.mem.length;heads-=g.mem.length;g.mem.forEach(p=>{if(p.slot>=0&&free)free(p);});L[i]=L[L.length-1];L.pop();}
   let free=null;
+  /* ---------- to and from parked cars (parking.js) ---------- */
+  // people who have just walked over from their car carry on along footpath w from s
+  function join(mem,w,s){const g={ch:0,w,s,dir:s<1?1:s>W[w].n-2?-1:Math.random()<.5?1:-1,o:.5,to:0,v:rnd(1.05,1.4),life:rnd(120,240),age:3,g:1,mem,x:0,y:0,a:0,mv:0,stop:0,L:null,seen:Math.round(s)};g.to=lane(g);const e=edge(w,s),q=mem[0].q,dx=e[2]-e[0],dy=e[3]-e[1];if(q)g.o=Math.max(.1,Math.min(.9,((q.x-e[0])*dx+(q.y-e[1])*dy)/(dx*dx+dy*dy||1)));cnt[0]+=mem.length;heads+=mem.length;L.push(g);place(g,0);for(const p of mem)if(p.q)p.q.no=null;}
+  // the nearest group already walking this footpath turns back for its car; after a while with nobody about (fresh), somebody new sets out from further along
+  function call(s,fresh){const n=PARKING.seats(s);let b=null,bd=15;for(const g of L){if(g.w!==s.w||g.L||g.park||g.g<1||g.mem.length>n||g.ch>1)continue;const d=Math.abs(g.s-s.s);if(d<bd){bd=d;b=g;}}
+    if(!b&&fresh){const w=W[s.w],far=[s.s-rnd(7,16),s.s+rnd(7,16)].filter(k=>k>=0&&k<=w.n-1),k=far.length?pick(far):s.s>w.n/2?0:w.n-1;for(let i=0;i<30&&!b;i++){const g=spawn(0);if(g.mem.length<=n){g.w=s.w;g.s=k;g.o=.5;g.dir=Math.sign(s.s-k)||1;g.to=lane(g);place(g,0);b=g;}else drop(L.indexOf(g));}}
+    if(b){b.park=s;b.life=1e9;b.stop=0;}return b;}
   const cells=new Map(),key=(x,y)=>Math.floor(x/2)*4096+Math.floor(y/2);
   // is it shoulder to shoulder a few steps ahead?
   function packed(g,d){const e=edge(g.w,g.s+d*1.1),x=(e[0]+e[2])/2,y=(e[1]+e[3])/2;let n=0;for(const i of[-2,0,2])for(const j of[-2,0,2]){const c=cells.get(key(x+i,y+j));if(c)for(const o of c)if(o!==g&&Math.hypot(o.x-x,o.y-y)<2)n+=o.mem.length;}return n>=8;}
@@ -112,7 +119,8 @@ const PEOPLE=(function(){
     g.age+=dt;g.g+=((g.age>g.life&&!g.L?-1:1))*dt/.7;if(g.g>1)g.g=1;if(g.g<=0&&g.age>.1)return true;
     let v=g.v,line=W[g.w].rail||g.L&&g.L.l.gate?railRule(g):'';
     if(line==='off'){const q=gateAt(g.x,g.y);if(q.on)return true;g.stop=0;v=1.55;if(g.L&&!g.L.on){if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));line=railRule(g);}} // q.on: the clock was moved and the train is suddenly here
-    g.clear=line==='off';if(line==='wait'){g.mv=0;return false;}if(line&&g.stop>0)g.stop=0;
+    g.clear=line==='off';if(line==='wait'||!g.clear&&PARKING.stop(g)){g.mv=0;return false;} // a train, or a car turning into a car park
+    if(g.park)g.stop=0;if(line&&g.stop>0)g.stop=0;
     // somebody in the group has been held up by other people: the rest wait, and if it goes on they turn back or give up on crossing
     let lag=0;for(const p of g.mem)if(p.q)lag=Math.max(lag,p.q.on?p.q.lag:g.age<2?2:0);if(lag>.9&&!g.clear){g.jam=(g.jam||0)+dt;if(g.jam>5&&!(g.L&&g.L.on)){g.jam=0;if(g.L){if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.o=.5;}g.dir=-g.dir;g.to=lane(g);place(g,0);}if(g.jam<(g.L&&g.L.on?22:9)||!g.L){g.mv=0;return false;}}else{g.jam=0;if(lag>.4&&!g.clear)v*=.6;}
     // somebody who has stepped aside carries on from there, and drifts back to the left later, rather than pushing back into the people coming the other way
@@ -126,8 +134,10 @@ const PEOPLE=(function(){
       if(l.u>=d&&l.i===1&&lag>.3&&(l.late=(l.late||0)+dt)<15){l.u=d;g.mv=0;place(g,dt);return false;} // the traffic waits until everyone is over
       if(l.u>=d){if(l.i===0){l.i=1;l.u=0;}else{l.l.n--;g.L=null;g.w=l.w;g.s=l.s;g.dir=g.s<1?1:g.s>W[g.w].n-2?-1:Math.random()<.5?1:-1;g.o=.5;g.to=lane(g);g.seen=l.s;}}
       place(g,dt);return false;}
-    const w=W[g.w],k0=Math.round(g.s);g.s+=g.dir*v*dt/3;g.mv=v;g.o+=(g.to-g.o)*Math.min(1,dt*.5);const k=Math.round(g.s);
-    if(g.s<=0||g.s>=w.n-1){g.s=Math.max(0,Math.min(w.n-1,g.s));const e=g.s<1?0:w.n-1,o=(w.at.get(e)||[]).filter(l=>l.q<4);if(o.length&&line!=='off'&&Math.random()<.85){g.s=e;place(g,dt);take(g,pick(o));}else{g.dir=-g.dir;g.to=lane(g);}}
+    const w=W[g.w],k0=Math.round(g.s);
+    if(g.park){const p=g.park,d=p.s-g.s;if(Math.abs(d)<=v*dt/3+.02){g.s=p.s;g.mv=0;place(g,dt);if(!PARKING.here(g))return false;g.gone=true;return true;}g.dir=Math.sign(d);} // on the way back to the car (parking.js)
+    g.s+=g.dir*v*dt/3;g.mv=v;g.o+=(g.to-g.o)*Math.min(1,dt*.5);const k=Math.round(g.s);
+    if(g.park);else if(g.s<=0||g.s>=w.n-1){g.s=Math.max(0,Math.min(w.n-1,g.s));const e=g.s<1?0:w.n-1,o=(w.at.get(e)||[]).filter(l=>l.q<4);if(o.length&&line!=='off'&&Math.random()<.85){g.s=e;place(g,dt);take(g,pick(o));}else{g.dir=-g.dir;g.to=lane(g);}}
     else if(!line&&k!==k0&&k!==g.seen&&packed(g,(g.dir>0?1:-1))){g.seen=k;g.dir=-g.dir;g.to=lane(g);} // too many people ahead: turn back rather than push in
     else if(!line&&k!==k0&&k!==g.seen){g.seen=k;const o=(w.at.get(k)||[]).filter(l=>l.q<4);if(o.length&&Math.random()<.13){place(g,dt);take(g,pick(o));}else if(Math.random()<.006)g.stop=rnd(3,14);}
     place(g,dt);return false;}
@@ -187,13 +197,13 @@ const PEOPLE=(function(){
   function update(dt){if(!trimmed)trim();const ms=now();T+=dt;const jump=Math.abs(ms-lastMs)>4e5;lastMs=ms;scan-=dt;if(scan<=0||jump){scan=.5;plan(ms);}
     const want=[S.day,S.night,S.market,S.match].map(v=>v*cap),fan=matchAt(ms).live,col=fan?KIT[fan.f.away][0]:null;
     if(jump)for(let i=L.length-1;i>=0;i--)if(!L[i].L||!L[i].L.on)drop(i);
-    for(let c=0;c<4;c++){let n=jump?3000:Math.max(1,Math.ceil(want[c]*dt/6));while(cnt[c]<want[c]&&n-->0){const g=spawn(c,col);if(jump){g.g=1;g.age=rnd(0,g.life*.8);}}if(cnt[c]>want[c]*1.05+4){let n=Math.ceil(cnt[c]*dt/8);for(const g of L)if(g.ch===c&&g.age<g.life&&!g.L){g.life=g.age;if(--n<=0)break;}}}
+    for(let c=0;c<4;c++){let n=jump?3000:Math.max(1,Math.ceil(want[c]*dt/6));while(cnt[c]<want[c]&&n-->0){const g=spawn(c,col);if(jump){g.g=1;g.age=rnd(0,g.life*.8);}}if(cnt[c]>want[c]*1.05+4){let n=Math.ceil(cnt[c]*dt/8);for(const g of L)if(g.ch===c&&g.age<g.life&&!g.L&&!g.park){g.life=g.age;if(--n<=0)break;}}}
     cells.clear();for(const g of L){const k=key(g.x,g.y);const c=cells.get(k);c?c.push(g):cells.set(k,[g]);}
-    const n=Math.max(1,Math.ceil(dt/.2)),h=dt/n;for(let i=L.length-1;i>=0;i--){let end=false;for(let k=0;k<n&&!end;k++)end=walk(L[i],h);if(end)drop(i);}
+    const n=Math.max(1,Math.ceil(dt/.2)),h=dt/n;for(let i=L.length-1;i>=0;i--){let end=false;for(let k=0;k<n&&!end;k++)end=walk(L[i],h);if(end){if(L[i].gone){const g=L[i];cnt[g.ch]-=g.mem.length;heads-=g.mem.length;L[i]=L[L.length-1];L.pop();}else drop(i);}}
     for(const l of LK)if(l.held&&!l.n&&T-l.open>.5&&(T-l.open>60||!stillOn(l.held)))release(l);
     matchStep(dt,ms,jump);S.total=heads;
     for(const g of L){const Q=places(g);for(let i=0;i<g.mem.length;i++){const p=g.mem[i],q=Q[i];p.q=SPACE.want(p,q[0],q[1],q[2],p.k,0,g.clear?4:g.L&&g.L.l.road?.5:1.5);}}
     for(const p of M.pl)p.q=p.off?null:SPACE.want(p,p.x,p.y,p.a,p.k,0,99,null,9);}
-  return{W,byLane,gateAt,railRule,FIX,KIT,PH,S,L,M,LK,mid,get T(){return T;},O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
+  return{W,join,call,byLane,gateAt,railRule,FIX,KIT,PH,S,L,M,LK,mid,get T(){return T;},O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
 })();
 if(typeof module!=='undefined')module.exports=PEOPLE;

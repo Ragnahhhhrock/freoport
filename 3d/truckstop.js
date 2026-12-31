@@ -119,7 +119,7 @@ export function makeTruckStop({small,THREE,K,GY,root,put,at,light,text,scene}){
 const WAIT=[[0,.05],[4,.08],[6,.2],[8,.27],[11,.3],[14,.27],[17,.16],[20,.1],[24,.05]],SHOP=[[0,.05],[4.5,.12],[6.5,.7],[9,.75],[12,.95],[14,.7],[17,.45],[19,.2],[24,.05]];
 const curve=(C,h)=>{for(let i=1;i<C.length;i++)if(h<=C[i][0]){const[a,p]=C[i-1],[b,q]=C[i];return p+(q-p)*(h-a)/(b-a);}return C[0][1];};
 export const inTruckArea=(x,z)=>x>484&&x<706&&z>-905&&z<-680;
-import {bayScale} from './cars.js?v=3';
+import {bayScale} from './cars.js?v=4';
 export function makeTruckPark({THREE,K,GY,scene,vehicles,small}){
   const R=rng(7719),pick=a=>a[Math.floor(R()*a.length)],O=new THREE.Object3D(),col=new THREE.Color();
   const CAB=['#f2f3f1','#f2f3f1','#f2f3f1','#c9352c','#2b5b99','#e0a82e','#30383d','#3c7a55'],FR=['#2d3338','#8b2c22','#28497a','#b5bbbe','#a8542c'],items=[]; // items: {k mesh, x,y,a,c, set, r}
@@ -128,7 +128,7 @@ export function makeTruckPark({THREE,K,GY,scene,vehicles,small}){
   const boxes=[];
   const truck=(s,set,r,alone)=>{const trl=pick(['skel','skel','skel','flat','curtain','tipSemi']);items.push({k:trl,...s,c:trl==='curtain'?pick(['#2f5f8f','#8c2f2b','#3f4a52','#c9cdcf']):pick(FR),set,r});if(!alone)items.push({k:pick(['euro','euro','euroBar','cabover','bonnet']),...s,c:pick(CAB),set,r});
     if(trl==='skel'||trl==='flat'){if(R()<.62){if(R()<.7)boxes.push({s,t:-5.15,L:12.19,set,r});else boxes.push({s,t:R()<.5?-2.1:-8.3,L:6.06,set,r});}}};
-  slots.forEach((s,i)=>truck(s,'wait',(i+.5)/slots.length,R()<.4));
+  slots.forEach((s,i)=>{const n=items.length,b=boxes.length;truck(s,'wait',(i+.5)/slots.length,R()<.4);if(PARKING.truckBay(s.x,s.y)){items.length=n;boxes.length=b;}}); // those bays belong to parking.js
   // two trucks filling up, cars at the pumps, cars in the café bays
   truck({x:643.2,y:-727.6,a:-Math.PI/2},'shop',.16,false);truck({x:654.05,y:-718.6,a:Math.PI/2},'shop',.42,false);
   const cars=[[665.4,-724,1],[671.3,-724.6,1]],zs=[[-708.2,1],[-714.6,-1],[-729.4,1],[-735,-1]];for(const[z,f]of zs)for(let i=0;i<7;i++)cars.push([681+(i+.5)*2.7,z,f]);

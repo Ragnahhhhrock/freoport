@@ -70,7 +70,11 @@ function horn(notes,sec,bright){const n=Math.floor((sec+2.2)*SR),d=new Float32Ar
 function cannon(){const n=Math.floor(4.6*SR),x=new Float32Array(n),i0=Math.floor(.004*SR),b=noise(n),lo=filt(b,'lp',150,.8,false),mid=filt(b,'lp',620,.6,false),e=(i,t)=>Math.exp(-i/(t*SR));
   for(let i=i0;i<n;i++){const j=i-i0;x[i]=b[i]*1.1*e(j,.007)+mid[i]*3.2*e(j,.075)+lo[i]*5.5*e(j,.5)+1.7*Math.sin(TAU*(44*j/SR+1.9*(1-e(j,.05))))*e(j,.17);x[i]=Math.tanh(x[i]*1.3);}
   const d=filt(x,'lp',900,.7,false);for(const[t,g]of[[.34,.3],[.61,.2],[1.05,.15],[1.7,.08]]){const o=Math.floor(t*SR);for(let i=o;i<n;i++)x[i]+=d[i-o]*g;}for(let i=0;i<SR*.4;i++)x[n-1-i]*=i/(SR*.4);return level(x,.2);}
-const SHOT={cannon,clunk,clank,bang,rods,gull,
+// a car door shutting: a dull thud and the catch
+function door(){const n=Math.floor(.4*SR),b=noise(n),lo=filt(b,'lp',170,.9,false),x=new Float32Array(n),c=Math.floor(.012*SR);for(let i=0;i<n;i++)x[i]=lo[i]*5*Math.exp(-i/(.05*SR))+.8*Math.sin(TAU*82*i/SR)*Math.exp(-i/(.045*SR))+(i>c?b[i]*.25*Math.exp(-(i-c)/(.006*SR)):0);return level(x,.14);}
+// an engine starting: the starter motor turns over, then it catches and settles
+function start(){const n=Math.floor(1.7*SR),b=noise(n),lo=filt(b,'lp',420,.8,false),x=new Float32Array(n),k=.62*SR;let p=0;for(let i=0;i<n;i++){const t=i/SR;if(i<k)x[i]=(Math.sin(TAU*230*t)*.35+Math.sin(TAU*462*t)*.2+lo[i]*1.2)*(.45+.55*Math.max(0,Math.sin(TAU*9.5*t)))*Math.min(1,i/(.03*SR));else{const u=(i-k)/SR,hz=24+52*Math.exp(-u*3.4);p+=TAU*hz/SR;x[i]=(Math.sin(p)+.6*Math.sin(2*p)+.35*Math.sin(3*p)+lo[i]*.9)*Math.min(1,u/.05)*Math.exp(-u*1.7);}}for(let i=0;i<SR*.25;i++)x[n-1-i]*=i/(SR*.25);return level(x,.15);}
+const SHOT={door,start,cannon,clunk,clank,bang,rods,gull,
   // a short toot from a straddle carrier or truck
   toot:()=>horn([392,494],.28,1900),
   // the bigger the ship, the deeper the whistle

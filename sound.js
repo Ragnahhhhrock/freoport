@@ -13,14 +13,14 @@ const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 const KIND={shipIdle:[.55,60,520],shipRun:[.95,70,750],tug:[.7,40,420],ferry:[.7,45,480],launch:[.5,25,260],diesel:[.62,24,280],bus:[.6,24,280],straddle:[.5,26,280],petrol:[.2,12,110],tyre:[.42,16,200],loco:[.85,45,520],emu:[.5,32,380],wheels:[.8,36,430],crane:[.32,40,330],beep:[.05,22,200],bell:[.3,30,300],yard:[.75,190,1500],siren:[.07,45,520],prop:[.6,110,1700],heli:[.85,120,1900],drone:[.3,14,260]};
 const CAP={yard:3,siren:1,tyre:4,petrol:2,diesel:4,bus:3,straddle:3,crane:3,shipIdle:3,beep:1,tug:3,ferry:2};
-const HIT={bang:[1.7,75,1100],rods:[.45,40,420],cannon:[2.4,190,2600],gull:[.3,60,500],toot:[.6,45,560],clunk:[1.6,60,800],clank:[.55,42,420],hornBig:[1.5,170,2200],hornMid:[1.4,150,1900],hornFerry:[1.1,110,1300],hornTrain:[1.1,90,1000],hornFreight:[1.2,100,1200]};
+const HIT={bang:[1.7,75,1100],rods:[.45,40,420],cannon:[2.4,190,2600],gull:[.3,60,500],door:[.6,12,130],start:[.6,14,150],toot:[.6,45,560],clunk:[1.6,60,800],clank:[.55,42,420],hornBig:[1.5,170,2200],hornMid:[1.4,150,1900],hornFerry:[1.1,110,1300],hornTrain:[1.1,90,1000],hornFreight:[1.2,100,1200]};
 
 /* ---------- playing them ---------- */
 let ac=null,out=null,on=false,timer=0,last=0;const bufs={},voices=new Map(),seen=new Map(),ids=new WeakMap(),lastHit={};let idn=0,shots=null;
 const toBuf=x=>{const b=ac.createBuffer(1,x.length,SR);b.getChannelData(0).set(x);return b;};
 const MANY={clunk:7,clank:5,bang:4,rods:4,gull:4,toot:2};
 const pick=k=>bufs[k]&&bufs[k][Math.floor(R()*bufs[k].length)]; // undefined until the worker has made it
-function makeAll(){let w;try{w=new Worker('/sound-synth.js?v=4');}catch(e){return;}const Q=['yard','clunk','clank','shipIdle','diesel','straddle','crane','tyre','bus','bang'];for(const k of[...Object.keys(KIND),...Object.keys(HIT)])if(!Q.includes(k))Q.push(k);for(const k in MANY)for(let i=1;i<MANY[k];i++)Q.push(k);
+function makeAll(){let w;try{w=new Worker('/sound-synth.js?v=5');}catch(e){return;}const Q=['yard','clunk','clank','shipIdle','diesel','straddle','crane','tyre','bus','bang'];for(const k of[...Object.keys(KIND),...Object.keys(HIT)])if(!Q.includes(k))Q.push(k);for(const k in MANY)for(let i=1;i<MANY[k];i++)Q.push(k);
   let left=Q.length;w.onmessage=e=>{(bufs[e.data[0]]=bufs[e.data[0]]||[]).push(toBuf(e.data[1]));if(!--left){w.terminate();FP.ready=true;}};Q.forEach(k=>w.postMessage([k]));}
 const ear={x:0,y:0,h:0},rush={};
 function placeEar(){const zoom=cam.z*VW.S*Math.tan(16*Math.PI/180)*2,dist=Math.min(innerHeight,innerWidth*.625)/zoom,k=dist*(three?.5:.25),cp=Math.cos(cam.pitch);ear.x=cam.x+VW.s*cp*k;ear.y=cam.y+VW.c*cp*k;ear.h=(three&&cam.hk?6+(cam.h-6)*cam.hk:6)+VW.sp*k;}
@@ -64,6 +64,8 @@ function tick(){
     if(ty==='bus')put(id,'bus',x,y,2,.6+.4*r,.82+.8*r);else if(ty==='truck'||ty==='semi')put(id,'diesel',x,y,2,(ty==='semi'?.6:.45)+.4*r,(ty==='semi'?.85:1.05)+.75*r);else put(id,'petrol',x,y,1,ty==='van'?1:ty==='moto'?1.15:.8,ty==='moto'?1.05+1.9*r:.7+1.3*r);
     put(id,'tyre',x,y,1,r*(ty==='car'?.8:ty==='moto'?.4:1),.75+.4*r);};
   const nearby=(x,y)=>Math.abs(x-ear.x)<300&&Math.abs(y-ear.y)<300;
+  // parked cars (parking.js): doors shutting, the engine starting, and running while the lights are on
+  PARKING.S.forEach((s,i)=>{const v=s.v;if(!v||s.st==='coming'||s.st==='go'||!nearby(s.x,s.y))return;const id='P'+i,o=seen.get(id)||{};if(o.dr)for(let k=0;k<4;k++)if(o.dr[k]>.02&&s.dr[k]<=.02)hit('door',s.x,s.y,1,(v.t==='truck'?.75:.95)+R()*.1);if(o.st==='in'&&s.st==='start')hit('start',s.x,s.y,1,(v.t==='truck'?.65:.95)+R()*.12);if(o.st&&s.st==='rev'||s.st==='start'&&s.t>1.4)put(id,v.t==='truck'?'diesel':'petrol',v.px,v.py,1,.8,.75);seen.set(id,{x:s.x,y:s.y,t:stamp,st:s.st,dr:[...s.dr]});});
   RTV.forEach(v=>{if(v.px!==undefined&&nearby(v.px,v.py))road('r'+idOf(v),v.px,v.py,v.t);});BUSV.forEach(v=>{if(nearby(v.px,v.py))road('r'+idOf(v),v.px,v.py,'bus');});
   utes.forEach(v=>{if(v.x!==undefined)road('r'+idOf(v),v.x,v.y,'van');});cars.forEach(v=>road('r'+idOf(v),v.x,v.y,'car'));
 
