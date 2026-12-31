@@ -6,7 +6,7 @@ import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=5';
 import {makeKit} from './kit.js?v=13';
 import {makeSlim} from './slim.js?v=1';
-import {makeStructures,setLandmarks} from './structures.js?v=59';
+import {makeStructures,setLandmarks} from './structures.js?v=60';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=11';
@@ -20,11 +20,11 @@ import {makeTwoWheel} from './twowheel.js?v=9';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=3';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=4';
-import {makeDirector} from './director.js?v=77';
+import {makeDirector} from './director.js?v=79';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
-import {makePeople} from './people.js?v=18';
-import {makeDining} from './dining.js?v=10';
+import {makePeople} from './people.js?v=19';
+import {makeDining} from './dining.js?v=11';
 import {makeFerryFolk} from './ferryfolk.js?v=3';
 import {makeDeckFolk} from './deckfolk.js?v=4';
 import {makeTowlines} from './towlines.js?v=4';
@@ -344,7 +344,7 @@ async function boot(){
   const hunt=makeHunt({THREE,K,GY,scene,camera,director,TAN}); // the game: no labels while it is on, as they would give the answers away
 
   let frameNo=0,slow=0,tacc=0;
-  window.R3D={detail:lod,trees:veg,hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,roll:(o,k=0)=>(gone.get(o)||{})[k],rollPools:()=>[...tk,...Object.values(two.rolling),pB1,pB2,pBF,pBR,pStr,pUte,pStk,pLoc,pWag,...Object.values(pRail).map(p=>p[0])],ocean,camera,scene,renderer:R,folk,tow,deck:dkf,mole:mof,tunnel:tnf,
+  window.R3D={detail:lod,ovalSpots:K.ovalSpots,trees:veg,hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,roll:(o,k=0)=>(gone.get(o)||{})[k],rollPools:()=>[...tk,...Object.values(two.rolling),pB1,pB2,pBF,pBR,pStr,pUte,pStk,pLoc,pWag,...Object.values(pRail).map(p=>p[0])],ocean,camera,scene,renderer:R,folk,tow,deck:dkf,mole:mof,tunnel:tnf,
     frame(t,dt){frameNo++;if(K.drawn.length)slim.textures();if(frameNo===5)slim.release(); /* after heights() has read the shapes */director.tick(dt);updView();for(const q of parkedCars){const n=Math.hypot(camera.position.x-q.x,camera.position.y-GY,camera.position.z-q.z)<(small?230:380);q.full.forEach(m=>m.visible=n);q.plain.visible=!n;}sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);hunt.tick(t,dt);shadows();
       R.info.render.frame++; // three.js uploads instance positions once per frame number, and a shadow pass uses up the next one: without this, people and vehicles are drawn one step behind after every shadow update
       R.render(scene,camera);overlay(t);

@@ -1,7 +1,7 @@
 ---
 title: Every car, truck, bus and motorbike now indicates before it turns
 date: 2026-12-31
-time: 13:08
+time: 13:42
 type: feature
 category: Roads & Traffic
 summary: Amber lights now flash before every turn, lane change and roundabout exit. Drivers also stop going the wrong way round the smaller roundabouts.

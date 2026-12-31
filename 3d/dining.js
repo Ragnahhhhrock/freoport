@@ -4,7 +4,7 @@
    Everyone is worked out from the clock: each table has a run of visits, and hashes decide who comes, from where, and how long they stay. The same moment always shows the same people.
    Walking routes are generated into dining-data.js by tools/people/dining-ways.js. Run that after moving any table, door or building here.
    Venue facts are in the project's landmark notes. Table counts, layouts and how busy it is are estimates. Coordinates are model metres. */
-import WAYS from './dining-data.js?v=2';
+import WAYS from './dining-data.js?v=3';
 import {SOLID,DECKS} from './fishharbour.js?v=1';
 const U=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]);return[(q[0]-p[0])/l,(q[1]-p[1])/l];};
 // a frame on the ground: origin, direction of s; o is measured to the right of it in plan

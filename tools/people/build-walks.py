@@ -28,7 +28,7 @@ EXTRA=[('mall',[(16,791),(50,811),(86,831)],7),('mall',[(88,833),(104,824),(136,
  ('square',[(213,830),(217,870),(225,905)],5),('square',[(155,842),(162,858),(168,874)],4),('fomo',[(116,940),(150,936),(232,925)],6),('fomo',[(155,939),(160,972),(167,1003)],5),
  ('market',[(1,1076),(60,1068),(125,1058)],5),('park',[(-440,815),(-380,900),(-318,1050)],2),('park',[(-300,900),(-380,930),(-440,890)],2),
  ('fishing',[(-539.6,1035.4),(-543.9,1026),(-552.6,1007)],1.2), # Cicerello's boardwalk
- ('oval',[(66,1172),(78,1186),(96,1199)],4),('oval',[(262,1172),(250,1190),(240,1215),(243,1250),(234,1290),(212,1322),(186,1346)],4),('oval',[(92,1206),(84,1240),(77,1275)],2)]
+ ('oval',[(66,1172),(78,1186),(96,1199)],4),('oval',[(92,1206),(84,1240),(77,1275)],2)]
 def resample(p,st):
     o=[];acc=0
     for a,b in zip(p,p[1:]):
@@ -216,7 +216,8 @@ for n,x,y,cap in PUBS:
 pitch=next(p for p in geo['pitch'] if p[:2]==[196,1175]);pp=np.array(pitch,float).reshape(-1,2)
 cx,cy=(pp[:,0].min()+pp[:,0].max())/2,(pp[:,1].min()+pp[:,1].max())/2
 best=max((max(((p[0]-cx)*math.cos(t)+(p[1]-cy)*math.sin(t)) for p in pp)-min(((p[0]-cx)*math.cos(t)+(p[1]-cy)*math.sin(t)) for p in pp),t) for t in [i*math.pi/180 for i in range(180)]);ang=best[1]
-oval=dict(x=round(cx,1),y=round(cy,1),a=round(ang,3),L=82,W=61,f=4)
+# goal to goal and wing to wing as painted on the ground, off the aerial picture. The 3D page seats its spectators from 3d/oval.js; these places round the fence are for the map view
+cx,cy,ang=156,1259,2.071;oval=dict(x=cx,y=cy,a=ang,L=84,W=63,f=4)
 crowd=[];ca,sa=math.cos(ang),math.sin(ang)
 for ring in range(15):
     A,B=oval['L']+oval['f']+1+ring*1.15,oval['W']+oval['f']+1+ring*1.15;n=int(2*math.pi*math.sqrt((A*A+B*B)/2)/.85)
