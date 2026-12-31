@@ -65,7 +65,7 @@ export function makePeople({THREE,K,GY,scene,small}){
    const q=new K.Kit();q.box(0,.42,0,.4,.04,.4,'#ffffff').box(-.19,.42,0,.03,.42,.38,'#ffffff');for(const x of[-.17,.17])for(const z of[-.17,.17])q.box(x,0,z,.03,.42,.03,'#9aa0a3');scene.add(inst(q.geo(),vc,ch));
    const u=new K.Kit();u.add(new THREE.CylinderGeometry(.06,1.3,.42,8,1).translate(0,2.5,0),'#ffffff').cyl(0,0,0,.025,2.6,'#c9ccc8',.025,5);if(um.length)scene.add(inst(u.geo(),vc,um));}
 
-  /* ---------- Fremantle Oval: boundary, 50 m arcs, centre square and circles, goal squares, posts and a low white fence ---------- */
+  /* ---------- Fremantle Oval: boundary, 50 m arcs, centre square and circles, goal squares and posts (the fence and stands are in oval.js) ---------- */
   const F=V.field,L=O.L,W=O.W;
   {const g=new K.Kit(),yy=GY+.13,strip=(p,w)=>{const a=[],b=[];p.forEach((q,i)=>{const r=p[Math.max(0,i-1)],t=p[Math.min(p.length-1,i+1)],d=Math.hypot(t[0]-r[0],t[1]-r[1])||1,nx=-(t[1]-r[1])/d*w/2,ny=(t[0]-r[0])/d*w/2;a.push([q[0]+nx,yy,q[1]+ny]);b.push([q[0]-nx,yy,q[1]-ny]);});g.skin(a,b,'#f4f5ee');};
    const arc=(cx,cy,R,a,b,n=40,e=R)=>Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return F(cx+Math.cos(t)*R,cy+Math.sin(t)*e);});
@@ -73,17 +73,16 @@ export function makePeople({THREE,K,GY,scene,small}){
    for(const e of[-1,1]){let m=1.5;while(m>.2&&Math.hypot((L-50*Math.cos(m))/L,50*Math.sin(m)/W)>1)m-=.02;const p=[];for(let i=0;i<=40;i++){const t=-m+2*m*i/40;p.push(F(e*(L-50*Math.cos(t)),50*Math.sin(t)));}strip(p,.25);strip([[e*L,-3.2],[e*(L-9),-3.2]].map(q=>F(...q)),.2);strip([[e*(L-9),-3.2],[e*(L-9),3.2]].map(q=>F(...q)),.2);strip([[e*(L-9),3.2],[e*L,3.2]].map(q=>F(...q)),.2);strip([[e*L,-9.6],[e*L,9.6]].map(q=>F(...q)),.2);}
    const lm=g.mesh(M('#fff',{vertexColors:true,polygonOffset:true,polygonOffsetFactor:-12,polygonOffsetUnits:-36}));lm.castShadow=false;lm.renderOrder=10;scene.add(lm);
    const k=new K.Kit();for(const e of[-1,1])for(const[v,hh]of[[-3.2,12],[3.2,12],[-9.6,8],[9.6,8]]){const p=F(e*L,v);k.cyl(p[0],GY,p[1],.09,hh,'#f6f7f4',.07,8).cyl(p[0],GY,p[1],.24,2.2,'#c8202c',.24,10);}
-   const N=150,q=[];for(let i=0;i<N;i++){const t=i/N*Math.PI*2;q.push(F(Math.cos(t)*(L+O.f),Math.sin(t)*(W+O.f)));}
-   q.forEach((p,i)=>{const r=q[(i+1)%N];k.cyl(p[0],GY,p[1],.05,1.05,'#eef0ec',.05,5).beam([p[0],GY+1,p[1]],[r[0],GY+1,r[1]],.07,'#f4f5f1').beam([p[0],GY+.55,p[1]],[r[0],GY+.55,r[1]],.05,'#f4f5f1');});scene.add(k.mesh());}
+   scene.add(k.mesh());}
   const ball=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8).scale(1.5,1,1),M('#b5321f',{roughness:.6}));ball.castShadow=true;ball.visible=false;scene.add(ball);
 
   /* ---------- people who stay put: at the tables, outside the pubs, round the oval ---------- */
-  const st=crowd(STILL),CR=WALKS.c.length/2,SP=WALKS.s.length/3,ov=F(0,0);let skey='',was=0;
+  const st=crowd(STILL),CR=(K.ovalSpots||WALKS.c).length/(K.ovalSpots?1:2),SP=WALKS.s.length/3,ov=F(0,0);let skey='',was=0;
   function still(){const S=V.S,ns=S.seat,nb=Math.round(SP*S.stand),nc=Math.min(CR,Math.round(S.crowd*(small?.5:1))),key=[Math.round(ns*40),nb,Math.round(nc/20),V.M.key].join();if(key===skey)return;skey=key;let n=0;const S_=[],wantS=(p,...q)=>S_.push([p,q]);const fan=V.M.on?V.matchAt(V.now()).live:null,ac=fan&&V.KIT[fan.f.away][0];
     let s=6160;const R=Math.random;Math.random=()=>{s=(s*16807)%2147483647;return s/2147483647;}; // the same person in the same seat every time
     try{for(const q of seats){const p=V.look(false);if(q[3]<ns)wantS(p,q[0],Y,q[1],q[2],p.k,0,0,1);}
       for(let i=0;i<SP;i++){const p=V.look(true);if(i*7%SP<nb)wantS(p,WALKS.s[i*3]/10,Y,WALKS.s[i*3+1]/10,WALKS.s[i*3+2]/10,p.k,0,.06);}
-      for(let i=0;i<nc;i++){const x=WALKS.c[i*2]/10,z=WALKS.c[i*2+1]/10,p=V.look(false);if(Math.random()<.42)p.sh=Math.random()<.7?(Math.random()<.6?'#d6202a':'#ffffff'):ac;wantS(p,x,GY+.08,z,Math.atan2(ov[1]-z,ov[0]-x)+(Math.random()-.5)*.5,p.k,0,.05,0);}}
+      for(let i=0;i<nc;i++){const o=K.ovalSpots&&K.ovalSpots[i],x=o?o[0]:WALKS.c[i*2]/10,z=o?o[1]:WALKS.c[i*2+1]/10,p=V.look(false);if(Math.random()<.42)p.sh=Math.random()<.7?(Math.random()<.6?'#d6202a':'#ffffff'):ac;wantS(p,x,o?GY+o[2]-lift(x,z):GY+.08,z,Math.atan2(ov[1]-z,ov[0]-x)+(Math.random()-.5)*(o&&o[3]?.25:.5),p.k,0,o&&o[3]?0:.05,o?o[3]:0);}}
     finally{Math.random=R;}
     const ok=SPACE.fix('still',S_.map(([p,q])=>[q[0],q[2],q[4]]));S_.forEach(([p,q],i)=>{if(ok[i]&&n<STILL){st.look(n,p);st.pose(n++,...q);}});if(ok.wait)skey='';
     st.m.count=n;st.dirty(true);}

@@ -1,5 +1,6 @@
-/* The freight line past Fishing Boat Harbour, from the Round House to the south end of the model: raised ballast, sleepers, dual-gauge rails, the fences beside it, and its ten pedestrian crossings with people using them.
-   Track, crossings and fences are at their OpenStreetMap positions (geo.js rail entry 3, way 177967478). Crossings marked there as having a chicane get a zigzag maze; the one marked with a gate gets gates.
+/* The freight line past Fishing Boat Harbour, from the Round House to the south end of the model: raised ballast, sleepers, dual-gauge rails, and its ten pedestrian crossings with people using them.
+   The fences beside it are in 3d/railfence-data.js, drawn by 3d/fences.js; their ends meet the mazes and gates here.
+   Track and crossings are at their OpenStreetMap positions (geo.js rail entry 3, way 177967478). Crossings marked there as having a chicane get a zigzag maze; the one marked with a gate gets gates.
    Estimated: maze and sign details, path surfaces, which rail the two gauges share, how many people cross. Two crossings are moved 2 m and 6 m along the track to stay clear of the model's wider Mews Road.
    Nothing here may stand on a road or in a building: every post is checked against the ground plan. */
 const LINE=3,X0=-338.7;
@@ -15,10 +16,6 @@ export const FOOT=[
   ['Mews Road crossing, south side',-366.1,1298.3,'maze',6,[[-374,1304.8]],[[-358.6,1303.8]]],
   ['Success Harbour',-441.7,1527.9,'maze',0,[[-449.5,1532]],[[-434.5,1524.2]]],
   ['Marine Terrace south',-537,1700.1,'maze',0,[[-544.5,1695.1]],[[-529.5,1706.5]]]];
-// fences, OpenStreetMap
-const FENCE=['-455,952.9 -475.1,896.2 -492.5,848.8 -497.9,833.7','-371.1,1249.2 -371.4,1233 -372.6,1222.2 -374.4,1204.1 -376.8,1190.2 -379.4,1176.5 -384.8,1153.4 -391.2,1131.7 -396.9,1114.9 -403.4,1097.2 -412.9,1079.8 -421.1,1056.2 -440.7,1007.1 -452.3,972 -455.5,962.5',
-  '-453,1533.7 -457.3,1544.7 -463.8,1559.8 -475.5,1581 -490.6,1609.1 -502.6,1631.4 -528.7,1678.2 -539.7,1695.1','-531.5,1702.7 -522.8,1686.1 -513.5,1671.3 -494.8,1636.9 -469.3,1590.5 -449.9,1555.3 -437,1531.9',
-  '-544.5,1703.5 -563.5,1730.8 -578.6,1749.9 -609.1,1786.9 -634.3,1817.2 -650.8,1836.1 -680.6,1867 -737.2,1917','-729,1923 -699.4,1897.7 -672.4,1873.2 -660,1861 -628.5,1826.5 -601.4,1793.4 -573.1,1758.7 -550.6,1730 -532.6,1704.9'].map(s=>s.split(' ').map(q=>q.split(',').map(Number)));
 
 export function makeHarbourRail({THREE,K,GY,scene,small,of,crowd,lampAt}){
   const {Kit,M,sign,inst}=K,TOP=GY+.3; // top of the rail, the same height as the rest of the railway
@@ -55,11 +52,7 @@ export function makeHarbourRail({THREE,K,GY,scene,small,of,crowd,lampAt}){
   {const k=new Kit();for(const r of runs(()=>true)){const R=thin(r,3);for(const u of[-.9,-.57,.57]){strip(k,R,u+.05,TOP,u-.05,TOP,'#a39487');strip(k,R,u+.05,TOP-.1,u+.05,TOP,'#7a4e37');strip(k,R,u-.05,TOP,u-.05,TOP-.1,'#7a4e37');}}
     const m=k.mesh(off(13,{roughness:.45,metalness:.35}));lay(m,10);}
 
-  /* ---------- fences: posts, two rails and a mesh of thin uprights ---------- */
-  const F=new Kit(),steel='#9aa3a5',clear=(x,y)=>{if(!free(x,y)||Math.hypot(C[near(x,y)].x-x,C[near(x,y)].y-y)<2.6)return false;for(const c of X){const dx=x-c.q.x,dy=y-c.q.y;if(Math.abs(dx*c.q.nx+dy*c.q.ny)<9&&Math.abs(dx*c.q.tx+dy*c.q.ty)<1.95)return false;}return true;};
-  for(const L of FENCE)for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(l/2.6)),w=j=>[a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n];
-    for(let j=0;j<n;j++){const p=w(j),q=w(j+1),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(![p,m,q].every(e=>clear(...e)))continue;for(const e of[p,q])F.box(e[0],GY,e[1],.07,1.5,.07,steel);
-      for(const h of[1.47,.8,.14])F.beam([p[0],GY+h,p[1]],[q[0],GY+h,q[1]],.045,steel);if(!small)for(let t=1;t<8;t++){const x=p[0]+(q[0]-p[0])*t/8,z=p[1]+(q[1]-p[1])*t/8;F.beam([x,GY+.14,z],[x,GY+1.47,z],.018,steel);}}}
+  const F=new Kit(),steel='#9aa3a5';
 
   /* ---------- crossings ---------- */
   const U0=2.55,U1=6.15,BA=3.65,BB=5.15; // the maze runs from U0 to U1 from the track, with a barrier part-way across at BA and BB
@@ -88,7 +81,7 @@ export function makeHarbourRail({THREE,K,GY,scene,small,of,crowd,lampAt}){
         const put=(m,h)=>{m.position.set(b[0]+s*q.nx*.07,GY+h,b[2]+s*q.ny*.07);m.rotation.y=face;scene.add(m);};put(sign('LOOK FOR TRAINS',1.15,.3,'#15181a',{bg:'#f4c62a'}),1.95);F.add(new THREE.BoxGeometry(1.15,.3,.02).rotateY(face).translate(b[0]+s*q.nx*.05,GY+1.95,b[2]+s*q.ny*.05),'#8f989a');
         const cb=new Kit();for(const e of[-1,1])cb.add(new THREE.BoxGeometry(1.05,.15,.03).rotateZ(e*.62),'#f3f3ee').add(new THREE.BoxGeometry(1.09,.19,.02).rotateZ(e*.62).translate(0,0,-.012),'#c5272d').add(new THREE.BoxGeometry(1.09,.19,.01).rotateZ(e*.62).translate(0,0,-.03),'#8f989a');const cm=cb.mesh();put(cm,2.5);}
     }
-    const lp=c.p(U0+1.8,-HW-.55,0);if(free(lp[0],lp[2])){F.cyl(lp[0],GY,lp[2],.06,4.4,'#6b7478',.045,8);const h=c.p(U0+1.1,-HW-.2,0);F.beam([lp[0],GY+4.35,lp[2]],[h[0],GY+4.42,h[2]],.1,'#6b7478');lampAt(h[0],GY+4.3,h[2],8);}
+    const lp=c.p(U0+.9,-HW-.55,0);if(free(lp[0],lp[2])){F.cyl(lp[0],GY,lp[2],.06,4.4,'#6b7478',.045,8);const h=c.p(U0+.5,-HW-.1,0);F.beam([lp[0],GY+4.35,lp[2]],[h[0],GY+4.42,h[2]],.1,'#6b7478');lampAt(h[0],GY+4.3,h[2],8);}
   }
   lay(pathK.mesh(off(9)),7);lay(pad.mesh(off(14)),11);scene.add(F.mesh(M('#fff',{vertexColors:true,roughness:.6,metalness:.2})));
 

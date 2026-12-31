@@ -192,8 +192,10 @@ const PEOPLE=(function(){
     const big=m&&m.f.comp==='WAFL';S.match=0;S.crowd=0;if(m){const u=m.u,e=m.end,F=big?1:.45;S.match=F*dry*(u<0?curve([[-75,20],[-25,290],[-5,240],[0,150]],u):u<e?curve([[0,150],[12,25],[e-4,25],[e,90]],u):curve([[e,320],[e+18,220],[e+35,10]],u));S.crowd=F*(1-.35*wet)*(u<0?curve([[-75,20],[-30,380],[-5,1080],[0,1200]],u):u<e?curve([[0,1200],[12,1320],[e,1320]],u):curve([[e,1300],[e+6,700],[e+20,90],[e+35,0]],u));}
     S.seat=Math.min(.94,(D/900*.95+N/470*.7)*(1-.75*wet));S.stand=Math.min(1,N/430)*(1-.5*wet);}
   // a few footpath edges were traced right beside a cycling lane, or on a bend where cars and buses cut the corner: bring those in, so nobody walking there is brushed by a rider. Done once, when the lanes are known
-  let trimmed=false;function trim(){trimmed=true;tracks();const by=(x,y)=>byLane(x,y,.85)||passing(x,y);
-    for(const w of W)for(const q of w.p)for(const[i,k]of[[0,2],[2,0]]){const x=q[i],y=q[i+1],dx=q[k]-x,dy=q[k+1]-y;let f=0;while(f<.7&&by(x+dx*f,y+dy*f))f+=.05;if(f){q[i]=x+dx*f;q[i+1]=y+dy*f;}}}
+  // the same goes for footpaths that spread to within 5 m of the freight line: that is where its fence stands (3d/railfence-data.js)
+  let trimmed=false;function trim(){trimmed=true;tracks();const line=[];if(typeof FREIGHT!=='undefined')for(let u=0;u<FREIGHT.len;u+=1.5){const q=FREIGHT.pose(u);if(q.x>200)break;line.push(q);}
+    const byLine=(x,y)=>line.some(q=>Math.abs(q.x-x)<5&&Math.abs(q.y-y)<5&&Math.hypot(q.x-x,q.y-y)<5)&&!FREIGHT.nearXing(x,y,9),over=w=>w.p.some(e=>line.some(q=>Math.abs(q.x-(e[0]+e[2])/2)<1.6&&Math.abs(q.y-(e[1]+e[3])/2)<1.6));
+    for(const w of W){const x=over(w),by=(a,b)=>byLane(a,b,.85)||passing(a,b)||!x&&byLine(a,b);for(const q of w.p)for(const[i,k]of[[0,2],[2,0]]){const x=q[i],y=q[i+1],dx=q[k]-x,dy=q[k+1]-y;let f=0;while(f<.7&&by(x+dx*f,y+dy*f))f+=.05;if(f){q[i]=x+dx*f;q[i+1]=y+dy*f;}}}}
   function update(dt){if(!trimmed)trim();const ms=now();T+=dt;const jump=Math.abs(ms-lastMs)>4e5;lastMs=ms;scan-=dt;if(scan<=0||jump){scan=.5;plan(ms);}
     const want=[S.day,S.night,S.market,S.match].map(v=>v*cap),fan=matchAt(ms).live,col=fan?KIT[fan.f.away][0]:null;
     if(jump)for(let i=L.length-1;i>=0;i--)if(!L[i].L||!L[i].L.on)drop(i);
