@@ -1,7 +1,7 @@
 ---
 title: Every car, truck, bus and motorbike now indicates before it turns
 date: 2026-12-31
-time: 11:45
+time: 13:08
 type: feature
 category: Roads & Traffic
 summary: Amber lights now flash before every turn, lane change and roundabout exit. Drivers also stop going the wrong way round the smaller roundabouts.
@@ -34,3 +34,5 @@ They are left out on purpose. Bike riders are meant to use hand signals, but few
 ## Also fixed: the wrong way round
 
 Checking the indicators turned up a worse habit. At 12 small roundabouts, some drivers were turning right by going round anticlockwise. Everybody now goes round clockwise, and where an island splits the road at a roundabout, drivers keep to the correct side of it.
+
+Two smaller fixes came with it: the kerbs were redrawn to suit the new bus lines at two of those roundabouts, and a car caught by queued traffic on the Victoria Quay level crossing no longer gets brushed by a train.

@@ -11,12 +11,12 @@ import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=11';
 import {makeVessels,trolleyZ} from './vessels.js?v=28';
-import {makeHarbourRail} from './harbourrail.js?v=2';
+import {makeHarbourRail} from './harbourrail.js?v=3';
 import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makePleasure} from './pleasure.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=6';
-import {makeTwoWheel} from './twowheel.js?v=8';
+import {makeTwoWheel} from './twowheel.js?v=9';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=3';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=4';
@@ -34,7 +34,7 @@ import {makeTunnelFolk} from './whalers.js?v=1';
 import {makeSkaters} from './skaters.js?v=1';
 import {makeBeachCars,inBeachLots} from './beachcars.js?v=4';
 import {makeTruckPark,inTruckArea} from './truckstop.js?v=5';
-import {makeFences} from './fences.js?v=3';
+import {makeFences} from './fences.js?v=4';
 import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
 import {makeCannon} from './cannon.js?v=3';
@@ -49,8 +49,8 @@ async function boot(){
   if(!has3D()){location.replace('/map/');return new Promise(()=>{});}
   /* level of detail, picked on the loading screen (tools/3d/loader.js). high: everything. medium: the lighter counts phones get, and half the wild trees. low: no trees, shadows or moving sea, and a third of the parked cars.
      Files only some levels need are imported here, so the others never download them. */
-  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=7'),import('./ocean.js?v=4')];
-  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=27','data/landmarks.bin?v=8','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=8'),import('./ocean.js?v=4')];
+  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=28','data/landmarks.bin?v=8','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   const [{makeTrees}={},{makeOcean}={}]=await Promise.all(extra);
   await say(70,'Building the port');
