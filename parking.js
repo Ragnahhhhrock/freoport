@@ -92,7 +92,7 @@ const PARKING=(function(){
   // should this group on the footpath wait? True if the ground a step ahead is booked by a car on its way in or out, and they are not on it already
   function stop(g){if(!act.length)return false;for(const v of act){if(Math.abs(v.x-g.x)>14||Math.abs(v.y-g.y)>14)continue;const let_=v.v<.05&&v.why==='P'&&v.wait>1,on=(x,y,m)=>{for(const L of let_?[v.bd]:[v.cl,v.zn])for(const o of L){const a=x-o.x,b=y-o.y;if(Math.abs(a*o.c+b*o.s)<o.hl+m&&Math.abs(-a*o.s+b*o.c)<o.hw+m)return true;}return false;};
       const c=Math.cos(g.a),n=Math.sin(g.a),r=.3+.33*(g.L?g.mem.length-1:g.mem.length>1);if((on(g.x+c*.9,g.y+n*.9,r)||on(g.x+c*1.5,g.y+n*1.5,r))&&!on(g.x,g.y,.15)){
-        if(let_){if(!(T-g.seenCar<1))g.metCar=T;g.seenCar=T;if(T-g.metCar>3&&!g.L){g.metCar=T;g.dir=-g.dir;if(g.park){g.park=null;g.life=g.age+90;}}} // it has stopped to let them by, but stands right in their way: they turn back
+        if(let_){if(!(T-g.seenCar<1))g.metCar=T;g.seenCar=T;if(T-g.metCar>3&&!(g.L&&g.L.on&&g.L.l.road)){g.metCar=T;g.dir=-g.dir;if(g.park){g.park=null;g.life=g.age+90;}}} // it has stopped to let them by, but stands right in their way: they turn back
         return true;}}return false;}
 
   /* ---------- once a tick: vehicles and timers ---------- */

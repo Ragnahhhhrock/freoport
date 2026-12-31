@@ -119,7 +119,7 @@ const PEOPLE=(function(){
     g.age+=dt;g.g+=((g.age>g.life&&!g.L?-1:1))*dt/.7;if(g.g>1)g.g=1;if(g.g<=0&&g.age>.1)return true;
     let v=g.v,line=W[g.w].rail||g.L&&g.L.l.gate?railRule(g):'';
     if(line==='off'){const q=gateAt(g.x,g.y);if(q.on)return true;g.stop=0;v=1.55;if(g.L&&!g.L.on){if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));line=railRule(g);}} // q.on: the clock was moved and the train is suddenly here
-    g.clear=line==='off';if(line==='wait'||!g.clear&&PARKING.stop(g)){g.mv=0;return false;} // a train, or a car turning into a car park
+    g.clear=line==='off';const d0=g.dir;if(line==='wait'||!g.clear&&PARKING.stop(g)){g.mv=0;if(g.dir!==d0){if(g.L){if(g.L.on)g.L.l.n--;else if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.o=.5;}g.to=lane(g);place(g,0);}return false;} // a train, or a car turning into a car park
     if(g.park)g.stop=0;if(line&&g.stop>0)g.stop=0;
     // somebody in the group has been held up by other people: the rest wait, and if it goes on they turn back or give up on crossing
     let lag=0;for(const p of g.mem)if(p.q)lag=Math.max(lag,p.q.on?p.q.lag:g.age<2?2:0);if(lag>.9&&!g.clear){g.jam=(g.jam||0)+dt;if(g.jam>5&&!(g.L&&g.L.on)){g.jam=0;if(g.L){if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.o=.5;}g.dir=-g.dir;g.to=lane(g);place(g,0);}if(g.jam<(g.L&&g.L.on?22:9)||!g.L){g.mv=0;return false;}}else{g.jam=0;if(lag>.4&&!g.clear)v*=.6;}
