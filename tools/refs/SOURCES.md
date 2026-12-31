@@ -1397,3 +1397,9 @@ Viewed only; nothing is stored in the repo or shown on the site.
 - Plots: OpenStreetMap. Shop names: OpenStreetMap, read 30 Dec 2026 (check dates 2024 to Dec 2026)
 - Fronts, window positions and heights: Google Street View, April and June 2024 (82 to 86 High Street also March 2015; Higham's Buildings also March 2025), viewed only, not stored
 - Dates: Wikipedia (Union Stores Building, Central Chambers); inHerit (Higham's Buildings); City of Fremantle Local History Centre (Pearse's Buildings, Commercial Hotel)
+
+## Fences beside the railway (`3d/fences.js`, 31 Dec 2026)
+Viewed only; nothing is stored in the repo or shown on the site.
+- Google Street View: Bathers Beach August 2018 and Mews Road November 2024 (looped wire); Victoria Quay car park April 2024 (looped wire, cream wall); Peter Hughes Drive and Beach Street June 2024; Curtin Avenue April 2026; Tydeman Road level crossing May 2026
+- OpenStreetMap ways 1030848948, 1030848949, 1030848958, 1030848961 (1.5 m metal fence), 1085236372 and 1085236373
+- [Access to PTA property](https://www.pta.wa.gov.au/about-us/how-to-contact-us/access-to-pta-property): the rail reserve is a fenced-off corridor

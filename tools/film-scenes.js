@@ -3,6 +3,8 @@
    In the page: until(test) runs the port on until something turns up. follow(at, metres to fill the picture, [yaw from, to], [pitch from, to], secs, skip, behind) holds a camera on a moving thing; with behind, yaw is measured from straight behind it. */
 const SAT='2026-12-26T12:00:00+08:00';
 module.exports={
+  // the container train behind the looped wire fence at Bathers Beach
+  railfence:{view:{width:1120,height:630},slug:'railway-fences',file:'train-behind-the-fence',hour:9.55,pre:5,secs:8,crf:26,setup:()=>{const L=()=>frNow&&frNow.cars.find(c=>c.k==='loco');until(()=>L()&&frNow.moving&&L().y<684&&L().y>600&&L().x<-400);show(follow(()=>({x:-477,y:652,h:1.2,a:0}),11,[80,72],[8,9],8));return[L().x,L().y];}},
   // new cars coming ashore from a car carrier at Victoria Quay; cargate: leaving the compound for Peter Hughes Drive
   carquay:{slug:'car-carriers',file:'coming-ashore',hour:10,pre:5,secs:10,crf:25,setup:()=>{const E=berths.find(b=>b.id==='E');ships.filter(s=>s===E.ship||s.d.kind==='veh').forEach(s=>{s.berth.ship=null;ships.splice(ships.indexOf(s),1);});E.next=0;spawnShip(E,true);E.ship.load=1;until(()=>cars.length>4);show(follow(()=>({x:800,y:352,h:4,a:0}),62,[62,50],[24,20],10));}},
   cargate:{slug:'car-carriers',file:'out-of-the-gate',hour:10,pre:5,secs:9,crf:25,setup:()=>{const E=berths.find(b=>b.id==='E');ships.filter(s=>s===E.ship||s.d.kind==='veh').forEach(s=>{s.berth.ship=null;ships.splice(ships.indexOf(s),1);});E.next=0;spawnShip(E,true);E.ship.load=1;FILM.skip(70);until(()=>RTV.find(v=>v.yl&&v.s<v.yl-30&&v.s>v.yl-46));show(follow(()=>({x:930,y:436,h:1,a:0}),44,[-28,-14],[30,24],9));}},
