@@ -19,7 +19,7 @@ import {makeRoadSigns} from './roadsigns.js?v=6';
 import {makeTwoWheel} from './twowheel.js?v=8';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=3';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
-import {makeVehicleLights} from './vehiclelights.js?v=3';
+import {makeVehicleLights} from './vehiclelights.js?v=4';
 import {makeDirector} from './director.js?v=77';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
@@ -183,7 +183,7 @@ async function boot(){
     fragmentShader:'varying vec3 c;uniform float k;void main(){float r=length(gl_PointCoord-.5)*2.;float a=pow(max(0.,1.-r),2.6)+smoothstep(.22,.0,r)*.9;gl_FragColor=vec4(c*a*k,a);}'});
   const glows=new THREE.Points(gg,gm);glows.frustumCulled=false;glows.renderOrder=5;scene.add(glows);let gn=0;
   const dyn=(x,y,z,r,t,a=1)=>{if(gn<dynMax)setG(stat.length+gn++,x,y,z,r,t,a);};
-  const VL=makeVehicleLights({THREE,K,scene,small,dyn,cars:G.carLamps});
+  const VL=makeVehicleLights({THREE,K,scene,small,dyn,cars:G.carLamps,gm});
   const RN=1500,rp=new Float32Array(RN*6),rs=[];for(let i=0;i<RN;i++)rs.push([Math.random()-.5,Math.random(),Math.random()-.5,.8+Math.random()*.5]);
   const rainM=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(rp,3)),new THREE.LineBasicMaterial({color:'#cfdce8',transparent:true,opacity:.35,depthWrite:false}));rainM.frustumCulled=false;scene.add(rainM);
 
@@ -245,7 +245,7 @@ async function boot(){
   const inner=(x,y,z,w,h)=>{DQ.position.set(x,y,z);DQ.rotation.y=0;DQ.scale.set(w,h,1);DQ.updateMatrix();DQ.scale.set(1,1,1);pIn.mat(DM.multiplyMatrices(O.matrix,DQ.matrix));};
   function drawBuses(night,far){sn=0;
     for(const v of BUSV){const r=v.trip.h[0],near=Math.hypot(v.px-camera.position.x,v.py-camera.position.z,camera.position.y)<420;let hz;
-      const unit=(p,x,y,a,f,b,st=0)=>{const rl=rollOf(v,x,y,a,p===pBR?1:0);const ca=Math.cos(a),sa=Math.sin(a),zf=hAt(x+ca*f,y+sa*f,a),zb=hAt(x+ca*b,y+sa*b,a),pt=Math.atan2(zf-zb,f-b),z=GY+.22+zb-b*(zf-zb)/(f-b);p.put(x,z,y,a,null,1,1,1,pt,st,0,rl);VL.put(p.kind,O.matrix,v.brake,pt);return z;};
+      const unit=(p,x,y,a,f,b,st=0)=>{const rl=rollOf(v,x,y,a,p===pBR?1:0);const ca=Math.cos(a),sa=Math.sin(a),zf=hAt(x+ca*f,y+sa*f,a),zb=hAt(x+ca*b,y+sa*b,a),pt=Math.atan2(zf-zb,f-b),z=GY+.22+zb-b*(zf-zb)/(f-b);p.put(x,z,y,a,null,1,1,1,pt,st,0,rl);VL.put(p.kind,O.matrix,v.brake,pt,VL.blink(v));return z;};
       if(v.ty==='art'){let z=unit(pBR,v.jx,v.jy,v.ang2,-.4,-4.5);busDoors(G.busDoors.artR,v.dr,night);if(near){putSign(sR,signMat(r),-7.2,2.55,0);}z=unit(pBF,v.jx,v.jy,v.ang,8.9,2.4,steerOf(v,v.jx,v.jy,v.ang,6.4));busDoors(G.busDoors.artF,v.dr,night);if(near){putSign(sF,signMat(r,v.trip.h[1]),10.62,2.6,0,.19);putSign(sS,signMat(r),8.3,2.4,-1.29);}hz=z;}
       else{const g=v.ty==='gas',z=unit(g?pB2:pB1,v.px,v.py,v.ang,3.8,-3.1,steerOf(v,v.px,v.py,v.ang,g?6.8:7.1));busDoors(g?G.busDoors.gas:G.busDoors.opt,v.dr,night);if(near){putSign(sF,signMat(r,v.trip.h[1]),g?6.14:6.12,2.6,0,g?.06:.19);putSign(sR,signMat(r),g?-6.3:-6.35,2.55,0);putSign(sS,signMat(r),3.9,2.4,-1.29);}hz=z;}
       if(night&&Math.abs(v.px-cam.x)<far&&Math.abs(v.py-cam.y)<far)dyn(v.px,hz+2.4,v.py,5,'warm',.35);}
@@ -256,8 +256,8 @@ async function boot(){
   function drawSemi(v){let y0=GY+.1;(v.pc||[]).forEach(([k,x,y,a])=>{const c=Math.cos(a),n=Math.sin(a);let h=0,pt=0;
       if(v.road){const f=k==='cab'?4:k==='dog'?2:0,b=k==='cab'?0:k==='dog'?-2:-9,zf=hAt(x+c*f,y+n*f,a),zb=hAt(x+c*b,y+n*b,a);pt=Math.atan2(zf-zb,f-b);h=zb-b*(zf-zb)/(f-b);y0=GY+.24;}
       const Y=y0+h,cp=Math.cos(pt),sp=Math.sin(pt),at=(u,w)=>[x+c*(u*cp-w*sp),Y+u*sp+w*cp,y+n*(u*cp-w*sp)],full=v.loaded||v.load.length;
-      if(k==='cab'){TK[v.m].put(x,Y,y,a,v.cab,1,1,1,pt,steerOf(v,x,y,a,WB[v.m]),0,rollOf(v,x,y,a,k));VL.put(v.m,O.matrix,v.brake,pt);if(v.dog){const p=at(v.A.f-(v.m==='euro'?-.03:v.m==='bonnet'?.0:-.06),v.m==='euro'?.72:.78);pSign.put(p[0],p[1],p[2],a,null,1,1,1,pt);}}
-      else{const cur=v.trl==='curtain'||v.trl==='tipSemi';TK[k==='dog'?'dog':v.trl==='side'&&!full?'sideUp':v.trl].put(x,Y,y,a,k==='dog'?v.fr2:cur?v.col:v.fr,1,1,1,pt,k==='dog'?dolly(v,x,y,a):0,0,rollOf(v,x,y,a,k));if(k==='dog'||!v.dog)VL.put(k==='dog'?'dog':v.trl,O.matrix,v.brake,pt);
+      if(k==='cab'){TK[v.m].put(x,Y,y,a,v.cab,1,1,1,pt,steerOf(v,x,y,a,WB[v.m]),0,rollOf(v,x,y,a,k));VL.put(v.m,O.matrix,v.brake,pt,VL.blink(v));if(v.dog){const p=at(v.A.f-(v.m==='euro'?-.03:v.m==='bonnet'?.0:-.06),v.m==='euro'?.72:.78);pSign.put(p[0],p[1],p[2],a,null,1,1,1,pt);}}
+      else{const cur=v.trl==='curtain'||v.trl==='tipSemi';TK[k==='dog'?'dog':v.trl==='side'&&!full?'sideUp':v.trl].put(x,Y,y,a,k==='dog'?v.fr2:cur?v.col:v.fr,1,1,1,pt,k==='dog'?dolly(v,x,y,a):0,0,rollOf(v,x,y,a,k));if(k==='dog'||!v.dog)VL.put(k==='dog'?'dog':v.trl,O.matrix,v.brake,pt,VL.blink(v));
         (v.loaded?v.bx&&v.bx.b2?[['trl',-2.08,6.06,v.bx.b2],['trl',-8.22,6.06,v.bx]]:[['trl',-5.15,12.19,v.bx||v.box]]:v.load).forEach(l=>{if(l[0]===k){const p=at(l[1],2.74);putBox(p[0],p[1],p[2],a,l[3],l[2],pt);}});
         if(k==='dog'){const p=at(-3.76,.45);pSign.put(p[0],p[1],p[2],a+Math.PI,null,1,1,1,-pt);}}});}
   /* ---------- copy the simulation into the scene ---------- */
@@ -266,7 +266,7 @@ async function boot(){
   const PP=[];
   function sync(t,dt){
     drawT=t;if(ocean){ocean.set(seaNow());ocean.frame(Math.min(dt,.1),camera,env,dir,seaMat.color);atAnchor.forEach(([o,s])=>afloat(o,s.x,s.y,s.a,s.len,s.wid,0));}
-    carDetail(t);VL.begin(env.lights,camera);ln=0;gn=0;[...tk,...two.pools,pSign,pB1,pB2,pBF,pBR,pBD,pIn,pStr,pSsp,pRop,pUte,pLoc,pWag,pStk,pBom,pSpr,...rails].forEach(p=>p.begin());
+    carDetail(t);VL.begin(env.lights,camera,t);ln=0;gn=0;[...tk,...two.pools,pSign,pB1,pB2,pBF,pBR,pBD,pIn,pStr,pSsp,pRop,pUte,pLoc,pWag,pStk,pBom,pSpr,...rails].forEach(p=>p.begin());
     const heave=(x,y,k)=>seaHeave(x,y,t,k,true);
     ships.forEach(s=>{let g=live.get(s);if(!g){g=ves.ship(s);live.set(s,g);scene.add(g.root);}
       const z=s.y;const a=s.a||0;g.root.position.set(s.x,s.hv=heave(s.x,s.y,.8),z);g.root.rotation.y=-a;if(ocean){afloat(g.root,s.x,s.y,a,s.len,s.wid,.8);s.hv=g.root.position.y;}g.update(s,t);
@@ -280,11 +280,11 @@ async function boot(){
     trucks.forEach(drawSemi);
     movers.forEach(m=>{const a=m.a;pStr.put(m.x,GY+.1,m.y,a,null,1,1,1,0,steerOf(m,m.x,m.y,a,3.6),0,rollOf(m,m.x,m.y,a));{const y=GY+m.h+2.6;pSsp.put(m.x,y,m.y,a);for(const u of[-2.6,2.6])for(const w of[-.8,.8])pRop.put(m.x+Math.cos(a)*u-Math.sin(a)*w,y+.4,m.y+Math.sin(a)*u+Math.cos(a)*w,a,null,1,GY+11.6-y-.4,1);}if(m.box)putUnit(m.x,GY+m.h+1.3,m.y,a+(m.ba||0),m.box);dyn(m.x,GY+13,m.y,4,'amber',.9);});
     utes.forEach(u=>{pUte.put(u.x,GY+.1,u.y,u.a,'#f2c230',.88,.88,.88,0,steerOf(u,u.x,u.y,u.a,3.04),0,rollOf(u,u.x,u.y,u.a));dyn(u.x,GY+2.3,u.y,3.4,'amber',(Math.sin(t*9)>0?1:.25));});
-    cars.forEach(c=>{const[k,p]=wharf(c.col),z=bayScale(k);TK[k].put(c.x,GY+.12,c.y,c.a,p,z,z,z,0,steerOf(c,c.x,c.y,c.a,WB[k]*z),0,rollOf(c,c.x,c.y,c.a));VL.put(k,O.matrix,c.brake);});lotSlots.forEach(s=>{if(s.car){const[k,p]=wharf(s.car),z=bayScale(k);TK[k].put(s.x+4,GY+.12,s.y+2,Math.PI,p,z,z,z);}});
+    cars.forEach(c=>{const[k,p]=wharf(c.col),z=bayScale(k);TK[k].put(c.x,GY+.12,c.y,c.a,p,z,z,z,0,steerOf(c,c.x,c.y,c.a,WB[k]*z),0,rollOf(c,c.x,c.y,c.a));VL.put(k,O.matrix,c.brake,0,VL.blink(c));});lotSlots.forEach(s=>{if(s.car){const[k,p]=wharf(s.car),z=bayScale(k);TK[k].put(s.x+4,GY+.12,s.y+2,Math.PI,p,z,z,z);}});
     const night=env.lights>.12,far=Math.max(900,dist*1.8);
     RTV.forEach(q=>{if(q.px===undefined)return;if(q.t==='semi')return drawSemi(q);const v=roadPos(q);if(!v)return;const f=q.s<q.yl?Math.max(0,1-(q.yl-q.s)/24):1,sc=f<1?bayScale(q.m)*(1-f)+f:1; /* f: a new car leaving the compound goes from the size and height of a parked car to those of traffic on the way to the gate */const y=GY+v.z+.12+.12*f,a=q.ang,c=Math.cos(a),n=Math.sin(a);
       if(q.t==='moto')two.moto(q,v,y,a,q.ricky?Math.atan((hAt(v.x+c*.8,v.y+n*.8,a)-hAt(v.x-c*.8,v.y-n*.8,a))/1.6):0);else{let rl=rollOf(q,q.px,q.py,a,0,sc);if(sc!==1)rl={d:rl.d*sc,v:rl.v*sc};(tkFar[q.m]&&farOff(v.x,v.y)?tkFar:TK)[q.m].put(v.x,y,v.y,a,q.col,sc,sc,sc,Math.atan((hAt(v.x+c*1.5,v.y+n*1.5,a)-hAt(v.x-c*1.5,v.y-n*1.5,a))/3),steerOf(q,q.px,q.py,a,WB[q.m]||3),0,rl);}
-      if(night||q.brake){let dr=0;if(night&&v.z>.02){const h=hAt(v.x+Math.cos(a)*18,v.y+Math.sin(a)*18,a);dr=h?Math.atan2(h-v.z,18):0;}VL.put(q.m,O.matrix,q.brake,Math.abs(dr)<.12?dr:0);}});
+      const wk=VL.blink(q);if(night||q.brake||wk){let dr=0;if(night&&v.z>.02){const h=hAt(v.x+Math.cos(a)*18,v.y+Math.sin(a)*18,a);dr=h?Math.atan2(h-v.z,18):0;}VL.put(q.m,O.matrix,q.brake,Math.abs(dr)<.12?dr:0,wk);}});
     two.cyclists(night,dyn,far);drawBuses(night,far);signage.update(night,dyn);if(night)halts.lights(dyn);
     drawFreight(dt);
     pTrains().forEach(q=>{const n=q.cars.length;q.cars.forEach(c=>{const[b,flip]=rly.shape(q.f[0],c.i,c.n),a=flip?c.a+Math.PI:c.a,y=rly.RY+c.h,tr=u=>TRAINS.at(q.R,u),bf=bogie(tr,c.s+8.5,c.a),br=bogie(tr,c.s-8.5,c.a),rl=rollRail(q.m,c.i,c.s,q.R,flip?-1:1);for(const p of pRail[b])p.put(c.x,y,c.y,a,null,1,1,1,flip?-c.p:c.p,flip?br:bf,flip?bf:br,rl);

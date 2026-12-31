@@ -232,7 +232,7 @@ body.phone #foot{padding-right:0}</style>
 <script>/* set before anything is drawn, so the controls never flash up */(function(){var q=window.PHONE=matchMedia('(max-width:600px),(max-height:480px) and (pointer:coarse)'),c=document.body.classList,f=function(){c.toggle('phone',q.matches)};c.add('tidy');f();if(q.addEventListener)q.addEventListener('change',f)})();</script>
 <canvas id="c"></canvas><canvas id="ov" aria-hidden="true"></canvas><div id="load3d"><div id="ldBox"><div id="ldName" role="img" aria-label="Freo Port"><i class="st" style="--d:0s;--n:.45s"></i><i style="--d:0.45s;--n:0.13s">f</i><i style="--d:0.58s;--n:0.11s">r</i><i style="--d:0.69s;--n:0.14s">e</i><i style="--d:0.83s;--n:0.17s">o</i><i style="--d:1s;--n:0.14s"> </i><i style="--d:1.14s;--n:0.12s">p</i><i style="--d:1.26s;--n:0.15s">o</i><i style="--d:1.41s;--n:0.11s">r</i><i style="--d:1.52s">t</i></div><form id="ldAsk" class="dt"><label for="ldDetail">Detail</label><input id="ldDetail" class="dtR" type="range" min="0" max="2" step="1"><div class="dtN" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span></div><p></p><button type="submit">Load the port</button></form><div id="ldTop"><span id="ldMsg" role="status">Loading the 3D port</span><span id="ldPc" aria-hidden="true">0%</span></div><div id="ldBar" role="progressbar" aria-label="Loading the 3D port" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldFill"></div></div><p id="ldNote"></p><div id="ldLess" role="group" aria-labelledby="ldLessT" hidden><p id="ldLessT">Rather start sooner? Load a lighter version.</p><button type="button" value="low"><b>Low detail</b><span>Fastest. No trees or shadows, still sea</span></button><button type="button" value="medium"><b>Medium detail</b><span>A little quicker, and lighter to run</span></button></div></div></div>
 <script>window.LOAD=(function(){
-  var F={"/geo.js":[143],"/road-corners.js":[27],"/trains.js":[5],"/freight.js":[5],"/buses.js":[42],"/bus-stops.js":[34],"/personal-space.js":[5],"/bus-people.js":[5],"/signs.js":[19],"/lights.js":[1],"/port-lights.js":[1],"/markings.js":[87],"/port.js":[6],"/rail.js":[5],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/pleasure.js":[6],"/wildlife.js":[12],"/people-data.js":[80],"/cafes.js":[3],"/people.js":[13],"/riders.js":[6],"/cyclists.js":[7],"/roadmarks.js":[5],"/sweep.js":[2],"/beach.js":[4],"/drone.js":[4],"/transport.js":[5],"/sound.js":[8],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[1],"/3d/cannon.js":[5],"/3d/cars.js":[14],"/3d/deckfolk.js":[6],"/3d/dining-data.js":[4],"/3d/dining.js":[8],"/3d/director.js":[29],"/3d/drone.js":[3],"/3d/eastfreo.js":[13],"/3d/esplanade.js":[12],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/freovenues.js":[8],"/3d/harbourrail.js":[7],"/3d/highstreet.js":[19],"/3d/hospital.js":[13],"/3d/hunt.js":[18],"/3d/jshed.js":[5],"/3d/kerbs-data.js":[18],"/3d/kerbs.js":[2],"/3d/kit.js":[6],"/3d/landmarks.js":[28],"/3d/linework.js":[3],"/3d/markings.js":[3],"/3d/molefolk.js":[3],"/3d/monument.js":[14],"/3d/norfolk.js":[12],"/3d/northfreo.js":[18],"/3d/northmole.js":[4],"/3d/notredame.js":[21],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/pleasure.js":[8],"/3d/portbeach.js":[12],"/3d/prison.js":[11],"/3d/r3d.js":[21],"/3d/railway.js":[8],"/3d/roadmarks.js":[1],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/skaters.js":[14],"/3d/slim.js":[1],"/3d/statues.js":[12],"/3d/streetlights.js":[2],"/3d/strip.js":[17],"/3d/structures.js":[15],"/3d/tafe.js":[11],"/3d/terrain-data.js":[33],"/3d/terrain.js":[4],"/3d/towlines.js":[7],"/3d/trees-data.js":[93],"/3d/trees.js":[8],"/3d/truckstop.js":[10],"/3d/twowheel.js":[8],"/3d/vehiclelights.js":[2],"/3d/vessels.js":[20],"/3d/visits.js":[2],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/whalers.js":[12],"/3d/wildlife.js":[6],"/3d/woolstores.js":[11],"/3d/yards-data.js":[26],"/3d/yards.js":[3],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[533,1811537],"/3d/data/landmarks.bin":[69,493920],"/3d/data/statues.bin":[737,899124]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  var F={"/geo.js":[143],"/road-corners.js":[27],"/trains.js":[5],"/freight.js":[5],"/buses.js":[42],"/bus-stops.js":[34],"/personal-space.js":[5],"/bus-people.js":[5],"/signs.js":[19],"/lights.js":[1],"/port-lights.js":[1],"/markings.js":[87],"/port.js":[6],"/rail.js":[5],"/ferries.js":[7],"/aircraft.js":[4],"/watercraft.js":[4],"/pleasure.js":[6],"/wildlife.js":[12],"/people-data.js":[80],"/cafes.js":[3],"/people.js":[13],"/riders.js":[6],"/cyclists.js":[7],"/roadmarks.js":[5],"/sweep.js":[2],"/beach.js":[4],"/drone.js":[4],"/transport.js":[5],"/sound.js":[8],"/3d/aircraft.js":[3],"/3d/beach.js":[4],"/3d/beachcars.js":[3],"/3d/builder.js":[5],"/3d/busstops.js":[1],"/3d/cannon.js":[5],"/3d/cars.js":[14],"/3d/deckfolk.js":[6],"/3d/dining-data.js":[4],"/3d/dining.js":[8],"/3d/director.js":[29],"/3d/drone.js":[3],"/3d/eastfreo.js":[13],"/3d/esplanade.js":[12],"/3d/fences-data.js":[2],"/3d/fences.js":[2],"/3d/ferryfolk.js":[5],"/3d/ferryport.js":[6],"/3d/fishharbour.js":[16],"/3d/freovenues.js":[8],"/3d/harbourrail.js":[7],"/3d/highstreet.js":[19],"/3d/hospital.js":[13],"/3d/hunt.js":[18],"/3d/jshed.js":[5],"/3d/kerbs-data.js":[18],"/3d/kerbs.js":[2],"/3d/kit.js":[6],"/3d/landmarks.js":[28],"/3d/linework.js":[3],"/3d/markings.js":[3],"/3d/molefolk.js":[3],"/3d/monument.js":[14],"/3d/norfolk.js":[12],"/3d/northfreo.js":[18],"/3d/northmole.js":[4],"/3d/notredame.js":[21],"/3d/observed.js":[1],"/3d/ocean.js":[9],"/3d/people.js":[6],"/3d/pleasure.js":[8],"/3d/portbeach.js":[12],"/3d/prison.js":[11],"/3d/r3d.js":[21],"/3d/railway.js":[8],"/3d/roadmarks.js":[1],"/3d/roadsigns.js":[4],"/3d/roadvehicles.js":[6],"/3d/skaters.js":[14],"/3d/slim.js":[1],"/3d/statues.js":[12],"/3d/streetlights.js":[2],"/3d/strip.js":[17],"/3d/structures.js":[15],"/3d/tafe.js":[11],"/3d/terrain-data.js":[33],"/3d/terrain.js":[4],"/3d/towlines.js":[7],"/3d/trees-data.js":[93],"/3d/trees.js":[8],"/3d/truckstop.js":[10],"/3d/twowheel.js":[8],"/3d/vehiclelights.js":[3],"/3d/vessels.js":[20],"/3d/visits.js":[2],"/3d/walkers.js":[2],"/3d/watercraft.js":[3],"/3d/whalers.js":[12],"/3d/wildlife.js":[6],"/3d/woolstores.js":[11],"/3d/yards-data.js":[26],"/3d/yards.js":[3],"/3d/vendor/BufferGeometryUtils.js":[7],"/3d/vendor/three.module.min.js":[168],"/3d/data/harbour.json":[533,1810427],"/3d/data/landmarks.bin":[69,493920],"/3d/data/statues.bin":[737,899124]},got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
   for(var k in F)sum+=F[k][0];
   function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
   function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
@@ -2372,7 +2372,7 @@ function updateMovers(dt){
   movers.forEach(m=>updStr(m,dt));
   utes.forEach((u,i)=>{
     if(!u.X){const y0=QN-18.5,y1=QN-23.5;lvPath(u,[[600,y0],[1290,y0],[1303,y0+4],[1311,(y0+y1)/2],[1303,y1-4],[1290,y1],[112,y1],[99,y1-4],[91,(y0+y1)/2],[99,y0+4],[112,y0],[600,y0]],5);u.L=6;u.W=2.4;u.vmax=11;u.acc=2;u.B=5;u.wait=0;u.limAt=s=>{const p=LV.at(u,s);return p[0]>1285||p[0]<117?4:11;};if(!LV.start(u,20+i*620)){u.X=null;return;}}
-    if(LV.go(u,dt,11)){const v=u.v;LV.free(u);LV.start(u,.01);u.v=v;}});
+    u.ind=winkYard(u);if(LV.go(u,dt,11)){const v=u.v;LV.free(u);LV.start(u,.01);u.v=v;}});
 }
 /* Yard trucks only ever drive forwards. The aisles between the stacks work in one-way pairs (LOOPS): in along the north lane, down one aisle, across behind the wharf, up the next aisle and out along the south lane.
    A truck has one box at a time from the organiser. It goes empty to the loop nearest the box and stops, a carrier sets the box on its trailer, and it goes round to the loop nearest the box's new place, where a carrier takes it off.
@@ -2413,7 +2413,7 @@ function updTruck(t,dt){
     else if(t.s<=c[0][0]-20)t.end=Math.max(t.s+.2,Math.floor(c[0][0]/2-10)*2);
     if(!t.locked&&t.s>=t.end-1){t.v=0;return;}}
   if(t.wait>3&&t.by&&t.by.at==='row'&&strIdle(t.by))t.by.shoo=true; // a carrier with nothing to do makes room
-  const end=LV.go(t,dt,t.sp);
+  const end=LV.go(t,dt,t.sp);t.ind=winkYard(t);
   if(t.state==='out'&&t.locked&&t.s-t.L/2>c[3][1]+2){t.locked=false;for(const x of[t.loop.down,t.loop.up])if(aisles.get(x)===t)aisles.delete(x);} // out on the lane: hand the aisles back
   if(!end)return;
   if(t.state==='in'){if(!t.locked)return;if(t.loop.rail&&!t.job){t.state='out';t.end=t.len-20;return;}t.state='stop';const q=t.pc.find(p=>p[0]==='trl');t.by2=q[2]-Math.sin(q[3])*5.15;t.need=t.loaded?'TU':'TL';t.since=simT;t.trip=(t.trip||0)+1;count++;}
@@ -2437,7 +2437,7 @@ function updateQuayCars(dt){
       lvPath(c,[[ramp,QS-14],[ramp,ly],[sl.x+14,ly],[sl.x+14,y],[sl.x-6,y]],5);c.end=c.len-10;
       c.H=c.cor.map(k=>k.slice());c.limAt=s=>c.cor.some(k=>s>k[0]&&s<k[1])?5:YARD.car;
       if(LV.start(c,5)){LV.go(c,0,0);sl.busy=true;S.load-=LANDED;cars.push(c);}}}
-  cars.forEach(c=>{if(LV.go(c,dt,c.vmax)){LV.free(c);c.dead=true;c.sl.busy=false;c.sl.car=c.col;}});
+  cars.forEach(c=>{c.ind=winkYard(c);if(LV.go(c,dt,c.vmax)){LV.free(c);c.dead=true;c.sl.busy=false;c.sl.car=c.col;}});
   for(let i=cars.length-1;i>=0;i--)if(cars[i].dead)cars.splice(i,1);
   if(outTimer<=0){const full=lotSlots.filter(s=>s.car&&!s.busy),can=full.filter(s=>!inAt(s.x-6)&&!going(s));outTimer=.5;if(can.length&&full.length>(on?6:10)&&yardLeave(can[Math.floor(Math.random()*can.length)]))outTimer=on?rnd(2.6,4.2):rnd(9,18);} // quicker while a ship needs the bays
 }
@@ -2445,7 +2445,7 @@ function updateQuayCars(dt){
 function yardLeave(sl){
   const G=YARDOUT,ax=sl.x-6,y=sl.y+2;let e=null,j=0;RT.E.forEach(q=>{if(q.c!==2||q.dx<.5)return;const p=RT.nodes[q.a],u=(G.gx-p[0])/q.dx;if(u>0&&u<q.len-30&&Math.abs(p[1]+q.dy*u-450)<12){e=q;j=u;}});if(!e)return false;
   const m=lanePt(e,j,0),u0=j+9,o=lvPath({},[[sl.x+14,y],[sl.x-6,y],...(Math.abs(ax-G.gx)<8?[[ax,G.y-4],[G.gx,G.y+4]]:[[ax,ax>G.gx?G.yE:G.y],[G.gx,ax>G.gx?G.yE:G.y]]),m,lanePt(e,u0,0)],5),K=NEWCAR[Math.max(0,PAL.indexOf(sl.car))],big=K[0]==='cruiser'||K[0]==='prado',ute=K[0].startsWith('ute');
-  const v=Object.assign({road:true,ln:0,k:rnd(.86,1),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:o.X,Y:o.Y,C:o.C,V:o.C.map(s=>o.cor.some(k=>s>=k[0]-1&&s<k[1])?4.2:YARD.car),H:o.cor.map(k=>k.slice()),sg:[],es:[[o.len,e]],le:e,acc:4,B:11,...rtPath(e),t:'car',m:K[0],col:K[1],L:ute?7.2:big?6.8:6.4,W:ute||big?2.3:2.2,spd:1,hv:0,ax,yl:o.len});
+  const v=Object.assign({road:true,ln:0,k:rnd(.86,1),wait:0,z:0,dead:false,hid:false,seed:Math.random(),X:o.X,Y:o.Y,C:o.C,V:o.C.map(s=>o.cor.some(k=>s>=k[0]-1&&s<k[1])?4.2:YARD.car),H:o.cor.map(k=>k.slice()),sg:[],es:[[o.len,e]],le:e,acc:4,B:11,...rtPath(e),t:'car',m:K[0],col:K[1],L:ute?7.2:big?6.8:6.4,W:ute||big?2.3:2.2,spd:1,hv:0,ax,yl:o.len,wk:o.cor.map(k=>[k[0],k[1],Math.sign(turnOf(o,k))])});
   v.u=u0;const c=o.cor[o.cor.length-1],stop=c[0]-.4;v.H[v.H.length-1]=[stop+.6,o.len+6];v.sg.push([stop,'stop','give']);rtGate(v,v.q[0]);
   v.limAt=q=>{LV.at(v,q);return Math.max(v.V[v.ai],0)*Math.min(1,v.spd*v.k);};rtRoute(v,o.len+160);
   if(!LV.start(v,10))return false;LV.go(v,0,0);rtPlace(v);sl.car=null;sl.busy=true;v.bay=sl;RTV.push(v);return true;}
@@ -2521,6 +2521,14 @@ const RT_DEF=[0,0,700,4500,11000,25000],RT_DEFH=[0,0,.04,.07,.09,.12];
   {const V=new Map();SIGNS.one.forEach(p=>{let b=null,bd=2.5;E.forEach(e=>{if(!e.fw)return;const k=e.dx*p[2]+e.dy*p[3];if(Math.abs(k)<.95)return;const a=RT.nodes[e.a],u=(p[0]-a[0])*e.dx+(p[1]-a[1])*e.dy;if(u<-1||u>e.len+1)return;const d=Math.abs((p[0]-a[0])*e.dy-(p[1]-a[1])*e.dx);if(d<bd){bd=d;b=[e.w,Math.sign(k)];}});if(b)V.set(b[0],(V.get(b[0])||0)+b[1]);});
     let n=0;E.forEach(e=>{const k=V.get(e.w);if(!k||e.one)return;if((k>0)!==!!e.fw){e.no=e.shut1=true;n++;}});
     const open=new Map();E.forEach(e=>{if(!e.no)open.set(e.a,(open.get(e.a)||0)+1);});E.filter(e=>e.shut1).forEach(e=>{if(!open.get(e.a)&&e.no)E.forEach(o=>{if(o.w===e.w&&o.shut1&&o.no){o.no=false;n--;open.set(o.a,(open.get(o.a)||0)+1);}});});RT.closed=n;} // never leave a road with no way out
+  /* Everybody goes round a roundabout clockwise. e.wr marks its roads, small ones without signs on the map included: found by going round from every road, always bearing right. Many are mapped without a direction, so the way back round is shut here.
+     Where two divided roads cross, the square in the middle is a ring too, but with right-angled corners: not a roundabout. */
+  {const at=(a,b)=>Math.atan2(a.dx*b.dy-a.dy*b.dx,a.dx*b.dx+a.dy*b.dy);E.forEach(e0=>{if(e0.no||e0.wr)return;const L=[e0];let e=e0,l=e0.len,A=0,mx=0;while(l<260){let f=null,t=-9;for(const o of RT.adj[e.to]){if(o.no||o.to===e.a)continue;const k=at(e,o);if(k>t&&k<2.4){t=k;f=o;}}if(!f)return;A+=t;mx=Math.max(mx,t);if(f===e0)break;if(L.includes(f))return;L.push(f);e=f;l+=f.len;}
+    if(L.length<5||mx>1.4||Math.abs(A-2*Math.PI)>.3||l>110&&!L.every(e=>!e.rev||e.rev.no))return;L.forEach(e=>{e.wr=true;});L.forEach(e=>{if(e.rev&&!e.rev.wr)e.rev.no=true;});
+    // where an island splits a road in two just before it, one side is for coming in and the other for going out: shut the wrong way along each
+    const S=L.map((e,i)=>[e.to,e,L[(i+1)%L.length]]),walk=o=>{const c=[o];let d=o.len;while(d<45){const N=RT.adj[c[c.length-1].to].filter(q=>q.to!==c[c.length-1].a);if(N.length!==1)return[c,c[c.length-1].to];c.push(N[0]);d+=N[0].len;}return[c,-1];},A2=[],B2=[];
+    S.forEach(([n,e,f])=>RT.adj[n].forEach(o=>{if(o.wr||o.rev&&o.rev.wr||!o.rev||o.no||o.rev.no)return;const[c,N]=walk(o);if(N<0||c.some(q=>!q.rev))return;const out=at(e,o),inn=at(o.rev,f);if(out<-1.9&&inn>-1.9)A2.push([c,N]);else if(inn<-1.9&&out>-1.9)B2.push([c,N]);}));
+    A2.forEach(([c,N])=>{const b=B2.find(b=>b[1]===N);if(!b)return;c.forEach(q=>{q.no=true;});b[0].forEach(q=>{q.rev.no=true;});RT.split=(RT.split||0)+1;});});}
   const acc=E.map(()=>({w:0,v:[0,0,0,0],d:1e9}));
   RT_SITES.forEach(s=>{const ex=(s[1]-LON)*111320*Math.cos(LAT*rad),ey=(LAT-s[2])*110900,x=ex*FRC-ey*FRS,y=ex*FRS+ey*FRC;let b=null,bd=16;
     E.forEach(e=>{const p=RT.nodes[e.a],rx=x-p[0],ry=y-p[1],u=clamp(rx*e.dx+ry*e.dy,0,e.len),d=Math.hypot(rx-u*e.dx,ry-u*e.dy);if(d<bd){bd=d;b=e;}});
@@ -2712,7 +2720,7 @@ function rtTurn(e,hv,from){ // pick the road to take at the end of this one
   if(tot<=0)return null;let r=Math.random()*tot;for(let i=0;i<A.length;i++){r-=w[i];if(r<=0&&w[i]>0)return A[i];}return A.find((f,i)=>w[i]>0)||null;}
 function rtPut(v,x,y,lim){const n=v.X.length,d=n?Math.hypot(x-v.X[n-1],y-v.Y[n-1]):0;if(n&&d<.02)return;v.X.push(x);v.Y.push(y);v.C.push(n?v.C[n-1]+d:0);v.V.push(lim);}
 /* Who gives way where there is no sign: a right turn across oncoming traffic, and a side road joining or crossing a bigger one. On a roundabout only those coming in do, at its own signs. */
-function rtGives(e,f,cr,th){const n=e.to;if(!RT.fork[n]||RT.ring.has(n))return false;for(const g of RT.inn[n]){if(g===e||g.a===f.to&&g.dx*e.dx+g.dy*e.dy>-.7)continue;const ge=g.dx*e.dx+g.dy*e.dy,gf=g.dx*f.dx+g.dy*f.dy;
+function rtGives(e,f,cr,th){const n=e.to;if(!RT.fork[n]||RT.ring.has(n))return false;if(e.wr||f.wr)return !e.wr;for(const g of RT.inn[n]){if(g===e||g.a===f.to&&g.dx*e.dx+g.dy*e.dy>-.7)continue;const ge=g.dx*e.dx+g.dy*e.dy,gf=g.dx*f.dx+g.dy*f.dy;
     if(th>.6&&cr>0&&ge<-.7)return true;if(th>.6&&gf>.8&&Math.abs(ge)<.8&&g.c>=e.c)return true;if(th<.6&&Math.abs(ge)<.6&&g.c>e.c)return true;}return false;}
 /* ---------- which lane ----------
    Every vehicle keeps left. Where a road has two lanes one way, the right one is only for overtaking and for getting ready to turn right; whoever has finished overtaking moves back.
@@ -2759,6 +2767,43 @@ function rtRelay(v,c){let i=v.sn.length-1;while(i>0&&v.sn[i].c>c)i--;const S=v.s
 /* the vehicles nearby going the same way: [vehicle, how far ahead, how far to the right], measured along the path of v */
 function rtNear(v){const P=[],o=[];for(let c=v.s-70;c<=v.s+100;c+=5)P.push(LV.at(v,c));for(const L of[RTV,BUSV])for(const w of L){if(w===v||w.dead||w.x===undefined||w.hx*v.hx+w.hy*v.hy<.6)continue;const D=Math.hypot(w.x-v.x,w.y-v.y);if(D>105)continue;let b=0,bd=1e9;for(let i=0;i<P.length;i++){const d=(P[i][0]-w.x)**2+(P[i][1]-w.y)**2;if(d<bd){bd=d;b=i;}}if(bd>90)continue;
     const p=P[Math.min(b,P.length-2)],q=P[Math.min(b,P.length-2)+1],l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,dx=(q[0]-p[0])/l,dy=(q[1]-p[1])/l,rx=w.x-p[0],ry=w.y-p[1];o.push([w,Math.min(b,P.length-2)*5-70+rx*dx+ry*dy,-rx*dy+ry*dx]);}return o;}
+/* ---------- indicators ----------
+   Every road vehicle signals before it turns, changes lane, or leaves a roundabout, as the road rules ask (Malcolm, 31 Dec 2026); bicycles are left out. v.ind: -1 left, 1 right, 0 off; the lamps are in 3d/vehiclelights.js.
+   A signal starts 30 to 60 m ahead, about four seconds, but not before a side street on the same side that is not the one being taken. It stops when the bend is done. */
+const winkLead=sp=>clamp(sp*4,30,60),turnOf=(o,k)=>{const a=LV.at(o,k[0]-1.5),b=LV.at(o,k[0]-.5),c=LV.at(o,k[1]+.5),d=LV.at(o,k[1]+1.5),h=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]),t=h(c,d)-h(a,b);return Math.atan2(Math.sin(t),Math.cos(t));};
+// on a path whose turns are known, L: [from, to, side]
+function winkOn(v,L,lead){const f=v.s+v.L/2;for(const z of L)if(v.s<z[1])return z[0]-f<lead?z[2]:0;return 0;}
+const winkYard=v=>{if(v.wkc!==v.cor){v.wkc=v.cor;v.wk=v.cor.map(k=>[...k,turnOf(v,k)]).filter(k=>Math.abs(k[2])>.35).map(k=>[k[0],k[1],Math.sign(k[2])]);}return winkOn(v,v.wk,30);}; // yard trucks and cars on the quay
+// which way the path really bends about distance c: for turns so sharp that the angle between two roads could be taken either way
+function winkBend(v,c){const e=v.C[v.C.length-1]-1;let h=null,s=0;for(let u=Math.max(v.s-20,c-13);u<Math.min(e,c+13);u++){const a=LV.at(v,u),b=LV.at(v,u+1),k=Math.atan2(b[1]-a[1],b[0]-a[0]);if(h!==null){const d=k-h;s+=Math.atan2(Math.sin(d),Math.cos(d));}h=k;}return Math.sign(s)||1;}
+// how road i of the queue is left, c metres along the path: [side, the queue entry that ends the turn]
+function winkSide(v,i,c){const q=v.q[i],n=v.q[i+1];if(!n||q.e.wr||!RT.fork[q.e.to])return null;let k=i+1,l=n.e.len;
+  if(n.e.wr){while(v.q[k]?.e.wr)k++;if(!v.q[k])return null;const a=rtAng(q.e,v.q[k].e);return[a>.9||a<-2.6?1:a<-.5?-1:0,n];}
+  let a=rtAng(q.e,n.e),b=a,m=k,sharp=Math.abs(a)>2;while(l<18&&v.q[k+1]&&Math.abs(b)<.7){const g=rtAng(v.q[k].e,v.q[k+1].e);a+=g;if(Math.abs(g)>2)sharp=true;l+=v.q[++k].e.len;if(Math.abs(a)>=Math.abs(b)){b=a;m=k;}} // the first real bend counts: a right and a left straight after each other are two turns
+  if(Math.abs(b)>.45){if(sharp&&q.wb?.[0]!==n)q.wb=[n,winkBend(v,c)];return[sharp?q.wb[1]:Math.sign(b),v.q[m]];}
+  const X=rtExits(q.e,n.e),slip=o=>LAYERS.road[o.w]?.one===2;if(X.length&&slip(n.e)&&!slip(q.e))return[Math.sign(rtAng(X[0],n.e)),v.q[k]]; // the slip lane past the High Street roundabout
+  return Math.abs(a)>.25&&X.some(o=>Math.abs(rtAng(q.e,o))<Math.abs(a)-.2&&o.c>n.e.c)?[Math.sign(a),v.q[k]]:null;} // leaving a main road that goes straight on
+function rtWink(v){if(v.s<v.yl)return winkOn(v,v.wk,30);
+  const S=v.sn;let i=S.length-1;while(i>0&&S[i].c>v.s)i--;if(i<0)return 0;const q=S[i].q,k0=v.q.indexOf(q);if(k0<0)return 0;const f=v.s+v.L/2,at=k=>S[i].c-S[i].u+v.q[k+1].d-q.d-f; // metres from the front bumper to the end of road k
+  let t=0,d=1e9;const z=v.ls.find(z=>!z.step&&z.c1>v.s&&z.a!==z.b);if(z&&z.c0<=f)return Math.sign(z.b-z.a);
+  if(q.e.wr){let k=k0;while(v.q[k+1]?.e.wr)k++;if(!v.q[k+1])return 0;for(let j=k0;j<k;j++)if(at(j)>0&&RT.adj[v.q[j].e.to].some(o=>o.on&&!o.wr))return v.rbs||0;return-1;} // on a roundabout: left once past the last exit before the one being taken
+  if(v.tk){const k=v.q.indexOf(v.tk[1]),a=k>k0?rtAng(q.e,v.tk[1].e):0;if(a*v.tk[0]>.3)return v.tk[0];v.tk=null;} // part way round a turn drawn in short pieces
+  const lead=winkLead(q.e.sp);
+  for(let k=k0;k<v.q.length-1;k++){if(k===k0&&at(k)+v.L/2<-3){const o=winkSide(v,k,at(k)+f);let j=k+1,w=null;while(!w&&v.q[j+1]&&at(j)-at(k)<18)w=winkSide(v,j,at(j++)+f);if(o&&w&&w[0]===-o[0])continue;} // past the middle of one turn with the opposite one straight after it
+    const g=at(k)-8;if(g>lead)break;const w=winkSide(v,k,at(k)+f);if(!w)continue;if(v.q[k+1].e.wr)v.rbs=w[0];if(!w[0])break;let early=false;if(g>18)for(let j=k0;j<k&&!early;j++)early=at(j)>0&&RT.fork[v.q[j].e.to]&&rtExits(v.q[j].e,v.q[j+1].e).some(o=>rtAng(v.q[j].e,o)*w[0]>.5);
+    if(!early){t=w[0];d=g;if(k===k0&&!v.q[k+1].e.wr)v.tk=w;}break;}
+  if(z&&z.c0-f<Math.min(d,45))return Math.sign(z.b-z.a);
+  return t||(v.li&&v.li.t>simT?v.li.d:0);}
+// the turns on a bus route, worked out once from its path: at junctions, in the bus station and round roundabouts
+function busTurns(o){const n=o.p.length-1,hd=i=>{const a=o.p[clamp(i-1,0,n)],b=o.p[clamp(i+1,0,n)];return Math.atan2(b[1]-a[1],b[0]-a[0]);},df=(i,j)=>{const t=hd(j)-hd(i);return Math.atan2(Math.sin(t),Math.cos(t));},H=[],L=(o.shift||[]).map(z=>[z[0],z[1],1]),rb=o.p.map((q,i)=>{let b=null,bd=5;RT.laneAt(q[0],q[1],5,(w,D)=>{if(D<bd&&Math.cos(hd(i))*w.e.dx+Math.sin(hd(i))*w.e.dy>.7){bd=D;b=w.e;}});return!!(b&&b.wr);}),ring=[];
+  for(let i=0;i<=n;i++)if(rb[i]){let j=i;while(j<n&&(rb[j+1]||rb[j+2]))j++;if(j-i>1)ring.push([i,j]);i=j;}
+  ring.forEach(([a,b])=>{const t=df(Math.max(0,a-4),Math.min(n,b+4)),x=t<-.5?a-1:Math.max(a,b-4);if(t>.9||t<-2.6)L.push([a*4-4,x*4,1]);L.push([x*4,b*4+6,-1]);});
+  for(let i=3;i<n-3;i++){const t=df(i-3,i+3),m=Math.abs(t);if(m<.5||m<Math.abs(df(i-4,i+2))||m<=Math.abs(df(i-2,i+4))||ring.some(r=>i>r[0]-3&&i<r[1]+3))continue;const q=o.p[i];if(!inStn(q[0],q[1])&&!RT.nodes.some((p,j)=>RT.fork[j]&&Math.hypot(p[0]-q[0],p[1]-q[1])<18))continue;L.push([i*4-9,i*4+9,Math.sign(t)]);}
+  return L.sort((a,b)=>a[0]-b[0]);}
+// ds: metres to the next stop. Buses also signal left to pull in at a stop, and right to move off
+function busWink(v,ds){const L=v.path.wk||(v.path.wk=busTurns(v.path)),lead=winkLead(v.path.v[Math.min(v.path.v.length-1,Math.floor(v.s/4))]||8),f=v.s+v.L/2,z=L.find(z=>v.s<z[1]);
+  if(z&&z[0]<f)return z[2];if(!inStn(v.px,v.py)){if(ds<.7)return v.hold>.5&&v.dr<.6&&v.off?1:-1;if(v.off&&v.s<v.off+10)return 1;if(ds<30&&(!z||v.s+ds<z[0]))return-1;}
+  return z&&z[0]-f<lead?z[2]:0;}
 const rtTurning=(w,s=w.s)=>w.ls&&w.ls.find(z=>!z.step&&z.c1>s); // a change of lane under way or about to start
 function rtLane(v){ // called a few times a second: is this the right lane, and is there room to change?
   if(v.ask)return;const S=v.sn;let i=S.length-1;while(i>0&&S[i].c>v.s)i--;if(i<0)return;const q=S[i].q,e=q.e;v.ln=rtTwo(e)?Math.round(rtLn(v,v.s)):0;if(!rtTwo(e)||e.rb||rtTurning(v))return;
@@ -2776,6 +2821,8 @@ function rtLane(v){ // called a few times a second: is this the right lane, and 
   while(c0<=last&&!okAt(c0))c0+=5;
   const late=must&&d<110&&gf>3&&gb>3+Math.max(0,(back?back.v:0)-v.v)*1.6; // running out of road: a smaller gap will do
   const room=c0<=last&&(late||gf>4+Math.max(0,v.v-(front?front.v:0))*(front&&front.v<2?0:2.2)&&!(front&&front.v<3&&gf<c0+len-v.s+2)&&gb>4+Math.max(0,(back?back.v:0)-v.v)*3+(back?back.v*.35:0))&&!N.some(([w,a])=>{const z=rtTurning(w);return z&&z.b!==to&&a>-45&&a<60;});
+  // signal first: at least a second and a half before moving over, unless the turn is nearly here
+  if(room||must&&d<200){const g=to>v.ln?1:-1;if(!v.li||v.li.d!==g||v.li.t<simT)v.li={d:g,s:simT};v.li.t=simT+.7;if(room&&!(must&&d<150)&&simT-v.li.s<1.5)return;}
   if(room){v.ls.push({c0,c1:c0+len,a:v.ln,b:to,why:must?n.t:to?'pass':'back'});v.ls.sort((a,b)=>a.c0-b.c0);rtRelay(v,c0);return;}
   /* No gap yet, and the turn is coming: drop back a little behind whoever is alongside, and the driver behind makes room, as people do for an indicator. A truck cannot take another way, so it waits
      at the last place it can still move over. Nobody gives way for more than 12 seconds at a time. */
@@ -2840,7 +2887,7 @@ function rtK(){const d=simDate(),h=(d.getUTCHours()+8)%24+d.getUTCMinutes()/60,w
 function rtWant(){const we=rtWeekend(),n=RT.E.length,k=rtK();return n?Math.min(RT_MAX,Math.round(RT.cum[we][n-1]*k/RT_SUM[we])):0;}
 /* trucks on the road: trips x time on the way. Steady from 6 am to 6 pm, a fifth of that overnight (the night share is an estimate). */
 function rtWantBox(){const d=simDate(),h=(d.getUTCHours()+8)%24+d.getUTCMinutes()/60,k=.2+.8*clamp(Math.min(h-5,19-h),0,1);return Math.round(RT.CR.reduce((s,r)=>s+r.n*r.T,0)*(rtWeekend()?RT_CWE:1)*k/43200);}
-const RT_MAX=900;let rtRush=0; // seconds left of catching up after the time of day is changed
+let xcAt=0;const RT_MAX=900;let rtRush=0; // seconds left of catching up after the time of day is changed
 function updateRoadTraffic(dt){
   if(!RT.spawn.length)return;dt=Math.min(dt,.25);
   const want=rtWant(),rush=rtRush>0;rtRush-=dt;rtTimer-=dt;
@@ -2849,10 +2896,12 @@ function updateRoadTraffic(dt){
   LV.boom(TRAINS.crossing(trMs)||FREIGHT.XG.some(g=>g.shared&&g.shut));LV.booms();
   // anything held up on a crossing by the traffic ahead is taken off the road before the train gets there
   FREIGHT.XG.forEach(g=>{if(g.near)for(const l of[RTV,BUSV])l.forEach(v=>{if(v.bd&&!v.dead&&(g.on||v.v<4)&&FREIGHT.fouls(g,v.bd)){v.dead=true;LV.cleared=(LV.cleared||0)+1;}});});
+  // the same on the passenger line: it shuts about 25 s ahead, so whoever is still on it after 12 s is stuck behind the traffic
+  if(!TRAINS.crossing(trMs))xcAt=simT;else if(simT-xcAt>12){const X=TRAINS.XC;for(const l of[RTV,BUSV])l.forEach(v=>{if(v.bd&&!v.dead&&v.bd.some(b=>Math.abs(b.y-X.y)<6+b.hl*Math.abs(b.s)+b.hw*Math.abs(b.c)&&Math.abs(b.x-X.x)<14&&Math.abs(b.z||0)<3)){v.dead=true;LV.cleared=(LV.cleared||0)+1;}});}
   for(const v of RTV){
     if(!v.done&&v.C[v.C.length-1]<v.s+140)rtRoute(v,v.s+170);
     if((v.lq=(v.lq??v.seed*.4)-dt)<=0){v.lq=.4;rtLane(v);}
-    if(LV.go(v,dt,v.slow&&v.slow.t>simT?v.slow.v:40))v.dead=true;rtPlace(v);rtTrim(v);
+    if(LV.go(v,dt,v.slow&&v.slow.t>simT?v.slow.v:40))v.dead=true;rtPlace(v);rtTrim(v);{const k=rtWink(v);if(k)v.wks=v.s;if(k||v.s>(v.wks||0)+3)v.ind=k;}
     if(v.v>3||v.s<v.yl)v.still=0;else if(v.v<.5&&(v.still=(v.still||0)+dt)>(v.plan?240:80)&&!rtSeen(v))v.dead=true; // missed the lights for too long: takes a side street, out of sight
     const over=v.ricky||v.s<v.yl?false:v.plan?nB>wB*1.3+1:nL>want*1.08,seen=(v.wait>7||over)&&rtSeen(v);
     if(!(v.s<v.yl)&&(v.wait>(v.plan?150:seen?60:25)||(v.wait>(v.plan?40:7)&&!seen&&rtStuck(v))))if(LV.atBooms(v))v.wait=5;else{v.dead=true;LV.gaveUp=(LV.gaveUp||0)+1;if(seen)LV.seenUp=(LV.seenUp||0)+1;} // boxed in: turn off the road, out of sight if possible
@@ -2861,11 +2910,12 @@ function updateRoadTraffic(dt){
   for(let i=RTV.length-1;i>=0;i--)if(RTV[i].dead){LV.free(RTV[i]);if(RTV[i].bay)RTV[i].bay.busy=false;RTV.splice(i,1);}
 }
 /* map view: tail lights after dark, brake lights at any hour */
-const tails=(v,x,y,s,z,lit)=>{for(const k of[-s,s]){if(v.brake)box(x-.15,y+k-.3,.3,.6,z+.35,'#ff2a1a','#ff2a1a',false,z-.15);if(lit)lamp(x,y+k,z,v.brake?8:6,'red',v.brake?.95:.7);}};
+const winking=v=>v.ind&&(performance.now()/1e3*1.45+(v.seed||0))%1<.5?v.ind:0,winks=(v,x,y,s,z)=>{const k=winking(v)*(s+.25);if(k)box(x-.18,y+k-.3,.36,.6,z+.4,'#ffa21a','#ffa21a',false,z-.15);};
+const tails=(v,x,y,s,z,lit)=>{winks(v,x,y,s,z);for(const k of[-s,s]){if(v.brake)box(x-.15,y+k-.3,.3,.6,z+.35,'#ff2a1a','#ff2a1a',false,z-.15);if(lit)lamp(x,y+k,z,v.brake?8:6,'red',v.brake?.95:.7);}};
 /* map view: a tractor and its trailers, each at its own angle */
 function drawArt(v){const lit=env.lights>.04;(v.pc||[]).slice().sort((a,b)=>depth(a[1],a[2])-depth(b[1],b[2])).forEach(p=>{const[k,x,y,a,x0,x1]=p,dk=v.road?rtDeckAt(x,y):null,z=dk?dk.z:0,W=v.W,by=y-W/2;
   withFrame(x,y,a,()=>{if(env.shA>.02&&!dk)shadowRect(x+x0,by,x1-x0,W,4);const wh=q=>q.forEach(o=>box(x+o-.5,by-.1,1,W+.2,z+1,'#1d1f21','#111',false,z));
-    if(k==='cab'){const B=v.m==='bonnet',r=B?2.4:v.m==='cabover'?2.7:3.1;wh([-.68,.68,B?5.2:3.95]);box(x-1.6,y-.5,r+1.6,1,z+1.05,'#4b5257','#30363b',false,z+.7);tank0(x,y,z);if(B)box(x+4.3,y-.85,2,1.7,z+2,v.cab,shade(v.cab,.94),false,z+.7);box(x+r,by,(B?4.3:5.3)-r,W,z+3.25,v.cab,shade(v.cab,.94),false,z+.7);box(x+r,by+.2,(B?3.6:4.7)-r,W-.4,z+3.95,v.cab,shade(v.cab,.94),false,z+3.25);box(x+(B?4.25:5.28),by+.15,.1,W-.3,z+3,'#27343f','#27343f',false,z+2.05);if(lit){lamp(x+x1,y-.9,z+1,13,'warm',.8);lamp(x+x1,y+.9,z+1,13,'warm',.8);}}
+    if(k==='cab'){const B=v.m==='bonnet',r=B?2.4:v.m==='cabover'?2.7:3.1;wh([-.68,.68,B?5.2:3.95]);box(x-1.6,y-.5,r+1.6,1,z+1.05,'#4b5257','#30363b',false,z+.7);tank0(x,y,z);if(B)box(x+4.3,y-.85,2,1.7,z+2,v.cab,shade(v.cab,.94),false,z+.7);box(x+r,by,(B?4.3:5.3)-r,W,z+3.25,v.cab,shade(v.cab,.94),false,z+.7);box(x+r,by+.2,(B?3.6:4.7)-r,W-.4,z+3.95,v.cab,shade(v.cab,.94),false,z+3.25);box(x+(B?4.25:5.28),by+.15,.1,W-.3,z+3,'#27343f','#27343f',false,z+2.05);winks(v,x+x1,y,.9,z+1);if(lit){lamp(x+x1,y-.9,z+1,13,'warm',.8);lamp(x+x1,y+.9,z+1,13,'warm',.8);}}
     else{const c=k==='dog'?v.fr2:v.fr;wh(k==='dog'?[2.5,1.25,-.75,-1.95,-3.05]:v.trl==='tipSemi'?[-6.5,-7.75,-9]:v.trl==='curtain'?[-8.2,-9.45,-10.7]:[-7.75,-9,-10.25]);box(x+x0,by+.1,x1-x0,W-.2,z+1.42,c,shade(c,.8),false,z+1.05);
       if(v.trl==='curtain')box(x+x0+.1,by,x1-x0+.2,W,z+4.2,'#e4e7e8',v.col,false,z+1.3);else if(v.trl==='tipSemi')box(x+x0+.1,by,x1-x0,W,z+3.15,'#59616a',v.col,false,z+1.4);
       (v.loaded?[['trl',-5.15,12.19,v.box]]:v.load).forEach(l=>{if(l[0]===k)box(x+l[1]-l[2]/2,by+.05,l[2],W-.1,z+4.02,shade(l[3],1.12),l[3],false,z+1.43);});
@@ -2882,7 +2932,7 @@ function drawRoadVeh(v){if(v.t==='semi')return drawArt(v);if(v.t==='moto'&&!rtDe
     else if(v.t==='van'){wh(-L*.27,1.8);wh(L*.27,1.8);box(bx,by,L,W,z+3.6,v.col,v.col,false,z+.5);box(x+L*.18,by+.3,L*.3,W-.6,z+3.2,'#2c3946','#2c3946',false,z+2);}
     else if(v.t==='truck'){wh(-L*.3,2);wh(L*.32,2);box(bx,by,L*.3,W,z+4,v.col,v.col,false,z+.6);box(bx+L*.3+.4,by,L*.7-.4,W,z+5.6,'#d9dde0','#aab1b6',false,z+1);}
     if(lit){const f=x+L/2,s=W*.32;lamp(f,y-s,z+1.6,13,'warm',.8);lamp(f,y+s,z+1.6,13,'warm',.8);}
-    tails(v,x-L/2,y,W*.32,z+1.6,lit);
+    tails(v,x-L/2,y,W*.32,z+1.6,lit);winks(v,x+L/2,y,W*.32,z+1.6);
   });}
 const rtVis=v=>v.px>VIS[0]&&v.px<VIS[2]&&v.py>VIS[1]&&v.py<VIS[3]&&!rtHidden(v.px,v.py,rtDeckAt(v.px,v.py)?.z||0);
 function addRoadTraffic(add){RTV.forEach(v=>{if(v.px===undefined||!rtVis(v))return;const dk=rtDeckAt(v.px,v.py);
@@ -2896,7 +2946,7 @@ function drawRoadMarks(){ctx.strokeStyle=shade('#e9e9e2',env.kG);ctx.lineWidth=M
 function deckMarks(g,x0,y0){const b=BRG.find(b=>b.g===g),c=shade('#e9e9e2',env.kT);for(const L of[MARKS.solid,MARKS.broken])for(const l of L){if(l[0].length<3||rtDeckAt(l[0][0],l[0][1])?.b!==b)continue;let o=null;for(const p of l){const dx=p[0]-g.S[0],dy=p[1]-g.S[1],q=[x0+dx*b.ex+dy*b.ey,y0-dx*b.ey+dy*b.ex,p[2]+.12];if(o)line3(...o,...q,.3,c);o=q;}}}
 function drawRider(v){const x=v.px,y=v.py,k=v.g===undefined?1:v.g,m=v.t==='moto',L=v.L*k,w=(m?.5:.35)*k;withFrame(x,y,v.ang,()=>{if(env.shA>.02)shadowRect(x-L/2,y-w/2,L,w,1.6);
   for(const s of[-1,1])box(x+s*L*.34-.3*k,y-.08,.6*k,.16,.66*k,'#17191c','#111',false,0);if(m)box(x-L*.3,y-w/2,L*.62,w,.95*k,v.col,v.col,false,.4*k);
-  box(x-.3*k,y-.24*k,.5*k,.48*k,1.55*k,m?v.jk:v.col,m?v.jk:v.col,false,.8*k);box(x-.05*k,y-.14*k,.28*k,.28*k,1.85*k,'#f1f2f0','#d9dbd8',false,1.55*k);
+  box(x-.3*k,y-.24*k,.5*k,.48*k,1.55*k,m?v.jk:v.col,m?v.jk:v.col,false,.8*k);box(x-.05*k,y-.14*k,.28*k,.28*k,1.85*k,'#f1f2f0','#d9dbd8',false,1.55*k);if(m){winks(v,x+L*.35,y,0,.85);winks(v,x-L*.4,y,0,.85);}
   if(env.lights>.04&&k>.5){lamp(x+L/2,y,.9,m?11:5,'warm',m?.8:.5);lamp(x-L/2,y,.8,m?5:3,'red',.7);}});}
 function addCyclists(add){CYC.V.forEach(v=>{if(cam.z>.8&&rtVis(v))add(lay(v.px,v.py),depth(v.px,v.py),()=>drawRider(v));});}
 function drawCycleLanes(){ctx.strokeStyle=shade('#e9e9e2',env.kG);ctx.lineWidth=Math.max(.5,.16*cam.z*VW.S);ctx.beginPath();CYC.lines.forEach(l=>{if(!l.some(p=>p[0]>VIS[0]&&p[0]<VIS[2]&&p[1]>VIS[1]&&p[1]<VIS[3]))return;l.forEach((p,i)=>{const q=P(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});});ctx.stroke();}
@@ -2984,21 +3034,21 @@ function updateBuses(dt){
   busScan-=dt;if(busScan<=0){const first=!BUSV.length;busScan=.5;const have=new Set(BUSV.map(v=>v.key));
     for(const b of[0,1]){const D=d0-b*864e5,q=sec+b*86400;for(const t of BUS.day(D)){if(q<t.t0-(t.stn?80:0)||q>t.t1-20)continue;const key=D+'|'+t.id;if(!have.has(key)&&(first||q<t.t0+90))busSpawn(t,key,D,q,first);}}}
   const n=Math.max(1,Math.ceil(dt/.1)),h=dt/n;
-  for(const v of BUSV){const r=v.trip.r,u=(ms-v.day0)/1e3-v.trip.t0,sD=BUS.sched(r,u);
+  for(const v of BUSV){let away=1e9;const r=v.trip.r,u=(ms-v.day0)/1e3-v.trip.t0,sD=BUS.sched(r,u);
     if(v.s-sD>420||u>r[4]+1200){v.dead=true;continue;} // held up by lights and traffic it runs late, as a real one does; 20 minutes behind it is given up
     for(let i=0;i<n&&!v.dead;i++){
       let tgt=v.path.v[Math.min(v.path.v.length-1,Math.floor(v.s/4))];for(let a=1;a<5;a++){const q=v.path.v[Math.min(v.path.v.length-1,Math.floor(v.s/4)+a)];tgt=Math.min(tgt,Math.sqrt(q*q+2*1.3*a*4));}
       const stn=inStn(v.px,v.py);if(stn)tgt=Math.min(tgt,5);else tgt=Math.min(tgt,12+clamp((sD-v.s)/40,-4,3));
-      const atEnd=v.nx>=r[1].length,ds=atEnd?1e9:BUSPAX.target(v,v.nx)-v.s;
+      const atEnd=v.nx>=r[1].length,ds=atEnd?1e9:BUSPAX.target(v,v.nx)-v.s;away=ds;
       if(ds<45&&ds>.7&&BUSPAX.pass(v,u)){v.nx++;continue;}
       if(ds<.7){ // at a stop: doors open until everyone is on or off, then hold until the timetable says go
         v.v=0;LV.go(v,h,0);v.wait=0;v.hold+=h;const using=BUSPAX.serve(v,h),last=v.nx===r[1].length-1,done=last&&r[4]<=r[2][v.nx]+1;
-        const go=q=>!using&&(done?v.hold>35-q:v.hold>(v.nx===0&&v.trip.stn?0:5)-q&&u>=r[2][v.nx]-(v.nx?8:0)-q),shut=go(BUSDOOR); // doors start to close early enough to be shut when it is time to go, and open again for anyone who still wants to use them
+        const go=q=>!using&&(done?v.hold>35-q:v.hold>(v.nx===0&&v.trip.stn?0:5)-q&&u>=r[2][v.nx]-(v.nx?8:0)-q),shut=go(BUSDOOR);v.off=shut?v.s:0; // doors start to close early enough to be shut when it is time to go, and open again for anyone who still wants to use them
         v.dr=clamp(v.dr+(shut?-h:v.hold>.5&&(using||v.dr>0)?h:0)/BUSDOOR,0,1);
         if(go(0)&&v.dr<=0){if(done)v.dead=true;else{BUSPAX.go(v);v.nx++;v.hold=0;}}continue;}
       tgt=Math.min(tgt,Math.sqrt(2*1.2*Math.max(ds,0))+.25);
       LV.go(v,h,tgt);if(LV.atBooms(v))v.wait=0;if(v.wait>90||v.s>v.path.L-v.L/2-.1)v.dead=true;}
-    busPlace(v);}
+    busPlace(v);v.ind=busWink(v,away);}
   for(let i=BUSV.length-1;i>=0;i--)if(BUSV[i].dead){BUSPAX.gone(BUSV[i]);LV.free(BUSV[i]);if(selected===BUSV[i])selectShip(null);BUSV.splice(i,1);}
   BUSPAX.update(dt,ms);
 }
@@ -3008,7 +3058,7 @@ function drawBus(v){const lit=env.lights>.04;
     for(const w of front&&rear?[-3.6,3.9]:front?[7.8,1.6]:[-4.6])box(x+w-.55,by-.12,1.1,W+.24,z+1.1,'#1d1f21','#111',false,z);
     box(bx,by,L,W,z+1.45,BUSC.body,BUSC.body,false,z+.35);box(bx-.02,by-.02,L+.04,W+.04,z+1.72,BUSC.green,BUSC.green,false,z+1.45);box(bx+.03,by+.03,L-.06,W-.06,z+2.95,BUSC.glass,BUSC.glass,false,z+1.72);box(bx,by,L,W,z+3.4,BUSC.roof,BUSC.body,false,z+2.95);
     if(front)box(x+x1-6.4,by+.5,3.6,W-1,z+3.8,BUSC.roof,BUSC.body,false,z+3.4);if(rear)box(bx+.5,by+.5,2.6,W-1,z+3.75,BUSC.roof,BUSC.body,false,z+3.4);
-    if(lit){if(front){lamp(x+x1,y-.9,z+1,12,'warm',.8);lamp(x+x1,y+.9,z+1,12,'warm',.8);}}if(rear)tails(v,bx,y,1,z+1.2,lit);});};
+    if(lit){if(front){lamp(x+x1,y-.9,z+1,12,'warm',.8);lamp(x+x1,y+.9,z+1,12,'warm',.8);}}if(front)winks(v,x+x1,y,1,z+1.2);if(rear)tails(v,bx,y,1,z+1.2,lit);});};
   if(v.ty==='art'){part(v.jx,v.jy,v.ang2,-8,-.4,false,true);part(v.jx,v.jy,v.ang,-.2,11.8,true,false);}else part(v.px,v.py,v.ang,-7,7,true,true);}
 function addBuses(add){BUSV.forEach(v=>{if(!rtVis(v))return;const dk=rtDeckAt(v.px,v.py);if(dk)add(3,depth(dk.b.cx,dk.b.cy)+.5,()=>drawBus(v));else add(lay(v.px,v.py),depth(v.px,v.py),()=>drawBus(v));});}
 function labelBus(v){const sel=v===selected||PT.is('B',v);if(!sel&&cam.z<(window.R3D?1.5:.9))return;const dk=rtDeckAt(v.px,v.py),q=P(v.px,v.py,(dk?dk.z:0)+6),s=sel?v.trip.h[0]+' '+v.trip.h[1]:v.trip.h[0];ctx.font='600 11px "JetBrains Mono",ui-monospace,monospace';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(8,16,22,.85)';ctx.strokeText(s,q[0],q[1]);ctx.fillStyle=sel?'#ffd166':'#d7f26a';ctx.fillText(s,q[0],q[1]);}
@@ -3269,7 +3319,7 @@ updateWxSrc();fetchWeather();fetchSea();setInterval(fetchWeather,300000);setInte
 PT.init();window.PTREADY=true;stats();requestAnimationFrame(frame);
 </script>
 <script>const LMK3D={labels:[]};window.THUMBS={"arts":"cdb2a0","basilica":"85d268","bathers":"5d2ee8","bellaroma":"bf2cf9","bonscott":"9490f9","cannon":"a25737","chambers":"b9fbd2","cicerellos":"2d1be4","corvettes":"b08e16","courthouse":"7320de","creatures":"510d7c","elders":"867ff8","esplanade":"418594","explorers":"6ba2fc","fishers":"495f1d","fishing":"2a457b","forrest":"440f02","freosocial":"42c9f3","gatehouse":"1f8353","grilld":"4b8a70","heirloom":"6dc246","highams":"2bd54c","highstreet":"79f432","hospital":"430d3c","hospitalpark":"b493ae","jshed":"62d257","kailis":"580311","kings":"7b200b","macdonald":"a00613","mall":"094223","mantle":"cab7d7","mariners":"97aac1","marines":"3a029c","markets":"215e9f","marmion":"258a1c","metropolis":"6248ce","monument":"d045af","museum":"eed8f3","netherlands":"b75a99","nfsoldier":"a8bb82","norfolk":"db0c12","oconnor":"42e852","oval":"66e081","ovens":"c911bb","pearses":"4e8b3a","periscope":"5e0d60","portsbuilding":"af51e5","prison":"f3c636","roundhouse":"458d7e","royalnavy":"b103f2","scots":"09c7a0","station":"d08ca4","stjohns":"693141","strip":"f28ab8","synagogue":"53877e","tafe":"084278","taylor":"faa5d1","tomedwards":"185ad3","torpedo":"29d2b4","townhall":"35ff46","tunnel":"0330c1","unionstores":"73cc89","welcome":"d6fb02","wheel":"d8af51","woolies":"a452b7","wrecks":"805ce3"};</script>
-<script type="module" src="/3d/r3d.js?v=139" onerror="LOAD.fail()"></script>
+<script type="module" src="/3d/r3d.js?v=140" onerror="LOAD.fail()"></script>
 <script src="/sound.js?v=11"></script>
 <script>
 (function(){

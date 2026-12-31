@@ -24,7 +24,7 @@ sub('<button type="button" id="menuRadio">','<button type="button" id="menuHunt"
 sub('  <details name="menu"><summary>Landmarks</summary><div id="lmlist"></div></details>\n','');
 sub("const cv=document.getElementById('c');let ctx=cv.getContext('2d');","const cv=document.getElementById('c'),ov=document.getElementById('ov');let ctx=ov.getContext('2d');");
 sub("cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';}","ov.width=W*DPR;ov.height=H*DPR;for(const e of[cv,ov]){e.style.width=W+'px';e.style.height=H+'px';}if(window.R3D)R3D.size();}");
-sub('<script src="/geo.js"></script>','<script src="/geo.js"></script>');sub('<script src="/observed.js"></script>','<script src="/3d/observed.js"></script>');sub('<script src="/landmarks.js"></script>','<script>const LMK3D={labels:[]};</script>\n<script type="module" src="/3d/r3d.js?v=139" onerror="LOAD.fail()"></script>');
+sub('<script src="/geo.js"></script>','<script src="/geo.js"></script>');sub('<script src="/observed.js"></script>','<script src="/3d/observed.js"></script>');sub('<script src="/landmarks.js"></script>','<script>const LMK3D={labels:[]};</script>\n<script type="module" src="/3d/r3d.js?v=140" onerror="LOAD.fail()"></script>');
 sub('updateEnv(dt);update(dt);draw(now/1000);','updateEnv(dt);update(dt);if(window.R3D)R3D.frame(now/1000,dt);');
 // crane positions and colours follow the Victoria Quay harbourcam (29 Dec 2026): white at the seaward terminal, one with a striped boom, red and yellow upriver
 sub("[-60,0,60].forEach(o=>cranes.push({b,cx:b.x+o,liv:(b.id==='CT3'||b.id==='CT4')?'wht':'org'","({CT1:[-30],CT2:[-66,0,58],CT3:[-80,64],CT4:[-66,0,62]})[b.id].forEach(o=>cranes.push({b,cx:b.x+o,liv:b.id==='CT1'||b.id==='CT2'?'wht':b.id==='CT3'&&o<0?'str':'org'");
