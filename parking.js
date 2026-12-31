@@ -48,10 +48,14 @@ const PARKING=(function(){
   // how fast to drive each stretch: walking pace into the bay, slower the tighter the bend
   const pace=(P,top,ends)=>{const n=P.length,C=[0];for(let i=1;i<n;i++)C.push(C[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));return P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],u=unit(a,p),v=unit(p,b),t=i&&i<n-1?Math.acos(clamp(u[0]*v[0]+u[1]*v[1],-1,1)):0,r=t>.02?Math.max(3,Math.hypot(b[0]-a[0],b[1]-a[1])/2/t):99;return Math.max(1.6,Math.min(top,Math.sqrt(1.9*r),ends?1.6+Math.sqrt(Math.max(0,C[n-1]-C[i]-1.5)*1.6):99));});};
   const hold=(v,s)=>{v.limAt=q=>{LV.at(v,q);return Math.max(v.V[v.ai],0)*(v.free?Math.min(1,v.spd*v.k):1);};};
+  /* indicators: v.pw lists the bends of the way in or out, [from, to, side]. On the street the signal starts as early as for any other turn, in the car park a car's length or two before */
+  function bends(v,from,to){const L=[],hd=s=>{const a=LV.at(v,s-.6),b=LV.at(v,s+.6);return Math.atan2(b[1]-a[1],b[0]-a[0]);},wr=a=>Math.atan2(Math.sin(a),Math.cos(a));let z=null;for(let s=from;s<=to;s+=1){const t=wr(hd(s+4)-hd(s-4)),k=Math.abs(t)>.55?Math.sign(t):0;if(z&&z[2]===k&&k)z[1]=s+2;else if(k)L.push(z=[s-1,s+2,k]);else z=null;}return L;}
+  function wink(v){if(!v.pw)return rtWink(v);if(v.pw.end<v.s){v.pw=null;return rtWink(v);}const f=v.s+v.L/2,z=v.pw.find(z=>v.s<z[1]);if(v.pk&&v.pk.out===undefined&&v.s<v.pk.s0-14){const o=rtWink(v);if(o)return o;}/* another turn comes first */
+    return z&&z[0]-f<(z===v.pw[0]&&v.pk&&v.pk.out===undefined?winkLead(v.pk.s.eI.e.sp):18)?z[2]:0;}
   /* A driver on the road decides to turn in: the road ahead ends at the way into the bay. rtRoute() in map/index.html calls lay() when it gets there. */
   function lay(v){const s=v.pk.s,P=s.I,L=pace(P,s.kind==='truck'?6:4.6,true),e=s.eI.e,c0=v.C[v.C.length-1];
     const d=unit(P[0],P[1]),q=P[Math.min(P.length-1,14)],right=e.dx*(q[1]-P[0][1])-e.dy*(q[0]-P[0][0])>1&&!e.one;
-    P.forEach((p,i)=>rtPut(v,p[0],p[1],L[i]));v.pk.s0=c0;v.pk.in=c0+s.clear;v.done=true;v.end=v.C[v.C.length-1];
+    P.forEach((p,i)=>rtPut(v,p[0],p[1],L[i]));v.pk.s0=c0;v.pk.in=c0+s.clear;v.done=true;v.end=v.C[v.C.length-1];v.pw=bends(v,c0-2,v.end-1);v.pw.end=1e9;
     if(right){v.sg.push([c0+1.4,'stop','give']);v.H.push([c0+2,c0+s.clear]);}} // across the traffic coming the other way
   function turnIn(s){ // somebody already on the road near by, whose way is not laid as far as the turn yet: they change their mind and head for this bay
     let best=null,bd=1500;for(const v of RTV){if(v.pk||v.plan||v.lot||v.dead||v.done||v.ricky||!fits(s,v)||v.L>7.3)continue;for(let i=v.qi+1;i<v.q.length;i++){const q=v.q[i],k=s.dist.get(q.e);if(k===undefined)continue;const d=q.d-v.q[0].d+k;if(d<bd){bd=d;best=[v,i];}break;}}
@@ -61,7 +65,7 @@ const PARKING=(function(){
   const due=v=>v.pk&&v.q[v.qi]&&(v.pk.q?v.q[v.qi]===v.pk.q:v.q[v.qi].e===v.pk.e&&v.qi===v.q.length-1&&v.pi>=v.plan.length-1);
   function cancel(v){const s=v.pk.s;v.pk=null;v.qx=false;if(s.v===v){s.v=null;s.st='empty';s.t=rnd(3,12);}}
   // the vehicle has stopped in its bay (called by the traffic loop as it takes it off the road)
-  function arrive(v){const s=v.pk.s;s.v=Object.assign(v,{dead:false,lot:0,at:s,v:0,brake:false,slow:null,ls:[],q:[]});v.pk=null;LV.free(v);s.st='out';s.t=0;s.dr=[0,0,0,0];
+  function arrive(v){const s=v.pk.s;s.v=Object.assign(v,{dead:false,lot:0,at:s,v:0,brake:false,slow:null,ls:[],q:[],pw:null,ind:0,wks:0,tk:null,li:null});v.pk=null;LV.free(v);s.st='out';s.t=0;s.dr=[0,0,0,0];
     const n=s.kind==='truck'?1:Math.random()<.46?1:Math.random()<.68||/^ute[HT]/.test(v.m)||v.t==='van'?2:Math.random()<.6?3:4,seats=n===1?[0]:n===2?[0,1]:n===3?[0,1,s.left?3:2]:[0,1,2,3];s.on=1.4;
     const h=PEOPLE.hourOf(PEOPLE.now()),late=h>19||h<5;s.grp=seats.filter(k=>s.left||SEATS[k][1]>0||s.kind==='truck').map((k,i)=>{const p=PEOPLE.look(late);if(k>1&&Math.random()<.5)p.k=rnd(.62,.8);if(s.kind==='truck'){p.sh='#d7e23a';p.tr='#e9ecee';p.pt='#26364f';}Object.assign(p,{slot:-1,ph:Math.random()*6,seat:k,t0:1.5+i*GAP,io:1,d:0,q:null});p.path=way(s,k);return p;});}
   // from a door to the footpath
@@ -74,7 +78,7 @@ const PARKING=(function(){
   function backOut(s){const v=s.v,P=s.R;Object.assign(v,{X:P.map(p=>p[0]),Y:P.map(p=>p[1]),C:[0],V:pace(P,1.8,false),H:[],sg:[],es:[],rev:true,done:true,free:false,wait:0,v:0,acc:1.6,B:6,spd:1,k:1,retry:0,by:null,gv:null,sn:[],q:[],ls:[]});for(let i=1;i<P.length;i++)v.C.push(v.C[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));v.end=v.C[P.length-1];v.rl=0;hold(v);v.pk={s,s0:-9,in:-9};if(!LV.start(v,0)){LV.free(v);v.pk=null;return false;}return true;}
   function driveOff(s){const v=s.v,P=s.O,e=s.eO.e,u=s.eO.u,tr=s.kind==='truck',L=pace(P,tr?6:4.8,false),C=[0];for(let i=1;i<P.length;i++)C.push(C[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const n=C[C.length-1],rl=v.rl||0,was={...v},old=v.cl;v.cl=[];LV.free(v);v.cl=[];
     Object.assign(v,{rev:false,ln:0,wait:0,z:0,dead:false,hid:false,X:P.map(p=>p[0]),Y:P.map(p=>p[1]),C,V:L,H:[],sg:[],es:[[n,e]],le:e,u,acc:tr?2.6:3.4,B:11,...rtPath(e),v:0,hv:tr?1:0,k:rnd(.88,1),spd:tr?.88:1,done:false,retry:0,by:null,gv:null,okS:undefined,rk:1e9,slow:null,lot:n,rl,end:1e9,trimAt:0,free:true,still:0,lq:.4,qL:null,plan:undefined,pi:undefined});
-    if(tr){v.plan=s.go.p;v.pi=0;v.cr=s.go;}rtGate(v,v.q[0]);v.sg.push([s.stop,'stop']);v.H.push([s.stop+.6,n+6]);hold(v);v.pk={s,s0:-9,out:n};rtRoute(v,n+160);if(!LV.start(v,0)){for(const k in v)if(!(k in was))delete v[k];Object.assign(v,was);return false;}old.forEach(LV.drop);LV.go(v,0,0);rtPlace(v);RTV.push(v);return true;}
+    if(tr){v.plan=s.go.p;v.pi=0;v.cr=s.go;}rtGate(v,v.q[0]);v.sg.push([s.stop,'stop']);v.H.push([s.stop+.6,n+6]);hold(v);v.pk={s,s0:-9,out:n};rtRoute(v,n+160);v.pw=bends(v,1,n+4);v.pw.end=n+6;v.ind=0;v.tk=null;v.li=null;v.wks=0;v.rbs=0;if(!LV.start(v,0)){for(const k in v)if(!(k in was))delete v[k];Object.assign(v,was);return false;}old.forEach(LV.drop);LV.go(v,0,0);rtPlace(v);RTV.push(v);return true;}
 
   /* ---------- the car and people on foot ---------- */
   const inLot=v=>v.s<v.lot||!!v.pk&&v.pk.s0!==undefined&&v.s>v.pk.s0-1;
@@ -128,7 +132,7 @@ const PARKING=(function(){
       if(all&&(s.st==='walk'||s.st==='out')){const g=s.grp;s.grp=[];s.st='parked';if(s.kind==='truck'){g.forEach(p=>leave(s,p));s.t=rnd(120,360);}else{PEOPLE.join(g,s.w,s.s);s.t=rnd(180,800);}s.dr=[0,0,0,0];}
       else if(s.st==='back'){if(s.grp.some(p=>p.d<9)&&!s.lit){s.lit=true;s.on=1.3;s.blip=T;}if(s.grp.some(p=>p.t0>=0))s.st='in';}
       if(s.st==='in'&&all){s.grp.forEach(p=>leave(s,p));s.grp=[];s.st='start';s.t=0;s.on=1;s.lit=false;s.dr=[0,0,0,0];s.v.on=true;}}}
-  return{S,off:v=>inLot(v)||!!v.pk&&v.pk.s0!==undefined&&v.s>v.pk.s0-v.L||v.s<v.szd+v.L,/* turning in or out, for the audits */watch,worth,door,side:(s,p)=>s.kind==='truck'?1:SEATS[p.seat][1],keep:near,nose,step,crowd,lay,due,cancel,arrive,inLot,folk,stop,here,seats,near,get T(){return T;},
+  return{S,wink,off:v=>inLot(v)||!!v.pk&&v.pk.s0!==undefined&&v.s>v.pk.s0-v.L||v.s<v.szd+v.L,/* turning in or out, for the audits */watch,worth,door,side:(s,p)=>s.kind==='truck'?1:SEATS[p.seat][1],keep:near,nose,step,crowd,lay,due,cancel,arrive,inLot,folk,stop,here,seats,near,get T(){return T;},
     truckBay:(x,y)=>D.trucks.some(t=>{for(let i=0;i<t[4].length;i+=2)if(Math.hypot(t[4][i]-x,t[4][i+1]-y)<1)return true;return false;}),
     // every parked, arriving or departing vehicle that the traffic list does not hold
     get still(){return S.filter(s=>s.v&&s.st!=='coming'&&s.st!=='go').map(s=>s.v);},

@@ -1,7 +1,7 @@
 /* Concrete kerbs along both sides of every road, round corners and round traffic islands. They follow the edge of the road surface, so a kerb is always where the road stops.
    GAPS (kerbs-data.js, built by tools/roads/build-edges.py) lists where there is none: bridge ends, yard gates, level crossings; and where it drops to the road at a pedestrian crossing.
    Real kerbs are about 150 mm high; the top is drawn 420 mm wide so it can be seen from the usual height. Everything is built flat, and terrain.js lays it over the hills. */
-import {GAPS} from './kerbs-data.js?v=2';
+import {GAPS} from './kerbs-data.js?v=3';
 const UP=.36,DOWN=.225,FOOT=.12,ROAD=.17,WIDE=.42;
 export function makeKerbs({THREE,GY,add,rings,mat,low}){
   const C=16,grid=new Map(),key=(i,j)=>i*20000+j;GAPS.forEach(g=>{for(let i=Math.floor((g[0]-g[2])/C);i<=Math.floor((g[0]+g[2])/C);i++)for(let j=Math.floor((g[1]-g[2])/C);j<=Math.floor((g[1]+g[2])/C);j++){const k=key(i,j);let l=grid.get(k);if(!l)grid.set(k,l=[]);l.push(g);}});
