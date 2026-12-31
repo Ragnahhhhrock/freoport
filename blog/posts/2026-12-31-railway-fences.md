@@ -1,7 +1,7 @@
 ---
 title: The railway is now fenced on both sides
 date: 2026-12-31
-time: 10:56
+time: 12:16
 type: feature
 category: Scenery
 summary: About 12 km of fencing now lines the tracks through Fremantle, so people, drivers and animals can no longer wander on to the line.
