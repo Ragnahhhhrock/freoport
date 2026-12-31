@@ -1,7 +1,7 @@
 ---
 title: People now get in and out of their cars and trucks
 date: 2026-12-31
-time: 12:19
+time: 17:37
 type: feature
 category: Roads & Traffic
 summary: Cars pull off the street into Fremantle's car parks, the doors open and people walk off into town. Later somebody comes back, gets in, starts up and drives away.
