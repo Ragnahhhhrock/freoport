@@ -1405,3 +1405,8 @@ Viewed only; nothing is stored in the repo or shown on the site.
 - Wikimedia Commons: Victoria Pavilion, Fremantle.JPG and Fremantle Oval entry sign.JPG (Gruyere, CC BY-SA 3.0); Victoria Pavilion, Fremantle, July 2023 (Calistemon, CC BY-SA 4.0); 2013-08-11 0848 Victoria Pavillion east end.JPG (Sam Wilson, CC BY-SA 2.5 au); FremantleOvalStadium in 2010.jpg (JarrahTree, CC BY 2.5 au); FrontWall FremantleOval 2005 SMC.jpg (SeanMack, CC BY-SA 3.0); SFFC members stand.JPG (Docker dave, public domain); Fremantle Oval - panoramio (Ché Lydia Xyang, CC BY-SA 3.0); Fremantle Oval 1 to 4 (Mrgoggins90, CC BY-SA 4.0)
 - [Victoria Pavilion, Wikipedia](https://en.wikipedia.org/wiki/Victoria_Pavilion_(Fremantle)); [Victoria Pavilion, inHerit place 874](https://inherit.dplh.wa.gov.au/Public/Inventory/Details/440cdcd3-5132-4d11-ac23-79061fa65a85)
 - Police complex: [Invest Fremantle](https://investfremantle.com.au/major-projects-advocacy) (due mid-2027), [WA Government, 3 Dec 2024](https://www.wa.gov.au/government/media-statements) (four storeys)
+## Fences beside the railway (`3d/fences.js`, 31 Dec 2026)
+Viewed only; nothing is stored in the repo or shown on the site.
+- Google Street View: Bathers Beach August 2018 and Mews Road November 2024 (looped wire); Victoria Quay car park April 2024 (looped wire, cream wall); Peter Hughes Drive and Beach Street June 2024; Curtin Avenue April 2026; Tydeman Road level crossing May 2026
+- OpenStreetMap ways 1030848948, 1030848949, 1030848958, 1030848961 (1.5 m metal fence), 1085236372 and 1085236373
+- [Access to PTA property](https://www.pta.wa.gov.au/about-us/how-to-contact-us/access-to-pta-property): the rail reserve is a fenced-off corridor

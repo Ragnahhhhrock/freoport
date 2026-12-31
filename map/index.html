@@ -225,7 +225,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/ricky-is-riding-his-motorbike-up-and-down-the-coast/"><img src="/blog/img/thumbs/rickys-ride.jpg?v=270070e42d" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Ricky is riding his motorbike up and down the coast</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/fremantle-oval-gets-its-terraces-its-grandstand-and-victoria-pavilion/"><img src="/blog/img/thumbs/fremantle-oval.jpg?v=d3ae906215" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Fremantle Oval gets its terraces, its grandstand and Victoria Pavilion</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
   <details name="menu"><summary>Transport</summary>
@@ -314,7 +314,7 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
 <script src="/wildlife.js?v=6"></script>
 <script src="/people-data.js?v=5"></script>
 <script src="/cafes.js?v=1"></script>
-<script src="/people.js?v=6"></script>
+<script src="/people.js?v=7"></script>
 <script src="/riders.js?v=4"></script>
 <script src="/cyclists.js?v=2"></script>
 <script src="/roadmarks.js?v=1"></script>
