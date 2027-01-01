@@ -1,8 +1,18 @@
-# High scores for Freo Hunt. Cloudflare builds and deploys this folder by itself after every push that changes it (Workers Builds, root directory tools/freohunt-scores).
+# hunt.freoport.com: the Freo Hunt site and its high scores. Cloudflare builds and deploys this folder by itself after every push that changes it (Workers Builds, root directory tools/freohunt-scores).
 name = "freohunt-scores"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+routes = [{ pattern = "hunt.freoport.com", custom_domain = true }]
+
+[build]
+command = "node assemble.js"
+
+[assets]
+directory = "./site"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
 
 [[d1_databases]]
 binding = "DB"

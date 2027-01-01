@@ -18,15 +18,16 @@ import {makeNorfolk,NORFOLK_REPLACED} from './norfolk.js?v=1';
 import {makeWoolStores,WOOL_REPLACED} from './woolstores.js?v=2';
 import {makeHighStreet,HIGH_REPLACED} from './highstreet.js?v=3';
 import {makeShops,SHOPS_REPLACED} from './shops.js?v=1';
-import {makeCarParks,CARPARKS_REPLACED} from './carparks.js?v=1';
+import {makeTownParks,TOWNPARKS_REPLACED} from './townparks.js?v=1';
 import {makeFreoVenues,VENUES_REPLACED} from './freovenues.js?v=3';
 import {makeOval,OVAL_REPLACED} from './oval.js?v=1';
 import {makePrison,PRISON_REPLACED} from './prison.js?v=1';
 import {makeHospital,HOSPITAL_REPLACED} from './hospital.js?v=1';
+import {makeCarParks,CARPARKS_REPLACED} from './carparks.js?v=1';
 import {makeMonument} from './monument.js?v=2';
 import {makeStatues} from './statues.js?v=1';
 import {makeGunDeck,MAST} from './cannon.js?v=3';
-export const REPLACED=[...STRIP_PLOTS,...NORFOLK_REPLACED,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],[2210,793],[1945,905],...HARBOUR_REPLACED,...CAMPUS_REPLACED,...TAFE_REPLACED,...WOOL_REPLACED,...VENUES_REPLACED,...HIGH_REPLACED,...PRISON_REPLACED,...HOSPITAL_REPLACED,...OVAL_REPLACED,...SHOPS_REPLACED,...CARPARKS_REPLACED];
+export const REPLACED=[...STRIP_PLOTS,...NORFOLK_REPLACED,[104,855],[398,1260],[404,1356],[446,1237],[399,1455],[470,1283],[528,1317],[355,1274],[345,1278],[337,1292],[-456,690],[-106,565],[-198,1015],[60,660],[1634,-678],[1553,-655],[1526,-653],[680,-690],[648,-723.5],[667,-724],[812.2,1402.5],[812,1403],[1862,140],[1786,-108],[1964,-6],[1975,0],[1980,-12],[1985,-31],[2003,-52],[2009.5,-57],[2013,-66],[2031,-74],[2039,-85],[2053,-100],[2092,-137],[2103,-159],[2107,-105],[2078,-40],[2024.5,-5],[2030,10],[1990,42],[2210,793],[1945,905],...HARBOUR_REPLACED,...CAMPUS_REPLACED,...TAFE_REPLACED,...WOOL_REPLACED,...VENUES_REPLACED,...HIGH_REPLACED,...PRISON_REPLACED,...HOSPITAL_REPLACED,...OVAL_REPLACED,...CARPARKS_REPLACED,...SHOPS_REPLACED,...TOWNPARKS_REPLACED];
 export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTop,anim,rocks,of}){
   const V3=THREE.Vector3,{B,mats,shape,offset,area,TAU}=makeBuilder(THREE,K,small),D2=Math.PI/180;
   /* root frame at a plan position; a is the direction of local +x measured in plan from +x towards +z */
@@ -212,6 +213,9 @@ export function makeLandmarks({small,low,statues,THREE,K,GY,scene,lamp,sign,blTo
   makePrison({small,THREE,K,root,put,light,text});
   /* ---------- Fremantle Hospital and the car park next door ---------- */
   makeHospital({small,low,THREE,K,GY,root,put,at,light,text});
+
+  /* ---------- the FOMO and Collie Street car parks ---------- */
+  makeCarParks({small,low,THREE,K,GY,root,put,at,light,text});
 
   /* ---------- St John the Evangelist, 1882: steep nave with a rose window over an arcade of lancets, gabled porch, transepts and a stone fleche; no tower ---------- */
   {const b=root(183.2,851.5,0),S='#d5c9ac',C='#eae0c6',RF='#6c7279',g=b.sub(0,0,0,8.5*D2);// local -z is the west front on the square
@@ -434,7 +438,7 @@ makeNorthFreo({small,THREE,K,root,put,at,light,text,fig});
 makeFreoVenues({small,THREE,K,root,put,at,light,text});
 makeHighStreet({small,THREE,root,put,at,light,text});
 makeShops({small,low,THREE,K,GY,root,put,at,light,text,offset});
-makeCarParks({small,low,THREE,K,GY,scene,root,put,at,light,text,offset});
+makeTownParks({small,low,THREE,K,GY,scene,root,put,at,light,text,offset});
 makeOval({small,low,THREE,K,GY,root,put,at,light,text,offset});
 makeEastFreo({small,THREE,K,root,put,at,light,text});
   /* ---------- University of Notre Dame Australia, West End ---------- */

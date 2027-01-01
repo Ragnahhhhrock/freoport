@@ -1,7 +1,8 @@
 /* Loading screen for the 3D home page: the detail slider, then the loading bar. tools/3d/build.js puts this inline, straight after #load3d, so it shows before anything else has arrived.
    Files count for the first 70%, by compressed size; 3d/r3d.js moves the rest as it builds the port. The bar never goes backwards. */
 window.LOAD=(function(){
-  var F=__FILES__,got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
+  if(location.hash==='#hunt'&&location.hostname==='freoport.com')location.replace('https://hunt.freoport.com/'); // old links to the game, before anything loads
+  var HS=window.HUNTSITE,F=__FILES__,got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
   for(var k in F)sum+=F[k][0];
   function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
   function file(u,part){if(!F[u]||(got[u]||0)>=part)return;got[u]=part;var s=0;for(var k in got)s+=got[k]*F[k][0];to(s/sum*70);}
@@ -30,14 +31,14 @@ window.LOAD=(function(){
   var url=(/[?&]detail=(low|medium|high)\b/.exec(location.search)||[])[1],now=url||saved(),box=$('ldBox');
   var level=new Promise(function(go){
     function start(v){var was=url?null:died();
-      if(was){mark();if(was==='low'){location.replace('/map/');return;}v=L[Math.max(0,L.indexOf(was)-1)];save(v);fell=true;$('ldNote').textContent='Your browser closed the port last time, most likely because it ran out of memory. This time it is loading in '+v+' detail. You can change that in the menu, under Detail.';}
+      if(was){mark();if(was==='low'&&!HS){location.replace('/map/');return;}v=L[Math.max(0,L.indexOf(was)-1)];save(v);fell=true;$('ldNote').textContent='Your browser closed the port last time, most likely because it ran out of memory. This time it is loading in '+v+' detail. You can change that '+(HS?'below, under Graphics.':'in the menu, under Detail.');}
       if(!url)watch(v);now=v;(ONLY[v]||[]).forEach(function(u){if(F[u]){sum-=F[u][0];delete F[u];delete got[u];}});box.classList.remove('ask');less(v);wait();go(v);}
-    if(now)return start(now);
+    if(now||HS)return start(now||guess()); // the Freo Hunt site never asks: it picks a level and offers the others at the foot of its front page
     box.classList.add('ask');var f=$('ldAsk'),pick=slider(f,guess());f.addEventListener('submit',function(e){e.preventDefault();var v=pick();save(v);start(v);});
   });
 
   function stop(){dead=true;clearTimeout(note);if(po)po.disconnect();}
-  return{level:level,
+  return{level:level,change:change,
     // the same slider in the menu
     menu:function(d){d.parentNode.hidden=true;var b=d.querySelector('button'),pick=slider(d,L.indexOf(now||'high'),function(w){b.disabled=w===now;b.textContent=w===now?'Showing now':'Reload in '+w+' detail';});
       level.then(function(v){d.parentNode.hidden=false;d.querySelector('input').value=L.indexOf(v);d.querySelector('input').dispatchEvent(new Event('input'));});
@@ -50,8 +51,8 @@ window.LOAD=(function(){
       var o=new Uint8Array(n),i=0;a.forEach(function(c){o.set(c,i);i+=c.length});file(u,1);return o.buffer;},
     // if everything was ready before the name finished typing, let it finish (never more than 2.5 seconds)
     done:function(){to(100);stop();var l=$('load3d'),n=$('ldName'),a=n&&n.lastChild.getAnimations&&n.lastChild.getAnimations()[0],gone=false;
-      function out(){if(gone||!l)return;gone=true;l.classList.add('done');setTimeout(function(){l.remove()},400);}
+      function out(){if(gone||!l)return;gone=true;l.classList.add('done');setTimeout(function(){l.remove();dispatchEvent(new Event('portready'));},400);}
       if(a&&a.playState!=='finished'){a.finished.then(function(){setTimeout(out,450)},out);setTimeout(out,2500);}else out();},
-    fail:function(){stop();var l=$('load3d');if(l)l.innerHTML='<span role="alert">The 3D view could not start in this browser. <a href="/map/">Open the map view</a> instead.</span>';}
+    fail:function(){stop();var l=$('load3d');if(l)l.innerHTML='<span role="alert">'+(HS?'The game could not start in this browser. Try another browser, or update this one.':'The 3D view could not start in this browser. <a href="/map/">Open the map view</a> instead.')+'</span>';}
   };
 })();

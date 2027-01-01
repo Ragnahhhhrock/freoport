@@ -1,11 +1,11 @@
-/* Checks the shopping precincts (3d/shops.js) and car parks (3d/carparks.js): node tools/audit/shops.js [low, medium or high]
+/* Checks the shopping precincts (3d/shops.js) and car parks (3d/townparks.js): node tools/audit/shops.js [low, medium or high]
    bad: corners below 8 m that reach a road, the rail line or the water. walk: places on the walking routes where something solid stands at walking height, other than the posts people step round (SPACE.posts).
-   Both must be empty; 10 Shops groups and 5 Car park groups are expected. Needs playwright; set CHROME to a Chrome binary if it has none. */
+   Both must be empty; 10 Shops groups and 3 Car park groups are expected. Needs playwright; set CHROME to a Chrome binary if it has none. */
 const{chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),root=path.join(__dirname,'../..');
 (async()=>{const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1000,height:640}});p.on('pageerror',e=>console.log('PAGEERR',e.message));
 await p.route(u=>!u.href.startsWith('http://localhost'),r=>r.abort());await p.goto('http://localhost:'+srv.address().port+'/?detail='+(process.argv[2]||'high'),{waitUntil:'commit'});await p.waitForFunction(()=>window.R3D&&window.DIRECTOR&&!document.getElementById('load3d'),null,{timeout:400000,polling:1000});
-const r=await p.evaluate(async()=>{const{lift}=await import('/3d/terrain.js?v=5'),bad={},tris={},cells=new Map();const L=R3D.scene.children.filter(o=>/^(Shops|Car park) /.test(o.name)),n1=L.filter(o=>/^Shops/.test(o.name)).length;if(n1!==10||L.length!==15)bad.count=[n1,L.length];
+const r=await p.evaluate(async()=>{const{lift}=await import('/3d/terrain.js?v=5'),bad={},tris={},cells=new Map();const L=R3D.scene.children.filter(o=>/^(Shops|Car park) /.test(o.name)),n1=L.filter(o=>/^Shops/.test(o.name)).length;if(n1!==10||L.length!==13)bad.count=[n1,L.length];
   // drives that end at a building's own entrance: the round end nearRoad() gives every road is not road there
   const ENDS=[[193,1045,191.9,1036.8],[357,573,359.5,582.5],[328,633,357.5,627.8],[379,674,377.7,668.6],[373,738,380.7,736.4],[159,719,160,725],[48,742,53,764]],end=(x,z)=>ENDS.some(([a,b,c,d])=>Math.hypot(x-c,z-d)<2.9&&(x-c)*(c-a)+(z-d)*(d-b)>0);
   const key=(x,z)=>Math.floor(x*5)+','+Math.floor(z*5);

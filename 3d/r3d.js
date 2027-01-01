@@ -6,7 +6,7 @@ import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=5';
 import {makeKit} from './kit.js?v=13';
 import {makeSlim} from './slim.js?v=1';
-import {makeStructures,setLandmarks} from './structures.js?v=61';
+import {makeStructures,setLandmarks} from './structures.js?v=63';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=11';
@@ -16,11 +16,11 @@ import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makePleasure} from './pleasure.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=6';
-import {makeTwoWheel} from './twowheel.js?v=9';
+import {makeTwoWheel} from './twowheel.js?v=10';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=4';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=4';
-import {makeDirector} from './director.js?v=80';
+import {makeDirector} from './director.js?v=81';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=20';
@@ -39,7 +39,7 @@ import {makeBeach} from './beach.js?v=1';
 import {makeDrone} from './drone.js?v=1';
 import {makeCannon} from './cannon.js?v=3';
 import {makeParking} from './parking.js?v=1';
-import {makeHunt} from './hunt.js?v=6';
+import {makeHunt} from './hunt.js?v=7';
 
 const V3=THREE.Vector3,GY=2.2,FOV=32,TAN=Math.tan(FOV/2*Math.PI/180),HB=GY+38; // HB: crane boom height above the water
 const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // moves the loading bar (tools/3d/loader.js) and lets the browser paint it
@@ -47,11 +47,11 @@ const say=(p,t)=>{LOAD.step(p,t);return new Promise(r=>setTimeout(r,20));}; // m
 // browsers without WebGL 2 get the original map view instead
 const has3D=()=>{try{return!!document.createElement('canvas').getContext('webgl2');}catch(e){return false;}};
 async function boot(){
-  if(!has3D()){location.replace('/map/');return new Promise(()=>{});}
+  if(!has3D()){if(window.HUNTSITE)LOAD.fail();else location.replace('/map/');return new Promise(()=>{});}
   /* level of detail, picked on the loading screen (tools/3d/loader.js). high: everything. medium: the lighter counts phones get, and half the wild trees. low: no trees, shadows or moving sea, and a third of the parked cars.
      Files only some levels need are imported here, so the others never download them. */
-  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=8'),import('./ocean.js?v=4')];
-  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=29','data/landmarks.bin?v=9','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=9'),import('./ocean.js?v=4')];
+  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=30','data/landmarks.bin?v=9','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   const [{makeTrees}={},{makeOcean}={}]=await Promise.all(extra);
   await say(70,'Building the port');
@@ -114,7 +114,7 @@ async function boot(){
 
   /* ---------- moving things: pooled instances ---------- */
   const pool=(geo,mat,n)=>{let st=null;if(geo.attributes.piv){geo=geo.clone();geo.setAttribute('aSteer',st=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4));st.setUsage(THREE.DynamicDrawUsage);}const m=new THREE.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.count=0;for(let i=0;i<n;i++){m.setColorAt(i,col.set('#fff'));m.setMatrixAt(i,Z0);}scene.add(m); // empty slots have no size, so a vehicle can never show at the map origin
-    return{m,n:0,begin(){this.n=0;},put(x,y,z,a,c,sx=1,sy=1,sz=1,rz=0,s0=0,s1=0,rl=null,rx=0){if(this.n>=n)return;O.position.set(x,y,z);O.rotation.set(rx,-a,rz,'YZX');O.scale.set(sx,sy,sz);O.updateMatrix();m.setMatrixAt(this.n,O.matrix);if(c)m.setColorAt(this.n,col.set(c));if(st)st.setXYZW(this.n,s0,s1,rl?rl.d/sx:0,rl?rl.v/sx:0);this.n++;},mat(M){if(this.n<n)m.setMatrixAt(this.n++,M);},end(){m.count=this.n;m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;if(st)st.needsUpdate=true;}};};
+    return{m,n:0,begin(){this.n=0;},put(x,y,z,a,c,sx=1,sy=1,sz=1,rz=0,s0=0,s1=0,rl=null,rx=0){if(this.n>=n)return;O.position.set(x,y,z);O.rotation.set(rx,-a,rz,'YZX');O.scale.set(sx,sy,sz);O.updateMatrix();m.setMatrixAt(this.n,O.matrix);if(c)m.setColorAt(this.n,col.set(c));if(st)st.setXYZW(this.n,s0,s1,rl?rl.d/sx:0,rl?rl.v/sx:0);this.n++;},mat(M,c){if(this.n<n){if(c)m.setColorAt(this.n,col.set(c));m.setMatrixAt(this.n++,M);}},end(){m.count=this.n;m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;if(st)st.needsUpdate=true;}};};
   /* ---------- steering: the front wheels point along the curve the vehicle is really driving ----------
      Angle = atan(wheelbase x change of heading per metre). It is signed by the way the vehicle moves, so it is right in reverse too, and it holds while the vehicle stands still. */
   const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),turn=new WeakMap();
@@ -321,7 +321,7 @@ async function boot(){
   /* ---------- labels on the 2D overlay: a label is skipped where it would cover one already drawn ---------- */
   const placed=[],fT=ctx.fillText.bind(ctx),sT=ctx.strokeText.bind(ctx),room=(s,x,y)=>{if(x<-200||x>W+200||y<0||y>H)return false;const w=ctx.measureText(s).width/2+4;for(const p of placed)if(p.s===s&&Math.abs(p.x-x)<2)return true;for(const p of placed)if(Math.abs(p.x-x)<p.w+w&&Math.abs(p.y-y)<13)return false;placed.push({s,x,y,w});return true;};
   ctx.fillText=(s,x,y)=>{if(room(s,x,y))fT(s,x,y);};ctx.strokeText=(s,x,y)=>{if(room(s,x,y))sT(s,x,y);};
-  function overlay(t){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);placed.length=0;labelMax=cam.pitch<.2?Math.max(420,dist*2.6):Math.max(2500,dist*3);if(window.R3D_LABELS&&!hunt.on)window.R3D_LABELS();labelMax=0;if(env.flash>.01){ctx.fillStyle='rgba(235,240,255,'+(env.flash*.4).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
+  function overlay(t){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);placed.length=0;labelMax=cam.pitch<.2?Math.max(420,dist*2.6):Math.max(2500,dist*3);if(window.R3D_LABELS&&!hunt.on&&!window.HUNTSITE)window.R3D_LABELS();labelMax=0;if(env.flash>.01){ctx.fillStyle='rgba(235,240,255,'+(env.flash*.4).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
     if(director.fade>.01){ctx.fillStyle='rgba(11,18,24,'+Math.min(1,director.fade).toFixed(3)+')';ctx.fillRect(0,0,W,H);}}
 
   /* ---------- auto camera ---------- */
@@ -358,7 +358,7 @@ async function boot(){
       // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail
       if(frameNo>40&&!document.hidden){tacc+=dt;slow+=dt>.036?1:-.5;slow=Math.max(0,slow);if(slow>70){slow=0;if(ratio>.8){ratio=Math.max(.75,ratio*.8);size();R.render(scene,camera);}else if(!low&&sun.shadow.mapSize.x>1024){sun.shadow.mapSize.setScalar(sun.shadow.mapSize.x/2);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;}}}}};
   // landmark labels and menu entries
-  one('labels').v.push(['OLD SYNAGOGUE',17,1193,15],['J SHED STUDIOS',-466,471,9],['SOUTH METROPOLITAN TAFE',-520,408,14],['SWAN HOTEL',1864,142,16],['RAILWAY HOTEL',1782,-104,12],['MOJOS',2042,-82,11],['THE LEFT BANK',2208,789,14],['TRADEWINDS HOTEL',1938,888,16],['OLD COURTHOUSE',194,1062,12],['FREO.SOCIAL',272,1133,13],['METROPOLIS',0,1031,14],['NORTH FREMANTLE TOWN HALL',2106,-97,15],['ELDERS WOOL STORES',470,612,22],['HEIRLOOM (DALGETY WOOL STORES)',862,592,26],['THE MANTLE',962,540,13],['FREMANTLE HOSPITAL',-20,1420,42],['HOSPITAL CAR PARK',307,1500,14],['WOOLSTORES SHOPPING CENTRE',240,658,21],['FREMANTLE MALLS',80,978,11],['HIGH STREET ARCADE',316,930,10],['FOMO CAR PARK',190,1030,24],['COLLIE STREET CAR PARK',-165,962,16]);
+  one('labels').v.push(['OLD SYNAGOGUE',17,1193,15],['J SHED STUDIOS',-466,471,9],['SOUTH METROPOLITAN TAFE',-520,408,14],['SWAN HOTEL',1864,142,16],['RAILWAY HOTEL',1782,-104,12],['MOJOS',2042,-82,11],['THE LEFT BANK',2208,789,14],['TRADEWINDS HOTEL',1938,888,16],['OLD COURTHOUSE',194,1062,12],['FREO.SOCIAL',272,1133,13],['METROPOLIS',0,1031,14],['NORTH FREMANTLE TOWN HALL',2106,-97,15],['ELDERS WOOL STORES',470,612,22],['HEIRLOOM (DALGETY WOOL STORES)',862,592,26],['THE MANTLE',962,540,13],['FREMANTLE HOSPITAL',-20,1420,42],['HOSPITAL CAR PARK',307,1500,14],['FOMO CAR PARK',190,1021,22],['COLLIE STREET CAR PARK',-155,962,19],['WOOLSTORES SHOPPING CENTRE',240,658,21],['FREMANTLE MALLS',80,978,11],['HIGH STREET ARCADE',316,930,10]);
   LMK3D.labels.push(...one('labels').v);{const list=document.getElementById('lmlist'),last=list&&list.lastChild;if(last)one('labels').v.forEach(l=>{const d=document.createElement('div');d.className='mv';const b=document.createElement('b');b.textContent=l[0].toLowerCase().replace(/(^|[\s(+&-])([a-z])/g,(m,a,c)=>a+c.toUpperCase()).replace(' Tafe',' TAFE');d.appendChild(b);d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(l[1],l[2],2.6);};list.insertBefore(d,last);});}
   updView();
   await say(94,'Opening the harbour');if(!frameNo)R3D.frame(performance.now()/1000,0);LOAD.done(); // the bar stays up until the first picture is drawn

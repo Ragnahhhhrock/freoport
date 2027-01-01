@@ -12,6 +12,14 @@ export function makeTwoWheel({THREE,K,scene,GY,pool,rollOf,steerOf}){
     const i=v.ai,to=m=>{const p=LV.at(v,v.s+m),d=Math.atan2(p[1]-v.py,p[0]-v.px)-v.ang;return Math.atan2(Math.sin(d),Math.cos(d));},near=to(5),far=to(Math.max(6,Math.min(18,3.5+v.v*1.3)));v.ai=i; // LV.at() leaves its place in v.ai, which belongs to the driving code
     const b=near*far<0&&Math.abs(near)>.06?near*1.5:far,want=Math.sign(b)*Math.min(1.05,Math.max(0,Math.abs(b)-.04)*1.7); // in an S-bend the turn being made comes before the next one. Small kinks in the road are ignored; 60 degrees at most
     return o.a+=(want-o.a)*(1-Math.exp(-dt/.24));};
+  /* ---------- leaning: bike and rider tip into a bend together, as far as their speed and the curve call for: tan(lean) = speed squared / (radius x g). Right is positive ----------
+     lean() reads the curve of the real path a quarter of a second ahead, so the bike tips as the bend begins and is upright again as the road straightens. Standing still, there is none.
+     The roads are short straight pieces, so the stretch read (w each way) grows with speed: any shorter and a bike rocks over and back at every joint. */
+  const MAXL={cyclist:.44,moto:.56,ricky:.66};
+  const lean=v=>{const o=v.tip||(v.tip={a:0,t:simT}),dt=simT-o.t;o.t=simT;if(dt<=0||!v.C||v.C.length<3)return o.a;
+    const i=v.ai,w=1.3+v.v*.25+v.v*v.v*.045,c=v.s+v.v*.25,p=LV.at(v,c-w),q=LV.at(v,c),r=LV.at(v,c+w),d=Math.atan2(r[1]-q[1],r[0]-q[0])-Math.atan2(q[1]-p[1],q[0]-p[0]);v.ai=i;
+    const m=MAXL[v.ricky?'ricky':v.cyclist?'cyclist':'moto'],to=Math.max(-m,Math.min(m,Math.atan(v.v*v.v*Math.atan2(Math.sin(d),Math.cos(d))/w/9.8)));
+    return o.a+=(to-o.a)*(1-Math.exp(-dt/.2));};
   /* ---------- bicycle and rider, without the legs ---------- */
   const HIP=[-.2,.98],BB=[-.06,.29],CR=.17,TH=.45;
   function bike(o){const k=new Kit(),F=o.frame,t=.036,sh=o.sh,hd=o.hand;
@@ -94,7 +102,7 @@ export function makeTwoWheel({THREE,K,scene,GY,pool,rollOf,steerOf}){
     const h=[.15,1.6,0];tube([.06,1.42,0],[.12,1.52,0],.065,.07,L);const g=(r,p0,pl,t0,tl,c,sx,sy,sz)=>k.add(new THREE.SphereGeometry(r,20,12,p0,pl,t0,tl).scale(sx,sy,sz).rotateZ(-.12).translate(...h),c);
     head(k,h[0],()=>{g(.145,0,Math.PI*2,0,Math.PI,HM,1.12,1.06,.92);g(.149,Math.PI-1.15,2.3,1.16,.62,'#0d1116',1.12,1.06,.92);ball(k,h[0]+.075,h[1]-.088,0,.082,HM,1.18,.72,1.12);k.box(h[0]+.166,h[1]-.1,0,.012,.018,.06,BK);for(const s of[-1,1])hub(k,h[0]+.03,h[1]+.01,s*.134,.022,.012,BK,12);});
     J.mNinja=done(k);}
-  const PB={},PJ={};for(const k in B){const n=k==='mNinja'?1:50;PB[k]=pool(B[k],K.paint,n);PJ[k]=pool(J[k],K.paint,n);}const LEAN=new WeakMap();
+  const PB={},PJ={};for(const k in B){const n=k==='mNinja'?1:50;PB[k]=pool(B[k],K.paint,n);PJ[k]=pool(J[k],K.paint,n);}
   // motorcycle tyres are too narrow for the sun's shadow to reach right up to them, so a soft dark patch on the road closes the gap
   const AX={mSport:[-.68,.7],mCruise:[-.72,.86],mScoot:[-.55,.62],mNinja:[-.68,.7]},TS=tex(64,64,(g,w)=>{g.clearRect(0,0,w,w);const r=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);r.addColorStop(0,'rgba(10,13,22,.85)');r.addColorStop(.5,'rgba(10,13,22,.6)');r.addColorStop(1,'rgba(10,13,22,0)');g.fillStyle=r;g.fillRect(0,0,w,w);});
   const pTouch=pool(new THREE.PlaneGeometry(.95,.66).rotateX(-Math.PI/2),M('#ffffff',{map:TS,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-12,polygonOffsetUnits:-48}),102);pTouch.m.castShadow=false;pTouch.m.renderOrder=11;
@@ -107,14 +115,17 @@ export function makeTwoWheel({THREE,K,scene,GY,pool,rollOf,steerOf}){
   if(CYC.marks.length){const T=tex(128,224,g=>{g.clearRect(0,0,128,224);g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=11;g.lineCap=g.lineJoin='round';const C=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.stroke();};g.save();g.translate(0,64);g.scale(1,1.45);C(30,70,22);C(98,70,22);g.beginPath();g.moveTo(30,70);g.lineTo(48,32);g.lineTo(84,32);g.lineTo(62,70);g.lineTo(30,70);g.moveTo(62,70);g.lineTo(44,22);g.moveTo(34,20);g.lineTo(54,20);g.moveTo(98,70);g.lineTo(80,16);g.lineTo(94,14);g.stroke();g.restore();});
    const m=K.inst(new THREE.PlaneGeometry(1,1.75).rotateX(-Math.PI/2).rotateY(-Math.PI/2),paint({map:T,transparent:true,depthWrite:false}),CYC.marks.map(p=>({x:p.x,y:GY+.237,z:p.y,a:-p.a})),false);m.renderOrder=10;scene.add(m);}
   /* ---------- draw ---------- */
-  const seg=(p,x,y,z,a,u0,w0,u1,w1,side,c,k)=>{const cs=Math.cos(a),sn=Math.sin(a),L=Math.hypot(u1-u0,w1-w0);p.put(x+(cs*u0-sn*side)*k,y+w0*k,z+(sn*u0+cs*side)*k,a,c,L*k,k,k,Math.atan2(w1-w0,u1-u0));};
+  // legs, cranks and shoes are placed in the bike's own frame (B0), so they lean with it: u forward, w up, side to the right, t the angle in the plane of the wheels
+  const B0=new THREE.Object3D(),PT=new THREE.Object3D(),MX=new THREE.Matrix4();B0.rotation.order='YXZ';
+  const part=(p,u,w,side,t,c,l=1)=>{PT.position.set(u,w,side);PT.rotation.set(0,0,t);PT.scale.set(l,1,1);PT.updateMatrix();p.mat(MX.multiplyMatrices(B0.matrix,PT.matrix),c);};
+  const seg=(p,u0,w0,u1,w1,side,c)=>part(p,u0,w0,side,Math.atan2(w1-w0,u1-u0),c,Math.hypot(u1-u0,w1-w0));
   return{pools,rolling:{...P,...PB},
-    cyclists(night,dyn,far){for(const v of CYC.V){const g=v.g*(2-v.g);if(g<.02)continue;const x=v.px,z=v.py,y=GY+.24+lift(x,z),a=v.ang,cs=Math.cos(a),sn=Math.sin(a),k=E*g;const rl=rollOf(v,x,z,a,0,g);P[v.m].put(x,y,z,a,v.col,g,g,g,0,0,look(v),{d:rl.d*g,v:rl.v*g});
-      const d=Math.hypot(x-cam.x,z-cam.y);if(d<Math.max(500,far*.4))for(const s of[-1,1]){const t=-(v.ph+(s>0?Math.PI:0)),fx=BB[0]+Math.cos(t)*CR,fy=BB[1]+Math.sin(t)*CR+.04,hx=HIP[0],hy=HIP[1]-.03,dx=fx-hx,dy=fy-hy,D=Math.min(TH*1.998,Math.hypot(dx,dy)),h=Math.sqrt(TH*TH-D*D/4),nx=-dy/D,ny=dx/D,kx=(hx+fx)/2+nx*h,ky=(hy+fy)/2+ny*h; // the knee bends forward
-        seg(pTh,x,y,z,a,hx,hy,kx,ky,s*.09,v.pt,k);seg(pSn,x,y,z,a,kx,ky,fx,fy,s*.1,v.m==='race'?v.sk:v.pt,k);
-        pCk.put(x+(cs*BB[0]-sn*s*.07)*k,y+BB[1]*k,z+(sn*BB[0]+cs*s*.07)*k,a,null,k,k,k,t);pSh.put(x+(cs*fx-sn*s*.11)*k,y+(fy-.02)*k,z+(sn*fx+cs*s*.11)*k,a,null,k,k,k);}
-      if(night&&d<far){dyn(x+cs*.7,y+1,z+sn*.7,1.5,'white',.7*g);dyn(x-cs*.4,y+.9,z-sn*.4,1,'red',.7*g);}}},
-    // tilt: the slope of the road. Ricky leans into bends as far as his speed and the curve call for
-    moto(v,q,y,a,tilt=0){touch(v,q,y,a,tilt);if(v.ricky){const s=steerOf(v,q.x,q.y,a,1.55),l=LEAN.get(v)||0,to=Math.max(-.62,Math.min(.62,Math.atan(v.v*v.v*Math.tan(s)/1.55/9.8))),r=l+(to-l)*.09;LEAN.set(v,r);PB.mNinja.put(q.x,y,q.y,a,v.col,1,1,1,tilt,s,0,rollOf(v,q.x,q.y,a),r);PJ.mNinja.put(q.x,y,q.y,a,v.col,1,1,1,tilt,0,look(v),null,r);return;}
-      PB[v.m].put(q.x,y,q.y,a,v.col,1,1,1,0,0,0,rollOf(v,q.x,q.y,a));PJ[v.m].put(q.x,y,q.y,a,v.jk,1,1,1,0,0,look(v));}};
+    cyclists(night,dyn,far){for(const v of CYC.V){const g=v.g*(2-v.g);if(g<.02)continue;const x=v.px,z=v.py,y=GY+.24+lift(x,z),a=v.ang,cs=Math.cos(a),sn=Math.sin(a),k=E*g,l=lean(v),sl=Math.sin(l);const rl=rollOf(v,x,z,a,0,g);P[v.m].put(x,y,z,a,v.col,g,g,g,0,0,look(v),{d:rl.d*g,v:rl.v*g},l);
+      const d=Math.hypot(x-cam.x,z-cam.y);if(d<Math.max(500,far*.4)){B0.position.set(x,y,z);B0.rotation.set(l,-a,0);B0.scale.setScalar(k);B0.updateMatrix();for(const s of[-1,1]){const t=-(v.ph+(s>0?Math.PI:0)),fx=BB[0]+Math.cos(t)*CR,fy=BB[1]+Math.sin(t)*CR+.04,hx=HIP[0],hy=HIP[1]-.03,dx=fx-hx,dy=fy-hy,D=Math.min(TH*1.998,Math.hypot(dx,dy)),h=Math.sqrt(TH*TH-D*D/4),nx=-dy/D,ny=dx/D,kx=(hx+fx)/2+nx*h,ky=(hy+fy)/2+ny*h; // the knee bends forward
+        seg(pTh,hx,hy,kx,ky,s*.09,v.pt);seg(pSn,kx,ky,fx,fy,s*.1,v.m==='race'?v.sk:v.pt);
+        part(pCk,BB[0],BB[1],s*.07,t);part(pSh,fx,fy-.02,s*.11,0);}}
+      if(night&&d<far){dyn(x+cs*.7-sn*sl,y+1,z+sn*.7+cs*sl,1.5,'white',.7*g);dyn(x-cs*.4-sn*sl*.9,y+.9,z-sn*.4+cs*sl*.9,1,'red',.7*g);}}},
+    // tilt: the slope of the road. A leaning bike stands on the edge of its tyre, so it is raised by what that edge would sink
+    moto(v,q,y,a,tilt=0){touch(v,q,y,a,tilt);const l=lean(v),h=y+Math.abs(Math.sin(l))*(v.ricky?.03:.08);if(v.ricky){const s=steerOf(v,q.x,q.y,a,1.55);PB.mNinja.put(q.x,h,q.y,a,v.col,1,1,1,tilt,s,0,rollOf(v,q.x,q.y,a),l);PJ.mNinja.put(q.x,h,q.y,a,v.col,1,1,1,tilt,0,look(v),null,l);return;}
+      PB[v.m].put(q.x,h,q.y,a,v.col,1,1,1,0,0,0,rollOf(v,q.x,q.y,a),l);PJ[v.m].put(q.x,h,q.y,a,v.jk,1,1,1,0,0,look(v),null,l);}};
 }

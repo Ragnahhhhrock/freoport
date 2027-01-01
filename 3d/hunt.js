@@ -111,13 +111,18 @@ function figures({THREE,K,GY,scene}){
 }
 
 const CSS=`
-#huntBtn{position:fixed;right:calc(50% + 112px);bottom:calc(34px + env(safe-area-inset-bottom));z-index:3;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px}
+#huntBtn{position:fixed;left:10px;top:54px;z-index:3;box-sizing:border-box;width:264px;overflow:hidden;background:var(--fp-panel,#121C25);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45));color:var(--fp-ink,#D6E2EA);font:400 14px/1.45 var(--fp-font,system-ui,sans-serif);text-decoration:none}
+#huntBtn img{display:block;width:100%;height:auto;background:var(--fp-panel-hi,#1B2A36)}#huntBtn span{display:block;padding:12px}#huntBtn small{display:block;color:var(--fp-phosphor,#5CF2B0);font:500 12px var(--fp-mono,monospace)}#huntBtn b{display:block;margin:2px 0 4px;color:var(--fp-ink-strong,#fff);font-size:22px;line-height:1.2}#huntBtn em{display:block;font-style:normal}
+#huntBtn i{display:block;margin-top:12px;padding:10px;background:var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);color:var(--fp-bg,#0B1218);font-style:normal;font-weight:700;text-align:center}#huntBtn:hover{background:var(--fp-panel-hi,#1B2A36)}#huntBtn:hover i{background:#8af7c8}
+body.menu-open #huntBtn{visibility:hidden} /* the menu opens over it */
+/* where there is no room for the card: one filled button beside the coffee button */
+@media (max-width:900px),(max-height:700px){#huntBtn{left:auto;top:auto;right:calc(50% + 112px);bottom:calc(34px + env(safe-area-inset-bottom));width:auto;height:36px;background:var(--fp-phosphor,#5CF2B0)}#huntBtn :is(img,small,em,i){display:none}#huntBtn span{padding:0 14px}#huntBtn b{margin:0;color:var(--fp-bg,#0B1218);font-size:14px;line-height:34px;white-space:nowrap}#huntBtn:hover{background:#8af7c8}body.menu-open #huntBtn{visibility:visible}}
 .hBtn{box-sizing:border-box;background:var(--fp-panel,#121C25);color:var(--fp-phosphor,#5CF2B0);border:1px solid var(--fp-phosphor,#5CF2B0);border-radius:var(--fp-radius,2px);font:600 14px var(--fp-font,system-ui,sans-serif);cursor:pointer;touch-action:manipulation;white-space:nowrap}
 .hBtn:hover{background:var(--fp-panel-hi,#1B2A36);color:var(--fp-ink-strong,#fff)}
 .hBtn.go{background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);font-weight:700}
 .hBtn.go:hover{background:#8af7c8;color:var(--fp-bg,#0B1218)}
 #hunt :is(button,input,h2):focus-visible,#huntBtn:focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}#hunt h2:focus{outline:none}
-body.phone #huntBtn{display:none} /* on phones it is in the menu, Things to see (#menuHunt) */
+body.phone #huntBtn{display:none} /* on phones it is at the top of the menu (#menuHunt) and on the loading screen */
 @media (min-width:601px) and (max-width:900px){body.menu-open:not(.phone) #huntBtn{right:auto;left:calc(50% + 112px)}body.menu-open:not(.phone) #hint{display:none}} /* clear of the open menu */
 body.hunting :is(#dock,#menuBtn,#main,#scrim,#tod,#topnav,#radio,#blogBtn,#aboutBtn,#dock,#news,#visits,#camBar,#coffeeBtn,#p30,#tidyBtn,#hint,#sel,#huntBtn){display:none!important}
 #hunt{position:fixed;inset:0;z-index:60;pointer-events:none;color:var(--fp-ink,#D6E2EA);font:400 15px/1.45 var(--fp-font,system-ui,sans-serif)}
@@ -152,12 +157,13 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
   // two places are read off the models themselves, so they follow if those move
   Object.assign(by('giraffes'),{x:-493.5,y:471.5});Object.assign(by('gatehouse'),{x:341,y:1281.5});
   document.head.appendChild(Object.assign(document.createElement('style'),{textContent:CSS}));
-  const btn=Object.assign(document.createElement('button'),{id:'huntBtn',type:'button',className:'hBtn',innerHTML:'<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>Freo Hunt'});
+  // the game has its own site, hunt.freoport.com (front page: tools/freohunt-scores). In the port this is the card that leads there; the game itself still runs here for the tools
+  const SITE=window.HUNTSITE,HOME='https://hunt.freoport.com/',btn=Object.assign(document.createElement('a'),{id:'huntBtn',href:HOME,innerHTML:SITE?'':'<img src="/blog/img/freo-hunt/card.jpg" alt="" width="528" height="264"><span><small>Play the game</small><b>Freo Hunt</b><em>Find five landmarks and locals before the clock runs out.</em><i>Play now</i></span>'});
   const ui=document.createElement('div');ui.id='hunt';
   ui.innerHTML='<div id="hWrap" hidden><div id="hDlg" class="hCard" role="dialog" aria-modal="true" aria-labelledby="hTitle"></div></div>'+
     '<div id="hHud" class="hCard" role="group" aria-label="Freo Hunt" hidden><div id="hTop"><div><div id="hNo"></div><h2 id="hName" tabindex="-1"></h2></div><div id="hSec" role="timer" aria-live="off"></div></div><div id="hBar" aria-hidden="true"><i></i></div><ul id="hClues" aria-live="polite"></ul><div id="hAct"><button id="hHint" type="button" class="hBtn"></button><button id="hNext" type="button" class="hBtn go"></button><button id="hSkip" type="button" class="hBtn">Skip</button><button id="hEnd" type="button" class="hBtn">End hunt</button></div></div>'+
     '<div id="hMsg" class="hCard" role="status" hidden></div><div id="hArrow" aria-hidden="true" hidden><svg viewBox="0 0 44 44" fill="#5CF2B0" stroke="#0B1218" stroke-width="2" stroke-linejoin="round"><path d="M22 4 38 34 22 27 6 34z"/></svg></div><div id="hAim" aria-hidden="true" hidden></div>';
-  document.body.append(btn,ui);const $=id=>document.getElementById(id),wrapEl=$('hWrap'),dlg=$('hDlg'),hud=$('hHud');
+  document.body.append(ui);if(!SITE)document.body.append(btn);const $=id=>document.getElementById(id),wrapEl=$('hWrap'),dlg=$('hDlg'),hud=$('hHud');
   const store={get(){try{return JSON.parse(localStorage.getItem('freoHunt'))||{};}catch(e){return{};}},set(v){try{localStorage.setItem('freoHunt',JSON.stringify({...store.get(),...v}));}catch(e){}}};
 
   let on=false,phase='',list=[],i=0,cur=null,left=0,limit=1,shown=0,results=[],was=null,msgT=0,ready=0;
@@ -173,7 +179,7 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
   dlg.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const k=b.dataset.do;if(k==='close')leave();else if(k==='start'){shut();begin();}else if(k==='back')intro();else if(k==='scores')board();});
 
   /* ---------- high scores, kept by the Worker in tools/freohunt-scores. The game plays on without them if it cannot be reached ---------- */
-  const API=location.hostname==='localhost'&&new URLSearchParams(location.search).get('scores')||'https://freohunt-scores.malgordonperth.workers.dev/api';let token=null;
+  const API=location.hostname==='localhost'&&new URLSearchParams(location.search).get('scores')||(SITE?'/api':'https://freohunt-scores.malgordonperth.workers.dev/api');let token=null;
   const ask=async(path,body)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(API+path,body===undefined?{signal:c.signal}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:c.signal}),j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error),{told:true});return j;}finally{clearTimeout(t);}};
   const why=e=>e.told?e.message:'High scores can’t be reached just now.';
   const table=L=>L.length?'<table><caption>High scores</caption><tbody>'+L.map((s,k)=>'<tr'+(s.you?' class="you"':'')+'><td>'+(k+1)+'</td><td>'+esc(s.name)+'</td><td>'+s.score+'</td></tr>').join('')+'</tbody></table>':'<p>No scores yet. Yours could be the first.</p>';
@@ -184,7 +190,7 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
     catch(x){if(f.isConnected){b.disabled=false;msg.textContent=why(x);}}});
   // keep the keyboard inside an open dialog; Escape closes it
   addEventListener('keydown',e=>{if(wrapEl.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape'){leave();return;}if(e.key!=='Tab')return;const f=[...dlg.querySelectorAll('button,input')].filter(x=>!x.disabled),a=document.activeElement;if(e.shiftKey?a===f[0]||!f.includes(a):a===f[f.length-1]){e.preventDefault();f[e.shiftKey?f.length-1:0].focus();}},true);
-  btn.onclick=intro;$('menuHunt').onclick=()=>{window.freoportCloseMenu();intro();};
+  dlg.addEventListener('click',e=>{if(e.target.closest('[data-do=share]'))FRONT.share(total(),m=>{$('hSay').textContent=m;});});
 
   /* ---------- a round ---------- */
   const shuffle=a=>{for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]];}return a;};
@@ -228,9 +234,9 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
   function finish(){phase='end';hud.hidden=true;say('');$('hArrow').hidden=$('hAim').hidden=true;const n=results.filter(r=>r.pts).length,sum=total();wide();
     open('<h2 id="hTitle">'+(n===list.length?'You found them all':n?'You found '+n+' of '+list.length:'They got away this time')+'</h2>'+X+'<div id="hTot">'+sum+' points</div>'+
       (sum&&token?'<form><label for="hWho">Your name for the high scores</label><input id="hWho" name="name" maxlength="12" autocomplete="nickname" value="'+esc(store.get().name||'')+'"><button class="hBtn">Save score</button></form>':'')+'<p id="hSay" class="sm" role="status"></p><div id="hBoard">Loading high scores…</div>'+
-      '<div class="act"><button type="button" class="hBtn go" data-do="start">Play again</button></div><p class="sm">The citizens are cartoon tributes in made-up spots. None of them is connected with this site.</p>');fill();}
+      '<div class="act"><button type="button" class="hBtn go" data-do="start">Play again</button>'+(SITE&&sum?'<button type="button" class="hBtn" data-do="share">Challenge a friend</button>':'')+'</div><p class="sm">The citizens are cartoon tributes in made-up spots. None of them is connected with this site.</p>');fill();}
   function leave(){shut();hud.hidden=true;say('');$('hArrow').hidden=$('hAim').hidden=true;F.show(false);const w=was;was=null;on=false;phase='';cur=null;document.body.classList.remove('hunting');
-    if(w){if(w.wx!==wxMode)weather(w.wx);if(w.time!==timeMode||w.hour!==manualHour){if(w.time==='live')goLive();else setTime(w.hour);}if(w.auto)director.start();}(back&&back.isConnected&&back.offsetParent?back:btn).focus({preventScroll:true});}
+    if(w){if(w.wx!==wxMode)weather(w.wx);if(w.time!==timeMode||w.hour!==manualHour){if(w.time==='live')goLive();else setTime(w.hour);}if(w.auto)director.start();}if(SITE){FRONT.show();return;}(back&&back.isConnected&&back.offsetParent?back:btn).focus({preventScroll:true});}
   $('hNext').onclick=()=>{if(phase!=='show')return;i++;if(i<list.length)next();else finish();};
   $('hSkip').onclick=()=>{if(phase==='play'||phase==='ready')lost('Skipped');};
   $('hHint').onclick=()=>{if((phase==='play'||phase==='ready')&&shown<cur.clues.length){left-=HINT;clue();}};
@@ -246,6 +252,6 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
     const u=1-left/limit;if(shown<cur.clues.length&&u>=CLUES[shown])clue();
     const ar=$('hArrow'),a=P(cur.x,cur.y,2),r=hud.getBoundingClientRect(),seen=a[0]>30&&a[0]<W-30&&a[1]>r.bottom&&a[1]<H-30;ar.hidden=u<ARROW||seen;
     if(!ar.hidden){const f=Math.PI/4+cam.yaw,dx=cur.x-cam.x,dy=cur.y-cam.y,A=Math.atan2(dx*Math.cos(f)-dy*Math.sin(f),-(dx*Math.sin(f)+dy*Math.cos(f)));const R=Math.min(W,H)*.3;ar.style.transform='translate('+(Math.sin(A)*R).toFixed(1)+'px,'+(-Math.cos(A)*R).toFixed(1)+'px) rotate('+A.toFixed(3)+'rad)';}}
-  if(location.hash==='#hunt')setTimeout(intro,900);
+  if(location.hash==='#hunt'&&!SITE){if(location.hostname==='freoport.com')location.replace(HOME);else setTimeout(intro,900);} // old links to the game go to its own site
   // state, and the hooks used by tools/audit/hunt.js
   return window.HUNT={get on(){return on;},get phase(){return phase;},get target(){return cur;},get left(){return left;},get results(){return results;},tap,tick,open:intro,begin,leave,closeUp,hidden,figures:F,TARGETS,meshes:Object.values(F.all).map(o=>o.g)};}

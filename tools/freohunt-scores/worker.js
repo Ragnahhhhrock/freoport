@@ -1,10 +1,10 @@
-/* High scores for Freo Hunt (3d/hunt.js), kept in the D1 database freohunt-scores.
+/* hunt.freoport.com: serves the game's files and its high scores, kept in the D1 database freohunt-scores.
    GET  /api/scores              the top ten
    POST /api/start               a token for one game, taken as the game begins
    POST /api/scores              {token, name, score, found}: checks the token, the time taken and the arithmetic, then saves the score
    The game runs in the visitor's browser, so a determined cheat could still send a made-up score: these checks stop the easy ways. To remove one, delete its row from the scores table in Cloudflare.
    No address is kept with a score. Sessions hold a scrambled address for a day, to limit how often one visitor can post. */
-const SITES=['https://freoport.com','https://www.freoport.com'],TOP=10,FINDS=5,QUICKEST=4; // seconds: nobody can finish a find, camera flights included, faster than this
+const SITES=['https://hunt.freoport.com','https://freoport.com','https://www.freoport.com'],TOP=10,FINDS=5,QUICKEST=4; // seconds: nobody can finish a find, camera flights included, faster than this
 const RUDE=/(fuck|shit|cunt|nigg|fagg|rape|nazi|hitler|wank|bitch|slut|whore|penis|vagina)/i;
 const HOUR=36e5,DAY=864e5;
 let ready=null;
@@ -23,6 +23,7 @@ export default{async fetch(req,env){
   const url=new URL(req.url),from=req.headers.get('origin'),ours=!!from&&(SITES.includes(from)||/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(from));
   const cors=ours?{'access-control-allow-origin':from,'vary':'origin','access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'content-type','access-control-max-age':'86400'}:{};
   const say=(o,status=200)=>new Response(JSON.stringify(o),{status,headers:{'content-type':'application/json','cache-control':'no-store','x-content-type-options':'nosniff',...cors}});
+  if(!url.pathname.startsWith('/api/')&&env.ASSETS)return env.ASSETS.fetch(req); // the site itself: site/, gathered by assemble.js
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
   if(url.pathname!=='/api/scores'&&url.pathname!=='/api/start')return say({error:'Not found'},404);
   const db=env.DB,now=Date.now();

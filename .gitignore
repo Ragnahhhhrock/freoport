@@ -1,2 +1,4 @@
 tools/terrain/contours.json
 .wrangler/
+tools/freohunt-scores/site/*
+!tools/freohunt-scores/site/.gitkeep

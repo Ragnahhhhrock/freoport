@@ -1,7 +1,7 @@
 ---
 title: Fremantle's shopping precincts, rebuilt from the street
 date: 2027-01-01
-time: 18:30
+time: 22:10
 type: feature
 category: Scenery
 summary: The new Woolstores with its Coles, High Street Mall, Westgate Mall, Fremantle Malls, FOMO and High Street Arcade now look like the real places.
