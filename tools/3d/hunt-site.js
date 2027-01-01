@@ -38,10 +38,10 @@ module.exports=function(t,loader){
   sub("c.add('tidy')","c.add('tidy','huntsite')");
   // things that belong to the port's own page
   cut('<!-- news:start -->','<!-- news:end -->');cut('<script>\n/* Visitor counter','</body>');
-  const badge=cut('<a class="mal-badge"','\n<a id="p30"'),k=t.indexOf('<a id="p30"'),e=t.indexOf('</a>',k)+4,p30=t.slice(k,e);t=t.slice(0,k)+t.slice(e);
+  const badge=cut('<a class="mal-badge"','\n<a id="p30"'),k=t.indexOf('<a id="p30"'),e=t.indexOf('</a>',k)+4;t=t.slice(0,k)+t.slice(e); // the 30 Products 30 Days badge stays on the port only: the game came after the challenge
   // the front page takes the place of the loading screen, with the loading bar where the Start button will be
   const src=fs.readFileSync(root+'/3d/hunt.js','utf8'),names=k=>{const L=[...src.matchAll(/\{id:'\w+',kind:'(\w+)',name:'([^']+)'/g)].filter(m=>m[1]===k).map(m=>m[2].replace(/^The /,'the '));return L.slice(0,-1).join(', ')+' and '+L[L.length-1];};
-  const P=names('place'),front=fs.readFileSync(dir+'front.html','utf8').replace('__PLACES__',()=>P[0].toUpperCase()+P.slice(1)).replace('__PEOPLE__',()=>names('person')).replace('__BADGE__',()=>badge).replace('__P30__',()=>p30).replace('__LOADER__',()=>loader);
+  const P=names('place'),front=fs.readFileSync(dir+'front.html','utf8').replace('__PLACES__',()=>P[0].toUpperCase()+P.slice(1)).replace('__PEOPLE__',()=>names('person')).replace('__BADGE__',()=>badge).replace('__LOADER__',()=>loader);
   const i=t.indexOf('<div id="load3d">'),j=t.indexOf('<div id="camBar"',i);if(i<0||j<0)throw new Error('hunt site: loading screen');t=t.slice(0,i)+front.trim()+'\n'+t.slice(j);
   const ids=[...t.replace(/<script[^]*?<\/script>/g,'').matchAll(/ id="([^"]+)"/g)].map(m=>m[1]),twice=ids.filter((d,n)=>ids.indexOf(d)!==n);if(twice.length)throw new Error('hunt site: used twice as an id: '+twice.join(', '));
   // a fingerprint of every file the game uses, so that Cloudflare, which watches this folder, publishes the site again whenever any of them changes
