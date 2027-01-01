@@ -7,8 +7,8 @@ const{chromium}=require('playwright'),http=require('http'),fs=require('fs'),path
 const root=path.join(__dirname,'..'),out=path.join(root,'3d/thumbs'),raw='/tmp/thumbs',HOUR=10.5;
 // views that need something of their own. hour; run: seconds into the view; crop: share of the picture kept (laps round a landmark are cropped to CROP, because it is small in them);
 // at: a camera of its own, where the view's opening moment hides the place: [x, y, height looked at, metres to fill the picture, yaw, pitch]
-const CROP=.64,FULL=['tunnel','gatehouse','metropolis','bellaroma','grilld','courthouse','freosocial','highstreet','unionstores','chambers','pearses','highams','woolies','fishing','oval','hospital'];
-const OWN={townhall:{at:[114,878,13,42,208,24]},station:{at:[212,496,5,62,260,20]},strip:{at:[-26,945,3,46,156,30]},mall:{at:[50,811,4,32,208,34]},stjohns:{at:[187,860,8,36,208,24]},wrecks:{at:[-452,697,6,56,312,22]}};
+const CROP=.64,FULL=['tunnel','gatehouse','metropolis','bellaroma','grilld','courthouse','freosocial','highstreet','unionstores','chambers','pearses','highams','woolies','fomopark','colliepark','fishing','oval','hospital'];
+const OWN={fomopark:{at:[146,1042,9,32,-75,14]},colliepark:{hour:15.5,at:[-188,940,6,24,128,10]},townhall:{at:[114,878,13,42,208,24]},station:{at:[212,496,5,62,260,20]},strip:{at:[-26,945,3,46,156,30]},mall:{at:[50,811,4,32,208,34]},stjohns:{at:[187,860,8,36,208,24]},wrecks:{at:[-452,697,6,56,312,22]}};
 (async()=>{const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}
   r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});

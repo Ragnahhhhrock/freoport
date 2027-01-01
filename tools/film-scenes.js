@@ -128,6 +128,9 @@ module.exports={
   skateledge:{view:{width:1280,height:720},slug:'skate-ledge',file:'a-line-on-the-ledge',hour:10.6,day:'2027-01-09T10:36:00+08:00',pre:5,secs:9,still:.42,crf:24,setup:()=>{SKATE.force=3;DIRECTOR.hold('woolies');const ok=s=>{const n=s.plan[0];return s.st==='roll'&&SKATE.side===0&&s.vel>3.4&&n&&n.g&&!n.bail&&n.len>3&&n.at>0&&n.at-s.u>4&&n.at-s.u<10;};
       let s;for(let i=0;i<2400&&!(s=SKATE.crew.find(ok));i++)FILM.step(1/12);show(follow(()=>({x:SKATE.U(s.u+.6,.9),y:SKATE.V(s.u+.6,.9),h:.95}),5.2,[-66,-20],[20,17],9));return[s.u,s.plan[0].g[0]];}},
   skatesession:{view:{width:1280,height:720},slug:'skate-ledge',file:'saturday-evening',hour:17.4,day:'2027-01-09T17:24:00+08:00',pre:5,secs:10,still:.5,crf:25,setup:()=>{DIRECTOR.hold('woolies');for(let i=0;i<3000&&!(SKATE.crew.filter(s=>s.st==='roll').length>=3&&SKATE.crew.some(s=>s.now&&s.now.ph==='in'&&!s.now.bail));i++)FILM.step(1/12);}},
+  // the FOMO and Collie Street car parks (town-car-parks)
+  fomopark:{view:{width:1120,height:630},crf:25,slug:'town-car-parks',file:'round-the-fomo-car-park',hour:14,day:SAT,pre:20,secs:9,setup:()=>{show(follow(()=>({x:178,y:1036,h:8}),50,[-82,-20],[14,17],9));}},
+  colliepark:{view:{width:1120,height:630},crf:25,slug:'town-car-parks',file:'along-collie-street',hour:15.5,day:SAT,pre:20,secs:9,setup:()=>{const t0=performance.now();show(follow(()=>{const u=Math.min(1,(performance.now()-t0)/1e4);return{x:-192+u*44,y:939+u*7.5,h:6.5};},21,[134,146],[11,11],9));}},
   // Fremantle Hospital, the car park next door and Fremantle Prison (hospital-and-prison)
   hospital:{slug:'hospital-and-prison',file:'round-the-hospital',hour:15.5,day:SAT,pre:20,secs:9,setup:()=>{show(follow(()=>({x:-20,y:1422,h:14}),82,[222,168],[14,20],9));}},
   hospitalpark:{slug:'hospital-and-prison',file:'over-the-car-park',hour:14,day:SAT,pre:20,secs:8,setup:()=>{show(follow(()=>({x:306,y:1500,h:7}),82,[-16,34],[24,28],8));}},
