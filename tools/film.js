@@ -1,11 +1,11 @@
 /* Films the 3D model for blog posts: steps a clock of its own, so every frame is drawn in full however slow the computer is, then joins the frames into a silent MP4 and saves a still beside it.
    node tools/film.js <scene> [--test]     scenes are listed in tools/film-scenes.js; --test saves a few frames as a contact sheet in /tmp/film instead of the film
-   A scene with ui:true films the whole page, controls included, at 1280 x 720.
+   A scene with ui:true films the whole page, controls included, at 1280 x 720. page: films another page than the home page (the Freo Hunt site).
    Needs Playwright (NODE_PATH=$(npm root -g)) and ffmpeg. Set CHROME to use an installed Chrome. */
 const{chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const root=path.join(__dirname,'..'),SCENES=require('./film-scenes'),test=process.argv.includes('--test'),FPS=30; // at 24 the page takes itself for slow and lowers its resolution part way through
 (async()=>{const name=process.argv[2],S=SCENES[name];if(!S){console.error('Scenes: '+Object.keys(SCENES).join(', '));process.exit(1);}
-const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
+const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';let f=path.join(root,u);if(S.page&&u==='/api/scores')return r.writeHead(200,{'content-type':'application/json'}),r.end(JSON.stringify({scores:S.scores||[]}));if(S.page&&!fs.existsSync(f))f=path.join(root,path.dirname(S.page),'static',u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const p=await b.newPage({viewport:S.view||(S.ui?{width:1280,height:720}:{width:960,height:540}),deviceScaleFactor:S.scale||1});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.route(u=>!u.href.startsWith('http://localhost')&&!(S.ui&&/^https:\/\/fonts\.g/.test(u.href)),r=>r.abort());
 await p.addInitScript(({seed,day})=>{ // the page's clock: real until FILM.take(), then moved on by FILM.step()
@@ -16,7 +16,7 @@ await p.addInitScript(({seed,day})=>{ // the page's clock: real until FILM.take(
   let s=seed;const rnd=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};Math.random=rnd;
   window.FILM={take(){d0=wall();v0=v=pn();},step(dt){v+=dt*1e3;run();},skip(secs){for(let t=0;t<secs;t+=.1){v+=100;updateEnv(.1);update(.1);}}};
 },{seed:S.seed||7,day:S.day});
-await p.goto('http://localhost:'+srv.address().port+'/?detail='+(S.detail||'high'),{timeout:180000});while(!await p.evaluate(()=>!!window.R3D&&!document.getElementById('load3d')&&!!window.DIRECTOR&&DIRECTOR.top(640,-150)>0))await new Promise(r=>setTimeout(r,1000));
+await p.goto('http://localhost:'+srv.address().port+(S.page||'/')+'?detail='+(S.detail||'high'),{timeout:180000});while(!await p.evaluate(()=>!!window.R3D&&!document.getElementById('load3d')&&!!window.DIRECTOR&&DIRECTOR.top(640,-150)>0))await new Promise(r=>setTimeout(r,1000));
 const T=()=>((Date.now()-t1)/1e3).toFixed(0)+' s',t1=Date.now();console.log(name,await p.evaluate(({hour,wx,pre,setup,settle})=>{FILM.take();const R=R3D.renderer,draw=R.render;R.render=function(...a){if(!FILM.blind)draw.apply(this,a);};FILM.blind=true;DIRECTOR.stop(false);wxMode=wx;if(hour!==null)setTime(hour);window.fly=null;FILM.skip(pre);
   // follow: a camera held on a moving thing. at() gives {x,y,h,a}; size is the metres that fill the picture; yaw and pitch in degrees, from and to
   window.follow=(at,size,yaw,pitch,secs,skip=0,behind=false)=>{const D=Math.PI/180;return{name:'',note:'',opening:true,at:()=>at(),size,skip,fixed:!behind,follow:behind,p0:pitch[0]*D,p1:pitch[1]*D,k0:1,k1:1,o0:yaw[0]*D,o1:(yaw[0]+(yaw[1]-yaw[0])*15/secs)*D};};

@@ -1,0 +1,36 @@
+/* hunt.freoport.com: the front page. Control Room tokens (DESIGN.md) */
+body.huntsite :is(#dock,#menuBtn,#main,#scrim,#tod,#topnav,#radio,#camBar,#coffeeBtn,#tidyBtn,#hint,#sel,#huntBtn,#foot){display:none!important}
+#front{position:fixed;inset:0;max-width:none;margin:0;padding:0;z-index:50;overflow:auto;overscroll-behavior:contain;background:linear-gradient(90deg,rgba(11,18,24,.94) 0,rgba(11,18,24,.8) 50%,rgba(11,18,24,.62) 100%);color:var(--fp-ink,#D6E2EA);font:400 16px/1.6 var(--fp-font,system-ui,sans-serif)}
+#front[hidden],#front [hidden]{display:none!important}
+:where(#front) :is(p,h1,h2,ol){margin:0}
+#front a{color:var(--fp-phosphor,#5CF2B0)}
+#front :is(a,button):focus-visible{outline:2px solid var(--fp-phosphor,#5CF2B0);outline-offset:2px}
+.fIn{box-sizing:border-box;max-width:1120px;margin:0 auto;padding:calc(48px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom))}
+.fHero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center;min-height:min(640px,calc(100vh - 140px))}
+.fK{color:var(--fp-phosphor,#5CF2B0);font:500 14px/1.4 var(--fp-mono,monospace)}
+#front h1{margin:12px 0 16px;color:#fff;font:700 clamp(52px,9vw,104px)/1 var(--fp-font,system-ui,sans-serif);letter-spacing:-.02em;white-space:nowrap}
+#front h1::after{content:"_";color:var(--fp-phosphor,#5CF2B0)}
+#front h2{margin-bottom:12px;color:#fff;font:700 22px/1.25 var(--fp-font,system-ui,sans-serif)}
+.fP{max-width:30em;font-size:20px;line-height:1.5}
+#front .fBeat{margin-top:20px;color:var(--fp-amber,#FFB547);font-size:20px;font-weight:700}
+#front .fS{margin-top:12px;color:var(--fp-muted,#9DB0BF);font-size:14px}#front #huntSay{min-height:1.6em;color:var(--fp-ink,#D6E2EA)}
+body.huntsite #load3d{position:static;display:block;margin-top:28px;padding:0;background:transparent;text-align:left;font-size:15px}
+body.huntsite #ldBox{width:min(420px,100%)}body.huntsite #ldNote{min-height:0}body.huntsite #ldLess{display:none}
+#huntReady{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+#huntReady .hBtn{height:56px;padding:0 24px;font-size:17px}#huntReady .go{min-width:200px;font-size:19px}
+.fC{box-sizing:border-box;padding:20px;background:var(--fp-panel,#121C25);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);box-shadow:var(--fp-shadow,0 2px 8px rgba(0,0,0,.45))}
+.fC table{width:100%;border-collapse:collapse}.fC td{padding:6px 0;border-top:1px solid var(--fp-line,#24323E)}.fC td:first-child{width:36px;color:var(--fp-muted,#9DB0BF)}.fC td:last-child{color:var(--fp-phosphor,#5CF2B0);text-align:right}.fC td:not(:nth-child(2)){font-family:var(--fp-mono,monospace)}
+.fHow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:64px}
+.fHow video{display:block;width:100%;aspect-ratio:16/9;background:var(--fp-bg,#0B1218);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px)}
+.fHow ol{padding-left:22px}.fHow li{padding:4px 0}.fHow ol+p{margin-top:12px!important}
+.fWhat{max-width:46em;margin-top:64px}.fWhat p+p{margin-top:12px}
+#front footer{max-width:none;margin:64px 0 0;padding:24px 0 0;border-top:1px solid var(--fp-line,#24323E)}
+#huntGfx{display:flex;align-items:center;gap:6px}#huntGfx span{margin-right:8px;color:var(--fp-muted,#9DB0BF);font-size:14px}
+#huntGfx button{height:44px;padding:0 14px;background:var(--fp-panel,#121C25);border:1px solid var(--fp-line,#24323E);border-radius:var(--fp-radius,2px);color:var(--fp-ink,#D6E2EA);font:500 14px var(--fp-font,system-ui,sans-serif);cursor:pointer}#huntGfx button[aria-pressed=true]{border-color:var(--fp-phosphor,#5CF2B0);color:var(--fp-phosphor,#5CF2B0);cursor:default}
+.fF a{display:inline-block;margin-right:24px;line-height:44px}
+.fB{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px!important}
+body.huntsite #front :is(#malBadge,#p30){position:static;display:inline-flex;transform:none;width:auto;height:40px;min-height:0;box-shadow:none}
+body.huntsite #front #malBadge{padding:3px 14px 3px 3px;color:var(--fp-phosphor,#5CF2B0)}body.huntsite #front #malBadge span{display:inline}
+body.huntsite #front #p30{padding:0 14px 0 5px;border-width:2px;font-size:13px;color:#F2F5FA}
+@media (max-width:860px){#front{background:rgba(11,18,24,.84)}.fHero,.fHow{grid-template-columns:minmax(0,1fr);gap:32px;min-height:0}.fHow{margin-top:48px}.fIn{padding-top:calc(32px + env(safe-area-inset-top));padding-left:20px;padding-right:20px}.fP{font-size:18px}#huntReady .hBtn{flex:1 1 100%}}
+/* until the port is drawn */body.huntsite{background:#0B1218 url(/hero.jpg) center/cover}

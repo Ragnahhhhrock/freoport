@@ -436,7 +436,7 @@ cv.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-px,e.clientY-
   /* ---------- permalinks ---------- */
   // the address bar always holds the link to the view on screen, or to the parent menu while one is open, so a bookmark or the browser's own share button works. replaceState, so Back still leaves the page. pin: the link to a camera position the visitor copied or arrived by, until the camera moves
   let pin='',said='',hush;const TITLE=document.title,link=bar.querySelector('.ln'),live=document.getElementById('camSay');
-  function address(){if(ready<2)return;const m=open&&!(open.picked&&held)?open:null,h=m?'#'+m.slug:held?'#'+slugOf(held):pin;document.title=m?m.head+' | Freoport':held?PRESETS.find(v=>v[0]===held)[1]+' | Freoport':TITLE;
+  function address(){if(ready<2||window.HUNTSITE)return;const m=open&&!(open.picked&&held)?open:null,h=m?'#'+m.slug:held?'#'+slugOf(held):pin;document.title=m?m.head+' | Freoport':held?PRESETS.find(v=>v[0]===held)[1]+' | Freoport':TITLE;
     if(h!==location.hash&&(h||wanted(location.hash)))try{history.replaceState(history.state,'',location.pathname+location.search+h);}catch(e){}}
   // the camera as it stands, in the form it settles into once let go, so the link opens on the same picture
   function here(){const E=eyeOf(cam);if(E.pitch>.12)for(let i=0;i<6;i++)E.d=Math.max(8,(E.h-lifted({...camAt(E),hk:0}))/Math.sin(E.pitch));const c=camAt(E),n=(v,k)=>+v.toFixed(k);return'#at='+[n(c.x,1),n(c.y,1),n(E.d,1),n(wrap(c.yaw)/D,1),n(c.pitch/D,1)];}

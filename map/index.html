@@ -196,7 +196,7 @@ body.phone #foot .lg{display:none}body.phone #foot .sm{display:inline}
 body.phone #ctl{bottom:calc(92px + env(safe-area-inset-bottom))}
 body.phone.tidy :is(#tod,#ctl),body.phone :is(#blogBtn,#dock,#news,#coffeeBtn,#p30,#radioPlay[aria-pressed=false]){display:none}
 /* what a phone leaves off the port altogether is in the menu instead */
-body:not(.phone) .ph,body:has(#radioPlay[aria-pressed=true]) #menuRadio{display:none}#main .lk a{display:inline-block;margin-right:18px;line-height:44px}
+#main #menuHunt{display:block;margin-bottom:8px;padding:0 14px;border-radius:var(--fp-radius,2px);background:var(--fp-phosphor,#5CF2B0);color:var(--fp-bg,#0B1218);font:700 15px/44px var(--fp-font,system-ui,sans-serif);text-align:center;text-decoration:none}#main #menuHunt:focus-visible{outline:2px solid var(--fp-ink-strong,#fff);outline-offset:2px}body:not(.phone) #main .ph,body:not(.phone) .ph,body:has(#radioPlay[aria-pressed=true]) #menuRadio{display:none}#main .lk a{display:inline-block;margin-right:18px;line-height:44px}
 /* on its side: close the gap Blog leaves */@media (min-width:601px){body.phone #tod{right:calc(12px + env(safe-area-inset-right))}body.phone:not(.tidy) #radio{right:calc(322px + env(safe-area-inset-right))}}@media (min-width:601px) and (max-width:640px){body.phone:not(.tidy) #radio{right:calc(282px + env(safe-area-inset-right))}}
 body.phone.tidy #radio{right:calc(12px + env(safe-area-inset-right))}
 body.phone.menu-open #tidyBtn,body.phone:not(.tidy) #hint{display:none}
@@ -228,6 +228,7 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
 <!-- news:start --><a id="news" class="th" href="/blog/the-fomo-and-collie-street-car-parks-rebuilt/"><img src="/blog/img/thumbs/town-car-parks.jpg?v=a872e79b8a" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>The FOMO and Collie Street car parks, rebuilt</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
+  <a class="ph" id="menuHunt" href="https://hunt.freoport.com/">Play Freo Hunt</a>
   <details name="menu"><summary>Transport</summary>
     <div id="ptMenu">
     <details name="menu-t" class="sub"><summary>Trains</summary>

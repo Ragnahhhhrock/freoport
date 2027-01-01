@@ -24,6 +24,10 @@ module.exports={
   carslap:{view:{width:1120,height:630},slug:'fremantle-cars',file:'parked-lap',hour:9.5,pre:20,secs:8,crf:26,setup:()=>{show(follow(()=>({x:-1113,y:-688,h:1,a:0}),17,[-50,-8],[16,13],8));}},
   tunnelwalk:{slug:'whalers-tunnel',file:'walking-through',hour:10.5,day:SAT,pre:60,secs:10,settle:170,still:.22,setup:()=>{window.STROLL=.0001;DIRECTOR.hold('tunnel');},each:(u,i)=>{if(!i)window.STROLL=4.7;}}, // nearly five times walking pace, from the moment the flight in is over
   tunnelbeach:{slug:'whalers-tunnel',file:'beach-entrance',hour:15,day:SAT,pre:90,secs:8,setup:()=>{show(follow(()=>({x:-464.5,y:529.3,h:2.6,a:0}),22,[-168,-112],[13,10],8,14));}},
+  // hunt.freoport.com: the front page, then a find. The score shown is the one real score on the day
+  huntsite:{ui:true,page:'/tools/freohunt-scores/home.html',scores:[{name:'MAL',score:546}],view:{width:960,height:540},scale:1,detail:'medium',slug:'freo-hunt-site',file:'front-page',day:'2027-01-01T12:00:00+08:00',hour:14,pre:10,secs:10,still:.15,crf:25,setup:()=>{document.querySelector('#front video').remove();document.activeElement.blur();cam.x=430;cam.y=120;},
+    each:(u,i)=>{const s=u*10;if(s<3.5){cam.yaw+=.0015;return;}if(!window.WENT){WENT=1;document.getElementById('front').hidden=true;HUNT.begin(['wheel']);const b=FILM.blind;FILM.blind=true;for(let k=0;k<400&&HUNT.phase!=='play';k++)FILM.step(1/30);FILM.blind=b;HUNT.closeUp(HUNT.target);}
+      if(s>6.4&&HUNT.phase==='play'&&!fly){const q=P(-430.4,935.3,18);HUNT.tap(q[0],q[1]);}}},
   // the film on the Freo Hunt start screen: a finger drags, zooms and taps. It films the page, so the clue panel shows
   hunthow:{ui:true,view:{width:640,height:360},scale:1.5,slug:'freo-hunt',file:'how-to-play',day:'2026-12-30T12:00:00+08:00',hour:14,pre:10,secs:10,still:.93,crf:25,setup:()=>{
       HUNT.begin(['kerr']);for(let i=0;i<400&&HUNT.phase!=='play';i++)FILM.step(1/30);

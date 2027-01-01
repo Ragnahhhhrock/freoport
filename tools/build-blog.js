@@ -144,7 +144,7 @@ ${extraHead}<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <header>
   <div class="in">
     <a class="brand" href="/">Freoport</a>
-    <nav aria-label="Main"><a href="/">Model</a><a href="/blog/"${current ? ' aria-current="page"' : ''}>Blog</a></nav>
+    <nav aria-label="Main"><a href="/">Model</a><a href="https://hunt.freoport.com/">Freo Hunt</a><a href="/blog/"${current ? ' aria-current="page"' : ''}>Blog</a></nav>
   </div>
 </header>
 ${body}
