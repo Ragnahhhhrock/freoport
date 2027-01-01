@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path'),root=path.join(__dirname,'../..'),di
 module.exports=function(t,loader){
   const sub=(a,b)=>{const c=t.split(a).length-1;if(c!==1)throw new Error('hunt site: expected 1 of: '+a.slice(0,80)+' (found '+c+')');t=t.split(a).join(b);};
   const cut=(a,b,to='')=>{const i=t.indexOf(a),j=t.indexOf(b,i);if(i<0||j<0)throw new Error('hunt site: not found: '+a.slice(0,80));const o=t.slice(i,j);t=t.slice(0,i)+to+t.slice(j);return o;};
-  const U='https://hunt.freoport.com/',T='Freo Hunt: the Fremantle landmark game',D='Find five Fremantle landmarks and locals in a 3D model of the port before the clock runs out. A free browser game with a shared high score table.',A='Freo Hunt: find five Fremantle landmarks and locals before the clock runs out';
+  const U='https://hunt.freoport.com/',T='Freo Hunt: a hidden object game set in Fremantle',D='A free hidden object game set in Fremantle. Find five landmarks and locals in a 3D model of the port before the clock runs out, then make the high scores.',A='Freo Hunt, a hidden object game: find five Fremantle landmarks and locals before the clock runs out';
   const ld={'@context':'https://schema.org','@type':'VideoGame',name:'Freo Hunt',url:U,description:D,image:U+'og-image.png',inLanguage:'en-AU',genre:'Hidden object game',gamePlatform:'Web browser',applicationCategory:'Game',operatingSystem:'Any',playMode:'SinglePlayer',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'AUD'},author:{'@type':'Person',name:'Malcolm Gordon',url:'https://malgordon.com'},isPartOf:{'@type':'WebSite',name:'Freoport',url:'https://freoport.com/'}};
   cut('<title>','<style>',`<title>${T}</title>
 <meta name="description" content="${D}">

@@ -1,7 +1,7 @@
 {
   "name": "Freo Hunt",
   "short_name": "Freo Hunt",
-  "description": "Find five Fremantle landmarks and locals before the clock runs out.",
+  "description": "A hidden object game. Find five Fremantle landmarks and locals before the clock runs out.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
