@@ -6,12 +6,12 @@ type: feature
 category: Interface
 summary: The Freo Hunt game has moved to hunt.freoport.com, with its own front page, a high score table you can see before you play, and a button to challenge a friend.
 image: /blog/img/freo-hunt-site/front-page.jpg
-seoTitle: Freo Hunt: a free Fremantle landmark game to play online
+seoTitle: Freo Hunt: a free Fremantle hidden object game
 guide: guide-things-to-do
-keywords: Fremantle game, Freo Hunt, Fremantle landmarks, free browser game
+keywords: hidden object game, Fremantle game, Freo Hunt, Fremantle landmarks, free browser game
 ---
 
-Freo Hunt, the game where you find Fremantle landmarks against the clock, used to be a small button at the bottom of the port. It now lives at [hunt.freoport.com](https://hunt.freoport.com/).
+Freo Hunt, a hidden object game where you find Fremantle landmarks against the clock, used to be a small button at the bottom of the port. It now lives at [hunt.freoport.com](https://hunt.freoport.com/).
 
 ![The new front page, then a find on Esplanade Reserve](/blog/img/freo-hunt-site/front-page.mp4)
 
