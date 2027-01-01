@@ -6,7 +6,7 @@ import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=5';
 import {makeKit} from './kit.js?v=13';
 import {makeSlim} from './slim.js?v=1';
-import {makeStructures,setLandmarks} from './structures.js?v=60';
+import {makeStructures,setLandmarks} from './structures.js?v=61';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=11';
@@ -20,11 +20,11 @@ import {makeTwoWheel} from './twowheel.js?v=9';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=4';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=4';
-import {makeDirector} from './director.js?v=79';
+import {makeDirector} from './director.js?v=80';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=20';
-import {makeDining} from './dining.js?v=11';
+import {makeDining} from './dining.js?v=12';
 import {makeFerryFolk} from './ferryfolk.js?v=3';
 import {makeDeckFolk} from './deckfolk.js?v=4';
 import {makeTowlines} from './towlines.js?v=4';
@@ -51,7 +51,7 @@ async function boot(){
   /* level of detail, picked on the loading screen (tools/3d/loader.js). high: everything. medium: the lighter counts phones get, and half the wild trees. low: no trees, shadows or moving sea, and a third of the parked cars.
      Files only some levels need are imported here, so the others never download them. */
   const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=8'),import('./ocean.js?v=4')];
-  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=28','data/landmarks.bin?v=8','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=29','data/landmarks.bin?v=9','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   const [{makeTrees}={},{makeOcean}={}]=await Promise.all(extra);
   await say(70,'Building the port');
@@ -351,14 +351,14 @@ async function boot(){
   const hunt=makeHunt({THREE,K,GY,scene,camera,director,TAN}); // the game: no labels while it is on, as they would give the answers away
 
   let frameNo=0,slow=0,tacc=0;
-  window.R3D={detail:lod,ovalSpots:K.ovalSpots,trees:veg,hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,roll:(o,k=0)=>(gone.get(o)||{})[k],rollPools:()=>[...tk,...Object.values(two.rolling),pB1,pB2,pBF,pBR,pStr,pUte,pStk,pLoc,pWag,...Object.values(pRail).map(p=>p[0])],ocean,camera,scene,renderer:R,folk,tow,deck:dkf,mole:mof,tunnel:tnf,
+  window.R3D={detail:lod,shopPosts:K.shopPosts,ovalSpots:K.ovalSpots,trees:veg,hr:hrl,size,steer:o=>(turn.get(o)||{s:0}).s,roll:(o,k=0)=>(gone.get(o)||{})[k],rollPools:()=>[...tk,...Object.values(two.rolling),pB1,pB2,pBF,pBR,pStr,pUte,pStk,pLoc,pWag,...Object.values(pRail).map(p=>p[0])],ocean,camera,scene,renderer:R,folk,tow,deck:dkf,mole:mof,tunnel:tnf,
     frame(t,dt){frameNo++;if(K.drawn.length)slim.textures();if(frameNo===5)slim.release(); /* after heights() has read the shapes */director.tick(dt);updView();for(const q of parkedCars){const n=Math.hypot(camera.position.x-q.x,camera.position.y-GY,camera.position.z-q.z)<(small?230:380);q.full.forEach(m=>m.visible=n);q.plain.visible=!n;}sky.position.copy(camera.position);sky.scale.setScalar(camera.far*.9);light(dt);sync(t,dt);hunt.tick(t,dt);shadows();
       R.info.render.frame++; // three.js uploads instance positions once per frame number, and a shadow pass uses up the next one: without this, people and vehicles are drawn one step behind after every shadow update
       R.render(scene,camera);overlay(t);
       // keep it smooth on slower devices: drop resolution (a resize wipes the canvas, so draw again), then shadow detail
       if(frameNo>40&&!document.hidden){tacc+=dt;slow+=dt>.036?1:-.5;slow=Math.max(0,slow);if(slow>70){slow=0;if(ratio>.8){ratio=Math.max(.75,ratio*.8);size();R.render(scene,camera);}else if(!low&&sun.shadow.mapSize.x>1024){sun.shadow.mapSize.setScalar(sun.shadow.mapSize.x/2);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;}}}}};
   // landmark labels and menu entries
-  one('labels').v.push(['OLD SYNAGOGUE',17,1193,15],['J SHED STUDIOS',-466,471,9],['SOUTH METROPOLITAN TAFE',-520,408,14],['SWAN HOTEL',1864,142,16],['RAILWAY HOTEL',1782,-104,12],['MOJOS',2042,-82,11],['THE LEFT BANK',2208,789,14],['TRADEWINDS HOTEL',1938,888,16],['OLD COURTHOUSE',194,1062,12],['FREO.SOCIAL',272,1133,13],['METROPOLIS',0,1031,14],['NORTH FREMANTLE TOWN HALL',2106,-97,15],['ELDERS WOOL STORES',470,612,22],['HEIRLOOM (DALGETY WOOL STORES)',862,592,26],['THE MANTLE',962,540,13],['FREMANTLE HOSPITAL',-20,1420,42],['HOSPITAL CAR PARK',307,1500,14]);
+  one('labels').v.push(['OLD SYNAGOGUE',17,1193,15],['J SHED STUDIOS',-466,471,9],['SOUTH METROPOLITAN TAFE',-520,408,14],['SWAN HOTEL',1864,142,16],['RAILWAY HOTEL',1782,-104,12],['MOJOS',2042,-82,11],['THE LEFT BANK',2208,789,14],['TRADEWINDS HOTEL',1938,888,16],['OLD COURTHOUSE',194,1062,12],['FREO.SOCIAL',272,1133,13],['METROPOLIS',0,1031,14],['NORTH FREMANTLE TOWN HALL',2106,-97,15],['ELDERS WOOL STORES',470,612,22],['HEIRLOOM (DALGETY WOOL STORES)',862,592,26],['THE MANTLE',962,540,13],['FREMANTLE HOSPITAL',-20,1420,42],['HOSPITAL CAR PARK',307,1500,14],['WOOLSTORES SHOPPING CENTRE',240,658,21],['FREMANTLE MALLS',80,978,11],['HIGH STREET ARCADE',316,930,10],['FOMO CAR PARK',190,1030,24],['COLLIE STREET CAR PARK',-165,962,16]);
   LMK3D.labels.push(...one('labels').v);{const list=document.getElementById('lmlist'),last=list&&list.lastChild;if(last)one('labels').v.forEach(l=>{const d=document.createElement('div');d.className='mv';const b=document.createElement('b');b.textContent=l[0].toLowerCase().replace(/(^|[\s(+&-])([a-z])/g,(m,a,c)=>a+c.toUpperCase()).replace(' Tafe',' TAFE');d.appendChild(b);d.onclick=()=>{window.freoportCloseMenu&&freoportCloseMenu();flyTo(l[1],l[2],2.6);};list.insertBefore(d,last);});}
   updView();
   await say(94,'Opening the harbour');if(!frameNo)R3D.frame(performance.now()/1000,0);LOAD.done(); // the bar stays up until the first picture is drawn

@@ -105,7 +105,7 @@ const g=await p.evaluate(async()=>{timeMode='manual';manualHour=11;const T=await
    // pull the walk straight wherever nothing is in the way
    const see=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.25);for(let i=1;i<n;i++)if(blocked(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true;};const V=[W[0]];for(let i=0;i<W.length-1;){let k=W.length-1;while(k>i+1&&!see(W[i],W[k]))k--;V.push(W[k]);i=k;}V[V.length-1]=[end[2][0],end[2][1]];
    return{In,Out,V,left:left?1:0,wl:V.reduce((s,p,i)=>i?s+Math.hypot(p[0]-V[i-1][0],p[1]-V[i-1][1]):0,0)};})();
-  if(!done)continue;const key=Math.round(done.In.r[0][0]/8)+','+Math.round(done.In.r[0][1]/8);if((count.get(key)||0)>=8)continue;count.set(key,(count.get(key)||0)+1);why.ok++;out.push({q,ax,...done});}
+  if(!done)continue;const key=Math.round(done.In.r[0][0]/8)+','+Math.round(done.In.r[0][1]/8);/* more than five through one entrance can jam it; the one from Fremantle Oval on to South Terrace is so busy that a car can wait ten minutes there, so none use it */const end=done.Out.r[done.Out.r.length-1];if((count.get(key)||0)>=5||Math.hypot(end[0]-72.5,end[1]-1155)<9)continue;count.set(key,(count.get(key)||0)+1);why.ok++;out.push({q,ax,...done});}
  console.log('# '+JSON.stringify(why)+' left in '+out.filter(o=>o.In.left).length+' left out '+out.filter(o=>o.Out.left).length);
  const r1=v=>Math.round(v*100)/100,fl=L=>simp(L,.03).flatMap(p=>[r1(p[0]),r1(p[1])]);
  /* ---------- the truck marshalling yard at Rous Head: three pull-through bays in the middle block, in by the west aisle and out by the east one, always forwards ---------- */

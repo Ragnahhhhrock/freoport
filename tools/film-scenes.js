@@ -132,6 +132,13 @@ module.exports={
   hospital:{slug:'hospital-and-prison',file:'round-the-hospital',hour:15.5,day:SAT,pre:20,secs:9,setup:()=>{show(follow(()=>({x:-20,y:1422,h:14}),82,[222,168],[14,20],9));}},
   hospitalpark:{slug:'hospital-and-prison',file:'over-the-car-park',hour:14,day:SAT,pre:20,secs:8,setup:()=>{show(follow(()=>({x:306,y:1500,h:7}),82,[-16,34],[24,28],8));}},
   prison:{slug:'hospital-and-prison',file:'into-the-prison',hour:15.5,day:SAT,pre:20,secs:9,setup:()=>{show(follow(()=>({x:380,y:1318,h:9}),84,[200,160],[19,30],9));}},
+  // shopping precincts (3d/shops.js) and car parks (3d/carparks.js)
+  woolcentre:{slug:'shopping-precincts',file:'round-the-woolstores',hour:10.5,day:SAT,pre:20,secs:9,setup:()=>{show(follow(()=>({x:236,y:662,h:7}),62,[-78,-14],[17,24],9));}},
+  mallfilm:{slug:'shopping-precincts',file:'down-the-mall',hour:15,day:SAT,pre:30,secs:9,setup:()=>{show(follow(()=>({x:52,y:810,h:4}),44,[-78,-30],[26,30],9));}},
+  fomofilm:{slug:'shopping-precincts',file:'past-fomo',hour:15,day:SAT,pre:30,secs:9,setup:()=>{show(follow(()=>({x:128,y:978,h:9}),62,[-104,-62],[13,18],9));}},
+  fomopark:{slug:'public-car-parks',file:'henderson-street',hour:10.5,day:SAT,pre:20,secs:9,setup:()=>{show(follow(()=>({x:190,y:1030,h:9}),72,[-24,26],[13,20],9));}},
+  colliepark:{slug:'public-car-parks',file:'collie-street',hour:10.5,day:SAT,pre:20,secs:8,setup:()=>{show(follow(()=>({x:-150,y:958,h:6}),58,[196,160],[20,24],8));}},
+  esplanadepark:{slug:'public-car-parks',file:'esplanade-car-park',hour:10.5,day:SAT,pre:20,secs:8,setup:()=>{show(follow(()=>({x:-348,y:1085,h:1}),74,[40,84],[26,32],8));}},
   // Ricky on his motorbike (rickys-ride): at() is a stretch of the coast to wait for him on
   ricky:{view:{width:1280,height:720},slug:'rickys-ride',file:'along-port-beach-road',hour:15.5,pre:5,secs:9,still:.4,crf:25,setup:()=>{const v=until(()=>{const v=RICKY.v;return v&&v.v>13&&v.px>1700&&v.px<1850&&v.py<-640&&Math.cos(v.ang)>0&&v;});show(follow(()=>{const r=R3D_ROADPOS(v);return{x:r.x,y:r.y,h:r.z+1.1,a:v.ang};},6,[28,128],[11,13],9,0,true));return[v.px,v.py];}},
   rickybend:{view:{width:1280,height:720},slug:'rickys-ride',file:'leaning-into-a-bend',hour:15.5,pre:5,secs:7,still:.5,crf:25,setup:()=>{const v=until(()=>{const v=RICKY.v;return v&&v.px>2140&&v.px<2170&&v.py<-740&&Math.cos(v.ang)>0&&v;});show(follow(()=>{const r=R3D_ROADPOS(v);return{x:r.x,y:r.y,h:r.z+1.1,a:v.ang};},5.6,[-150,-196],[12,12],7,0,true));return[v.px,v.py];}},

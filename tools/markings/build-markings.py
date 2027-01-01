@@ -179,6 +179,64 @@ for c in range(8):
 # ---- car parks ----
 carfree=(inlot|Rpave)&~(used&~grow(Rr,1.5))&~block&~tr&~foot&~Rr&~(Rk&~Rpave)
 access=(carfree|Rr)
+# the public car parks (and the Woolstores' own): bays stand along both sides of the mapped aisles first, as they do on the aerial pictures, and along strips one bay deep beside a street. Each is kept only if it holds more bays than the general rule below finds.
+# [name, x, y inside the car park, bays on the City's map of July 2026 (0: private, not on it)]
+PUBLIC=[('Parry Street',330,1185,172),('Esplanade',-345,1085,196),('Leisure Centre',980,735,142),('Fremantle Prison',262,1310,98),('Queen Street',363,1040,26),('Fremantle Oval',104,1180,70),('Ellen Street',0,0,107),('Marine Terrace',-470,770,38),('Queen Street, private',172,655,0),('Woolstores',325,655,0),('Woolstores, Elder Place',228,612,0),('Point Street, upper',415,745,0)]
+def rowcheck(u0,v0,a,N,ok):
+    """which of N bays from corner (u0, v0) along heading a are wholly on clear ground"""
+    c,s_=math.cos(a),math.sin(a);e=np.arange(.15,2.5,.45);f=np.arange(.15,5.2,.45);E_,F_=np.meshgrid(e,f);o=[]
+    for i in range(N):
+        uu=E_+i*2.5;x=u0+uu*c-F_*s_;y=v0+uu*s_+F_*c;o.append(bool(samp(ok,x,y).all()))
+    return o
+def runs(u0,v0,a,o,side,least=2):
+    c,s_=math.cos(a),math.sin(a);n=0;i=0
+    while i<len(o):
+        j=i
+        while j<len(o) and o[j]:j+=1
+        if j-i>=least:
+            x,y=u0+i*2.5*c,v0+i*2.5*s_;rows.append(['car',round(x,2),round(y,2),round(a,4),j-i,side]);n+=j-i
+            P=lambda e,f:(x+e*c-f*s_,y+e*s_+f*c);m=5.2;stamp(taken,Polygon([P(-.2,-(m if side<0 else 0)),P((j-i)*2.5+.2,-(m if side<0 else 0)),P((j-i)*2.5+.2,5.2+(m if side>0 else 0)),P(-.2,5.2+(m if side>0 else 0))]))
+        i=max(j,i+1)
+    return n
+LOTS=list(Plot.geoms if hasattr(Plot,'geoms') else [Plot]);OSML=[Polygon(list(zip(q[::2],q[1::2]))).buffer(0) for q in data('/geo.js','GEO')['park_lot']]
+for name,x,y,want in PUBLIC:
+    L=[q for q in OSML if q.distance(Point(x,y))<1] if name!='Ellen Street' else [q for q in OSML if 540<q.centroid.x<800 and 930<q.centroid.y<1095 and q.area/max(q.length/2,1)<6]
+    if not L:print('no outline for',name);continue
+    Z=unary_union(L);M=ras(Z.buffer(1.7))&(inlot|(name=='Ellen Street'));mine=M&(carfree|(~inlot&~block&~tr&~Rr&~foot if name=='Ellen Street' else False))
+    keep=(rows[:],taken.copy());got=0
+    if name=='Ellen Street':
+        for q in L:
+            r=list(q.minimum_rotated_rectangle.exterior.coords);p0,p1=max(zip(r,r[1:]),key=lambda e:math.dist(*e));a=math.atan2(p1[1]-p0[1],p1[0]-p0[0]);ce=q.centroid;ln=math.dist(p0,p1);best=(0,)
+            for dv in np.arange(-1.5,1.6,.25):
+                u0,v0=ce.x-ln/2*math.cos(a)-(dv-2.6)*-math.sin(a)*-1,ce.y-ln/2*math.sin(a)+(dv-2.6)*math.cos(a);o=rowcheck(u0,v0,a,int(ln/2.5),mine&~taken);best=max(best,(sum(o),dv,u0,v0,o),key=lambda t:t[0])
+            if best[0]:
+                _,dv,u0,v0,o=best;t=lambda f:samp(Rr,np.array([ce.x-f*math.sin(a)]),np.array([ce.y+f*math.cos(a)]))[0];side=1 if any(t(f) for f in(3.5,4.5,6)) else -1;got+=runs(u0,v0,a,o,side)
+    else:
+        S_=[]
+        for c,w,l in roads:
+            if c>1 or not l.intersects(Z):continue
+            P=list(l.simplify(.8).coords)
+            for p,q in zip(P,P[1:]):
+                if math.dist(p,q)>6:S_.append((math.dist(p,q),p,q,w))
+        for ln,p,q,w in sorted(S_,key=lambda t:-t[0]):
+            for p,q in((p,q),(q,p)):                                                                  # one side of the aisle, then the other
+                a=math.atan2(q[1]-p[1],q[0]-p[0]);nx,ny=-math.sin(a),math.cos(a);best=(0,)
+                for h in(w/2+.12,w/2+.4,w/2+.8):
+                    for sh in np.arange(0,2.5,.5):
+                        u0,v0=p[0]+nx*h+math.cos(a)*(sh-2.5),p[1]+ny*h+math.sin(a)*(sh-2.5);o=rowcheck(u0,v0,a,int(ln/2.5)+2,mine&~taken);best=max(best,(sum(o),-h,u0,v0,o),key=lambda t:t[0])
+                if best[0]>1:got+=runs(best[2],best[3],a,best[4],-1)
+    lane=(rows[:],taken.copy());fill(mine,access,'car',2,24,angs,3);n1=got+sum(r[4] for r in rows[len(lane[0]):]);lane=(rows[:],taken.copy())
+    rows[:]=keep[0];taken[:]=keep[1];fill(mine,access,'car',2,24,angs,3);n2=sum(r[4] for r in rows[len(keep[0]):])
+    if n1>=n2:rows[:]=lane[0];taken[:]=lane[1]
+    # no more bays than the real car park has: the row furthest from its middle gives some up
+    mineR=rows[len(keep[0]):];tot=sum(r[4] for r in mineR)
+    if want and tot>want:
+        mineR.sort(key=lambda r:r[4]);over=tot-want
+        for r in mineR:
+            d=min(over,r[4]);r[4]-=d;over-=d
+            if not over:break
+        rows[len(keep[0]):]=[r for r in mineR if r[4]>0]
+    print('%-26s %4d bays (general rule %d, real %s)'%(name,sum(r[4] for r in rows[len(keep[0]):]),n2,want or '-'));carfree&=~(M|ras(Z.buffer(.4)))
 fill(carfree,access,'car',2,24,angs,3);fill(carfree,access,'par',2,26,angs,1)
 # ---- hardstand ----
 FOOT=unary_union([Polygon([(12,1176),(37,1176),(51,1186),(48,1206),(24,1203),(1,1219),(-1,1208),(6,1180)]),box(90,810,245,955),box(-690,190,-380,335),box(-640,700,-470,1040)])                                            # paved for people, not vehicles: Walyalup Koort (Kings Square), the Maritime Museum forecourt, the restaurants at Fishing Boat Harbour
