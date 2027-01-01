@@ -1,6 +1,7 @@
 /* Loading screen for the 3D home page: the detail slider, then the loading bar. tools/3d/build.js puts this inline, straight after #load3d, so it shows before anything else has arrived.
    Files count for the first 70%, by compressed size; 3d/r3d.js moves the rest as it builds the port. The bar never goes backwards. */
 window.LOAD=(function(){
+  if(location.hash==='#hunt'&&location.hostname==='freoport.com')location.replace('https://hunt.freoport.com/'); // old links to the game, before anything loads
   var HS=window.HUNTSITE,F=__FILES__,got={},sum=0,top=0,shown=0,dead=false,po,$=function(i){return document.getElementById(i)};
   for(var k in F)sum+=F[k][0];
   function to(p){if(dead||p<=top)return;top=Math.min(100,p);var n=Math.floor(top);$('ldFill').style.transform='scaleX('+top/100+')';if(n!==shown){shown=n;$('ldPc').textContent=n+'%';$('ldBar').setAttribute('aria-valuenow',n);}}
