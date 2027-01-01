@@ -16,7 +16,7 @@ import {makeAircraft} from './aircraft.js?v=1';
 import {makeWatercraft} from './watercraft.js?v=1';
 import {makePleasure} from './pleasure.js?v=1';
 import {makeRoadSigns} from './roadsigns.js?v=6';
-import {makeTwoWheel} from './twowheel.js?v=9';
+import {makeTwoWheel} from './twowheel.js?v=10';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=4';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=4';
@@ -114,7 +114,7 @@ async function boot(){
 
   /* ---------- moving things: pooled instances ---------- */
   const pool=(geo,mat,n)=>{let st=null;if(geo.attributes.piv){geo=geo.clone();geo.setAttribute('aSteer',st=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4));st.setUsage(THREE.DynamicDrawUsage);}const m=new THREE.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.count=0;for(let i=0;i<n;i++){m.setColorAt(i,col.set('#fff'));m.setMatrixAt(i,Z0);}scene.add(m); // empty slots have no size, so a vehicle can never show at the map origin
-    return{m,n:0,begin(){this.n=0;},put(x,y,z,a,c,sx=1,sy=1,sz=1,rz=0,s0=0,s1=0,rl=null,rx=0){if(this.n>=n)return;O.position.set(x,y,z);O.rotation.set(rx,-a,rz,'YZX');O.scale.set(sx,sy,sz);O.updateMatrix();m.setMatrixAt(this.n,O.matrix);if(c)m.setColorAt(this.n,col.set(c));if(st)st.setXYZW(this.n,s0,s1,rl?rl.d/sx:0,rl?rl.v/sx:0);this.n++;},mat(M){if(this.n<n)m.setMatrixAt(this.n++,M);},end(){m.count=this.n;m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;if(st)st.needsUpdate=true;}};};
+    return{m,n:0,begin(){this.n=0;},put(x,y,z,a,c,sx=1,sy=1,sz=1,rz=0,s0=0,s1=0,rl=null,rx=0){if(this.n>=n)return;O.position.set(x,y,z);O.rotation.set(rx,-a,rz,'YZX');O.scale.set(sx,sy,sz);O.updateMatrix();m.setMatrixAt(this.n,O.matrix);if(c)m.setColorAt(this.n,col.set(c));if(st)st.setXYZW(this.n,s0,s1,rl?rl.d/sx:0,rl?rl.v/sx:0);this.n++;},mat(M,c){if(this.n<n){if(c)m.setColorAt(this.n,col.set(c));m.setMatrixAt(this.n++,M);}},end(){m.count=this.n;m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;if(st)st.needsUpdate=true;}};};
   /* ---------- steering: the front wheels point along the curve the vehicle is really driving ----------
      Angle = atan(wheelbase x change of heading per metre). It is signed by the way the vehicle moves, so it is right in reverse too, and it holds while the vehicle stands still. */
   const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),turn=new WeakMap();

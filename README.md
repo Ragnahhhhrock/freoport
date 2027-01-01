@@ -80,6 +80,7 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 - Cyclists book road space through `LV` like other vehicles, stop at lights and stop signs, and book each junction in one piece. Off-road shared paths are not modelled.
 - Motorcycles are ordinary road traffic (`t:'moto'` in `rtPick`), with `RT_MOTO` as their share of light vehicles.
 - Ricky (`RICKY`, `rtRicky()` in `map/index.html`) is one motorcyclist who is always out, on the fixed lap `RT.coast`. His bike and leathers are `mNinja` in `3d/twowheel.js`.
+- Bikes lean into bends (`lean()` in `3d/twowheel.js`): tan(lean) = speed squared / (radius x g), at most 25 degrees for cyclists, 32 for motorcyclists and 38 for Ricky. The limits are estimates. Check with `node tools/audit/lean.js`.
 - Estimated: numbers of both, hours, rain effect, speeds and painted lane width.
 
 ## Buses
