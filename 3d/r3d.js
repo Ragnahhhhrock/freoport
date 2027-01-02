@@ -6,7 +6,7 @@ import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 import {makeTerrain,lift} from './terrain.js?v=5';
 import {makeKit} from './kit.js?v=13';
 import {makeSlim} from './slim.js?v=1';
-import {makeStructures,setLandmarks} from './structures.js?v=67';
+import {makeStructures,setLandmarks} from './structures.js?v=68';
 import {portLightMap,LIGHTBOX} from './yards.js?v=1';
 import {makeMarkings} from './markings.js?v=1';
 import {makeRailway} from './railway.js?v=11';
@@ -20,7 +20,7 @@ import {makeTwoWheel} from './twowheel.js?v=10';
 import {CARS,CAR_SCALE,bayScale} from './cars.js?v=4';
 import {makeRoadMarksMesh} from './roadmarks.js?v=2';
 import {makeVehicleLights} from './vehiclelights.js?v=4';
-import {makeDirector} from './director.js?v=86';
+import {makeDirector} from './director.js?v=87';
 import {makeBusStops} from './busstops.js?v=9';
 import {makeWildlife} from './wildlife.js?v=4';
 import {makePeople} from './people.js?v=20';
@@ -50,8 +50,8 @@ async function boot(){
   if(!has3D()){if(window.HUNTSITE)LOAD.fail();else location.replace('/map/');return new Promise(()=>{});}
   /* level of detail, picked on the loading screen (tools/3d/loader.js). high: everything. medium: the lighter counts phones get, and half the wild trees. low: no trees, shadows or moving sea, and a third of the parked cars.
      Files only some levels need are imported here, so the others never download them. */
-  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=10'),import('./ocean.js?v=4')];
-  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=33','data/landmarks.bin?v=11','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
+  const lod=await LOAD.level,low=lod==='low',extra=low?[]:[import('./trees.js?v=11'),import('./ocean.js?v=4')];
+  const [jb,bin,stb]=await Promise.all(['data/harbour.json?v=34','data/landmarks.bin?v=11','data/statues.bin?v=1'].map(u=>LOAD.read(new URL(u,import.meta.url).href)));
   const rec=JSON.parse(new TextDecoder().decode(jb)),of=k=>rec.filter(r=>r.k===k),one=k=>rec.find(r=>r.k===k);
   const [{makeTrees}={},{makeOcean}={}]=await Promise.all(extra);
   await say(70,'Building the port');
@@ -194,6 +194,7 @@ async function boot(){
   window.updView=()=>{const f=Math.PI/4+cam.yaw;VW.c=Math.cos(f);VW.s=Math.sin(f);VW.sp=Math.sin(cam.pitch);VW.zf=1.16*Math.cos(cam.pitch);
     dist=H/(2*TAN*VW.S*cam.z);const cp=Math.cos(cam.pitch),auto=GY+lift(cam.x,cam.y)+Math.min(16,dist*.09)*(1-VW.sp),ly=cam.hk?auto+(cam.h-auto)*cam.hk:auto;tgt.set(cam.x,ly,cam.y);
     const px=cam.x+VW.s*cp*dist,pz=cam.y+VW.c*cp*dist;camera.position.set(px,Math.max(3.2+lift(px,pz),ly+VW.sp*dist),pz);camera.near=Math.max(.6,dist*.035);camera.far=Math.max(12000,dist*5);camera.aspect=W/H;camera.fov=cam.fov||FOV;camera.lookAt(tgt);camera.updateProjectionMatrix();camera.updateMatrixWorld();};
+  window.PXM=(x,y)=>H/2/Math.tan(camera.fov*Math.PI/360)/Math.max(1,tmp.set(x,GY+lift(x,y),y).distanceTo(camera.position)); // pixels to a metre there
   let labelMax=0; // while labels are drawn: hide places far beyond the view when looking along the ground
   window.P=(x,y,z=0)=>{tmp.set(x,z+GY+(rtDeckAt(x,y)?0:lift(x,y)),y);if(labelMax&&tmp.distanceTo(camera.position)>labelMax)return[-9999,-9999];tmp.project(camera);return tmp.z>1?[-9999,-9999]:[(tmp.x+1)/2*W,(1-tmp.y)/2*H];};
   window.unP=(X,Y,z=0)=>{ray.origin.copy(camera.position);ray.direction.set(X/W*2-1,1-Y/H*2,.5).unproject(camera).sub(camera.position).normalize();

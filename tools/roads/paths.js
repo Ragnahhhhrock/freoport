@@ -9,6 +9,9 @@ const r=await p.evaluate(LAY=>{const lay=(0,eval)(LAY),R=q=>Math.round(q*100)/10
  // the same through runs of short pieces, where one bend is not finished before the next begins
  const S=[],used=(e,f)=>e.turn&&e.turn.some(t=>t&&(t.get(f.to)||0)>1e-6),go=(p)=>{const e=p[p.length-1],N=RT.adj[e.to].filter(f=>f.on&&f.to!==e.a&&used(e,f));if(p.length>2&&(e.len>=16||p.length>8||!N.length)){for(const ln of p[0].lanes.length>1?[0,1]:[0]){const v=lay(p,ln);S.push([v.X.map(R),v.Y.map(R)]);}return;}if(p.length<2||e.len<16)N.forEach(f=>go([...p,f]));};
  RT.E.forEach(e=>{if(e.len>=6)RT.adj[e.to].forEach(f=>{if(f.on&&f.to!==e.a&&f.len<16&&used(e,f))go([e,f]);});});
+ // junctions of short pieces where one bend still shapes the next over a longer road: every way through, five roads long
+ const KNOT=[[905,705],[2288,372],[236,908],[593,1253]],deep=p=>{const e=p[p.length-1],N=RT.adj[e.to].filter(f=>f.on&&f.to!==e.a&&used(e,f));if(p.length>4||!N.length){const v=lay(p,0);S.push([v.X.map(R),v.Y.map(R)]);return;}N.forEach(f=>deep([...p,f]));};
+ RT.E.forEach(e=>{const n=RT.nodes[e.to];if(KNOT.some(k=>Math.hypot(k[0]-n[0],k[1]-n[1])<34))deep([e]);});
  const TR=RT.CR.flatMap(c=>[0,1].map(ln=>{const v=lay(c.p,ln,{L:25,W:2.6,A:{},t:'semi',hv:1});return[v.X.map(R),v.Y.map(R)];}));
  return{S,TR,E,T,turnk:RT.E.map(e=>e.turn?e.turn.map(t=>t?[...t]:null):null),BRG:BRG.map(b=>({S:b.g.S,ex:b.ex,ey:b.ey,hw:b.hw,u0:b.u0,u1:b.u1,W:b.g===WALY})),bus:[...new Set(BUSDATA.runs.map(r=>r[0]))].map(i=>{const q=BUS.path?BUS.path(i):null;return q&&{X:q.X.map(R),Y:q.Y.map(R),C:q.s.map(R)};})
   ,pave:PAVEMARKS.pave.map(r=>r.map(f=>f.map(R))),parked:xSlots.filter(q=>q.car).concat(lotSlots).map(q=>[q.x+4,q.y+2].map(R)),zeb:SIG.zebs.map(z=>[z.x,z.y,z.c,z.s,z.h].map(R)),stops:BUSSTOPS.filter(Boolean).map(s=>[...s.w.reduce((a,v,i)=>(i%2?a[a.length-1].push(v):a.push([v]),a),[]),...s.q.reduce((a,v,i)=>(i%3===0?a.push([v]):i%3===1&&a[a.length-1].push(v),a),[])]),

@@ -74,9 +74,11 @@ const PEOPLE=(function(){
   const L=[],cnt=[0,0,0,0];let heads=0;
   const width=(w,s)=>{const e=edge(w,s);return Math.hypot(e[2]-e[0],e[3]-e[1]);};
   const lane=(g)=>{const lf=(W[g.w].left?1:0)===(g.dir>0?1:0);return lf?rnd(.56,.9):rnd(.1,.44);}; // keep left
-  function spawn(ch,fan){const c=cum[ch],r=Math.random()*c[c.length-1];let lo=0,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<r)lo=m+1;else hi=m;}
+  // nobody appears or vanishes where they could be seen (inSight() in map/index.html): people set out, and go home, out of view
+  const shown=(x,y)=>typeof inSight!=='undefined'&&!rtJump()&&inSight(x,y,1.7);
+  function spawn(ch,fan,all){const c=cum[ch],r=Math.random()*c[c.length-1];let lo=0,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<r)lo=m+1;else hi=m;}
     const q=Math.random(),size=q<.42?1:q<.82?2:q<.93?3:4,g={ch,w:ref[lo*2],s:ref[lo*2+1]+Math.random()*.9,dir:Math.random()<.5?1:-1,o:.5,to:0,v:rnd(1,1.5)*(size>1?.9:1),life:rnd(50,210),age:0,g:0,mem:[],x:0,y:0,a:0,mv:1,stop:0,L:null,seen:-1};
-    g.s=Math.min(g.s,W[g.w].n-1);g.o=g.to=lane(g);if(W[g.w].rail&&gateAt(...spot(g,g.s)))return spawn(ch,fan);const kids=size>2&&ch===0&&Math.random()<.6;for(let i=0;i<size;i++){const p=look(ch===1,ch===3?fan:null);if(kids&&i>1)p.k=rnd(.6,.78);p.ph=Math.random()*6;p.slot=-1;g.mem.push(p);}
+    g.s=Math.min(g.s,W[g.w].n-1);g.o=g.to=lane(g);if(W[g.w].rail&&gateAt(...spot(g,g.s)))return spawn(ch,fan,all);if(!all&&shown(...spot(g,g.s)))return null;g.g=1;const kids=size>2&&ch===0&&Math.random()<.6;for(let i=0;i<size;i++){const p=look(ch===1,ch===3?fan:null);if(kids&&i>1)p.k=rnd(.6,.78);p.ph=Math.random()*6;p.slot=-1;g.mem.push(p);}
     cnt[ch]+=size;heads+=size;L.push(g);place(g,0);return g;}
   function place(g,dt){let x,y,tx,ty;
     if(g.L){const l=g.L,p=l.p[l.i],q=l.p[l.i+1],d=Math.hypot(q[0]-p[0],q[1]-p[1])||.01;tx=(q[0]-p[0])/d;ty=(q[1]-p[1])/d;x=p[0]+tx*l.u;y=p[1]+ty*l.u;}
@@ -110,13 +112,22 @@ const PEOPLE=(function(){
   function join(mem,w,s){const g={ch:0,w,s,dir:s<1?1:s>W[w].n-2?-1:Math.random()<.5?1:-1,o:.5,to:0,v:rnd(1.05,1.4),life:rnd(120,240),age:3,g:1,mem,x:0,y:0,a:0,mv:0,stop:0,L:null,seen:Math.round(s)};g.to=lane(g);const e=edge(w,s),q=mem[0].q,dx=e[2]-e[0],dy=e[3]-e[1];if(q)g.o=Math.max(.1,Math.min(.9,((q.x-e[0])*dx+(q.y-e[1])*dy)/(dx*dx+dy*dy||1)));cnt[0]+=mem.length;heads+=mem.length;L.push(g);place(g,0);for(const p of mem)if(p.q)p.q.no=null;}
   // the nearest group already walking this footpath turns back for its car; after a while with nobody about (fresh), somebody new sets out from further along
   function call(s,fresh){const n=PARKING.seats(s);let b=null,bd=15;for(const g of L){if(g.w!==s.w||g.L||g.park||g.g<1||g.mem.length>n||g.ch>1)continue;const d=Math.abs(g.s-s.s);if(d<bd){bd=d;b=g;}}
-    if(!b&&fresh){const w=W[s.w],far=[s.s-rnd(7,16),s.s+rnd(7,16)].filter(k=>k>=0&&k<=w.n-1),k=far.length?pick(far):s.s>w.n/2?0:w.n-1;for(let i=0;i<30&&!b;i++){const g=spawn(0);if(g.mem.length<=n){g.w=s.w;g.s=k;g.o=.5;g.dir=Math.sign(s.s-k)||1;g.to=lane(g);place(g,0);b=g;}else drop(L.indexOf(g));}}
+    if(!b&&fresh){const w=W[s.w],far=[s.s-rnd(7,16),s.s+rnd(7,16)].filter(k=>k>=0&&k<=w.n-1),k=far.length?pick(far):s.s>w.n/2?0:w.n-1;for(let i=0;i<30&&!b;i++){const g=spawn(0,null,true);if(shown(...mid(s.w,Math.round(k)))){drop(L.indexOf(g));break;}if(g.mem.length<=n){g.w=s.w;g.s=k;g.o=.5;g.dir=Math.sign(s.s-k)||1;g.to=lane(g);place(g,0);b=g;}else drop(L.indexOf(g));}}
     if(b){b.park=s;b.life=1e9;b.stop=0;}return b;}
+  /* ---------- to and from bus stops (bus-people.js) ---------- */
+  const open_=(x,y,X,Y)=>{const n=Math.ceil(Math.hypot(X-x,Y-y)/.4);for(let i=0;i<=n;i++)if(SPACE.under(x+(X-x)*i/(n||1),y+(Y-y)*i/(n||1))&23)return false;return true;};
+  // somebody already walking within 6 m of one of these points, who leaves their group to wait for a bus: [the person, which point], or null
+  function lend(P){let b=null,bd=6;for(const g of L){if(g.L||g.park||g.ch>1||g.age<1)continue;const p=g.mem[g.mem.length-1],q=p.q;if(!q||!q.on||q.lag>1)continue;for(let i=0;i<P.length;i++){const d=Math.hypot(P[i][0]-q.x,P[i][1]-q.y);if(d<bd&&open_(q.x,q.y,P[i][0],P[i][1])){bd=d;b=[g,p,i];}}}
+    if(!b)return null;const[g,p,i]=b;g.mem.pop();cnt[g.ch]--;heads--;if(!g.mem.length){L.splice(L.indexOf(g),1);}return[p,i];}
+  // somebody who has walked away from a stop carries on along the nearest footpath, if there is one beside them
+  let near=null;function adopt(p){if(!p.q||!p.q.on)return false;if(!near){near=new Map();W.forEach((w,i)=>{for(let k=0;k<w.n;k++){const m=mid(i,k),c=Math.floor(m[0]/6)*65536+Math.floor(m[1]/6),l=near.get(c);l?l.push([i,k,m]):near.set(c,[[i,k,m]]);}});}
+    const x=p.q.x,y=p.q.y;let b=null,bd=5;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const o of near.get((Math.floor(x/6)+i)*65536+Math.floor(y/6)+j)||[]){const d=Math.hypot(o[2][0]-x,o[2][1]-y);if(d<bd&&!W[o[0]].rail&&open_(x,y,...o[2])){bd=d;b=o;}}
+    if(!b)return false;join([p],b[0],b[1]);return true;}
   const cells=new Map(),key=(x,y)=>Math.floor(x/2)*4096+Math.floor(y/2);
   // is it shoulder to shoulder a few steps ahead?
   function packed(g,d){const e=edge(g.w,g.s+d*1.1),x=(e[0]+e[2])/2,y=(e[1]+e[3])/2;let n=0;for(const i of[-2,0,2])for(const j of[-2,0,2]){const c=cells.get(key(x+i,y+j));if(c)for(const o of c)if(o!==g&&Math.hypot(o.x-x,o.y-y)<2)n+=o.mem.length;}return n>=8;}
   function walk(g,dt){
-    g.age+=dt;g.g+=((g.age>g.life&&!g.L?-1:1))*dt/.7;if(g.g>1)g.g=1;if(g.g<=0&&g.age>.1)return true;
+    g.age+=dt;if(g.age>g.life&&!g.L&&!g.park&&!g.mem.some(p=>p.q&&p.q.on&&shown(p.q.x,p.q.y))&&!shown(g.x,g.y))return true;
     let v=g.v,line=W[g.w].rail||g.L&&g.L.l.gate?railRule(g):'';
     if(line==='off'){const q=gateAt(g.x,g.y);if(q.on)return true;g.stop=0;v=1.55;if(g.L&&!g.L.on){if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));line=railRule(g);}} // q.on: the clock was moved and the train is suddenly here
     g.clear=line==='off';const d0=g.dir;if(line==='wait'||!g.clear&&PARKING.stop(g)){g.mv=0;if(g.dir!==d0){if(g.L){if(g.L.on)g.L.l.n--;else if(g.L.l.road)g.L.l.q-=g.mem.length;g.L=null;g.s=Math.max(0,Math.min(W[g.w].n-1,g.s));g.o=.5;}g.to=lane(g);place(g,0);}return false;} // a train, or a car turning into a car park
@@ -199,13 +210,13 @@ const PEOPLE=(function(){
   function update(dt){if(!trimmed)trim();const ms=now();T+=dt;const jump=Math.abs(ms-lastMs)>4e5;lastMs=ms;scan-=dt;if(scan<=0||jump){scan=.5;plan(ms);}
     const want=[S.day,S.night,S.market,S.match].map(v=>v*cap),fan=matchAt(ms).live,col=fan?KIT[fan.f.away][0]:null;
     if(jump)for(let i=L.length-1;i>=0;i--)if(!L[i].L||!L[i].L.on)drop(i);
-    for(let c=0;c<4;c++){let n=jump?3000:Math.max(1,Math.ceil(want[c]*dt/6));while(cnt[c]<want[c]&&n-->0){const g=spawn(c,col);if(jump){g.g=1;g.age=rnd(0,g.life*.8);}}if(cnt[c]>want[c]*1.05+4){let n=Math.ceil(cnt[c]*dt/8);for(const g of L)if(g.ch===c&&g.age<g.life&&!g.L&&!g.park){g.life=g.age;if(--n<=0)break;}}}
+    for(let c=0;c<4;c++){let n=jump?3000:Math.max(1,Math.ceil(want[c]*dt/6));while(cnt[c]<want[c]&&n-->0){const g=spawn(c,col,jump);if(jump){g.g=1;g.age=rnd(0,g.life*.8);}}if(cnt[c]>want[c]*1.05+4){let n=Math.ceil(cnt[c]*dt/8);for(const g of L)if(g.ch===c&&g.age<g.life&&!g.L&&!g.park){g.life=g.age;if(--n<=0)break;}}}
     cells.clear();for(const g of L){const k=key(g.x,g.y);const c=cells.get(k);c?c.push(g):cells.set(k,[g]);}
     const n=Math.max(1,Math.ceil(dt/.2)),h=dt/n;for(let i=L.length-1;i>=0;i--){let end=false;for(let k=0;k<n&&!end;k++)end=walk(L[i],h);if(end){if(L[i].gone){const g=L[i];cnt[g.ch]-=g.mem.length;heads-=g.mem.length;L[i]=L[L.length-1];L.pop();}else drop(i);}}
     for(const l of LK)if(l.held&&!l.n&&T-l.open>.5&&(T-l.open>60||!stillOn(l.held)))release(l);
     matchStep(dt,ms,jump);S.total=heads;
     for(const g of L){const Q=places(g);for(let i=0;i<g.mem.length;i++){const p=g.mem[i],q=Q[i];p.q=SPACE.want(p,q[0],q[1],q[2],p.k,0,g.clear?4:g.L&&g.L.l.road?.5:1.5);}}
     for(const p of M.pl)p.q=p.off?null:SPACE.want(p,p.x,p.y,p.a,p.k,0,99,null,9);}
-  return{W,join,call,byLane,gateAt,railRule,FIX,KIT,PH,S,L,M,LK,mid,get T(){return T;},O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
+  return{W,join,call,lend,adopt,shown,byLane,gateAt,railRule,FIX,KIT,PH,S,L,M,LK,mid,get T(){return T;},O,field,member,look,update,matchAt,when,now,dayKind,hourOf,held,get heads(){return heads;},set free(f){free=f;},get free(){return free;},get cap(){return cap;},set cap(v){cap=v;},get preview(){return preview;},set preview(f){preview=f;scan=0;},rgb:c=>c,pick,rnd};
 })();
 if(typeof module!=='undefined')module.exports=PEOPLE;

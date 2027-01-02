@@ -21,9 +21,15 @@ const BUSPAX=(function(){
   const drop=i=>{const p=L[i];leave(p);if(p.slot>=0&&PEOPLE.free)PEOPLE.free(p);L[i]=L[L.length-1];L.pop();};
   // the waiting place nearest the front that is free; a seat now and then
   function take(p){const s=p.s,sit=Math.random()<.55;const q=s.q.find(q=>!q.p&&(!q.sit||sit))||s.q.find(q=>!q.p);if(!q)return false;q.p=p;p.spot=q;return true;}
-  function enter(c,here){const s=c.s,p=add(s,'in',s.x,s.y,s.a);if(!take(p)){L.pop();return;}p.c=c;c.list.push(p);const q=p.spot;
-    if(here||s.w.length<8){p.x=q.x;p.y=q.y;p.g=here?1:0;stand(p);p.a=s.a+Math.PI;return;}
-    const j=near(s.w,q.x,q.y),back=s.at>=8,W=back?s.w.slice(0,j+1):s.w.slice(j).reverse(),o=(Math.random()-.5)*.3;p.x=W[0][0]+o;p.y=W[0][1]+o;p.a=Math.atan2(W[Math.min(2,W.length-1)][1]-p.y,W[Math.min(2,W.length-1)][0]-p.x);send(p,[...W.slice(1),[q.x,q.y]],'in');}
+  // returns false if nobody can come just now. In view nobody appears: whoever joins the queue was already walking past
+  function enter(c,here){const s=c.s,far=!here&&s.w.length>=8,j0=far?(s.at>=8?0:s.w.length-1):0,watched=PEOPLE.shown(...(far?s.w[j0]:[s.x,s.y]));
+    if(watched){if(!s.q.some(q=>!q.p))return true;const b=PEOPLE.lend(s.w);if(!b)return false;const p=b[0];Object.assign(p,{s,st:'in',x:p.q.x,y:p.q.y,a:p.q.a,g:1,mv:0,sit:0,path:null,k0:0,u:0,v:1.15+Math.random()*.35,spot:null,c,bus:null,after:null,up:0,jam:0});L.push(p);take(p);c.list.push(p);
+      const q=p.spot,j=near(s.w,q.x,q.y),i=b[1];send(p,[...(i<=j?s.w.slice(i,j+1):s.w.slice(j,i+1).reverse()),[q.x,q.y]],'in');return true;}
+    const p=add(s,'in',s.x,s.y,s.a);if(!take(p)){L.pop();return true;}p.c=c;c.list.push(p);const q=p.spot;p.g=1;
+    if(here||s.w.length<8){p.x=q.x;p.y=q.y;stand(p);p.a=s.a+Math.PI;return true;}
+    const j=near(s.w,q.x,q.y),back=s.at>=8,W=back?s.w.slice(0,j+1):s.w.slice(j).reverse(),o=(Math.random()-.5)*.3;p.x=W[0][0]+o;p.y=W[0][1]+o;p.a=Math.atan2(W[Math.min(2,W.length-1)][1]-p.y,W[Math.min(2,W.length-1)][0]-p.x);send(p,[...W.slice(1),[q.x,q.y]],'in');return true;}
+  // at the end of the way out: on along the footpath with everybody else, or, where the model has none there, home once nobody is looking; until then they stroll up and down
+  function leaveStop(p,i){if(p.q&&p.q.on&&PEOPLE.shown(p.q.x,p.q.y)){if(PEOPLE.adopt(p)){leave(p);L[i]=L[L.length-1];L.pop();return;}const s=p.s,j=near(s.w,p.x,p.y),W=j>s.w.length/2?s.w.slice(0,j).reverse():s.w.slice(j+1);if(W.length){p.v=.8;send(p,W,'away');if(p.path.length>1)return;}p.path=[[p.x,p.y],[p.x+.05,p.y]];p.k0=0;p.u=0;return;}drop(i);}
   function stand(p){p.st='wait';p.mv=0;p.path=null;p.sit=p.spot&&p.spot.sit?1:0;p.turn=(Math.random()-.5)*1.1;}
   function away(p){leave(p);const s=p.s,j=near(s.w,p.x,p.y),b=j,f=s.w.length-1-j,W=(b>=8||b>f)?s.w.slice(0,j+1).reverse():s.w.slice(j);p.c=p.bus=null;send(p,W,'away');}
 
@@ -73,7 +79,7 @@ const BUSPAX=(function(){
     S.forEach(s=>{if(s)s.n=0;});L.forEach(p=>{if(p.st==='wait')p.s.n++;});}
   const turn=(p,a,k)=>{const d=a-p.a;p.a+=Math.atan2(Math.sin(d),Math.cos(d))*Math.min(1,k);};
   function update(dt,ms){T+=dt;scan-=dt;if(scan<=0){scan=.5;plan(ms);}
-    for(const c of calls.values())while(c.due.length&&c.due[c.due.length-1]<=ms){const late=ms-c.due.pop();enter(c,late>2e4);}
+    for(const c of calls.values())while(c.due.length&&c.due[c.due.length-1]<=ms){const t=c.due.pop();if(!enter(c,ms-t>2e4)&&ms<c.t){c.due.push(ms+4e3);c.due.sort((a,b)=>b-a);break;}}
     open_();
     for(let i=L.length-1;i>=0;i--){const p=L[i];
       if(p.st==='step'){if(p.q&&p.q.on&&p.q.lag>.35&&(p.jam=(p.jam||0)+dt)<8)continue;p.in+=dt;p.mv=IN;p.up=Math.min(1,p.in/.4);p.x+=p.ix*dt;p.y+=p.iy*dt;if(p.in>=1)drop(i);continue;} // through the door
@@ -83,12 +89,11 @@ const BUSPAX=(function(){
       // held up by somebody else: wait for them, and do not step up to the door until they are really there
       if((lag>.6||lag>.2&&p.st==='on'&&p.k0===p.path.length-2&&p.u>.9*Math.hypot(b[0]-a[0],b[1]-a[1]))&&(p.jam=(p.jam||0)+dt)<14){p.mv=0;continue;}if(lag<.2)p.jam=0;
       const d=Math.hypot(b[0]-a[0],b[1]-a[1]);p.u+=p.v*dt;p.mv=p.v;const f=Math.min(1,p.u/d);p.up=p.st==='off'&&!p.k0?Math.min(1,(1-f)/.35):0;p.x=a[0]+(b[0]-a[0])*f;p.y=a[1]+(b[1]-a[1])*f;turn(p,Math.atan2(b[1]-a[1],b[0]-a[0]),dt*7);
-      if(p.st==='away'&&p.k0>=p.path.length-3){p.fade=(p.fade===undefined?1:p.fade)-dt/1.6;p.g=Math.max(0,Math.min(p.g,p.fade));if(p.g<=0){drop(i);continue;}}
       if(p.u>=d){p.u-=d;p.k0++;if(p.k0>=p.path.length-1)end(p,i);}}
     for(const p of L){p.q=SPACE.want(p,p.x,p.y,p.a,p.k,0,p.st==='step'?.2:.6);const v=p.bus||p.s.bus;p.q.no=v&&p.st!=='step'?beside(v):null;}}
   // nobody steps aside into the side of the bus
   const beside=v=>v.body||(v.body=(x,y)=>{const c=Math.cos(v.ang),n=Math.sin(v.ang),art=v.ty==='art',dx=x-(art?v.jx+c*5.8:v.px),dy=y-(art?v.jy+n*5.8:v.py);return Math.abs(dx*c+dy*n)<7.4&&Math.abs(-dx*n+dy*c)<1.62;});
-  function end(p,i){if(p.st==='in')stand(p);else if(p.st==='on'){p.st='step';p.in=0;const o=doorAt(p.bus,0),q=doorAt(p.bus,0,SIDE-IN);p.ix=q[0]-o[0];p.iy=q[1]-o[1];p.a=Math.atan2(p.iy,p.ix);p.bus.load=(p.bus.load||0)+1;}else if(p.st==='off'){p.bus=null;if(p.after&&p.after.length)send(p,p.after,'away');else away(p);if(p.path.length<2)drop(i);}else drop(i);}
+  function end(p,i){if(p.st==='in')stand(p);else if(p.st==='on'){p.st='step';p.in=0;const o=doorAt(p.bus,0),q=doorAt(p.bus,0,SIDE-IN);p.ix=q[0]-o[0];p.iy=q[1]-o[1];p.a=Math.atan2(p.iy,p.ix);p.bus.load=(p.bus.load||0)+1;}else if(p.st==='off'){p.bus=null;if(p.after&&p.after.length)send(p,p.after,'away');else away(p);if(p.path.length<2)leaveStop(p,i);}else leaveStop(p,i);}
   function gone(v){for(const p of L)if(p.bus===v){if(p.st==='step')continue;away(p);if(p.path.length<2)p.path.push([p.x+.1,p.y]);}}
   function clear(){for(let i=L.length-1;i>=0;i--)drop(i);open_(true);calls.clear();done.clear();scan=0;}
   return{L,S,Z,DOOR,calls,target,pass,serve,go,gone,clear,update,get waiting(){let n=0;for(const p of L)if(p.st==='wait'||p.st==='in')n++;return n;}};

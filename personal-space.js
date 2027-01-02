@@ -69,11 +69,11 @@ const SPACE=(function(){
     const dist=Math.hypot(vx,vy)*h;if(dist>0){q.x+=vx*h;q.y+=vy*h;const k=key(q.l,ix(q.x),ix(q.y));if(k!==q.c){const c=cells.get(q.c);c.splice(c.indexOf(q),1);file(cells,q);}}
     q.vx=vx;q.vy=vy;q.lag=Math.hypot(q.hx-q.x,q.hy-q.y);const sp=dist/h;q.mv+=(sp-q.mv)*Math.min(1,h*10);if(q.mv<.02)q.mv=0;q.ph=(q.ph+dist*4.1/q.k)%TAU;
     const to=q.lag>.06&&sp>.3?Math.atan2(vy,vx):q.wa;q.a+=wrap(to-q.a)*Math.min(1,h*(q.lag>.06?7:14));
-    // boxed in for a long time: fade out, and come back where they should be as soon as there is room
-    if(q.lag>1&&sp<.25)q.stuck+=h;else q.stuck=Math.max(0,q.stuck-h*(q.lag>1?.5:3));if((q.stuck>12||q.lag>7)&&!q.out){q.out=true;lost++;}}
+    // boxed in for a long time: once nobody can see them, taken away, to come back where they should be as soon as there is room
+    if(q.lag>1&&sp<.25)q.stuck+=h;else q.stuck=Math.max(0,q.stuck-h*(q.lag>1?.5:3));if((q.stuck>12||q.lag>7)&&!q.out&&!(!q.l&&typeof inSight!=='undefined'&&!rtJump()&&inSight(q.x,q.y,1.7))){q.out=true;lost++;}}
 
   function step(dt){list=[];cells=new Map();const jump=Math.max(3,12*dt);
-    for(const[k,q]of A){if(q.seen!==F){A.delete(k);continue;}const d=Math.hypot(q.tx-q.ox,q.ty-q.oy);q.d=d;if(q.on&&(d>jump||q.l!==q.ol))q.on=false;if(!q.on||q.ox===undefined){q.ox=q.tx;q.oy=q.ty;q.d=0;q.on=false;q.s=0;}q.ol=q.l;if(q.on)file(cells,q);list.push(q);}
+    for(const[k,q]of A){if(q.seen!==F){A.delete(k);continue;}const d=Math.hypot(q.tx-q.ox,q.ty-q.oy);q.d=d;const far=d>jump;if(far&&q.on&&!q.l&&d<40&&q.l===q.ol&&typeof inSight!=='undefined'&&!rtJump()&&inSight(q.x,q.y,1.7)){q.ox=q.tx;q.oy=q.ty;q.d=0;q.C.length=0;q.px=q.x;q.py=q.y;}/* in view they walk over to their new place */else if(q.on&&(far||q.l!==q.ol))q.on=false;if(!q.on||q.ox===undefined){q.ox=q.tx;q.oy=q.ty;q.d=0;q.on=false;q.s=0;}q.ol=q.l;if(q.on)file(cells,q);list.push(q);}
     F++;if(!(dt>0))return;
     const n=Math.min(12,Math.max(1,Math.ceil(dt/.1))),h=dt/n;for(const q of list)q.sp+=(q.d/dt-q.sp)*Math.min(1,dt*6);
     for(let i=1;i<=n;i++)for(const q of list){q.hx=q.ox+(q.tx-q.ox)*i/n;q.hy=q.oy+(q.ty-q.oy)*i/n;move(q,h);}

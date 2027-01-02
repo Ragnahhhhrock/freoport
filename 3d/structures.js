@@ -4,7 +4,7 @@ import {makeLandmarks,REPLACED} from './landmarks.js?v=43';
 import {makeYards} from './yards.js?v=1';
 import {lift} from './terrain.js?v=5';
 import {makeStreetLights} from './streetlights.js?v=1';
-import {makeKerbs} from './kerbs.js?v=3';
+import {makeKerbs} from './kerbs.js?v=4';
 import {notchLand,makeFerryPort} from './ferryport.js?v=2';
 export function makeStructures({small,low,THREE,K,GY,rec,of,one,scene,V3,terrain}){
   const {M,tex,Kit,inst,flat,glow,vc,rnd,pick,lampMat,glass,shapeOf,sign}=K,lamps=[],wetMats=[],anim=[];

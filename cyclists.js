@@ -1,4 +1,5 @@
-/* Cyclists in the on-road cycling lanes, shared by both views. Riders keep to lanes that OpenStreetMap records on the street (cycleway=lane), and leave the road where a lane ends.
+/* Cyclists in the on-road cycling lanes, shared by both views. Riders use the lanes that OpenStreetMap records on the street (cycleway=lane). Where a lane ends they carry on along ordinary streets, in the same lane as the cars, until they come to the next one:
+   every rider goes round a loop (T) that has no end, so nobody is ever taken off the road where they could be seen (Malcolm, 2 Jan 2027).
    They use the same road booking as every other vehicle (LV in map/index.html), so they give way, stop at lights and never pass through traffic or people crossing.
    LANES: street | side (L: with the line, R: against it, B: both sides) | line in model metres. Read from the OpenStreetMap API on 29 Dec 2026, (c) OpenStreetMap contributors, ODbL.
    Estimated: how many people ride, when, how fast, and the painted width (1.3 m). */
@@ -27,7 +28,7 @@ function makeCyclists(){
     // middle of the road every metre, then moved to the lane; smoothing rounds the bends and eases changes of road width
     const Q=[];L.forEach((f,i)=>{const n=Math.max(1,Math.round(f.len));for(let k=i?1:0;k<=n;k++){const u=f.len*k/n;Q.push([N[f.a][0]+f.dx*u,N[f.a][1]+f.dy*u,f.dx,f.dy,RWID[f.c]/2-.55,f]);}});
     const m=Q.length;if(m<60)return;const avg=(i,r,k)=>{let s=0,c=0;for(let j=Math.max(0,i-r);j<=Math.min(m-1,i+r);j++){s+=Q[j][k];c++;}return s/c;};
-    const o={X:[],Y:[],C:[],H:[],sg:[],e:[],n:e0.cyc};for(let i=0;i<m;i++){const r=Math.min(5,i,m-1-i),x=avg(i,r,0),y=avg(i,r,1);let dx=avg(i,r,2),dy=avg(i,r,3);const l=Math.hypot(dx,dy)||1,w=avg(i,8,4),X=x+dy/l*w,Y=y-dx/l*w,c=o.X.length,d=c?Math.hypot(X-o.X[c-1],Y-o.Y[c-1]):0;if(c&&d<.25)continue;o.X.push(X);o.Y.push(Y);o.C.push(c?o.C[c-1]+d:0);o.e.push(Q[i][5]);}
+    const o={X:[],Y:[],C:[],H:[],sg:[],e:[],n:e0.cyc,es:L};for(let i=0;i<m;i++){const r=Math.min(5,i,m-1-i),x=avg(i,r,0),y=avg(i,r,1);let dx=avg(i,r,2),dy=avg(i,r,3);const l=Math.hypot(dx,dy)||1,w=avg(i,8,4),X=x+dy/l*w,Y=y-dx/l*w,c=o.X.length,d=c?Math.hypot(X-o.X[c-1],Y-o.Y[c-1]):0;if(c&&d<.25)continue;o.X.push(X);o.Y.push(Y);o.C.push(c?o.C[c-1]+d:0);o.e.push(Q[i][5]);}
     o.L=o.C[o.C.length-1];o.end=o.L;const M=o.X.length,head=i=>{const a=Math.max(0,i-1),b=Math.min(M-1,i+1),l=Math.hypot(o.X[b]-o.X[a],o.Y[b]-o.Y[a])||1;return[(o.X[b]-o.X[a])/l,(o.Y[b]-o.Y[a])/l];};
     // stretches where other traffic crosses the lane are booked in one piece
     const hot=[];for(let i=0;i<M;i++){const[hx,hy]=head(i);let h=Math.hypot(o.X[i]-TRAINS.XC.x,o.Y[i]-TRAINS.XC.y)<16;if(!h)RT.laneAt(o.X[i],o.Y[i],2.3,w=>{if(w.e.dx*hx+w.e.dy*hy<.9)h=true;});hot.push(h);if(h){const z=o.H[o.H.length-1],d=o.C[i];if(z&&d-z[1]<5)z[1]=d+1;else o.H.push([d-1,d+1]);}}
@@ -38,24 +39,72 @@ function makeCyclists(){
     let S=null,mk=-50;for(let i=0;i<M;i++){const e=o.e[i],near=o.H.some(z=>o.C[i]>z[0]-2&&o.C[i]<z[1]+2);if(!e.cyc||used.has(e)||near||hot[i]){S=null;continue;}const[hx,hy]=head(i),t=W-.55;if(!S)lines.push(S=[]);S.push([o.X[i]-hy*t,o.Y[i]+hx*t]);if(o.C[i]-mk>70&&S.length>6){mk=o.C[i];marks.push({x:o.X[i],y:o.Y[i],a:Math.atan2(hy,hx)});}}
     L.forEach(e=>used.add(e));R.push(o);}
   E.filter(e=>!hasPrev.has(e)).forEach(ride);E.forEach(e=>{if(!used.has(e))ride(e);}); // the second pass picks up loops
-  const total=R.reduce((s,o)=>s+o.L,0);
+  /* ---------- loops: from the end of each lane by quiet streets to the next, and so back to the beginning ----------
+     The way is laid by rtRoute(), as for any other vehicle, so corners, lights, signs and giving way are all in it. Then it is moved over into the painted lane wherever there is one, easing in and out over about 18 m. */
+  const T=[],roads=RT.E.filter(e=>!e.br&&!e.exit&&(e.cul===undefined||e.c>=3&&!e.stub)),back=(e,f)=>f.to===e.a&&e.cul!==undefined&&e.c>=3; // back: at the end of a wide street a rider turns round
+  function way(from,to){const D=new Map([[from,0]]),F=new Map(),Q=[[0,from]];const ok=new Set(roads);ok.add(to);
+    while(Q.length){let m=0;for(let i=1;i<Q.length;i++)if(Q[i][0]<Q[m][0])m=i;const[d,e]=Q[m];Q[m]=Q[Q.length-1];Q.pop();if(d>D.get(e))continue;
+      if(e===to&&F.has(e)){const r=[e];for(let q=F.get(e);q!==from;q=F.get(q))r.unshift(q);return r;}
+      for(const f of RT.adj[e.to]){if(!f.on||!ok.has(f)||f.to===e.a&&!back(e,f))continue;const k=dot(e,f);if(k<-.35&&f.to!==e.a&&RT.adj[e.to].some(g=>g.on&&g!==f&&g.to!==e.a))continue; // no sharp turn back where there is another way
+        
+        const c=(f===to&&f===from?0:d)+f.len*(f.cyc?.45:1)*(f.lanes.length>1?7:1)*(f.cq?4:1)*(f.w===undefined?3:1)+(k<.6?e.dx*f.dy-e.dy*f.dx>0?45:20:0);if(c>=(D.get(f)??1e9)&&!(f===to&&!F.has(f)))continue;D.set(f,c);F.set(f,e);Q.push([c,f]);}}
+    return null;}
+  const near=new Map(),cell=(i,j)=>i*40000+j;for(const o of R)for(let i=0;i<o.X.length;i++){const k=cell(Math.floor(o.X[i]/3),Math.floor(o.Y[i]/3));let l=near.get(k);if(!l)near.set(k,l=[]);l.push([o,i]);}
+  // how far to the left of this point the painted lane is, or null where there is none
+  const lane=(x,y,hx,hy)=>{let b=null,bd=4.6;const i=Math.floor(x/3),j=Math.floor(y/3);for(let a=-2;a<=2;a++)for(let c=-2;c<=2;c++)for(const[o,k]of near.get(cell(i+a,j+c))||[]){const u=(o.X[k]-x)*hx+(o.Y[k]-y)*hy;if(Math.abs(u)>.8)continue;const w=(o.X[k]-x)*hy-(o.Y[k]-y)*hx;if(Math.abs(w)>=bd)continue;const q=Math.min(o.X.length-1,k+1),p=Math.max(0,k-1),l=Math.hypot(o.X[q]-o.X[p],o.Y[q]-o.Y[p])||1;if(((o.X[q]-o.X[p])*hx+(o.Y[q]-o.Y[p])*hy)/l<.9)continue;bd=Math.abs(w);b=w;}return b;};
+  // a lane with no way round comes in at the edge of the model and goes out there, like the main roads
+  const ends=k=>RT.E.filter(e=>e[k]&&!e.br),least=L=>L.filter(Boolean).sort((a,b)=>a.reduce((t,e)=>t+e.len,0)-b.reduce((t,e)=>t+e.len,0))[0];
+  function loop(ride){const a=ride.es[0],z=ride.es[ride.es.length-1],link=way(z,a);let plan,line=false;
+    if(link){plan=[...ride.es.slice(1),...link];if(ride.es.length===1)plan.length=link.length;plan.unshift(plan.pop());} // starts and ends on the first road of the lane
+    else{const pre=a.entry?[a]:least(ends('entry').map(e=>{const r=way(e,a);return r&&[e,...r];})),post=z.exit?[]:least(ends('exit').map(e=>way(z,e)));if(!pre||!post)return false;plan=[...pre,...ride.es.slice(1),...post];line=true;}
+    const n=plan.length,len=plan.reduce((t,e)=>t+e.len,0);if(len<300)return false;if(!line)for(let i=0,x=0;x<420;i++){plan.push(plan[i%n]);x+=plan[i%n].len;}
+    const e=plan[0],lay=P=>{const e=P[0],v={X:[],Y:[],C:[],V:[],H:[],sg:[],es:[[0,e]],le:e,u:0,plan:P,pi:0,L:1.85,W:.7,t:'moto',cyclist:true,s:0,...rtPath(e)};rtGate(v,v.q[0]);rtFill(v,1e9);rtPut(v,...lanePt(e,0,0),e.sp);rtRoute(v,1e9);return v;};
+    // laid in one piece, or in several with a turn round between them, which gives way to everybody
+    let v=null;for(let i=0;i<plan.length;){let j=i+1;while(j<plan.length&&plan[j].to!==plan[j-1].a)j++;const q=lay(plan.slice(i,j));i=j;if(!v){v=q;continue;}
+      const cut=5,c1=v.C[v.C.length-1]-cut,A=LV.at(v,c1),B=LV.at(q,cut),a=LV.at(v,c1-1),r=Math.hypot(B[0]-A[0],B[1]-A[1])/2,hx=A[0]-a[0],hy=A[1]-a[1],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;while(v.C[v.C.length-1]>c1){for(const k of['X','Y','C','V'])v[k].pop();}
+      for(let k=0;k<=12;k++){const t=k/12*Math.PI;rtPut(v,mx+(A[0]-mx)*Math.cos(t)+hx*r*Math.sin(t),my+(A[1]-my)*Math.cos(t)+hy*r*Math.sin(t),2.4);}
+      const d=v.C[v.C.length-1]-cut;v.H.push([c1-.5,d+cut+1]);v.sg.push([c1-1.2,'stop','give']);for(let k=0;k<q.C.length;k++)if(q.C[k]>cut+.05)rtPut(v,q.X[k],q.Y[k],q.V[k]);
+      for(const h of q.H)v.H.push([Math.max(d+cut,h[0]+d),h[1]+d,...h.slice(2)]);for(const g of q.sg)if(g[0]>cut){const w=g.slice();w[0]+=d;if(typeof w[3]==='number')w[3]+=d;v.sg.push(w);}for(const e of q.es)v.es.push([e[0]+d,e[1]]);}
+    const end=v.C[v.C.length-1],m=Math.floor(end),X=[],Y=[],S=[],U=[],hx=[],hy=[];for(let i=0;i<=m;i++){const q=LV.at(v,i);X.push(q[0]);Y.push(q[1]);U.push(v.V[v.ai]);}
+    for(let i=0;i<=m;i++){const p=Math.max(0,i-2),q=Math.min(m,i+2),l=Math.hypot(X[q]-X[p],Y[q]-Y[p])||1;hx.push((X[q]-X[p])/l);hy.push((Y[q]-Y[p])/l);S.push(lane(X[i],Y[i],hx[i],hy[i]));}
+    for(let i=0;i<=m;i++){const p=Math.max(0,i-5),q=Math.min(m,i+5);if(hx[p]*hx[q]+hy[p]*hy[q]<.8||U[i]<2.5)S[i]=null;} // a tight corner is taken in the traffic lane
+    // fill gaps of a few metres in the painted lane, then ease in and out of it
+    for(let i=1;i<=m;i++)if(S[i]===null&&S[i-1]!==null){let j=i;while(j<=m&&S[j]===null&&j-i<9)j++;if(j<=m&&S[j]!==null)for(let k=i;k<j;k++)S[k]=lerp(S[i-1],S[j],(k-i+1)/(j-i+1));}
+    const G=new Float32Array(m+1);{let d=99;for(let i=0;i<=m;i++){d=S[i]===null?0:d+1;G[i]=d;}d=99;for(let i=m;i>=0;i--){d=S[i]===null?0:d+1;G[i]=Math.min(G[i],d);}}
+    const W0=S.map((w,i)=>{if(w===null)return 0;const t=Math.min(1,G[i]/18);return w*t*t*(3-2*t);}),o={X:[],Y:[],C:[],H:[],sg:[],V:[],e:[],cyc:[]};
+    const sx=[],sy=[],sw=[];for(let i=0,j=0;i<=m;i++){let w=0,c=0;for(let k=Math.max(0,i-3);k<=Math.min(m,i+3);k++){w+=W0[k];c++;}w/=c;while(j<v.es.length-1&&v.es[j+1][0]<=i)j++;let x=X[i]+hy[i]*w,y=Y[i]-hx[i]*w;const k=o.X.length;sx[i]=x;sy[i]=y;sw[i]=w;o.X.push(x);o.Y.push(y);o.C.push(k?o.C[k-1]+Math.max(.05,Math.hypot(x-o.X[k-1],y-o.Y[k-1])):0);o.V.push(Math.min(U[i],v.es[j][1].lim/3.6));o.e.push(v.es[j][1]);o.cyc.push(S[i]!==null?v.es[j][1].cyc||null:null);}
+    // moving over on a bend bunches the points up: even them out, and measure the path again
+    for(let i=2;i<m-1;i++)if(Math.abs(sw[i])>.05||Math.abs(sw[i-2])>.05||Math.abs(sw[i+2])>.05){let x=0,y=0;for(let k=-2;k<=2;k++){x+=sx[i+k];y+=sy[i+k];}o.X[i]=x/5;o.Y[i]=y/5;}
+    for(let i=1;i<=m;i++)o.C[i]=o.C[i-1]+Math.max(.05,Math.hypot(o.X[i]-o.X[i-1],o.Y[i]-o.Y[i-1]));
+    const map=d=>{const i=Math.max(0,Math.min(m-1,Math.floor(d)));return lerp(o.C[i],o.C[i+1],Math.min(1.5,Math.max(-1.5,d-i)));};
+    v.H.forEach(h=>o.H.push([map(h[0]),map(h[1]),...h.slice(2)]));v.sg.forEach(g=>{const q=g.slice();q[0]=map(q[0]);if(typeof q[3]==='number')q[3]=map(q[3]);o.sg.push(q);});
+    let z0=null;for(let i=0;i<=m;i++){if(S[i]===null){z0=null;continue;}let h=false;const p=Math.max(0,i-1),q=Math.min(m,i+1),l=Math.hypot(o.X[q]-o.X[p],o.Y[q]-o.Y[p])||1,a=(o.X[q]-o.X[p])/l,b=(o.Y[q]-o.Y[p])/l;RT.laneAt(o.X[i],o.Y[i],2.3,w=>{if(w.e.dx*a+w.e.dy*b<.9)h=true;});if(!h)continue;const d=o.C[i];if(z0&&d-z0[1]<5)z0[1]=d+1;else o.H.push(z0=[d-1,d+1]);}
+    o.H.sort((a,b)=>a[0]-b[0]);o.sg.sort((a,b)=>a[0]-b[0]);o.L=o.C[m];o.end=o.L-2;
+    // where the loop closes: the same spot a whole lap later. Riders step back a lap there
+    if(line){o.line=true;o.lap=o.L;o.n=ride.n;o.plan=plan;T.push(o);return true;}
+    let d0=v.es.find((q,i)=>i>=n&&q[1]===e)?.[0];if(d0===undefined)return false;d0=map(d0)+200;let best=0,bd=9;const u={X:o.X,Y:o.Y,C:o.C},A=LV.at(u,200);for(let d=d0-25;d<d0+25;d+=.05){const q=LV.at(u,d),r=Math.hypot(q[0]-A[0],q[1]-A[1]);if(r<bd){bd=r;best=d;}}
+    if(bd>.25){console.warn('a cycling loop does not close',ride.n,bd.toFixed(2));return false;}o.lap=best-200;o.n=ride.n;o.plan=plan.slice(0,n);T.push(o);return true;}
+  const done=new Set();R.slice().sort((a,b)=>b.L-a.L).forEach(o=>{if(o.es.reduce((t,e)=>t+(done.has(e)?e.len:0),0)>o.L*.6)return;if(loop(o))T[T.length-1].plan.forEach(e=>done.add(e));});
+  const total=T.reduce((s,o)=>s+o.lap,0);
   /* ---------- how many are out: a commuter peak on weekdays, a mid-morning one at weekends, fewer in the rain. All estimated. ---------- */
   const DAY=[[[0,.03],[5,.12],[6.5,.7],[7.5,1],[9,.6],[12,.42],[15,.55],[17,1],[18.5,.7],[20,.25],[22,.08],[24,.03]],[[0,.03],[5,.1],[7,.75],[9,1],[11,.85],[14,.6],[17,.55],[19,.3],[21,.08],[24,.03]]],PEAK=64;
   const want=()=>{const d=simDate(),h=(d.getUTCHours()+8)%24+d.getUTCMinutes()/60,p=DAY[rtWeekend()];let k=p[0][1];for(let i=0;i<p.length-1;i++)if(h<=p[i+1][0]){k=lerp(p[i][1],p[i+1][1],(h-p[i][0])/(p[i+1][0]-p[i][0]));break;}return Math.round(PEAK*k*(1-.6*clamp(env.rain,0,1)));};
   const JR=['#d8232a','#f2c21b','#1d5fc4','#f4f5f3','#1f2326','#e8641b','#3f9b57','#7d3f98','#c9f03a','#20a5a5'],PT=['#17191c','#17191c','#23262b','#3b4656','#6b7278'],SK=['#f0c9a8','#e6b58f','#d79f78','#c08457','#9a6440','#6f452c'],any=a=>a[Math.floor(Math.random()*a.length)];
   const V=[];let timer=0;
-  function spawn(fill){if(!R.length)return;let r=Math.random()*total,o=R[0];for(const q of R){r-=q.L;if(r<0){o=q;break;}}
-    const kind=oneOf(['race','town','pack'],[45,30,25]),v={t:'cyclist',m:kind,road:true,cyclist:true,L:1.85,W:.7,X:o.X,Y:o.Y,C:o.C,H:o.H,sg:o.sg,end:o.end-1,o,ln:-1,z:0,B:4,acc:1.1,wait:0,dead:false,g:0,ph:Math.random()*6.28,k:rnd(.95,1.05),top:kind==='race'?rnd(7,9.2):rnd(4.4,6.2),col:any(JR),pt:any(PT),sk:any(SK)};
-    v.limAt=q=>{LV.at(v,q);return Math.min(v.top,o.e[v.ai].lim/3.6);};const s=fill||Math.random()<.5?rnd(1.5,o.L-20):1.5;if(o.H.some(h=>h[0]<s+6&&h[1]>s-4))return;
-    v.v=v.top*.6;const p=LV.at(v,s);v.px=p[0];v.py=p[1];if(!fill&&rtSeen(v)&&s>2)return; // nobody appears half way along a road in view
-    if(!LV.start(v,s))return;LV.go(v,0,0);rtPlace(v);if(fill)v.g=1;V.push(v);}
+  function spawn(all){if(!T.length)return;let r=Math.random()*total,o=T[0];for(const q of T){r-=q.lap;if(r<0){o=q;break;}}
+    const kind=oneOf(['race','town','pack'],[45,30,25]),v={t:'cyclist',m:kind,road:true,cyclist:true,L:1.85,W:.7,X:o.X,Y:o.Y,C:o.C,H:o.H,sg:o.sg,end:o.end,o,ln:-1,z:0,B:4,acc:1.1,wait:0,dead:false,g:1,ph:Math.random()*6.28,k:rnd(.95,1.05),top:kind==='race'?rnd(7,9.2):rnd(4.4,6.2),col:any(JR),pt:any(PT),sk:any(SK)};
+    v.limAt=q=>{LV.at(v,q);return Math.min(v.top,o.V[v.ai]);};const s=o.line&&!all&&Math.random()<.5?1.5:rnd(o.line?1.5:20,o.lap+(o.line?-20:20));if(o.H.some(h=>h[0]<s+6&&h[1]>s-4))return;
+    v.v=v.top*.6;const p=LV.at(v,s);v.px=p[0];v.py=p[1];if(!all&&!(o.line&&s<2)&&rtSeen(v))return; // nobody appears where they could be seen, unless they ride in from the edge of the model
+    if(v.sg.some(g=>g[0]>s&&g[0]<s+12))v.v=1;if(!LV.start(v,s))return;LV.go(v,0,0);rtPlace(v);V.push(v);}
   // slow down and stop for anyone getting on or off a bus who is on the road ahead
   const kerb=v=>{let t=99;if(typeof BUSPAX==='undefined')return t;const c=Math.cos(v.ang),n=Math.sin(v.ang);for(const p of BUSPAX.L){if(p.st==='wait'||p.st==='in'||p.st==='step')continue;const dx=p.x-v.px,dy=p.y-v.py,u=dx*c+dy*n;if(u<-.3||u>16||Math.abs(dy*c-dx*n)>1.3)continue;t=Math.min(t,Math.sqrt(2*2.5*Math.max(0,u-2.4)));}return t;};
-  function update(dt){dt=Math.min(dt,.25);const n=want(),rush=rtRush>0;timer-=dt;if(V.length<n&&(rush||timer<=0)){timer=.25;for(let i=0;i<(rush||V.length<n*.7?4:1);i++)spawn(rush||V.length<n*.7);}
-    for(const v of V){if(v.out){v.g-=dt*1.6;if(v.g<=0)v.dead=true;}else v.g=Math.min(1,v.g+dt*1.6);
-      const s=v.s,e=LV.go(v,dt,v.out?0:Math.min(v.top,kerb(v)));rtPlace(v);const d=v.s-s;v.mv=dt>0?d/dt:0;v.ph=(v.ph+d*(v.m==='race'?.95:1.25))%6.28318;
-      if(e||v.s>v.end-.6)v.out=true;const seen=rtSeen(v);
-      if(v.wait>(seen?90:45)&&!LV.atBooms(v)||v.wait>6&&rtStuck(v)||V.length>n*1.15+1&&(rush||!seen)&&Math.random()<dt)v.out=true;}
+  // once round: back to the same spot at the start of the path, keeping the ground they stand on. Never while a junction is booked
+  function lap(v){const o=v.o;if(o.line||v.s<o.lap+60||v.zn.length||v.H.some(h=>h[0]<v.s+8&&h[1]>v.s-6))return;const s=v.s-o.lap,sp=v.v;LV.free(v);v.okS=undefined;v.gv=null;v.retry=0;LV.start(v,s,true);v.v=sp;}
+  function update(dt){dt=Math.min(dt,.25);const n=want(),all=rtJump();timer-=dt;if(V.length<n&&(all||timer<=0)){timer=.25;for(let i=0;i<(all||V.length<n*.7?6:2);i++)spawn(all);}
+    for(const v of V){const s=v.s;LV.go(v,dt,Math.min(v.top,kerb(v)));rtPlace(v);const d=v.s-s;v.mv=dt>0?d/dt:0;v.ph=(v.ph+d*(v.m==='race'?.95:1.25))%6.28318;lap(v);
+      if((v.wait>45&&!LV.atBooms(v)||v.wait>6&&rtStuck(v)||V.length>n*1.15+1&&Math.random()<dt)&&(all&&V.length>n||!rtSeen(v))||v.s>=v.end-.1)v.dead=true;} // only ever out of sight
     for(let i=V.length-1;i>=0;i--)if(V[i].dead){LV.free(V[i]);V.splice(i,1);}}
-  return{V,R,E,lines,marks,W,total,want,update};
+  // the painted lane a rider is in, by street, or null on other roads
+  const road=v=>v.o.cyc[v.ai]||null;
+  return{V,R,T,E,road,lines,marks,W,total,want,update};
 }

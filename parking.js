@@ -22,7 +22,7 @@ const PARKING=(function(){
     const edge=(P,L,out)=>{const v={L:6,C:[],X:[],Y:[]};P.forEach((p,i)=>{v.X.push(p[0]);v.Y.push(p[1]);v.C.push(i?v.C[i-1]+Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0);});const n=v.C[v.C.length-1];
       if(out){for(let s=0;s<=n;s+=.25){const q=LV.at(v,s+L/2+.5);if(onBig(q[0],q[1]))return s;}return n-8;}for(let s=n;s>0;s-=.25){const q=LV.at(v,s-L/2);if(onBig(q[0],q[1]))return s;}return 0;};
     const W=[];PEOPLE.W.forEach((w,i)=>{if(!w.rail)for(let k=0;k<w.n;k++)W.push([...PEOPLE.mid(i,k),i,k]);});
-    D.spots.forEach((d,i)=>{const I=pairs(d[1]),R=pairs(d[2]),O=pairs(d[3]),V=pairs(d[4]),a=join(I[0],unit(I[0],I[1])),b=join(O[O.length-1],unit(O[O.length-2],O[O.length-1])),e=V[V.length-1];if(!a||!b)return;let w=null,wd=2.5;for(const q of W){const l=Math.hypot(q[0]-e[0],q[1]-e[1]);if(l<wd){wd=l;w=q;}}if(!w)return;
+    D.spots.forEach((d,i)=>{const I=pairs(d[1]),R=pairs(d[2]),O=pairs(d[3]),V=pairs(d[4]),a=join(I[0],unit(I[0],I[1])),b=join(O[O.length-1],unit(O[O.length-2],O[O.length-1])),e=V[V.length-1];if(!a||!b||b.e.cul!==undefined)return;let w=null,wd=2.5;for(const q of W){const l=Math.hypot(q[0]-e[0],q[1]-e[1]);if(l<wd){wd=l;w=q;}}if(!w)return;
       S.push({i,kind:'car',x:d[0][0],y:d[0][1],a:d[0][2],left:d[5],I,R,O,V,eI:a,eO:b,w:w[2],s:w[3],stop:edge(O,6.4,true),clear:edge(I,6.4,false)});});
     // trucks: one more road is needed at each end, as the way to the marshalling yard is not one of the container routes
     const at=(x,y)=>{let b=0,bd=1e9;RT.nodes.forEach((n,i)=>{const l=Math.hypot(n[0]-x,n[1]-y);if(l<bd){bd=l;b=i;}});return b;},north=RT.CR.find(r=>r.gen&&/North Quay/.test(r.name)&&r.p[r.p.length-1].to===at(474,-498)),south=RT.CR.find(r=>r.gen&&/High/.test(r.name)&&r.p[0].a===at(476,-889));
