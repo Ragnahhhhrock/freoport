@@ -99,7 +99,7 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 
 ## Rainbow (Containbow)
 
-`landmarks.js` also holds Marcus Canning's Rainbow sculpture on Beach Reserve: nine painted containers in an arch, 19 m by 9 m (published size). Its position is from Wikidata coordinates fitted to the map grid; the layout and colour order are estimated.
+`landmarks.js` also holds Marcus Canning's Rainbow sculpture on Beach Reserve: nine painted containers in an arch, 19 m by 9 m (published size). Its position is from Wikidata coordinates fitted to the map grid; its bearing was read by eye from aerial views (Jan 2027), red end nearest Canning Highway; the layout and colour order are estimated.
 
 ## Street map (`/streets/`)
 - A flat, north-up map with every street name, drawn on a canvas by `streets/streets.js` from `streets/data.js`.
