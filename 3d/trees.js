@@ -1,9 +1,10 @@
-import {TREES} from './trees-data.js?v=4';
+import {TREES} from './trees-data.js?v=5';
 import {lift} from './terrain.js?v=5';
 /* Trees and shrubs. Where each one stands, how wide and tall it is and what kind it is come from trees-data.js (tools/trees/build-trees.py).
    Every kind is drawn as leaf cards on a trunk, from one painted sheet (atlas). Close trees get the full shape, distant ones a lighter one; set() sorts them as the camera moves.
-   Trees stand on the hills by themselves (lift). Other files add their own planting with K.plant(kind, x, z, radius, height, y). Kinds: norfolk, fig, plane, peppermint, gum, teatree, palm, shrub. */
-export const KINDS=['norfolk','fig','plane','peppermint','gum','teatree','palm','shrub'];
+   Trees stand on the hills by themselves (lift). Other files add their own planting with K.plant(kind, x, z, radius, height, y). Kinds: norfolk, fig, plane, peppermint, gum, teatree, palm, shrub; streetplane and streetfig are the same two trees with the crown pruned up over the traffic.
+   No leaves below 4.4 m over a road: build-trees.py sees to the generated trees, and `node tools/audit/trees.js` checks them all. */
+export const KINDS=['norfolk','fig','plane','peppermint','gum','teatree','palm','shrub','streetplane','streetfig'];
 export function makeTrees({small,thin,THREE,K,GY,gy,scene}){
   {const v=TREES.v,P=[];for(let i=0;i<v.length;i+=5)P.push([v[i]/10,v[i+1]/10,v[i+4]===7?v[i+2]/10*.7:.6]);SPACE.posts(P);} // people step round the trunks
   let sd=7;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;},TAU=Math.PI*2,V3=THREE.Vector3;
@@ -76,6 +77,10 @@ export function makeTrees({small,thin,THREE,K,GY,gy,scene}){
       for(let z=0;z<seg;z++){const q0=z/seg,q1=(z+1)/seg,p0=at(q0),p1=at(q1),u=k.clone().multiplyScalar(w);const P=[p0.clone().sub(u),p1.clone().sub(u),p1.clone().add(u),p0.clone().add(u)];s.quad(P,P.map(p=>p.clone().sub(v(0,H-.5,0)).normalize()),6,[[q0,0],[q1,0],[q1,1],[q0,1]],q1);}}return s;},
     shrub(f){const s=new Shape(1);dome(s,f?9:26,f?1.05:.78,7,{y0:-.2,low:-.2,bias:.3});return s;}};
 
+  // pruned for the street: the trunk is stretched until the lowest leaf is at `to`, a share of the height, and the crown takes what is left above it
+  const raise=(s,to)=>{let from=1;s.s.forEach((w,i)=>{if(w>=1)from=Math.min(from,s.p[i*3+1]/s.A);});for(let i=1;i<s.p.length;i+=3){const y=s.p[i]/s.A;s.p[i]=s.A*(y<from?y*to/from:to+(y-from)*(1-to)/(1-from));}return s;};
+  MAKE.streetplane=f=>raise(MAKE.plane(f),.4);MAKE.streetfig=f=>raise(MAKE.fig(f),.36);
+
   /* ---------- drawing ---------- */
   const sway={value:0},time={value:0};
   const mat=new THREE.MeshStandardMaterial({map:tex,alphaTest:.34,side:THREE.DoubleSide,roughness:.92});
@@ -87,12 +92,13 @@ export function makeTrees({small,thin,THREE,K,GY,gy,scene}){
   if(K.portLit)K.portLit(mat); // lit by the port's floodlights after dark
   // leaves let light through to their own shadows
   const depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:tex,alphaTest:.34,side:THREE.DoubleSide});
-  const TINT={norfolk:['#ffffff','#eef2e4','#dfe8da'],fig:['#ffffff','#f1f3dc'],plane:['#ffffff','#eef6d2','#f7efcf'],peppermint:['#ffffff','#eef3e0','#e0e8d2'],gum:['#ffffff','#eaf0e6','#f3eedd'],teatree:['#ffffff','#e6eadb','#f2eed8'],palm:['#ffffff','#f3f0da'],shrub:['#ffffff','#e3ecd2','#f1ead0','#dfe6dd']};
+  const TINT={norfolk:['#ffffff','#eef2e4','#dfe8da'],fig:['#ffffff','#f1f3dc'],plane:['#ffffff','#eef6d2','#f7efcf'],peppermint:['#ffffff','#eef3e0','#e0e8d2'],gum:['#ffffff','#eaf0e6','#f3eedd'],teatree:['#ffffff','#e6eadb','#f2eed8'],palm:['#ffffff','#f3f0da'],shrub:['#ffffff','#e3ecd2','#f1ead0','#dfe6dd']};TINT.streetplane=TINT.plane;TINT.streetfig=TINT.fig;
   const list=KINDS.map(()=>[]),D=new THREE.Object3D(),col=new THREE.Color();
   const put=(k,x,z,r,h,y=gy(x,z))=>{const a=((x*12.9898+z*78.233)%1+1)%1;const up=y-gy(x,z);y+=lift(x,z);D.position.set(x,y,z);D.rotation.set(0,a*TAU,0);D.scale.set(r,h,r);D.updateMatrix();col.set(TINT[KINDS[k]][Math.floor(a*997)%TINT[KINDS[k]].length]).multiplyScalar(.9+.2*((a*31)%1));list[k].push({x,z,r,h,y,up,m:D.matrix.clone(),c:[col.r,col.g,col.b]});};
   // thin (medium detail): the avenues of pines, figs, planes and palms stay whole; every second one of the rest is left out
   // K.replant: functions (kind, x, z) from other files that correct the kind of a tree on their own ground, or leave it out by returning null
-  const V=TREES.v;for(let i=0;i<V.length;i+=5)if(thin?V[i+4]<3||V[i+4]===6||i%2:!small||V[i+4]!==7||i%2){let k=KINDS[V[i+4]];for(const f of K.replant||[])k=k&&f(k,V[i]/10,V[i+1]/10);if(k)put(KINDS.indexOf(k),V[i]/10,V[i+1]/10,V[i+2]/10,V[i+3]/10);}
+  // held: the ones found by their position there. build-trees.py must not move them, or they come back
+  const held=[],V=TREES.v;for(let i=0;i<V.length;i+=5)if(thin?V[i+4]<3||V[i+4]===6||V[i+4]>7||i%2:!small||V[i+4]!==7||i%2){let k=KINDS[V[i+4]];for(const f of K.replant||[])k=k&&f(k,V[i]/10,V[i+1]/10);if(!k||/^street/.test(k)&&V[i+4]<8)held.push([V[i],V[i+1]]);if(k)put(KINDS.indexOf(k),V[i]/10,V[i+1]/10,V[i+2]/10,V[i+3]/10);}
   (K.planted||[]).forEach(([k,x,z,r,h,y])=>put(KINDS.indexOf(k),x,z,r,h,y));
   const meshes=[],sets=KINDS.map((k,i)=>{const L=list[i],mk=(far,n)=>{const m=new THREE.InstancedMesh(MAKE[k](far).geo(),mat,Math.max(1,n));m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1,n)*3),3);m.customDepthMaterial=depth;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.count=0;m.userData.fixed=true;m.name='trees-'+k+(far?'-far':'');scene.add(m);meshes.push(m);return m;};return{L,near:mk(false,Math.min(L.length,small?260:900)),far:mk(true,L.length)};});
   // nearer than `reach` a tree gets its full shape. Sorted again whenever the camera has moved a few metres
@@ -101,7 +107,7 @@ export function makeTrees({small,thin,THREE,K,GY,gy,scene}){
       s.near.count=a;s.far.count=b;for(const m of[s.near,s.far]){m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true;m.boundingSphere=null;}}return true;}
   set(new V3(0,500,0));
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return{meshes,list,count:list.reduce((n,l)=>n+l.length,0),
+  return{meshes,list,held,count:list.reduce((n,l)=>n+l.length,0),
     // t: seconds, wind: km/h. A light stir in a breeze, never more than a few centimetres in a hundred
     update(t,wind,cam){time.value=t%6283;sway.value=still?0:Math.min(.028,.004+wind*.0005);return set(cam);}};
 }

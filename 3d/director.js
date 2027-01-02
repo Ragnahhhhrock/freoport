@@ -326,7 +326,7 @@ export function makeDirector({TAN,GY,HB,heights,roadPos,trolleyZ,folk,trees=[]})
   function nearby(l){const size=l[4]*(H>W&&l[5]<=10?.8:1.2),q={x:l[1],y:l[2],h:l[3]-size*.05+lift(l[1],l[2])}, // a little low in aim, so the player and the menus do not cover the foot of it
       d=fit(size),N=72,own=Math.min(3,l[4]*.42),face=l[6]*D,reach=d+14,R=[];
     // trees one by one: the height grid is too coarse for small ones, and takes the ground under a high crown for solid. CROWN: where the leaves start, as a share of the height, in the order of KINDS in trees.js
-    const CROWN=[.1,.28,.36,.18,.34,.15,.5,0];trees.forEach((L,i)=>{for(const t of L)if(Math.hypot(t.x-q.x,t.z-q.y)<reach+t.r)R.push({x:t.x,z:t.z,r:t.r,a:t.y+t.h*CROWN[i],b:t.y+t.h});});
+    const CROWN=[.1,.28,.36,.18,.34,.15,.5,0,.4,.36];trees.forEach((L,i)=>{for(const t of L)if(Math.hypot(t.x-q.x,t.z-q.y)<reach+t.r)R.push({x:t.x,z:t.z,r:t.r,a:t.y+t.h*CROWN[i],b:t.y+t.h});});
     for(const k in SIGNS)if(Array.isArray(SIGNS[k]))for(const v of SIGNS[k])if(Array.isArray(v)&&Math.hypot(v[0]-q.x,v[1]-q.y)<reach)R.push({x:v[0],z:v[1],r:.55,a:0,b:GY+lift(v[0],v[1])+6}); // signs and traffic lights
     for(const v of BUSSTOPS)if(v&&v.s&&Math.hypot(v.s[0]-q.x,v.s[1]-q.y)<reach)R.push({x:v.s[0],z:v.s[1],r:2.7,a:0,b:GY+lift(v.s[0],v.s[1])+3}); // bus shelters
     for(const v of LIGHTS)if(Math.hypot(v[0]-q.x,v[1]-q.y)<reach)R.push({x:v[0],z:v[1],r:.3,a:0,b:GY+lift(v[0],v[1])+14});

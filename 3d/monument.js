@@ -186,7 +186,7 @@ export function makeMonument({small,THREE,K,GY,scene,root,put,light,text,mats}){
   put(o,'Monument Hill grounds');
 
   /* planting. The heritage listing gives palms, Norfolk Island pines and peppermints for the reserve, so the crowns that trees-data.js could only guess at become peppermints, and the surveyed palms and pines take the place of whatever it has on the same spot */
-  const own=[];for(let i=0;i<PALMS.length;i+=2){const x=PALMS[i],z=PALMS[i+1],k=.9+K.rnd()*.3;if(nearRoad(x,z,.7)||inBld(x,z))continue;own.push([x,z]);K.plant('palm',x,z,3.3*k,9.2*k);}
-  for(let i=0;i<PINES.length;i+=3){const[x,z,h]=PINES.slice(i,i+3);if(nearRoad(x,z,1)||inBld(x,z))continue;own.push([x,z]);K.plant('norfolk',x,z,h/5.4,h);}
-  (K.replant=K.replant||[]).push((k,x,z)=>!inPoly(x,z,PARK)?k:own.some(q=>Math.hypot(q[0]-x,q[1]-z)<(k==='palm'?5:3.4))?null:k==='shrub'||k==='palm'||k==='norfolk'?k:'peppermint');
+  const own=[];for(let i=0;i<PALMS.length;i+=2){const x=PALMS[i],z=PALMS[i+1],k=.9+K.rnd()*.3;if(nearRoad(x,z,.7)||inBld(x,z))continue;own.push([x,z]);K.plant('palm',x,z,3.3*k,Math.max(10.1,9.2*k));}
+  for(let i=0;i<PINES.length;i+=3){const[x,z,h]=PINES.slice(i,i+3);if(nearRoad(x,z,1)||inBld(x,z))continue;own.push([x,z]);K.plant('norfolk',x,z,nearRoad(x,z,h/4.2)?2:h/5.4,h);}
+  (K.replant=K.replant||[]).push((k,x,z)=>!inPoly(x,z,PARK)?k:own.some(q=>Math.hypot(q[0]-x,q[1]-z)<(k==='palm'?5:3.4))?null:k==='shrub'||k==='palm'||k==='norfolk'||nearRoad(x,z,6)?k:'peppermint');
 }

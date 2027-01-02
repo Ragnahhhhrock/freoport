@@ -168,5 +168,5 @@ export function makeNorfolk({small,THREE,K,root,put,at,light,text}){
    put(b,'Norfolk Hotel');}
   // street trees seen in the photos: planes, not pines, outside the hotel and beside the shops; the footpath in front of the hotel doors is clear
   (K.replant=K.replant||[]).push((k,x,z)=>[[-23.5,1174.5],[-48.3,1173.5],[17,1185.5],[2.5,1199.7],[1,1218.6]].some(q=>Math.hypot(q[0]-x,q[1]-z)<.8)?null:k);
-  tree('plane',-23.5,1174.5,3.6,9.6);tree('plane',2.3,1201.4,2.1,7);tree('plane',.6,1213,2.1,7);
+  tree('streetplane',-23.5,1174.5,3.6,11.1);tree('streetplane',2.3,1201.4,2.6,11.1);tree('streetplane',.6,1213,2.6,11.1);
 }

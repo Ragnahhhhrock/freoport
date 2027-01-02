@@ -221,8 +221,8 @@ export function makeOval({small,low,THREE,K,GY,root,put,at,light,text,offset}){
   const inP=(x,z,Q)=>{let c=false;for(let i=0,j=Q.length-1;i<Q.length;j=i++)if((Q[i][1]>z)!==(Q[j][1]>z)&&x<(Q[j][0]-Q[i][0])*(z-Q[i][1])/(Q[j][1]-Q[i][1])+Q[i][0])c=!c;return c;},ring=[...I,...O.slice().reverse()];
   const OFF=[[187.4,1172.6],[111.2,1145.5],[106.1,1149],[98.2,1152.7],[87.9,1157.8],[74.7,1164.9],[71.4,1183.4],[85.5,1303.7],[86.8,1308.6],[123,1342.9],[143.6,1141.1],[247.1,1203.8],[255.9,1220.6],[255.8,1237.8],[287.6,1218.3]],
     FIG=[[188.3,1156.4],[279.3,1203.3],[284,1209.6]],shapes=[ring,OUT,[[208,1161],[224,1159],[294,1220],[283,1229],[218,1167]],[[14,1238],[33,1238],[43,1305],[-11,1306],[-11,1294]],[[104,1353],[123,1361],[119,1374],[100,1367]]];
-  (K.replant=K.replant||[]).push((k,x,z)=>OFF.some(q=>Math.hypot(q[0]-x,q[1]-z)<.6)||shapes.some(Q=>inP(x,z,Q))||O.some((o,j)=>j%2===0&&Math.hypot(o[0]-x,o[1]-z)<1.7)?null:FIG.some(q=>Math.hypot(q[0]-x,q[1]-z)<.6)?'fig':k);
+  (K.replant=K.replant||[]).push((k,x,z)=>OFF.some(q=>Math.hypot(q[0]-x,q[1]-z)<.6)||shapes.some(Q=>inP(x,z,Q))||O.some((o,j)=>j%2===0&&Math.hypot(o[0]-x,o[1]-z)<1.7)?null:FIG.some(q=>Math.hypot(q[0]-x,q[1]-z)<.6)?'streetfig':k);
   const gz=(x,z)=>GY+Math.max(0,G0+TOP-lift(x,z)-.15);for(const[x,z,r,h2]of[[251.5,1204.6,9.5,14.5],[256.6,1225.6,11.5,15.5],[266,1242,9,12]])K.plant('fig',x,z,r,h2,gz(x,z));
-  K.plant('norfolk',146.4,1141.6,4.4,19,GY+.4);K.plant('norfolk',168.6,1138.8,2.9,12.5,GY);
+  K.plant('norfolk',146.4,1141.6,2.6,19,GY+.4);K.plant('norfolk',168.6,1138.8,2,12.5,GY);
   SPOTS.forEach(s=>s.push(rnd()*s[4]));SPOTS.sort((a,c)=>c[5]-a[5]);K.ovalSpots=SPOTS.filter(s=>free(s[0],s[1])||s[2]>.9);
 }

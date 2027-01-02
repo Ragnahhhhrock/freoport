@@ -37,7 +37,7 @@ export function makeStatues({small,low,THREE,K,GY,scene,root,put,light,text,data
   const ringOf=(r,n=28,a0=0,a1=TAU)=>Array.from({length:n},(_,i)=>{const a=a0+(a1-a0)*i/(a1-a0>=TAU?n:n-1);return[Math.sin(a)*r,Math.cos(a)*r];});
 
   /* trees that grow over a memorial in the measured canopy, though not in the photographs: the Proclamation Tree stands a little further back from the Marmion cross, and a small tree in front of the North Fremantle soldier and two gums guessed at, over the Taylor fountain and in front of the Forrest stone, are left out */
-  (K.replant=K.replant||[]).push((k,x,z)=>Math.hypot(x-589,z-734.9)<1||Math.hypot(x-SPOTS.soldier[0],z-SPOTS.soldier[1])<5||Math.hypot(x-125,z-608.3)<1||Math.hypot(x-1688.2,z-606.7)<1?null:k);K.plant('fig',591.4,734.9,8.8,12.9);
+  (K.replant=K.replant||[]).push((k,x,z)=>Math.hypot(x-589,z-734.9)<1||Math.hypot(x-SPOTS.soldier[0],z-SPOTS.soldier[1])<5||Math.hypot(x-125,z-608.3)<1||Math.hypot(x-1688.2,z-606.7)<1?null:k);K.plant('streetfig',591.4,734.9,8.8,12.9);
 
   /* ---------- C.Y. O'Connor, by Pietro Porcelli, 1911. Published: the bronze is 10 ft 6 in (3.2 m); the granite pedestal was cut down by about a metre when it came here in 1974. Four bronze dolphins at its corners, three reliefs and an inscription ---------- */
   {const b=at('oconnor'),G='#c9c5b6',GL='#d6d2c3',R=3.7;

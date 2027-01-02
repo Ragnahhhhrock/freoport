@@ -225,7 +225,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/the-rainbow-containers-move-up-beside-canning-highway/"><img src="/blog/img/thumbs/rainbow-roadside.jpg?v=0038f2872d" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>The Rainbow containers move up beside Canning Highway</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/trees-and-bushes-no-longer-hang-into-the-road/"><img src="/blog/img/thumbs/trees-off-the-road.jpg?v=64c5a24462" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Trees and bushes no longer hang into the road</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
   <a class="ph" id="menuHunt" href="https://hunt.freoport.com/">Play Freo Hunt</a>
@@ -324,7 +324,7 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
 <script src="/beach.js?v=2"></script>
 <script src="/drone.js?v=1"></script>
 <script src="/transport.js?v=4"></script>
-<script src="/parking-data.js?v=2"></script>
+<script src="/parking-data.js?v=3"></script>
 <script src="/parking.js?v=1"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('main'),sc=document.getElementById('scrim'),k='freoportMenu',mq=matchMedia('(max-width:600px)'),open;

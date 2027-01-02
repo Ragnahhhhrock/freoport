@@ -107,4 +107,4 @@ export function makeFreoVenues({small,THREE,K,root,put,at,light,text}){
    function at2(w,x,z){const p=at(w,x,0,z);return[p.x,p.z];}}
 }
 /* pines on the Parry Street footpath: u, v, height, crown radius (narrow, so no branch hangs in the traffic lane) */
-const PINES=[[2.6,33.9,11,1.35],[9.6,36.6,12.5,1.35],[17.4,38.9,10,1.4],[24,39.4,13,1.9],[32,40.4,12,1.9]];
+const PINES=[[2.6,33.9,11,1.05],[9.6,36.6,12.5,.98],[17.4,38.9,10,1.1],[24,39.4,13,1.9],[32,40.4,12,1.9]];

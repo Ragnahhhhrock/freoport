@@ -89,7 +89,7 @@ export function makeEastFreo({small,THREE,K,root,put,at,light,text}){
    for(const[x,z,r,h]of[[7.2,2.75,2.7,12],[15.3,4.6,3.7,15],[25.9,6.3,3.9,14]]){b.cyl(x,0,z,.44,6.6,'#7b6656',.33,9);plant('norfolk',x,z,r,h,5.6);} // bare below, as the real ones are
    plant('shrub',29.8,-9.9,.7,1.1);put(b,'The Left Bank');
    /* the big plane over the garden; the mapped trees along the road were guesses, and the pines stand there */
-   const T=[[2192.3,789.2],[2188.8,790.4],[2201.6,783.9]];(K.replant=K.replant||[]).push((k,x,z)=>T.some(q=>Math.hypot(q[0]-x,q[1]-z)<1)?null:Math.hypot(x-2192.6,z-800.9)<1?'plane':k);}
+   const T=[[2192.3,789.2],[2188.8,790.4],[2201.6,783.9]];(K.replant=K.replant||[]).push((k,x,z)=>T.some(q=>Math.hypot(q[0]-x,q[1]-z)<1)?null:Math.hypot(x-2192.6,z-800.9)<1?'streetplane':k);}
 
   /* ================= Tradewinds Hotel ================= */
   b=root(1952,956,Math.atan2(-.757,-.654));

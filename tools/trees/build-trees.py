@@ -4,6 +4,7 @@
    node tools/trees/ground.js work/ground.json                what already stands on the ground in the model
    node tools/fences/occupancy.js work/occ.json               everywhere something drives or walks
    python3 tools/trees/build-trees.py work/                   needs numpy scipy shapely
+   python3 tools/trees/build-trees.py work/ --roads           only takes low leaves off the roads, in the trees already there (no detect.py needed); run it after tools/roads/build-edges.py
    Mapped trees come first, then crowns seen from above that no mapped tree accounts for. A trunk that would stand on a road, footpath, rail line, building, bay, stack or water
    moves to the nearest clear ground, up to 6 m; if there is none, the tree is left out. Crowns stop short of walls, rails and the port's truck routes.
    Kinds come from OpenStreetMap tags and from streets checked in photos (ZONES); everywhere else the kind is a guess from size, height and colour."""
@@ -18,7 +19,7 @@ J=lambda f:json.load(open(os.path.join(W,f)))
 C,S=math.cos(math.radians(50)),math.sin(math.radians(50))
 def xy(la,lo):
     e=(lo-115.74)*111320*math.cos(math.radians(-32.05));n=(-32.05-la)*110900;return e*C-n*S,e*S+n*C
-KIND=['norfolk','fig','plane','peppermint','gum','teatree','palm','shrub'];K={k:i for i,k in enumerate(KIND)}
+KIND=['norfolk','fig','plane','peppermint','gum','teatree','palm','shrub','streetplane','streetfig'];K={k:i for i,k in enumerate(KIND)}
 rnd=lambda x,y,s=0:(math.sin(x*12.9898+y*78.233+s*37.719)*43758.5453)%1
 # ---- the ground, as 1 m grids
 g=J('ground.json');n=g['n'];X0,Y0=g['x0'],g['y0'];NX,NY=g['nx']*n,g['ny']*n
@@ -104,6 +105,64 @@ def zone(x,y):
     p=Point(x,y)
     for k,a in Z:
         if a.contains(p):return k
+# ---- no low leaves over a road (Malcolm, 2 Jan 2027): anything a tree carries below CLEAR metres stays behind the kerb; higher crowns may reach over the street
+# LOW: how far each shape in 3d/trees.js reaches from its trunk, as a share of the crown radius, up to each 1/25 of its height. Measured from the shapes; `node tools/audit/trees.js` checks the result
+CLEAR=4.4
+LOW={'norfolk':[.13,.94]+[1.28]*23,'fig':[.28]*4+[.83,.94,.99,1.01,1.01,1.03,1.06,1.06]+[1.11]*13,'plane':[.07]*7+[.49,.98,.98,1.02,1.1,1.1,1.13]+[1.16]*11,'peppermint':[.11,.11,.81,.95,.95,.99,1.04,1.04]+[1.1]*17,
+ 'gum':[.12]*10+[.15,.55,.83,.86,.87,.92,.97,1.01]+[1.05]*7,'teatree':[.15,.87,.87,.96,.96,.96]+[1.14]*19,'palm':[.12]*11+[1.04,1.08,1.1]+[1.11]*11,'shrub':[1.09]*9+[1.2]*16,
+ 'streetplane':[.12]*10+[1.16]*15,'streetfig':[.3]*9+[1.11]*16} # the two street kinds are the same trees with the crown pruned up over the traffic, as councils do
+import shapely
+ROAD=unary_union([Polygon(list(zip(r[0][::2],r[0][1::2])),[list(zip(q[::2],q[1::2])) for q in r[1:]]).buffer(0) for r in poly('road')]);EDGE=ROAD.boundary;shapely.prepare(ROAD);shapely.prepare(EDGE)
+def kerb(x,y):
+    p=Point(x,y);d=EDGE.distance(p);return -d if ROAD.contains(p) else d
+def low(k,r,h):return r*LOW[k][min(24,max(0,math.ceil(CLEAR/h*25)-1))]
+CAP={'norfolk':7,'streetplane':9,'streetfig':9,'palm':4,'gum':4.2,'plane':3.6}
+HELD={tuple(q) for q in g.get('held',[])} # trees another file takes out or changes by their position (K.replant)
+def offroad(keep):
+    grid={}
+    for t in keep:grid.setdefault((t[0]//4,t[1]//4),[]).append(t)
+    n=[0,0,0];out=[]
+    for t in keep:
+        x,y,r,h=t[:4];k=KIND[t[4]];M=.2 # clear of the kerb itself
+        def best(k,h,far):
+            b=None
+            for q in np.arange(0,far+.1,.5):
+                for c in range(1 if q==0 else 16):
+                    u,v=x+math.cos(c*.3927)*q,y+math.sin(c*.3927)*q;d=kerb(u,v)
+                    if d<.6:continue
+                    if q:
+                        if not(inside(u,v) and at(ok_,u,v)) or any(o is not t and math.hypot(o[0]-u,o[1]-v)<1.1 for a in(-1,0,1) for e in(-1,0,1) for o in grid.get((u//4+a,v//4+e),[])):continue
+                        lim=min(at(dWall,u,v)+.6,at(dRail,u,v)-1.2,at(dYard,u,v)-1.2)
+                    else:lim=99
+                    for i in range(20):
+                        s=r*(1-i*.05);g=max(1.2 if k!='shrub' else .7,min(h,s*CAP.get(k,2.6)))
+                        if low(k,s,g)<=d-M and s<=lim+.05:break
+                    else:continue
+                    if s<max(.6,r*.3):continue
+                    cost=i*.2+(q and .25+q*.3)
+                    if b is None or cost<b[0]:b=(cost,u,v,s,g,k)
+            return b
+        if (round(x*10),round(y*10)) in HELD or low(k,r,h)<=kerb(x,y)-M:out.append(t);continue
+        b=best(k,h,4)
+        # a tall plane or fig beside a street keeps its size, with the crown lifted over the traffic
+        if k in('plane','fig') and h>=8.5:
+            c=best('street'+k,max(h,11.1 if k=='plane' else 12.3),3)
+            if c and (b is None or c[0]+.3<b[0]):b=c
+        if b is None:b=best(k,h,7)
+        if b is None:n[2]+=1;grid[(t[0]//4,t[1]//4)].remove(t);continue
+        n[0 if b[1:3]==(x,y) else 1]+=1;grid[(t[0]//4,t[1]//4)].remove(t);w=[*b[1:5],K[b[5]],*t[5:]];grid.setdefault((w[0]//4,w[1]//4),[]).append(w);out.append(w)
+    print('low leaves over a road: %d trimmed, %d stepped back, %d removed for want of room'%tuple(n));return out
+def write(keep):
+    v=[]
+    for t in keep: # crowns round down, so that none grows back over a kerb
+        v+=[round(t[0]*10),round(t[1]*10),int(t[2]*10+1e-6),round(t[3]*10),int(t[4])]
+    open(TP,'w').write(HEAD+'export const TREES={v:['+','.join(map(str,v))+']};\n')
+TP=ROOT+'/3d/trees-data.js'
+HEAD='/* Trees and large shrubs: x, y, crown radius, height (tenths of a metre), kind (order of KINDS in trees.js). Built by tools/trees/build-trees.py.\n   Positions from OpenStreetMap (c) OpenStreetMap contributors, ODbL, and measured from aerial imagery and the Meta / World Resources Institute canopy height map. Most kinds are estimates. */\n'
+if '--roads' in sys.argv:
+    import re
+    T=[int(q) for q in re.search(r'v:\[([^\]]*)\]',open(TP).read()).group(1).split(',')]
+    write(offroad([[T[i]/10,T[i+1]/10,T[i+2]/10,T[i+3]/10,T[i+4],''] for i in range(0,len(T),5)]));sys.exit()
 OSM=J('osm.json')
 parks=[Polygon(ll(p)) for t,p in OSM['W'] if len(p)>3 and (t.get('leisure') in('park','garden','pitch','golf_course','dog_park') or t.get('landuse') in('grass','recreation_ground'))]
 parks=prep(unary_union([p.buffer(0) for p in parks]))
@@ -182,10 +241,10 @@ for t in out:
     a,b=int(t[0]//8),int(t[1]//8)
     if any(math.hypot(t[0]-q[0],t[1]-q[1])<max(1,(.3 if t[5]=='mapped' else .46 if t[4]==5 else .58)*(t[2]+q[2])*(1 if t[5]!='mapped' or q[5]!='mapped' else .6)) for i in range(a-2,a+3) for j in range(b-2,b+3) for q in cell.get((i,j),())):continue
     keep.append(t);cell.setdefault((a,b),[]).append(t)
+keep=offroad(keep)
 keep.sort(key=lambda t:(int(t[0]//200),t[1]))
 import collections
 cnt=collections.Counter(KIND[t[4]] for t in keep);print(len(keep),dict(cnt),'mapped',sum(t[5]=='mapped' for t in keep),'left out',lost,'tallest',max(t[3] for t in keep))
-v=[int(round(q)) for t in keep for q in(t[0]*10,t[1]*10,t[2]*10,t[3]*10,t[4])]
 # every trunk must stand on clear ground
 bad=[t for t in keep if not at(ok_,t[0],t[1])];assert not bad,bad[:3]
-open(ROOT+'/3d/trees-data.js','w').write('/* Trees and large shrubs: x, y, crown radius, height (tenths of a metre), kind (order of KINDS in trees.js). Built by tools/trees/build-trees.py.\n   Positions from OpenStreetMap (c) OpenStreetMap contributors, ODbL, and measured from aerial imagery and the Meta / World Resources Institute canopy height map. Most kinds are estimates. */\nexport const TREES={v:['+','.join(map(str,v))+']};\n')
+write(keep)
