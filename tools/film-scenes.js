@@ -40,6 +40,11 @@ module.exports={
       if(s<5.35){const k=e(.7,2.7),z=e(3,4.7);const g=Math.PI/4+a.yaw+.3;cam.x=l(a.x,150-Math.cos(g)*7,k);cam.y=l(a.y,1262+Math.sin(g)*7,k);cam.z=a.z*Math.pow(2.2,k)*Math.pow(9/(a.z*2.2),z);cam.yaw=a.yaw+.3*z;cam.pitch=l(a.pitch,.42,z);}
       const q=P(150,1262,2.4);if(s<2.9)at(l(470,300,e(.7,2.7)),l(290,130,e(.7,2.7)),l(1.3,1,e(.3,.7)),e(.1,.5)*(1-e(2.7,2.9)));else if(s<4.7)at(330,190,1,0);else if(s<5.35)at(l(420,q[0],e(4.7,5.1)),l(300,q[1],e(4.7,5.1)),1,e(4.7,4.85));
       if(s>=5.35){if(!HOW.done){HOW.done=1;HOW.q=q;HUNT.tap(q[0],q[1]);}at(HOW.q[0],HOW.q[1],1+2*e(5.35,5.8),1-e(5.35,5.8));}}},
+  // the guide arrows: the clock runs low over the whole port, the view follows them to the Round House, and it is tapped
+  huntarrows:{ui:true,view:{width:960,height:540},scale:1,slug:'freo-hunt-arrows',file:'following-the-arrows',day:'2027-01-02T12:00:00+08:00',hour:14,pre:10,secs:10,still:.3,crf:25,setup:()=>{HUNT.begin(['roundhouse']);for(let i=0;i<400&&HUNT.phase!=='play';i++)FILM.step(1/30);HUNT.left=HUNT.limit*.31;document.getElementById('foot').style.display='none';
+      Object.assign(cam,{x:420,y:330,z:cam.z*2.6});window.HOW={a:{...cam}};},
+    each:(u,i)=>{const s=u*10,a=HOW.a,e=(p,q)=>{const k=Math.max(0,Math.min(1,(s-p)/(q-p)));return k*k*(3-2*k);};if(s<8.2){const k=e(1.8,4.6);cam.x=a.x+(-443-a.x)*k;cam.y=a.y+(528-a.y)*k;cam.z=a.z*Math.pow(3.2,e(5.4,7.6));}
+      else if(HUNT.phase==='play'){const q=P(-443,528,5);HUNT.tap(q[0],q[1]);}}},
   northstrip:{slug:'north-fremantle',file:'along-queen-victoria-street',hour:9.2,pre:20,secs:10,still:.45,crf:26,setup:()=>{let i=0;const N=300;show(follow(()=>{const u=Math.min(1,i++/N),k=u*u*(3-2*u);return{x:2014+40*k,y:-54-36*k,h:3,a:0};},25,[-12,-4],[13,13],10));}},
   esplanade:{slug:'esplanade-hotel',file:'around-the-corner',crf:25,hour:15.2,pre:10,secs:10,still:.42,setup:()=>{show(follow(()=>({x:-254,y:968,h:6,a:0}),56,[-140,-66],[27,23],10));}},
   leftbank:{slug:'east-fremantle-hotels',file:'left-bank-lap',crf:26,hour:15,pre:10,secs:9,still:.35,setup:()=>{show(follow(()=>({x:2206,y:789,h:4.5,a:0}),30,[112,168],[17,14],9));}},

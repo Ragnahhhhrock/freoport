@@ -225,7 +225,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/ben-elton-joins-freo-hunt/"><img src="/blog/img/thumbs/freo-hunt-ben-elton.jpg?v=2ba16422c4" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Ben Elton joins Freo Hunt</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/arrows-now-point-the-way-when-freo-hunts-clock-runs-low/"><img src="/blog/img/thumbs/freo-hunt-arrows.jpg?v=866988cb0e" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Arrows now point the way when Freo Hunt's clock runs low</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
   <a class="ph" id="menuHunt" href="https://hunt.freoport.com/">Play Freo Hunt</a>
