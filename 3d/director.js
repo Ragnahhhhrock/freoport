@@ -13,7 +13,7 @@ const LANDMARKS=[
   ['J Shed studios, Bathers Beach',-466,471,3,46,13],['South Metropolitan TAFE',-526,402,4,92,22,-62],['TAFE Maritime Centre',-541,419,4,46,14,-80],['TAFE fish mural, Slip Street',-463,374,4,34,24,140],['Round House, Arthur Head',-443,528,7,66,14],['Cannon at the Round House',-451.4,552,8.3,13,13,75],['Whalers Tunnel, Bathers Beach',-467,529,2,22,15],['WA Maritime Museum',-465,253,10,125,10],['HMAS Ovens',-530,254,6,92,12],
   ['WA Shipwrecks Museum',-452,697,6,75,16],['Fremantle Ports building',-275,408,20,95,10],['Fremantle station',290,508,5,140,14],
   ["St Patrick's Basilica",525,789,11,70,15],["St John's Church",187,860,8,55,18],['Scots Church',35,1145,9,46,18],
-  ['Norfolk pines and Ferris wheel',-430,935,14,85,10],['Rainbow containers',1703,669,4,40,12],
+  ['Norfolk pines and Ferris wheel',-430,935,14,85,10],['Rainbow containers',1691.7,676.9,4,40,12],
   ['North Mole Lighthouse',-1280,-845,9,50,7],['Fishing off the North Mole',-1069,-630,2,28,13],['South Mole Lighthouse',-972,-145,9,50,7],
   ['Fremantle Railway Bridge',1575,374,6,210,9],['Walyalup Bridge',1630,422,12,240,10],['Stirling Bridge',2087,648,10,400,9],
   ['Fishing Boat Harbour',-565,880,4,210,14],["Kailis', Fishing Boat Harbour",-608,803,4,62,10],["Cicerello's, Fishing Boat Harbour",-549,834,4,66,12],['Lunch on the deck at Little Creatures',-543,940,2,42,24],["Cicerello's Landing",-558,846,2,44,22],['Little Creatures',-545,960,5,110,14],['Bathers Beach House',-560,733,4,70,12],['Harbour railway, Esplanade crossing',-448,957,2,46,16],['B to E Sheds, Victoria Quay',-40,380,5,230,14],

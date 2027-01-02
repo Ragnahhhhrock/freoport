@@ -22,4 +22,4 @@ Marcus Canning's Rainbow was standing at the wrong angle in the model. When it w
 
 ## What is estimated
 
-The new bearing was read by eye from aerial views, so it could be a few degrees out. The arch also stands further back from the road than the real one, because its position still comes from published coordinates fitted to the model's map.
+The new bearing was read by eye from aerial views, so it could be a few degrees out. The arch was still too far from the road at this point; it has since moved to the roadside.

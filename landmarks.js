@@ -552,8 +552,8 @@ function reg(b,type,spec,lbl,jump){
 const nearestUnnamed=(x,y,minA)=>{let best=null,bd=1e9;BLD.forEach(b=>{if(b.n||b.area<minA)return;const d=hyp(b.cx-x,b.cy-y);if(d<bd){bd=d;best=b;}});return best;};
 const biggestAt=(x,y,r)=>{let best=null;BLD.forEach(b=>{if(hyp(b.cx-x,b.cy-y)<r&&(!best||b.area>best.area))best=b;});return best;};
 
-/* Rainbow containers: placed from the Wikidata position (32.0423 S, 115.7569 E) fitted to this map; Beach Reserve, between Beach Street and Canning Highway */
-(function(){const RBX=1703,RBY=669,RBA=-.30; // bearing read from aerial views, Jan 2027: the red end is nearest Canning Highway, the violet end towards the river and East Street
+/* Rainbow containers: placed beside Canning Highway from aerial views (Jan 2027; the published position, fitted to this map, came out too far from the road); Beach Reserve, between Beach Street and Canning Highway */
+(function(){const RBX=1691.7,RBY=676.9,RBA=-.30; // bearing read from aerial views, Jan 2027: the red end is nearest Canning Highway, the violet end towards the river and East Street
  
   L3.push({b:null,o:{ox:RBX,oy:RBY,a:RBA,w:19,h:2.6},type:'rainbow',spec:{H:9},r:32});
   labels.push(['RAINBOW (CONTAINBOW)',RBX,RBY,14]);jumps.push(['Rainbow containers, Beach Reserve',RBX,RBY,3.2]);})();
