@@ -1410,3 +1410,15 @@ Viewed only; nothing is stored in the repo or shown on the site.
 - Google Street View: Bathers Beach August 2018 and Mews Road November 2024 (looped wire); Victoria Quay car park April 2024 (looped wire, cream wall); Peter Hughes Drive and Beach Street June 2024; Curtin Avenue April 2026; Tydeman Road level crossing May 2026
 - OpenStreetMap ways 1030848948, 1030848949, 1030848958, 1030848961 (1.5 m metal fence), 1085236372 and 1085236373
 - [Access to PTA property](https://www.pta.wa.gov.au/about-us/how-to-contact-us/access-to-pta-property): the rail reserve is a fenced-off corridor
+
+## River front (2 Jan 2027)
+
+Pictures were only looked at; none is stored here.
+
+- Both banks: Google aerial and 3D pictures, viewed 2 Jan 2027; footprints from OpenStreetMap
+- Riverside Road numbers 1 to 13, Beach Street cafe, toilets and 117 Beach Street: Google Street View, April 2026
+- Dôme, Riverside Road: Google Street View, November 2024 (street side) and October 2020 (river side)
+- Jetty Bar & Eats, East Street Jetty: Google Street View, November 2021
+- The Brighton, York Apartments, Belgravia Terraces: public 360 degree pictures of Sorrell Park on Google Maps by Morten Boe, June 2016
+- Rivershores Place: public 360 degree picture on Google Maps by Barry Pullar, May 2019
+- Bruce Street: Google Street View, August 2018

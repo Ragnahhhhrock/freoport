@@ -225,7 +225,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/trees-and-bushes-no-longer-hang-into-the-road/"><img src="/blog/img/thumbs/trees-off-the-road.jpg?v=64c5a24462" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Trees and bushes no longer hang into the road</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/both-banks-of-the-swan-rebuilt-building-by-building/"><img src="/blog/img/thumbs/river-front.jpg?v=c126ab0dcc" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Both banks of the Swan, rebuilt building by building</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
   <a class="ph" id="menuHunt" href="https://hunt.freoport.com/">Play Freo Hunt</a>

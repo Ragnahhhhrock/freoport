@@ -181,4 +181,10 @@ module.exports={
   ovalterraces:{slug:'fremantle-oval',file:'terraces',hour:13.3,day:'2027-04-10T12:00:00+08:00',view:{width:1280,height:720},pre:20,secs:2,setup:()=>{show(follow(()=>({x:234,y:1212,h:5}),34,[-126,-124],[11,11],2));}},
   ovalclub:{slug:'fremantle-oval',file:'club',hour:10.5,day:'2027-04-10T12:00:00+08:00',view:{width:1280,height:720},pre:20,secs:2,setup:()=>{show(follow(()=>({x:74,y:1246,h:4}),27,[45,43],[13,13],2));}},
   ovalschool:{slug:'fremantle-oval',file:'old-dockers-headquarters',hour:9.5,day:'2027-04-10T12:00:00+08:00',view:{width:1280,height:720},pre:20,secs:2,setup:()=>{show(follow(()=>({x:84,y:1322,h:5}),40,[95,93],[14,14],2));}},
+  // the river front (river-front): along the north bank from Belgravia Terraces to Rivershores Place, along Riverside Road, and stills of the single places
+  rivernorth:{slug:'river-front',file:'along-the-north-bank',view:{width:1280,height:720},hour:9.5,pre:10,secs:10,still:.4,crf:26,setup:()=>{let t0=null;show(follow(()=>{const n=performance.now();if(t0===null)t0=n;const k=Math.min(1,(n-t0)/12000);return{x:1952-150*k,y:440-88*k,h:6};},64,[-48,-78],[13,13],10));}},
+  riversouth:{slug:'river-front',file:'along-riverside-road',view:{width:1280,height:720},hour:9,pre:10,secs:9,still:.5,crf:26,setup:()=>{let t0=null;show(follow(()=>{const n=performance.now();if(t0===null)t0=n;const k=Math.min(1,(n-t0)/11000);return{x:1936-92*k,y:806-82*k,h:7};},48,[78,52],[13,13],9));}},
+  rivershores:{slug:'river-front',file:'rivershores-place',view:{width:1280,height:720},hour:9.5,pre:5,secs:1,setup:()=>{show(follow(()=>({x:1792,y:348,h:9}),54,[-88,-87],[10,10],1));}},
+  riverbelgravia:{slug:'river-front',file:'belgravia-terraces',view:{width:1280,height:720},hour:9.5,pre:5,secs:1,setup:()=>{show(follow(()=>({x:1944,y:442,h:6}),38,[-72,-71],[10,10],1));}},
+  riverjetty:{slug:'river-front',file:'jetty-bar',view:{width:1280,height:720},hour:9,pre:5,secs:1,setup:()=>{show(follow(()=>({x:1759,y:599,h:3}),34,[100,101],[14,14],1));}},
 };
