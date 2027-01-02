@@ -24,9 +24,10 @@ export const TARGETS=[
   {id:'lee',kind:'person',name:'Minjee Lee',t:65,x:-375,y:987,top:1.7,r:2.2,clues:['A golfer working on her swing.','Look in the big green park near Fishing Boat Harbour.','She is on the grass among the trees, a short walk from the Ferris wheel.'],fact:'A Royal Fremantle Golf Club member, she has won three major championships.'},
   {id:'parker',kind:'person',name:'Kevin Parker',t:65,x:-499,y:503,top:1.8,r:2.4,clues:['Long hair, an electric guitar and a very colourful rug.','Look near Bathers Beach, below the Round House.','He is on the open ground at the beach end of J Shed.'],fact:'He writes, plays and records the music of Tame Impala.'},
   {id:'butler',kind:'person',name:'John Butler',t:65,x:33,y:1186,top:1.6,r:2.2,clues:['A hat, a stool and an acoustic guitar.','Look at the far end of the Cappuccino Strip.','He is near Scots Church, across from Fremantle Markets.'],fact:'He led the John Butler Trio and once surprised shoppers with a set outside Fremantle Markets.'},
+  {id:'elton',kind:'person',name:'Ben Elton',t:65,x:82,y:620,top:2,r:2.4,clues:['A comedian in glasses and a shiny suit, microphone in hand.','Look at the harbour end of town, near the railway station.','He is on a little stage in Pioneer Park, the park with the trees across the road from the station.'],fact:'He co-wrote The Young Ones and Blackadder, and wrote his first novel, Stark, in Fremantle.'},
   {id:'joe',kind:'person',name:'Moondyne Joe',t:65,x:281,y:1327,top:1.7,r:2.4,clues:['A bearded bushranger with a pickaxe and a heap of rock.','Look near the old prison, behind the town.','He is just outside the prison’s front wall, on the oval side.'],fact:'In 1867 he broke rocks beside the prison wall until the heap hid him, made a hole and walked out.'}];
 
-export const ROUND=5,MISS=3,HINT=5,CLUES=[0,.3,.6],ARROW=.8; // finds in a round; seconds lost for a wrong tap and for asking for a clue early; when each clue appears and when the arrow does, as shares of the time
+export const ROUND=5,MISS=3,HINT=5,CLUES=[0,.3,.6],ARROW=.7; // finds in a round; seconds lost for a wrong tap and for asking for a clue early; when each clue appears and when the guide arrows do (the clock turns amber with them), as shares of the time
 
 /* ---------- the citizens: small cartoon figures facing +x, about real size, each doing something ---------- */
 function figures({THREE,K,GY,scene}){
@@ -99,6 +100,14 @@ function figures({THREE,K,GY,scene}){
     b.hip.add(new Kit().box(.12,.2,0,.02,.28,.1,'#f4f4f0').box(.132,.18,0,.014,.28,.032,'#7a2430').mesh());b.foreL.add(new Kit().box(.03,-.33,0,.2,.012,.28,'#f7f5ea').mesh());
     return t=>{const s=Math.sin(t*1.7),q=Math.max(0,s);b.head.rotation.y=Math.sin(t*.6)*.35;pose(b,{armL:[.1,0,.55],foreL:[.2,0,1.05],armR:[-.1,0,.5+q*1.1],foreR:[0,0,.9-q*.3+Math.sin(t*5)*.08*q],legL:[0,0,.05],legR:[0,0,-.05]});};});
 
+  make('elton',.8,g=>{const SU='#7d8fb3',HR='#5d5550',b=man({h:1.75,top:SU,sleeve:SU,cuff:SU,legs:SU,shoe:'#1d2023',skin:'#dcae90',head:k=>{k.ball(-.022,.13,0,.118,HR,1.02,14);for(const s of[-1,1])k.add(new THREE.TorusGeometry(.034,.0065,6,16).rotateY(Math.PI/2).translate(.122,.115,s*.044),'#1b1d20').beam([.118,.12,s*.078],[.01,.125,s*.116],.008,'#1b1d20');k.beam([.126,.118,-.012],[.126,.118,.012],.008,'#1b1d20');}});b.g.position.y=.22;g.add(b.g);
+    b.hip.add(new Kit().box(.118,.16,0,.02,.32,.11,'#f4f4f0').box(.131,.17,0,.014,.29,.03,'#c0392f').mesh()); // shirt and tie
+    b.foreR.add(new Kit().beam([0,-.22,0],[0,-.4,0],.026,'#1d2023').ball(0,-.43,0,.036,'#8b9399',1,10).mesh()); // the microphone
+    g.add(new Kit().cyl(0,0,0,1.05,.2,'#4a3628',1.05,28).cyl(0,.2,0,1.05,.02,'#a8794c',1.05,28).cyl(-.3,.22,-.68,.02,.62,'#3a3f44',.02,8).cyl(-.3,.22,-.68,.15,.02,'#3a3f44',.14,14).cyl(-.3,.84,-.68,.16,.04,'#8a5f3c',.16,16).cyl(-.3,.88,-.68,.032,.11,'#cfe3ea',.036,10) // stage, stool and a glass of water
+      .cyl(-.25,.22,.72,.13,.02,'#1d2023',.12,14).cyl(-.25,.22,.72,.012,1.25,'#8b9399',.012,6).mesh());
+    return t=>{const u=t%6,big=u>3.6&&u<4.8?Math.sin((u-3.6)/1.2*Math.PI):0,w=Math.sin(t*1.05),s=Math.sin(t*6.5);b.g.position.z=w*.22;b.g.rotation.y=-w*.28; // walks the stage as he talks, with one big gesture every few seconds
+      b.hip.rotation.z=-.05-big*.1;b.head.rotation.set(0,Math.sin(t*.8)*.35,-.04+s*.035);pose(b,{armR:[0,0,.9],foreR:[0,.7,1.85],armL:[-.15-big*.7,0,.55+s*.14+big*1.3],foreL:[-.1,0,1.05+Math.sin(t*4.1)*.3-big*.8],legL:[-.06,0,Math.cos(t*1.05)*.12],legR:[.06,0,-Math.cos(t*1.05)*.12]});};});
+
   make('joe',.85,g=>{const J='#cdb98c',BR='#6f4d31',b=man({h:1.76,top:J,sleeve:J,cuff:'#cf9d78',legs:'#a8946a',shoe:'#33281f',skin:'#cf9d78',head:k=>k.ball(-.02,.13,0,.119,BR,1.05,14).ball(.055,.005,0,.09,BR,1.25,12)});g.add(b.g);
     for(const[y,z]of[[.38,.06],[.24,-.06],[.12,.05]])b.hip.add(new Kit().beam([.135,y,z],[.13,y-.1,z],.012,'#2b2a28').beam([.137,y,z],[.133,y-.05,z-.03],.012,'#2b2a28').beam([.137,y,z],[.133,y-.05,z+.03],.012,'#2b2a28').mesh());
     const pk=new Kit();pk.beam([0,.12,0],[0,-.62,0],.032,'#8d6a45');for(const s of[-1,1])pk.beam([0,-.62,0],[s*.24,-.56,0],.038,'#565d62').beam([s*.24,-.56,0],[s*.36,-.48,0],.024,'#565d62');const pm=pk.mesh();pm.position.set(.02,-.26,.12);pm.rotation.z=1.25;b.foreL.add(pm);
@@ -147,7 +156,7 @@ body.hunting :is(#dock,#menuBtn,#main,#scrim,#tod,#topnav,#radio,#blogBtn,#about
 #hClues{margin:0;padding:0;list-style:none}#hClues li{color:var(--fp-muted,#9DB0BF);font-size:14px}#hClues li:last-child{color:var(--fp-ink-strong,#fff);font-size:15px}
 #hAct{display:flex;gap:8px;margin-top:10px}#hAct .hBtn{height:40px;padding:0 11px;font-size:13.5px}#hAct #hEnd{margin-left:auto;border-color:var(--fp-line,#24323E);color:var(--fp-ink,#D6E2EA)}
 #hMsg{position:absolute;left:50%;transform:translateX(-50%);padding:8px 14px;max-width:calc(100% - 40px);width:max-content;font-weight:500;text-align:center}
-#hArrow{position:absolute;left:50%;top:50%;width:0;height:0}#hArrow svg{position:absolute;left:-22px;top:-22px;width:44px;height:44px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+#hArrow{position:absolute;left:50%;top:50%;width:0;height:0}#hArrow svg{position:absolute;left:-26px;top:0;width:52px;height:84px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
 #hAim{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border:2px solid var(--fp-phosphor,#5CF2B0);border-radius:50%;box-sizing:border-box;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
 @media (max-width:360px){#hAct .hBtn{padding:0 8px;font-size:13px}#hAct{gap:6px}#hDlg .act .hBtn{padding:0 14px}}@media (max-width:600px){#hAct .hBtn{height:44px}#hDlg{padding:18px}}
 @media (max-height:480px){#hHud{left:calc(10px + env(safe-area-inset-left));transform:none;width:min(310px,45%);padding:8px 12px}#hAct .hBtn{padding:0 9px;font-size:13px}#hClues li:not(:last-child){display:none}#hMsg{left:70%}#hDlg{padding:16px}#hDlg:has(video){width:min(720px,100%)}#hDlg video{float:left;width:48%;margin:8px 16px 0 0}#hDlg .how{overflow:hidden;margin-top:8px}#hDlg:has(video) .act{margin-top:10px}#hTop h2{font-size:17px}}`;
@@ -162,11 +171,11 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
   const ui=document.createElement('div');ui.id='hunt';
   ui.innerHTML='<div id="hWrap" hidden><div id="hDlg" class="hCard" role="dialog" aria-modal="true" aria-labelledby="hTitle"></div></div>'+
     '<div id="hHud" class="hCard" role="group" aria-label="Freo Hunt" hidden><div id="hTop"><div><div id="hNo"></div><h2 id="hName" tabindex="-1"></h2></div><div id="hSec" role="timer" aria-live="off"></div></div><div id="hBar" aria-hidden="true"><i></i></div><ul id="hClues" aria-live="polite"></ul><div id="hAct"><button id="hHint" type="button" class="hBtn"></button><button id="hNext" type="button" class="hBtn go"></button><button id="hSkip" type="button" class="hBtn">Skip</button><button id="hEnd" type="button" class="hBtn">End hunt</button></div></div>'+
-    '<div id="hMsg" class="hCard" role="status" hidden></div><div id="hArrow" aria-hidden="true" hidden><svg viewBox="0 0 44 44" fill="#5CF2B0" stroke="#0B1218" stroke-width="2" stroke-linejoin="round"><path d="M22 4 38 34 22 27 6 34z"/></svg></div><div id="hAim" aria-hidden="true" hidden></div>';
+    '<div id="hMsg" class="hCard" role="status" hidden></div><div id="hArrow" aria-hidden="true" hidden><svg viewBox="0 0 52 84" fill="#5CF2B0" stroke="#0B1218" stroke-width="2.5" stroke-linejoin="round"><path d="M26 2 50 28V42L26 18 2 42V28z"/><path d="M26 23 50 49V63L26 39 2 63V49z"/><path d="M26 44 50 70V84L26 60 2 84V70z"/></svg></div><div id="hAim" aria-hidden="true" hidden></div>';
   document.body.append(ui);if(!SITE)document.body.append(btn);const $=id=>document.getElementById(id),wrapEl=$('hWrap'),dlg=$('hDlg'),hud=$('hHud');
   const store={get(){try{return JSON.parse(localStorage.getItem('freoHunt'))||{};}catch(e){return{};}},set(v){try{localStorage.setItem('freoHunt',JSON.stringify({...store.get(),...v}));}catch(e){}}};
 
-  let on=false,phase='',list=[],i=0,cur=null,left=0,limit=1,shown=0,results=[],was=null,msgT=0,ready=0;
+  let on=false,phase='',list=[],i=0,cur=null,left=0,limit=1,shown=0,results=[],was=null,msgT=0,ready=0,told=false,arT=0,hidT=0,hid=false;
   const say=(m,ms=2600)=>{const e=$('hMsg');e.textContent=m;e.hidden=!m;msgT=m?ms/1000:0;const r=hud.getBoundingClientRect();e.style.top=(innerHeight<=480?r.top:r.bottom+8)+'px';};
 
   /* ---------- dialogs ---------- */
@@ -200,9 +209,9 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
       if(env.day<.75||env.dusk>.5)setTime(14);if(env.fog>.15||env.rain>.2)weather('clear');} // no one can search in the dark or in fog
     director.stop(false);selectShip(null);on=true;document.body.classList.add('hunting');list=ids?ids.map(by):choose();results=[];i=0;F.show(true);if(match())F.all.kerr.g.visible=false;hud.hidden=false;next();}
   const match=()=>PEOPLE.matchAt(PEOPLE.now()).live,weather=w=>{const b=document.querySelector('#wxBtns [data-w="'+w+'"]');if(b)b.click();};
-  function next(){cur=list[i];limit=Math.round(cur.t*(ptrCoarse?1.2:1));left=limit;shown=0;phase='ready';ready=0;$('hNo').textContent='Find '+(i+1)+' of '+list.length;$('hName').textContent=cur.name;$('hClues').innerHTML='';hud.classList.remove('low');$('hNext').hidden=true;$('hSkip').hidden=$('hHint').hidden=false;$('hArrow').hidden=$('hAim').hidden=true;say('');clock();wide();$('hName').focus({preventScroll:true});clue();}
+  function next(){cur=list[i];limit=Math.round(cur.t*(ptrCoarse?1.2:1));left=limit;shown=0;phase='ready';ready=0;told=false;arT=hidT=0;$('hNo').textContent='Find '+(i+1)+' of '+list.length;$('hName').textContent=cur.name;$('hClues').innerHTML='';hud.classList.remove('low');$('hNext').hidden=true;$('hSkip').hidden=$('hHint').hidden=false;$('hArrow').hidden=$('hAim').hidden=true;say('');clock();wide();$('hName').focus({preventScroll:true});clue();}
   function clue(){const li=document.createElement('li');li.textContent=cur.clues[shown++];$('hClues').appendChild(li);$('hHint').disabled=false;$('hHint').hidden=shown>=cur.clues.length;$('hHint').textContent='Clue now (−'+HINT+' s)';}
-  const clock=()=>{const s=Math.max(0,Math.ceil(left));if($('hSec').textContent!==s+'s')$('hSec').textContent=s+'s';$('hBar').firstChild.style.transform='scaleX('+Math.max(0,left/limit).toFixed(4)+')';hud.classList.toggle('low',left<=10&&phase==='play');};
+  const clock=()=>{const s=Math.max(0,Math.ceil(left));if($('hSec').textContent!==s+'s')$('hSec').textContent=s+'s';$('hBar').firstChild.style.transform='scaleX('+Math.max(0,left/limit).toFixed(4)+')';hud.classList.toggle('low',1-left/limit>=ARROW&&phase==='play');};
 
   /* ---------- camera ---------- */
   const go=(x,y,z,yaw,p)=>{yaw=cam.yaw+wrap(yaw-cam.yaw);if(calm){director.stop(false);Object.assign(cam,{x,y,z,yaw,pitch:p});}else flyTo(x,y,z,yaw,p);};
@@ -245,13 +254,26 @@ export function makeHunt({THREE,K,GY,scene,camera,director,TAN}){
   addEventListener('keydown',e=>{if(!on||!wrapEl.hidden||phase!=='play')return;if(/^(Arrow|Page|[+=-]$)/.test(e.key))$('hAim').hidden=false;if(e.key==='Enter'&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();$('hAim').hidden=false;tap(W/2,H/2);}});
   cv.addEventListener('pointerdown',()=>{$('hAim').hidden=true;});
 
+  /* ---------- guide arrows, once the clock runs low ----------
+     Off screen: they circle the clear part of the picture and point the way to go. On screen but small or hidden: they stand over it and point at it. Large enough to spot: gone, and the last look is the player's own */
+  const chev=[...$('hArrow').querySelectorAll('path')];
+  const plain=t=>Math.max(tall(t),t.len||wideOf(t)*2)*px(t)>=56; // big enough in the picture to spot without help
+  function guide(u,dt){const ar=$('hArrow');if(u<ARROW){ar.hidden=true;return;}
+    if(!told&&shown>=cur.clues.length){told=true;say('Time is running out. Follow the arrows.',3200);}
+    if((hidT-=dt)<=0){hidT=.25;hid=hidden(cur);}
+    const r=hud.getBoundingClientRect(),side=r.width<W*.5&&r.left<20,a=P(cur.x,cur.y,0),b=P(cur.x,cur.y,tall(cur)),under=(x,y)=>y<r.bottom+14&&x>r.left-34&&x<r.right+34;
+    const seen=a[0]>-9000&&b[0]>-9000&&a[0]>40&&a[0]<W-40&&a[1]<H-20&&b[1]>10&&!under(a[0],a[1]);
+    ar.hidden=seen&&plain(cur)&&!hid;if(ar.hidden)return;let x,y,A;
+    if(seen){const up=b[1]-104<10||under(b[0],b[1]-104);x=up?a[0]:b[0];y=up?Math.min(a[1]+12,H-90):b[1]-12;A=up?0:Math.PI;} // from above, or from below where the panel is in the way
+    else{const f=Math.PI/4+cam.yaw,dx=cur.x-cam.x,dy=cur.y-cam.y,x0=side?r.right:0,y0=side?0:r.bottom,w=W-x0,h=H-y0,R=Math.max(44,Math.min(w,h)/2-24);A=Math.atan2(dx*Math.cos(f)-dy*Math.sin(f),-(dx*Math.sin(f)+dy*Math.cos(f)));x=x0+w/2+Math.sin(A)*R;y=y0+h/2-Math.cos(A)*R;}
+    ar.style.transform='translate('+(x-W/2).toFixed(1)+'px,'+(y-H/2).toFixed(1)+'px) rotate('+A.toFixed(3)+'rad)';
+    arT+=dt;chev.forEach((c,k)=>{c.style.opacity=calm?1:(.45+.55*Math.max(0,Math.cos((arT*1.4+k/3)*2*Math.PI))).toFixed(2);});} // the light runs from the tail to the tip
+
   /* ---------- each frame ---------- */
   function tick(t,dt){if(!on)return;F.sync(t,camera);if(msgT>0&&(msgT-=dt)<=0)$('hMsg').hidden=true;
     if(phase==='ready'){if(!fly&&(ready+=dt)>.25)phase='play';return;} // the clock waits for the camera to settle
     if(phase!=='play')return;left-=dt;clock();if(left<=0){left=0;lost('Out of time');return;}
-    const u=1-left/limit;if(shown<cur.clues.length&&u>=CLUES[shown])clue();
-    const ar=$('hArrow'),a=P(cur.x,cur.y,2),r=hud.getBoundingClientRect(),seen=a[0]>30&&a[0]<W-30&&a[1]>r.bottom&&a[1]<H-30;ar.hidden=u<ARROW||seen;
-    if(!ar.hidden){const f=Math.PI/4+cam.yaw,dx=cur.x-cam.x,dy=cur.y-cam.y,A=Math.atan2(dx*Math.cos(f)-dy*Math.sin(f),-(dx*Math.sin(f)+dy*Math.cos(f)));const R=Math.min(W,H)*.3;ar.style.transform='translate('+(Math.sin(A)*R).toFixed(1)+'px,'+(-Math.cos(A)*R).toFixed(1)+'px) rotate('+A.toFixed(3)+'rad)';}}
+    const u=1-left/limit;if(shown<cur.clues.length&&u>=CLUES[shown])clue();guide(u,dt);}
   if(location.hash==='#hunt'&&!SITE){if(location.hostname==='freoport.com')location.replace(HOME);else setTimeout(intro,900);} // old links to the game go to its own site
   // state, and the hooks used by tools/audit/hunt.js
-  return window.HUNT={get on(){return on;},get phase(){return phase;},get target(){return cur;},get left(){return left;},get results(){return results;},tap,tick,open:intro,begin,leave,closeUp,hidden,figures:F,TARGETS,meshes:Object.values(F.all).map(o=>o.g)};}
+  return window.HUNT={get on(){return on;},get phase(){return phase;},get target(){return cur;},get left(){return left;},set left(v){left=v;},get limit(){return limit;},plain,get results(){return results;},tap,tick,open:intro,begin,leave,closeUp,hidden,figures:F,TARGETS,meshes:Object.values(F.all).map(o=>o.g)};}
