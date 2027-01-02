@@ -57,6 +57,9 @@ Home page only; both hide during a Freo Hunt. Styles are in `MGM` in `tools/3d/b
 - Never repeat what is already on screen: time is the slider, wind, swell and tide are the instrument units, places are the view menus. On phones the units are off the port, so Settings has one line for them.
 - New items go inside an existing section, with a label of one to three words. Notes are one short line. Longer explanations, estimates and data credits go in About, Sources and credits; the credits there are licence terms, so keep them.
 
+### Street map
+`/streets/` is flat and still: land `--fp-bg`/`--fp-panel` tones on `--fp-sea`, streets lighter the more important they are, malls in violet grey, names in near-white Space Grotesk with a dark outline, water, parks and beaches in italics of their own tint. Phosphor is only for controls and the chosen street. On the map: 3D port, Find a street, zoom in and out, the OpenStreetMap credit, and a card when a street is chosen. Nothing else.
+
 ### View menus
 `#camRow` on the home page holds the parent menus (Harbour, Ships, Cranes, Town of Fremantle, North & East Fremantle, Notre Dame, Memorials), always on show on larger screens; on phones they are behind Controls, in one row to swipe along. Pressing one opens its list (`.camList`) above the row; only one is open at a time. Choosing a view, tapping elsewhere or Escape closes it. The parent of the current view is filled phosphor, as is the view inside the list. Menus and views are set in `MENUS`, `PRESETS`, `TOWN`, `NORTH` and `MEMORIALS` in `3d/director.js`; do not add loose view buttons to the row.
 

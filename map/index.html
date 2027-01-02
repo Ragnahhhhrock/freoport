@@ -225,7 +225,7 @@ body.phone.tidy #hint{bottom:calc(92px + env(safe-area-inset-bottom))}
 <script>/* switch the units on and off; the choice is kept in the browser. Runs before anything is drawn */(function(){var K='freoportUnits',o={},d=document.getElementById('dock');try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 window.fpUnit=function(b){var u=b.dataset.u,f=function(){var e=document.getElementById(u);if(e)e.hidden=o[u]===0;b.setAttribute('aria-pressed',o[u]!==0)};f();b.addEventListener('click',function(){o[u]=o[u]===0?1:0;f();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}})};d.querySelectorAll('#dockT button').forEach(fpUnit); // 3d/visits.js adds a third button on the home page
 new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty('--dk',d.offsetHeight+'px')}).observe(d)})();</script>
-<!-- news:start --><a id="news" class="th" href="/blog/open-car-parks-get-their-real-bays-and-point-street-has-gone/"><img src="/blog/img/thumbs/public-car-parks.jpg?v=191a45475e" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>Open car parks get their real bays, and Point Street has gone</span></a><!-- news:end -->
+<!-- news:start --><a id="news" class="th" href="/blog/a-flat-street-map-of-fremantle-with-every-street-named/"><img src="/blog/img/thumbs/street-map.jpg?v=63ec88b2e4" alt="" width="720" height="405" loading="lazy"><small>Latest update</small><span>A flat street map of Fremantle, with every street named</span></a><!-- news:end -->
 <div id="scrim"></div>
 <div class="card hide" id="main">
   <a class="ph" id="menuHunt" href="https://hunt.freoport.com/">Play Freo Hunt</a>
@@ -252,6 +252,7 @@ new ResizeObserver(function(){if(d.offsetHeight)document.body.style.setProperty(
     <div class="src">Sample ships, simulated cargo.</div>
   </details>
   <details name="menu"><summary>Things to see</summary>
+    <div class="lk"><a href="/streets/">Street map</a></div>
     <div class="btns ph"><button type="button" id="menuRadio">Play radio</button></div>
     <div class="btns" id="pplGo"><button data-v="1545,-725,12,2.6,22">Port Beach</button><button data-v="-590,640,10,-1.75,24">Bathers Beach</button></div>
     <div class="btns" id="wildGo"><button data-k="birds">Seabirds</button><button data-k="dolphin">Dolphins</button><button data-k="sealion">Sea lions</button></div>

@@ -101,6 +101,10 @@ A road graph is built at load from the OSM roads (class 2 and above) in `geo.js`
 
 `landmarks.js` also holds Marcus Canning's Rainbow sculpture on Beach Reserve: nine painted containers in an arch, 19 m by 9 m (published size). Its position is from Wikidata coordinates fitted to the map grid; the layout and colour order are estimated.
 
+## Street map (`/streets/`)
+- A flat, north-up map with every street name, drawn on a canvas by `streets/streets.js` from `streets/data.js`.
+- `python3 tools/streets/build-streets.py` downloads OpenStreetMap for the area (115.722 to 115.776 E, 32.068 to 32.020 S) and writes `data.js`. Names, streets, coast, parks, buildings and piers all come from there.
+
 ## 3D home page (`/`) and map view (`/map/`)
 - The home page `index.html` is the 3D version. It is generated from `map/index.html` by `node tools/3d/build.js`; edit `map/index.html`, then run it.
 - The loading bar is `tools/3d/loader.js`, put inline by `build.js` with the size of every file the page waits for. Downloads are the first 70%; `say(percent, text)` in `3d/r3d.js` moves the rest. Rerun `build.js` after adding, renaming or resizing a file.
