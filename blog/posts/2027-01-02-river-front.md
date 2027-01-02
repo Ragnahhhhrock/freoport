@@ -43,6 +43,6 @@ Until now only the Left Bank stood out along the river. Everything else was a pl
 
 The outlines come from OpenStreetMap. Roofs, colours and balconies follow Google's aerial pictures and Street View, mostly from April 2026, though some of the park views are from 2016. Heights are estimates.
 
-Two things differ from life on purpose. Most of the real Dôme stands over the river on piles, but no building in this model may stand in the water, so only the part on the shore is here. And Sunnys was wrapped in scaffolding in the latest pictures, which has been left off.
+One thing differs from life on purpose: Sunnys was wrapped in scaffolding in the latest pictures, which has been left off. The part of the Dôme that stands over the river [came a little later](/blog/the-dome-now-stands-over-the-river-on-its-piles/).
 
 The new views are in the North & East Fremantle menu.

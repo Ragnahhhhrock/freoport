@@ -22,7 +22,7 @@ const LANDMARKS=[
   ['Civic Centre and Kings Square',150,900,8,110,20],['Passenger terminal, Victoria Quay',670,376,7,190,12],
   ['Queen Victoria Street, North Fremantle',2040,-72,3,72,20,5],['Swan Hotel, North Fremantle',1868,143,5,38,13,40],['Railway Hotel, North Fremantle',1780,-99,3,46,14,-60],['Mojos, North Fremantle',2047,-79,3,24,12,-15],['Flipside and Mrs Brown, North Fremantle',2060,-94,4,32,13,-32],['North Fremantle Town Hall',2101,-104,5,36,13,-165],
   ['Rivershores Place, North Fremantle',1790,345,9,70,12,-80],['The Brighton and York Apartments, North Fremantle',1874,400,7,74,12,-70],['Belgravia Terraces, North Fremantle',1942,440,6,50,12,-65],['Jetty Bar & Eats, East Street Jetty',1758,600,3,46,14,80],['Beach Street cafe',1714,622,6,28,14,110],
-  ['Riverside Road, East Fremantle',1868,758,7,92,14,60],['Dôme, East Fremantle',2376,694,4,34,16,112],
+  ['Riverside Road, East Fremantle',1868,758,7,92,14,60],['Dôme, East Fremantle',2374,679,1,32,13,-150],
   ['The Left Bank, East Fremantle',2206,790,4,34,14,130],['Tradewinds Hotel, East Fremantle',1946,888,4,66,20,-160],
   ['University of Notre Dame, West End',-285,690,5,290,30,20],['P&O Hotel, Notre Dame',-263,645,5,46,16,150],['Malloy Courtyard, Mouat Street',-317,705,3,42,24,48],['Tannock Hall of Education',-394,703,6,46,14,-120],['Old Court House',-384,784,3,30,11,-112],['School of Medicine, Henry Street',-240,762,6,46,20,-165],['Old banks of High Street, Notre Dame',-240,630,5,58,20,-75],['P&O Building, Phillimore Street',-246,556,5,52,12,105],
   ['Elders Wool Stores',466,612,8,120,20,-150],['Heirloom, Dalgety Wool Stores',862,590,10,120,18,180],['The Mantle, James Street',966,545,4,74,18,-175],

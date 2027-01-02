@@ -186,5 +186,7 @@ module.exports={
   riversouth:{slug:'river-front',file:'along-riverside-road',view:{width:1280,height:720},hour:9,pre:10,secs:9,still:.5,crf:26,setup:()=>{let t0=null;show(follow(()=>{const n=performance.now();if(t0===null)t0=n;const k=Math.min(1,(n-t0)/11000);return{x:1936-92*k,y:806-82*k,h:7};},48,[78,52],[13,13],9));}},
   rivershores:{slug:'river-front',file:'rivershores-place',view:{width:1280,height:720},hour:9.5,pre:5,secs:1,setup:()=>{show(follow(()=>({x:1792,y:348,h:9}),54,[-88,-87],[10,10],1));}},
   riverbelgravia:{slug:'river-front',file:'belgravia-terraces',view:{width:1280,height:720},hour:9.5,pre:5,secs:1,setup:()=>{show(follow(()=>({x:1944,y:442,h:6}),38,[-72,-71],[10,10],1));}},
+  riverdome:{slug:'dome-on-piles',file:'round-the-dome',view:{width:1280,height:720},hour:9.5,pre:10,secs:8,still:.55,crf:26,setup:()=>{show(follow(()=>({x:2374,y:679,h:1}),29,[112,205],[10,12],8));}},
+  domepiles:{slug:'dome-on-piles',file:'the-piles',view:{width:1280,height:720},hour:9.5,pre:5,secs:1,setup:()=>{show(follow(()=>({x:2374,y:678,h:0}),15,[125,126],[6,6],1));}},
   riverjetty:{slug:'river-front',file:'jetty-bar',view:{width:1280,height:720},hour:9,pre:5,secs:1,setup:()=>{show(follow(()=>({x:1759,y:599,h:3}),34,[100,101],[14,14],1));}},
 };

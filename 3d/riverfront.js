@@ -3,8 +3,8 @@
    South bank: 117 Beach Street, the Beach Street toilets and cafe, the Jetty Bar, Sunnys and Sunny Side Apartments, 2 Riverside Road, the house and studio at 3, Glanville's Buildings, the townhouses to 13, the stone store in W H Kitson Park, the Dôme and the
    flats on the bank above it. The Left Bank is in eastfreo.js.
    Plots are the surveyed OSM footprints; 117 Beach Street is missing from the map and is measured off the aerial picture. Storeys, roofs, colours and balconies follow Google's 3D and aerial pictures (viewed 2 Jan 2027) and Street View: Beach Street and
-   Riverside Road April 2026, the Dôme November 2024 and October 2020, the Jetty Bar November 2021, Sorrell Park June 2016, the beach at Rivershores May 2019. Heights are estimates. The scaffolding on Sunnys in April 2026 is left out.
-   The real Dôme stands mostly over the river on piles. Here only its two street pavilions are drawn, because no building in this model may stand in the water.
+   Riverside Road April 2026, the Dôme November 2024 and October 2020 and a public picture of its east side from October 2026, the Jetty Bar November 2021, Sorrell Park June 2016, the beach at Rivershores May 2019. Heights are estimates. The scaffolding on Sunnys in April 2026 is left out.
+   The Dôme stands mostly over the river on piles, as it does in life: Malcolm's one exception (2 Jan 2027) to the rule that no building may stand in the water. Its deck follows the OSM outline (way 27751933 and the terrace, way 1537692916).
    Everything is fixed: y is metres above GY, and walls on a slope run down until the hill meets them. Signs and lamps are raised by the terrain, so tx() and lt() take that off again.
    F(left, right) is a wall as seen from outside. walls(P) gives one for each side of a plot. off(line, d) moves a line d metres out from its wall.
    RIVER_REPLACED lists the plain footprints these stand in for (kept out of REPLACED's literal list, because terrain plots are made from that). After any change run node tools/audit/riverfront.js for low, medium and high; "bad" must be empty. */
@@ -234,14 +234,44 @@ export function makeRiverfront({small,low,THREE,K,root,put,at,light,text,offset}
    // the stone store cut into the bank in W H Kitson Park
    const S=pts([1986,834,1981,839,1976,833,1981,829]),g=F([1986,834],[1981,829]);b.prism(S,0,9.2,'#c9ab6c','lime').prism(S,9.2,9.45,'#d8d2c6','conc',.15);g.bx(g.L/2-1,g.L/2+1,6,8.4,0,.05,'#3a3f42').bx(g.L/2-1.3,g.L/2+1.3,8.4,8.7,0,.12,'#b99b5e','lime');done('Kitson Park store');}
 
-  /* ================= The Dôme, 26 Riverside Road: the two white pavilions on the street side, with hipped grey roofs ================= */
-  {const A=[2363.2,701],Z=[2388.6,692.6],C=[2387,687.6],D=[2362.8,696.6],f=F(A,Z),L=f.L,H=6.2,W='#f0f0ee',R='#8e979c';const m=.47;
-   for(const[t0,t1]of[[0,m],[m+.02,1]]){const P=norm([mix(A,Z,t0),mix(A,Z,t1),mix(D,C,t1),mix(D,C,t0)]);b.prism(P,0,H,W,'conc');roof(P,H,2,R,{hip:.5,ov:.35,f:WH});}
+  /* ================= The Dôme, 26 Riverside Road: two white boarded pavilions on the shore, and the dining hall behind them on timber piles over the river =================
+     The one building allowed over the water (Malcolm, 2 Jan 2027). q(u, v) is a place in the hall: u metres from its east corner along the river end, v metres in from the river. The water is at y -2.2. */
+  {const A=[2363.2,701],Z=[2388.6,692.6],C=[2387,687.6],D=[2362.8,696.6],f=F(A,Z),L=f.L,H=6.2,W='#e9e7dc',R='#8e979c',m=.47;
+   for(const[t0,t1]of[[0,m],[m+.02,1]]){const P=norm([mix(A,Z,t0),mix(A,Z,t1),mix(D,C,t1),mix(D,C,t0)]);b.prism(P,0,H,W,'board');roof(P,H,2,'#dad7ca',{hip:.5,ov:.35,f:WH});}
    f.bx(0,L,3,3.12,0,.06,'#e0cf9a');for(const x of[4.4,8.2,15.2,21.6])win(f,x,3.9,1.5,1.2,{s:W});f.bx(5,8.6,.25,2.7,0,.05,DK).bx(5.15,8.45,.4,2.55,.05,.08,GL,'glass').bx(L-5.4,L-1.2,.25,2.7,0,.05,DK).bx(L-5.25,L-1.35,.4,2.55,.05,.08,GL,'glass');f.bx(9,17,0,.6,.2,.7,'#4b4f52').bx(18,L,0,.16,0,1,'#55595c');
-   for(const e of[F(D,A),F(Z,C)])for(const y of[.5,3.9])row(e,y,3,1.9,y<1?2.1:1.3,{n:2,s:W});
-   // river side: windows along both floors, blue sills
-   const g=F(C,D);for(const y of[.7,3.9]){g.bx(.5,g.L-.5,y,y+1.9,0,.05,GL,'glass').bx(.4,g.L-.4,y-.14,y,0,.14,'#5f7f99');for(let x=.5;x<g.L;x+=small?3:1.5)g.bx(x-.05,x+.05,y,y+1.9,.03,.1,'#dfe3e3');}
-   f.bx(1.6,4,0,2,.3,.5,'#f2f0ea');tx(f,'DÔME',2.8,1.3,.53,1.8,.6,'#c8643c',{lit:.8});tx(g,'DÔME',g.L/2,6,.3,3.4,.9,'#c8643c',{lit:1});for(const x of[6.8,L-3.3])lt(f,x,2.6,.8,6);done('Dôme');}
+   win(F(D,A),2.3,3.9,1.9,1.3,{n:2,s:W});win(F(Z,C),2.6,3.9,1.6,1.3,{n:2,s:W});
+   for(const x of[6.8,L-3.3])lt(f,x,2.6,.8,6);
+   /* -- the hall -- */
+   const O=[2378.4,663.5],eu=[-.955,.297],ev=[.306,.952],q=(u,v)=>[O[0]+eu[0]*u+ev[0]*v,O[1]+eu[1]*u+ev[1]*v],V=(u,v,y)=>{const p=q(u,v);return[p[0],y,p[1]];},Y=.45,E=3.35,RG=6.3,BL='#3f5f86',B1=25.8,DECK=[q(0,0),q(27.8,0),q(27.8,B1),q(0,B1)];
+   // piles in rows under bearers, braced along the outside; the floor and its double white edge beam
+   const PU=[.45,5,9.6,14.2,18.8,23.2,27.35],PV=[.45,4.4,8.3,12.2,16.1,20,23.2],T1='#4b4036',T2='#5d5044';for(const v of PV){b.beam(V(0,v,-.33),V(27.8,v,-.33),.28,T2,.34);for(const u of PU){const p=q(u,v);b.cyl(p[0],-4.6,p[1],.24,4.2,T1,.2,small?7:10);if(!small)b.cyl(p[0],-2.5,p[1],.265,.75,'#39413a',.26,10);}}
+   for(const v of[PV[0]])for(let i=0;i<PU.length-1;i+=2)b.beam(V(PU[i],v,-1.9),V(PU[i+1],v,-.5),.1,T2,.2);for(const u of[PU[0],PU[6]])for(let i=0;i<PV.length-1;i+=2)b.beam(V(u,PV[i],-1.9),V(u,PV[i+1],-.5),.1,T2,.2);
+   b.prism(norm(DECK),-.16,Y,'#8b8172','board');
+   const edge=(u0,v0,u1,v1)=>{const g=F(q(u0,v0),q(u1,v1));g.bx(0,g.L,-.2,.08,0,.14,WH).bx(0,g.L,.18,Y+.04,0,.18,WH);return g;};
+   const river=edge(0,0,20.2,0),west=edge(27.8,7.5,27.8,B1),east=edge(0,B1,0,0);edge(20.2,0,27.8,0);edge(27.8,0,27.8,7.5);
+   const in1=F(q(20.2,0),q(20.2,7.5)),in2=F(q(20.2,7.5),q(27.8,7.5));
+   b.prism(norm([q(.25,.25),q(19.95,.25),q(19.95,7.75),q(27.55,7.75),q(27.55,B1),q(.25,B1)]),Y,E,'#3a424a','plain');
+   // walls of tall panes in blue frames
+   const glaze=(g,x0,x1)=>{g.bx(x0,x1,Y,Y+.28,-.2,.03,BL).bx(x0,x1,Y+.28,Y+2.55,-.2,-.02,GL,'glass').bx(x0,x1,Y+2.45,Y+2.6,-.2,.05,BL).bx(x0,x1,Y+2.6,E+.05,-.2,.04,W,'board');const n=Math.max(1,Math.round((x1-x0)/1.3));for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,w=i%2?.05:.11;g.bx(Math.max(x0,x-w),Math.min(x1,x+w),Y,Y+2.6,-.04,.06,BL);}};
+   for(const g of[river,west,east,in1,in2])glaze(g,0,g.L);
+   // five gables down the east side, each with a white truss
+   {const n=5,w=B1/n,rs=1.35;for(let i=0;i<n;i++){const v0=i*w,v1=v0+w,vm=v0+w/2;up(b,[V(-.45,v0,E),V(7.6,v0,E),V(7.6,vm,E+rs),V(-.45,vm,E+rs)],R,'corr');up(b,[V(-.45,v1,E),V(7.6,v1,E),V(7.6,vm,E+rs),V(-.45,vm,E+rs)],R,'corr');b.face([V(-.02,v0,E),V(-.02,v1,E),V(-.02,vm,E+rs)],W,'board');
+     for(const e of[v0,v1])b.beam(V(-.45,e,E-.02),V(-.45,vm,E+rs-.02),.1,WH,.2);b.beam(V(-.4,vm-1.5,E+.5),V(-.4,vm+1.5,E+.5),.08,WH,.1).beam(V(-.4,vm,E+.3),V(-.4,vm,E+rs),.09,WH,.09);for(const e of[-1,1])b.beam(V(-.4,vm,E+.5),V(-.4,vm+e*.75,E+rs*.7),.07,WH,.08);}
+    b.face([V(7.6,0,E),V(0,0,E),V(0,w/2,E+rs),V(7.6,w/2,E+rs)],R,'corr');}
+   // the pale main roof: three slopes, with a corner cut out for the terrace
+   {const RC='#e3dfd0',hx=u=>RG-(RG-E)*(u-14)/13.95,k=20.5,vk=(hx(k)-E)/(RG-E)*9.3-.3;
+    up(b,[V(5,-.35,E),V(k,-.35,E),V(k,vk,hx(k)),V(14,9,RG),V(5,1.6,3.95)],RC,'corr');up(b,[V(k,7.2,hx(k)),V(27.95,7.2,E),V(27.95,B1,E),V(14,B1,RG),V(14,9,RG),V(k,vk,hx(k))],RC,'corr');up(b,[V(14,9,RG),V(14,B1,RG),V(5,B1,3.95),V(5,1.6,3.95)],RC,'corr');
+    b.face([V(k-.3,0,E),V(k-.3,vk,hx(k)),V(k-.3,7.5,hx(k)),V(k-.3,7.5,E)],W,'board').face([V(k,7.5,E),V(k,7.5,hx(k)),V(27.8,7.5,E)],W,'board');b.beam(V(14,9,RG),V(14,B1,RG),.2,RC,.12).beam(V(14,9,RG),V(k,vk,hx(k)),.18,RC,.1);
+    for(const[p,r]of[[[5,-.35],[k,-.35]],[[k,7.2],[27.95,7.2]],[[27.95,7.2],[27.95,B1]]])b.beam(V(...p,E-.08),V(...r,E-.08),.1,WH,.18);
+    // the name in standing letters over the river and over the west side, and plant on the roof
+    const s1=F(q(8.5,3.6),q(19,3.6)),s2=F(q(23.6,12),q(23.6,24));for(const[g,y]of[[s1,4.6],[s2,4.35]]){for(let i=0;i<4;i++)g.bx(g.L/2-1.9+i*1.25,g.L/2-1.82+i*1.25,y-.35,y+.15,-.12,-.04,DK);tx(g,'DÔME',g.L/2,y+.62,0,4.6,1.25,'#d8552f',{lit:1.1});}
+    const p=q(10,21);b.bx(p[0]-1,p[0]+1,4.8,6.5,p[1]-.8,p[1]+.8,'#b9bfc1','corr');}
+   /* -- the terrace on the river corner: posts and rail, cream sails on masts, tables -- */
+   for(const[g,x0,x1]of[[F(q(20.2,0),q(27.8,0)),0,7.6],[F(q(27.8,0),q(27.8,7.5)),0,7.5]]){rail(g,x0+.1,x1-.1,Y,-.12,{c:'#6b6258'});for(let x=x0+.1;x<=x1;x+=1.84)g.bx(x-.1,x+.1,-.6,Y+1.25,-.22,-.02,'#8d8477','board');}
+   for(const[u,v]of[[22.2,2],[25.9,2],[22.2,5.6],[25.9,5.6]]){const p=q(u,v);b.cyl(p[0],Y,p[1],.05,2.9,DK,.05,6);b.pyr(p[0],Y+2.1,p[1],3.5,1.35,'#efe9d6','plain',.08);if(!low){b.cyl(p[0],Y+.7,p[1],.62,.05,'#a77a4c',.62,10).cyl(p[0],Y,p[1],.25,.05,DK,.25,8);for(let i=0;i<4;i++){const a=i*Math.PI/2+.5,x=p[0]+Math.cos(a)*.95,z=p[1]+Math.sin(a)*.95;b.bx(x-.2,x+.2,Y+.42,Y+.47,z-.2,z+.2,'#39434c').bx(x-.17,x+.17,Y,Y+.42,z-.17,z+.17,'#4a555e');}}}
+   /* -- the way in, at the west corner: a curved dark canopy over black steps, and a white drum with the name -- */
+   {const o0=[2359.5,697.5],o1=[2361.2,702.2],i0=[2362.9,696.5],i1=[2364,700.6];b.prism(norm([o0,o1,i1,i0]),0,.42,'#2f3235','conc');sheet(o0,o1,i0,i1,[[0,3.5],[.3,4.15],[.65,4.6],[1,4.75]],'#4a4f53',{u:'#6b2f28',e:'#33373a'});const g=F(o0,o1);posts(g,[.5,g.L-.4],.4,3.6,-.5,'#3c4650',.06);const c=[2360.8,698.3];b.cyl(c[0],0,c[1],.95,2.5,'#efefec',.95,18,'board');const d=F([c[0]-.7,c[1]+.35],[c[0]+.1,c[1]+1.15]);tx(d,'DÔME',d.L/2,1.35,.5,1.25,.42,'#d8552f',{lit:.9});lt(g,2.6,3,-1.2,6);}
+   for(const[g,n]of[[west,4],[east,5],[river,3]])for(let i=0;i<n;i++)lt(g,g.L*(i+.5)/n,2.5,-.8,7);done('Dôme');}
   /* ================= on the bank above it: three cream villas with tiled roofs, and a white block of flats with long balconies ================= */
   {const C2='#e0cda6',OR='#c9683f';
    for(const[l,r,bl,br,y]of[[[2474.8,723.4],[2466.2,730],[2490.4,742],[2482,747.4],12.6],[[2462.8,726.2],[2454.2,733.8],[2478,746],[2468.4,749.8],12.6],[[2450.8,730.4],[2442.4,737],[2465.8,750.6],[2457.2,754.6],12]]){const f=F(l,r),L=f.L,T=y+5.8,d=2.2,P=norm([...off([l,r],-d),br,bl]);b.prism(P,2,T,C2,'conc');for(const k of[0,1]){const q=y+k*2.9;f.bx(0,L,q-.25,q,-d,0,C2,'conc');rail(f,.1,L-.1,q,-.08);doors(f,L/2,q+.05,L*.8,2.2,{z:-d});}posts(f,[.2,L/2,L-.2],y-2,T,-.2,C2,.2);

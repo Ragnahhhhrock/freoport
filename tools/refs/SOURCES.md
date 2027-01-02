@@ -1417,7 +1417,7 @@ Pictures were only looked at; none is stored here.
 
 - Both banks: Google aerial and 3D pictures, viewed 2 Jan 2027; footprints from OpenStreetMap
 - Riverside Road numbers 1 to 13, Beach Street cafe, toilets and 117 Beach Street: Google Street View, April 2026
-- Dôme, Riverside Road: Google Street View, November 2024 (street side) and October 2020 (river side)
+- Dôme, Riverside Road: Google Street View, November 2024 (street side) and October 2020 (river side and entrance); public 360 degree picture of the east side and piles on Google Maps by Jens Peter Hansen, October 2026; outline from OpenStreetMap ways 27751933 and 1537692916
 - Jetty Bar & Eats, East Street Jetty: Google Street View, November 2021
 - The Brighton, York Apartments, Belgravia Terraces: public 360 degree pictures of Sorrell Park on Google Maps by Morten Boe, June 2016
 - Rivershores Place: public 360 degree picture on Google Maps by Barry Pullar, May 2019
