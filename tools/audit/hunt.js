@@ -5,7 +5,7 @@
       read it, travel there, sweep the ground that clue leaves open (NEAR, metres each way), make one wrong tap and still have 5 seconds left. "tight" must be empty. These are estimates of a person's pace, not a trial with people.
    Needs playwright; set CHROME to a Chrome binary if it has none. */
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'../..');
-const NEAR={wheel:30,roundhouse:30,southmole:20,ovens:30,rainbow:40,townhall:30,gatehouse:40,sauna:40,orangebox:40,giraffes:35,oconnor:40,bonscott:25,fishermen:40,kerr:40,longley:100,winton:60,curtin:35,lee:60,parker:35,butler:50,joe:60};
+const NEAR={wheel:30,roundhouse:30,southmole:20,ovens:30,rainbow:40,townhall:30,gatehouse:40,sauna:40,orangebox:40,giraffes:35,oconnor:40,bonscott:25,fishermen:40,kerr:40,longley:100,winton:60,curtin:35,lee:60,parker:35,butler:50,elton:40,joe:60};
 (async()=>{const phone=process.argv[2]==='phone',only=process.argv[3]&&process.argv[3].split(',');
 const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}
  r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);

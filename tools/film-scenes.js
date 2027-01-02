@@ -28,6 +28,8 @@ module.exports={
   huntsite:{ui:true,page:'/tools/freohunt-scores/home.html',scores:[{name:'MAL',score:546}],view:{width:960,height:540},scale:1,detail:'medium',slug:'freo-hunt-site',file:'front-page',day:'2027-01-01T12:00:00+08:00',hour:14,pre:10,secs:10,still:.15,crf:25,setup:()=>{document.querySelector('#front video').remove();document.activeElement.blur();cam.x=430;cam.y=120;},
     each:(u,i)=>{const s=u*10;if(s<3.5){cam.yaw+=.0015;return;}if(!window.WENT){WENT=1;document.getElementById('front').hidden=true;HUNT.begin(['wheel']);const b=FILM.blind;FILM.blind=true;for(let k=0;k<400&&HUNT.phase!=='play';k++)FILM.step(1/30);FILM.blind=b;HUNT.closeUp(HUNT.target);}
       if(s>6.4&&HUNT.phase==='play'&&!fly){const q=P(-430.4,935.3,18);HUNT.tap(q[0],q[1]);}}},
+  // Ben Elton on his little stage in Pioneer Park, as he appears during a hunt
+  huntelton:{view:{width:1120,height:630},slug:'freo-hunt-ben-elton',file:'on-stage',hour:14,day:'2027-01-02T12:00:00+08:00',pre:5,secs:8,still:.5,crf:25,setup:()=>{HUNT.begin(['elton']);fly=null;show(follow(()=>({x:82,y:620,h:1.1+LIFT(82,620),a:0}),4.6,[-14,30],[11,9],8,0));}},
   // the film on the Freo Hunt start screen: a finger drags, zooms and taps. It films the page, so the clue panel shows
   hunthow:{ui:true,view:{width:640,height:360},scale:1.5,slug:'freo-hunt',file:'how-to-play',day:'2026-12-30T12:00:00+08:00',hour:14,pre:10,secs:10,still:.93,crf:25,setup:()=>{
       HUNT.begin(['kerr']);for(let i=0;i<400&&HUNT.phase!=='play';i++)FILM.step(1/30);
